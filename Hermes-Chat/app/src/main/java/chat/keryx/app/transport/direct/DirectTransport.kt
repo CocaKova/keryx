@@ -616,6 +616,13 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
                     openTourCalls += tourCall.callId
                     _tourCalls.tryEmit(tourCall)
                 }
+                // Texts (3.1, keryx-stream 0.8): the phone reads or drafts, then answers over Link.
+                chat.keryx.core.model.TextCall.of(
+                    storedId, pStr("tool_id"), pStr("name"), p?.get("args") as? kotlinx.serialization.json.JsonObject,
+                )?.let { textCall ->
+                    openTourCalls += textCall.callId
+                    _textCalls.tryEmit(textCall)
+                }
             }
             "tool.complete" -> {
                 pStr("tool_id")?.let(openTourCalls::remove)
@@ -2305,6 +2312,9 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
     override suspend fun createBot(name: String, description: String?, cloneFrom: String?) =
         profileOps.create(name, description, cloneFrom)
     override suspend fun botAvatar(name: String) = profileOps.avatar(name)
+    override suspend fun setBotAvatar(name: String, image: ByteArray?) = profileOps.setAvatar(name, image)
+    override suspend fun petGallery() = profileOps.petGallery()
+    override suspend fun petThumb(slug: String, url: String) = profileOps.petThumb(slug, url)
 
     suspend fun steerTurn(sessionId: String, text: String): Result<Boolean> = runCatching {
         val rpc = rpc ?: error("gateway not connected")
@@ -2834,6 +2844,14 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
     private val openTourCalls: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
 
     fun tourCallOpen(callId: String): Boolean = callId in openTourCalls
+
+    private val _textCalls = kotlinx.coroutines.flow.MutableSharedFlow<chat.keryx.core.model.TextCall>(extraBufferCapacity = 8)
+
+    /** Each text tool call as its tool.start arrives (3.1); [chat.keryx.app.texts.TextsCoordinator] answers it. */
+    val textCalls: kotlinx.coroutines.flow.SharedFlow<chat.keryx.core.model.TextCall> = _textCalls
+
+    /** Still waiting: a call replayed after it finished is not acted on (shares the tour's open set). */
+    fun textCallOpen(callId: String): Boolean = callId in openTourCalls
 
     fun shadePending(): Flow<Map<String, chat.keryx.core.model.ShadePendingEntry>> = asks.shade()
 

@@ -951,6 +951,8 @@ fun SettingsScreen(
                     // Senses owns its own preferences file and needs nothing from this screen, so
                     // it sits next to Privacy rather than taking thirty parameters of plumbing.
                     if (shown == "Privacy & Security") SettingsAnchor(SettingsRow.PRIVACY_SENSES) { chat.keryx.app.senses.SensesSettingsCard() }
+                    // Texts (3.1): the agent reading and sending this phone's text messages, opt-in twice.
+                    if (shown == "Privacy & Security") SettingsAnchor(SettingsRow.PRIVACY_TEXTS) { chat.keryx.app.texts.TextsSettingsCard() }
 
                     // --- Interface ---
                     if (shown == "Appearance") SettingsCard(stringResource(R.string.settings_card_feel)) {

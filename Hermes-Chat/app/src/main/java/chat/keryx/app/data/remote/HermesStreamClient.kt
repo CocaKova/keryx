@@ -875,6 +875,24 @@ class HermesStreamClient(
         Unit
     }
 
+    /**
+     * The phone's answer to a text tool call (keryx-stream 0.8, phone.py): `<call id>#seen` when
+     * a draft is in front of the user, then the call id itself with what happened.
+     */
+    suspend fun phoneRespond(
+        sessionId: String,
+        callId: String,
+        result: kotlinx.serialization.json.JsonObject,
+    ): Result<Unit> = runCatching {
+        val payload = kotlinx.serialization.json.buildJsonObject {
+            put("session_id", kotlinx.serialization.json.JsonPrimitive(sessionId))
+            put("call_id", kotlinx.serialization.json.JsonPrimitive(callId))
+            put("result", result)
+        }
+        apiCall("/keryx/phone/respond", method = "POST", body = payload, snapshot = false)
+        Unit
+    }
+
     suspend fun kanbanComment(taskId: String, body: String): Result<Unit> = runCatching {
         val payload = kotlinx.serialization.json.buildJsonObject {
             put("body", kotlinx.serialization.json.JsonPrimitive(body))

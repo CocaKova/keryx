@@ -96,7 +96,7 @@ fun BotLights(
                 longClickLabel = manage,
             ) {
                 Box(contentAlignment = Alignment.Center) {
-                    BotFace(bot = bot, viewModel = viewModel, size = 40.dp, working = visible && bot.name in busy)
+                    BotFace(bot = bot, viewModel = viewModel, size = 40.dp, working = visible && bot.name in busy, animate = visible)
                     if (bot.name == here) {
                         val light = botLightFor(bot.name, bot.label, bot.isDefault)
                         Box(Modifier.size(46.dp).border(2.dp, light.accent, CircleShape))

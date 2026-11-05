@@ -5,6 +5,23 @@ each entry's facts cross-checked against the shipped source. Some versions never
 marked, and their numbers come from the version header in their own plan doc plus the commit that names
 them.
 
+## 3.1.0-beta.1 · versionCode 147 (pre-release)
+
+- **Bot looks.** Every bot gets a dot mascot of its own, drawn from its name: a little cluster of
+  dots with two eyes. It blinks and glances about, and its dots ripple while the bot is working.
+  Change look (a bot's menu, or tap its face while editing) builds one from eight bodies, six
+  eye styles and a colour, picks a pet from the gateway's pet gallery, or uses a photo. What you
+  pick is also saved as the profile's picture on the gateway, so the desktop app shows it too.
+  Battery Saver holds the faces still.
+- **Texts (opt-in).** Settings › Privacy & Security › Texts has two switches, both off until you
+  turn them on: let your agent read your text messages, and let it send texts. Every send waits
+  on a card in the chat (or a notification with Send / Don't send, which needs the phone
+  unlocked); you can change the words or pick another number first, and a draft nobody answers
+  lapses after ten minutes. One-time codes stay hidden unless you allow them, a number outside
+  your contacts or a short code gets a warning, at most ten texts go out an hour, and an
+  activity list shows everything read and sent. SMS only: RCS chats can't be read, and group
+  texts are left out. Needs keryx-stream 0.8.
+
 ## 3.0.0 · versionCode 146
 
 Keryx 3.0. The betas 3 to 5 below have the detail; this is the whole release in one place, then

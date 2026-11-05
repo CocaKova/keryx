@@ -335,9 +335,17 @@ object BotsJson {
      * null [title] / [hidden] leaves that key as it was; a blank title removes it so the label
      * falls back to the profile's own names.
      */
-    fun metaPatch(existing: JsonObject?, title: String?, hidden: Boolean?, now: Long): JsonObject {
+    fun metaPatch(
+        existing: JsonObject?,
+        title: String?,
+        hidden: Boolean?,
+        now: Long,
+        /** Other keys Keryx owns (3.1: the dot face): a value sets the key, null removes it. */
+        extra: Map<String, JsonElement?> = emptyMap(),
+    ): JsonObject {
         val m = LinkedHashMap<String, JsonElement>()
         existing?.forEach { (k, v) -> m[k] = v }
+        extra.forEach { (k, v) -> if (v == null) m.remove(k) else m[k] = v }
         if (title != null) {
             if (title.isBlank()) m.remove("title") else m["title"] = JsonPrimitive(title.trim())
         }

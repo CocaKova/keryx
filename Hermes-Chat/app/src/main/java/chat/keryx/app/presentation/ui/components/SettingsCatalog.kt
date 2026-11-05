@@ -56,6 +56,7 @@ enum class SettingsRow(
     PRIVACY_LOCK(R.string.settings_row_privacy_lock, "Biometric app lock", listOf("fingerprint", "face", "pin"), "Privacy & Security", "Privacy & Security"),
     PRIVACY_E2EE(R.string.settings_row_privacy_e2ee, "End-to-end encryption", listOf("e2ee", "encrypt", "keys"), null, "Privacy & Security"),
     PRIVACY_SENSES(R.string.settings_row_privacy_senses, "Senses", listOf("battery", "time", "place", "location", "context"), "Privacy & Security", "Privacy & Security"),
+    PRIVACY_TEXTS(R.string.texts_settings_title, "Texts", listOf("sms", "text messages", "messages", "send text", "read texts", "contacts"), "Privacy & Security", "Privacy & Security"),
     SESSIONS_ARCHIVED(R.string.settings_row_sessions_archived, "Archived sessions", listOf("archive", "hidden", "restore"), "Sessions", null),
     SESSIONS_PRUNE(R.string.settings_row_sessions_prune, "Prune sessions", listOf("delete old", "clean up", "sweep"), "Sessions", null),
     ABOUT_TOUR(R.string.settings_row_about_tour, "Take the tour", listOf("tutorial", "help", "guide", "walkthrough", "how", "getting started", "hints", "tips"), "About", "About"),

@@ -7,6 +7,9 @@ import chat.keryx.core.model.BotProfile
 import chat.keryx.core.model.BotRoster
 import chat.keryx.core.model.BotRosterSnapshot
 import chat.keryx.core.model.BotsJson
+import chat.keryx.core.model.DotFace
+import chat.keryx.core.model.DotFaces
+import chat.keryx.core.model.PetEntry
 import chat.keryx.core.model.RoomProfile
 import chat.keryx.core.model.RoomType
 import chat.keryx.core.model.SilenceTokens
@@ -366,6 +369,106 @@ class BotsDelegate(
             onDone(null)
             open(bot, kickoff = true)
         }
+    }
+
+    // ── looks (3.1): dot mascots, pets and pictures ─────────────────────────────
+
+    private val _localFaces = MutableStateFlow(settings.botFaces)
+    /** Faces picked on this phone for bots without a Bot Mode block, by profile name (raw JSON). */
+    val localFaces: StateFlow<Map<String, String>> = _localFaces.asStateFlow()
+
+    private val _avatarEpoch = MutableStateFlow(0)
+    /** Bumps when Keryx changes an avatar, so a face already on screen re-reads it. */
+    val avatarEpoch: StateFlow<Int> = _avatarEpoch.asStateFlow()
+
+    /**
+     * The dot face [bot] wears by choice: its `keryx_face` in ui_meta, else this phone's pick.
+     * Null means nobody picked one here: the uploaded avatar shows, or the name's default face.
+     */
+    fun chosenFace(bot: BotProfile, local: Map<String, String> = _localFaces.value): DotFace? =
+        DotFaces.decode(bot.meta?.get(DotFaces.META_KEY))
+            ?: local[bot.name]?.let { raw -> runCatching { DotFaces.decode(kotlinx.serialization.json.Json.parseToJsonElement(raw)) }.getOrNull() }
+
+    private fun setLocalFace(name: String, face: DotFace?) {
+        val next = _localFaces.value.toMutableMap()
+        if (face == null) next.remove(name) else next[name] = DotFaces.encode(face).toString()
+        _localFaces.value = next
+        settings.botFaces = next
+    }
+
+    private fun forgetAvatar(name: String, now: ByteArray?) {
+        if (now == null) { avatars.remove(name); avatarMisses += name } else { avatars[name] = now; avatarMisses.remove(name) }
+        _avatarEpoch.value++
+    }
+
+    /**
+     * Wear [face]: its still frame [png] becomes the profile's avatar (so the desktop and other
+     * clients show it) and the spec goes where this bot keeps its look — ui_meta for a managed
+     * bot, this phone otherwise, since writing ui_meta would switch on bot messaging.
+     */
+    fun saveFace(bot: BotProfile, face: DotFace, png: ByteArray, onDone: (String?) -> Unit) {
+        val gw = gateway ?: return onDone(KeryxText.get(R.string.agent_not_direct))
+        scope.launch {
+            gw.setBotAvatar(bot.name, png).onFailure { return@launch onDone(lookError(it)) }
+            forgetAvatar(bot.name, png)
+            if (bot.managed) {
+                val meta = BotsJson.metaPatch(bot.meta, null, null, System.currentTimeMillis(), mapOf(DotFaces.META_KEY to DotFaces.encode(face)))
+                gw.configureBot(bot.name, meta, null).onFailure { return@launch onDone(lookError(it)) }
+                setLocalFace(bot.name, null)
+            } else {
+                setLocalFace(bot.name, face)
+            }
+            refresh(force = true)
+            onDone(null)
+        }
+    }
+
+    /** Wear a picture (a pet's still frame or a photo): it becomes the avatar and any dot face is dropped. */
+    fun savePicture(bot: BotProfile, image: ByteArray, onDone: (String?) -> Unit) {
+        val gw = gateway ?: return onDone(KeryxText.get(R.string.agent_not_direct))
+        scope.launch {
+            gw.setBotAvatar(bot.name, image).onFailure { return@launch onDone(lookError(it)) }
+            forgetAvatar(bot.name, image)
+            dropFace(bot)?.let { return@launch onDone(it) }
+            refresh(force = true)
+            onDone(null)
+        }
+    }
+
+    /** Back to the default: no avatar, no picked face, the name's own dot face. */
+    fun resetLook(bot: BotProfile, onDone: (String?) -> Unit) {
+        val gw = gateway ?: return onDone(KeryxText.get(R.string.agent_not_direct))
+        scope.launch {
+            if (bot.hasAvatar) gw.setBotAvatar(bot.name, null).onFailure { return@launch onDone(lookError(it)) }
+            forgetAvatar(bot.name, null)
+            dropFace(bot)?.let { return@launch onDone(it) }
+            refresh(force = true)
+            onDone(null)
+        }
+    }
+
+    private suspend fun dropFace(bot: BotProfile): String? {
+        setLocalFace(bot.name, null)
+        if (bot.meta?.containsKey(DotFaces.META_KEY) != true) return null
+        val meta = BotsJson.metaPatch(bot.meta, null, null, System.currentTimeMillis(), mapOf(DotFaces.META_KEY to null))
+        return gateway?.configureBot(bot.name, meta, null)?.exceptionOrNull()?.let(::lookError)
+    }
+
+    private fun lookError(t: Throwable): String = t.message?.take(140) ?: KeryxText.get(R.string.agent_couldnt_save)
+
+    private val petThumbs = object : LinkedHashMap<String, ByteArray>(64, 0.75f, true) {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, ByteArray>?) = size > 96
+    }
+
+    suspend fun petGallery(): Result<List<PetEntry>> =
+        gateway?.petGallery() ?: Result.failure(IllegalStateException(KeryxText.get(R.string.agent_not_direct)))
+
+    /** A pet's still frame, cached for the picker's scrolling (bounded). */
+    suspend fun petThumb(pet: PetEntry): ByteArray? {
+        synchronized(petThumbs) { petThumbs[pet.slug] }?.let { return it }
+        val bytes = gateway?.petThumb(pet.slug, if (pet.installed) "" else pet.spritesheetUrl)?.getOrNull() ?: return null
+        synchronized(petThumbs) { petThumbs[pet.slug] = bytes }
+        return bytes
     }
 
     /** The bot's uploaded avatar, fetched once per process; null when it has none. */

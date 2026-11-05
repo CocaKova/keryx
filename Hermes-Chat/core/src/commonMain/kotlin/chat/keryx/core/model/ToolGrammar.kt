@@ -53,6 +53,9 @@ object ToolGrammar {
         "gui_tour" to Verb("Showed the way", "Showing the way", "✦"),
         // The same tour on the phone (keryx-stream's keryx_tour, 3.0).
         "keryx_tour" to Verb("Showed the way", "Showing the way", "✦"),
+        // Texts (keryx-stream 0.8, 3.1): the phone's own messages.
+        "keryx_read_texts" to Verb("Read texts", "Reading texts", "✉"),
+        "keryx_send_text" to Verb("Texted", "Waiting for your OK to text", "✉"),
         "show_tip" to Verb("Showed a tip", "Showing a tip", "✦"),
         "react_to_message" to Verb("Reacted", "Reacting", "✦"),
         "tool_search" to Verb("Searched tools", "Searching tools", "⌕"),

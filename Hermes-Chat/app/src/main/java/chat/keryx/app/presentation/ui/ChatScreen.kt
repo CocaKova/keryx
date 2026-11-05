@@ -1190,6 +1190,20 @@ fun ChatScreen(
                     }
                 }
             }
+            // A text the agent drafted (3.1): nothing sends without the tap on this card or the shade's.
+            val textsHere = remember { chat.keryx.app.texts.TextsCoordinator.of(context) }
+            if (textsHere != null) {
+                val allDrafts by textsHere.drafts.collectAsState()
+                val roomDrafts = allDrafts.filter { it.sessionId == currentRoom?.id }
+                roomDrafts.forEach { d ->
+                    androidx.compose.runtime.key(d.callId) {
+                        Column {
+                            chat.keryx.app.presentation.ui.components.TextDraftCard(d, textsHere)
+                            Spacer(modifier = Modifier.height(6.dp))
+                        }
+                    }
+                }
+            }
             androidx.compose.animation.AnimatedVisibility(visible = pendingBlocking != null, enter = keryxReveal(), exit = keryxConceal()) {
                 pendingBlocking?.let { request ->
                     Column {

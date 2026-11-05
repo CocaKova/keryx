@@ -51,7 +51,7 @@ object KnownWire {
 
     /** Tools keryx-stream registers itself (3.0: the agent's tour), not Hermes: drawn by name,
      *  never looked for in a Hermes tree. */
-    val PLUGIN_TOOLS: Set<String> = setOf("keryx_tour")
+    val PLUGIN_TOOLS: Set<String> = setOf("keryx_tour", "keryx_read_texts", "keryx_send_text")
 
     /**
      * Names kept for old transcripts and older gateways — expected to be absent from a
@@ -71,7 +71,7 @@ object KnownWire {
         "groups.create", "groups.disband", "groups.list", "groups.log", "groups.rename",
         "groups.retry", "groups.send", "groups.state", "groups.stop", "image.attach_bytes",
         "message.react", "model.options", "profiles.configure", "profiles.create",
-        "profiles.get_asset", "profiles.list", "projects.archive", "projects.create",
+        "profiles.get_asset", "profiles.set_asset", "pet.gallery", "pet.thumb", "profiles.list", "projects.archive", "projects.create",
         "projects.delete", "projects.list", "projects.project_sessions", "projects.tree",
         "prompt.btw", "prompt.submit", "session.active_list", "session.branch", "session.close",
         "session.compress", "session.context_breakdown", "session.control",

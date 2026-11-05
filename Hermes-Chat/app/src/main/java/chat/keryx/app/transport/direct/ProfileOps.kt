@@ -47,4 +47,28 @@ internal class ProfileOps(private val gw: GatewayCalls) {
         if (b64.isBlank()) null
         else runCatching { android.util.Base64.decode(b64, android.util.Base64.DEFAULT) }.getOrNull()
     }
+
+    suspend fun setAvatar(name: String, image: ByteArray?): Result<Unit> = runCatching {
+        gw.request("profiles.set_asset", buildJsonObject {
+            put("name", JsonPrimitive(name))
+            put("asset", JsonPrimitive("avatar"))
+            if (image == null) put("clear", JsonPrimitive(true))
+            else put("data", JsonPrimitive(android.util.Base64.encodeToString(image, android.util.Base64.NO_WRAP)))
+        }, timeoutMs = 30_000)
+        Unit
+    }
+
+    suspend fun petGallery(): Result<List<chat.keryx.core.model.PetEntry>> = runCatching {
+        chat.keryx.core.model.PetEntry.parse(gw.request("pet.gallery", buildJsonObject { }, timeoutMs = 30_000))
+    }
+
+    suspend fun petThumb(slug: String, url: String): Result<ByteArray?> = runCatching {
+        val res = gw.request("pet.thumb", buildJsonObject {
+            put("slug", JsonPrimitive(slug))
+            if (url.isNotBlank()) put("url", JsonPrimitive(url))
+        }, timeoutMs = 30_000)
+        val data = (res["dataUri"] as? JsonPrimitive)?.contentOrNull ?: return@runCatching null
+        val b64 = data.substringAfter(",", "")
+        if (b64.isBlank()) null else android.util.Base64.decode(b64, android.util.Base64.DEFAULT)
+    }
 }

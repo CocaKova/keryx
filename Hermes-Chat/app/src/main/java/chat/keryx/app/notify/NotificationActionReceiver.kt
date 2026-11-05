@@ -26,6 +26,14 @@ import kotlinx.coroutines.launch
 class NotificationActionReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent) {
+        if (intent.action == ACTION_TEXT_SEND || intent.action == ACTION_TEXT_DENY) {
+            // A text the agent drafted (3.1). Send only arrives unlocked: the action asks for it.
+            val call = intent.getStringExtra(chat.keryx.app.texts.TextsCoordinator.EXTRA_CALL) ?: return
+            val texts = chat.keryx.app.texts.TextsCoordinator.of(context) ?: return
+            if (intent.action == ACTION_TEXT_DENY) texts.decline(call)
+            else texts.draft(call)?.let { d -> texts.approve(call, d.call.body) }
+            return
+        }
         if (intent.action == ACTION_GATE_CHOICE || intent.action == ACTION_GATE_REPLY) {
             onGateAnswer(context, intent)
             return
@@ -126,6 +134,9 @@ class NotificationActionReceiver : BroadcastReceiver() {
     }
 
     companion object {
+        const val ACTION_TEXT_SEND = "chat.keryx.app.TEXT_SEND"
+        const val ACTION_TEXT_DENY = "chat.keryx.app.TEXT_DENY"
+
         const val ACTION_REPLY = "chat.keryx.app.notify.REPLY"
         const val ACTION_QUICK = "chat.keryx.app.notify.QUICK"
         const val ACTION_MARK_READ = "chat.keryx.app.notify.MARK_READ"

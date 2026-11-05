@@ -240,6 +240,18 @@ interface GatewayCapabilities {
     /** The profile's uploaded avatar bytes, or null when it has none. */
     suspend fun botAvatar(name: String): Result<ByteArray?>
 
+    /** `profiles.set_asset`: store [image] (PNG/JPEG/WebP, under 2 MB) as the profile's avatar; null clears it (3.1). */
+    suspend fun setBotAvatar(name: String, image: ByteArray?): Result<Unit> =
+        Result.failure(UnsupportedOperationException("avatars"))
+
+    /** `pet.gallery`: the gateway's pet gallery with what is installed here (3.1). */
+    suspend fun petGallery(): Result<List<chat.keryx.core.model.PetEntry>> =
+        Result.failure(UnsupportedOperationException("pets"))
+
+    /** `pet.thumb`: one pet's still frame as PNG bytes, or null when the gateway has none. */
+    suspend fun petThumb(slug: String, url: String): Result<ByteArray?> =
+        Result.failure(UnsupportedOperationException("pets"))
+
     /**
      * Bot chats are hidden rows in OTHER profiles' stores — the session list never carries
      * them. The delegate that owns the roster publishes them as rooms so they can be

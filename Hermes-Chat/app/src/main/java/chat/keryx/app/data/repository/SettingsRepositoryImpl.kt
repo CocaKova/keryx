@@ -255,6 +255,40 @@ class SettingsRepositoryImpl(
             if (value.isEmpty()) remove(ledgerKey("hidden_projects")) else putStringSet(ledgerKey("hidden_projects"), value.toSet())
         }.apply()
 
+    override var textsRead: Boolean
+        get() = prefs.getBoolean("texts_read", false)
+        set(value) = prefs.edit().putBoolean("texts_read", value).apply()
+    override var textsSend: Boolean
+        get() = prefs.getBoolean("texts_send", false)
+        set(value) = prefs.edit().putBoolean("texts_send", value).apply()
+    override var textsCodes: Boolean
+        get() = prefs.getBoolean("texts_codes", false)
+        set(value) = prefs.edit().putBoolean("texts_codes", value).apply()
+    override var textsRcs: Boolean
+        get() = prefs.getBoolean("texts_rcs", false)
+        set(value) = prefs.edit().putBoolean("texts_rcs", value).apply()
+    override var textsLog: List<String>
+        get() = (prefs.getString("texts_log", "") ?: "").split('\u001E').filter { it.isNotBlank() }
+        set(value) = prefs.edit().putString("texts_log", value.take(chat.keryx.core.model.TextActivity.KEEP).joinToString("\u001E")).apply()
+
+    override var botFaces: Map<String, String>
+        get() = runCatching {
+            val raw = prefs.getString(ledgerKey("bot_faces"), null) ?: return@runCatching emptyMap()
+            val o = kotlinx.serialization.json.Json.parseToJsonElement(raw) as kotlinx.serialization.json.JsonObject
+            o.mapValues { it.value.toString() }
+        }.getOrDefault(emptyMap())
+        set(value) = prefs.edit().apply {
+            if (value.isEmpty()) remove(ledgerKey("bot_faces"))
+            else putString(
+                ledgerKey("bot_faces"),
+                kotlinx.serialization.json.JsonObject(
+                    value.mapNotNull { (k, v) ->
+                        runCatching { k to kotlinx.serialization.json.Json.parseToJsonElement(v) }.getOrNull()
+                    }.toMap(),
+                ).toString(),
+            )
+        }.apply()
+
     override var biometricLockEnabled: Boolean
         get() = prefs.getBoolean("biometric_lock", false)
         set(value) = prefs.edit().putBoolean("biometric_lock", value).apply()

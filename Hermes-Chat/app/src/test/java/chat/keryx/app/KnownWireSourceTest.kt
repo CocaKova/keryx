@@ -16,6 +16,8 @@ class KnownWireSourceTest {
     private val notWire = setOf(
         "trixnity.db", "keryx_archive.db", "config.yaml", "page.html",
         "chat.keryx.app.android", "android.shortcut.conversation",
+        // Texts (3.1): the RCS copy's file and the texting apps whose notifications it reads.
+        "captured.json", "com.google.android.apps.messaging", "com.samsung.android.messaging",
     )
 
     @Test

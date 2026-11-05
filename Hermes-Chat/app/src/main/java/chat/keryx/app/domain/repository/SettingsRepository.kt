@@ -32,6 +32,37 @@ interface SettingsRepository {
     var hiddenProjects: Set<String>
         get() = emptySet()
         set(@Suppress("UNUSED_PARAMETER") value) {}
+
+    /**
+     * Dot mascots picked on this phone for bots without a Bot Mode block (3.1), profile name ->
+     * the face's JSON. A managed bot keeps its face in `ui_meta` instead, where every Keryx sees
+     * it; writing ui_meta onto an unmanaged profile would switch on bot messaging, so it stays here.
+     */
+    var botFaces: Map<String, String>
+        get() = emptyMap()
+        set(@Suppress("UNUSED_PARAMETER") value) {}
+
+    /**
+     * Texts (3.1), all off until the user turns them on: the agent may read this phone's texts
+     * ([textsRead]), may ask to send one ([textsSend], every send still waits for a tap), and may
+     * see one-time codes when it asks for them ([textsCodes]). Per install, not per gateway: it
+     * is this phone's messages either way.
+     */
+    var textsRead: Boolean
+        get() = false
+        set(@Suppress("UNUSED_PARAMETER") value) {}
+    var textsSend: Boolean
+        get() = false
+        set(@Suppress("UNUSED_PARAMETER") value) {}
+    var textsCodes: Boolean
+    /** Copy texting-app notifications (RCS chats) as they arrive, and reply through them (3.1). */
+    var textsRcs: Boolean
+        get() = false
+        set(@Suppress("UNUSED_PARAMETER") value) {}
+    /** The Texts activity log, newest first, as [chat.keryx.core.model.TextActivity.encode] lines. */
+    var textsLog: List<String>
+        get() = emptyList()
+        set(@Suppress("UNUSED_PARAMETER") value) {}
     var biometricLockEnabled: Boolean
     var e2eeEnabled: Boolean
     var hapticsEnabled: Boolean

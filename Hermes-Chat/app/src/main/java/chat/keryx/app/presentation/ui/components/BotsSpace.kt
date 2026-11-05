@@ -65,6 +65,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import chat.keryx.app.presentation.ChatViewModel
 import chat.keryx.core.model.BotProfile
+import chat.keryx.core.model.DotFaces
 import chat.keryx.core.model.BotRoster
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
@@ -107,6 +108,7 @@ fun BotsSpace(
     // Toasts land in callbacks, where stringResource can't be called.
     val botsCtx = androidx.compose.ui.platform.LocalContext.current
     var editing by remember { mutableStateOf<BotProfile?>(null) }
+    var looking by remember { mutableStateOf<BotProfile?>(null) }
     // A light long-pressed in the drawer (3.0): this place opens on that bot's sheet.
     val manageRequest by bots.manageRequest.collectAsState()
     var creating by remember { mutableStateOf(false) }
@@ -247,6 +249,7 @@ fun BotsSpace(
                         },
                         onPin = { bots.setPinned(bot.name, !(bot.name in pinned)) },
                         onEdit = { editing = bot },
+                        onLook = { looking = bot },
                         onHide = { bots.configure(bot, hidden = !bot.hidden) { err -> err?.let(viewModel::toast) } },
                         onRoutines = { routinesFor = bot },
                         onSessions = { sessionsFor = bot },
@@ -280,7 +283,13 @@ fun BotsSpace(
             existing = all,
             viewModel = viewModel,
             onDismiss = { editing = null },
+            onLook = { editing = null; looking = bot },
         )
+    }
+    looking?.let { bot ->
+        // The roster's own row, so a save that lands mid-sheet reads the fresh ui_meta.
+        val live = all.firstOrNull { it.name == bot.name } ?: bot
+        BotLookSheet(bot = live, viewModel = viewModel, onDismiss = { looking = null })
     }
     if (creating) {
         BotEditSheet(
@@ -545,19 +554,54 @@ private fun ActiveNowStrip(active: List<BotProfile>, viewModel: ChatViewModel, o
 }
 
 /**
- * The bot's face: its uploaded avatar when it has one, else its sigil on a disc of its own
- * light. [working] breathes the ring — the same rhythm everything alive in Keryx keeps.
+ * The bot's face (3.1): the dot mascot it was given, else its uploaded picture (a pet, a photo,
+ * the desktop's own face), else the dot mascot its name draws. [working] ripples the dots and
+ * breathes the ring — the same rhythm everything alive in Keryx keeps. [animate] = false
+ * holds a still frame (the drawer composes while it is closed).
  */
 @Composable
-fun BotFace(bot: BotProfile, viewModel: ChatViewModel, size: androidx.compose.ui.unit.Dp, working: Boolean = false) {
+fun BotFace(
+    bot: BotProfile,
+    viewModel: ChatViewModel,
+    size: androidx.compose.ui.unit.Dp,
+    working: Boolean = false,
+    animate: Boolean = true,
+    waiting: Boolean = false,
+) {
     val light = botLightFor(bot.name, bot.label, bot.isDefault)
-    val avatar by produceState<ByteArray?>(null, bot.name, bot.hasAvatar) {
-        value = if (bot.hasAvatar) viewModel.bots.avatar(bot) else null
+    val local by viewModel.bots.localFaces.collectAsState()
+    val epoch by viewModel.bots.avatarEpoch.collectAsState()
+    val chosen = remember(bot.meta, local, bot.name) { viewModel.bots.chosenFace(bot, local) }
+    val avatar by produceState<ByteArray?>(null, bot.name, bot.hasAvatar, epoch, chosen) {
+        value = if (chosen == null && bot.hasAvatar) viewModel.bots.avatar(bot) else null
     }
     val bitmap = remember(avatar) {
         avatar?.let { runCatching { android.graphics.BitmapFactory.decodeByteArray(it, 0, it.size) }.getOrNull() }
     }
     val alpha = if (working) breathingAlpha(active = true, low = 0.45f) else 1f
+    val mood = when {
+        waiting -> MascotMood.WAITING
+        working -> MascotMood.WORKING
+        else -> MascotMood.IDLE
+    }
+    if (chosen != null || (!bot.hasAvatar)) {
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier
+                .size(size)
+                .border(1.dp, light.accent.copy(alpha = 0.40f * alpha), CircleShape),
+        ) {
+            DotMascot(
+                face = chosen ?: remember(bot.name) { DotFaces.forName(bot.name) },
+                accent = light.accent,
+                size = size,
+                mood = mood,
+                animate = animate,
+                label = bot.label,
+            )
+        }
+        return
+    }
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier
@@ -595,6 +639,8 @@ private fun BotRow(
     onNewSession: () -> Unit,
     onPin: () -> Unit,
     onEdit: () -> Unit,
+    /** Change how the bot looks (3.1). */
+    onLook: () -> Unit,
     onHide: () -> Unit,
     onRoutines: () -> Unit,
     /** The bot's side sessions and retired Bot Chats. */
@@ -673,6 +719,7 @@ private fun BotRow(
                 onClick = { menu = false; onPin() },
             )
             DropdownMenuItem(text = { Text(stringResource(R.string.agent_edit_name_role)) }, onClick = { menu = false; onEdit() })
+            DropdownMenuItem(text = { Text(stringResource(R.string.look_change)) }, onClick = { menu = false; onLook() })
             DropdownMenuItem(text = { Text(if (routines > 0) stringResource(R.string.agent_routines_n, routines) else stringResource(R.string.agent_routines)) }, onClick = { menu = false; onRoutines() })
             DropdownMenuItem(
                 text = { Text(if (bot.hidden) stringResource(R.string.agent_unhide) else stringResource(R.string.agent_hide_from_roster)) },
@@ -753,6 +800,8 @@ private fun BotEditSheet(
     viewModel: ChatViewModel,
     onDismiss: () -> Unit,
     onCreated: () -> Unit = {},
+    /** Open the look picker for this bot (editing only). */
+    onLook: () -> Unit = {},
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     var name by rememberSaveable { mutableStateOf(bot?.name ?: "") }
@@ -766,6 +815,25 @@ private fun BotEditSheet(
     KeryxSheet(onDismiss = onDismiss, title = if (bot == null) stringResource(R.string.agent_new_agent) else stringResource(R.string.agent_edit_named, bot.label), sheetState = sheetState) {
         Column(Modifier.padding(horizontal = 20.dp).padding(bottom = 28.dp)) {
             Spacer(Modifier.height(6.dp))
+            if (bot != null) {
+                // The face is the door to its own picker: tap it to change how the bot looks.
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(KeryxRadius.card))
+                        .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onLook)
+                        .padding(vertical = 6.dp),
+                ) {
+                    BotFace(bot = bot, viewModel = viewModel, size = 56.dp)
+                    Spacer(Modifier.width(14.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text(stringResource(R.string.look_change), fontSize = KeryxType.body, fontWeight = FontWeight.Medium)
+                        Text(stringResource(R.string.look_change_hint), fontSize = KeryxType.micro, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+                Spacer(Modifier.height(8.dp))
+            }
             if (bot == null) {
                 OutlinedTextField(
                     value = name, onValueChange = { name = it; error = null },

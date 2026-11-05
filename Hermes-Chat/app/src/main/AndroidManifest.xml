@@ -17,6 +17,12 @@
         android:maxSdkVersion="28" />
     <!-- Post message notifications (runtime-requested on Android 13+). -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Texts (3.1): asked for only when the user turns Texts on in Settings. -->
+    <uses-permission android:name="android.permission.READ_SMS" />
+    <uses-permission android:name="android.permission.SEND_SMS" />
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <!-- SMS permissions imply a phone radio; a tablet still installs (Texts just stay off). -->
+    <uses-feature android:name="android.hardware.telephony" android:required="false" />
     <!-- Android 16 Live Updates (2.16): the run notice may ask to be promoted. -->
     <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
     <!-- Lets Keryx ask to be exempt from battery optimization so the OS (esp. Samsung's
@@ -154,6 +160,21 @@
             android:excludeFromRecents="true"
             android:launchMode="singleTop"
             android:exported="false" />
+
+        <!-- Texts (3.1): "Include RCS chats" reads only texting apps' notifications, only while
+             that switch is on. Off by default; Android asks the user to grant notification access. -->
+        <service
+            android:name=".texts.RcsListener"
+            android:label="@string/texts_rcs_listener_label"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.notification.default_filter_types"
+                android:value="conversations" />
+        </service>
 
         <!-- The Quick Settings tile (2.13): "Note to agent", lit while the gateway link is up. -->
         <service

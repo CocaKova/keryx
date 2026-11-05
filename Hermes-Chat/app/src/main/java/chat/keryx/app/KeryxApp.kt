@@ -78,6 +78,11 @@ class KeryxApp : Application() {
     val isDirectTransport: Boolean get() = transport is DirectTransport
     lateinit var archiveStore: chat.keryx.app.data.archive.ArchiveStore
         private set
+    /** Texts (3.1): the agent's read/send calls, answered here for the whole process. Direct door only. */
+    var texts: chat.keryx.app.texts.TextsCoordinator? = null
+        private set
+    /** RCS chats copied from texting-app notifications (3.1); empty unless "Include RCS chats" is on. */
+    val rcs: chat.keryx.app.texts.RcsStore by lazy { chat.keryx.app.texts.RcsStore(this, appScope) }
     lateinit var archiveIndexer: chat.keryx.app.data.archive.ArchiveSweeper
         private set
 
@@ -176,6 +181,15 @@ class KeryxApp : Application() {
             is DirectTransport -> chat.keryx.app.data.archive.RestArchiveIndexer({ t.restClient }, archiveStore, t::profileForSession)
             is DemoTransport -> chat.keryx.app.data.archive.DemoArchiveIndexer(archiveStore)
             else -> chat.keryx.app.data.archive.ArchiveIndexer(matrixService, archiveStore)
+        }
+
+        (transport as? DirectTransport)?.let { direct ->
+            texts = chat.keryx.app.texts.TextsCoordinator(this, appScope, settingsRepository) { sid, cid, result ->
+                val url = settingsRepository.gatewayUrl.trim()
+                if (!settingsRepository.sideChannelEnabled || url.isBlank()) Result.failure(IllegalStateException("Hermes Link is off"))
+                else chat.keryx.app.data.remote.HermesStreamClient(url, settingsRepository.gatewayApiKey, settingsRepository.allowInsecure)
+                    .phoneRespond(sid, cid, result)
+            }.also { it.start(direct.textCalls, direct::textCallOpen) }
         }
 
         traced("Keryx:channels") { KeryxNotifications.ensureChannel(applicationContext) }
