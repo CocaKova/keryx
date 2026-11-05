@@ -21,6 +21,9 @@ them.
   your contacts or a short code gets a warning, at most ten texts go out an hour, and an
   activity list shows everything read and sent. SMS only: RCS chats can't be read, and group
   texts are left out. Needs keryx-stream 0.8.
+- **Fixes.** A long question from the agent (or a long approval) scrolls inside its card, so its
+  top and every choice can be reached; it used to be cut off under the working cloud. The
+  context ring stays round when the composer is short of room.
 
 ## 3.0.0 · versionCode 146
 

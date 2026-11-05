@@ -6,6 +6,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.ScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
@@ -68,6 +70,9 @@ fun ApprovalCard(
             .background(MaterialTheme.colorScheme.surface.copy(alpha = AskCardFloor.ALPHA))
             .background(warn.copy(alpha = 0.07f))
             .border(1.dp, warn.copy(alpha = 0.45f), RoundedCornerShape(KeryxRadius.chip))
+            // Scrolls inside the height ChatScreen leaves it, like the question card below: a
+            // long command must not push its own top (or the buttons) out of reach (11-05).
+            .verticalScroll(remember(approval) { ScrollState(0) })
             .padding(12.dp),
     ) {
         // The agent has stopped and is waiting on a person: under TalkBack that has to be SAID
@@ -152,6 +157,13 @@ fun BlockingRequestCard(
             .background(MaterialTheme.colorScheme.surface.copy(alpha = AskCardFloor.ALPHA))
             .background(accent.copy(alpha = 0.06f))
             .border(1.dp, accent.copy(alpha = 0.40f), RoundedCornerShape(KeryxRadius.chip))
+            // The whole card scrolls inside whatever height the screen leaves it: a long question
+            // with long choices had its top cut off with no way to reach it (11-05, device). One
+            // scroll for the whole card, not just the question, so the field and Send/Skip stay
+            // reachable at any height, font scale or keyboard state. Starts at the top, so the
+            // question is what shows first. The caller gives it a bounded height (ChatScreen
+            // weights it in the composer column); nothing above it scrolls vertically.
+            .verticalScroll(remember(request.requestId, request.questionId) { ScrollState(0) })
             .padding(12.dp),
     ) {
         // Same as the approval: said aloud the moment it lands (2.16).

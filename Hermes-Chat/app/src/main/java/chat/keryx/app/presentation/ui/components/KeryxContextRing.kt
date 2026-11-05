@@ -13,7 +13,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
@@ -124,7 +124,12 @@ fun KeryxContextRing(
             )
             Spacer(Modifier.width(5.dp))
         }
-        Canvas(Modifier.size(15.dp)) {
+        // requiredSize, not size: a parent short on height (the composer squeezed by a tall ask
+        // card above it) used to hand this Canvas a 15×9 box, and the arcs below — drawn from the
+        // canvas's width and height separately — came out as a flattened ellipse (11-05, device).
+        // The drawing also works from one centred square, so no box shape can squash it.
+        Canvas(Modifier.requiredSize(15.dp)) {
+            val sq = ringSquare(size.width, size.height)
             val trackStroke = 1.2.dp.toPx()
             val fillStroke = (1.2f + 1.9f * frac).dp.toPx()
             drawCircle(track, radius = (size.minDimension - trackStroke) / 2f, style = Stroke(trackStroke))
@@ -135,8 +140,8 @@ fun KeryxContextRing(
                     startAngle = -90f,
                     sweepAngle = sweep.coerceAtLeast(14f),
                     useCenter = true,
-                    topLeft = Offset(pad, pad),
-                    size = Size(size.width - 2 * pad, size.height - 2 * pad),
+                    topLeft = Offset(sq.left + pad, sq.top + pad),
+                    size = Size(sq.side - 2 * pad, sq.side - 2 * pad),
                 )
                 return@Canvas
             }
@@ -151,12 +156,20 @@ fun KeryxContextRing(
                 startAngle = -90f,
                 sweepAngle = sweep,
                 useCenter = false,
-                topLeft = Offset(inset, inset),
-                size = Size(size.width - 2 * inset, size.height - 2 * inset),
+                topLeft = Offset(sq.left + inset, sq.top + inset),
+                size = Size(sq.side - 2 * inset, sq.side - 2 * inset),
                 style = Stroke(fillStroke, cap = StrokeCap.Round),
             )
         }
     }
+}
+
+/** The square a ring is drawn in: the largest one that fits [width] × [height], centred. */
+internal data class RingSquare(val left: Float, val top: Float, val side: Float)
+
+internal fun ringSquare(width: Float, height: Float): RingSquare {
+    val side = minOf(width, height).coerceAtLeast(0f)
+    return RingSquare(left = (width - side) / 2f, top = (height - side) / 2f, side = side)
 }
 
 /** The cache-warm edge's gold (2.16). Decorative: it carries no text. */

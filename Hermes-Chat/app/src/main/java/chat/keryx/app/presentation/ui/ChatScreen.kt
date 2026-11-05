@@ -288,6 +288,9 @@ fun ChatScreen(
     // Several at once (2.16): a photo set, a few files, a camera shot — sent as one message.
     var pendingAttachments by remember { mutableStateOf<List<PendingAttachment>>(emptyList()) }
     var composerHeightPx by remember { mutableStateOf(0) }
+    // The top instrument rail's height (plan, find, goal, the working cloud). The composer column
+    // keeps below it, so a tall ask card can't run up under the cloud (11-05, device).
+    var topRailHeightPx by remember { mutableStateOf(0) }
 
     // Read and shrink off the main thread (2.19.1): a full-size photo decoded in the picker's
     // callback froze the screen, and several at once could run out of memory. In order, so a
@@ -1152,6 +1155,9 @@ fun ChatScreen(
         Column(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
+                // Never taller than the space under the top rail: the ask card below is weighted
+                // and scrolls inside whatever height this leaves it.
+                .padding(top = with(density) { topRailHeightPx.toDp() })
                 .padding(horizontal = 12.dp, vertical = 16.dp)
                 .fillMaxWidth()
                 .onSizeChanged { composerHeightPx = it.height }
@@ -1180,13 +1186,18 @@ fun ChatScreen(
             }
             // The agent is STOPPED waiting on a human — loudest thing on screen, right above
             // the composer where the answer happens (merge dowry, plan §5).
-            androidx.compose.animation.AnimatedVisibility(visible = pendingApproval != null, enter = keryxReveal(), exit = keryxConceal()) {
+            // Weighted like the question card below (see there): the composer is measured first.
+            androidx.compose.animation.AnimatedVisibility(
+                visible = pendingApproval != null,
+                enter = keryxReveal(),
+                exit = keryxConceal(),
+                modifier = Modifier.weight(1f, fill = false),
+            ) {
                 pendingApproval?.let { approval ->
-                    Column(Modifier.tourTarget(KeryxTour.APPROVAL)) {
+                    Box(Modifier.tourTarget(KeryxTour.APPROVAL).padding(bottom = 6.dp)) {
                         chat.keryx.app.presentation.ui.components.ApprovalCard(approval) {
                             viewModel.respondApproval(it)
                         }
-                        Spacer(modifier = Modifier.height(6.dp))
                     }
                 }
             }
@@ -1204,13 +1215,23 @@ fun ChatScreen(
                     }
                 }
             }
-            androidx.compose.animation.AnimatedVisibility(visible = pendingBlocking != null, enter = keryxReveal(), exit = keryxConceal()) {
+            // Weighted (fill = false): the column measures the composer and the rest first, and the
+            // question gets what height is left, scrolling inside it. Unweighted it was measured
+            // first, took the whole column, squeezed the composer (and its ring) flat, and
+            // expandVertically's bottom alignment cut the question's top off with no way to
+            // scroll to it (11-05, device). The card's own scroll is bounded by this weight; no
+            // ancestor here scrolls vertically.
+            androidx.compose.animation.AnimatedVisibility(
+                visible = pendingBlocking != null,
+                enter = keryxReveal(),
+                exit = keryxConceal(),
+                modifier = Modifier.weight(1f, fill = false),
+            ) {
                 pendingBlocking?.let { request ->
-                    Column {
+                    Box(Modifier.padding(bottom = 6.dp)) {
                         chat.keryx.app.presentation.ui.components.BlockingRequestCard(request) {
                             viewModel.respondBlocking(request, it)
                         }
-                        Spacer(modifier = Modifier.height(6.dp))
                     }
                 }
             }
@@ -1421,7 +1442,8 @@ fun ChatScreen(
         val compacting = sessionStatus?.takeIf { it.isCompacting }
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
-            modifier = Modifier.align(Alignment.TopCenter).fillMaxWidth().zIndex(1f),
+            modifier = Modifier.align(Alignment.TopCenter).fillMaxWidth().zIndex(1f)
+                .onSizeChanged { topRailHeightPx = it.height },
         ) {
             // FLIGHT PLAN: pinned with the instruments — the transcript scrolls, the plan doesn't.
             // Lifted above its sibling inside the column so the banner slides out from UNDER the
