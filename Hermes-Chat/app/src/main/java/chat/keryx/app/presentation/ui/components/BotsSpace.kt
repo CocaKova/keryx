@@ -578,13 +578,16 @@ fun BotFace(
     val bitmap = remember(avatar) {
         avatar?.let { runCatching { android.graphics.BitmapFactory.decodeByteArray(it, 0, it.size) }.getOrNull() }
     }
+    // The desktop's still copy of its own generated face is not a picture anyone chose: draw
+    // this phone's live mascot over it, as the desktop draws its live face (3.1).
+    val faceCopy = remember(avatar, bot.meta) { avatar != null && DotFaces.isDesktopFaceCopy(avatar!!, bot.meta) }
     val alpha = if (working) breathingAlpha(active = true, low = 0.45f) else 1f
     val mood = when {
         waiting -> MascotMood.WAITING
         working -> MascotMood.WORKING
         else -> MascotMood.IDLE
     }
-    if (chosen != null || (!bot.hasAvatar)) {
+    if (chosen != null || !bot.hasAvatar || faceCopy) {
         Box(
             contentAlignment = Alignment.Center,
             modifier = Modifier

@@ -38,6 +38,38 @@ class DotFaceTest {
         }
     }
 
+    private fun pngHeader(w: Int, h: Int): ByteArray {
+        val b = ByteArray(33)
+        byteArrayOf(0x89.toByte(), 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A).copyInto(b)
+        fun put(at: Int, v: Int) { for (i in 0 until 4) b[at + i] = (v ushr (24 - 8 * i)).toByte() }
+        put(16, w); put(20, h)
+        return b
+    }
+
+    @Test fun theDesktopsStillFaceCopyGivesWayToTheMascotButAPhotoStays() {
+        val copy = pngHeader(160, 160)
+        assertTrue(DotFaces.isDesktopFaceCopy(copy, null))
+        assertTrue(DotFaces.isDesktopFaceCopy(copy, Json.parseToJsonElement("""{"shape":"blobatar","pet":null}""").jsonObject))
+        // The same size marked as a photo, or worn as a pet, is a real choice.
+        assertFalse(DotFaces.isDesktopFaceCopy(copy, Json.parseToJsonElement("""{"imageKind":"photo"}""").jsonObject))
+        assertFalse(DotFaces.isDesktopFaceCopy(copy, Json.parseToJsonElement("""{"pet":{"slug":"amy"}}""").jsonObject))
+        // Uploads (256), pets (96x104), Keryx's own still (320), a JPEG, junk: all stay.
+        assertFalse(DotFaces.isDesktopFaceCopy(pngHeader(256, 256), null))
+        assertFalse(DotFaces.isDesktopFaceCopy(pngHeader(96, 104), null))
+        assertFalse(DotFaces.isDesktopFaceCopy(pngHeader(320, 320), null))
+        assertFalse(DotFaces.isDesktopFaceCopy(byteArrayOf(0xFF.toByte(), 0xD8.toByte()) + ByteArray(40), null))
+        assertFalse(DotFaces.isDesktopFaceCopy(ByteArray(5), null))
+    }
+
+    @Test fun theGhostKeepsAFullHem() {
+        // Three feet, not a sine hem that cut the bottom rows into loose dots (3.1).
+        for (seed in listOf(1, 7, 42, 1234, 99_999)) {
+            val g = DotFaces.geometry(DotFace(seed, DotFace.Body.GHOST, DotFace.Eyes.DOTS))
+            assertTrue(g.dots.size >= 40, "ghost $seed has only ${g.dots.size} dots")
+            assertTrue(g.dots.count { it.y > 0.72f } >= 6, "ghost $seed hem is thin")
+        }
+    }
+
     @Test fun aFaceRoundTripsAndABadOneIsIgnored() {
         val f = DotFace(123, DotFace.Body.GHOST, DotFace.Eyes.SLEEPY, "#5CC8B4")
         assertEquals(f, DotFaces.decode(DotFaces.encode(f)))

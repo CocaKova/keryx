@@ -6,7 +6,6 @@ import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.intOrNull
-import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.atan2
 import kotlin.math.cos
@@ -87,6 +86,24 @@ object DotFaces {
         )
     }
 
+    /**
+     * Whether a profile avatar is only the desktop app's still copy of ITS generated face, not a
+     * picture someone chose. The desktop tells them apart the same way: its roster backfill draws
+     * the face at exactly 160×160 PNG (uploads are 256, pets 96×104, Keryx's own still 320), and a
+     * real photo is marked `imageKind: "photo"` in the bot's `hermes-bots` meta. A copy is drawn
+     * as this phone's dot mascot instead, the way the desktop draws its live face over it.
+     */
+    fun isDesktopFaceCopy(image: ByteArray, meta: JsonObject?): Boolean {
+        if ((meta?.get("imageKind") as? JsonPrimitive)?.contentOrNull == "photo") return false
+        val pet = meta?.get("pet")
+        if (pet != null && pet !is kotlinx.serialization.json.JsonNull) return false
+        if (image.size < 24) return false
+        val sig = byteArrayOf(0x89.toByte(), 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A)
+        if ((0 until 8).any { image[it] != sig[it] }) return false
+        fun int(at: Int) = (0 until 4).fold(0) { acc, i -> (acc shl 8) or (image[at + i].toInt() and 0xFF) }
+        return int(16) == 160 && int(20) == 160
+    }
+
     /** Same body, eyes and colour; a new scatter of dots. */
     fun reroll(face: DotFace, next: Int): DotFace = face.copy(seed = (face.seed * 31 + next * 7919 + 17) and 0x7FFFFFFF)
 
@@ -125,9 +142,13 @@ object DotFaces {
         DotFace.Body.SPROUT -> inEllipse(x, y, 0.5f, 0.60f, 0.38f, 0.32f) ||
             (abs(x - 0.5f) < 0.035f && y in 0.16f..0.32f) || inCircle(x, y, 0.5f, 0.13f, 0.07f)
         DotFace.Body.GHOST -> {
-            val dome = inCircle(x, y, 0.5f, 0.45f, 0.34f) && y <= 0.45f
-            val skirt = abs(x - 0.5f) <= 0.34f && y in 0.45f..0.80f + 0.06f * sin((x - 0.16f) / 0.68f * 3f * 2f * PI.toFloat())
-            dome || skirt
+            // Three round feet, not a wavy hem: a sine hem cut the bottom rows into loose
+            // single dots and the ghost read sparse at tile size (3.1).
+            val w = 0.37f
+            val dome = inCircle(x, y, 0.5f, 0.45f, w) && y <= 0.45f
+            val body = abs(x - 0.5f) <= w && y in 0.45f..0.74f
+            val feet = y >= 0.74f && listOf(0.5f - w + 0.125f, 0.5f, 0.5f + w - 0.125f).any { inCircle(x, y, it, 0.74f, 0.125f) }
+            dome || body || feet
         }
         DotFace.Body.CLOUD -> inCircle(x, y, 0.5f, 0.42f, 0.24f) || inCircle(x, y, 0.29f, 0.58f, 0.19f) ||
             inCircle(x, y, 0.71f, 0.58f, 0.19f) || inEllipse(x, y, 0.5f, 0.66f, 0.38f, 0.14f)
@@ -146,7 +167,7 @@ object DotFaces {
         DotFace.Body.WIDE -> Triple(0.53f, 0.15f, 0.070f)
         DotFace.Body.EARS -> Triple(0.53f, 0.13f, 0.072f)
         DotFace.Body.SPROUT -> Triple(0.56f, 0.13f, 0.070f)
-        DotFace.Body.GHOST -> Triple(0.47f, 0.12f, 0.072f)
+        DotFace.Body.GHOST -> Triple(0.48f, 0.13f, 0.074f)
         DotFace.Body.CLOUD -> Triple(0.53f, 0.13f, 0.068f)
         DotFace.Body.CROWN -> Triple(0.57f, 0.13f, 0.070f)
         DotFace.Body.PEBBLE -> Triple(0.50f, 0.13f, 0.072f)
