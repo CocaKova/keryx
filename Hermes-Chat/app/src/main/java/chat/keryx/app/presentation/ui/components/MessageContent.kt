@@ -170,6 +170,8 @@ fun MessageContent(
     // message inside a copy-paste block" bug). The node's own range must be extracted.
     val components = remember(textColor, isStreaming) {
         markdownComponents(
+            unorderedList = { ChatBulletList(it, textColor) },
+            orderedList = { ChatOrderedList(it, textColor) },
             codeBlock = { ScrollableCodeBlock(indentedCodeText(it.node.getTextInNode(it.content).toString()), textColor) },
             codeFence = {
                 val raw = it.node.getTextInNode(it.content).toString()
@@ -249,6 +251,8 @@ fun MessageContent(
                             markdownState = mdState,
                             colors = chatMarkdownColors(textColor),
                             typography = chatMarkdownTypography(textColor),
+                            padding = chatMarkdownPadding(),
+                            dimens = chatMarkdownDimens(),
                             extendedSpans = chatExtendedSpans(),
                             annotator = annotator,
                             components = components,
@@ -786,10 +790,9 @@ internal fun chatMarkdownTypography(textColor: Color = Color.Unspecified): com.m
         list = body,
         code = body.copy(fontFamily = FontFamily.Monospace, fontSize = KeryxType.caption),
         inlineCode = body.copy(fontFamily = FontFamily.Monospace, fontSize = body.fontSize * 0.9f),
-        quote = body.copy(
-            fontStyle = FontStyle.Italic,
-            color = textColor.takeOrElse { body.color }.copy(alpha = 0.78f),
-        ),
+        // Upright, not italic: a long quoted passage in italics is the hardest thing in a bubble
+        // to read; the bar and the softer ink already say "quoted" (3.1).
+        quote = body.copy(color = textColor.takeOrElse { body.color }.copy(alpha = 0.82f)),
         textLink = androidx.compose.ui.text.TextLinkStyles(
             style = SpanStyle(
                 color = chatLinkColor(textColor),

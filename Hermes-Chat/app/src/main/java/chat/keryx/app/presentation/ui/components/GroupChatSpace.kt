@@ -375,6 +375,9 @@ private fun GroupProse(text: String, color: Color = MaterialTheme.colorScheme.on
         markdownState = state,
         colors = chatMarkdownColors(color),
         typography = chatMarkdownTypography(color),
+        padding = chatMarkdownPadding(),
+        dimens = chatMarkdownDimens(),
         extendedSpans = chatExtendedSpans(),
+        components = chatListComponents(color),
     )
 }

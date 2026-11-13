@@ -1585,7 +1585,10 @@ private fun MissionProse(text: String, color: Color = MaterialTheme.colorScheme.
         markdownState = state,
         colors = chatMarkdownColors(color),
         typography = chatMarkdownTypography(color),
+        padding = chatMarkdownPadding(),
+        dimens = chatMarkdownDimens(),
         extendedSpans = chatExtendedSpans(),
+        components = chatListComponents(color),
     )
 }
 
