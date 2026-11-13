@@ -94,7 +94,13 @@ fun ArtifactSpace(
 
     val page by produceState<Page>(initialValue = Page.Loading, dest, reloadTick) {
         value = Page.Loading
-        value = load(dest, rest(), fetchMedia = { room, event -> viewModel.media.loadMessageMedia(room, event) })
+        // A stalled connection never trips a per-read timeout while bytes still trickle, and
+        // "Opening…" with no end left no way out but leaving. Past the deadline it is a failed
+        // download with Try again; a media download already under way keeps going and is
+        // picked up again by the retry.
+        value = kotlinx.coroutines.withTimeoutOrNull(LOAD_DEADLINE_MS) {
+            load(dest, rest(), fetchMedia = { room, event -> viewModel.media.loadMessageMedia(room, event) })
+        } ?: Page.Failed(null, R.string.work_artifact_err_download)
     }
 
     var busy by remember { mutableStateOf(false) }
@@ -202,6 +208,9 @@ fun ArtifactSpace(
         }
     }
 }
+
+/** How long a page may take to arrive before the viewer calls it failed. */
+private const val LOAD_DEADLINE_MS = 90_000L
 
 /** The loaded page, or why there is none. */
 private sealed interface Page {

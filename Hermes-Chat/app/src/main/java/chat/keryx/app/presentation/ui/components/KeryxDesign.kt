@@ -51,7 +51,9 @@ import androidx.compose.foundation.layout.requiredWidthIn
 import androidx.compose.foundation.layout.requiredHeight
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.CircleShape
@@ -1019,7 +1021,8 @@ private fun KeryxSpaceBody(
             modifier = modifier
                 .fillMaxSize()
                 .padding(bottom = 12.dp)
-                .windowInsetsPadding(WindowInsets.systemBars)
+                // The keyboard counts as a bar: a search field's results end above it, not under it.
+                .windowInsetsPadding(WindowInsets.systemBars.union(WindowInsets.ime))
                 .graphicsLayer {
                     alpha = 0.4f + 0.6f * arrival.value
                     translationY = (1f - arrival.value) * 10.dp.toPx()
