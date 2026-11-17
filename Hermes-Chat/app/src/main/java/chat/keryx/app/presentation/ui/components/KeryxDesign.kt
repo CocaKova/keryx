@@ -1111,9 +1111,31 @@ private fun KeryxSpaceBody(
  * swipe after swipe to put away. When the finger has pulled the sheet (a drag the list could
  * not take, downward), the fling that follows is the sheet's, and passes.
  */
-internal class SheetFlingTamer : androidx.compose.ui.input.nestedscroll.NestedScrollConnection {
+internal class SheetFlingTamer(
+    /** Fling speed (px/s, downward) that closes a sheet the finger has been pulling. */
+    private val closeSpeed: Float,
+    /** Puts the sheet away (hide, then dismiss). */
+    private val close: suspend () -> Unit,
+) : androidx.compose.ui.input.nestedscroll.NestedScrollConnection {
     /** This gesture moved the sheet, not only the list. */
     private var pulledSheet = false
+
+    /*
+     * 3.1 (11-16): passing the fling on in onPostFling was not enough. By then the list had
+     * already spent it: the list flings first, every frame of that fling is a SideEffect scroll
+     * this tamer swallows, so the list counts it as consumed and runs the fling out to nothing.
+     * The sheet got ~0 speed and settled by distance alone, and a short quick flick (the usual
+     * thumb swipe, shorter than the threshold) sprang back — swipe after swipe on Missions cards
+     * and the new-job editor. So the sheet's fling is taken BEFORE the list sees it.
+     */
+    override suspend fun onPreFling(available: androidx.compose.ui.unit.Velocity): androidx.compose.ui.unit.Velocity {
+        if (pulledSheet && available.y >= closeSpeed) {
+            pulledSheet = false
+            close()
+            return available
+        }
+        return androidx.compose.ui.unit.Velocity.Zero
+    }
 
     override fun onPostScroll(
         consumed: androidx.compose.ui.geometry.Offset,
@@ -1161,7 +1183,14 @@ fun KeryxSheet(
     LaunchedEffect(Unit) {
         if (reduced) arrival.snapTo(1f) else arrival.animateTo(1f, KeryxMotion.settle)
     }
-    val tamer = remember { SheetFlingTamer() }
+    val closeSpeed = with(androidx.compose.ui.platform.LocalDensity.current) { 200.dp.toPx() }
+    val currentDismiss by androidx.compose.runtime.rememberUpdatedState(onDismiss)
+    val tamer = remember(sheetState, closeSpeed) {
+        SheetFlingTamer(closeSpeed) {
+            sheetState.hide()
+            currentDismiss()
+        }
+    }
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
