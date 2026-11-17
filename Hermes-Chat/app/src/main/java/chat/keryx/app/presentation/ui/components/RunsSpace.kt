@@ -83,6 +83,7 @@ import chat.keryx.core.model.CronRow
 import chat.keryx.core.model.CronSection
 import chat.keryx.core.model.CronTick
 import chat.keryx.core.model.CronTriage
+import chat.keryx.core.model.CronTab
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
@@ -174,39 +175,26 @@ fun RunsSpace(
     )
 
     // --- The viewer's controls ---------------------------------------------------------------
-    // Density is a standing preference (how THIS person likes to scan), so it outlives the
-    // screen: its own tiny prefs file, like Senses keeps — a view knob, nothing the account or
-    // the gateway ledger should carry. Unset = decided by the data: past a dozen jobs the list
-    // is the better first impression; below it the cards' headlines earn their height.
-    val context = LocalContext.current
-    val viewPrefs = remember(context) {
-        context.applicationContext.getSharedPreferences(RUNS_VIEW_PREFS, Context.MODE_PRIVATE)
-    }
-    var densityPref by remember(viewPrefs) { mutableStateOf(viewPrefs.getString(KEY_DENSITY, null)) }
-    // Search and filter are the visit's, not the viewer's: coming back to a filtered page you
-    // don't remember filtering is how a failing job hides for a week.
+    // 11-16 revamp: three tabs split on the switch — Active, Paused, Failing — instead of the
+    // old Needs attention / Recent / Quiet shelves, which sorted by WHEN a job last ran and hid
+    // every paused job in a folded "Quiet" beside healthy weekly ones. The tab and the search are
+    // the visit's: coming back to a page you don't remember narrowing is how a broken job hides.
+    var tabName by rememberSaveable("runs-tab") { mutableStateOf(CronTab.ACTIVE.name) }
+    val tab = CronTab.entries.firstOrNull { it.name == tabName } ?: CronTab.ACTIVE
+    var searchOpen by rememberSaveable("runs-search-open") { mutableStateOf(false) }
     var query by rememberSaveable("runs-query") { mutableStateOf("") }
-    var filterName by rememberSaveable("runs-filter") { mutableStateOf(CronFilter.ALL.name) }
-    val filter = CronFilter.entries.firstOrNull { it.name == filterName } ?: CronFilter.ALL
-    var railOpen by rememberSaveable("runs-rail-open") { mutableStateOf(false) }
-    var attentionOpen by rememberSaveable("runs-sec-attention") { mutableStateOf(true) }
-    var recentOpen by rememberSaveable("runs-sec-recent") { mutableStateOf(true) }
-    var quietOpen by rememberSaveable("runs-sec-quiet") { mutableStateOf(false) }
-    var scriptsOpen by rememberSaveable("runs-sec-scripts") { mutableStateOf(false) }
 
     // Triage once per board (a poll or a read-mark makes a new board); the clock is taken with
-    // it, so "Recent" moves when the data does and never mid-scroll.
+    // it, so rows move when the data does and never mid-scroll.
     val rows = remember(board) {
         board?.let { b ->
             CronTriage.rows(b.cards, factsOf(b.jobsByName), b.unread, System.currentTimeMillis())
         }.orEmpty()
     }
     val nowMs = remember(board) { System.currentTimeMillis() }
-    val compact = densityPref?.let { it == DENSITY_LIST } ?: (rows.size > COMPACT_AUTO_AT)
 
     // Headlines for search, job name → newest report title. Filled by ONE sequential walk,
-    // only while a query is typed — never a fetch per row. The delegate caches digests, so in
-    // Cards mode (which already fetched every newest headline) the walk is free.
+    // only while a query is typed — never a fetch per row. The delegate caches digests.
     val headlines = remember { mutableStateMapOf<String, String>() }
     val searching = query.isNotBlank()
     val latestIds = remember(board) { board?.cards?.map { it.latest?.id }.orEmpty() }
@@ -241,43 +229,30 @@ fun RunsSpace(
         return
     }
 
-    val counts = remember(rows) { CronTriage.counts(rows) }
-    val railFolded = board != null && CronTriage.foldRail(board.unread.total)
-    // Narrowing = looking for a job. The shelf and the rail answer other questions, so they
-    // step aside; and Quiet opens, since a hit you can't see is not a hit.
-    val narrowing = filter != CronFilter.ALL || searching
+    val counts = remember(rows) { CronTriage.tabCounts(rows) }
 
     KeryxSpace(
         title = stringResource(R.string.work_runs),
         hint = chat.keryx.app.presentation.tour.KeryxHints.RUNS,
         onClose = onClose,
         standalone = false,
-        liveSlot = {
-            // The page's answer before its first row: how many, how many broken.
-            if (rows.isNotEmpty()) {
-                val failing = counts[CronFilter.FAILING] ?: 0
-                Text(
-                    buildString {
-                        // Short enough to survive beside "Mark N read": the chips carry the rest.
-                        append(pluralStringResource(R.plurals.work_runs_jobs, rows.size, rows.size))
-                        if (failing > 0) append(" · ").append(stringResource(R.string.work_runs_failing, failing))
-                    },
-                    fontSize = KeryxType.micro, fontFamily = FontFamily.Monospace,
-                    color = if (failing > 0) KeryxStatus.bad else MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1, overflow = TextOverflow.Ellipsis,
+        actions = {
+            IconButton(onClick = {
+                searchOpen = !searchOpen
+                if (!searchOpen) query = ""
+            }) {
+                Icon(
+                    if (searchOpen) KeryxGlyphs.Close else KeryxGlyphs.Search,
+                    contentDescription = stringResource(if (searchOpen) R.string.work_clear_search else R.string.chat_archive_tab_search),
                 )
             }
-        },
-        actions = {
             IconButton(onClick = { openEditor(null) }) {
                 Icon(KeryxGlyphs.Plus, contentDescription = stringResource(R.string.work_job_new), tint = MaterialTheme.colorScheme.primary)
             }
             // Only where there is something to clear: a permanent "mark all read" on a quiet
             // screen is a button that does nothing, which teaches people not to press buttons.
-            // Folded, the rail's own summary line carries it — one button, not two (unless
-            // a filter has hidden that line).
             val unread = board?.unread
-            if (unread != null && unread.any && (!railFolded || narrowing)) {
+            if (unread != null && unread.any) {
                 TextButton(onClick = { viewModel.hub.cronMarkAllSeen() }) {
                     Text(stringResource(R.string.work_runs_mark_n_read, unread.total), fontSize = KeryxType.caption)
                 }
@@ -295,124 +270,37 @@ fun RunsSpace(
                 onAction = { openEditor(null) },
             )
             else -> {
-                // Outside the list, so it never scrolls away: with two hundred rows, the way
-                // to narrow them has to be where your thumb already is.
-                RunsControls(
-                    query = query,
-                    onQuery = { query = it },
-                    filter = filter,
-                    counts = counts,
-                    offered = CronTriage.offeredFilters(counts, filter),
-                    onFilter = { filterName = it.name },
-                    compact = compact,
-                    onCompact = { list ->
-                        val v = if (list) DENSITY_LIST else DENSITY_CARDS
-                        densityPref = v
-                        viewPrefs.edit().putString(KEY_DENSITY, v).apply()
-                    },
-                )
-                val visible = CronTriage.visible(rows, filter, query, headlines)
+                RunsTabs(tab = tab, counts = counts, onTab = { tabName = it.name })
+                if (searchOpen) RunsSearchField(query = query, onQuery = { query = it })
+                val visible = CronTriage.tabRows(rows, tab, query, headlines)
                 val unreadIds = board.unread.ids
                 LazyColumn(
                     modifier = Modifier.weight(1f),
                     contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
-                    // Makeover: a section's rows sit flush in one grouped card, so the gaps are
-                    // each item's own (a card or a shelf keeps its 10dp under it).
-                    verticalArrangement = Arrangement.spacedBy(0.dp),
                 ) {
-                    // What you chose to keep, above what merely arrived: a pin is a decision the
-                    // user already made, and the screen should honour it before asking for another.
-                    if (!narrowing && board.pinned.isNotEmpty()) {
-                        item(key = "pinned-shelf") {
-                            Box(Modifier.padding(bottom = ITEM_GAP)) { PinnedShelf(board = board, viewModel = viewModel, verbs = verbs) }
-                        }
-                    }
-                    // What came in while you weren't looking, before anything else on the screen.
-                    // The jobs answer "what does this gateway do"; this answers "what do I have
-                    // to read", which is a different question and the one you arrive with.
-                    if (!narrowing && board.unread.any) {
-                        if (railFolded) {
-                            item(key = "new-summary") {
-                                Box(Modifier.padding(bottom = ITEM_GAP)) {
-                                    RailSummary(
-                                        board = board,
-                                        open = railOpen,
-                                        onToggle = { railOpen = !railOpen },
-                                        onMarkAll = { viewModel.hub.cronMarkAllSeen() },
-                                    )
-                                }
-                            }
-                        }
-                        if (!railFolded || railOpen) {
-                            item(key = "new-rail") {
-                                Box(Modifier.padding(bottom = ITEM_GAP)) { NewArrivals(board = board, viewModel = viewModel, verbs = verbs) }
-                            }
-                        }
-                    }
                     if (visible.isEmpty()) {
                         item(key = "runs-none") {
                             Text(
                                 if (searching) stringResource(R.string.work_runs_no_match, query.trim())
-                                else stringResource(R.string.work_runs_no_filtered, filterLabel(filter)),
+                                else stringResource(R.string.work_runs_no_filtered, tabLabel(tab)),
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 fontSize = KeryxType.body,
                                 modifier = Modifier.padding(horizontal = 4.dp, vertical = 16.dp),
                             )
                         }
                     }
-                    for (block in CronTriage.sections(visible)) {
-                        val section = block.section
-                        val open = narrowing || when (section) {
-                            CronSection.ATTENTION -> attentionOpen
-                            CronSection.RECENT -> recentOpen
-                            CronSection.SCRIPTS -> scriptsOpen
-                            CronSection.QUIET -> quietOpen
-                        }
-                        item(key = "sec-${section.name}") {
-                            SectionHead(
-                                section = section,
-                                count = block.rows.size,
-                                open = open,
-                                onToggle = if (narrowing) null else ({
-                                    when (section) {
-                                        CronSection.ATTENTION -> attentionOpen = !attentionOpen
-                                        CronSection.RECENT -> recentOpen = !recentOpen
-                                        CronSection.SCRIPTS -> scriptsOpen = !scriptsOpen
-                                        CronSection.QUIET -> quietOpen = !quietOpen
-                                    }
-                                    Unit
-                                }),
-                            )
-                        }
-                        if (open) {
-                            itemsIndexed(block.rows, key = { _, it -> "job-${it.name}" }) { i, row ->
-                                // A script has no reports to headline, so a card would be a
-                                // tall box saying "no runs yet": scripts are always rows.
-                                if (compact || section == CronSection.SCRIPTS) {
-                                    // Rows of one section are one grouped card (makeover).
-                                    CompactRunRow(
-                                        row = row,
-                                        unreadIds = unreadIds,
-                                        nowMs = nowMs,
-                                        viewModel = viewModel,
-                                        verbs = verbs,
-                                        first = i == 0,
-                                        last = i == block.rows.lastIndex,
-                                    )
-                                } else {
-                                    Box(Modifier.padding(bottom = ITEM_GAP)) {
-                                        RunCard(
-                                            card = row.card,
-                                            job = board.jobsByName[row.name],
-                                            unreadCount = row.unread,
-                                            isNew = { board.unread.isNew(it) },
-                                            viewModel = viewModel,
-                                            verbs = verbs,
-                                        )
-                                    }
-                                }
-                            }
-                        }
+                    // One grouped card: the rows sit flush, the ends round.
+                    itemsIndexed(visible, key = { _, it -> "job-${it.name}" }) { i, row ->
+                        CompactRunRow(
+                            row = row,
+                            job = board.jobsByName[row.name],
+                            unreadIds = unreadIds,
+                            nowMs = nowMs,
+                            viewModel = viewModel,
+                            verbs = verbs,
+                            first = i == 0,
+                            last = i == visible.lastIndex,
+                        )
                     }
                 }
             }
@@ -420,6 +308,81 @@ fun RunsSpace(
     }
     if (editorOpen) {
         JobEditorSheet(viewModel = viewModel, job = editorJob, onDismiss = { editorOpen = false })
+    }
+}
+
+@Composable
+private fun tabLabel(t: CronTab): String = stringResource(
+    when (t) {
+        CronTab.ACTIVE -> R.string.work_runs_tab_active
+        CronTab.PAUSED -> R.string.work_runs_filter_paused
+        CronTab.FAILING -> R.string.work_runs_filter_failing
+    },
+)
+
+/**
+ * Active · Paused · Failing — a segmented bar with a count on each. Failing's count turns red
+ * when it's above zero, so a broken job is visible from whichever tab you're on.
+ */
+@Composable
+private fun RunsTabs(tab: CronTab, counts: Map<CronTab, Int>, onTab: (CronTab) -> Unit) {
+    val lit = MaterialTheme.colorScheme.primary
+    val quiet = MaterialTheme.colorScheme.onSurfaceVariant
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(start = 16.dp, end = 16.dp, top = 8.dp)
+            .clip(RoundedCornerShape(KeryxRadius.sheet))
+            .background(groupGround())
+            .padding(4.dp),
+    ) {
+        CronTab.entries.forEach { t ->
+            val on = t == tab
+            val n = counts[t] ?: 0
+            val alarm = t == CronTab.FAILING && n > 0
+            Row(
+                horizontalArrangement = Arrangement.Center,
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier
+                    .weight(1f)
+                    .heightIn(min = 44.dp)
+                    .clip(RoundedCornerShape(KeryxRadius.field))
+                    .background(if (on) MaterialTheme.colorScheme.surfaceVariant else Color.Transparent)
+                    .keryxPressable(onClick = { onTab(t) })
+                    .semantics { contentDescription = "${'$'}n" }
+                    .padding(horizontal = 6.dp),
+            ) {
+                Text(
+                    tabLabel(t),
+                    fontSize = KeryxType.body, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                    fontWeight = if (on) FontWeight.SemiBold else FontWeight.Medium,
+                    color = if (on) MaterialTheme.colorScheme.onSurface else quiet,
+                    modifier = Modifier.weight(1f, fill = false),
+                )
+                Spacer(Modifier.width(6.dp))
+                Text(
+                    "${'$'}n",
+                    fontSize = KeryxType.micro, fontWeight = FontWeight.SemiBold, fontFamily = FontFamily.Monospace,
+                    maxLines = 1,
+                    color = when {
+                        alarm -> Color.White
+                        on -> keryxAccentInk()
+                        else -> quiet
+                    },
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(KeryxRadius.chip))
+                        .background(
+                            when {
+                                alarm -> KeryxStatus.bad
+                                on -> lit.copy(alpha = 0.16f)
+                                else -> Color.Transparent
+                            },
+                        )
+                        .padding(horizontal = 6.dp, vertical = 1.dp),
+                )
+            }
+        }
     }
 }
 
@@ -1419,21 +1382,9 @@ private fun FailureLine(error: String, maxLines: Int) {
     }
 }
 
-/**
- * The control strip: search, then the filter chips and the density switch on one line. Sits
- * above the list, not in it — narrowing is the thing you do FROM the bottom of a long page.
- */
+/** The search line, opened from the header's magnifier. Sits above the list, not in it. */
 @Composable
-private fun RunsControls(
-    query: String,
-    onQuery: (String) -> Unit,
-    filter: CronFilter,
-    counts: Map<CronFilter, Int>,
-    offered: List<CronFilter>,
-    onFilter: (CronFilter) -> Unit,
-    compact: Boolean,
-    onCompact: (Boolean) -> Unit,
-) {
+private fun RunsSearchField(query: String, onQuery: (String) -> Unit) {
     val onSurface = MaterialTheme.colorScheme.onSurface
     val quiet = MaterialTheme.colorScheme.onSurfaceVariant
     val focus = LocalFocusManager.current
@@ -1488,23 +1439,6 @@ private fun RunsControls(
                         Icon(KeryxGlyphs.Close, contentDescription = stringResource(R.string.work_clear_search), modifier = Modifier.size(14.dp))
                     }
                 }
-            }
-            Spacer(Modifier.width(8.dp))
-            DensitySwitch(compact = compact, onCompact = onCompact)
-        }
-        Spacer(Modifier.height(8.dp))
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-        ) {
-            offered.forEach { f ->
-                FilterPill(
-                    filter = f,
-                    count = counts[f] ?: 0,
-                    selected = f == filter,
-                    onClick = { onFilter(if (f == filter) CronFilter.ALL else f) },
-                )
             }
         }
     }
@@ -1678,6 +1612,8 @@ private fun RailSummary(
 @Composable
 private fun CompactRunRow(
     row: CronRow,
+    /** The live job behind the row; null when only runs of a deleted job remain (no switch). */
+    job: HubJob?,
     unreadIds: Set<String>,
     nowMs: Long,
     viewModel: ChatViewModel,
@@ -1792,8 +1728,6 @@ private fun CompactRunRow(
                             modifier = Modifier.padding(top = 1.dp),
                         )
                     }
-                    Spacer(Modifier.width(8.dp))
-                    OutcomeStrip(ticks)
                     if (row.unread > 0) {
                         Spacer(Modifier.width(6.dp))
                         Text(
@@ -1806,11 +1740,30 @@ private fun CompactRunRow(
                                 .padding(horizontal = 5.dp, vertical = 1.dp),
                         )
                     }
-                    Spacer(Modifier.width(6.dp))
-                    Text(if (open) "▾" else "▸", color = quiet.copy(alpha = 0.6f), fontSize = KeryxType.micro)
+                    // The pause switch, on the row (11-16): pausing a job was three taps into a
+                    // long-press menu. A one-shot that has done its one thing has nothing to
+                    // resume, and runs of a deleted job have no job to switch.
+                    val done = facts?.state.equals("completed", ignoreCase = true)
+                    if (job != null && !done) {
+                        val isOn = row.health != CronHealth.PAUSED
+                        // Shown flipped at once; the next poll brings the gateway's word.
+                        var pending by remember(isOn) { mutableStateOf<Boolean?>(null) }
+                        val label = stringResource(if (pending ?: isOn) R.string.work_move_pause else R.string.work_runs_resume) + " " + card.name
+                        Spacer(Modifier.width(8.dp))
+                        androidx.compose.material3.Switch(
+                            checked = pending ?: isOn,
+                            onCheckedChange = { want ->
+                                haptics.press()
+                                pending = want
+                                viewModel.hub.jobAction(job.id, if (want) "resume" else "pause")
+                            },
+                            modifier = Modifier.semantics { contentDescription = label },
+                        )
+                    }
                 }
                 if (open) {
                     Column(Modifier.padding(start = 12.dp, end = 10.dp, bottom = 8.dp)) {
+                        if (ticks.isNotEmpty()) OutcomeStrip(ticks)
                         if (failed) {
                             facts?.lastError?.takeIf { it.isNotBlank() }?.let { FailureLine(it, maxLines = 4) }
                             FailureActions(card, viewModel.hub.cron.collectAsState().value.data?.jobsByName?.get(card.name), viewModel, verbs, onDetails = { jobMenu = true })

@@ -246,6 +246,7 @@
     <string name="work_runs_filter_failing">ব্যর্থ হচ্ছে</string>
     <string name="work_runs_filter_paused">বিরতিতে</string>
     <string name="work_runs_filter_never_run">কখনও চলেনি</string>
+    <string name="work_runs_tab_active">সক্রিয়</string>
     <string name="work_runs_section_attention">মনোযোগ দরকার</string>
     <string name="work_runs_section_recent">সাম্প্রতিক</string>
     <string name="work_runs_section_scripts">ব্যাকগ্রাউন্ড স্ক্রিপ্ট</string>

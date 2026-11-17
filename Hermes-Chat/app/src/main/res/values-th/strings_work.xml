@@ -247,6 +247,7 @@
     <string name="work_runs_filter_failing">ล้มเหลว</string>
     <string name="work_runs_filter_paused">หยุดชั่วคราว</string>
     <string name="work_runs_filter_never_run">ไม่เคยรัน</string>
+    <string name="work_runs_tab_active">ใช้งานอยู่</string>
     <string name="work_runs_section_attention">ต้องดูแล</string>
     <string name="work_runs_section_recent">ล่าสุด</string>
     <string name="work_runs_section_scripts">สคริปต์เบื้องหลัง</string>

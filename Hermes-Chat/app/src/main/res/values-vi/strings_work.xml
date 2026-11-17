@@ -247,6 +247,7 @@
     <string name="work_runs_filter_failing">Đang lỗi</string>
     <string name="work_runs_filter_paused">Tạm dừng</string>
     <string name="work_runs_filter_never_run">Chưa chạy</string>
+    <string name="work_runs_tab_active">Đang bật</string>
     <string name="work_runs_section_attention">Cần chú ý</string>
     <string name="work_runs_section_recent">Gần đây</string>
     <string name="work_runs_section_scripts">Script chạy nền</string>

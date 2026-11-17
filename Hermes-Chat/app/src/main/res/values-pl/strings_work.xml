@@ -271,6 +271,7 @@
     <string name="work_runs_filter_failing">Błędne</string>
     <string name="work_runs_filter_paused">Wstrzymane</string>
     <string name="work_runs_filter_never_run">Nieuruchomione</string>
+    <string name="work_runs_tab_active">Aktywne</string>
     <string name="work_runs_section_attention">Wymaga uwagi</string>
     <string name="work_runs_section_recent">Ostatnie</string>
     <string name="work_runs_section_scripts">Skrypty w tle</string>

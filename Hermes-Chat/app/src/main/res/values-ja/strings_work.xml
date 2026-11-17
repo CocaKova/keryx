@@ -247,6 +247,7 @@
     <string name="work_runs_filter_failing">失敗中</string>
     <string name="work_runs_filter_paused">一時停止中</string>
     <string name="work_runs_filter_never_run">未実行</string>
+    <string name="work_runs_tab_active">有効</string>
     <string name="work_runs_section_attention">要確認</string>
     <string name="work_runs_section_recent">最近</string>
     <string name="work_runs_section_scripts">バックグラウンドスクリプト</string>

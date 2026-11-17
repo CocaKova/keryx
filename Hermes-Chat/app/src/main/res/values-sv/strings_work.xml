@@ -255,6 +255,7 @@
     <string name="work_runs_filter_failing">Misslyckas</string>
     <string name="work_runs_filter_paused">Pausade</string>
     <string name="work_runs_filter_never_run">Aldrig körda</string>
+    <string name="work_runs_tab_active">Aktiva</string>
     <string name="work_runs_section_attention">Behöver uppmärksamhet</string>
     <string name="work_runs_section_recent">Senaste</string>
     <string name="work_runs_section_scripts">Bakgrundsskript</string>

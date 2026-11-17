@@ -271,6 +271,7 @@
     <string name="work_runs_filter_failing">Selhávající</string>
     <string name="work_runs_filter_paused">Pozastavené</string>
     <string name="work_runs_filter_never_run">Nespuštěné</string>
+    <string name="work_runs_tab_active">Aktivní</string>
     <string name="work_runs_section_attention">Vyžaduje pozornost</string>
     <string name="work_runs_section_recent">Nedávné</string>
     <string name="work_runs_section_scripts">Skripty na pozadí</string>

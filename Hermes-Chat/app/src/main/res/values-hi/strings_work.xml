@@ -246,6 +246,7 @@
     <string name="work_runs_filter_failing">विफल हो रहे</string>
     <string name="work_runs_filter_paused">रुके हुए</string>
     <string name="work_runs_filter_never_run">कभी नहीं चले</string>
+    <string name="work_runs_tab_active">सक्रिय</string>
     <string name="work_runs_section_attention">ध्यान चाहिए</string>
     <string name="work_runs_section_recent">हाल के</string>
     <string name="work_runs_section_scripts">बैकग्राउंड स्क्रिप्ट</string>

@@ -246,6 +246,7 @@
     <string name="work_runs_filter_failing">Mislukt</string>
     <string name="work_runs_filter_paused">Gepauzeerd</string>
     <string name="work_runs_filter_never_run">Nooit uitgevoerd</string>
+    <string name="work_runs_tab_active">Actief</string>
     <string name="work_runs_section_attention">Aandacht nodig</string>
     <string name="work_runs_section_recent">Recent</string>
     <string name="work_runs_section_scripts">Achtergrondscripts</string>

@@ -263,6 +263,7 @@
     <string name="work_runs_filter_failing">Cu erori</string>
     <string name="work_runs_filter_paused">În pauză</string>
     <string name="work_runs_filter_never_run">Nerulate</string>
+    <string name="work_runs_tab_active">Active</string>
     <string name="work_runs_section_attention">Necesită atenție</string>
     <string name="work_runs_section_recent">Recente</string>
     <string name="work_runs_section_scripts">Scripturi în fundal</string>

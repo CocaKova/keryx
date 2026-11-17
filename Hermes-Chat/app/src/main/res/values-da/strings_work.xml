@@ -255,6 +255,7 @@
     <string name="work_runs_filter_failing">Fejler</string>
     <string name="work_runs_filter_paused">På pause</string>
     <string name="work_runs_filter_never_run">Aldrig kørt</string>
+    <string name="work_runs_tab_active">Aktive</string>
     <string name="work_runs_section_attention">Kræver opmærksomhed</string>
     <string name="work_runs_section_recent">Seneste</string>
     <string name="work_runs_section_scripts">Baggrundsscripts</string>

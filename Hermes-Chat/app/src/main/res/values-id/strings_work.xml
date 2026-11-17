@@ -247,6 +247,7 @@
     <string name="work_runs_filter_failing">Gagal</string>
     <string name="work_runs_filter_paused">Dijeda</string>
     <string name="work_runs_filter_never_run">Belum pernah</string>
+    <string name="work_runs_tab_active">Aktif</string>
     <string name="work_runs_section_attention">Perlu perhatian</string>
     <string name="work_runs_section_recent">Terbaru</string>
     <string name="work_runs_section_scripts">Skrip latar belakang</string>

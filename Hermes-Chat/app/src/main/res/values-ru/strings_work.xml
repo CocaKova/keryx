@@ -262,6 +262,7 @@
     <string name="work_runs_filter_failing">С ошибками</string>
     <string name="work_runs_filter_paused">На паузе</string>
     <string name="work_runs_filter_never_run">Не запускались</string>
+    <string name="work_runs_tab_active">Активные</string>
     <string name="work_runs_section_attention">Требуют внимания</string>
     <string name="work_runs_section_recent">Недавние</string>
     <string name="work_runs_section_scripts">Фоновые скрипты</string>

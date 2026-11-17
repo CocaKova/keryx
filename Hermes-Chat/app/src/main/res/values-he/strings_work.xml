@@ -263,6 +263,7 @@
     <string name="work_runs_filter_failing">נכשלות</string>
     <string name="work_runs_filter_paused">מושהות</string>
     <string name="work_runs_filter_never_run">לא רצו אף פעם</string>
+    <string name="work_runs_tab_active">פעילות</string>
     <string name="work_runs_section_attention">דורשות תשומת לב</string>
     <string name="work_runs_section_recent">אחרונות</string>
     <string name="work_runs_section_scripts">סקריפטים ברקע</string>

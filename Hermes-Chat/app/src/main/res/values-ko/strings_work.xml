@@ -247,6 +247,7 @@
     <string name="work_runs_filter_failing">실패 중</string>
     <string name="work_runs_filter_paused">일시 중지됨</string>
     <string name="work_runs_filter_never_run">실행된 적 없음</string>
+    <string name="work_runs_tab_active">활성</string>
     <string name="work_runs_section_attention">확인 필요</string>
     <string name="work_runs_section_recent">최근</string>
     <string name="work_runs_section_scripts">백그라운드 스크립트</string>

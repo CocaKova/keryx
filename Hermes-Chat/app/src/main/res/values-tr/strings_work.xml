@@ -255,6 +255,7 @@
     <string name="work_runs_filter_failing">Başarısız</string>
     <string name="work_runs_filter_paused">Duraklatılmış</string>
     <string name="work_runs_filter_never_run">Hiç çalışmamış</string>
+    <string name="work_runs_tab_active">Etkin</string>
     <string name="work_runs_section_attention">İlgi bekliyor</string>
     <string name="work_runs_section_recent">Son</string>
     <string name="work_runs_section_scripts">Arka plan betikleri</string>

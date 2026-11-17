@@ -255,6 +255,7 @@
     <string name="work_runs_filter_failing">Feiler</string>
     <string name="work_runs_filter_paused">På pause</string>
     <string name="work_runs_filter_never_run">Aldri kjørt</string>
+    <string name="work_runs_tab_active">Aktive</string>
     <string name="work_runs_section_attention">Trenger oppmerksomhet</string>
     <string name="work_runs_section_recent">Nylige</string>
     <string name="work_runs_section_scripts">Bakgrunnsskript</string>

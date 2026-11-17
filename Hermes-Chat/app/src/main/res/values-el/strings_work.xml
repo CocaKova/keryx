@@ -255,6 +255,7 @@
     <string name="work_runs_filter_failing">Με αποτυχίες</string>
     <string name="work_runs_filter_paused">Σε παύση</string>
     <string name="work_runs_filter_never_run">Χωρίς εκτέλεση</string>
+    <string name="work_runs_tab_active">Ενεργές</string>
     <string name="work_runs_section_attention">Θέλουν προσοχή</string>
     <string name="work_runs_section_recent">Πρόσφατες</string>
     <string name="work_runs_section_scripts">Scripts παρασκηνίου</string>

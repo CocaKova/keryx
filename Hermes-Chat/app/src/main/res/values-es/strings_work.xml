@@ -300,6 +300,7 @@
     <string name="work_runs_filter_failing">Con fallos</string>
     <string name="work_runs_filter_paused">En pausa</string>
     <string name="work_runs_filter_never_run">Sin ejecutar</string>
+    <string name="work_runs_tab_active">Activos</string>
     <!-- Section headers. -->
     <string name="work_runs_section_attention">Requiere atención</string>
     <string name="work_runs_section_recent">Recientes</string>

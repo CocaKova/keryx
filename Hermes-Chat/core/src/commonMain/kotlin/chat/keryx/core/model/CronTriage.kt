@@ -84,6 +84,14 @@ enum class CronFilter(val label: String) {
     NEVER_RUN("Never run"),
 }
 
+/**
+ * The Runs page's three tabs (11-16 revamp). The shelves above answered "when did it last run";
+ * the question people arrive with is "what's on, what's paused, what's broken" — so the page
+ * splits on the switch first. A failing job is in BOTH Active and Failing: it's still on, and
+ * hiding it from the list of what runs would make Active lie.
+ */
+enum class CronTab { ACTIVE, PAUSED, FAILING }
+
 /** One run in a row's outcome strip. [runId] is null for a failure that left no transcript. */
 data class CronTick(val failed: Boolean, val unread: Boolean, val runId: String?)
 
@@ -241,6 +249,43 @@ object CronTriage {
      *  one stays even at zero, so the chip you're standing on never vanishes under you. */
     fun offeredFilters(counts: Map<CronFilter, Int>, active: CronFilter): List<CronFilter> =
         CronFilter.entries.filter { it == CronFilter.ALL || it == active || (counts[it] ?: 0) > 0 }
+
+    fun inTab(row: CronRow, tab: CronTab): Boolean = when (tab) {
+        CronTab.ACTIVE -> row.health != CronHealth.PAUSED
+        CronTab.PAUSED -> row.health == CronHealth.PAUSED
+        CronTab.FAILING -> row.health == CronHealth.FAILED
+    }
+
+    fun tabCounts(rows: List<CronRow>): Map<CronTab, Int> =
+        CronTab.entries.associateWith { t -> rows.count { inTab(it, t) } }
+
+    /**
+     * One tab's rows, searched. Active reads like a schedule: broken first (it's what needs you),
+     * then running, then whatever fires soonest; a job with no next fire sinks below the timed
+     * ones. Paused and Failing read like history: newest activity first.
+     */
+    fun tabRows(
+        rows: List<CronRow>,
+        tab: CronTab,
+        query: String = "",
+        headlines: Map<String, String> = emptyMap(),
+    ): List<CronRow> {
+        val hits = rows.filter { inTab(it, tab) && matchesQuery(it, query, headlines[it.name]) }
+        val order = when (tab) {
+            CronTab.ACTIVE -> compareBy<CronRow> { activeRank(it.health) }
+                .thenBy { it.facts?.nextRunAtMs ?: Long.MAX_VALUE }
+                .thenBy { it.name.lowercase() }
+            CronTab.PAUSED, CronTab.FAILING -> compareByDescending<CronRow> { it.lastActivity }
+                .thenBy { it.name.lowercase() }
+        }
+        return hits.sortedWith(order)
+    }
+
+    private fun activeRank(h: CronHealth): Int = when (h) {
+        CronHealth.FAILED -> 0
+        CronHealth.RUNNING -> 1
+        else -> 2
+    }
 
     /** Rows cut into shelves, in [CronSection] order, empty shelves dropped. */
     fun sections(rows: List<CronRow>): List<CronSectionBlock> =

@@ -255,6 +255,7 @@
     <string name="work_runs_filter_failing">Hibás</string>
     <string name="work_runs_filter_paused">Szüneteltetett</string>
     <string name="work_runs_filter_never_run">Sosem futott</string>
+    <string name="work_runs_tab_active">Aktív</string>
     <string name="work_runs_section_attention">Figyelmet igényel</string>
     <string name="work_runs_section_recent">Legutóbbiak</string>
     <string name="work_runs_section_scripts">Háttérszkriptek</string>

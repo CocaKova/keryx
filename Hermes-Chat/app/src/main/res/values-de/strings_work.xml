@@ -255,6 +255,7 @@
     <string name="work_runs_filter_failing">Mit Fehlern</string>
     <string name="work_runs_filter_paused">Pausiert</string>
     <string name="work_runs_filter_never_run">Nie gelaufen</string>
+    <string name="work_runs_tab_active">Aktiv</string>
     <string name="work_runs_section_attention">Braucht Aufmerksamkeit</string>
     <string name="work_runs_section_recent">Zuletzt</string>
     <string name="work_runs_section_scripts">Hintergrundskripte</string>

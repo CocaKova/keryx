@@ -254,6 +254,7 @@
     <string name="work_runs_filter_failing">En échec</string>
     <string name="work_runs_filter_paused">En pause</string>
     <string name="work_runs_filter_never_run">Jamais exécutées</string>
+    <string name="work_runs_tab_active">Actifs</string>
     <string name="work_runs_section_attention">À traiter</string>
     <string name="work_runs_section_recent">Récentes</string>
     <string name="work_runs_section_scripts">Scripts en arrière-plan</string>

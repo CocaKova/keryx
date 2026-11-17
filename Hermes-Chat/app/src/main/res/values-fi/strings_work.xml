@@ -255,6 +255,7 @@
     <string name="work_runs_filter_failing">Epäonnistuvat</string>
     <string name="work_runs_filter_paused">Tauolla</string>
     <string name="work_runs_filter_never_run">Ei ajettu</string>
+    <string name="work_runs_tab_active">Aktiiviset</string>
     <string name="work_runs_section_attention">Vaatii huomiota</string>
     <string name="work_runs_section_recent">Viimeaikaiset</string>
     <string name="work_runs_section_scripts">Taustaskriptit</string>

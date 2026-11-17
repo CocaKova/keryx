@@ -287,6 +287,7 @@
     <string name="work_runs_filter_failing">تفشل</string>
     <string name="work_runs_filter_paused">متوقفة مؤقتًا</string>
     <string name="work_runs_filter_never_run">لم تُشغَّل قط</string>
+    <string name="work_runs_tab_active">نشطة</string>
     <string name="work_runs_section_attention">تحتاج إلى انتباه</string>
     <string name="work_runs_section_recent">الأخيرة</string>
     <string name="work_runs_section_scripts">نصوص برمجية في الخلفية</string>
