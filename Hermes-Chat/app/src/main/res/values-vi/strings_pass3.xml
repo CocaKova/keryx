@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A3 mission card: the ask, your move, the receipt (3.1). -->
+<resources>
+    <string name="p3_card_handed">Những gì nó giao cho bạn</string>
+    <string name="p3_ask_label">Yêu cầu</string>
+    <string name="p3_asked_times">đã hỏi %1$d×</string>
+    <string name="p3_move_yours">Đến lượt bạn</string>
+    <string name="p3_move_optional">Bạn không cần làm gì</string>
+    <string name="p3_move_send">Gửi trả lời</string>
+    <string name="p3_move_or_close">Hoặc tự đóng</string>
+    <string name="p3_rc_sent">Đã gửi. Đã có trên thẻ.</string>
+    <string name="p3_rc_next_unblock">Bảng sẽ nhận trong vòng một phút, và %1$s bắt đầu với lời của bạn.</string>
+    <string name="p3_rc_next_changes">Trả lại %1$s kèm ghi chú của bạn.</string>
+    <string name="p3_rc_next_note">%1$s sẽ đọc ở bước tiếp theo.</string>
+    <string name="p3_rc_closed">Bạn đã đóng.</string>
+    <string name="p3_rc_archived">Bạn đã lưu trữ.</string>
+    <string name="p3_rc_next_closed">Không có gì quay lại %1$s, nên nó không thể hỏi lại.</string>
+    <string name="p3_rc_unlocks">Việc này mở khóa “%1$s”, thẻ sẽ bắt đầu tiếp theo.</string>
+    <string name="p3_rc_close_too">Đóng cả thẻ đó</string>
+    <string name="p3_rc_moved">Đã gửi lên bảng.</string>
+    <string name="p3_rc_next_board">Bộ điều phối sẽ nhận trong vòng một phút.</string>
+    <string name="p3_rc_again">Trả lời lại</string>
+    <string name="p3_ev_loop">Hỏi lại cùng một điều, nên bảng đã chuyển nó sang phân loại</string>
+    <string name="p3_ev_decomposed">Chia thành các thẻ nhỏ hơn</string>
+</resources>

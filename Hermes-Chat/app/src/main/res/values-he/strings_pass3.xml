@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A3 mission card: the ask, your move, the receipt (3.1). -->
+<resources>
+    <string name="p3_card_handed">מה שהוא מסר לך</string>
+    <string name="p3_ask_label">הבקשה</string>
+    <string name="p3_asked_times">נשאל %1$d×</string>
+    <string name="p3_move_yours">תורך</string>
+    <string name="p3_move_optional">לא נדרש ממך דבר</string>
+    <string name="p3_move_send">שלח תשובה</string>
+    <string name="p3_move_or_close">או סגור אותה בעצמך</string>
+    <string name="p3_rc_sent">נשלח. זה על הכרטיס.</string>
+    <string name="p3_rc_next_unblock">הלוח יאסוף אותה תוך דקה, ו־%1$s יתחיל עם המילים שלך.</string>
+    <string name="p3_rc_next_changes">חזרה אל %1$s עם ההערה שלך.</string>
+    <string name="p3_rc_next_note">%1$s יקרא את זה בצעד הבא.</string>
+    <string name="p3_rc_closed">נסגר על ידך.</string>
+    <string name="p3_rc_archived">הועבר לארכיון על ידך.</string>
+    <string name="p3_rc_next_closed">שום דבר לא חוזר אל %1$s, כך שלא יוכל לשאול שוב.</string>
+    <string name="p3_rc_unlocks">זה פותח את „%1$s”, שיתחיל אחר כך.</string>
+    <string name="p3_rc_close_too">סגור גם אותו</string>
+    <string name="p3_rc_moved">נשלח ללוח.</string>
+    <string name="p3_rc_next_board">המשגר יאסוף אותה תוך דקה.</string>
+    <string name="p3_rc_again">השב שוב</string>
+    <string name="p3_ev_loop">שאל שוב את אותו דבר, ולכן הלוח העביר אותו למיון</string>
+    <string name="p3_ev_decomposed">פוצל לכרטיסים קטנים יותר</string>
+</resources>

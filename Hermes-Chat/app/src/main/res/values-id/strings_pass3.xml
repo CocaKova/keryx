@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A3 mission card: the ask, your move, the receipt (3.1). -->
+<resources>
+    <string name="p3_card_handed">Yang diserahkannya padamu</string>
+    <string name="p3_ask_label">Permintaannya</string>
+    <string name="p3_asked_times">ditanya %1$d×</string>
+    <string name="p3_move_yours">Giliranmu</string>
+    <string name="p3_move_optional">Tidak ada yang perlu kamu lakukan</string>
+    <string name="p3_move_send">Kirim balasan</string>
+    <string name="p3_move_or_close">Atau tutup sendiri</string>
+    <string name="p3_rc_sent">Terkirim. Sudah ada di kartu.</string>
+    <string name="p3_rc_next_unblock">Papan mengambilnya dalam semenit, dan %1$s mulai dengan kata-katamu.</string>
+    <string name="p3_rc_next_changes">Kembali ke %1$s dengan catatanmu.</string>
+    <string name="p3_rc_next_note">%1$s membacanya di langkah berikutnya.</string>
+    <string name="p3_rc_closed">Ditutup olehmu.</string>
+    <string name="p3_rc_archived">Diarsipkan olehmu.</string>
+    <string name="p3_rc_next_closed">Tidak ada yang kembali ke %1$s, jadi ia tidak bisa bertanya lagi.</string>
+    <string name="p3_rc_unlocks">Ini membuka “%1$s”, yang mulai berikutnya.</string>
+    <string name="p3_rc_close_too">Tutup itu juga</string>
+    <string name="p3_rc_moved">Dikirim ke papan.</string>
+    <string name="p3_rc_next_board">Dispatcher mengambilnya dalam semenit.</string>
+    <string name="p3_rc_again">Balas lagi</string>
+    <string name="p3_ev_loop">Menanyakan hal yang sama lagi, jadi papan memindahkannya ke triase</string>
+    <string name="p3_ev_decomposed">Dipecah menjadi kartu yang lebih kecil</string>
+</resources>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A3 mission card: the ask, your move, the receipt (3.1). -->
+<resources>
+    <string name="p3_card_handed">Що він передав вам</string>
+    <string name="p3_ask_label">Запит</string>
+    <string name="p3_asked_times">питав %1$d×</string>
+    <string name="p3_move_yours">Ваш хід</string>
+    <string name="p3_move_optional">Від вас нічого не потрібно</string>
+    <string name="p3_move_send">Надіслати відповідь</string>
+    <string name="p3_move_or_close">Або закрийте самі</string>
+    <string name="p3_rc_sent">Надіслано. Це на картці.</string>
+    <string name="p3_rc_next_unblock">Дошка підхопить її протягом хвилини, і %1$s почне з ваших слів.</string>
+    <string name="p3_rc_next_changes">Повернуто %1$s з вашою нотаткою.</string>
+    <string name="p3_rc_next_note">%1$s прочитає це на наступному кроці.</string>
+    <string name="p3_rc_closed">Закрито вами.</string>
+    <string name="p3_rc_archived">Архівовано вами.</string>
+    <string name="p3_rc_next_closed">До %1$s нічого не повертається, тож він не зможе спитати знову.</string>
+    <string name="p3_rc_unlocks">Це розблоковує «%1$s», вона почнеться наступною.</string>
+    <string name="p3_rc_close_too">Закрити і її</string>
+    <string name="p3_rc_moved">Надіслано на дошку.</string>
+    <string name="p3_rc_next_board">Диспетчер підхопить її протягом хвилини.</string>
+    <string name="p3_rc_again">Відповісти знову</string>
+    <string name="p3_ev_loop">Знову спитав те саме, тож дошка перенесла її до сортування</string>
+    <string name="p3_ev_decomposed">Розділено на менші картки</string>
+</resources>

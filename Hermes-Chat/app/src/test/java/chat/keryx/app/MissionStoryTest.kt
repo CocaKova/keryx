@@ -153,5 +153,70 @@ class MissionStoryTest {
         }
     }
 
+    // --- A3: the card as its own record ---------------------------------------------------------
+
+    @Test
+    fun `the ask is the worker's own words, signed with its run`() {
+        val t = task("blocked", needsYou = true, blockKind = "needs_input", ask = "ready: paste the post")
+        val d = KanbanDetail(t, emptyList(), listOf(ev(1, "blocked", now - 60).copy(runId = 114)), listOf(run(114, now - 60, "blocked")))
+        val a = MissionStory.ask(t, d)!!
+        assertEquals("ready: paste the post", a.text)
+        assertEquals(114L, a.runId)
+        assertEquals("atlas", a.by)
+        assertEquals(now - 60, a.atS)
+        assertNull(MissionStory.ask(task("running", ask = "x"), null))
+        assertEquals(1, MissionStory.askedTimes(d))
+    }
+
+    @Test
+    fun `the thing is the worker's newest handoff comment, never a repeat of the ask`() {
+        val t = task("blocked", needsYou = true, blockKind = "needs_input", ask = "ready: paste it")
+        val post = "If you run it, this one matters. A long paste-ready post."
+        val d = KanbanDetail(t, listOf(
+            chat.keryx.app.data.remote.HermesStreamClient.KanbanComment("atlas", "old draft that is long enough", now - 900),
+            chat.keryx.app.data.remote.HermesStreamClient.KanbanComment("atlas", post, now - 120),
+            chat.keryx.app.data.remote.HermesStreamClient.KanbanComment("you", "a much longer note from the owner, not the worker", now - 60),
+        ), emptyList())
+        val a = MissionStory.ask(t, d)
+        val thing = MissionStory.thing(t, d, a, words = en)!!
+        assertEquals(post, thing.text)
+        assertEquals("What it handed you", thing.label)
+        // No handoff comment: the focus box would only repeat the ask, so there is none.
+        assertNull(MissionStory.thing(t, detail(t), MissionStory.ask(t, detail(t)), words = en))
+    }
+
+    @Test
+    fun `your own words are the default move and each maps to a real board verb`() {
+        assertEquals(MissionStory.ReplyVerb.UNBLOCK, MissionStory.replyVerb(task("blocked", needsYou = true)))
+        assertEquals(MissionStory.ReplyVerb.CHANGES, MissionStory.replyVerb(task("review", needsYou = true)))
+        assertEquals(MissionStory.ReplyVerb.NOTE, MissionStory.replyVerb(task("running")))
+        assertEquals(MissionStory.ReplyVerb.NOTE, MissionStory.replyVerb(task("blocked", blockKind = "dependency")))
+        assertEquals(MissionStory.ReplyVerb.NONE, MissionStory.replyVerb(task("done")))
+        assertEquals("comment + unblock", MissionStory.ReplyVerb.UNBLOCK.verb)
+        assertEquals(
+            listOf(MissionStory.Quick.DONE, MissionStory.Quick.ARCHIVE),
+            MissionStory.quickMoves(task("blocked", needsYou = true), null),
+        )
+        assertEquals(listOf(MissionStory.Quick.APPROVE, MissionStory.Quick.ARCHIVE), MissionStory.quickMoves(task("review", needsYou = true), null))
+        assertEquals("hermes kanban complete t_1", MissionStory.Quick.DONE.cli("t_1"))
+        assertEquals(emptyList<MissionStory.Quick>(), MissionStory.quickMoves(task("done"), null))
+    }
+
+    @Test
+    fun `the trail keeps the board's kind and run, and flags asks and the loop breaker`() {
+        val t = task("todo")
+        val d = detail(t, listOf(
+            ev(1, "blocked", now - 300).copy(runId = 107),
+            ev(2, "block_loop_detected", now - 290).copy(runId = 107),
+            ev(3, "decomposed", now - 200),
+        ))
+        val m = MissionStory.timeline(d, "Atlas", words = en)
+        assertEquals(listOf("blocked", "block_loop_detected", "decomposed"), m.map { it.kind })
+        assertEquals(MissionStory.Tone.ASK, m[0].tone)
+        assertEquals(107L, m[0].runId)
+        assertEquals(MissionStory.Tone.BAD, m[1].tone)
+        assertEquals("Split into smaller cards", m[2].text)
+    }
+
     private fun r(d: KanbanDetail) = d.runs.any { it.endedAt == null }
 }

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A3 mission card: the ask, your move, the receipt (3.1). -->
+<resources>
+    <string name="p3_card_handed">넘겨받은 것</string>
+    <string name="p3_ask_label">요청</string>
+    <string name="p3_asked_times">%1$d번 질문함</string>
+    <string name="p3_move_yours">당신 차례</string>
+    <string name="p3_move_optional">할 일이 없습니다</string>
+    <string name="p3_move_send">답장 보내기</string>
+    <string name="p3_move_or_close">또는 직접 닫기</string>
+    <string name="p3_rc_sent">보냈습니다. 카드에 기록됐습니다.</string>
+    <string name="p3_rc_next_unblock">보드가 1분 안에 가져가고 %1$s이(가) 당신의 말로 시작합니다.</string>
+    <string name="p3_rc_next_changes">메모와 함께 %1$s에게 돌려보냈습니다.</string>
+    <string name="p3_rc_next_note">%1$s이(가) 다음 단계에서 읽습니다.</string>
+    <string name="p3_rc_closed">직접 닫았습니다.</string>
+    <string name="p3_rc_archived">직접 보관했습니다.</string>
+    <string name="p3_rc_next_closed">%1$s에게 돌아가는 것이 없어 다시 묻지 않습니다.</string>
+    <string name="p3_rc_unlocks">이제 “%1$s”이(가) 열리고 다음에 시작됩니다.</string>
+    <string name="p3_rc_close_too">그것도 닫기</string>
+    <string name="p3_rc_moved">보드로 보냈습니다.</string>
+    <string name="p3_rc_next_board">디스패처가 1분 안에 가져갑니다.</string>
+    <string name="p3_rc_again">다시 답장</string>
+    <string name="p3_ev_loop">같은 질문을 다시 해서 보드가 분류로 옮겼습니다</string>
+    <string name="p3_ev_decomposed">작은 카드로 나뉨</string>
+</resources>

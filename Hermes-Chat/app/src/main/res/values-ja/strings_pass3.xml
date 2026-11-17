@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A3 mission card: the ask, your move, the receipt (3.1). -->
+<resources>
+    <string name="p3_card_handed">渡されたもの</string>
+    <string name="p3_ask_label">依頼</string>
+    <string name="p3_asked_times">%1$d回 質問</string>
+    <string name="p3_move_yours">あなたの番</string>
+    <string name="p3_move_optional">あなたの操作は不要</string>
+    <string name="p3_move_send">返信を送る</string>
+    <string name="p3_move_or_close">または自分で閉じる</string>
+    <string name="p3_rc_sent">送信しました。カードに記録されています。</string>
+    <string name="p3_rc_next_unblock">ボードが1分以内に拾い、%1$s はあなたの言葉から始めます。</string>
+    <string name="p3_rc_next_changes">メモを添えて %1$s に戻しました。</string>
+    <string name="p3_rc_next_note">%1$s が次のステップで読みます。</string>
+    <string name="p3_rc_closed">あなたが閉じました。</string>
+    <string name="p3_rc_archived">あなたがアーカイブしました。</string>
+    <string name="p3_rc_next_closed">%1$s には何も戻らないので、再び聞かれることはありません。</string>
+    <string name="p3_rc_unlocks">これで「%1$s」が解除され、次に始まります。</string>
+    <string name="p3_rc_close_too">それも閉じる</string>
+    <string name="p3_rc_moved">ボードに送信しました。</string>
+    <string name="p3_rc_next_board">ディスパッチャーが1分以内に拾います。</string>
+    <string name="p3_rc_again">もう一度返信</string>
+    <string name="p3_ev_loop">同じことを再び聞いたため、ボードがトリアージに移しました</string>
+    <string name="p3_ev_decomposed">小さなカードに分割</string>
+</resources>

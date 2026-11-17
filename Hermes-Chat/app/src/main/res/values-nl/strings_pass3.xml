@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A3 mission card: the ask, your move, the receipt (3.1). -->
+<resources>
+    <string name="p3_card_handed">Wat het je gaf</string>
+    <string name="p3_ask_label">Het verzoek</string>
+    <string name="p3_asked_times">%1$d× gevraagd</string>
+    <string name="p3_move_yours">Jouw zet</string>
+    <string name="p3_move_optional">Niets nodig van jou</string>
+    <string name="p3_move_send">Antwoord sturen</string>
+    <string name="p3_move_or_close">Of sluit het zelf</string>
+    <string name="p3_rc_sent">Verstuurd. Het staat op de kaart.</string>
+    <string name="p3_rc_next_unblock">Het bord pakt het binnen een minuut op, en %1$s begint met jouw woorden.</string>
+    <string name="p3_rc_next_changes">Terug naar %1$s met je notitie.</string>
+    <string name="p3_rc_next_note">%1$s leest het bij de volgende stap.</string>
+    <string name="p3_rc_closed">Door jou gesloten.</string>
+    <string name="p3_rc_archived">Door jou gearchiveerd.</string>
+    <string name="p3_rc_next_closed">Er gaat niets terug naar %1$s, dus het kan niet opnieuw vragen.</string>
+    <string name="p3_rc_unlocks">Dit ontgrendelt ‘%1$s’, dat hierna start.</string>
+    <string name="p3_rc_close_too">Sluit die ook</string>
+    <string name="p3_rc_moved">Naar het bord gestuurd.</string>
+    <string name="p3_rc_next_board">De dispatcher pakt het binnen een minuut op.</string>
+    <string name="p3_rc_again">Opnieuw antwoorden</string>
+    <string name="p3_ev_loop">Vroeg hetzelfde opnieuw, dus het bord zette het in triage</string>
+    <string name="p3_ev_decomposed">Opgesplitst in kleinere kaarten</string>
+</resources>

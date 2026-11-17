@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A3 mission card: the ask, your move, the receipt (3.1). -->
+<resources>
+    <string name="p3_card_handed">Was es dir übergeben hat</string>
+    <string name="p3_ask_label">Die Bitte</string>
+    <string name="p3_asked_times">%1$d× gefragt</string>
+    <string name="p3_move_yours">Du bist dran</string>
+    <string name="p3_move_optional">Nichts von dir nötig</string>
+    <string name="p3_move_send">Antwort senden</string>
+    <string name="p3_move_or_close">Oder schließ es selbst</string>
+    <string name="p3_rc_sent">Gesendet. Es steht auf der Karte.</string>
+    <string name="p3_rc_next_unblock">Das Board nimmt es innerhalb einer Minute auf, und %1$s beginnt mit deinen Worten.</string>
+    <string name="p3_rc_next_changes">Zurück an %1$s mit deiner Notiz.</string>
+    <string name="p3_rc_next_note">%1$s liest es beim nächsten Schritt.</string>
+    <string name="p3_rc_closed">Von dir geschlossen.</string>
+    <string name="p3_rc_archived">Von dir archiviert.</string>
+    <string name="p3_rc_next_closed">Nichts geht zurück an %1$s, also kann es nicht erneut fragen.</string>
+    <string name="p3_rc_unlocks">Das gibt „%1$s“ frei, das als Nächstes startet.</string>
+    <string name="p3_rc_close_too">Das auch schließen</string>
+    <string name="p3_rc_moved">An das Board gesendet.</string>
+    <string name="p3_rc_next_board">Der Dispatcher nimmt es innerhalb einer Minute auf.</string>
+    <string name="p3_rc_again">Erneut antworten</string>
+    <string name="p3_ev_loop">Hat dasselbe erneut gefragt, daher hat das Board es in die Triage verschoben</string>
+    <string name="p3_ev_decomposed">In kleinere Karten aufgeteilt</string>
+</resources>

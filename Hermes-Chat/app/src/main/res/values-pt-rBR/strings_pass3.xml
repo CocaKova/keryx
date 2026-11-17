@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A3 mission card: the ask, your move, the receipt (3.1). -->
+<resources>
+    <string name="p3_card_handed">O que ele te entregou</string>
+    <string name="p3_ask_label">O pedido</string>
+    <string name="p3_asked_times">perguntou %1$d×</string>
+    <string name="p3_move_yours">Sua vez</string>
+    <string name="p3_move_optional">Nada é preciso de você</string>
+    <string name="p3_move_send">Enviar resposta</string>
+    <string name="p3_move_or_close">Ou feche você mesmo</string>
+    <string name="p3_rc_sent">Enviado. Está no cartão.</string>
+    <string name="p3_rc_next_unblock">O quadro pega em até um minuto, e %1$s começa com suas palavras.</string>
+    <string name="p3_rc_next_changes">De volta para %1$s com sua nota.</string>
+    <string name="p3_rc_next_note">%1$s lê no próximo passo.</string>
+    <string name="p3_rc_closed">Fechado por você.</string>
+    <string name="p3_rc_archived">Arquivado por você.</string>
+    <string name="p3_rc_next_closed">Nada volta para %1$s, então ele não pode perguntar de novo.</string>
+    <string name="p3_rc_unlocks">Isso libera “%1$s”, que começa em seguida.</string>
+    <string name="p3_rc_close_too">Fechar esse também</string>
+    <string name="p3_rc_moved">Enviado ao quadro.</string>
+    <string name="p3_rc_next_board">O despachante pega em até um minuto.</string>
+    <string name="p3_rc_again">Responder de novo</string>
+    <string name="p3_ev_loop">Perguntou a mesma coisa de novo, então o quadro moveu para triagem</string>
+    <string name="p3_ev_decomposed">Dividido em cartões menores</string>
+</resources>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A3 mission card: the ask, your move, the receipt (3.1). -->
+<resources>
+    <string name="p3_card_handed">Co vám předal</string>
+    <string name="p3_ask_label">Žádost</string>
+    <string name="p3_asked_times">ptal se %1$d×</string>
+    <string name="p3_move_yours">Jste na tahu</string>
+    <string name="p3_move_optional">Nic od vás není potřeba</string>
+    <string name="p3_move_send">Odeslat odpověď</string>
+    <string name="p3_move_or_close">Nebo ji zavřete sami</string>
+    <string name="p3_rc_sent">Odesláno. Je to na kartě.</string>
+    <string name="p3_rc_next_unblock">Tabule si ji vezme do minuty a %1$s začne vašimi slovy.</string>
+    <string name="p3_rc_next_changes">Zpět k %1$s s vaší poznámkou.</string>
+    <string name="p3_rc_next_note">%1$s si to přečte v dalším kroku.</string>
+    <string name="p3_rc_closed">Zavřeli jste ji.</string>
+    <string name="p3_rc_archived">Archivovali jste ji.</string>
+    <string name="p3_rc_next_closed">K %1$s se nic nevrací, takže se nemůže ptát znovu.</string>
+    <string name="p3_rc_unlocks">Tím se odemkne „%1$s“, která začne jako další.</string>
+    <string name="p3_rc_close_too">Zavřít i tu</string>
+    <string name="p3_rc_moved">Odesláno na tabuli.</string>
+    <string name="p3_rc_next_board">Dispečer si ji vezme do minuty.</string>
+    <string name="p3_rc_again">Odpovědět znovu</string>
+    <string name="p3_ev_loop">Ptal se znovu na totéž, tabule ji proto přesunula do třídění</string>
+    <string name="p3_ev_decomposed">Rozděleno na menší karty</string>
+</resources>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A3 mission card: the ask, your move, the receipt (3.1). -->
+<resources>
+    <string name="p3_card_handed">它交給你的內容</string>
+    <string name="p3_ask_label">請求</string>
+    <string name="p3_asked_times">已問 %1$d 次</string>
+    <string name="p3_move_yours">輪到你了</string>
+    <string name="p3_move_optional">不需要你操作</string>
+    <string name="p3_move_send">傳送回覆</string>
+    <string name="p3_move_or_close">或自己關閉</string>
+    <string name="p3_rc_sent">已傳送，已記錄在卡片上。</string>
+    <string name="p3_rc_next_unblock">看板會在一分鐘內接手，%1$s 會從你的話開始。</string>
+    <string name="p3_rc_next_changes">已連同你的備註退回給 %1$s。</string>
+    <string name="p3_rc_next_note">%1$s 會在下一步讀到。</string>
+    <string name="p3_rc_closed">由你關閉。</string>
+    <string name="p3_rc_archived">由你封存。</string>
+    <string name="p3_rc_next_closed">不會再交回給 %1$s，所以它不會再問。</string>
+    <string name="p3_rc_unlocks">這會解鎖「%1$s」，它將接著開始。</string>
+    <string name="p3_rc_close_too">把那張也關閉</string>
+    <string name="p3_rc_moved">已傳送到看板。</string>
+    <string name="p3_rc_next_board">調度器會在一分鐘內接手。</string>
+    <string name="p3_rc_again">再次回覆</string>
+    <string name="p3_ev_loop">又問了同樣的問題，所以看板把它移到了分流</string>
+    <string name="p3_ev_decomposed">拆分成更小的卡片</string>
+</resources>

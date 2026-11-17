@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A3 mission card: the ask, your move, the receipt (3.1). -->
+<resources>
+    <string name="p3_card_handed">Sana teslim ettiği</string>
+    <string name="p3_ask_label">İstek</string>
+    <string name="p3_asked_times">%1$d× sordu</string>
+    <string name="p3_move_yours">Sıra sende</string>
+    <string name="p3_move_optional">Senden bir şey gerekmiyor</string>
+    <string name="p3_move_send">Yanıt gönder</string>
+    <string name="p3_move_or_close">Ya da kendin kapat</string>
+    <string name="p3_rc_sent">Gönderildi. Kartın üzerinde.</string>
+    <string name="p3_rc_next_unblock">Pano bir dakika içinde alır ve %1$s senin sözlerinle başlar.</string>
+    <string name="p3_rc_next_changes">Notunla birlikte %1$s’e geri gönderildi.</string>
+    <string name="p3_rc_next_note">%1$s bunu bir sonraki adımda okur.</string>
+    <string name="p3_rc_closed">Sen kapattın.</string>
+    <string name="p3_rc_archived">Sen arşivledin.</string>
+    <string name="p3_rc_next_closed">%1$s’e hiçbir şey geri gitmez, bu yüzden tekrar soramaz.</string>
+    <string name="p3_rc_unlocks">Bu, sıradaki “%1$s” kartının kilidini açar.</string>
+    <string name="p3_rc_close_too">Onu da kapat</string>
+    <string name="p3_rc_moved">Panoya gönderildi.</string>
+    <string name="p3_rc_next_board">Dağıtıcı bir dakika içinde alır.</string>
+    <string name="p3_rc_again">Tekrar yanıtla</string>
+    <string name="p3_ev_loop">Aynı şeyi yine sordu, bu yüzden pano onu ön elemeye taşıdı</string>
+    <string name="p3_ev_decomposed">Daha küçük kartlara bölündü</string>
+</resources>

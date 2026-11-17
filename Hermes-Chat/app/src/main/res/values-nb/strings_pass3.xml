@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A3 mission card: the ask, your move, the receipt (3.1). -->
+<resources>
+    <string name="p3_card_handed">Det den ga deg</string>
+    <string name="p3_ask_label">Forespørselen</string>
+    <string name="p3_asked_times">spurt %1$d×</string>
+    <string name="p3_move_yours">Din tur</string>
+    <string name="p3_move_optional">Ingenting trengs fra deg</string>
+    <string name="p3_move_send">Send svar</string>
+    <string name="p3_move_or_close">Eller lukk det selv</string>
+    <string name="p3_rc_sent">Sendt. Det står på kortet.</string>
+    <string name="p3_rc_next_unblock">Tavlen plukker det opp innen et minutt, og %1$s starter med ordene dine.</string>
+    <string name="p3_rc_next_changes">Tilbake til %1$s med notatet ditt.</string>
+    <string name="p3_rc_next_note">%1$s leser det i neste steg.</string>
+    <string name="p3_rc_closed">Lukket av deg.</string>
+    <string name="p3_rc_archived">Arkivert av deg.</string>
+    <string name="p3_rc_next_closed">Ingenting går tilbake til %1$s, så den kan ikke spørre igjen.</string>
+    <string name="p3_rc_unlocks">Dette låser opp «%1$s», som starter neste.</string>
+    <string name="p3_rc_close_too">Lukk den også</string>
+    <string name="p3_rc_moved">Sendt til tavlen.</string>
+    <string name="p3_rc_next_board">Dispatcheren plukker det opp innen et minutt.</string>
+    <string name="p3_rc_again">Svar igjen</string>
+    <string name="p3_ev_loop">Spurte om det samme igjen, så tavlen flyttet det til triage</string>
+    <string name="p3_ev_decomposed">Delt opp i mindre kort</string>
+</resources>

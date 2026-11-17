@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A3 mission card: the ask, your move, the receipt (3.1). -->
+<resources>
+    <string name="p3_card_handed">สิ่งที่มันส่งให้คุณ</string>
+    <string name="p3_ask_label">คำขอ</string>
+    <string name="p3_asked_times">ถาม %1$d×</string>
+    <string name="p3_move_yours">ตาคุณ</string>
+    <string name="p3_move_optional">ไม่ต้องทำอะไร</string>
+    <string name="p3_move_send">ส่งคำตอบ</string>
+    <string name="p3_move_or_close">หรือปิดเอง</string>
+    <string name="p3_rc_sent">ส่งแล้ว อยู่บนการ์ดแล้ว</string>
+    <string name="p3_rc_next_unblock">บอร์ดจะรับภายในหนึ่งนาที และ %1$s จะเริ่มจากคำของคุณ</string>
+    <string name="p3_rc_next_changes">ส่งกลับไปให้ %1$s พร้อมโน้ตของคุณ</string>
+    <string name="p3_rc_next_note">%1$s จะอ่านในขั้นถัดไป</string>
+    <string name="p3_rc_closed">คุณปิดแล้ว</string>
+    <string name="p3_rc_archived">คุณเก็บถาวรแล้ว</string>
+    <string name="p3_rc_next_closed">ไม่มีอะไรกลับไปที่ %1$s จึงถามซ้ำไม่ได้</string>
+    <string name="p3_rc_unlocks">สิ่งนี้ปลดล็อก “%1$s” ซึ่งจะเริ่มต่อไป</string>
+    <string name="p3_rc_close_too">ปิดอันนั้นด้วย</string>
+    <string name="p3_rc_moved">ส่งไปที่บอร์ดแล้ว</string>
+    <string name="p3_rc_next_board">ตัวจัดส่งจะรับภายในหนึ่งนาที</string>
+    <string name="p3_rc_again">ตอบอีกครั้ง</string>
+    <string name="p3_ev_loop">ถามเรื่องเดิมซ้ำ บอร์ดจึงย้ายไปคัดแยก</string>
+    <string name="p3_ev_decomposed">แบ่งเป็นการ์ดย่อย</string>
+</resources>

@@ -74,6 +74,9 @@ import chat.keryx.app.data.remote.HermesStreamClient.KanbanRun
 import chat.keryx.app.data.remote.HermesStreamClient.KanbanTask
 import chat.keryx.app.presentation.ChatViewModel
 import chat.keryx.app.presentation.MissionStory.Primary
+import chat.keryx.app.presentation.MissionStory.Quick
+import chat.keryx.app.presentation.MissionStory.ReplyVerb
+import chat.keryx.app.presentation.MissionStory.Tone
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -1217,7 +1220,6 @@ private fun androidx.compose.foundation.layout.ColumnScope.StoryCard(
     val nowS = System.currentTimeMillis() / 1000L
     val headline = story.headline(t, d, agent, nowS)
     val focus = story.focus(t, d)
-    val quote = story.askQuote(t, focus)
     val liveRun = story.liveRun(d, t)
     val primary = story.primary(t, liveRun)
     val tone = when (headline.mood) {
@@ -1251,14 +1253,36 @@ private fun androidx.compose.foundation.layout.ColumnScope.StoryCard(
         Spacer(Modifier.width(8.dp))
         Text(headline.text, fontSize = KeryxType.body, color = MaterialTheme.colorScheme.onSurface)
     }
-    quote?.let {
+    // The card's own record, small (A3): its id and who holds it, and the CLI switch that shows
+    // each button's `hermes kanban` twin. Then the ask's status chips.
+    var raw by remember(taskId) { mutableStateOf(false) }
+    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 4.dp)) {
         Text(
-            "“$it”",
-            fontSize = KeryxType.body,
-            fontStyle = androidx.compose.ui.text.font.FontStyle.Italic,
+            listOfNotNull(taskId, t.assignee.takeIf { it.isNotBlank() }?.let { "@$it" }).joinToString(" · "),
+            fontSize = KeryxType.micro,
+            fontFamily = FontFamily.Monospace,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(top = 6.dp, start = 14.dp),
+            modifier = Modifier.weight(1f),
         )
+        Text(
+            "CLI",
+            fontSize = KeryxType.micro,
+            fontFamily = FontFamily.Monospace,
+            color = if (raw) contrastColorFor(MaterialTheme.colorScheme.onSurfaceVariant) else MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier
+                .clip(RoundedCornerShape(KeryxRadius.chip))
+                .background(if (raw) MaterialTheme.colorScheme.onSurfaceVariant else Color.Transparent)
+                .border(1.dp, MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f), RoundedCornerShape(KeryxRadius.chip))
+                .clickable { raw = !raw }
+                .padding(horizontal = 8.dp, vertical = 5.dp),
+        )
+    }
+    val ask = story.ask(t, d)
+    val asked = story.askedTimes(d)
+    if (ask != null) Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(top = 6.dp)) {
+        RecordChip(t.status, KeryxStatus.warn, filled = true)
+        if (t.blockKind.isNotBlank() && t.status != "review") RecordChip(t.blockKind, KeryxStatus.warn)
+        if (asked > 1) RecordChip(stringResource(R.string.p3_asked_times, asked), MaterialTheme.colorScheme.onSurfaceVariant)
     }
     val storyList = rememberLazyListState()
     // The headline stays put while the rest scrolls under it: a hairline marks the edge once
@@ -1274,22 +1298,49 @@ private fun androidx.compose.foundation.layout.ColumnScope.StoryCard(
         modifier = Modifier.fillMaxWidth().weight(1f, fill = false),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        focus?.let { f -> item(key = "focus") { FocusBox(f) } }
+        ask?.let { a -> item(key = "ask") { AskBlock(a, nowS) } }
+        story.thing(t, d, ask)?.let { f -> item(key = "focus") { FocusBox(f) } }
         item(key = "act") {
-            ActionArea(
+            YourMove(
                 task = t,
                 agent = agent,
-                primary = primary,
-                onApprove = { note -> viewModel.missions.kanbanApprove(taskId, note) { onChanged() } },
-                onRequestChanges = { reason -> viewModel.missions.kanbanRequestChanges(taskId, reason) { onChanged() } },
-                onReply = { text, unblock -> viewModel.missions.kanbanReply(taskId, text, unblock) { onChanged() } },
-                onWatch = { liveRun?.let(onWatch) },
-                onMove = { move -> viewModel.missions.kanbanAction(taskId, move, "", "") { onChanged() } },
-                onNote = { text -> viewModel.missions.kanbanComment(taskId, text) { onChanged() } },
+                reply = story.replyVerb(t),
+                quick = story.quickMoves(t, liveRun),
+                unlocks = d.children.filter { it.status != "done" && it.status != "archived" },
+                raw = raw,
+                onSend = { verb, text, done ->
+                    when (verb) {
+                        chat.keryx.app.presentation.MissionStory.ReplyVerb.UNBLOCK ->
+                            viewModel.missions.kanbanReply(taskId, text, true) { done(); onChanged() }
+                        chat.keryx.app.presentation.MissionStory.ReplyVerb.CHANGES ->
+                            viewModel.missions.kanbanRequestChanges(taskId, text) { done(); onChanged() }
+                        chat.keryx.app.presentation.MissionStory.ReplyVerb.NOTE ->
+                            viewModel.missions.kanbanComment(taskId, text) { done(); onChanged() }
+                        chat.keryx.app.presentation.MissionStory.ReplyVerb.NONE -> Unit
+                    }
+                },
+                onQuick = { q, note, done ->
+                    when (q) {
+                        chat.keryx.app.presentation.MissionStory.Quick.APPROVE ->
+                            viewModel.missions.kanbanApprove(taskId, note) { done(); onChanged() }
+                        chat.keryx.app.presentation.MissionStory.Quick.DONE ->
+                            viewModel.missions.kanbanAction(taskId, CardMove.DONE, note, "") { done(); onChanged() }
+                        chat.keryx.app.presentation.MissionStory.Quick.ARCHIVE ->
+                            viewModel.missions.kanbanAction(taskId, CardMove.ARCHIVE, "", "") { done(); onChanged() }
+                        chat.keryx.app.presentation.MissionStory.Quick.START ->
+                            viewModel.missions.kanbanAction(taskId, CardMove.START, "", "") { done(); onChanged() }
+                        chat.keryx.app.presentation.MissionStory.Quick.UNBLOCK ->
+                            viewModel.missions.kanbanAction(taskId, CardMove.UNBLOCK, "", "") { done(); onChanged() }
+                        chat.keryx.app.presentation.MissionStory.Quick.WATCH -> liveRun?.let(onWatch)
+                    }
+                },
+                onCloseToo = { ids, done ->
+                    ids.forEach { id -> viewModel.missions.kanbanAction(id, CardMove.DONE, "", "") { done(); onChanged() } }
+                },
             )
         }
         val moments = story.timeline(d, agent)
-        if (moments.isNotEmpty()) item(key = "story") { WhatHappened(moments, nowS) }
+        if (moments.isNotEmpty()) item(key = "story") { Trail(moments, nowS) }
         item(key = "alert") { AlertToggle(taskId, viewModel) }
         item(key = "details") {
             DetailsSection(d, focus, nowS, viewModel, onWatch, onOpenTask, onChanged)
@@ -1336,40 +1387,140 @@ private fun FocusBox(f: chat.keryx.app.presentation.MissionStory.Focus) {
     }
 }
 
+/** A small square-cornered chip in the board's own words: a status, a block kind, a count. */
+@Composable
+private fun RecordChip(label: String, color: Color, filled: Boolean = false) {
+    Text(
+        label,
+        fontSize = KeryxType.micro,
+        fontFamily = FontFamily.Monospace,
+        fontWeight = if (filled) FontWeight.SemiBold else FontWeight.Normal,
+        color = if (filled) contrastColorFor(color) else color,
+        modifier = Modifier
+            .clip(RoundedCornerShape(4.dp))
+            .background(if (filled) color else Color.Transparent)
+            .border(1.dp, color.copy(alpha = 0.55f), RoundedCornerShape(4.dp))
+            .padding(horizontal = 7.dp, vertical = 3.dp),
+    )
+}
+
+/** The ask, in the worker's own words, quoted and signed: profile · run · when (A3). */
+@Composable
+private fun AskBlock(a: chat.keryx.app.presentation.MissionStory.Ask, nowS: Long) {
+    Column {
+        KeryxSectionHeader(label = stringResource(R.string.p3_ask_label), color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Spacer(Modifier.height(6.dp))
+        Row(Modifier.height(IntrinsicSize.Min)) {
+            Box(Modifier.width(3.dp).fillMaxHeight().clip(RoundedCornerShape(2.dp)).background(KeryxStatus.warn))
+            Spacer(Modifier.width(12.dp))
+            Column(Modifier.weight(1f)) {
+                MissionProse(a.text)
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    "— " + listOfNotNull(
+                        a.by.takeIf { it.isNotBlank() },
+                        a.runId?.let { "run #$it" },
+                        a.atS?.let { chat.keryx.app.presentation.MissionStory.ago(it, nowS) },
+                    ).joinToString(" · "),
+                    fontSize = KeryxType.micro,
+                    fontFamily = FontFamily.Monospace,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+    }
+}
+
+/** What happened after you pressed something: the answer to "did that do anything?". */
+private data class Receipt(val title: String, val next: String, val unlocks: List<chat.keryx.app.data.remote.HermesStreamClient.KanbanLink> = emptyList())
+
 /**
- * The one move that fits the card, filled, with its quieter partner beside it. A card that waits
- * on you answers here (the note box above the buttons); any other card can take a note for the
- * agent's next run.
+ * Your move (A3): your own words first, always. Sending is a real board verb, named on the
+ * button (comment + unblock, request changes, comment). Below it the moves that close the card
+ * yourself (complete, archive) or start it, each naming its verb too, so nothing has to go
+ * through the agent and come back. After any of them, a receipt says what happens next.
  */
 @Composable
-private fun ActionArea(
+private fun YourMove(
     task: KanbanTask,
     agent: String?,
-    primary: chat.keryx.app.presentation.MissionStory.Primary,
-    onApprove: (String) -> Unit,
-    onRequestChanges: (String) -> Unit,
-    onReply: (String, Boolean) -> Unit,
-    onWatch: () -> Unit,
-    onMove: (CardMove) -> Unit,
-    onNote: (String) -> Unit,
+    reply: chat.keryx.app.presentation.MissionStory.ReplyVerb,
+    quick: List<chat.keryx.app.presentation.MissionStory.Quick>,
+    unlocks: List<chat.keryx.app.data.remote.HermesStreamClient.KanbanLink>,
+    raw: Boolean,
+    onSend: (chat.keryx.app.presentation.MissionStory.ReplyVerb, String, () -> Unit) -> Unit,
+    onQuick: (chat.keryx.app.presentation.MissionStory.Quick, String, () -> Unit) -> Unit,
+    onCloseToo: (List<String>, () -> Unit) -> Unit,
 ) {
     val who = agent ?: stringResource(R.string.work_your_agent)
-    var text by remember(task.id, task.status) { mutableStateOf("") }
-    var noteOpen by remember(task.id) { mutableStateOf(false) }
-    val answering = primary == Primary.APPROVE || primary == Primary.REPLY || primary == Primary.REPLY_UNBLOCK
-    Column {
-        if (answering || noteOpen) {
+    var text by remember(task.id) { mutableStateOf("") }
+    var receipt by remember(task.id) { mutableStateOf<Receipt?>(null) }
+    var busy by remember(task.id) { mutableStateOf(false) }
+    // A refused move toasts and never calls back: free the buttons again after a moment.
+    LaunchedEffect(busy) { if (busy) { delay(8000); busy = false } }
+    val needsYou = task.needsYou || task.status == "review"
+    if (reply == ReplyVerb.NONE && quick.isEmpty() && receipt == null) return
+    val sent = stringResource(R.string.p3_rc_sent)
+    val nextFor = mapOf(
+        ReplyVerb.UNBLOCK to stringResource(R.string.p3_rc_next_unblock, who),
+        ReplyVerb.CHANGES to stringResource(R.string.p3_rc_next_changes, who),
+        ReplyVerb.NOTE to stringResource(R.string.p3_rc_next_note, who),
+    )
+    val closed = stringResource(R.string.p3_rc_closed)
+    val archived = stringResource(R.string.p3_rc_archived)
+    val nextClosed = stringResource(R.string.p3_rc_next_closed, who)
+    val moved = stringResource(R.string.p3_rc_moved)
+    val nextBoard = stringResource(R.string.p3_rc_next_board)
+    val ink = MaterialTheme.colorScheme.onSurfaceVariant
+
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        val r = receipt
+        KeryxSectionHeader(
+            label = when {
+                r != null -> r.title
+                needsYou -> stringResource(R.string.p3_move_yours)
+                else -> stringResource(R.string.p3_move_optional)
+            },
+            color = when {
+                r != null -> KeryxStatus.good
+                needsYou -> KeryxStatus.warn
+                else -> ink
+            },
+        )
+        if (r != null) {
+            Column(
+                Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(KeryxRadius.field))
+                    .border(1.dp, KeryxStatus.good.copy(alpha = 0.5f), RoundedCornerShape(KeryxRadius.field))
+                    .padding(14.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Text(r.next, fontSize = KeryxType.body)
+                r.unlocks.forEach { u ->
+                    Text(stringResource(R.string.p3_rc_unlocks, u.title.ifBlank { u.id }), fontSize = KeryxType.caption, color = ink)
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    if (r.unlocks.isNotEmpty()) MoveButton(stringResource(R.string.p3_rc_close_too), "complete", primary = false, cli = null) {
+                        onCloseToo(r.unlocks.map { it.id }) { receipt = r.copy(unlocks = emptyList()) }
+                    }
+                    if (reply != ReplyVerb.NONE) TextButton(onClick = { receipt = null }) {
+                        Text(stringResource(R.string.p3_rc_again), fontSize = KeryxType.caption)
+                    }
+                }
+            }
+            return@Column
+        }
+        if (reply != ReplyVerb.NONE) {
             OutlinedTextField(
                 value = text,
                 onValueChange = { text = it },
                 modifier = Modifier.fillMaxWidth(),
                 placeholder = {
                     Text(
-                        when {
-                            primary == Primary.APPROVE -> stringResource(R.string.work_mission_note_approve, who)
-                            answering -> stringResource(R.string.work_mission_note_answer, who)
-                            else -> stringResource(R.string.work_mission_note_next_run, who)
-                        },
+                        if (reply == ReplyVerb.CHANGES) stringResource(R.string.work_mission_note_approve, who)
+                        else if (needsYou) stringResource(R.string.work_mission_note_answer, who)
+                        else stringResource(R.string.work_mission_note_next_run, who),
                         fontSize = KeryxType.caption,
                     )
                 },
@@ -1377,59 +1528,164 @@ private fun ActionArea(
                 shape = RoundedCornerShape(KeryxRadius.field),
                 minLines = 2,
             )
-            Spacer(Modifier.height(8.dp))
-        }
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            when (primary) {
-                Primary.APPROVE -> TextButton(enabled = text.isNotBlank(), onClick = { onRequestChanges(text.trim()); text = "" }) {
-                    Text(stringResource(R.string.work_mission_ask_changes), fontSize = KeryxType.caption, color = KeryxStatus.bad)
+            MoveButton(
+                stringResource(R.string.p3_move_send),
+                reply.verb,
+                primary = true,
+                enabled = text.isNotBlank() && !busy,
+                cli = if (raw) chat.keryx.app.presentation.MissionStory.replyCli(task.id, reply) else null,
+            ) {
+                busy = true
+                onSend(reply, text.trim()) {
+                    busy = false
+                    text = ""
+                    receipt = Receipt(sent, nextFor[reply].orEmpty())
                 }
-                Primary.REPLY_UNBLOCK -> TextButton(enabled = text.isNotBlank(), onClick = { onReply(text.trim(), false); text = "" }) {
-                    Text(stringResource(R.string.work_mission_reply_only), fontSize = KeryxType.caption)
-                }
-                Primary.REPLY -> Unit
-                else -> if (noteOpen) TextButton(
-                    enabled = text.isNotBlank(),
-                    onClick = { onNote(text.trim()); text = ""; noteOpen = false },
-                ) { Text(stringResource(R.string.work_mission_send_note), fontSize = KeryxType.caption) }
-                else TextButton(onClick = { noteOpen = true }) { Text(stringResource(R.string.work_mission_add_note), fontSize = KeryxType.caption) }
             }
-            Spacer(Modifier.weight(1f))
-            when (primary) {
-                Primary.APPROVE -> VerdictButton(stringResource(R.string.work_mission_approve), enabled = true) { onApprove(text.trim()); text = "" }
-                Primary.REPLY_UNBLOCK -> VerdictButton(stringResource(R.string.work_mission_reply_unblock), enabled = text.isNotBlank()) { onReply(text.trim(), true); text = "" }
-                Primary.REPLY -> VerdictButton(stringResource(R.string.work_mission_reply), enabled = text.isNotBlank()) { onReply(text.trim(), false); text = "" }
-                Primary.WATCH -> VerdictButton(stringResource(R.string.work_mission_watch), enabled = true, onClick = onWatch)
-                Primary.START -> VerdictButton(stringResource(R.string.work_move_start), enabled = true) { onMove(CardMove.START) }
-                Primary.UNBLOCK -> VerdictButton(if (task.status == "scheduled") stringResource(R.string.work_mission_start_now) else stringResource(R.string.work_move_unblock), enabled = true) { onMove(CardMove.UNBLOCK) }
-                Primary.NONE -> Unit
+        }
+        if (quick.isNotEmpty()) {
+            val closing = quick.any { it == Quick.DONE || it == Quick.APPROVE || it == Quick.ARCHIVE }
+            if (closing && reply != ReplyVerb.NONE) Text(
+                stringResource(R.string.p3_move_or_close),
+                fontSize = KeryxType.micro,
+                fontWeight = FontWeight.SemiBold,
+                color = ink,
+                modifier = Modifier.padding(top = 6.dp),
+            )
+            quick.forEach { q ->
+                val label = when (q) {
+                    Quick.APPROVE -> stringResource(R.string.work_mission_approve)
+                    Quick.DONE -> stringResource(R.string.work_move_done)
+                    Quick.ARCHIVE -> stringResource(R.string.work_move_archive)
+                    Quick.WATCH -> stringResource(R.string.work_mission_watch)
+                    Quick.START -> stringResource(R.string.work_move_start)
+                    Quick.UNBLOCK -> if (task.status == "scheduled") stringResource(R.string.work_mission_start_now) else stringResource(R.string.work_move_unblock)
+                }
+                MoveButton(
+                    label,
+                    q.verb,
+                    primary = reply == ReplyVerb.NONE && q == quick.first(),
+                    enabled = !busy,
+                    cli = if (raw) q.cli(task.id) else null,
+                ) {
+                    if (q == Quick.WATCH) { onQuick(q, "", {}); return@MoveButton }
+                    busy = true
+                    val note = text.trim()
+                    onQuick(q, note) {
+                        busy = false
+                        text = ""
+                        receipt = when (q) {
+                            Quick.APPROVE, Quick.DONE -> Receipt(closed, nextClosed, unlocks)
+                            Quick.ARCHIVE -> Receipt(archived, nextClosed)
+                            else -> Receipt(moved, nextBoard)
+                        }
+                    }
+                }
             }
         }
     }
 }
 
-/** What happened, in words: the last few steps, newest at the bottom. */
+/** One full-width move: what it does in words, the board verb it is, and (CLI on) the command. */
 @Composable
-private fun WhatHappened(moments: List<chat.keryx.app.presentation.MissionStory.Moment>, nowS: Long) {
-    val shown = moments.takeLast(6)
+private fun MoveButton(
+    label: String,
+    verb: String,
+    primary: Boolean,
+    enabled: Boolean = true,
+    cli: String?,
+    onClick: () -> Unit,
+) {
+    val accent = MaterialTheme.colorScheme.primary
+    val fg = if (primary) contrastColorFor(accent) else MaterialTheme.colorScheme.onSurface
+    val shape = RoundedCornerShape(KeryxRadius.field)
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .alpha(if (enabled) 1f else 0.45f)
+            .clip(shape)
+            .then(if (primary) Modifier.background(accent) else Modifier.border(1.dp, MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.35f), shape))
+            .clickable(enabled = enabled, onClick = onClick)
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(3.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(label, fontSize = KeryxType.body, fontWeight = FontWeight.Bold, color = fg, modifier = Modifier.weight(1f))
+            if (verb.isNotBlank()) Text(
+                verb,
+                fontSize = KeryxType.micro,
+                fontFamily = FontFamily.Monospace,
+                color = fg.copy(alpha = 0.8f),
+                modifier = Modifier
+                    .clip(RoundedCornerShape(4.dp))
+                    .background(fg.copy(alpha = 0.1f))
+                    .padding(horizontal = 6.dp, vertical = 2.dp),
+            )
+        }
+        cli?.let {
+            Text("$ $it", fontSize = KeryxType.micro, fontFamily = FontFamily.Monospace, color = fg.copy(alpha = 0.65f))
+        }
+    }
+}
+
+/**
+ * The trail (A3): the card's own events in words, each with the run and event kind it came
+ * from. Asks in amber, failures in red; heartbeats and bookkeeping stay out. The last eight
+ * show; the rest unfold on a tap.
+ */
+@Composable
+private fun Trail(moments: List<chat.keryx.app.presentation.MissionStory.Moment>, nowS: Long) {
+    var all by remember(moments.size) { mutableStateOf(false) }
+    val shown = if (all) moments else moments.takeLast(8)
     Column {
         KeryxSectionHeader(label = stringResource(R.string.work_mission_what_happened), color = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(Modifier.height(6.dp))
         if (moments.size > shown.size) Text(
             pluralStringResource(R.plurals.work_mission_earlier_steps, moments.size - shown.size, moments.size - shown.size),
             fontSize = KeryxType.micro,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(bottom = 4.dp),
+            color = keryxAccentInk(),
+            modifier = Modifier
+                .padding(bottom = 4.dp)
+                .clip(RoundedCornerShape(KeryxRadius.chip))
+                .clickable { all = true }
+                .padding(vertical = 6.dp),
         )
-        shown.forEach { m ->
-            Row(Modifier.padding(vertical = 2.dp)) {
+        val last = shown.lastIndex
+        shown.forEachIndexed { i, m ->
+            val c = when (m.tone) {
+                Tone.ASK -> KeryxStatus.warn
+                Tone.BAD -> KeryxStatus.bad
+                Tone.PLAIN -> MaterialTheme.colorScheme.onSurface
+            }
+            Row(Modifier.padding(vertical = 4.dp)) {
                 Text(
                     chat.keryx.app.presentation.MissionStory.ago(m.atS, nowS).orEmpty(),
-                    fontSize = KeryxType.caption,
+                    fontSize = KeryxType.micro,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.width(92.dp),
+                    modifier = Modifier.width(84.dp).padding(top = 1.dp),
                 )
-                Text(m.text, fontSize = KeryxType.caption, modifier = Modifier.weight(1f))
+                Box(
+                    Modifier
+                        .padding(top = 5.dp, end = 10.dp)
+                        .size(if (i == last) 9.dp else 7.dp)
+                        .clip(CircleShape)
+                        .background(if (m.tone == Tone.PLAIN) MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f) else c),
+                )
+                Column(Modifier.weight(1f)) {
+                    Text(
+                        m.text,
+                        fontSize = KeryxType.caption,
+                        fontWeight = if (i == last && m.tone != Tone.PLAIN) FontWeight.Bold else FontWeight.Normal,
+                        color = if (m.tone == Tone.PLAIN) MaterialTheme.colorScheme.onSurface else c,
+                    )
+                    val meta = listOfNotNull(m.runId?.let { "run #$it" }, m.kind.takeIf { it.isNotBlank() }).joinToString(" · ")
+                    if (meta.isNotBlank()) Text(
+                        meta,
+                        fontSize = KeryxType.micro,
+                        fontFamily = FontFamily.Monospace,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
             }
         }
     }

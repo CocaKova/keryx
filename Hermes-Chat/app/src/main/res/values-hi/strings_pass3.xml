@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A3 mission card: the ask, your move, the receipt (3.1). -->
+<resources>
+    <string name="p3_card_handed">इसने आपको क्या सौंपा</string>
+    <string name="p3_ask_label">अनुरोध</string>
+    <string name="p3_asked_times">%1$d× पूछा</string>
+    <string name="p3_move_yours">आपकी बारी</string>
+    <string name="p3_move_optional">आपसे कुछ नहीं चाहिए</string>
+    <string name="p3_move_send">जवाब भेजें</string>
+    <string name="p3_move_or_close">या खुद बंद करें</string>
+    <string name="p3_rc_sent">भेज दिया। यह कार्ड पर है।</string>
+    <string name="p3_rc_next_unblock">बोर्ड एक मिनट में इसे उठा लेगा, और %1$s आपके शब्दों से शुरू करेगा।</string>
+    <string name="p3_rc_next_changes">आपके नोट के साथ %1$s को वापस।</string>
+    <string name="p3_rc_next_note">%1$s इसे अपने अगले कदम पर पढ़ेगा।</string>
+    <string name="p3_rc_closed">आपने बंद किया।</string>
+    <string name="p3_rc_archived">आपने संग्रहित किया।</string>
+    <string name="p3_rc_next_closed">%1$s को कुछ वापस नहीं जाता, इसलिए वह फिर नहीं पूछ सकता।</string>
+    <string name="p3_rc_unlocks">इससे “%1$s” खुलता है, जो आगे शुरू होगा।</string>
+    <string name="p3_rc_close_too">उसे भी बंद करें</string>
+    <string name="p3_rc_moved">बोर्ड को भेजा गया।</string>
+    <string name="p3_rc_next_board">डिस्पैचर एक मिनट में इसे उठा लेगा।</string>
+    <string name="p3_rc_again">फिर से जवाब दें</string>
+    <string name="p3_ev_loop">फिर वही पूछा, इसलिए बोर्ड ने इसे ट्राइएज में भेजा</string>
+    <string name="p3_ev_decomposed">छोटे कार्डों में बाँटा गया</string>
+</resources>

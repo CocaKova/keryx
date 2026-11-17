@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A3 mission card: the ask, your move, the receipt (3.1). -->
+<resources>
+    <string name="p3_card_handed">Co ci przekazał</string>
+    <string name="p3_ask_label">Prośba</string>
+    <string name="p3_asked_times">pytał %1$d×</string>
+    <string name="p3_move_yours">Twój ruch</string>
+    <string name="p3_move_optional">Nic od ciebie nie trzeba</string>
+    <string name="p3_move_send">Wyślij odpowiedź</string>
+    <string name="p3_move_or_close">Albo zamknij ją sam</string>
+    <string name="p3_rc_sent">Wysłano. Jest na karcie.</string>
+    <string name="p3_rc_next_unblock">Tablica podejmie ją w ciągu minuty, a %1$s zacznie od twoich słów.</string>
+    <string name="p3_rc_next_changes">Wraca do %1$s z twoją notatką.</string>
+    <string name="p3_rc_next_note">%1$s przeczyta to w następnym kroku.</string>
+    <string name="p3_rc_closed">Zamknięte przez ciebie.</string>
+    <string name="p3_rc_archived">Zarchiwizowane przez ciebie.</string>
+    <string name="p3_rc_next_closed">Nic nie wraca do %1$s, więc nie może zapytać ponownie.</string>
+    <string name="p3_rc_unlocks">To odblokowuje „%1$s”, która startuje następna.</string>
+    <string name="p3_rc_close_too">Zamknij też tamtą</string>
+    <string name="p3_rc_moved">Wysłano na tablicę.</string>
+    <string name="p3_rc_next_board">Dyspozytor podejmie ją w ciągu minuty.</string>
+    <string name="p3_rc_again">Odpowiedz ponownie</string>
+    <string name="p3_ev_loop">Znów zapytał o to samo, więc tablica przeniosła ją do segregacji</string>
+    <string name="p3_ev_decomposed">Podzielono na mniejsze karty</string>
+</resources>

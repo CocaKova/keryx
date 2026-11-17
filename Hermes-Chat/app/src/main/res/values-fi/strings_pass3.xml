@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A3 mission card: the ask, your move, the receipt (3.1). -->
+<resources>
+    <string name="p3_card_handed">Mitä se antoi sinulle</string>
+    <string name="p3_ask_label">Pyyntö</string>
+    <string name="p3_asked_times">kysytty %1$d×</string>
+    <string name="p3_move_yours">Sinun vuorosi</string>
+    <string name="p3_move_optional">Sinulta ei tarvita mitään</string>
+    <string name="p3_move_send">Lähetä vastaus</string>
+    <string name="p3_move_or_close">Tai sulje se itse</string>
+    <string name="p3_rc_sent">Lähetetty. Se on kortilla.</string>
+    <string name="p3_rc_next_unblock">Taulu poimii sen minuutin sisällä, ja %1$s aloittaa sinun sanoillasi.</string>
+    <string name="p3_rc_next_changes">Takaisin: %1$s, muistiinpanosi kanssa.</string>
+    <string name="p3_rc_next_note">%1$s lukee sen seuraavassa vaiheessa.</string>
+    <string name="p3_rc_closed">Sinä suljit sen.</string>
+    <string name="p3_rc_archived">Sinä arkistoit sen.</string>
+    <string name="p3_rc_next_closed">Mitään ei palaa: %1$s ei voi kysyä uudelleen.</string>
+    <string name="p3_rc_unlocks">Tämä avaa kortin ”%1$s”, joka alkaa seuraavaksi.</string>
+    <string name="p3_rc_close_too">Sulje sekin</string>
+    <string name="p3_rc_moved">Lähetetty taululle.</string>
+    <string name="p3_rc_next_board">Välittäjä poimii sen minuutin sisällä.</string>
+    <string name="p3_rc_again">Vastaa uudelleen</string>
+    <string name="p3_ev_loop">Kysyi saman uudelleen, joten taulu siirsi sen lajitteluun</string>
+    <string name="p3_ev_decomposed">Jaettu pienempiin kortteihin</string>
+</resources>

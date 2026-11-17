@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A3 mission card: the ask, your move, the receipt (3.1). -->
+<resources>
+    <string name="p3_card_handed">Cosa ti ha consegnato</string>
+    <string name="p3_ask_label">La richiesta</string>
+    <string name="p3_asked_times">chiesto %1$d×</string>
+    <string name="p3_move_yours">Tocca a te</string>
+    <string name="p3_move_optional">Non serve nulla da te</string>
+    <string name="p3_move_send">Invia risposta</string>
+    <string name="p3_move_or_close">Oppure chiudila tu</string>
+    <string name="p3_rc_sent">Inviato. È sulla scheda.</string>
+    <string name="p3_rc_next_unblock">La bacheca la riprende entro un minuto e %1$s parte dalle tue parole.</string>
+    <string name="p3_rc_next_changes">Torna a %1$s con la tua nota.</string>
+    <string name="p3_rc_next_note">%1$s lo legge al prossimo passo.</string>
+    <string name="p3_rc_closed">Chiusa da te.</string>
+    <string name="p3_rc_archived">Archiviata da te.</string>
+    <string name="p3_rc_next_closed">Non torna nulla a %1$s, quindi non può chiedere di nuovo.</string>
+    <string name="p3_rc_unlocks">Questo sblocca «%1$s», che parte subito dopo.</string>
+    <string name="p3_rc_close_too">Chiudi anche quella</string>
+    <string name="p3_rc_moved">Inviato alla bacheca.</string>
+    <string name="p3_rc_next_board">Il dispatcher la riprende entro un minuto.</string>
+    <string name="p3_rc_again">Rispondi di nuovo</string>
+    <string name="p3_ev_loop">Ha chiesto di nuovo la stessa cosa, quindi la bacheca l’ha spostata in triage</string>
+    <string name="p3_ev_decomposed">Divisa in schede più piccole</string>
+</resources>

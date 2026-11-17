@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A3 mission card: the ask, your move, the receipt (3.1). -->
+<resources>
+    <string name="p3_card_handed">ما سلّمه لك</string>
+    <string name="p3_ask_label">الطلب</string>
+    <string name="p3_asked_times">طُلب %1$d×</string>
+    <string name="p3_move_yours">دورك</string>
+    <string name="p3_move_optional">لا شيء مطلوب منك</string>
+    <string name="p3_move_send">أرسل الرد</string>
+    <string name="p3_move_or_close">أو أغلقها بنفسك</string>
+    <string name="p3_rc_sent">أُرسل. إنه على البطاقة.</string>
+    <string name="p3_rc_next_unblock">تلتقطها اللوحة خلال دقيقة، ويبدأ %1$s بكلماتك.</string>
+    <string name="p3_rc_next_changes">عادت إلى %1$s مع ملاحظتك.</string>
+    <string name="p3_rc_next_note">يقرؤها %1$s في خطوته التالية.</string>
+    <string name="p3_rc_closed">أغلقتها أنت.</string>
+    <string name="p3_rc_archived">أرشفتها أنت.</string>
+    <string name="p3_rc_next_closed">لا شيء يعود إلى %1$s، فلن يسأل مرة أخرى.</string>
+    <string name="p3_rc_unlocks">هذا يفتح «%1$s»، وتبدأ بعدها.</string>
+    <string name="p3_rc_close_too">أغلق تلك أيضًا</string>
+    <string name="p3_rc_moved">أُرسل إلى اللوحة.</string>
+    <string name="p3_rc_next_board">يلتقطها الموزّع خلال دقيقة.</string>
+    <string name="p3_rc_again">رد مرة أخرى</string>
+    <string name="p3_ev_loop">سأل الشيء نفسه مجددًا، فنقلتها اللوحة إلى الفرز</string>
+    <string name="p3_ev_decomposed">قُسّمت إلى بطاقات أصغر</string>
+</resources>

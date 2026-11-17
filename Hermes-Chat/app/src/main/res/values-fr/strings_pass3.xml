@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A3 mission card: the ask, your move, the receipt (3.1). -->
+<resources>
+    <string name="p3_card_handed">Ce qu’il t’a remis</string>
+    <string name="p3_ask_label">La demande</string>
+    <string name="p3_asked_times">demandé %1$d×</string>
+    <string name="p3_move_yours">À toi</string>
+    <string name="p3_move_optional">Rien à faire de ton côté</string>
+    <string name="p3_move_send">Envoyer la réponse</string>
+    <string name="p3_move_or_close">Ou ferme-la toi-même</string>
+    <string name="p3_rc_sent">Envoyé. C’est sur la carte.</string>
+    <string name="p3_rc_next_unblock">Le tableau la reprend d’ici une minute, et %1$s commence avec tes mots.</string>
+    <string name="p3_rc_next_changes">Renvoyée à %1$s avec ta note.</string>
+    <string name="p3_rc_next_note">%1$s le lit à sa prochaine étape.</string>
+    <string name="p3_rc_closed">Fermée par toi.</string>
+    <string name="p3_rc_archived">Archivée par toi.</string>
+    <string name="p3_rc_next_closed">Rien ne repart vers %1$s, il ne peut donc pas redemander.</string>
+    <string name="p3_rc_unlocks">Cela débloque « %1$s », qui démarre ensuite.</string>
+    <string name="p3_rc_close_too">Fermer celle-ci aussi</string>
+    <string name="p3_rc_moved">Envoyé au tableau.</string>
+    <string name="p3_rc_next_board">Le répartiteur la reprend d’ici une minute.</string>
+    <string name="p3_rc_again">Répondre à nouveau</string>
+    <string name="p3_ev_loop">A redemandé la même chose, le tableau l’a donc mise en tri</string>
+    <string name="p3_ev_decomposed">Divisée en cartes plus petites</string>
+</resources>

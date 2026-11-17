@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A3 mission card: the ask, your move, the receipt (3.1). -->
+<resources>
+    <string name="p3_card_handed">Amit átadott neked</string>
+    <string name="p3_ask_label">A kérés</string>
+    <string name="p3_asked_times">%1$d× kérdezte</string>
+    <string name="p3_move_yours">Te jössz</string>
+    <string name="p3_move_optional">Semmi sem kell tőled</string>
+    <string name="p3_move_send">Válasz küldése</string>
+    <string name="p3_move_or_close">Vagy zárd le te magad</string>
+    <string name="p3_rc_sent">Elküldve. Rajta van a kártyán.</string>
+    <string name="p3_rc_next_unblock">A tábla egy percen belül felveszi, és %1$s a te szavaiddal kezd.</string>
+    <string name="p3_rc_next_changes">Vissza ide: %1$s, a megjegyzéseddel.</string>
+    <string name="p3_rc_next_note">%1$s a következő lépésnél elolvassa.</string>
+    <string name="p3_rc_closed">Te zártad le.</string>
+    <string name="p3_rc_archived">Te archiváltad.</string>
+    <string name="p3_rc_next_closed">Semmi sem megy vissza ide: %1$s, így nem kérdezhet újra.</string>
+    <string name="p3_rc_unlocks">Ez feloldja ezt: „%1$s”, ami utána indul.</string>
+    <string name="p3_rc_close_too">Azt is zárd le</string>
+    <string name="p3_rc_moved">Elküldve a táblára.</string>
+    <string name="p3_rc_next_board">Az ütemező egy percen belül felveszi.</string>
+    <string name="p3_rc_again">Válaszolj újra</string>
+    <string name="p3_ev_loop">Újra ugyanazt kérdezte, ezért a tábla osztályozásba tette</string>
+    <string name="p3_ev_decomposed">Kisebb kártyákra bontva</string>
+</resources>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A3 mission card: the ask, your move, the receipt (3.1). -->
+<resources>
+    <string name="p3_card_handed">Τι σου παρέδωσε</string>
+    <string name="p3_ask_label">Το αίτημα</string>
+    <string name="p3_asked_times">ρωτήθηκε %1$d×</string>
+    <string name="p3_move_yours">Σειρά σου</string>
+    <string name="p3_move_optional">Δεν χρειάζεται τίποτα από σένα</string>
+    <string name="p3_move_send">Αποστολή απάντησης</string>
+    <string name="p3_move_or_close">Ή κλείσ’ το μόνος σου</string>
+    <string name="p3_rc_sent">Στάλθηκε. Είναι στην κάρτα.</string>
+    <string name="p3_rc_next_unblock">Ο πίνακας το παίρνει μέσα σε ένα λεπτό και το %1$s ξεκινά με τα λόγια σου.</string>
+    <string name="p3_rc_next_changes">Πίσω στο %1$s με τη σημείωσή σου.</string>
+    <string name="p3_rc_next_note">Το %1$s το διαβάζει στο επόμενο βήμα του.</string>
+    <string name="p3_rc_closed">Το έκλεισες εσύ.</string>
+    <string name="p3_rc_archived">Το αρχειοθέτησες εσύ.</string>
+    <string name="p3_rc_next_closed">Τίποτα δεν επιστρέφει στο %1$s, άρα δεν μπορεί να ξαναρωτήσει.</string>
+    <string name="p3_rc_unlocks">Αυτό ξεκλειδώνει το «%1$s», που ξεκινά μετά.</string>
+    <string name="p3_rc_close_too">Κλείσε κι εκείνο</string>
+    <string name="p3_rc_moved">Στάλθηκε στον πίνακα.</string>
+    <string name="p3_rc_next_board">Ο διεκπεραιωτής το παίρνει μέσα σε ένα λεπτό.</string>
+    <string name="p3_rc_again">Απάντησε ξανά</string>
+    <string name="p3_ev_loop">Ρώτησε πάλι το ίδιο, οπότε ο πίνακας το μετέφερε στη διαλογή</string>
+    <string name="p3_ev_decomposed">Χωρίστηκε σε μικρότερες κάρτες</string>
+</resources>

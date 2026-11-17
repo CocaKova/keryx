@@ -199,8 +199,103 @@ internal object MissionStory {
     fun liveRun(detail: KanbanDetail?, task: KanbanTask): KanbanRun? =
         detail?.runs?.filter { isLive(it, task) }?.maxByOrNull { it.id }
 
-    /** One line of "What happened". */
-    data class Moment(val atS: Long, val text: String)
+    /** One line of the trail. [kind] and [runId] are the board's own record of it, shown small
+     *  beside the words (A3): the receipt is the event, not a paraphrase of it. */
+    data class Moment(
+        val atS: Long,
+        val text: String,
+        val kind: String = "",
+        val runId: Long? = null,
+        val tone: Tone = Tone.PLAIN,
+    )
+
+    /** How a trail row reads: an ask of you, something that went wrong, or plain history. */
+    enum class Tone { PLAIN, ASK, BAD }
+
+    // --- A3: the card as its own record ---------------------------------------------------------
+
+    /** What the card asks of you, in the worker's own words, signed: who, which run, when. */
+    data class Ask(val text: String, val by: String, val runId: Long?, val atS: Long?)
+
+    /** The ask on a card waiting on you (a block that needs you, or a review). Not rewritten:
+     *  the text is the worker's `kanban_block` reason or review ask, verbatim. */
+    fun ask(task: KanbanTask, detail: KanbanDetail?): Ask? {
+        val text = task.ask.trim()
+        if (text.isEmpty() || !(task.needsYou || task.status == "review")) return null
+        val e = lastEvent(detail, *(if (task.status == "review") arrayOf("review_requested") else arrayOf("blocked")))
+        val run = e?.runId?.let { id -> detail?.runs?.firstOrNull { it.id == id } }
+            ?: detail?.runs?.maxByOrNull { it.id }
+        return Ask(text, run?.profile?.ifBlank { null } ?: task.assignee, run?.id ?: e?.runId, e?.createdAt ?: run?.endedAt)
+    }
+
+    /** How many times this card has stopped to ask (its blocked events), for "asked 3×". */
+    fun askedTimes(detail: KanbanDetail?): Int = detail?.events?.count { it.kind == "blocked" } ?: 0
+
+    /**
+     * The thing the ask is about. On a card waiting on you that's the worker's newest substantial
+     * comment (the draft, the commands, the table) when it says more than the ask itself; else
+     * the usual [focus], unless that only repeats the ask shown above it.
+     */
+    fun thing(task: KanbanTask, detail: KanbanDetail?, ask: Ask?, words: Words = Words.App): Focus? {
+        if (ask != null && task.status != "review") {
+            val handed = detail?.comments
+                ?.filter { it.author == task.assignee && it.body.isNotBlank() && !sameWords(it.body, ask.text) && it.body.length > ask.text.length }
+                ?.maxByOrNull { it.createdAt }
+            if (handed != null) return Focus(words.s(R.string.p3_card_handed), handed.body)
+        }
+        val f = focus(task, detail, words) ?: return null
+        return f.takeUnless { ask != null && sameWords(it.text, ask.text) }
+    }
+
+    /** What sending your own words does on this card, by the board verb it maps to. */
+    enum class ReplyVerb(val verb: String) {
+        /** Comment, then unblock: the next run starts with your words. */
+        UNBLOCK("comment + unblock"),
+        /** A review: back to the worker with your words as the reason. */
+        CHANGES("request changes"),
+        /** A plain comment the next run (or step) reads. */
+        NOTE("comment"),
+        NONE(""),
+    }
+
+    fun replyVerb(task: KanbanTask): ReplyVerb = when {
+        task.status == "done" || task.status == "archived" -> ReplyVerb.NONE
+        task.status == "review" -> ReplyVerb.CHANGES
+        task.needsYou && (task.status == "blocked" || task.status == "scheduled") -> ReplyVerb.UNBLOCK
+        else -> ReplyVerb.NOTE
+    }
+
+    /** The moves under the reply box, each a real board verb ([verb] is what the button says it
+     *  does; [cli] the same thing as a `hermes kanban` line). */
+    enum class Quick(val verb: String) {
+        APPROVE("complete"), DONE("complete"), ARCHIVE("archive"), WATCH("open session"),
+        START("promote"), UNBLOCK("unblock");
+
+        fun cli(taskId: String): String? = when (this) {
+            APPROVE, DONE -> "hermes kanban complete $taskId"
+            ARCHIVE -> "hermes kanban archive $taskId"
+            START -> "hermes kanban promote $taskId"
+            UNBLOCK -> "hermes kanban unblock $taskId"
+            WATCH -> null
+        }
+    }
+
+    fun quickMoves(task: KanbanTask, liveRun: KanbanRun?): List<Quick> = when (primary(task, liveRun)) {
+        Primary.APPROVE -> listOf(Quick.APPROVE, Quick.ARCHIVE)
+        Primary.REPLY_UNBLOCK, Primary.REPLY -> listOf(Quick.DONE, Quick.ARCHIVE)
+        Primary.WATCH -> listOf(Quick.WATCH)
+        Primary.START -> listOf(Quick.START)
+        Primary.UNBLOCK -> listOf(Quick.UNBLOCK)
+        Primary.NONE -> emptyList()
+    }
+
+    /** The reply's CLI twin, for the raw view. */
+    fun replyCli(taskId: String, v: ReplyVerb): String? = when (v) {
+        ReplyVerb.UNBLOCK -> "hermes kanban comment $taskId \"…\" && hermes kanban unblock $taskId"
+        ReplyVerb.CHANGES -> "hermes kanban request-changes $taskId \"…\""
+        ReplyVerb.NOTE -> "hermes kanban comment $taskId \"…\""
+        ReplyVerb.NONE -> null
+    }
 
     /**
      * The card's history in words, oldest first. Plumbing (spawns, heartbeats, worker
@@ -235,9 +330,16 @@ internal object MissionStory {
                 "commented" -> w(R.string.p2_story_ev_commented)
                 "edited" -> w(R.string.p2_story_ev_edited)
                 "archived" -> w(R.string.app_archived)
+                "block_loop_detected" -> w(R.string.p3_ev_loop)
+                "decomposed" -> w(R.string.p3_ev_decomposed)
                 else -> null
             } ?: return@forEach
-            if (out.lastOrNull()?.text != text) out += Moment(e.createdAt, text)
+            val tone = when (e.kind) {
+                "blocked" -> Tone.ASK
+                "crashed", "timed_out", "gave_up", "block_loop_detected" -> Tone.BAD
+                else -> Tone.PLAIN
+            }
+            if (out.lastOrNull()?.text != text) out += Moment(e.createdAt, text, e.kind, e.runId, tone)
         }
         return out
     }

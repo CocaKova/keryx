@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A3 mission card: the ask, your move, the receipt (3.1). -->
+<resources>
+    <string name="p3_card_handed">Ce ți-a predat</string>
+    <string name="p3_ask_label">Cererea</string>
+    <string name="p3_asked_times">a întrebat de %1$d×</string>
+    <string name="p3_move_yours">E rândul tău</string>
+    <string name="p3_move_optional">Nu e nevoie de nimic de la tine</string>
+    <string name="p3_move_send">Trimite răspunsul</string>
+    <string name="p3_move_or_close">Sau închide-o tu</string>
+    <string name="p3_rc_sent">Trimis. E pe card.</string>
+    <string name="p3_rc_next_unblock">Tabla o preia într-un minut, iar %1$s începe cu cuvintele tale.</string>
+    <string name="p3_rc_next_changes">Înapoi la %1$s cu nota ta.</string>
+    <string name="p3_rc_next_note">%1$s o citește la pasul următor.</string>
+    <string name="p3_rc_closed">Închis de tine.</string>
+    <string name="p3_rc_archived">Arhivat de tine.</string>
+    <string name="p3_rc_next_closed">Nimic nu se întoarce la %1$s, așa că nu poate întreba din nou.</string>
+    <string name="p3_rc_unlocks">Asta deblochează „%1$s”, care pornește în continuare.</string>
+    <string name="p3_rc_close_too">Închide-o și pe aceea</string>
+    <string name="p3_rc_moved">Trimis pe tablă.</string>
+    <string name="p3_rc_next_board">Dispecerul o preia într-un minut.</string>
+    <string name="p3_rc_again">Răspunde din nou</string>
+    <string name="p3_ev_loop">A întrebat din nou același lucru, așa că tabla a mutat-o la triere</string>
+    <string name="p3_ev_decomposed">Împărțit în carduri mai mici</string>
+</resources>
