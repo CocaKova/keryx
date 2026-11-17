@@ -140,6 +140,10 @@ class HermesUpdateTest {
         assertEquals("0.23.1", stable.version)
         assertEquals("Version 0.23.1 is available", UpdatePlanner.behindLine(stable))
         assertTrue(UpdatePlanner.worthOffering(stable))
+        // The plugin counts against main whatever the channel: a named release beats that count.
+        val named = UpdatePlanner.behind(plugin.copy(behind = 11566), check.copy(behind = -1, sourceVersion = "0.23.2"))!!
+        assertEquals("Version 0.23.2 is available", UpdatePlanner.behindLine(named))
+        assertFalse(named.fromLocalRefs)
         assertFalse(UpdatePlanner.worthOffering(local.copy(count = 0)))
         assertTrue(UpdatePlanner.worthOffering(local.copy(count = -1)))
     }
@@ -299,6 +303,9 @@ class HermesUpdateTest {
         assertEquals("This build is newer than stable v0.22.4 · you'll get the next release",
             ChannelText.status(stable.copy(aheadOfStable = true)))
         assertEquals("Stable v0.22.5 is out", ChannelText.status(stable.copy(stableVersion = "0.22.5", behind = 4)))
+        // Stable sends -1 (a newer release, no count): that is "out", never "up to date" (11-16).
+        assertEquals("Stable v0.23.2 is out", ChannelText.status(stable.copy(stableVersion = "0.23.2", behind = -1)))
+        assertEquals("Stable v0.23.2", ChannelText.status(stable.copy(stableVersion = "0.23.2", behind = null)))
         val edge = stable.copy(channel = "main", behind = 2)
         assertEquals("Edge · 2 new changes", ChannelText.status(edge))
         assertEquals("Edge · 1 new change", ChannelText.status(edge.copy(behind = 1)))

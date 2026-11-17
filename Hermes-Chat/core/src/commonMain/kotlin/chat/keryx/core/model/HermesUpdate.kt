@@ -372,6 +372,11 @@ object UpdatePlanner {
         val localReading = p?.let { BehindReading(it.behind, fromLocalRefs = true, checkedAt = it.checkedAt) }
         return when {
             dash != null && dash >= 0 -> BehindReading(dash, fromLocalRefs = false, checkedAt = "")
+            // A release channel names its release and never counts. The plugin's local count is
+            // taken against main whatever the channel (11,566 for one release behind, 11-16), so
+            // it never stands in for a named release.
+            dash == -1 && check.sourceVersion.isNotBlank() ->
+                BehindReading(-1, fromLocalRefs = false, checkedAt = "", version = releaseName(check.sourceVersion))
             dash == -1 && local != null && local > 0 -> localReading
             dash == -1 -> BehindReading(-1, fromLocalRefs = false, checkedAt = "", version = releaseName(check.sourceVersion))
             local != null && local >= 0 -> localReading
@@ -567,7 +572,9 @@ object ChannelText {
             else -> "Edge · $n new changes"
         }
         ch.aheadOfStable -> "This build is newer than stable${v(ch.stableVersion)} · you'll get the next release"
-        (ch.behind ?: 0) > 0 -> "Stable${v(ch.stableVersion)} is out"
+        // -1 = a newer release exists; stable never counts commits, so that is the usual answer.
+        ch.behind == -1 || (ch.behind ?: 0) > 0 -> "Stable${v(ch.stableVersion)} is out"
+        ch.behind == null -> "Stable${v(ch.stableVersion)}"
         else -> "Stable${v(ch.stableVersion)} · up to date"
     }
 

@@ -350,7 +350,6 @@ private fun RunsTabs(tab: CronTab, counts: Map<CronTab, Int>, onTab: (CronTab) -
                     .clip(RoundedCornerShape(KeryxRadius.field))
                     .background(if (on) MaterialTheme.colorScheme.surfaceVariant else Color.Transparent)
                     .keryxPressable(onClick = { onTab(t) })
-                    .semantics { contentDescription = "${'$'}n" }
                     .padding(horizontal = 6.dp),
             ) {
                 Text(
@@ -362,7 +361,7 @@ private fun RunsTabs(tab: CronTab, counts: Map<CronTab, Int>, onTab: (CronTab) -
                 )
                 Spacer(Modifier.width(6.dp))
                 Text(
-                    "${'$'}n",
+                    n.toString(),
                     fontSize = KeryxType.micro, fontWeight = FontWeight.SemiBold, fontFamily = FontFamily.Monospace,
                     maxLines = 1,
                     color = when {
