@@ -295,6 +295,7 @@
     <string name="settings_update_sub_updating">Frissítés…</string>
     <string name="settings_update_sub_unknown">Naprakész a Hermes?</string>
     <string name="settings_update_sub_behind_unknown">lemaradásban, mérték ismeretlen</string>
+    <string name="settings_update_sub_release_available">%1$s elérhető</string>
     <string name="settings_update_sub_current">naprakész</string>
     <plurals name="settings_update_sub_behind">
         <item quantity="one">%d lemaradás</item>

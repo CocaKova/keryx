@@ -138,6 +138,7 @@
     <string name="p2_core_goal_stop_waiting">Berhenti menunggu</string>
     <string name="p2_core_update_unreachable">Tidak bisa menjangkau sumber pembaruan</string>
     <string name="p2_core_update_behind_unknown">Tertinggal sejumlah commit yang tidak diketahui</string>
+    <string name="p2_core_update_release_available">Versi %1$s tersedia</string>
     <string name="p2_core_update_up_to_date">Sudah terbaru</string>
     <string name="p2_core_effort_minimal">Minimal</string>
     <string name="p2_core_effort_low">Rendah</string>

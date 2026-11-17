@@ -144,6 +144,7 @@
     <string name="p2_core_goal_stop_waiting">Přestat čekat</string>
     <string name="p2_core_update_unreachable">Zdroj aktualizací je nedostupný</string>
     <string name="p2_core_update_behind_unknown">Pozadu o neznámý počet commitů</string>
+    <string name="p2_core_update_release_available">Je k dispozici verze %1$s</string>
     <string name="p2_core_update_up_to_date">Aktuální</string>
     <string name="p2_core_effort_minimal">Minimální</string>
     <string name="p2_core_effort_low">Nízké</string>

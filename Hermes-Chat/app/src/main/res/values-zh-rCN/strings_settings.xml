@@ -291,6 +291,7 @@
     <string name="settings_update_sub_updating">正在更新…</string>
     <string name="settings_update_sub_unknown">Hermes 是最新的吗？</string>
     <string name="settings_update_sub_behind_unknown">有落后，数量未知</string>
+    <string name="settings_update_sub_release_available">%1$s 可用</string>
     <string name="settings_update_sub_current">已是最新</string>
     <plurals name="settings_update_sub_behind">
         <item quantity="other">落后 %d 个</item>

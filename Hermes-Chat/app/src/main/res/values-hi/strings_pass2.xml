@@ -140,6 +140,7 @@
     <string name="p2_core_goal_stop_waiting">इंतज़ार बंद करें</string>
     <string name="p2_core_update_unreachable">अपडेट सोर्स तक नहीं पहुँच सके</string>
     <string name="p2_core_update_behind_unknown">अज्ञात संख्या में कमिट पीछे</string>
+    <string name="p2_core_update_release_available">संस्करण %1$s उपलब्ध है</string>
     <string name="p2_core_update_up_to_date">अप-टू-डेट</string>
     <string name="p2_core_effort_minimal">न्यूनतम</string>
     <string name="p2_core_effort_low">कम</string>

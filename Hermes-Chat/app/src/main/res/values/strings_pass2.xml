@@ -168,6 +168,7 @@
     <!-- Updating Hermes (the agent software on the user's server) from the phone. -->
     <string name="p2_core_update_unreachable">Couldn\'t reach the update source</string>
     <string name="p2_core_update_behind_unknown">Behind by an unknown number of commits</string>
+    <string name="p2_core_update_release_available">Version %1$s is available</string>
     <string name="p2_core_update_up_to_date">Up to date</string>
     <!-- How hard the model thinks before answering (a level picker). -->
     <string name="p2_core_effort_minimal">Minimal</string>

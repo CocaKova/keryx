@@ -138,6 +138,7 @@
     <string name="p2_core_goal_stop_waiting">대기 중단</string>
     <string name="p2_core_update_unreachable">업데이트 소스에 연결하지 못했어요</string>
     <string name="p2_core_update_behind_unknown">몇 커밋 뒤처졌는지 알 수 없어요</string>
+    <string name="p2_core_update_release_available">버전 %1$s 사용 가능</string>
     <string name="p2_core_update_up_to_date">최신 상태</string>
     <string name="p2_core_effort_minimal">최소</string>
     <string name="p2_core_effort_low">낮음</string>

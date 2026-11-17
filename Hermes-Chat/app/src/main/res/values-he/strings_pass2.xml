@@ -144,6 +144,7 @@
     <string name="p2_core_goal_stop_waiting">הפסקת ההמתנה</string>
     <string name="p2_core_update_unreachable">לא ניתן להגיע למקור העדכונים</string>
     <string name="p2_core_update_behind_unknown">מאחור במספר לא ידוע של קומיטים</string>
+    <string name="p2_core_update_release_available">גרסה %1$s זמינה</string>
     <string name="p2_core_update_up_to_date">מעודכן</string>
     <string name="p2_core_effort_minimal">מינימלי</string>
     <string name="p2_core_effort_low">נמוך</string>

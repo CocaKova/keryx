@@ -140,6 +140,7 @@
     <string name="p2_core_goal_stop_waiting">অপেক্ষা থামান</string>
     <string name="p2_core_update_unreachable">আপডেটের উৎসে পৌঁছানো যায়নি</string>
     <string name="p2_core_update_behind_unknown">অজানা সংখ্যক কমিট পিছিয়ে</string>
+    <string name="p2_core_update_release_available">সংস্করণ %1$s উপলব্ধ</string>
     <string name="p2_core_update_up_to_date">আপ-টু-ডেট</string>
     <string name="p2_core_effort_minimal">ন্যূনতম</string>
     <string name="p2_core_effort_low">কম</string>

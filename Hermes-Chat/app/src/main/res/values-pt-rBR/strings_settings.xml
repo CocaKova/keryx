@@ -354,6 +354,7 @@
     <string name="settings_update_sub_updating">Atualizando…</string>
     <string name="settings_update_sub_unknown">O Hermes está atualizado?</string>
     <string name="settings_update_sub_behind_unknown">atrasado, quantidade desconhecida</string>
+    <string name="settings_update_sub_release_available">%1$s disponível</string>
     <string name="settings_update_sub_current">atualizado</string>
     <!-- Number of commits this Hermes is behind the latest. -->
     <plurals name="settings_update_sub_behind">

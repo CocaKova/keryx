@@ -142,6 +142,7 @@
     <string name="p2_core_goal_stop_waiting">Parar de esperar</string>
     <string name="p2_core_update_unreachable">Não foi possível contactar a fonte de atualizações</string>
     <string name="p2_core_update_behind_unknown">Atrasado um número desconhecido de commits</string>
+    <string name="p2_core_update_release_available">A versão %1$s está disponível</string>
     <string name="p2_core_update_up_to_date">Atualizado</string>
     <string name="p2_core_effort_minimal">Mínimo</string>
     <string name="p2_core_effort_low">Baixo</string>

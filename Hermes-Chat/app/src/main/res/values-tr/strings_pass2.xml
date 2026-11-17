@@ -140,6 +140,7 @@
     <string name="p2_core_goal_stop_waiting">Beklemeyi bırak</string>
     <string name="p2_core_update_unreachable">Güncelleme kaynağına ulaşılamadı</string>
     <string name="p2_core_update_behind_unknown">Bilinmeyen sayıda commit geride</string>
+    <string name="p2_core_update_release_available">%1$s sürümü kullanılabilir</string>
     <string name="p2_core_update_up_to_date">Güncel</string>
     <string name="p2_core_effort_minimal">Minimum</string>
     <string name="p2_core_effort_low">Düşük</string>

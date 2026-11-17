@@ -140,6 +140,7 @@
     <string name="p2_core_goal_stop_waiting">Τέλος αναμονής</string>
     <string name="p2_core_update_unreachable">Η πηγή ενημερώσεων δεν είναι προσβάσιμη</string>
     <string name="p2_core_update_behind_unknown">Πίσω κατά άγνωστο αριθμό commits</string>
+    <string name="p2_core_update_release_available">Η έκδοση %1$s είναι διαθέσιμη</string>
     <string name="p2_core_update_up_to_date">Ενημερωμένο</string>
     <string name="p2_core_effort_minimal">Ελάχιστη</string>
     <string name="p2_core_effort_low">Χαμηλή</string>

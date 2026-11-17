@@ -131,6 +131,7 @@ enum class Phrase(val english: String) {
     // Updating Hermes from the phone.
     UPDATE_UNREACHABLE("Couldn't reach the update source"),
     UPDATE_BEHIND_UNKNOWN("Behind by an unknown number of commits"),
+    UPDATE_RELEASE_AVAILABLE("Version %1\$s is available"),
     UPDATE_UP_TO_DATE("Up to date"),
 
     // Reasoning effort levels.

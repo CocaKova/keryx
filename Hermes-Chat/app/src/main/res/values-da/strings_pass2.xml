@@ -140,6 +140,7 @@
     <string name="p2_core_goal_stop_waiting">Stop med at vente</string>
     <string name="p2_core_update_unreachable">Kunne ikke nå opdateringskilden</string>
     <string name="p2_core_update_behind_unknown">Bagud med et ukendt antal commits</string>
+    <string name="p2_core_update_release_available">Version %1$s er tilgængelig</string>
     <string name="p2_core_update_up_to_date">Opdateret</string>
     <string name="p2_core_effort_minimal">Minimal</string>
     <string name="p2_core_effort_low">Lav</string>

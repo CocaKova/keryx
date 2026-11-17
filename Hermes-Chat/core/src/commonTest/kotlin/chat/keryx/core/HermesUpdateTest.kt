@@ -135,6 +135,11 @@ class HermesUpdateTest {
         assertEquals("Behind by an unknown number of commits", UpdatePlanner.behindLine(local.copy(count = -1)))
         assertEquals("Couldn't reach the update source", UpdatePlanner.behindLine(UpdatePlanner.behind(null, check.copy(behind = null))))
         assertEquals("Up to date", UpdatePlanner.behindLine(local.copy(count = 0)))
+        // A release channel never counts commits: it names the release instead.
+        val stable = UpdatePlanner.behind(null, check.copy(behind = -1, sourceVersion = "v0.23.1"))!!
+        assertEquals("0.23.1", stable.version)
+        assertEquals("Version 0.23.1 is available", UpdatePlanner.behindLine(stable))
+        assertTrue(UpdatePlanner.worthOffering(stable))
         assertFalse(UpdatePlanner.worthOffering(local.copy(count = 0)))
         assertTrue(UpdatePlanner.worthOffering(local.copy(count = -1)))
     }

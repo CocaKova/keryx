@@ -291,6 +291,7 @@
     <string name="settings_update_sub_updating">กำลังอัปเดต…</string>
     <string name="settings_update_sub_unknown">Hermes เป็นรุ่นล่าสุดไหม</string>
     <string name="settings_update_sub_behind_unknown">ตามหลัง ไม่ทราบจำนวน</string>
+    <string name="settings_update_sub_release_available">มี %1$s แล้ว</string>
     <string name="settings_update_sub_current">เป็นรุ่นล่าสุด</string>
     <plurals name="settings_update_sub_behind">
         <item quantity="other">ตามหลัง %d</item>

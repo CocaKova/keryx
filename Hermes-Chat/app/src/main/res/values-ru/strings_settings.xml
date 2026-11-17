@@ -289,6 +289,7 @@
     <string name="settings_update_sub_updating">Обновление…</string>
     <string name="settings_update_sub_unknown">Hermes актуален?</string>
     <string name="settings_update_sub_behind_unknown">отстаёт, на сколько — неизвестно</string>
+    <string name="settings_update_sub_release_available">Доступна %1$s</string>
     <string name="settings_update_sub_current">актуален</string>
     <plurals name="settings_update_sub_behind">
         <item quantity="one">отстаёт на %d</item>

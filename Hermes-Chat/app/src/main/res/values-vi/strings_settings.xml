@@ -291,6 +291,7 @@
     <string name="settings_update_sub_updating">Đang cập nhật…</string>
     <string name="settings_update_sub_unknown">Hermes đã mới nhất chưa?</string>
     <string name="settings_update_sub_behind_unknown">chậm hơn, không rõ bao nhiêu</string>
+    <string name="settings_update_sub_release_available">Đã có %1$s</string>
     <string name="settings_update_sub_current">đã mới nhất</string>
     <plurals name="settings_update_sub_behind">
         <item quantity="other">chậm %d</item>

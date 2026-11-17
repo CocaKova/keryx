@@ -138,6 +138,7 @@
     <string name="p2_core_goal_stop_waiting">待機をやめる</string>
     <string name="p2_core_update_unreachable">更新元に接続できませんでした</string>
     <string name="p2_core_update_behind_unknown">遅れているコミット数は不明です</string>
+    <string name="p2_core_update_release_available">バージョン %1$s が利用可能です</string>
     <string name="p2_core_update_up_to_date">最新です</string>
     <string name="p2_core_effort_minimal">最小</string>
     <string name="p2_core_effort_low">低</string>

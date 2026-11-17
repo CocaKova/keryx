@@ -138,6 +138,7 @@
     <string name="p2_core_goal_stop_waiting">停止等待</string>
     <string name="p2_core_update_unreachable">无法连接更新源</string>
     <string name="p2_core_update_behind_unknown">落后的提交数未知</string>
+    <string name="p2_core_update_release_available">版本 %1$s 已可用</string>
     <string name="p2_core_update_up_to_date">已是最新</string>
     <string name="p2_core_effort_minimal">最低</string>
     <string name="p2_core_effort_low">低</string>

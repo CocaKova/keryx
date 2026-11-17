@@ -291,6 +291,7 @@
     <string name="settings_update_sub_updating">アップデート中…</string>
     <string name="settings_update_sub_unknown">Hermes は最新ですか？</string>
     <string name="settings_update_sub_behind_unknown">遅れあり、件数不明</string>
+    <string name="settings_update_sub_release_available">%1$s 利用可能</string>
     <string name="settings_update_sub_current">最新です</string>
     <plurals name="settings_update_sub_behind">
         <item quantity="other">%d 件遅れ</item>

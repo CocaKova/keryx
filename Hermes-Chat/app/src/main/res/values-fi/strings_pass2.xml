@@ -140,6 +140,7 @@
     <string name="p2_core_goal_stop_waiting">Lopeta odotus</string>
     <string name="p2_core_update_unreachable">Päivityslähteeseen ei saatu yhteyttä</string>
     <string name="p2_core_update_behind_unknown">Jäljessä tuntemattoman määrän committeja</string>
+    <string name="p2_core_update_release_available">Versio %1$s on saatavilla</string>
     <string name="p2_core_update_up_to_date">Ajan tasalla</string>
     <string name="p2_core_effort_minimal">Minimaalinen</string>
     <string name="p2_core_effort_low">Matala</string>

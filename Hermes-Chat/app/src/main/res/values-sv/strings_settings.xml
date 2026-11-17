@@ -295,6 +295,7 @@
     <string name="settings_update_sub_updating">Uppdaterar…</string>
     <string name="settings_update_sub_unknown">Är Hermes aktuell?</string>
     <string name="settings_update_sub_behind_unknown">efter, okänt antal</string>
+    <string name="settings_update_sub_release_available">%1$s tillgänglig</string>
     <string name="settings_update_sub_current">aktuell</string>
     <plurals name="settings_update_sub_behind">
         <item quantity="one">%d efter</item>

@@ -144,6 +144,7 @@
     <string name="p2_core_goal_stop_waiting">Не чекати</string>
     <string name="p2_core_update_unreachable">Не вдалося зв’язатися з джерелом оновлень</string>
     <string name="p2_core_update_behind_unknown">Відстає на невідому кількість комітів</string>
+    <string name="p2_core_update_release_available">Доступна версія %1$s</string>
     <string name="p2_core_update_up_to_date">Актуальна версія</string>
     <string name="p2_core_effort_minimal">Мінімум</string>
     <string name="p2_core_effort_low">Низький</string>

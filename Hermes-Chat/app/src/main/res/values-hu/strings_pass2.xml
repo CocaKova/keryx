@@ -140,6 +140,7 @@
     <string name="p2_core_goal_stop_waiting">Várakozás vége</string>
     <string name="p2_core_update_unreachable">Nem sikerült elérni a frissítési forrást</string>
     <string name="p2_core_update_behind_unknown">Ismeretlen számú committal lemaradva</string>
+    <string name="p2_core_update_release_available">Elérhető a(z) %1$s verzió</string>
     <string name="p2_core_update_up_to_date">Naprakész</string>
     <string name="p2_core_effort_minimal">Minimális</string>
     <string name="p2_core_effort_low">Alacsony</string>

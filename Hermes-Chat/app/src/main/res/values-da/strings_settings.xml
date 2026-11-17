@@ -295,6 +295,7 @@
     <string name="settings_update_sub_updating">Opdaterer…</string>
     <string name="settings_update_sub_unknown">Er Hermes opdateret?</string>
     <string name="settings_update_sub_behind_unknown">bagud, antal ukendt</string>
+    <string name="settings_update_sub_release_available">%1$s tilgængelig</string>
     <string name="settings_update_sub_current">opdateret</string>
     <plurals name="settings_update_sub_behind">
         <item quantity="one">%d bagud</item>

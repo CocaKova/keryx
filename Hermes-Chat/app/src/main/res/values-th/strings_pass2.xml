@@ -140,6 +140,7 @@
     <string name="p2_core_goal_stop_waiting">เลิกรอ</string>
     <string name="p2_core_update_unreachable">เชื่อมต่อแหล่งอัปเดตไม่ได้</string>
     <string name="p2_core_update_behind_unknown">ตามหลังอยู่ ไม่ทราบจำนวนคอมมิต</string>
+    <string name="p2_core_update_release_available">มีเวอร์ชัน %1$s แล้ว</string>
     <string name="p2_core_update_up_to_date">เป็นรุ่นล่าสุด</string>
     <string name="p2_core_effort_minimal">น้อยที่สุด</string>
     <string name="p2_core_effort_low">ต่ำ</string>

@@ -303,6 +303,7 @@
     <string name="settings_update_sub_updating">Aktualizowanie…</string>
     <string name="settings_update_sub_unknown">Czy Hermes jest aktualny?</string>
     <string name="settings_update_sub_behind_unknown">w tyle, liczba nieznana</string>
+    <string name="settings_update_sub_release_available">%1$s dostępna</string>
     <string name="settings_update_sub_current">aktualny</string>
     <plurals name="settings_update_sub_behind">
         <item quantity="one">%d w tyle</item>

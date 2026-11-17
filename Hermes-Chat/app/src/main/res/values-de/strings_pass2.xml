@@ -142,6 +142,7 @@
     <string name="p2_core_goal_stop_waiting">Nicht mehr warten</string>
     <string name="p2_core_update_unreachable">Update-Quelle nicht erreichbar</string>
     <string name="p2_core_update_behind_unknown">Unbekannt viele Commits zurück</string>
+    <string name="p2_core_update_release_available">Version %1$s ist verfügbar</string>
     <string name="p2_core_update_up_to_date">Aktuell</string>
     <string name="p2_core_effort_minimal">Minimal</string>
     <string name="p2_core_effort_low">Niedrig</string>

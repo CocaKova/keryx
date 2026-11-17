@@ -115,6 +115,7 @@ object KeryxCoreWords : Words {
         Phrase.GOAL_CLEAR -> R.string.chat_clear
         Phrase.UPDATE_UNREACHABLE -> R.string.p2_core_update_unreachable
         Phrase.UPDATE_BEHIND_UNKNOWN -> R.string.p2_core_update_behind_unknown
+        Phrase.UPDATE_RELEASE_AVAILABLE -> R.string.p2_core_update_release_available
         Phrase.UPDATE_UP_TO_DATE -> R.string.p2_core_update_up_to_date
         Phrase.EFFORT_OFF -> R.string.settings_off
         Phrase.EFFORT_MINIMAL -> R.string.p2_core_effort_minimal

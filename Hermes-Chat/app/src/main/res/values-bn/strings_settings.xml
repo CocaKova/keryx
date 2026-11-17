@@ -281,6 +281,7 @@
     <string name="settings_update_sub_updating">আপডেট হচ্ছে…</string>
     <string name="settings_update_sub_unknown">Hermes কি হালনাগাদ?</string>
     <string name="settings_update_sub_behind_unknown">পিছিয়ে, সংখ্যা অজানা</string>
+    <string name="settings_update_sub_release_available">%1$s উপলব্ধ</string>
     <string name="settings_update_sub_current">হালনাগাদ</string>
     <plurals name="settings_update_sub_behind">
         <item quantity="one">%dটি পিছিয়ে</item>

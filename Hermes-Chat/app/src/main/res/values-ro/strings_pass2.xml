@@ -142,6 +142,7 @@
     <string name="p2_core_goal_stop_waiting">Nu mai aștepta</string>
     <string name="p2_core_update_unreachable">Sursa actualizărilor nu a putut fi contactată</string>
     <string name="p2_core_update_behind_unknown">În urmă cu un număr necunoscut de commituri</string>
+    <string name="p2_core_update_release_available">Versiunea %1$s este disponibilă</string>
     <string name="p2_core_update_up_to_date">La zi</string>
     <string name="p2_core_effort_minimal">Minim</string>
     <string name="p2_core_effort_low">Scăzut</string>

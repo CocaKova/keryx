@@ -142,6 +142,7 @@
     <string name="p2_core_goal_stop_waiting">Niet meer wachten</string>
     <string name="p2_core_update_unreachable">Kon de updatebron niet bereiken</string>
     <string name="p2_core_update_behind_unknown">Een onbekend aantal commits achter</string>
+    <string name="p2_core_update_release_available">Versie %1$s is beschikbaar</string>
     <string name="p2_core_update_up_to_date">Bijgewerkt</string>
     <string name="p2_core_effort_minimal">Minimaal</string>
     <string name="p2_core_effort_low">Laag</string>

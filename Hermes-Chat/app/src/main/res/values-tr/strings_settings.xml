@@ -295,6 +295,7 @@
     <string name="settings_update_sub_updating">Güncelleniyor…</string>
     <string name="settings_update_sub_unknown">Hermes güncel mi?</string>
     <string name="settings_update_sub_behind_unknown">geride, sayı bilinmiyor</string>
+    <string name="settings_update_sub_release_available">%1$s kullanılabilir</string>
     <string name="settings_update_sub_current">güncel</string>
     <plurals name="settings_update_sub_behind">
         <item quantity="one">%d geride</item>

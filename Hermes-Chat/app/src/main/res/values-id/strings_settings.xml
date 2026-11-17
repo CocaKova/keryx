@@ -291,6 +291,7 @@
     <string name="settings_update_sub_updating">Memperbarui…</string>
     <string name="settings_update_sub_unknown">Apakah Hermes terbaru?</string>
     <string name="settings_update_sub_behind_unknown">tertinggal, jumlah tidak diketahui</string>
+    <string name="settings_update_sub_release_available">%1$s tersedia</string>
     <string name="settings_update_sub_current">terbaru</string>
     <plurals name="settings_update_sub_behind">
         <item quantity="other">tertinggal %d</item>

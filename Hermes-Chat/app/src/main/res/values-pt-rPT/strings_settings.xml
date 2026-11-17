@@ -295,6 +295,7 @@
     <string name="settings_update_sub_updating">A atualizar…</string>
     <string name="settings_update_sub_unknown">O Hermes está atualizado?</string>
     <string name="settings_update_sub_behind_unknown">atrasado, número desconhecido</string>
+    <string name="settings_update_sub_release_available">%1$s disponível</string>
     <string name="settings_update_sub_current">atualizado</string>
     <plurals name="settings_update_sub_behind">
         <item quantity="one">%d atrás</item>

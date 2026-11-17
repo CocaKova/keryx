@@ -150,6 +150,7 @@
     <string name="p2_core_goal_stop_waiting">إيقاف الانتظار</string>
     <string name="p2_core_update_unreachable">تعذّر الوصول إلى مصدر التحديث</string>
     <string name="p2_core_update_behind_unknown">متأخر بعدد غير معروف من الإيداعات</string>
+    <string name="p2_core_update_release_available">الإصدار %1$s متاح</string>
     <string name="p2_core_update_up_to_date">محدَّث</string>
     <string name="p2_core_effort_minimal">أدنى</string>
     <string name="p2_core_effort_low">منخفض</string>

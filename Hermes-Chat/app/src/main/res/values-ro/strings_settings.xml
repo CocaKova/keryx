@@ -299,6 +299,7 @@
     <string name="settings_update_sub_updating">Se actualizează…</string>
     <string name="settings_update_sub_unknown">E Hermes la zi?</string>
     <string name="settings_update_sub_behind_unknown">în urmă, număr necunoscut</string>
+    <string name="settings_update_sub_release_available">%1$s disponibilă</string>
     <string name="settings_update_sub_current">la zi</string>
     <plurals name="settings_update_sub_behind">
         <item quantity="one">%d în urmă</item>

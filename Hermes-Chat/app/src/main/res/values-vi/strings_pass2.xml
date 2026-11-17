@@ -140,6 +140,7 @@
     <string name="p2_core_goal_stop_waiting">Thôi chờ</string>
     <string name="p2_core_update_unreachable">Không kết nối được nguồn cập nhật</string>
     <string name="p2_core_update_behind_unknown">Chậm hơn, không rõ bao nhiêu commit</string>
+    <string name="p2_core_update_release_available">Đã có phiên bản %1$s</string>
     <string name="p2_core_update_up_to_date">Đã mới nhất</string>
     <string name="p2_core_effort_minimal">Tối thiểu</string>
     <string name="p2_core_effort_low">Thấp</string>

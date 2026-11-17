@@ -639,7 +639,9 @@ internal fun updateSubtitle(viewModel: ChatViewModel): String {
     val behind = UpdatePlanner.behind(b.plugin, b.check)
     val count = when (val n = behind?.count) {
         null -> null
-        -1 -> stringResource(R.string.settings_update_sub_behind_unknown)
+        -1 -> behind?.version?.takeIf { it.isNotBlank() }
+            ?.let { stringResource(R.string.settings_update_sub_release_available, it) }
+            ?: stringResource(R.string.settings_update_sub_behind_unknown)
         0 -> stringResource(R.string.settings_update_sub_current)
         else -> (n ?: 0).let { pluralStringResource(R.plurals.settings_update_sub_behind, it, it) }
     }

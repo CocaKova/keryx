@@ -291,6 +291,7 @@
     <string name="settings_update_sub_updating">업데이트 중…</string>
     <string name="settings_update_sub_unknown">Hermes가 최신인가요?</string>
     <string name="settings_update_sub_behind_unknown">뒤처짐, 개수 알 수 없음</string>
+    <string name="settings_update_sub_release_available">%1$s 사용 가능</string>
     <string name="settings_update_sub_current">최신 상태</string>
     <plurals name="settings_update_sub_behind">
         <item quantity="other">%d개 뒤처짐</item>

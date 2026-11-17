@@ -332,6 +332,8 @@ data class BehindReading(
     /** Counted against refs already on the host (the plugin) — as old as [checkedAt]. */
     val fromLocalRefs: Boolean,
     val checkedAt: String,
+    /** With -1 on a release channel: the release on offer ("0.23.1"). Releases come without a count. */
+    val version: String = "",
 )
 
 object UpdatePlanner {
@@ -371,7 +373,7 @@ object UpdatePlanner {
         return when {
             dash != null && dash >= 0 -> BehindReading(dash, fromLocalRefs = false, checkedAt = "")
             dash == -1 && local != null && local > 0 -> localReading
-            dash == -1 -> BehindReading(-1, fromLocalRefs = false, checkedAt = "")
+            dash == -1 -> BehindReading(-1, fromLocalRefs = false, checkedAt = "", version = releaseName(check.sourceVersion))
             local != null && local >= 0 -> localReading
             localReading != null -> localReading
             check != null -> BehindReading(null, fromLocalRefs = false, checkedAt = "")
@@ -379,10 +381,17 @@ object UpdatePlanner {
         }
     }
 
-    /** One line for the count. A count nobody could take is never "up to date". */
+    /** "v0.23.1" → "0.23.1"; blank stays blank. */
+    fun releaseName(raw: String): String = raw.trim().removePrefix("v").removePrefix("V")
+
+    /**
+     * One line for the count. A count nobody could take is never "up to date". A release
+     * channel (stable) never counts commits, so its -1 names the release instead.
+     */
     fun behindLine(b: BehindReading?): String = when (val n = b?.count) {
         null -> CoreWords.t(Phrase.UPDATE_UNREACHABLE)
-        -1 -> CoreWords.t(Phrase.UPDATE_BEHIND_UNKNOWN)
+        -1 -> if (b.version.isNotBlank()) CoreWords.t(Phrase.UPDATE_RELEASE_AVAILABLE, b.version)
+              else CoreWords.t(Phrase.UPDATE_BEHIND_UNKNOWN)
         0 -> CoreWords.t(Phrase.UPDATE_UP_TO_DATE)
         else -> CoreWords.n(CountPhrase.UPDATE_COMMITS_BEHIND, n)
     }

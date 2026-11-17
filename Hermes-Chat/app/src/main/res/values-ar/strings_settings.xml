@@ -311,6 +311,7 @@
     <string name="settings_update_sub_updating">جارٍ التحديث…</string>
     <string name="settings_update_sub_unknown">هل Hermes محدّث؟</string>
     <string name="settings_update_sub_behind_unknown">متأخر، العدد غير معروف</string>
+    <string name="settings_update_sub_release_available">%1$s متاح</string>
     <string name="settings_update_sub_current">محدّث</string>
     <plurals name="settings_update_sub_behind">
         <item quantity="zero">متأخر بـ %d</item>
