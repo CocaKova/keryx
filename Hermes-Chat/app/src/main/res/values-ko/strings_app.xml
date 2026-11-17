@@ -278,4 +278,8 @@
     <string name="app_tour_done">완료</string>
     <string name="app_tour_got_it">확인</string>
     <string name="app_tour_next">다음</string>
+    <string name="app_bulk_archived">보관됨: %1$d</string>
+    <string name="app_bulk_restored">복원됨: %1$d</string>
+    <string name="app_bulk_deleted">삭제됨: %1$d</string>
+    <string name="app_bulk_failed">%1$d개가 처리되지 않았습니다. %2$s</string>
 </resources>

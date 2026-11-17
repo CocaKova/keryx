@@ -247,6 +247,10 @@
     <string name="agent_loading">Loading…</string>
     <!-- Extra files that ship beside a skill's SKILL.md. -->
     <string name="agent_forge_sidecar_files">Sidecar files</string>
+    <string name="agent_forge_open_file">Open file</string>
+    <string name="agent_forge_back_to_skill">Back to SKILL.md</string>
+    <string name="agent_forge_file_not_text">Can\'t show this file here: %1$s</string>
+    <string name="agent_forge_file_needs_update">Opening skill files needs keryx-stream 0.8.1 or newer on your Hermes.</string>
     <string name="agent_forge_delete_title">Delete this skill?</string>
     <string name="agent_forge_delete_body">“%1$s” moves to the trash and stops loading into the agent. You can restore it from Skills ▸ Trash until you purge it.</string>
     <string name="agent_forge_discard_title">Discard changes?</string>

@@ -605,4 +605,14 @@
     <string name="chat_flight_all_done">tüm adımlar tamamlandı</string>
     <string name="chat_flight_next">sıradaki: %1$s</string>
     <string name="chat_join_sub">#alias:server veya !roomid:server</string>
+    <string name="chat_select">Seç</string>
+    <string name="chat_select_all">Tümünü seç</string>
+    <string name="chat_select_none">Seçimi kaldır</string>
+    <string name="chat_selection_done">Seçimi bitir</string>
+    <string name="chat_restore">Geri yükle</string>
+    <string name="chat_selected_count">Seçili: %1$d</string>
+    <string name="chat_delete_many_title">Seçili %1$d silinsin mi?</string>
+    <string name="chat_delete_many_body">Bu oturumları ve tüm dökümlerini ağ geçidinden siler. Geri alınamaz. Arşivlemek onları saklar.</string>
+    <string name="chat_row_picked">Seçili</string>
+    <string name="chat_row_not_picked">Seçili değil</string>
 </resources>

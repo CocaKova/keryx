@@ -651,4 +651,14 @@
     <string name="chat_flight_all_done">všechny kroky přistály</string>
     <string name="chat_flight_next">další: %1$s</string>
     <string name="chat_join_sub">#alias:server nebo !roomid:server</string>
+    <string name="chat_select">Vybrat</string>
+    <string name="chat_select_all">Vybrat vše</string>
+    <string name="chat_select_none">Zrušit výběr</string>
+    <string name="chat_selection_done">Hotovo</string>
+    <string name="chat_restore">Obnovit</string>
+    <string name="chat_selected_count">Vybráno: %1$d</string>
+    <string name="chat_delete_many_title">Smazat vybrané (%1$d)?</string>
+    <string name="chat_delete_many_body">Smaže tyto relace i celé jejich přepisy z brány. Nelze vrátit zpět. Archivace je naopak zachová.</string>
+    <string name="chat_row_picked">Vybráno</string>
+    <string name="chat_row_not_picked">Nevybráno</string>
 </resources>

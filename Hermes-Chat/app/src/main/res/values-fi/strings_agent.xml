@@ -208,6 +208,10 @@
     <string name="agent_forge_load_failed">Taidon lataus epäonnistui: %1$s</string>
     <string name="agent_loading">Ladataan…</string>
     <string name="agent_forge_sidecar_files">Liitetiedostot</string>
+    <string name="agent_forge_open_file">Avaa tiedosto</string>
+    <string name="agent_forge_back_to_skill">Takaisin SKILL.md-tiedostoon</string>
+    <string name="agent_forge_file_not_text">Tiedostoa ei voi näyttää tässä: %1$s</string>
+    <string name="agent_forge_file_needs_update">Taitotiedostojen avaaminen vaatii Hermesiin keryx-stream 0.8.1:n tai uudemman.</string>
     <string name="agent_forge_delete_title">Poistetaanko tämä taito?</string>
     <string name="agent_forge_delete_body">“%1$s” siirtyy roskakoriin eikä enää lataudu agentille. Voit palauttaa sen kohdasta Taidot ▸ Roskakori, kunnes hävität sen.</string>
     <string name="agent_forge_discard_title">Hylätäänkö muutokset?</string>

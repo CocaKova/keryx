@@ -284,4 +284,8 @@
     <string name="app_tour_done">Hotovo</string>
     <string name="app_tour_got_it">Rozumím</string>
     <string name="app_tour_next">Další</string>
+    <string name="app_bulk_archived">Archivováno: %1$d</string>
+    <string name="app_bulk_restored">Obnoveno: %1$d</string>
+    <string name="app_bulk_deleted">Smazáno: %1$d</string>
+    <string name="app_bulk_failed">Neprošlo: %1$d. %2$s</string>
 </resources>

@@ -521,6 +521,10 @@ class HubDelegate(
         client()?.skillGet(name)
             ?: Result.failure(IllegalStateException(KeryxText.get(R.string.agent_link_off_short)))
 
+    suspend fun skillFile(name: String, path: String): Result<chat.keryx.app.data.remote.HermesStreamClient.SkillFile> =
+        client()?.skillFile(name, path)
+            ?: Result.failure(IllegalStateException(KeryxText.get(R.string.agent_link_off_short)))
+
     /** Save a SKILL.md rewrite. [onDone] gets (success, message) — the gateway's own note on
      *  success ("index refreshes for new sessions") or its validation/scan error verbatim. */
     fun skillSave(name: String, content: String, onDone: (Boolean, String) -> Unit) {

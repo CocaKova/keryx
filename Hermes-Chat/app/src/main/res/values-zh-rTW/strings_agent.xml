@@ -194,6 +194,10 @@
     <string name="agent_forge_load_failed">無法載入技能：%1$s</string>
     <string name="agent_loading">載入中…</string>
     <string name="agent_forge_sidecar_files">附屬檔案</string>
+    <string name="agent_forge_open_file">開啟檔案</string>
+    <string name="agent_forge_back_to_skill">返回 SKILL.md</string>
+    <string name="agent_forge_file_not_text">無法在此顯示這個檔案：%1$s</string>
+    <string name="agent_forge_file_needs_update">開啟技能檔案需要你的 Hermes 安裝 keryx-stream 0.8.1 或更新版本。</string>
     <string name="agent_forge_delete_title">要刪除這個技能嗎？</string>
     <string name="agent_forge_delete_body">「%1$s」會移到垃圾桶，不再載入到代理中。在永久刪除之前，你都可以從 技能 ▸ 垃圾桶 還原它。</string>
     <string name="agent_forge_discard_title">要捨棄變更嗎？</string>

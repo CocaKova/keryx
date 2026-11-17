@@ -278,4 +278,8 @@
     <string name="app_tour_done">Selesai</string>
     <string name="app_tour_got_it">Mengerti</string>
     <string name="app_tour_next">Berikutnya</string>
+    <string name="app_bulk_archived">Diarsipkan: %1$d</string>
+    <string name="app_bulk_restored">Dipulihkan: %1$d</string>
+    <string name="app_bulk_deleted">Dihapus: %1$d</string>
+    <string name="app_bulk_failed">%1$d tidak berhasil. %2$s</string>
 </resources>

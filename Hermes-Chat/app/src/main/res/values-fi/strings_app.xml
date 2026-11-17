@@ -280,4 +280,8 @@
     <string name="app_tour_done">Valmis</string>
     <string name="app_tour_got_it">Selvä</string>
     <string name="app_tour_next">Seuraava</string>
+    <string name="app_bulk_archived">Arkistoitu: %1$d</string>
+    <string name="app_bulk_restored">Palautettu: %1$d</string>
+    <string name="app_bulk_deleted">Poistettu: %1$d</string>
+    <string name="app_bulk_failed">%1$d ei onnistunut. %2$s</string>
 </resources>

@@ -288,4 +288,8 @@
     <string name="app_tour_done">تم</string>
     <string name="app_tour_got_it">فهمت</string>
     <string name="app_tour_next">التالي</string>
+    <string name="app_bulk_archived">تمت الأرشفة: %1$d</string>
+    <string name="app_bulk_restored">تمت الاستعادة: %1$d</string>
+    <string name="app_bulk_deleted">تم الحذف: %1$d</string>
+    <string name="app_bulk_failed">لم يكتمل %1$d. %2$s</string>
 </resources>

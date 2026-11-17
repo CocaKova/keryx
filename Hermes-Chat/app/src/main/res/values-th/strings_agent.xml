@@ -194,6 +194,10 @@
     <string name="agent_forge_load_failed">โหลดทักษะไม่ได้: %1$s</string>
     <string name="agent_loading">กำลังโหลด…</string>
     <string name="agent_forge_sidecar_files">ไฟล์ประกอบ</string>
+    <string name="agent_forge_open_file">เปิดไฟล์</string>
+    <string name="agent_forge_back_to_skill">กลับไปที่ SKILL.md</string>
+    <string name="agent_forge_file_not_text">ไม่สามารถแสดงไฟล์นี้ที่นี่: %1$s</string>
+    <string name="agent_forge_file_needs_update">การเปิดไฟล์สกิลต้องใช้ keryx-stream 0.8.1 ขึ้นไปบน Hermes ของคุณ</string>
     <string name="agent_forge_delete_title">ลบทักษะนี้ไหม</string>
     <string name="agent_forge_delete_body">“%1$s” จะย้ายไปถังขยะและไม่ถูกโหลดเข้าเอเจนต์อีก คุณกู้คืนได้จาก ทักษะ ▸ ถังขยะ จนกว่าจะลบถาวร</string>
     <string name="agent_forge_discard_title">ทิ้งการเปลี่ยนแปลงไหม</string>

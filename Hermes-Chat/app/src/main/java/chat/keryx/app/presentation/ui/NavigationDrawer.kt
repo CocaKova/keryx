@@ -86,6 +86,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.layout.widthIn
 import chat.keryx.core.model.RoomInvite
 import chat.keryx.core.model.RoomProfile
 import chat.keryx.core.model.RoomSigil
@@ -107,6 +108,8 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.semantics.liveRegion
 import chat.keryx.app.presentation.ui.components.keryxLightSweep
 import androidx.compose.runtime.setValue
 import chat.keryx.app.presentation.ui.components.KeryxType
@@ -500,6 +503,15 @@ fun NavigationDrawerContent(
                 if (lens == LENS_ARCHIVED && drawerVisible) viewModel.sessions.loadArchivedSessions()
             }
             val lensRows = if (lens == LENS_ARCHIVED && query.isBlank()) archivedRooms else rooms
+            // Select mode (3.1): long-press → Select, then tap rows to gather them and archive,
+            // restore or delete the lot at once. Leaves on Back, on a lens change, and when the
+            // drawer shuts, so a half-made pick never waits behind a closed drawer.
+            var picking by remember { mutableStateOf(false) }
+            var picked by remember { mutableStateOf(emptySet<String>()) }
+            var confirmBulkDelete by remember { mutableStateOf(false) }
+            val endPicking = { picking = false; picked = emptySet(); confirmBulkDelete = false }
+            LaunchedEffect(lens, drawerVisible) { if (!drawerVisible || picking) endPicking() }
+            androidx.activity.compose.BackHandler(enabled = picking && drawerVisible) { endPicking() }
             val filtered = when {
                 query.isNotBlank() -> rooms.filter {
                     it.name.contains(query, ignoreCase = true) || it.id.contains(query, ignoreCase = true)
@@ -592,6 +604,37 @@ fun NavigationDrawerContent(
             // The drawer opens at its top, where the lights and the places are.
             val drawerList = androidx.compose.foundation.lazy.rememberLazyListState()
             LaunchedEffect(drawerVisible) { if (drawerVisible) drawerList.scrollToItem(0) }
+            // Rows that can be picked are the ones the list is showing (not the deck's tiles);
+            // a pick whose row has left the list (archived elsewhere, deleted) drops out.
+            val pickable = remember(sections) { sections.flatMap { sec -> sec.rows.map { it.id } }.toSet() }
+            val livePick = picked intersect pickable
+            if (picking) SessionPickBar(
+                count = livePick.size,
+                allPicked = pickable.isNotEmpty() && livePick.size == pickable.size,
+                archivedLens = lens == LENS_ARCHIVED,
+                onSelectAll = { picked = if (livePick.size == pickable.size) emptySet() else pickable },
+                onArchive = {
+                    if (lens == LENS_ARCHIVED) viewModel.sessions.unarchiveSessions(livePick)
+                    else viewModel.sessions.archiveSessions(livePick)
+                    endPicking()
+                },
+                onDelete = { confirmBulkDelete = true },
+                onClose = endPicking,
+            )
+            if (confirmBulkDelete && livePick.isNotEmpty()) AlertDialog(
+                shape = androidx.compose.foundation.shape.RoundedCornerShape(KeryxRadius.sheet),
+                onDismissRequest = { confirmBulkDelete = false },
+                title = { Text(stringResource(R.string.chat_delete_many_title, livePick.size), fontSize = KeryxType.titleLarge) },
+                text = { Text(stringResource(R.string.chat_delete_many_body), fontSize = KeryxType.body) },
+                confirmButton = {
+                    TextButton(onClick = { viewModel.sessions.deleteSessions(livePick); endPicking() }) {
+                        Text(stringResource(R.string.chat_delete), color = MaterialTheme.colorScheme.error)
+                    }
+                },
+                dismissButton = {
+                    TextButton(onClick = { confirmBulkDelete = false }) { Text(stringResource(R.string.chat_cancel)) }
+                },
+            )
             LazyColumn(state = drawerList, modifier = Modifier.weight(1f)) {
                 // 3.0: the drawer's head scrolls with the list. The agent, the bot lights, the
                 // places, search and the lenses open the drawer at the top; scroll into your
@@ -898,7 +941,15 @@ fun NavigationDrawerContent(
                         isSelected = currentRoom?.id == room.id,
                         isPinned = room.id in pinnedRoomIds,
                         isTemporary = room.id in tempSessionIds,
-                        onClick = { onRoomSelected(room) },
+                        onClick = {
+                            if (picking) picked = if (room.id in picked) picked - room.id else picked + room.id
+                            else onRoomSelected(room)
+                        },
+                        picking = picking,
+                        picked = room.id in picked,
+                        onPick = if (direct) {
+                            { picking = true; picked = picked + room.id }
+                        } else null,
                         onTogglePin = { viewModel.sessions.togglePin(room.id) },
                         lexicon = lexicon,
                         // Direct door only: the gateway's read watermark can be pushed back by
@@ -1288,6 +1339,11 @@ fun RoomRow(
     onInvite: ((String) -> Unit)? = null,
     // Gateway-only affordances (the row IS a session) — null on Matrix.
     onRename: ((String) -> Unit)? = null,
+    /** Starts the drawer's Select mode with this row picked (3.1). */
+    onPick: (() -> Unit)? = null,
+    /** Select mode is on: a tap or a long-press toggles this row ([onClick] does it). */
+    picking: Boolean = false,
+    picked: Boolean = false,
     onDelete: (() -> Unit)? = null,
     onArchive: (() -> Unit)? = null,
     onUnarchive: (() -> Unit)? = null,
@@ -1331,7 +1387,7 @@ fun RoomRow(
     var confirmDelete by remember { mutableStateOf(false) }
     var moveOpen by remember { mutableStateOf(false) }
     val hasMenu = onLeave != null || onInvite != null || onRename != null || onDelete != null || onMarkUnread != null ||
-        onArchive != null || onUnarchive != null
+        onArchive != null || onUnarchive != null || onPick != null
     // Last-message snippet, resolved lazily per row (cached in the VM keyed on room.timestamp so
     // it only refetches after new activity). Keyed on the timestamp so a new message refreshes it.
     val preview by produceState<String?>(initialValue = null, room.id, room.timestamp) {
@@ -1340,7 +1396,7 @@ fun RoomRow(
     // The selection wash fades between rows instead of jumping, and the row sinks under the
     // finger (2.8.1) — the ripple and the scale read the same press.
     val rowFill by animateColorAsState(
-        if (isSelected) MaterialTheme.colorScheme.primary.copy(alpha = 0.12f) else Color.Transparent,
+        if (isSelected || picked) MaterialTheme.colorScheme.primary.copy(alpha = 0.12f) else Color.Transparent,
         label = "roomFill",
     )
     // On the void the raw accent read 4.41:1 on that wash over the drawer: held to it there too.
@@ -1350,6 +1406,8 @@ fun RoomRow(
             .map { MaterialTheme.colorScheme.primary.copy(alpha = 0.12f).compositeOver(it) },
     )
     val rowPress = remember { MutableInteractionSource() }
+    val pickedLabel = stringResource(R.string.chat_row_picked)
+    val unpickedLabel = stringResource(R.string.chat_row_not_picked)
     // A fork nested under its parent (2.19): stepped in, with a quiet rail that turns into it,
     // so the family reads as one without the rows merging.
     val forkIndent = (room.forkDepth * 16).dp
@@ -1396,11 +1454,24 @@ fun RoomRow(
                 onClick = onClick,
                 onLongClick = {
                     haptics.press()
-                    if (hasMenu) menuOpen = true else onTogglePin()
+                    when {
+                        picking -> onClick()
+                        hasMenu -> menuOpen = true
+                        else -> onTogglePin()
+                    }
                 },
+            )
+            .then(
+                if (picking) Modifier.semantics {
+                    stateDescription = if (picked) pickedLabel else unpickedLabel
+                } else Modifier,
             )
             .padding(start = 8.dp, end = 10.dp, top = 10.dp, bottom = 10.dp)
     ) {
+        if (picking) {
+            PickMark(picked)
+            Spacer(modifier = Modifier.width(10.dp))
+        }
         // Long-press the avatar (specifically) to set a room photo — Matrix only.
         Box(
             modifier = if (onSetAvatar != null) Modifier.combinedClickable(
@@ -1521,6 +1592,13 @@ fun RoomRow(
         }
     }
     DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+        if (onPick != null) {
+            DropdownMenuItem(
+                text = { Text(stringResource(R.string.chat_select)) },
+                leadingIcon = { Icon(KeryxGlyphs.Check, contentDescription = null, modifier = Modifier.size(16.dp)) },
+                onClick = { menuOpen = false; onPick() },
+            )
+        }
         DropdownMenuItem(
             text = {
                 Column {
@@ -2095,3 +2173,110 @@ internal object DoorBadge {
 
 /** The drawer's own edge: a soft sheet-radius on the side that meets the room, flat at the screen edge. */
 internal val DrawerShape = RoundedCornerShape(topEnd = 24.dp, bottomEnd = 24.dp)
+
+/** The round tick a row wears in Select mode: filled with the accent when picked. */
+@Composable
+private fun PickMark(picked: Boolean) {
+    val accent = MaterialTheme.colorScheme.primary
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier = Modifier
+            .size(22.dp)
+            .clip(androidx.compose.foundation.shape.CircleShape)
+            .background(if (picked) accent else Color.Transparent)
+            .border(
+                1.5.dp,
+                if (picked) accent else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
+                androidx.compose.foundation.shape.CircleShape,
+            ),
+    ) {
+        if (picked) Icon(
+            KeryxGlyphs.Check, contentDescription = null,
+            tint = MaterialTheme.colorScheme.onPrimary,
+            modifier = Modifier.size(14.dp),
+        )
+    }
+}
+
+/** Narrower than a button's default: two verbs share a drawer's width, and "Restore" in some
+ *  languages ("Wiederherstellen") runs long. Labels shrink to fit on one line (autoSize) rather
+ *  than wrap: a two-line wrap broke German mid-word on the emulator. */
+private val pickButtonPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 10.dp, vertical = 8.dp)
+
+/**
+ * Select mode's bar (3.1), held above the list so it stays put while you scroll: how many,
+ * all/none, and the two verbs. Under the Archived lens the first verb is Restore.
+ */
+@Composable
+private fun SessionPickBar(
+    count: Int,
+    allPicked: Boolean,
+    archivedLens: Boolean,
+    onSelectAll: () -> Unit,
+    onArchive: () -> Unit,
+    onDelete: () -> Unit,
+    onClose: () -> Unit,
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(bottom = 6.dp)
+            .clip(RoundedCornerShape(14.dp))
+            .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.08f))
+            .padding(horizontal = 4.dp, vertical = 2.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            IconButton(onClick = onClose) {
+                Icon(KeryxGlyphs.Close, contentDescription = stringResource(R.string.chat_selection_done), modifier = Modifier.size(18.dp))
+            }
+            Text(
+                stringResource(R.string.chat_selected_count, count),
+                fontWeight = FontWeight.SemiBold,
+                maxLines = 1, softWrap = false,
+                autoSize = TextAutoSize.StepBased(minFontSize = 10.sp, maxFontSize = KeryxType.body, stepSize = 0.5.sp),
+                modifier = Modifier.weight(1f).semantics { liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite },
+            )
+            TextButton(onClick = onSelectAll, modifier = Modifier.widthIn(max = 150.dp)) {
+                Text(
+                    stringResource(if (allPicked) R.string.chat_select_none else R.string.chat_select_all),
+                    maxLines = 1, softWrap = false,
+                    autoSize = TextAutoSize.StepBased(minFontSize = 10.sp, maxFontSize = 14.sp, stepSize = 0.5.sp),
+                )
+            }
+        }
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier.fillMaxWidth().padding(start = 8.dp, end = 8.dp, bottom = 6.dp),
+        ) {
+            androidx.compose.material3.FilledTonalButton(
+                onClick = onArchive,
+                enabled = count > 0,
+                modifier = Modifier.weight(1f),
+                contentPadding = pickButtonPadding,
+            ) {
+                Icon(KeryxGlyphs.Archive, contentDescription = null, modifier = Modifier.size(16.dp))
+                Spacer(Modifier.width(6.dp))
+                Text(
+                    stringResource(if (archivedLens) R.string.chat_restore else R.string.chat_archive),
+                    maxLines = 1, softWrap = false,
+                    autoSize = TextAutoSize.StepBased(minFontSize = 9.sp, maxFontSize = 14.sp, stepSize = 0.5.sp),
+                )
+            }
+            androidx.compose.material3.OutlinedButton(
+                onClick = onDelete,
+                enabled = count > 0,
+                modifier = Modifier.weight(1f),
+                contentPadding = pickButtonPadding,
+                colors = androidx.compose.material3.ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
+            ) {
+                Icon(KeryxGlyphs.Trash, contentDescription = null, modifier = Modifier.size(16.dp))
+                Spacer(Modifier.width(6.dp))
+                Text(
+                    stringResource(R.string.chat_delete),
+                    maxLines = 1, softWrap = false,
+                    autoSize = TextAutoSize.StepBased(minFontSize = 9.sp, maxFontSize = 14.sp, stepSize = 0.5.sp),
+                )
+            }
+        }
+    }
+}

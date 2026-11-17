@@ -280,4 +280,8 @@
     <string name="app_tour_done">Kész</string>
     <string name="app_tour_got_it">Értem</string>
     <string name="app_tour_next">Tovább</string>
+    <string name="app_bulk_archived">Archiválva: %1$d</string>
+    <string name="app_bulk_restored">Visszaállítva: %1$d</string>
+    <string name="app_bulk_deleted">Törölve: %1$d</string>
+    <string name="app_bulk_failed">%1$d nem sikerült. %2$s</string>
 </resources>

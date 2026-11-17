@@ -605,4 +605,14 @@
     <string name="chat_flight_all_done">alle Schritte gelandet</string>
     <string name="chat_flight_next">als Nächstes: %1$s</string>
     <string name="chat_join_sub">#alias:server oder !roomid:server</string>
+    <string name="chat_select">Auswählen</string>
+    <string name="chat_select_all">Alle auswählen</string>
+    <string name="chat_select_none">Auswahl aufheben</string>
+    <string name="chat_selection_done">Auswahl beenden</string>
+    <string name="chat_restore">Wiederherstellen</string>
+    <string name="chat_selected_count">Ausgewählt: %1$d</string>
+    <string name="chat_delete_many_title">%1$d ausgewählte löschen?</string>
+    <string name="chat_delete_many_body">Löscht diese Sitzungen samt ihren vollständigen Verläufen vom Gateway. Das kann nicht rückgängig gemacht werden. Archivieren behält sie stattdessen.</string>
+    <string name="chat_row_picked">Ausgewählt</string>
+    <string name="chat_row_not_picked">Nicht ausgewählt</string>
 </resources>

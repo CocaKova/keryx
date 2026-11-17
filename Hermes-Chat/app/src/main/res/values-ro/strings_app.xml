@@ -282,4 +282,8 @@
     <string name="app_tour_done">Gata</string>
     <string name="app_tour_got_it">Am înțeles</string>
     <string name="app_tour_next">Înainte</string>
+    <string name="app_bulk_archived">Arhivate: %1$d</string>
+    <string name="app_bulk_restored">Restaurate: %1$d</string>
+    <string name="app_bulk_deleted">Șterse: %1$d</string>
+    <string name="app_bulk_failed">%1$d nu au reușit. %2$s</string>
 </resources>

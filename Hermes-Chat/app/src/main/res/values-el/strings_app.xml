@@ -280,4 +280,8 @@
     <string name="app_tour_done">Τέλος</string>
     <string name="app_tour_got_it">Κατάλαβα</string>
     <string name="app_tour_next">Επόμενο</string>
+    <string name="app_bulk_archived">Αρχειοθετήθηκαν: %1$d</string>
+    <string name="app_bulk_restored">Επαναφέρθηκαν: %1$d</string>
+    <string name="app_bulk_deleted">Διαγράφηκαν: %1$d</string>
+    <string name="app_bulk_failed">%1$d δεν ολοκληρώθηκαν. %2$s</string>
 </resources>

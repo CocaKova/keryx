@@ -208,6 +208,10 @@
     <string name="agent_forge_load_failed">Kunne ikke indlæse færdighed: %1$s</string>
     <string name="agent_loading">Indlæser…</string>
     <string name="agent_forge_sidecar_files">Ledsagende filer</string>
+    <string name="agent_forge_open_file">Åbn fil</string>
+    <string name="agent_forge_back_to_skill">Tilbage til SKILL.md</string>
+    <string name="agent_forge_file_not_text">Filen kan ikke vises her: %1$s</string>
+    <string name="agent_forge_file_needs_update">Åbning af færdighedsfiler kræver keryx-stream 0.8.1 eller nyere på din Hermes.</string>
     <string name="agent_forge_delete_title">Slet denne færdighed?</string>
     <string name="agent_forge_delete_body">»%1$s« flyttes til papirkurven og indlæses ikke længere i agenten. Du kan gendanne den fra Færdigheder ▸ Papirkurv, indtil du sletter den helt.</string>
     <string name="agent_forge_discard_title">Kassér ændringer?</string>

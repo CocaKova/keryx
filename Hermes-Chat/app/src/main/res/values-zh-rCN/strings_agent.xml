@@ -194,6 +194,10 @@
     <string name="agent_forge_load_failed">无法加载技能：%1$s</string>
     <string name="agent_loading">加载中…</string>
     <string name="agent_forge_sidecar_files">附带文件</string>
+    <string name="agent_forge_open_file">打开文件</string>
+    <string name="agent_forge_back_to_skill">返回 SKILL.md</string>
+    <string name="agent_forge_file_not_text">无法在此显示该文件：%1$s</string>
+    <string name="agent_forge_file_needs_update">打开技能文件需要你的 Hermes 安装 keryx-stream 0.8.1 或更高版本。</string>
     <string name="agent_forge_delete_title">删除此技能？</string>
     <string name="agent_forge_delete_body">“%1$s”将移到回收站，不再加载到智能体中。在彻底删除之前，你可以在 技能 ▸ 回收站 中恢复它。</string>
     <string name="agent_forge_discard_title">放弃更改？</string>

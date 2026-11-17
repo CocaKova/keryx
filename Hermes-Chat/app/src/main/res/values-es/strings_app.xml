@@ -457,4 +457,8 @@
     <string name="app_tour_got_it">Entendido</string>
     <!-- Button: the next tour stop. -->
     <string name="app_tour_next">Siguiente</string>
+    <string name="app_bulk_archived">Archivadas: %1$d</string>
+    <string name="app_bulk_restored">Restauradas: %1$d</string>
+    <string name="app_bulk_deleted">Eliminadas: %1$d</string>
+    <string name="app_bulk_failed">%1$d no se completaron. %2$s</string>
 </resources>

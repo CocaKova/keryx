@@ -697,4 +697,14 @@
     <string name="chat_flight_all_done">هبطت كل الخطوات</string>
     <string name="chat_flight_next">التالي: %1$s</string>
     <string name="chat_join_sub">#alias:server أو !roomid:server</string>
+    <string name="chat_select">تحديد</string>
+    <string name="chat_select_all">تحديد الكل</string>
+    <string name="chat_select_none">إلغاء تحديد الكل</string>
+    <string name="chat_selection_done">إنهاء التحديد</string>
+    <string name="chat_restore">استعادة</string>
+    <string name="chat_selected_count">المحدد: %1$d</string>
+    <string name="chat_delete_many_title">حذف %1$d من العناصر المحددة؟</string>
+    <string name="chat_delete_many_body">يحذف هذه الجلسات وسجلاتها كاملةً من البوابة. لا يمكن التراجع عن ذلك. الأرشفة تحتفظ بها بدلًا من ذلك.</string>
+    <string name="chat_row_picked">محدد</string>
+    <string name="chat_row_not_picked">غير محدد</string>
 </resources>

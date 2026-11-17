@@ -263,4 +263,8 @@
     <string name="app_tour_done">Готово</string>
     <string name="app_tour_got_it">Зрозуміло</string>
     <string name="app_tour_next">Далі</string>
+    <string name="app_bulk_archived">В архіві: %1$d</string>
+    <string name="app_bulk_restored">Відновлено: %1$d</string>
+    <string name="app_bulk_deleted">Видалено: %1$d</string>
+    <string name="app_bulk_failed">Не вдалося: %1$d. %2$s</string>
 </resources>

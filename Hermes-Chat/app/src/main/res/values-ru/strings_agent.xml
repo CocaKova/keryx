@@ -232,6 +232,10 @@
     <string name="agent_forge_load_failed">Не удалось загрузить навык: %1$s</string>
     <string name="agent_loading">Загрузка…</string>
     <string name="agent_forge_sidecar_files">Сопутствующие файлы</string>
+    <string name="agent_forge_open_file">Открыть файл</string>
+    <string name="agent_forge_back_to_skill">Назад к SKILL.md</string>
+    <string name="agent_forge_file_not_text">Этот файл нельзя показать здесь: %1$s</string>
+    <string name="agent_forge_file_needs_update">Чтобы открывать файлы навыков, на вашем Hermes нужен keryx-stream 0.8.1 или новее.</string>
     <string name="agent_forge_delete_title">Удалить этот навык?</string>
     <string name="agent_forge_delete_body">«%1$s» переместится в корзину и перестанет загружаться в агента. Его можно восстановить в Навыки ▸ Корзина, пока он не стёрт.</string>
     <string name="agent_forge_discard_title">Отменить изменения?</string>

@@ -45,6 +45,13 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import chat.keryx.app.data.remote.HermesStreamClient.SkillDetail
+import chat.keryx.app.data.remote.HermesStreamClient.SkillFile
+import chat.keryx.app.data.remote.HermesStreamClient.GatewayError
+import chat.keryx.app.KeryxText
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.semantics.Role
 import chat.keryx.app.presentation.ChatViewModel
 
 /**
@@ -76,6 +83,11 @@ fun SkillForgeSheet(
     var statusLine by remember { mutableStateOf<String?>(null) }
     var confirmDiscard by remember { mutableStateOf(false) }
     var confirmDelete by remember { mutableStateOf(false) }
+    // A sidecar file opened from the list under SKILL.md (3.1): an agent's edit often lands in
+    // references/…, and a name you couldn't open hid it.
+    var openFile by remember { mutableStateOf<String?>(null) }
+    var fileBody by remember { mutableStateOf<SkillFile?>(null) }
+    var fileError by remember { mutableStateOf<String?>(null) }
 
     LaunchedEffect(skillName) {
         viewModel.hub.skillDetail(skillName)
@@ -83,8 +95,29 @@ fun SkillForgeSheet(
             .onFailure { loadError = it.message }
     }
 
+    LaunchedEffect(openFile) {
+        val path = openFile ?: return@LaunchedEffect
+        val name = detail?.name ?: skillName
+        fileBody = null
+        fileError = null
+        viewModel.hub.skillFile(name, path)
+            .onSuccess { fileBody = it }
+            .onFailure { e ->
+                // An older keryx-stream has no file route: its 404 carries no JSON message.
+                fileError = if ((e as? GatewayError)?.httpStatus == 404 && e.message.orEmpty().startsWith("HTTP"))
+                    KeryxText.get(R.string.agent_forge_file_needs_update)
+                else e.message
+            }
+    }
+
     val dirty = editing && draft != detail?.content
-    val requestClose = { if (dirty) confirmDiscard = true else onDismiss() }
+    val requestClose = {
+        when {
+            openFile != null -> openFile = null
+            dirty -> confirmDiscard = true
+            else -> onDismiss()
+        }
+    }
 
     // 1.23: the Forge joins the KeryxSpace family — same dusk chrome as the Hub and Missions,
     // its skill path riding the live slot, edit/save as space actions.
@@ -104,7 +137,7 @@ fun SkillForgeSheet(
         },
         actions = {
             val d = detail
-            if (d != null && !d.readonly && !editing) {
+            if (d != null && !d.readonly && !editing && openFile == null) {
                 IconButton(onClick = { confirmDelete = true }) {
                     Icon(
                         Icons.Default.Delete,
@@ -172,6 +205,12 @@ fun SkillForgeSheet(
                                 fontFamily = FontFamily.Monospace,
                             ),
                         )
+                        openFile != null -> SkillFileView(
+                            path = openFile.orEmpty(),
+                            file = fileBody,
+                            error = fileError,
+                            onBack = { openFile = null },
+                        )
                         else -> Column(
                             modifier = Modifier
                                 .fillMaxSize()
@@ -193,14 +232,26 @@ fun SkillForgeSheet(
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
                                 d.files.forEach { f ->
-                                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                    Row(
+                                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .heightIn(min = 40.dp)
+                                            .clickable(
+                                                onClickLabel = stringResource(R.string.agent_forge_open_file),
+                                                role = Role.Button,
+                                            ) { openFile = f },
+                                    ) {
                                         Text("·", fontSize = KeryxType.micro, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                         Text(
                                             f,
-                                            fontSize = KeryxType.micro,
+                                            fontSize = KeryxType.caption,
                                             fontFamily = FontFamily.Monospace,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            color = MaterialTheme.colorScheme.primary,
+                                            modifier = Modifier.weight(1f),
                                         )
+                                        Text("›", fontSize = KeryxType.caption, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                     }
                                 }
                             }
@@ -253,4 +304,74 @@ fun SkillForgeSheet(
             },
         )
     }
+}
+
+/**
+ * One sidecar file, read-only. Markdown and plain text read like SKILL.md does; anything else
+ * (a script, a template) shows as a code block so its whitespace survives.
+ */
+@Composable
+private fun SkillFileView(path: String, file: SkillFile?, error: String?, onBack: () -> Unit) {
+    Column(modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = 40.dp)
+                .clickable(role = Role.Button, onClick = onBack),
+        ) {
+            Icon(
+                Icons.AutoMirrored.Filled.ArrowBack,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary,
+            )
+            Text(
+                stringResource(R.string.agent_forge_back_to_skill),
+                fontSize = KeryxType.caption,
+                color = MaterialTheme.colorScheme.primary,
+            )
+        }
+        Text(
+            path,
+            fontSize = KeryxType.micro,
+            fontFamily = FontFamily.Monospace,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(bottom = 10.dp),
+        )
+        when {
+            error != null -> Text(
+                stringResource(R.string.agent_forge_load_failed, error),
+                color = MaterialTheme.colorScheme.error,
+                fontSize = KeryxType.caption,
+            )
+            file == null -> Text(
+                stringResource(R.string.agent_loading),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontSize = KeryxType.caption,
+            )
+            file.content == null -> Text(
+                stringResource(R.string.agent_forge_file_not_text, file.note.orEmpty()),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontSize = KeryxType.caption,
+            )
+            else -> MessageContent(
+                content = skillFileMarkdown(path, file.content),
+                textColor = MaterialTheme.colorScheme.onSurface,
+                isAgent = false,
+            )
+        }
+        Spacer(Modifier.height(24.dp))
+    }
+}
+
+/** Markdown/text files render as written; any other file goes in a fence long enough that a
+ *  ``` inside it can't close the block early. */
+internal fun skillFileMarkdown(path: String, content: String): String {
+    val ext = path.substringAfterLast('.', "").lowercase()
+    if (ext in setOf("md", "markdown", "txt", "")) return content
+    val longestRun = Regex("`+").findAll(content).maxOfOrNull { it.value.length } ?: 0
+    val fence = "`".repeat(maxOf(3, longestRun + 1))
+    val lang = when (ext) { "py" -> "python"; "sh", "bash" -> "bash"; "js", "mjs" -> "javascript"; "ts" -> "typescript"; "yml" -> "yaml"; else -> ext }
+    return "$fence$lang\n${content.trimEnd('\n')}\n$fence"
 }

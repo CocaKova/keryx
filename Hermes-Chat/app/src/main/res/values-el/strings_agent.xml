@@ -208,6 +208,10 @@
     <string name="agent_forge_load_failed">Δεν ήταν δυνατή η φόρτωση της δεξιότητας: %1$s</string>
     <string name="agent_loading">Φόρτωση…</string>
     <string name="agent_forge_sidecar_files">Συνοδευτικά αρχεία</string>
+    <string name="agent_forge_open_file">Άνοιγμα αρχείου</string>
+    <string name="agent_forge_back_to_skill">Πίσω στο SKILL.md</string>
+    <string name="agent_forge_file_not_text">Δεν είναι δυνατή η εμφάνιση αυτού του αρχείου εδώ: %1$s</string>
+    <string name="agent_forge_file_needs_update">Για το άνοιγμα αρχείων δεξιοτήτων χρειάζεται keryx-stream 0.8.1 ή νεότερο στο Hermes σου.</string>
     <string name="agent_forge_delete_title">Διαγραφή αυτής της δεξιότητας;</string>
     <string name="agent_forge_delete_body">Η «%1$s» μεταφέρεται στον κάδο και δεν φορτώνεται πια στον πράκτορα. Μπορείτε να την επαναφέρετε από Δεξιότητες ▸ Κάδος μέχρι να τη διαγράψετε οριστικά.</string>
     <string name="agent_forge_discard_title">Απόρριψη αλλαγών;</string>

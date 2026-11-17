@@ -628,4 +628,14 @@
     <string name="chat_flight_all_done">כל השלבים נחתו</string>
     <string name="chat_flight_next">הבא: %1$s</string>
     <string name="chat_join_sub">#alias:server או !roomid:server</string>
+    <string name="chat_select">בחירה</string>
+    <string name="chat_select_all">בחירת הכול</string>
+    <string name="chat_select_none">ביטול הבחירה</string>
+    <string name="chat_selection_done">סיום הבחירה</string>
+    <string name="chat_restore">שחזור</string>
+    <string name="chat_selected_count">נבחרו: %1$d</string>
+    <string name="chat_delete_many_title">למחוק %1$d שנבחרו?</string>
+    <string name="chat_delete_many_body">מוחק את השיחות האלה ואת התמלילים המלאים שלהן מהשער. אי אפשר לבטל. העברה לארכיון שומרת אותן.</string>
+    <string name="chat_row_picked">נבחר</string>
+    <string name="chat_row_not_picked">לא נבחר</string>
 </resources>

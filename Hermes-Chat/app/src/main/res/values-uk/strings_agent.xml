@@ -232,6 +232,10 @@
     <string name="agent_forge_load_failed">Не вдалося завантажити навичку: %1$s</string>
     <string name="agent_loading">Завантаження…</string>
     <string name="agent_forge_sidecar_files">Супровідні файли</string>
+    <string name="agent_forge_open_file">Відкрити файл</string>
+    <string name="agent_forge_back_to_skill">Назад до SKILL.md</string>
+    <string name="agent_forge_file_not_text">Цей файл не можна показати тут: %1$s</string>
+    <string name="agent_forge_file_needs_update">Щоб відкривати файли навичок, на вашому Hermes потрібен keryx-stream 0.8.1 або новіший.</string>
     <string name="agent_forge_delete_title">Видалити цю навичку?</string>
     <string name="agent_forge_delete_body">«%1$s» переміститься в кошик і перестане завантажуватися в агента. Її можна відновити в Навички ▸ Кошик, доки її не стерто.</string>
     <string name="agent_forge_discard_title">Відкинути зміни?</string>

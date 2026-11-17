@@ -280,4 +280,8 @@
     <string name="app_tour_done">Færdig</string>
     <string name="app_tour_got_it">Forstået</string>
     <string name="app_tour_next">Næste</string>
+    <string name="app_bulk_archived">Arkiveret: %1$d</string>
+    <string name="app_bulk_restored">Gendannet: %1$d</string>
+    <string name="app_bulk_deleted">Slettet: %1$d</string>
+    <string name="app_bulk_failed">%1$d gik ikke igennem. %2$s</string>
 </resources>

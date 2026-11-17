@@ -194,6 +194,10 @@
     <string name="agent_forge_load_failed">Không tải được kỹ năng: %1$s</string>
     <string name="agent_loading">Đang tải…</string>
     <string name="agent_forge_sidecar_files">Tệp đi kèm</string>
+    <string name="agent_forge_open_file">Mở tệp</string>
+    <string name="agent_forge_back_to_skill">Quay lại SKILL.md</string>
+    <string name="agent_forge_file_not_text">Không thể hiển thị tệp này ở đây: %1$s</string>
+    <string name="agent_forge_file_needs_update">Mở tệp kỹ năng cần keryx-stream 0.8.1 trở lên trên Hermes của bạn.</string>
     <string name="agent_forge_delete_title">Xóa kỹ năng này?</string>
     <string name="agent_forge_delete_body">“%1$s” sẽ vào thùng rác và không còn được nạp vào tác tử. Bạn có thể khôi phục từ Kỹ năng ▸ Thùng rác cho đến khi xóa vĩnh viễn.</string>
     <string name="agent_forge_discard_title">Bỏ thay đổi?</string>

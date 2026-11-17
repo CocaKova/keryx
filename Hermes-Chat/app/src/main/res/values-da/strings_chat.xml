@@ -605,4 +605,14 @@
     <string name="chat_flight_all_done">alle skridt er landet</string>
     <string name="chat_flight_next">næste: %1$s</string>
     <string name="chat_join_sub">#alias:server eller !roomid:server</string>
+    <string name="chat_select">Vælg</string>
+    <string name="chat_select_all">Vælg alle</string>
+    <string name="chat_select_none">Fravælg alle</string>
+    <string name="chat_selection_done">Færdig med at vælge</string>
+    <string name="chat_restore">Gendan</string>
+    <string name="chat_selected_count">Valgt: %1$d</string>
+    <string name="chat_delete_many_title">Slet %1$d valgte?</string>
+    <string name="chat_delete_many_body">Sletter disse sessioner og hele deres udskrifter fra gatewayen. Det kan ikke fortrydes. Arkivering beholder dem i stedet.</string>
+    <string name="chat_row_picked">Valgt</string>
+    <string name="chat_row_not_picked">Ikke valgt</string>
 </resources>

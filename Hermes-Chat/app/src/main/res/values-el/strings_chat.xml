@@ -605,4 +605,14 @@
     <string name="chat_flight_all_done">όλα τα βήματα προσγειώθηκαν</string>
     <string name="chat_flight_next">επόμενο: %1$s</string>
     <string name="chat_join_sub">#alias:server ή !roomid:server</string>
+    <string name="chat_select">Επιλογή</string>
+    <string name="chat_select_all">Επιλογή όλων</string>
+    <string name="chat_select_none">Καμία επιλογή</string>
+    <string name="chat_selection_done">Τέλος επιλογής</string>
+    <string name="chat_restore">Επαναφορά</string>
+    <string name="chat_selected_count">Επιλεγμένα: %1$d</string>
+    <string name="chat_delete_many_title">Διαγραφή %1$d επιλεγμένων;</string>
+    <string name="chat_delete_many_body">Διαγράφει αυτές τις συνεδρίες και ολόκληρα τα αρχεία τους από την πύλη. Δεν αναιρείται. Η αρχειοθέτηση τις κρατά.</string>
+    <string name="chat_row_picked">Επιλεγμένο</string>
+    <string name="chat_row_not_picked">Μη επιλεγμένο</string>
 </resources>

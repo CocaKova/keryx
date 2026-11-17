@@ -280,4 +280,8 @@
     <string name="app_tour_done">Concluído</string>
     <string name="app_tour_got_it">Percebi</string>
     <string name="app_tour_next">Seguinte</string>
+    <string name="app_bulk_archived">Arquivadas: %1$d</string>
+    <string name="app_bulk_restored">Restauradas: %1$d</string>
+    <string name="app_bulk_deleted">Eliminadas: %1$d</string>
+    <string name="app_bulk_failed">%1$d não foram concluídas. %2$s</string>
 </resources>

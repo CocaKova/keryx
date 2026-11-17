@@ -278,4 +278,8 @@
     <string name="app_tour_done">完成</string>
     <string name="app_tour_got_it">我知道了</string>
     <string name="app_tour_next">下一步</string>
+    <string name="app_bulk_archived">已封存：%1$d</string>
+    <string name="app_bulk_restored">已還原：%1$d</string>
+    <string name="app_bulk_deleted">已刪除：%1$d</string>
+    <string name="app_bulk_failed">%1$d 個未完成。%2$s</string>
 </resources>

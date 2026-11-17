@@ -194,6 +194,10 @@
     <string name="agent_forge_load_failed">스킬을 불러오지 못했어요: %1$s</string>
     <string name="agent_loading">불러오는 중…</string>
     <string name="agent_forge_sidecar_files">부속 파일</string>
+    <string name="agent_forge_open_file">파일 열기</string>
+    <string name="agent_forge_back_to_skill">SKILL.md로 돌아가기</string>
+    <string name="agent_forge_file_not_text">이 파일은 여기에서 표시할 수 없습니다: %1$s</string>
+    <string name="agent_forge_file_needs_update">스킬 파일을 열려면 Hermes에 keryx-stream 0.8.1 이상이 필요합니다.</string>
     <string name="agent_forge_delete_title">이 스킬을 삭제할까요?</string>
     <string name="agent_forge_delete_body">“%1$s”이(가) 휴지통으로 이동하고 에이전트에 더 이상 불러와지지 않아요. 영구 삭제하기 전까지 스킬 ▸ 휴지통에서 복원할 수 있어요.</string>
     <string name="agent_forge_discard_title">변경 사항을 버릴까요?</string>

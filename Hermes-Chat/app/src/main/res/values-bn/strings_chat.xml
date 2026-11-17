@@ -570,4 +570,14 @@
     <string name="chat_flight_all_done">সব ধাপ সম্পূর্ণ</string>
     <string name="chat_flight_next">পরের: %1$s</string>
     <string name="chat_join_sub">#alias:server বা !roomid:server</string>
+    <string name="chat_select">নির্বাচন</string>
+    <string name="chat_select_all">সব নির্বাচন</string>
+    <string name="chat_select_none">কোনোটি নয়</string>
+    <string name="chat_selection_done">নির্বাচন শেষ</string>
+    <string name="chat_restore">ফিরিয়ে আনুন</string>
+    <string name="chat_selected_count">নির্বাচিত: %1$d</string>
+    <string name="chat_delete_many_title">নির্বাচিত %1$dটি মুছবেন?</string>
+    <string name="chat_delete_many_body">এই সেশনগুলো ও তাদের পুরো ট্রান্সক্রিপ্ট গেটওয়ে থেকে মুছে যাবে। এটি ফেরানো যাবে না। আর্কাইভ করলে সেগুলো থেকে যায়।</string>
+    <string name="chat_row_picked">নির্বাচিত</string>
+    <string name="chat_row_not_picked">নির্বাচিত নয়</string>
 </resources>

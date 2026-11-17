@@ -222,6 +222,10 @@
     <string name="agent_forge_load_failed">Abilitatea nu a putut fi încărcată: %1$s</string>
     <string name="agent_loading">Se încarcă…</string>
     <string name="agent_forge_sidecar_files">Fișiere însoțitoare</string>
+    <string name="agent_forge_open_file">Deschide fișierul</string>
+    <string name="agent_forge_back_to_skill">Înapoi la SKILL.md</string>
+    <string name="agent_forge_file_not_text">Acest fișier nu poate fi afișat aici: %1$s</string>
+    <string name="agent_forge_file_needs_update">Deschiderea fișierelor de abilități necesită keryx-stream 0.8.1 sau mai nou pe Hermes.</string>
     <string name="agent_forge_delete_title">Ștergi această abilitate?</string>
     <string name="agent_forge_delete_body">„%1$s” ajunge în coș și nu se mai încarcă în agent. O poți restaura din Abilități ▸ Coș până o elimini definitiv.</string>
     <string name="agent_forge_discard_title">Renunți la modificări?</string>

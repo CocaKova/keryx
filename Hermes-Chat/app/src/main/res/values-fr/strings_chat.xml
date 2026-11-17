@@ -593,4 +593,14 @@
     <string name="chat_flight_all_done">toutes les étapes ont atterri</string>
     <string name="chat_flight_next">suivant : %1$s</string>
     <string name="chat_join_sub">#alias:server ou !roomid:server</string>
+    <string name="chat_select">Sélectionner</string>
+    <string name="chat_select_all">Tout sélectionner</string>
+    <string name="chat_select_none">Tout désélectionner</string>
+    <string name="chat_selection_done">Terminer la sélection</string>
+    <string name="chat_restore">Restaurer</string>
+    <string name="chat_selected_count">Sélectionnées : %1$d</string>
+    <string name="chat_delete_many_title">Supprimer les %1$d sélectionnées ?</string>
+    <string name="chat_delete_many_body">Supprime ces sessions et leurs transcriptions complètes de la passerelle. Action irréversible. L\'archivage les conserve.</string>
+    <string name="chat_row_picked">Sélectionnée</string>
+    <string name="chat_row_not_picked">Non sélectionnée</string>
 </resources>

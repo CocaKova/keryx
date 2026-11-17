@@ -259,4 +259,8 @@
     <string name="app_tour_done">Klaar</string>
     <string name="app_tour_got_it">Begrepen</string>
     <string name="app_tour_next">Volgende</string>
+    <string name="app_bulk_archived">Gearchiveerd: %1$d</string>
+    <string name="app_bulk_restored">Teruggezet: %1$d</string>
+    <string name="app_bulk_deleted">Verwijderd: %1$d</string>
+    <string name="app_bulk_failed">%1$d niet gelukt. %2$s</string>
 </resources>

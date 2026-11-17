@@ -278,4 +278,8 @@
     <string name="app_tour_done">เสร็จ</string>
     <string name="app_tour_got_it">เข้าใจแล้ว</string>
     <string name="app_tour_next">ถัดไป</string>
+    <string name="app_bulk_archived">เก็บถาวรแล้ว: %1$d</string>
+    <string name="app_bulk_restored">กู้คืนแล้ว: %1$d</string>
+    <string name="app_bulk_deleted">ลบแล้ว: %1$d</string>
+    <string name="app_bulk_failed">%1$d รายการไม่สำเร็จ %2$s</string>
 </resources>

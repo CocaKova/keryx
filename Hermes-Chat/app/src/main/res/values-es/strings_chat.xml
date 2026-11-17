@@ -836,4 +836,14 @@
     <string name="chat_flight_next">siguiente: %1$s</string>
     <!-- Keep both address formats exactly as they are; translate only 'or'. -->
     <string name="chat_join_sub">#alias:server o !roomid:server</string>
+    <string name="chat_select">Seleccionar</string>
+    <string name="chat_select_all">Seleccionar todo</string>
+    <string name="chat_select_none">No seleccionar ninguno</string>
+    <string name="chat_selection_done">Terminar selección</string>
+    <string name="chat_restore">Restaurar</string>
+    <string name="chat_selected_count">Seleccionadas: %1$d</string>
+    <string name="chat_delete_many_title">¿Eliminar %1$d seleccionadas?</string>
+    <string name="chat_delete_many_body">Elimina estas sesiones y sus transcripciones completas del gateway. No se puede deshacer. Archivar las conserva.</string>
+    <string name="chat_row_picked">Seleccionada</string>
+    <string name="chat_row_not_picked">No seleccionada</string>
 </resources>

@@ -236,6 +236,10 @@
     <string name="agent_forge_load_failed">Nie udało się wczytać umiejętności: %1$s</string>
     <string name="agent_loading">Wczytywanie…</string>
     <string name="agent_forge_sidecar_files">Pliki dodatkowe</string>
+    <string name="agent_forge_open_file">Otwórz plik</string>
+    <string name="agent_forge_back_to_skill">Wróć do SKILL.md</string>
+    <string name="agent_forge_file_not_text">Nie można tu wyświetlić tego pliku: %1$s</string>
+    <string name="agent_forge_file_needs_update">Otwieranie plików umiejętności wymaga keryx-stream 0.8.1 lub nowszego na Twoim Hermesie.</string>
     <string name="agent_forge_delete_title">Usunąć tę umiejętność?</string>
     <string name="agent_forge_delete_body">„%1$s” trafi do kosza i przestanie się wczytywać do agenta. Możesz ją przywrócić z Umiejętności ▸ Kosz, dopóki jej trwale nie usuniesz.</string>
     <string name="agent_forge_discard_title">Odrzucić zmiany?</string>

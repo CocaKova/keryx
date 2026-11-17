@@ -605,4 +605,14 @@
     <string name="chat_flight_all_done">todos os passos concluídos</string>
     <string name="chat_flight_next">a seguir: %1$s</string>
     <string name="chat_join_sub">#alias:server ou !roomid:server</string>
+    <string name="chat_select">Selecionar</string>
+    <string name="chat_select_all">Selecionar tudo</string>
+    <string name="chat_select_none">Desmarcar tudo</string>
+    <string name="chat_selection_done">Concluir seleção</string>
+    <string name="chat_restore">Restaurar</string>
+    <string name="chat_selected_count">Selecionadas: %1$d</string>
+    <string name="chat_delete_many_title">Eliminar %1$d selecionadas?</string>
+    <string name="chat_delete_many_body">Elimina estas sessões e as respetivas transcrições completas do gateway. Não pode ser anulado. Arquivar mantém-nas.</string>
+    <string name="chat_row_picked">Selecionada</string>
+    <string name="chat_row_not_picked">Não selecionada</string>
 </resources>

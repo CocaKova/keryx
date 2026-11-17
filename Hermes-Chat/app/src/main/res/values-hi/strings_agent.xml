@@ -204,6 +204,10 @@
     <string name="agent_forge_load_failed">स्किल लोड नहीं हो सकी: %1$s</string>
     <string name="agent_loading">लोड हो रहा है…</string>
     <string name="agent_forge_sidecar_files">साथ की फ़ाइलें</string>
+    <string name="agent_forge_open_file">फ़ाइल खोलें</string>
+    <string name="agent_forge_back_to_skill">SKILL.md पर वापस जाएँ</string>
+    <string name="agent_forge_file_not_text">यह फ़ाइल यहाँ नहीं दिखाई जा सकती: %1$s</string>
+    <string name="agent_forge_file_needs_update">स्किल फ़ाइलें खोलने के लिए आपके Hermes पर keryx-stream 0.8.1 या नया चाहिए।</string>
     <string name="agent_forge_delete_title">यह स्किल हटाएँ?</string>
     <string name="agent_forge_delete_body">“%1$s” ट्रैश में चली जाएगी और एजेंट में लोड होना बंद हो जाएगी। हमेशा के लिए हटाने तक आप इसे स्किल ▸ ट्रैश से वापस ला सकते हैं।</string>
     <string name="agent_forge_discard_title">बदलाव छोड़ दें?</string>

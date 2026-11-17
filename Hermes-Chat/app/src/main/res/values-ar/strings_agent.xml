@@ -264,6 +264,10 @@
     <string name="agent_forge_load_failed">تعذّر تحميل المهارة: %1$s</string>
     <string name="agent_loading">جارٍ التحميل…</string>
     <string name="agent_forge_sidecar_files">ملفات مرافقة</string>
+    <string name="agent_forge_open_file">فتح الملف</string>
+    <string name="agent_forge_back_to_skill">العودة إلى SKILL.md</string>
+    <string name="agent_forge_file_not_text">يتعذّر عرض هذا الملف هنا: %1$s</string>
+    <string name="agent_forge_file_needs_update">يتطلب فتح ملفات المهارات keryx-stream 0.8.1 أو أحدث على Hermes لديك.</string>
     <string name="agent_forge_delete_title">حذف هذه المهارة؟</string>
     <string name="agent_forge_delete_body">تنتقل “%1$s” إلى المهملات ولن تُحمَّل في الوكيل بعد الآن. يمكنك استعادتها من المهارات ▸ المهملات حتى تحذفها نهائيًا.</string>
     <string name="agent_forge_discard_title">تجاهل التغييرات؟</string>

@@ -570,4 +570,14 @@
     <string name="chat_flight_all_done">alle stappen geland</string>
     <string name="chat_flight_next">volgende: %1$s</string>
     <string name="chat_join_sub">#alias:server of !roomid:server</string>
+    <string name="chat_select">Selecteren</string>
+    <string name="chat_select_all">Alles selecteren</string>
+    <string name="chat_select_none">Niets selecteren</string>
+    <string name="chat_selection_done">Klaar met selecteren</string>
+    <string name="chat_restore">Terugzetten</string>
+    <string name="chat_selected_count">Geselecteerd: %1$d</string>
+    <string name="chat_delete_many_title">%1$d geselecteerde verwijderen?</string>
+    <string name="chat_delete_many_body">Verwijdert deze sessies en hun volledige transcripten van de gateway. Dit kan niet ongedaan worden. Archiveren bewaart ze.</string>
+    <string name="chat_row_picked">Geselecteerd</string>
+    <string name="chat_row_not_picked">Niet geselecteerd</string>
 </resources>

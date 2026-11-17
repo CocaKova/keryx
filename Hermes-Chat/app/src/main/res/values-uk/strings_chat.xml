@@ -616,4 +616,14 @@
     <string name="chat_flight_all_done">усі кроки виконано</string>
     <string name="chat_flight_next">далі: %1$s</string>
     <string name="chat_join_sub">#alias:server або !roomid:server</string>
+    <string name="chat_select">Вибрати</string>
+    <string name="chat_select_all">Вибрати все</string>
+    <string name="chat_select_none">Зняти вибір</string>
+    <string name="chat_selection_done">Готово</string>
+    <string name="chat_restore">Відновити</string>
+    <string name="chat_selected_count">Вибрано: %1$d</string>
+    <string name="chat_delete_many_title">Видалити вибрані (%1$d)?</string>
+    <string name="chat_delete_many_body">Видаляє ці сеанси та всю їхню історію зі шлюзу. Це не можна скасувати. Архів їх зберігає.</string>
+    <string name="chat_row_picked">Вибрано</string>
+    <string name="chat_row_not_picked">Не вибрано</string>
 </resources>

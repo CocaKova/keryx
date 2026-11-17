@@ -208,6 +208,10 @@
     <string name="agent_forge_load_failed">Kunne ikke laste inn ferdighet: %1$s</string>
     <string name="agent_loading">Laster inn…</string>
     <string name="agent_forge_sidecar_files">Tilhørende filer</string>
+    <string name="agent_forge_open_file">Åpne fil</string>
+    <string name="agent_forge_back_to_skill">Tilbake til SKILL.md</string>
+    <string name="agent_forge_file_not_text">Filen kan ikke vises her: %1$s</string>
+    <string name="agent_forge_file_needs_update">For å åpne ferdighetsfiler trenger Hermes keryx-stream 0.8.1 eller nyere.</string>
     <string name="agent_forge_delete_title">Slette denne ferdigheten?</string>
     <string name="agent_forge_delete_body">«%1$s» flyttes til papirkurven og lastes ikke lenger inn i agenten. Du kan gjenopprette den fra Ferdigheter ▸ Papirkurv til du sletter den for godt.</string>
     <string name="agent_forge_discard_title">Forkaste endringene?</string>

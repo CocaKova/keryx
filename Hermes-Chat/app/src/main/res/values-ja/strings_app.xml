@@ -278,4 +278,8 @@
     <string name="app_tour_done">完了</string>
     <string name="app_tour_got_it">OK</string>
     <string name="app_tour_next">次へ</string>
+    <string name="app_bulk_archived">アーカイブ: %1$d</string>
+    <string name="app_bulk_restored">復元: %1$d</string>
+    <string name="app_bulk_deleted">削除: %1$d</string>
+    <string name="app_bulk_failed">%1$d 件は完了しませんでした。%2$s</string>
 </resources>

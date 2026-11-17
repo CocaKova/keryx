@@ -208,6 +208,10 @@
     <string name="agent_forge_load_failed">Não foi possível carregar a competência: %1$s</string>
     <string name="agent_loading">A carregar…</string>
     <string name="agent_forge_sidecar_files">Ficheiros anexos</string>
+    <string name="agent_forge_open_file">Abrir ficheiro</string>
+    <string name="agent_forge_back_to_skill">Voltar a SKILL.md</string>
+    <string name="agent_forge_file_not_text">Não é possível mostrar este ficheiro aqui: %1$s</string>
+    <string name="agent_forge_file_needs_update">Para abrir ficheiros de competências, o seu Hermes precisa do keryx-stream 0.8.1 ou mais recente.</string>
     <string name="agent_forge_delete_title">Eliminar esta competência?</string>
     <string name="agent_forge_delete_body">“%1$s” vai para o lixo e deixa de ser carregada no agente. Podes restaurá-la em Competências ▸ Lixo até a apagares de vez.</string>
     <string name="agent_forge_discard_title">Descartar alterações?</string>

@@ -651,4 +651,14 @@
     <string name="chat_flight_all_done">wszystkie kroki wylądowały</string>
     <string name="chat_flight_next">dalej: %1$s</string>
     <string name="chat_join_sub">#alias:server lub !roomid:server</string>
+    <string name="chat_select">Zaznacz</string>
+    <string name="chat_select_all">Zaznacz wszystko</string>
+    <string name="chat_select_none">Odznacz wszystko</string>
+    <string name="chat_selection_done">Zakończ zaznaczanie</string>
+    <string name="chat_restore">Przywróć</string>
+    <string name="chat_selected_count">Zaznaczono: %1$d</string>
+    <string name="chat_delete_many_title">Usunąć zaznaczone (%1$d)?</string>
+    <string name="chat_delete_many_body">Usuwa te sesje i ich pełne transkrypcje z bramy. Tego nie można cofnąć. Archiwizacja je zachowuje.</string>
+    <string name="chat_row_picked">Zaznaczone</string>
+    <string name="chat_row_not_picked">Niezaznaczone</string>
 </resources>

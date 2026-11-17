@@ -208,6 +208,10 @@
     <string name="agent_forge_load_failed">Nem sikerült betölteni a képességet: %1$s</string>
     <string name="agent_loading">Betöltés…</string>
     <string name="agent_forge_sidecar_files">Kísérőfájlok</string>
+    <string name="agent_forge_open_file">Fájl megnyitása</string>
+    <string name="agent_forge_back_to_skill">Vissza a SKILL.md-hez</string>
+    <string name="agent_forge_file_not_text">Ez a fájl itt nem jeleníthető meg: %1$s</string>
+    <string name="agent_forge_file_needs_update">A képességfájlok megnyitásához keryx-stream 0.8.1 vagy újabb kell a Hermesen.</string>
     <string name="agent_forge_delete_title">Törlöd ezt a képességet?</string>
     <string name="agent_forge_delete_body">„%1$s” a kukába kerül, és többé nem töltődik be az ügynökbe. A Képességek ▸ Kuka alatt visszaállíthatod, amíg véglegesen nem törlöd.</string>
     <string name="agent_forge_discard_title">Elveted a módosításokat?</string>

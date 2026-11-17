@@ -282,4 +282,8 @@
     <string name="app_tour_done">סיום</string>
     <string name="app_tour_got_it">הבנתי</string>
     <string name="app_tour_next">הבא</string>
+    <string name="app_bulk_archived">הועברו לארכיון: %1$d</string>
+    <string name="app_bulk_restored">שוחזרו: %1$d</string>
+    <string name="app_bulk_deleted">נמחקו: %1$d</string>
+    <string name="app_bulk_failed">%1$d לא הושלמו. %2$s</string>
 </resources>

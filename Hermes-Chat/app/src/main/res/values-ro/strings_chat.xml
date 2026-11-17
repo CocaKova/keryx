@@ -628,4 +628,14 @@
     <string name="chat_flight_all_done">toți pașii au aterizat</string>
     <string name="chat_flight_next">următorul: %1$s</string>
     <string name="chat_join_sub">#alias:server sau !roomid:server</string>
+    <string name="chat_select">Selectează</string>
+    <string name="chat_select_all">Selectează tot</string>
+    <string name="chat_select_none">Deselectează tot</string>
+    <string name="chat_selection_done">Gata cu selecția</string>
+    <string name="chat_restore">Restaurează</string>
+    <string name="chat_selected_count">Selectate: %1$d</string>
+    <string name="chat_delete_many_title">Ștergi cele %1$d selectate?</string>
+    <string name="chat_delete_many_body">Șterge aceste sesiuni și transcrierile lor complete din gateway. Nu se poate anula. Arhivarea le păstrează.</string>
+    <string name="chat_row_picked">Selectată</string>
+    <string name="chat_row_not_picked">Neselectată</string>
 </resources>

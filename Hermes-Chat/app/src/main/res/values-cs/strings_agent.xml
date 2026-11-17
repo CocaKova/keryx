@@ -236,6 +236,10 @@
     <string name="agent_forge_load_failed">Dovednost nelze načíst: %1$s</string>
     <string name="agent_loading">Načítání…</string>
     <string name="agent_forge_sidecar_files">Doprovodné soubory</string>
+    <string name="agent_forge_open_file">Otevřít soubor</string>
+    <string name="agent_forge_back_to_skill">Zpět na SKILL.md</string>
+    <string name="agent_forge_file_not_text">Tento soubor zde nelze zobrazit: %1$s</string>
+    <string name="agent_forge_file_needs_update">Otevírání souborů dovedností vyžaduje na vašem Hermes keryx-stream 0.8.1 nebo novější.</string>
     <string name="agent_forge_delete_title">Smazat tuto dovednost?</string>
     <string name="agent_forge_delete_body">„%1$s“ se přesune do koše a přestane se načítat do agenta. Můžeš ji obnovit v Dovednosti ▸ Koš, dokud ji trvale nesmažeš.</string>
     <string name="agent_forge_discard_title">Zahodit změny?</string>

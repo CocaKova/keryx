@@ -582,4 +582,14 @@
     <string name="chat_flight_all_done">ทุกขั้นตอนลงจอดแล้ว</string>
     <string name="chat_flight_next">ถัดไป: %1$s</string>
     <string name="chat_join_sub">#alias:server หรือ !roomid:server</string>
+    <string name="chat_select">เลือก</string>
+    <string name="chat_select_all">เลือกทั้งหมด</string>
+    <string name="chat_select_none">ไม่เลือกเลย</string>
+    <string name="chat_selection_done">เลือกเสร็จแล้ว</string>
+    <string name="chat_restore">กู้คืน</string>
+    <string name="chat_selected_count">เลือกแล้ว: %1$d</string>
+    <string name="chat_delete_many_title">ลบ %1$d รายการที่เลือกไหม</string>
+    <string name="chat_delete_many_body">ลบเซสชันเหล่านี้และบันทึกทั้งหมดออกจากเกตเวย์ ย้อนกลับไม่ได้ การเก็บถาวรจะเก็บไว้แทน</string>
+    <string name="chat_row_picked">เลือกแล้ว</string>
+    <string name="chat_row_not_picked">ไม่ได้เลือก</string>
 </resources>

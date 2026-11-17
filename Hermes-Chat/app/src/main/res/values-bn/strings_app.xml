@@ -259,4 +259,8 @@
     <string name="app_tour_done">হয়ে গেছে</string>
     <string name="app_tour_got_it">বুঝেছি</string>
     <string name="app_tour_next">পরের</string>
+    <string name="app_bulk_archived">আর্কাইভ হয়েছে: %1$d</string>
+    <string name="app_bulk_restored">ফিরিয়ে আনা হয়েছে: %1$d</string>
+    <string name="app_bulk_deleted">মুছে ফেলা হয়েছে: %1$d</string>
+    <string name="app_bulk_failed">%1$dটি সম্পন্ন হয়নি। %2$s</string>
 </resources>

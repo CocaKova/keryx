@@ -605,4 +605,14 @@
     <string name="chat_flight_all_done">minden lépés leszállt</string>
     <string name="chat_flight_next">következik: %1$s</string>
     <string name="chat_join_sub">#alias:server vagy !roomid:server</string>
+    <string name="chat_select">Kijelölés</string>
+    <string name="chat_select_all">Összes kijelölése</string>
+    <string name="chat_select_none">Kijelölés törlése</string>
+    <string name="chat_selection_done">Kijelölés kész</string>
+    <string name="chat_restore">Visszaállítás</string>
+    <string name="chat_selected_count">Kijelölve: %1$d</string>
+    <string name="chat_delete_many_title">Törlöd a %1$d kijelöltet?</string>
+    <string name="chat_delete_many_body">Törli ezeket a munkameneteket és teljes átirataikat az átjáróról. Nem vonható vissza. Az archiválás megtartja őket.</string>
+    <string name="chat_row_picked">Kijelölve</string>
+    <string name="chat_row_not_picked">Nincs kijelölve</string>
 </resources>

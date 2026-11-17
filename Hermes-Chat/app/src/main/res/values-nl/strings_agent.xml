@@ -204,6 +204,10 @@
     <string name="agent_forge_load_failed">Kan vaardigheid niet laden: %1$s</string>
     <string name="agent_loading">Laden…</string>
     <string name="agent_forge_sidecar_files">Bijbehorende bestanden</string>
+    <string name="agent_forge_open_file">Bestand openen</string>
+    <string name="agent_forge_back_to_skill">Terug naar SKILL.md</string>
+    <string name="agent_forge_file_not_text">Dit bestand kan hier niet worden getoond: %1$s</string>
+    <string name="agent_forge_file_needs_update">Voor het openen van skillbestanden heeft je Hermes keryx-stream 0.8.1 of nieuwer nodig.</string>
     <string name="agent_forge_delete_title">Deze vaardigheid verwijderen?</string>
     <string name="agent_forge_delete_body">“%1$s” gaat naar de prullenbak en wordt niet meer in de agent geladen. Je kunt hem herstellen via Vaardigheden ▸ Prullenbak tot je hem definitief wist.</string>
     <string name="agent_forge_discard_title">Wijzigingen weggooien?</string>

@@ -204,6 +204,10 @@
     <string name="agent_forge_load_failed">স্কিল লোড করা যায়নি: %1$s</string>
     <string name="agent_loading">লোড হচ্ছে…</string>
     <string name="agent_forge_sidecar_files">সঙ্গের ফাইল</string>
+    <string name="agent_forge_open_file">ফাইল খুলুন</string>
+    <string name="agent_forge_back_to_skill">SKILL.md-এ ফিরে যান</string>
+    <string name="agent_forge_file_not_text">এই ফাইলটি এখানে দেখানো যাচ্ছে না: %1$s</string>
+    <string name="agent_forge_file_needs_update">স্কিল ফাইল খুলতে আপনার Hermes-এ keryx-stream 0.8.1 বা নতুন সংস্করণ লাগবে।</string>
     <string name="agent_forge_delete_title">এই স্কিল মুছবেন?</string>
     <string name="agent_forge_delete_body">“%1$s” ট্র্যাশে যাবে আর এজেন্টে লোড হওয়া বন্ধ হবে। চিরতরে না মোছা পর্যন্ত স্কিল ▸ ট্র্যাশ থেকে ফেরাতে পারবেন।</string>
     <string name="agent_forge_discard_title">পরিবর্তন বাদ দেবেন?</string>

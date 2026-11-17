@@ -278,4 +278,8 @@
     <string name="app_tour_done">Xong</string>
     <string name="app_tour_got_it">Đã hiểu</string>
     <string name="app_tour_next">Tiếp</string>
+    <string name="app_bulk_archived">Đã lưu trữ: %1$d</string>
+    <string name="app_bulk_restored">Đã khôi phục: %1$d</string>
+    <string name="app_bulk_deleted">Đã xóa: %1$d</string>
+    <string name="app_bulk_failed">%1$d mục không thành công. %2$s</string>
 </resources>

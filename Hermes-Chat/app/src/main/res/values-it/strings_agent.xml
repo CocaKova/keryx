@@ -208,6 +208,10 @@
     <string name="agent_forge_load_failed">Impossibile caricare la competenza: %1$s</string>
     <string name="agent_loading">Caricamento…</string>
     <string name="agent_forge_sidecar_files">File allegati</string>
+    <string name="agent_forge_open_file">Apri file</string>
+    <string name="agent_forge_back_to_skill">Torna a SKILL.md</string>
+    <string name="agent_forge_file_not_text">Impossibile mostrare questo file qui: %1$s</string>
+    <string name="agent_forge_file_needs_update">Per aprire i file delle skill, il tuo Hermes richiede keryx-stream 0.8.1 o successivo.</string>
     <string name="agent_forge_delete_title">Eliminare questa competenza?</string>
     <string name="agent_forge_delete_body">“%1$s” va nel cestino e non viene più caricata nell\'agente. Puoi ripristinarla da Competenze ▸ Cestino finché non la elimini definitivamente.</string>
     <string name="agent_forge_discard_title">Scartare le modifiche?</string>

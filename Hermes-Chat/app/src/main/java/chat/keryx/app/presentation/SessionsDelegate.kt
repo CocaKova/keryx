@@ -325,6 +325,66 @@ class SessionsDelegate(
         }
     }
 
+    /**
+     * Many at once (3.1, the drawer's Select mode). One after another, never in parallel —
+     * the gateway handles each the same way the single verbs do — and ONE line at the end
+     * instead of a toast per row. Archive and restore carry a single Undo that reverses the
+     * whole batch quietly; delete has its confirm dialog in front and no undo, same as one.
+     */
+    fun archiveSessions(ids: Collection<String>, undoable: Boolean = true): Unit =
+        bulk(ids, { gateway?.archiveSession(it) }, R.string.app_archive_failed) { done ->
+            _archivedRooms.value = _archivedRooms.value.filterNot { it.id in done }
+            if (undoable) notice(KeryxNotice.undo(KeryxText.get(R.string.app_bulk_archived, done.size)) {
+                unarchiveSessions(done, undoable = false)
+            })
+        }
+
+    fun unarchiveSessions(ids: Collection<String>, undoable: Boolean = true): Unit =
+        bulk(ids, { gateway?.unarchiveSession(it) }, R.string.app_restore_failed) { done ->
+            _archivedRooms.value = _archivedRooms.value.filterNot { it.id in done }
+            if (undoable) notice(KeryxNotice.undo(KeryxText.get(R.string.app_bulk_restored, done.size)) {
+                archiveSessions(done, undoable = false)
+            })
+        }
+
+    fun deleteSessions(ids: Collection<String>): Unit =
+        bulk(ids, { gateway?.deleteSession(it) }, R.string.app_delete_failed) { done ->
+            done.forEach { id ->
+                unmarkTemporary(id)
+                if (settings.lastRoomId == id) settings.lastRoomId = null
+                moveOffRoom(id)
+            }
+            toast(KeryxText.get(R.string.app_bulk_deleted, done.size))
+        }
+
+    /** Runs [op] over [ids] in order. [onDone] gets the ids that went through (it says so
+     *  itself); a failure count, with the first error, follows as its own toast. */
+    private fun bulk(
+        ids: Collection<String>,
+        op: suspend (String) -> Result<Unit>?,
+        failRes: Int,
+        onDone: (List<String>) -> Unit,
+    ) {
+        val todo = ids.distinct()
+        if (todo.isEmpty()) return
+        scope.launch {
+            val done = mutableListOf<String>()
+            var failed = 0
+            var firstError: String? = null
+            for (id in todo) {
+                val r = op(id) ?: Result.failure(IllegalStateException(KeryxText.get(R.string.agent_link_off_short)))
+                r.onSuccess { done += id }.onFailure {
+                    failed++
+                    if (firstError == null) firstError = it.message?.take(80).orEmpty()
+                }
+            }
+            if (done.isNotEmpty()) onDone(done)
+            if (failed > 0) toast(
+                KeryxText.get(R.string.app_bulk_failed, failed, KeryxText.get(failRes, firstError.orEmpty())),
+            )
+        }
+    }
+
     /** Server-side transcript search (drawer deep search). Empty off the direct door. */
     suspend fun searchGatewaySessions(query: String): List<chat.keryx.core.transport.SessionSearchHit> =
         gateway?.searchSessions(query)?.getOrNull() ?: emptyList()

@@ -222,6 +222,10 @@
     <string name="agent_forge_load_failed">לא ניתן לטעון את המיומנות: %1$s</string>
     <string name="agent_loading">טוען…</string>
     <string name="agent_forge_sidecar_files">קבצים נלווים</string>
+    <string name="agent_forge_open_file">פתיחת קובץ</string>
+    <string name="agent_forge_back_to_skill">חזרה אל SKILL.md</string>
+    <string name="agent_forge_file_not_text">לא ניתן להציג את הקובץ כאן: %1$s</string>
+    <string name="agent_forge_file_needs_update">פתיחת קובצי מיומנות דורשת keryx-stream 0.8.1 ומעלה ב-Hermes שלך.</string>
     <string name="agent_forge_delete_title">למחוק את המיומנות הזו?</string>
     <string name="agent_forge_delete_body">„%1$s” עוברת לאשפה ומפסיקה להיטען לסוכן. אפשר לשחזר אותה ממיומנויות ▸ אשפה עד שמוחקים אותה לצמיתות.</string>
     <string name="agent_forge_discard_title">לבטל את השינויים?</string>

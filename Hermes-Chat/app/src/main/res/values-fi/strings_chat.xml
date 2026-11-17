@@ -605,4 +605,14 @@
     <string name="chat_flight_all_done">kaikki vaiheet laskeutuneet</string>
     <string name="chat_flight_next">seuraavaksi: %1$s</string>
     <string name="chat_join_sub">#alias:server tai !roomid:server</string>
+    <string name="chat_select">Valitse</string>
+    <string name="chat_select_all">Valitse kaikki</string>
+    <string name="chat_select_none">Poista valinnat</string>
+    <string name="chat_selection_done">Valinta valmis</string>
+    <string name="chat_restore">Palauta</string>
+    <string name="chat_selected_count">Valittu: %1$d</string>
+    <string name="chat_delete_many_title">Poistetaanko %1$d valittua?</string>
+    <string name="chat_delete_many_body">Poistaa nämä istunnot ja niiden koko keskusteluhistorian yhdyskäytävästä. Tätä ei voi perua. Arkistointi säilyttää ne.</string>
+    <string name="chat_row_picked">Valittu</string>
+    <string name="chat_row_not_picked">Ei valittu</string>
 </resources>

@@ -1578,11 +1578,21 @@ class HermesStreamClient(
         val readonly: Boolean,
     )
 
+    /** [content] is null when the server won't show the file as text; [note] says why. */
+    data class SkillFile(val path: String, val content: String?, val note: String?)
+
     private fun skillPath(name: String): String =
         "/keryx/skills/" + java.net.URLEncoder.encode(name, "UTF-8").replace("+", "%20")
 
     suspend fun skillGet(name: String): Result<SkillDetail> =
         runCatching { HubJson.skillDetail(apiCall(skillPath(name))) }
+
+    /** One sidecar file of a skill (references/x.md, scripts/…), read-only — keryx-stream 0.8.1+.
+     *  An agent's skill edit often lands in one of these, not SKILL.md. Never snapshotted. */
+    suspend fun skillFile(name: String, path: String): Result<SkillFile> = runCatching {
+        val q = java.net.URLEncoder.encode(path, "UTF-8").replace("+", "%20")
+        HubJson.skillFile(apiCall(skillPath(name) + "/file?path=" + q, snapshot = false))
+    }
 
     /** Full SKILL.md rewrite through the gateway's own validation + security scan. Returns the
      *  server's note ("index refreshes for new sessions"); failures carry the gateway's own
@@ -2029,6 +2039,13 @@ internal object HubJson {
             hash = obj.str("hash"),
             path = obj.str("path"),
             bytes = obj.long("bytes").toInt(),
+        )
+
+    fun skillFile(obj: kotlinx.serialization.json.JsonObject): HermesStreamClient.SkillFile =
+        HermesStreamClient.SkillFile(
+            path = obj.str("path"),
+            content = obj.strOrNull("content"),
+            note = obj.strOrNull("note"),
         )
 
     fun skillDetail(obj: kotlinx.serialization.json.JsonObject): HermesStreamClient.SkillDetail =

@@ -582,4 +582,14 @@
     <string name="chat_flight_all_done">mọi bước đã hạ cánh</string>
     <string name="chat_flight_next">tiếp: %1$s</string>
     <string name="chat_join_sub">#alias:server hoặc !roomid:server</string>
+    <string name="chat_select">Chọn</string>
+    <string name="chat_select_all">Chọn tất cả</string>
+    <string name="chat_select_none">Bỏ chọn tất cả</string>
+    <string name="chat_selection_done">Xong</string>
+    <string name="chat_restore">Khôi phục</string>
+    <string name="chat_selected_count">Đã chọn: %1$d</string>
+    <string name="chat_delete_many_title">Xóa %1$d mục đã chọn?</string>
+    <string name="chat_delete_many_body">Xóa các phiên này cùng toàn bộ bản ghi khỏi gateway. Không thể hoàn tác. Lưu trữ sẽ giữ chúng lại.</string>
+    <string name="chat_row_picked">Đã chọn</string>
+    <string name="chat_row_not_picked">Chưa chọn</string>
 </resources>

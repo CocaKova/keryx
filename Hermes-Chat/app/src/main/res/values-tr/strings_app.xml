@@ -280,4 +280,8 @@
     <string name="app_tour_done">Bitti</string>
     <string name="app_tour_got_it">Anladım</string>
     <string name="app_tour_next">İleri</string>
+    <string name="app_bulk_archived">Arşivlendi: %1$d</string>
+    <string name="app_bulk_restored">Geri yüklendi: %1$d</string>
+    <string name="app_bulk_deleted">Silindi: %1$d</string>
+    <string name="app_bulk_failed">%1$d tamamlanamadı. %2$s</string>
 </resources>

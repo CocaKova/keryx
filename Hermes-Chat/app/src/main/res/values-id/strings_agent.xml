@@ -194,6 +194,10 @@
     <string name="agent_forge_load_failed">Tidak bisa memuat keahlian: %1$s</string>
     <string name="agent_loading">Memuat…</string>
     <string name="agent_forge_sidecar_files">File pendamping</string>
+    <string name="agent_forge_open_file">Buka file</string>
+    <string name="agent_forge_back_to_skill">Kembali ke SKILL.md</string>
+    <string name="agent_forge_file_not_text">File ini tidak dapat ditampilkan di sini: %1$s</string>
+    <string name="agent_forge_file_needs_update">Membuka file skill memerlukan keryx-stream 0.8.1 atau lebih baru di Hermes Anda.</string>
     <string name="agent_forge_delete_title">Hapus keahlian ini?</string>
     <string name="agent_forge_delete_body">“%1$s” dipindahkan ke sampah dan tidak lagi dimuat ke agen. Kamu bisa memulihkannya dari Keahlian ▸ Sampah sampai kamu memusnahkannya.</string>
     <string name="agent_forge_discard_title">Buang perubahan?</string>

@@ -582,4 +582,14 @@
     <string name="chat_flight_all_done">全ステップ着陸</string>
     <string name="chat_flight_next">次：%1$s</string>
     <string name="chat_join_sub">#alias:server または !roomid:server</string>
+    <string name="chat_select">選択</string>
+    <string name="chat_select_all">すべて選択</string>
+    <string name="chat_select_none">選択解除</string>
+    <string name="chat_selection_done">選択を終了</string>
+    <string name="chat_restore">復元</string>
+    <string name="chat_selected_count">選択中: %1$d</string>
+    <string name="chat_delete_many_title">選択した %1$d 件を削除しますか?</string>
+    <string name="chat_delete_many_body">これらのセッションと全履歴をゲートウェイから削除します。元に戻せません。アーカイブなら残せます。</string>
+    <string name="chat_row_picked">選択済み</string>
+    <string name="chat_row_not_picked">未選択</string>
 </resources>

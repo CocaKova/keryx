@@ -208,6 +208,10 @@
     <string name="agent_forge_load_failed">Skill konnte nicht geladen werden: %1$s</string>
     <string name="agent_loading">Lädt…</string>
     <string name="agent_forge_sidecar_files">Begleitdateien</string>
+    <string name="agent_forge_open_file">Datei öffnen</string>
+    <string name="agent_forge_back_to_skill">Zurück zu SKILL.md</string>
+    <string name="agent_forge_file_not_text">Diese Datei kann hier nicht angezeigt werden: %1$s</string>
+    <string name="agent_forge_file_needs_update">Zum Öffnen von Skill-Dateien braucht dein Hermes keryx-stream 0.8.1 oder neuer.</string>
     <string name="agent_forge_delete_title">Diesen Skill löschen?</string>
     <string name="agent_forge_delete_body">„%1$s“ kommt in den Papierkorb und wird nicht mehr in den Agenten geladen. Du kannst ihn unter Skills ▸ Papierkorb wiederherstellen, bis du ihn endgültig löschst.</string>
     <string name="agent_forge_discard_title">Änderungen verwerfen?</string>

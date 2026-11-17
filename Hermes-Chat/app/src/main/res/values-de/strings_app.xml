@@ -280,4 +280,8 @@
     <string name="app_tour_done">Fertig</string>
     <string name="app_tour_got_it">Verstanden</string>
     <string name="app_tour_next">Weiter</string>
+    <string name="app_bulk_archived">Archiviert: %1$d</string>
+    <string name="app_bulk_restored">Wiederhergestellt: %1$d</string>
+    <string name="app_bulk_deleted">Gelöscht: %1$d</string>
+    <string name="app_bulk_failed">%1$d nicht durchgegangen. %2$s</string>
 </resources>

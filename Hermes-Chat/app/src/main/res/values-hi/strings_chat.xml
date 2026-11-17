@@ -570,4 +570,14 @@
     <string name="chat_flight_all_done">सभी स्टेप पूरे</string>
     <string name="chat_flight_next">अगला: %1$s</string>
     <string name="chat_join_sub">#alias:server या !roomid:server</string>
+    <string name="chat_select">चुनें</string>
+    <string name="chat_select_all">सभी चुनें</string>
+    <string name="chat_select_none">कोई नहीं</string>
+    <string name="chat_selection_done">चुनना पूरा</string>
+    <string name="chat_restore">वापस लाएँ</string>
+    <string name="chat_selected_count">चुने गए: %1$d</string>
+    <string name="chat_delete_many_title">चुने गए %1$d हटाएँ?</string>
+    <string name="chat_delete_many_body">ये सेशन और उनकी पूरी ट्रांसक्रिप्ट गेटवे से हट जाएँगी। इसे वापस नहीं किया जा सकता। आर्काइव करने से वे बने रहते हैं।</string>
+    <string name="chat_row_picked">चुना गया</string>
+    <string name="chat_row_not_picked">नहीं चुना गया</string>
 </resources>

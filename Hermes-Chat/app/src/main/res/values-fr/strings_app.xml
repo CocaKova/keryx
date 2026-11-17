@@ -261,4 +261,8 @@
     <string name="app_tour_done">Terminé</string>
     <string name="app_tour_got_it">Compris</string>
     <string name="app_tour_next">Suivant</string>
+    <string name="app_bulk_archived">Archivées : %1$d</string>
+    <string name="app_bulk_restored">Restaurées : %1$d</string>
+    <string name="app_bulk_deleted">Supprimées : %1$d</string>
+    <string name="app_bulk_failed">%1$d n\'ont pas abouti. %2$s</string>
 </resources>

@@ -196,6 +196,32 @@ class HubJsonTest {
     }
 
     @Test
+    fun `skill file maps text and the not-text note`() {
+        val f = HubJson.skillFile(obj("""
+            {"name":"humanizer","path":"references/detector-pass.md","bytes":12,
+             "content":"## Measured","note":null}
+        """))
+        assertEquals("references/detector-pass.md", f.path)
+        assertEquals("## Measured", f.content)
+        assertNull(f.note)
+        val bin = HubJson.skillFile(obj("""{"path":"logo.png","content":null,"note":"binary file"}"""))
+        assertNull(bin.content)
+        assertEquals("binary file", bin.note)
+    }
+
+    @Test
+    fun `skill file markdown fences code but leaves markdown alone`() {
+        val fm = chat.keryx.app.presentation.ui.components.skillFileMarkdown("references/a.md", "# Hi")
+        assertEquals("# Hi", fm)
+        val py = chat.keryx.app.presentation.ui.components.skillFileMarkdown("scripts/x.py", "print(1)\n")
+        assertEquals("```python\nprint(1)\n```", py)
+        // A fence inside the file can't close the block early.
+        val sh = chat.keryx.app.presentation.ui.components.skillFileMarkdown("t.sh", "echo ```\n")
+        assertTrue(sh.startsWith("````bash\n"))
+        assertTrue(sh.endsWith("\n````"))
+    }
+
+    @Test
     fun `notify subs map pinned fields and tolerate gaps`() {
         val subs = HubJson.subs(obj("""
             {"subs":[

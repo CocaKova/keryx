@@ -208,6 +208,10 @@
     <string name="agent_forge_load_failed">Kunde inte ladda färdigheten: %1$s</string>
     <string name="agent_loading">Laddar…</string>
     <string name="agent_forge_sidecar_files">Medföljande filer</string>
+    <string name="agent_forge_open_file">Öppna fil</string>
+    <string name="agent_forge_back_to_skill">Tillbaka till SKILL.md</string>
+    <string name="agent_forge_file_not_text">Filen kan inte visas här: %1$s</string>
+    <string name="agent_forge_file_needs_update">För att öppna färdighetsfiler behöver din Hermes keryx-stream 0.8.1 eller senare.</string>
     <string name="agent_forge_delete_title">Ta bort den här färdigheten?</string>
     <string name="agent_forge_delete_body">”%1$s” flyttas till papperskorgen och laddas inte längre i agenten. Du kan återställa den från Färdigheter ▸ Papperskorg tills du raderar den.</string>
     <string name="agent_forge_discard_title">Släng ändringarna?</string>

@@ -582,4 +582,14 @@
     <string name="chat_flight_all_done">所有步骤均已完成</string>
     <string name="chat_flight_next">下一步：%1$s</string>
     <string name="chat_join_sub">#alias:server 或 !roomid:server</string>
+    <string name="chat_select">选择</string>
+    <string name="chat_select_all">全选</string>
+    <string name="chat_select_none">全不选</string>
+    <string name="chat_selection_done">完成选择</string>
+    <string name="chat_restore">恢复</string>
+    <string name="chat_selected_count">已选：%1$d</string>
+    <string name="chat_delete_many_title">删除所选的 %1$d 个？</string>
+    <string name="chat_delete_many_body">将从网关删除这些会话及其完整记录，无法撤销。归档则会保留它们。</string>
+    <string name="chat_row_picked">已选</string>
+    <string name="chat_row_not_picked">未选</string>
 </resources>

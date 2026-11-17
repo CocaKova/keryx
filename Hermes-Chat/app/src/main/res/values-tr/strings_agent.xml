@@ -208,6 +208,10 @@
     <string name="agent_forge_load_failed">Beceri yüklenemedi: %1$s</string>
     <string name="agent_loading">Yükleniyor…</string>
     <string name="agent_forge_sidecar_files">Yan dosyalar</string>
+    <string name="agent_forge_open_file">Dosyayı aç</string>
+    <string name="agent_forge_back_to_skill">SKILL.md\'ye dön</string>
+    <string name="agent_forge_file_not_text">Bu dosya burada gösterilemiyor: %1$s</string>
+    <string name="agent_forge_file_needs_update">Beceri dosyalarını açmak için Hermes\'inizde keryx-stream 0.8.1 veya daha yenisi gerekir.</string>
     <string name="agent_forge_delete_title">Bu beceri silinsin mi?</string>
     <string name="agent_forge_delete_body">“%1$s” çöp kutusuna taşınır ve ajana yüklenmez. Kalıcı olarak silene kadar Beceriler ▸ Çöp kutusu\'ndan geri yükleyebilirsin.</string>
     <string name="agent_forge_discard_title">Değişiklikler atılsın mı?</string>

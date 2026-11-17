@@ -582,4 +582,14 @@
     <string name="chat_flight_all_done">모든 단계 착륙</string>
     <string name="chat_flight_next">다음: %1$s</string>
     <string name="chat_join_sub">#alias:server 또는 !roomid:server</string>
+    <string name="chat_select">선택</string>
+    <string name="chat_select_all">모두 선택</string>
+    <string name="chat_select_none">선택 해제</string>
+    <string name="chat_selection_done">선택 완료</string>
+    <string name="chat_restore">복원</string>
+    <string name="chat_selected_count">선택됨: %1$d</string>
+    <string name="chat_delete_many_title">선택한 %1$d개를 삭제할까요?</string>
+    <string name="chat_delete_many_body">이 세션과 전체 대화 기록이 게이트웨이에서 삭제됩니다. 되돌릴 수 없습니다. 보관하면 남겨 둘 수 있습니다.</string>
+    <string name="chat_row_picked">선택됨</string>
+    <string name="chat_row_not_picked">선택 안 됨</string>
 </resources>

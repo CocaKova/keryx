@@ -582,4 +582,14 @@
     <string name="chat_flight_all_done">semua langkah mendarat</string>
     <string name="chat_flight_next">berikutnya: %1$s</string>
     <string name="chat_join_sub">#alias:server atau !roomid:server</string>
+    <string name="chat_select">Pilih</string>
+    <string name="chat_select_all">Pilih semua</string>
+    <string name="chat_select_none">Batalkan semua</string>
+    <string name="chat_selection_done">Selesai memilih</string>
+    <string name="chat_restore">Pulihkan</string>
+    <string name="chat_selected_count">Dipilih: %1$d</string>
+    <string name="chat_delete_many_title">Hapus %1$d yang dipilih?</string>
+    <string name="chat_delete_many_body">Menghapus sesi ini beserta seluruh transkripnya dari gateway. Tidak dapat dibatalkan. Arsipkan untuk menyimpannya.</string>
+    <string name="chat_row_picked">Dipilih</string>
+    <string name="chat_row_not_picked">Tidak dipilih</string>
 </resources>

@@ -247,6 +247,10 @@
     <string name="agent_loading">Cargando…</string>
     <!-- Extra files that ship beside a skill's SKILL.md. -->
     <string name="agent_forge_sidecar_files">Archivos complementarios</string>
+    <string name="agent_forge_open_file">Abrir archivo</string>
+    <string name="agent_forge_back_to_skill">Volver a SKILL.md</string>
+    <string name="agent_forge_file_not_text">No se puede mostrar este archivo aquí: %1$s</string>
+    <string name="agent_forge_file_needs_update">Para abrir archivos de habilidades, tu Hermes necesita keryx-stream 0.8.1 o posterior.</string>
     <string name="agent_forge_delete_title">¿Eliminar esta habilidad?</string>
     <string name="agent_forge_delete_body">“%1$s” va a la papelera y deja de cargarse en el agente. Puedes restaurarla desde Habilidades ▸ Papelera hasta que la purgues.</string>
     <string name="agent_forge_discard_title">¿Descartar cambios?</string>
