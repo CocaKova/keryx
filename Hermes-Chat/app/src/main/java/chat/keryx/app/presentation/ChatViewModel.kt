@@ -1313,7 +1313,10 @@ class ChatViewModel(
             client.stream(roomId).collect { ev ->
                 if (ev !is chat.keryx.app.data.remote.HermesStreamClient.Event.Delta)
                     chat.keryx.app.util.KLog.i("KeryxSSE") { "event=$ev bufLen=${buf.length}" }
-                if (ev !is chat.keryx.app.data.remote.HermesStreamClient.Event.Opened) streamCarriedTurn = true
+                // A bare turn-start (3.1.0-beta.5 parses it; the Matrix door always ignored it) is not
+                // turn content: the Matrix door's behaviour stays exactly as before.
+                if (ev !is chat.keryx.app.data.remote.HermesStreamClient.Event.Opened &&
+                    ev !is chat.keryx.app.data.remote.HermesStreamClient.Event.Start) streamCarriedTurn = true
                 when (ev) {
                     is chat.keryx.app.data.remote.HermesStreamClient.Event.Opened -> {
                         _linkHealth.value = LinkHealth.LIVE
@@ -1350,6 +1353,11 @@ class ChatViewModel(
                         theater = chat.keryx.core.model.Theater.reduce(theater, ev.event, System.currentTimeMillis())
                         dispatch(_liveStream.value?.status ?: LiveStreamStatus.STREAMING)
                     }
+                    // The Matrix door's turn is read from the room's own messages; a turn-start
+                    // marker and unstreamed commentary (both added for followed sessions, 3.1.0-beta.5)
+                    // change nothing here — the committed message carries the commentary.
+                    is chat.keryx.app.data.remote.HermesStreamClient.Event.Start,
+                    is chat.keryx.app.data.remote.HermesStreamClient.Event.Interim -> Unit
                     is chat.keryx.app.data.remote.HermesStreamClient.Event.SegmentBreak -> {
                         if (buf.isNotEmpty() && !buf.endsWith("\n\n")) buf.append("\n\n")
                         callTurnTap?.onDelta("\n")

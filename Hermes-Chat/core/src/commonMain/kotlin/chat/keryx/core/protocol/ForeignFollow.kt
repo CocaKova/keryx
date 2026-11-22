@@ -122,8 +122,9 @@ object ForeignFollow {
      * verb the theater uses), a model call as "Reasoning" — the gateway cannot tell thinking
      * from writing, so neither can its label — and anything else as the gateway put it,
      * capitalized and kept short. Null when there is no label: the caller keeps what the
-     * transcript says. No live frames exist for a turn another door runs (the side-channel
-     * carries this phone's turns only, checked 11-21), so this label is all there is to read.
+     * transcript says. Without a Link that can follow the session (keryx-stream 0.9
+     * `stream.follow`, 3.1.0-beta.5: see [ForeignStream]) no live frames exist for a turn another
+     * door runs, so this label is all there is to read.
      */
     fun activityLabel(raw: String?): String? {
         val text = raw?.trim()?.takeIf { it.isNotEmpty() } ?: return null

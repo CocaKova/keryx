@@ -75,6 +75,12 @@ class HermesStreamClient(
          *  which is minutes of silence with nothing else on the wire (2.5.7). `ready` (a null
          *  status) ends it. */
         data class Status(val status: chat.keryx.core.model.SessionStatus?) : Event
+        /** A turn starts on the channel. [marker] is keryx-stream's `follow` when a follower opens a
+         *  turn it replays from its beginning (3.1.0-beta.5): the view starts over. The plugin's own
+         *  hooks send one per API call with no text; those must not reset anything. */
+        data class Start(val marker: String?) : Event
+        /** Commentary beside a tool call that the deltas did not carry (keryx-stream `interim`). */
+        data class Interim(val text: String) : Event
         /** The SSE channel is connected and live. */
         data object Opened : Event
         /** The channel failed or dropped. [connected] tells whether any bytes ever flowed —
@@ -107,9 +113,22 @@ class HermesStreamClient(
      * long as the collector. All terminal states surface as [Event.Failed]/[Event.Stop] rather
      * than exceptions, so the collector's `when` is the single place stream state is decided.
      */
-    fun stream(roomId: String): Flow<Event> = callbackFlow {
-        val url = baseUrl.trimEnd('/') +
-            "/keryx/stream?platform=matrix&chat_id=" + java.net.URLEncoder.encode(roomId, "UTF-8")
+    fun stream(roomId: String): Flow<Event> =
+        subscribe("platform=matrix&chat_id=" + java.net.URLEncoder.encode(roomId, "UTF-8"))
+
+    /**
+     * A direct session some OTHER door is running (3.1.0-beta.5): keryx-stream 0.9 follows it on
+     * the gateway's own socket and serves its turn here, keyed `platform=local` by the stored id.
+     * [profile] names the agent profile the session lives in; null for the gateway's own. Only
+     * worth calling when the Link's health lists `stream.follow` ([linkFeatures]).
+     */
+    fun streamLocal(storedId: String, profile: String?): Flow<Event> = subscribe(
+        "platform=local&chat_id=" + java.net.URLEncoder.encode(storedId, "UTF-8") +
+            (profile?.takeIf { it.isNotBlank() }?.let { "&profile=" + java.net.URLEncoder.encode(it, "UTF-8") } ?: ""),
+    )
+
+    private fun subscribe(query: String): Flow<Event> = callbackFlow {
+        val url = baseUrl.trimEnd('/') + "/keryx/stream?" + query
         val request = Request.Builder()
             .url(url)
             .header("Accept", "text/event-stream")
@@ -130,6 +149,8 @@ class HermesStreamClient(
                         "delta" -> parseText(data)?.let { trySendBlocking(Event.Delta(it)) }
                         "reasoning" -> parseText(data)?.let { trySendBlocking(Event.Reasoning(it)) }
                         "segment" -> trySendBlocking(Event.SegmentBreak)
+                        "start" -> trySendBlocking(Event.Start(parseText(data)))
+                        "interim" -> parseText(data)?.let { trySendBlocking(Event.Interim(it)) }
                         "tool" -> parseTheater(data)?.let { trySendBlocking(Event.Tool(it)) }
                         "usage" -> parseUsage(data)?.let { trySendBlocking(it) }
                         "status" -> parseStatus(data)?.let { trySendBlocking(it) }
@@ -582,6 +603,24 @@ class HermesStreamClient(
                 if (!resp.isSuccessful) error("HTTP ${resp.code}")
                 val obj = json.parseToJsonElement(resp.body?.string().orEmpty()).jsonObject
                 "keryx-stream " + ((obj["version"] as? JsonPrimitive)?.content ?: "?")
+            }
+        }
+    }
+
+    /**
+     * The Link's feature list (`GET /keryx/health`, open): what this keryx-stream can do on the
+     * Hermes behind it, derived on the server, never assumed (3.1.0-beta.5 reads `stream.follow`).
+     */
+    suspend fun linkFeatures(): Result<Set<String>> = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+        runCatching {
+            val request = Request.Builder().url(baseUrl.trimEnd('/') + "/keryx/health").build()
+            val probe = client.newBuilder().readTimeout(5, TimeUnit.SECONDS).build()
+            probe.newCall(request).execute().use { resp ->
+                if (!resp.isSuccessful) error("HTTP ${resp.code}")
+                val obj = json.parseToJsonElement(resp.body?.string().orEmpty()).jsonObject
+                (obj["features"] as? kotlinx.serialization.json.JsonArray)
+                    ?.mapNotNullTo(HashSet()) { (it as? JsonPrimitive)?.content }
+                    ?: emptySet()
             }
         }
     }

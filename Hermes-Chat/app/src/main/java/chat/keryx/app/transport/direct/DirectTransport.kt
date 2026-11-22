@@ -22,6 +22,7 @@ import chat.keryx.core.model.RosterOrder
 import chat.keryx.core.model.RoomType
 import chat.keryx.core.protocol.ForeignFollow
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -1479,6 +1480,11 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
             // Nobody follows it now, so nothing would ever clear the words: the next open
             // reads a fresh pulse at once (3.1.0-beta.4) rather than showing an old one.
             st.foreignActivity.value = null
+            // Nor reads the foreign turn's live frames (3.1.0-beta.5): close the stream, and settle
+            // a turn it was drawing from the saved rows, so a reopen finds the transcript whole.
+            if (st.foreignStreamJob != null || st.foreignStreamTurn) {
+                scope.launch { closeForeignStream(st.storedId, st) }
+            }
         }
     }
 
@@ -1508,14 +1514,21 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
             val pulse = if (rest == null || busy) null
                 else rest.sessionPulse(storedId, profileFor(storedId)).getOrNull()
             val seenBefore = state.seenCount
-            val (next, action) = ForeignFollow.step(state, pulse, busyLocally = busy)
+            // Live frames for the foreign turn, when the Link can follow it (3.1.0-beta.5).
+            manageForeignStream(storedId, st, pulse, busy, System.currentTimeMillis())
+            // While the stream draws the turn (or is about to), its saved rows are not re-read
+            // one by one: the overlay already shows them, and a re-read mid-turn would draw each
+            // twice. The turn's stop re-reads the page once; the next quiet pulse re-baselines.
+            val streamHolds = st.foreignStreamTurn || st.foreignStreamJob?.isActive == true
+            val (next, action) = ForeignFollow.step(state, pulse, busyLocally = busy || streamHolds)
             state = next
             val now = System.currentTimeMillis()
             // The typing signal is the banner's authoritative "busy". A local turn owns it
             // while it runs; between local turns the gateway's own mid-turn label drives it,
             // so a foreign turn's long silent tool call keeps the banner lit — and a session
-            // that ended (or a label gone stale) lets it settle.
-            if (!busy && pulse != null) st.agentTyping.value = ForeignFollow.isLive(pulse, now)
+            // that ended (or a label gone stale) lets it settle. A turn the stream is drawing
+            // owns it like a local one (its start and stop set it).
+            if (!busy && !st.foreignStreamTurn && pulse != null) st.agentTyping.value = ForeignFollow.isLive(pulse, now)
             // And what it is doing, in words (3.1.0-beta.4): the gateway's own label, since no
             // live frames exist for a turn another door runs. A local turn owns the banner
             // outright; a failed read keeps the last words rather than blinking them out.
@@ -1538,6 +1551,176 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
                 listRefresh.poke()
             }
             delayMs = ForeignFollow.nextDelayMs(pulse, now, action)
+        }
+    }
+
+    // ---- live frames for a turn another door runs (3.1.0-beta.5) --------------------------
+
+    private data class LinkFeatures(val url: String, val at: Long, val features: Set<String>?)
+
+    /** The Link's /keryx/health features, per Link URL; null features = the probe failed. */
+    @Volatile private var linkFeatures: LinkFeatures? = null
+
+    private fun linkClient(url: String) = chat.keryx.app.data.remote.HermesStreamClient(
+        url, settings.gatewayApiKey, settings.allowInsecure,
+    )
+
+    /**
+     * Whether the Link can follow a session another door runs (keryx-stream 0.9 `stream.follow`).
+     * Off when Hermes Link is off. The answer is held [ForeignStream.FEATURES_TTL_MS] (a failed
+     * probe [ForeignStream.FEATURES_RETRY_MS]), so a pulse never waits on it twice in a row.
+     */
+    private suspend fun linkCanFollow(): Boolean {
+        if (!settings.sideChannelEnabled) return false
+        val url = settings.gatewayUrl.trim().takeIf { it.isNotBlank() } ?: return false
+        val now = System.currentTimeMillis()
+        val held = linkFeatures?.takeIf { it.url == url }
+        val ttl = if (held?.features != null) chat.keryx.core.protocol.ForeignStream.FEATURES_TTL_MS
+            else chat.keryx.core.protocol.ForeignStream.FEATURES_RETRY_MS
+        if (held != null && now - held.at < ttl) return chat.keryx.core.protocol.ForeignStream.supported(held.features)
+        val got = linkClient(url).linkFeatures().getOrNull()
+        linkFeatures = LinkFeatures(url, now, got)
+        return chat.keryx.core.protocol.ForeignStream.supported(got)
+    }
+
+    /**
+     * One pulse's say on the foreign turn's stream: open it while someone else's turn runs and
+     * the room is on screen, close it when the work is over, give up on one that never carried
+     * a frame, and settle a drawn turn whose stop never came. Everything else stays with the
+     * poll, which is also the whole story on a Link without `stream.follow`.
+     */
+    private suspend fun manageForeignStream(
+        storedId: String, st: SessionStore, pulse: chat.keryx.core.protocol.SessionPulse?, busy: Boolean, now: Long,
+    ) {
+        val fs = chat.keryx.core.protocol.ForeignStream
+        if (pulse != null) {
+            st.foreignQuietSince = if (ForeignFollow.isLive(pulse, now)) null else (st.foreignQuietSince ?: now)
+        }
+        if (st.foreignStreamJob?.isActive == true) {
+            val silent = fs.silent(st.foreignStreamOpenedAt, st.foreignStreamLastFrameAt, now)
+            if (silent) {
+                st.foreignStreamCooldownUntil = now + fs.SILENT_COOLDOWN_MS
+                android.util.Log.w("KeryxGw", "follow ${storedId.take(8)}: the Link's stream carried nothing; polling for a while")
+            }
+            if (silent || fs.stale(st.foreignStreamTurn, st.foreignQuietSince, now) ||
+                fs.shouldClose(st.foreignStreamTurn, foreground.value, busy, pulse, now)
+            ) closeForeignStream(storedId, st)
+            return
+        }
+        // The stream ended (a drop, the app left the screen) with a turn still drawn: if that turn
+        // is over, its stop is lost — settle it from the saved rows. Still running: reopen below.
+        if (st.foreignStreamTurn && (busy || (pulse != null && !ForeignFollow.isLive(pulse, now)))) {
+            closeForeignStream(storedId, st)
+            return
+        }
+        if (now < st.foreignStreamCooldownUntil) return
+        if (!fs.wanted(true, foreground.value, busy, pulse, now)) return
+        if (!linkCanFollow()) return
+        startForeignStream(storedId, st)
+    }
+
+    private fun startForeignStream(storedId: String, st: SessionStore) {
+        if (st.foreignStreamJob?.isActive == true) return
+        val url = settings.gatewayUrl.trim()
+        st.foreignStreamOpenedAt = System.currentTimeMillis()
+        st.foreignStreamLastFrameAt = 0L
+        st.foreignStreamJob = scope.launch {
+            val tools = chat.keryx.core.protocol.ForeignToolPairing()
+            var stopped = false
+            runCatching {
+                kotlinx.coroutines.coroutineScope {
+                    // Off screen nobody watches: the stream closes with the screen, not a pulse later.
+                    val offScreen = launch { foreground.first { !it }; this@coroutineScope.cancel() }
+                    linkClient(url).streamLocal(storedId, profileFor(storedId)).collect { ev ->
+                        when (ev) {
+                            is chat.keryx.app.data.remote.HermesStreamClient.Event.Opened -> Unit
+                            is chat.keryx.app.data.remote.HermesStreamClient.Event.Failed ->
+                                android.util.Log.w("KeryxGw", "follow ${storedId.take(8)}: stream ended (${ev.reason})")
+                            else -> {
+                                st.foreignStreamLastFrameAt = System.currentTimeMillis()
+                                synchronized(pumpLock) { applyForeignFrame(storedId, st, tools, ev) }
+                                if (ev is chat.keryx.app.data.remote.HermesStreamClient.Event.Stop) stopped = true
+                            }
+                        }
+                    }
+                    offScreen.cancel()
+                }
+            }
+            if (stopped) {
+                // The turn folded from its live frames; the saved rows now hold it. Swap them in
+                // (dropPersistedTwinsQuietly inside the re-read), once, a beat after the stop so
+                // the final row has landed.
+                delay(400)
+                runCatching { rehydrate(storedId, st) }
+                    .onFailure { android.util.Log.w("KeryxGw", "follow ${storedId.take(8)}: re-read after the turn failed", it) }
+                listRefresh.poke()
+            }
+        }
+    }
+
+    /** Close the stream; a turn it was drawing settles from the saved rows. */
+    private suspend fun closeForeignStream(storedId: String, st: SessionStore) {
+        st.foreignStreamJob?.cancel()
+        st.foreignStreamJob = null
+        st.foreignStreamOpenedAt = 0L
+        if (!st.foreignStreamTurn) return
+        synchronized(pumpLock) {
+            st.foreignStreamTurn = false
+            st.abandonTurnQuietly()
+            st.republish()
+        }
+        runCatching { rehydrate(storedId, st) }
+    }
+
+    /** One side-channel frame of a foreign turn into the room's live overlay. Under [pumpLock]. */
+    private fun applyForeignFrame(
+        storedId: String, st: SessionStore, tools: chat.keryx.core.protocol.ForeignToolPairing,
+        ev: chat.keryx.app.data.remote.HermesStreamClient.Event,
+    ) {
+        // This phone's own turn owns the overlay; the gateway socket is drawing it.
+        if (storedId in _busyStored.value) return
+        fun begin() {
+            if (st.foreignStreamTurn) return
+            st.foreignStreamTurn = true
+            if (!st.isStreaming) st.streamStart()
+        }
+        when (ev) {
+            is chat.keryx.app.data.remote.HermesStreamClient.Event.Start -> {
+                // A follower opening the turn replays it from its start: draw it over, with the
+                // rows the turn already saved stepped aside. A bare start (a hook's, once per API
+                // call) changes nothing.
+                if (ev.marker != chat.keryx.core.protocol.ForeignStream.START_MARKER) return
+                if (st.isStreaming) st.abandonTurnQuietly()
+                tools.reset()
+                st.setAsideLiveTurnRows(System.currentTimeMillis())
+                st.foreignStreamTurn = true
+                st.streamStart()
+            }
+            is chat.keryx.app.data.remote.HermesStreamClient.Event.Delta -> { begin(); st.streamDelta(ev.text) }
+            is chat.keryx.app.data.remote.HermesStreamClient.Event.Reasoning -> { begin(); st.streamReasoning(ev.text) }
+            is chat.keryx.app.data.remote.HermesStreamClient.Event.Interim -> { begin(); st.interim(ev.text, alreadyStreamed = false) }
+            // The words before a tool are done: seal them, as an already-streamed interim does.
+            is chat.keryx.app.data.remote.HermesStreamClient.Event.SegmentBreak ->
+                if (st.isStreaming) st.interim("", alreadyStreamed = true)
+            is chat.keryx.app.data.remote.HermesStreamClient.Event.Tool -> {
+                begin()
+                when (ev.event.phase) {
+                    "start" -> st.toolStart(tools.start(ev.event))
+                    "end" -> st.toolComplete(tools.end(ev.event))
+                    "diff" -> tools.diff(ev.event)?.let(st::toolComplete)
+                }
+            }
+            is chat.keryx.app.data.remote.HermesStreamClient.Event.Status -> statusFlow(storedId).value = ev.status
+            is chat.keryx.app.data.remote.HermesStreamClient.Event.Usage -> nudgeUsage(storedId)
+            is chat.keryx.app.data.remote.HermesStreamClient.Event.Stop -> {
+                statusFlow(storedId).value = null
+                if (st.foreignStreamTurn || st.isStreaming) {
+                    st.streamComplete(finalText = ev.finalText.orEmpty(), error = false)
+                }
+                st.foreignStreamTurn = false
+            }
+            is chat.keryx.app.data.remote.HermesStreamClient.Event.Opened,
+            is chat.keryx.app.data.remote.HermesStreamClient.Event.Failed -> Unit
         }
     }
 

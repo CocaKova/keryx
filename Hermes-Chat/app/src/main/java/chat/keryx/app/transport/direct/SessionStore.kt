@@ -89,6 +89,21 @@ internal class SessionStore(
     /** Open timelines on this store; the foreign-turn follower runs while it is > 0. */
     var followers = 0
     var followJob: Job? = null
+    /**
+     * Live frames for a turn ANOTHER door runs (3.1.0-beta.5), off the Link's side-channel
+     * (keryx-stream `stream.follow`). [foreignStreamJob] is the open subscription;
+     * [foreignStreamTurn] is true from the turn's first frame to its stop, while the overlay is
+     * drawn from it. Written by the follow loop and the stream job, hence volatile.
+     */
+    @Volatile var foreignStreamJob: Job? = null
+    @Volatile var foreignStreamTurn = false
+    @Volatile var foreignStreamOpenedAt = 0L
+    @Volatile var foreignStreamLastFrameAt = 0L
+    /** Since when the gateway's pulse has said "not working" while a stream was open. */
+    @Volatile var foreignQuietSince: Long? = null
+    /** A follow that carried nothing is not retried before this (epoch millis). */
+    @Volatile var foreignStreamCooldownUntil = 0L
+
     /** The cached page is on screen (a paint, not a hydration — the wire still owes the truth). */
     var painted = false
         set(v) { field = v; if (v) known.value = true }
@@ -209,6 +224,22 @@ internal class SessionStore(
             hasMore = more, loading = false, loaded = hydratedRows.size,
         )
         publish()
+    }
+
+    /**
+     * A foreign turn's stream is about to replay that turn from its start (3.1.0-beta.5): the
+     * rows it already saved step aside so they are not drawn twice — once held, once live. Only
+     * rows after the turn's prompt ([chat.keryx.core.protocol.ForeignStream.liveTurnStart]); the
+     * re-read at the turn's end puts the saved copies back. Returns whether anything moved.
+     */
+    fun setAsideLiveTurnRows(nowMs: Long): Boolean {
+        val cut = chat.keryx.core.protocol.ForeignStream.liveTurnStart(hydratedRows, nowMs) ?: return false
+        if (cut >= hydratedRows.size) return false
+        hydratedRows = hydratedRows.take(cut)
+        hydratedMessages = chat.keryx.core.protocol.TranscriptBuilder.build(storedId, hydratedRows)
+        history.value = history.value.copy(loaded = hydratedRows.size)
+        publish()
+        return true
     }
 
     /** Newest row id held, or null before the first page (2.17.1). */

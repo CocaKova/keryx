@@ -5,6 +5,16 @@ each entry's facts cross-checked against the shipped source. Some versions never
 marked, and their numbers come from the version header in their own plan doc plus the commit that names
 them.
 
+## 3.1.0-beta.5 · versionCode 152 (pre-release)
+
+- **Watch a chat that runs somewhere else, live.** When the agent works on a chat you did not
+  start from the phone (a terminal command, a scheduled job, another device), the open chat now
+  shows its thinking, its words and each tool as they happen, the same way your own chats look
+  while they run. When it finishes, the chat settles into the saved messages, with nothing shown
+  twice. It only runs while the chat is on screen and the agent is working there. Needs Hermes
+  Link (keryx-stream 0.9 or newer); with an older Link the chat updates every few seconds as
+  before.
+
 ## 3.1.0-beta.4 · versionCode 151 (pre-release)
 
 - **Chats started somewhere else keep up.** Opening a chat the agent is working on from the
