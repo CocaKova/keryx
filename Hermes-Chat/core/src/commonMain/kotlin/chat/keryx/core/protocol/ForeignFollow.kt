@@ -1,5 +1,7 @@
 package chat.keryx.core.protocol
 
+import chat.keryx.core.model.ToolGrammar
+
 /**
  * A session's pulse as the gateway's session row reports it — enough to tell whether someone
  * OTHER than this phone is advancing the conversation.
@@ -23,6 +25,15 @@ data class SessionPulse(
      * every 60s, and cleared when the turn exits — so a silent tool call still reads as work.
      */
     val working: Boolean = false,
+    /**
+     * The label itself, as the gateway wrote it (3.1.0-beta.4): "executing tool: terminal",
+     * "waiting for stream response (12s, thinking)". The pulse used to keep only whether it was
+     * set, so a room following a turn from another door lit the banner but could only say
+     * "Working" — the phone's own turns name the tool or say "Reasoning", a foreign one said
+     * nothing about what it was doing. [ForeignFollow.activityLabel] turns it into the banner's
+     * words. Null when unset, or from a gateway that does not write it.
+     */
+    val activity: String? = null,
 )
 
 /**
@@ -37,9 +48,17 @@ data class SessionPulse(
  *    the code paths that shrink a session re-read on their own.
  */
 object ForeignFollow {
+    /**
+     * Someone is working the session right now ([isLive]) (3.1.0-beta.4): the banner's words
+     * come from this pulse, so it is read about as often as a person glances at it. One small
+     * row per tick, and only while the room is on screen — the loop parks off screen (2.13.10),
+     * and a session that goes quiet drops back to [HOT_POLL_MS], then [COLD_POLL_MS].
+     */
+    const val LIVE_POLL_MS = 2_000L
     /** The session moved within the last few minutes, or just grew: poll like a tail. */
     const val HOT_POLL_MS = 3_000L
-    /** No pulse yet (first tick, or the fetch failed): try again soon, not aggressively. */
+    /** The fetch failed: try again soon, not aggressively. The FIRST read no longer waits on
+     *  this (3.1.0-beta.4) — it happens at once; see [firstDelayMs]. */
     const val WARM_POLL_MS = 8_000L
     /** Ended, or quiet for a while: a slow heartbeat so a revived session is still noticed. */
     const val COLD_POLL_MS = 20_000L
@@ -78,11 +97,69 @@ object ForeignFollow {
         pulse != null && pulse.working && !pulse.ended && nowMs - pulse.lastActiveMs < RECENT_MS
 
     fun nextDelayMs(pulse: SessionPulse?, nowMs: Long, action: Action): Long = when {
+        isLive(pulse, nowMs) -> LIVE_POLL_MS
         action == Action.REHYDRATE -> HOT_POLL_MS
         pulse == null -> WARM_POLL_MS
         pulse.ended -> COLD_POLL_MS
-        isLive(pulse, nowMs) -> HOT_POLL_MS
         nowMs - pulse.lastActiveMs < RECENT_MS -> HOT_POLL_MS
         else -> COLD_POLL_MS
     }
+
+    /**
+     * How long the follower waits before its FIRST read: not at all (3.1.0-beta.4). It used to
+     * sleep [WARM_POLL_MS] before the first pulse, so opening (or coming back to) a session
+     * another door was driving showed nothing for eight seconds — no banner, no new rows — and
+     * read as idle while the agent worked. A function so the rule is pinned by a test.
+     */
+    fun firstDelayMs(): Long = 0L
+
+    /** The longest label the banner carries; the gateway allows more than a cloud can hold. */
+    const val ACTIVITY_MAX_CHARS = 40
+
+    /**
+     * The banner's words for the gateway's mid-turn label (3.1.0-beta.4), in the vocabulary the
+     * phone's own turns already use: a tool by the shared grammar ([ToolGrammar.title], the same
+     * verb the theater uses), a model call as "Reasoning" — the gateway cannot tell thinking
+     * from writing, so neither can its label — and anything else as the gateway put it,
+     * capitalized and kept short. Null when there is no label: the caller keeps what the
+     * transcript says. No live frames exist for a turn another door runs (the side-channel
+     * carries this phone's turns only, checked 11-21), so this label is all there is to read.
+     */
+    fun activityLabel(raw: String?): String? {
+        val text = raw?.trim()?.takeIf { it.isNotEmpty() } ?: return null
+        val lower = text.lowercase()
+        TOOL_ONE.find(text)?.let { m -> return toolWords(m.groupValues[1].trim()) }
+        TOOL_MANY.find(text)?.let { m ->
+            val names = m.groupValues[2].split(',').map { it.trim() }.filter { it.isNotEmpty() }
+            return if (names.size == 1) toolWords(names[0]) else "Running ${m.groupValues[1]} tools"
+        }
+        return when {
+            lower.contains("compress") || lower.contains("compact") -> "Compacting"
+            lower.contains("model loading") -> "Loading the model"
+            MODEL_WORDS.any { lower.contains(it) } -> "Reasoning"
+            lower.startsWith("starting new turn") -> "Working"
+            else -> {
+                val cap = text.replaceFirstChar { it.uppercaseChar() }
+                if (cap.length <= ACTIVITY_MAX_CHARS) cap
+                else cap.take(ACTIVITY_MAX_CHARS - 1).trimEnd() + "…"
+            }
+        }
+    }
+
+    /** The label names the tool but never its target, so a bare one-word verb ("Running")
+     *  says which tool: "Running terminal". A verb that already names it stays as it is. */
+    private fun toolWords(name: String): String {
+        val title = ToolGrammar.title(name, "", running = true)
+        return if (' ' in title) title else "$title ${ToolGrammar.friendly(name)}"
+    }
+
+    private val TOOL_ONE = Regex("^executing tool:\\s*(\\S+)", RegexOption.IGNORE_CASE)
+    private val TOOL_MANY = Regex("^executing (\\d+) tools concurrently:\\s*(.*)$", RegexOption.IGNORE_CASE)
+
+    /** What the gateway writes around a model call: waiting on it, reading its stream, or the
+     *  beat between a tool's result and the next call. All of it is the model's turn to think. */
+    private val MODEL_WORDS = listOf(
+        "stream response", "provider response", "api response", "reading the prompt",
+        "api call #", "tool results posted", "tool completed", "continuing iteration",
+    )
 }

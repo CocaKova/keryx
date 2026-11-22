@@ -77,6 +77,12 @@ internal class SessionStore(
 ) {
     val messages = MutableStateFlow<List<Message>>(emptyList())
     val agentTyping = MutableStateFlow(false)
+    /**
+     * What a turn from ANOTHER door is doing, in the banner's words (3.1.0-beta.4), from the
+     * follower's pulse; null when nothing foreign is running or a local turn owns the banner.
+     * This phone's own turns never write it — their live frames say far more.
+     */
+    val foreignActivity = MutableStateFlow<String?>(null)
     val history = MutableStateFlow(chat.keryx.core.model.HistoryState())
     var hydrated = false
         set(v) { field = v; if (v) known.value = true }

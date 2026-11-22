@@ -764,6 +764,13 @@ class ChatViewModel(
     private val _workLabel = MutableStateFlow("Working")
     val workLabel: StateFlow<String> = _workLabel.asStateFlow()
 
+    // What a turn from ANOTHER door (the terminal, cron, another device) is doing in the open
+    // room, in the banner's words (3.1.0-beta.4), from the direct door's follower; null when
+    // nothing foreign runs there. While it is set it outranks the label read off the latest
+    // message: a foreign turn streams nothing here, so the transcript's newest row is usually
+    // the question that started it, and the banner said "Working" for the whole run.
+    @Volatile private var foreignWorkLabel: String? = null
+
     // One-shot text to drop into the composer (e.g. from the Steer quick-action).
     private val _composerPrefill = MutableStateFlow<String?>(null)
     val composerPrefill: StateFlow<String?> = _composerPrefill.asStateFlow()
@@ -836,7 +843,7 @@ class ChatViewModel(
      *  [chat.keryx.core.model.WorkState.read]. */
     private fun updateWorkStateFrom(last: Message): Long {
         val r = chat.keryx.core.model.WorkState.read(last)
-        _workLabel.value = r.label
+        _workLabel.value = foreignWorkLabel ?: r.label
         return if (r.settled) QUIET_SHORT_MS else QUIET_LONG_MS
     }
 
@@ -1092,6 +1099,7 @@ class ChatViewModel(
         // The typing indicator is the authoritative "busy" signal; this collector was defined but
         // never started, which is why the banner still died during long silent tool calls.
         observeTyping()
+        observeForeignActivity()
         discoverLinkPort()
         models.refreshReasoningCaps()
     }
@@ -1121,6 +1129,23 @@ class ChatViewModel(
 
     private fun workStateMessage(messages: List<Message>, latest: Message): Message =
         chat.keryx.core.model.WorkState.subject(messages, latest)
+
+    /** The open room's foreign-turn words (3.1.0-beta.4) — see [foreignWorkLabel]. The banner
+     *  itself is lit by the typing signal the same follower drives; this only names the work.
+     *  The transport never sets it while a turn of this phone's runs, so a local turn keeps
+     *  the banner to itself. */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    private fun observeForeignActivity() {
+        val d = direct ?: return
+        viewModelScope.launch {
+            _currentRoom
+                .flatMapLatest { r -> if (r == null) flowOf(null) else d.foreignActivity(r.id) }
+                .collect { label ->
+                    foreignWorkLabel = label
+                    if (label != null) _workLabel.value = label
+                }
+        }
+    }
 
     /** Drive the working banner from Hermes' Matrix typing indicator — the authoritative "busy"
      *  signal. It stays true (Hermes refreshes it) through long single tool calls that emit nothing,
@@ -1895,6 +1920,9 @@ class ChatViewModel(
         if (inBotChat) bots.touchOpenSession(session.id)
         _awaitingReply.value = true
         _workStartedAt.value = System.currentTimeMillis()
+        // This phone's turn owns the banner from here; the follower stops naming foreign work
+        // on its next read, and nothing must name it in the meantime.
+        foreignWorkLabel = null
         _workLabel.value = "Working"
         answerLanded = false
         // Clear if the agent never responds at all; agent activity resets this to a shorter quiet timeout.

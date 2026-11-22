@@ -88,6 +88,46 @@ class ForeignFollowTest {
         assertFalse(ForeignFollow.isLive(pulse(5, working = true, lastActiveMs = now - ForeignFollow.RECENT_MS - 1), now))
         assertFalse(ForeignFollow.isLive(null, now))
         // Live = tail it like a stream.
-        assertEquals(ForeignFollow.HOT_POLL_MS, ForeignFollow.nextDelayMs(pulse(5, working = true, lastActiveMs = now - 30_000), now, Action.HOLD))
+        assertEquals(ForeignFollow.LIVE_POLL_MS, ForeignFollow.nextDelayMs(pulse(5, working = true, lastActiveMs = now - 30_000), now, Action.HOLD))
+    }
+
+    /** Opening a room another door is driving read as idle for eight seconds (3.1.0-beta.4). */
+    @Test
+    fun `the first read happens at once, and live work is read faster than quiet`() {
+        assertEquals(0L, ForeignFollow.firstDelayMs())
+        val now = 10_000_000L
+        // Live outranks a re-read's tempo: the banner's words come from this pulse.
+        assertEquals(ForeignFollow.LIVE_POLL_MS, ForeignFollow.nextDelayMs(pulse(5, working = true, lastActiveMs = now), now, Action.REHYDRATE))
+        assertTrue(ForeignFollow.LIVE_POLL_MS < ForeignFollow.HOT_POLL_MS)
+        // A label left by a crashed run is not live: it does not hold the fast tempo.
+        assertEquals(ForeignFollow.COLD_POLL_MS, ForeignFollow.nextDelayMs(pulse(5, working = true, lastActiveMs = 0), now, Action.HOLD))
+    }
+
+    @Test
+    fun `the gateway's label becomes the banner's words`() {
+        assertEquals("Running terminal", ForeignFollow.activityLabel("executing tool: terminal"))
+        // A verb that already names its tool stays as the theater says it.
+        assertEquals(
+            chat.keryx.core.model.ToolGrammar.title("web_search", "", running = true),
+            ForeignFollow.activityLabel("executing tool: web_search"),
+        )
+        assertEquals("Running 3 tools", ForeignFollow.activityLabel("executing 3 tools concurrently: terminal, read_file, web_search"))
+        assertEquals("Running terminal", ForeignFollow.activityLabel("executing 1 tools concurrently: terminal"))
+        // Everything around a model call is the model thinking.
+        assertEquals("Reasoning", ForeignFollow.activityLabel("waiting for stream response (12s, thinking)"))
+        assertEquals("Reasoning", ForeignFollow.activityLabel("receiving stream response"))
+        assertEquals("Reasoning", ForeignFollow.activityLabel("API call #4 completed"))
+        assertEquals("Reasoning", ForeignFollow.activityLabel("tool completed: terminal (2.1s)"))
+        assertEquals("Reasoning", ForeignFollow.activityLabel("model reading the prompt"))
+        assertEquals("Compacting", ForeignFollow.activityLabel("compression blocked (cooldown)"))
+        assertEquals("Working", ForeignFollow.activityLabel("starting new turn"))
+        // Anything else as the gateway put it, capitalized, kept to the cloud's width.
+        assertEquals("Waiting out a Nous 401 on a valid key", ForeignFollow.activityLabel("waiting out a Nous 401 on a valid key"))
+        val long = ForeignFollow.activityLabel("stale stream detected after 120s, reconnecting to the provider now")!!
+        assertTrue(long.length <= ForeignFollow.ACTIVITY_MAX_CHARS)
+        assertTrue(long.endsWith("…"))
+        // No label: the caller keeps what the transcript says.
+        assertEquals(null, ForeignFollow.activityLabel(null))
+        assertEquals(null, ForeignFollow.activityLabel("   "))
     }
 }

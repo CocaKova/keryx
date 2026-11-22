@@ -88,6 +88,15 @@ class GatewayRest(
         val lineage: List<String> = emptyList(),
         /** The session this one was forked from (`_branched_from`); null for anything else. */
         val forkOf: String? = null,
+        /**
+         * The gateway's mid-turn label (`last_activity_description`, 3.1.0-beta.4): set while
+         * a turn runs in ANY door — the terminal, cron, another phone — and cleared when it
+         * exits. The list rows already carried it; the drawer only knew this phone's own turns
+         * were running, so a session the agent was working from elsewhere sat there looking idle.
+         */
+        val activity: String? = null,
+        /** The gateway stamped an end on the session (`ended_at`). */
+        val ended: Boolean = false,
     )
 
     // MessageRow / RestToolCall moved to chat.keryx.core.protocol (:shared) —
@@ -155,6 +164,8 @@ class GatewayRest(
                     profile = o.str("profile") ?: "",
                     lineage = o.lineage(),
                     forkOf = o.str("_branched_from")?.takeIf { it.isNotBlank() },
+                    activity = o.str("last_activity_description")?.takeIf { it.isNotBlank() },
+                    ended = (o["ended_at"] as? JsonPrimitive)?.doubleOrNull != null,
                 )
             }.distinctBy { it.id }
         }
@@ -189,6 +200,8 @@ class GatewayRest(
                     profile = o.str("profile") ?: return@mapNotNull null,
                     lineage = o.lineage(),
                     forkOf = o.str("_branched_from")?.takeIf { it.isNotBlank() },
+                    activity = o.str("last_activity_description")?.takeIf { it.isNotBlank() },
+                    ended = (o["ended_at"] as? JsonPrimitive)?.doubleOrNull != null,
                 )
             }.distinctBy { it.id }
         }
@@ -223,6 +236,9 @@ class GatewayRest(
                 lastActiveMs = lastActive,
                 ended = (o["ended_at"] as? JsonPrimitive)?.doubleOrNull != null,
                 working = !o.str("last_activity_description").isNullOrBlank(),
+                // The words too, not just the fact (3.1.0-beta.4): the open room's banner says
+                // what a turn from another door is doing, as it does for this phone's own.
+                activity = o.str("last_activity_description")?.takeIf { it.isNotBlank() },
             )
         }
 

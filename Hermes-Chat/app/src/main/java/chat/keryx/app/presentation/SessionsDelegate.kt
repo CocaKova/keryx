@@ -305,10 +305,14 @@ class SessionsDelegate(
             .map { it.keys }
             .stateIn(scope, SharingStarted.Eagerly, emptySet())
 
-    /** Stored ids with a turn in flight — the drawer's "Running" filter. */
+    /** Stored ids with a turn in flight — the drawer's "Running" filter and its working mark.
+     *  Turns from other doors count too (3.1.0-beta.4): a session the agent was working from
+     *  the terminal or a cron run sat in the drawer looking idle, because only this phone's
+     *  own turns were in the set. */
     val busySessionIds: StateFlow<Set<String>> =
-        (gateway?.busySessionIds() ?: flowOf(emptySet()))
-            .stateIn(scope, SharingStarted.Eagerly, emptySet())
+        gateway?.let { g -> combine(g.busySessionIds(), g.foreignLiveIds()) { mine, elsewhere -> mine + elsewhere } }
+            ?.stateIn(scope, SharingStarted.Eagerly, emptySet())
+            ?: MutableStateFlow<Set<String>>(emptySet()).asStateFlow()
 
     fun deleteSession(sessionId: String) {
         scope.launch {

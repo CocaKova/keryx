@@ -262,6 +262,14 @@ interface GatewayCapabilities {
     /** Stored ids with a turn in flight right now — the "active now" signal for the roster. */
     fun busySessionIds(): Flow<Set<String>>
 
+    /**
+     * Stored ids some OTHER door (the terminal, cron, another device) is working right now, as
+     * far as the gateway's session rows say (3.1.0-beta.4). Kept apart from [busySessionIds],
+     * which means "a turn THIS client runs"; the roster shows the two together. Empty where the
+     * door cannot tell.
+     */
+    fun foreignLiveIds(): Flow<Set<String>> = kotlinx.coroutines.flow.flowOf(emptySet())
+
     // The Shipyard is NOT on this seam: its git routes live on the keryx payload surface
     // (Hermes Link base), which both doors reach the same way — see ShipyardRest. Routing
     // it through the transport left Matrix silently empty and aimed direct at a server

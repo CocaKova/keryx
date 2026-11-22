@@ -951,11 +951,12 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
     private val _sessionRows = MutableStateFlow<List<GatewayRest.SessionRow>>(emptyList())
 
     // Back on screen with a full read overdue (it is skipped off screen): catch the drawer up.
+    // And back on screen at all (3.1.0-beta.4): a quick read of the top rows, so the drawer's
+    // working marks and order catch up with whatever ran elsewhere while the phone was away —
+    // one coalesced read per return, never a poll. (The full read rides the same poke when due.)
     private val fullReadOnReturn = scope.launch {
         foreground.collect { fg ->
-            if (fg && _sessionRows.value.isNotEmpty() &&
-                System.currentTimeMillis() - lastFullRefreshAt >= FULL_REFRESH_EVERY_MS
-            ) listRefresh.poke()
+            if (fg && _sessionRows.value.isNotEmpty()) listRefresh.poke()
         }
     }
 
@@ -1475,14 +1476,25 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
         if (st.followers == 0) {
             st.followJob?.cancel()
             st.followJob = null
+            // Nobody follows it now, so nothing would ever clear the words: the next open
+            // reads a fresh pulse at once (3.1.0-beta.4) rather than showing an old one.
+            st.foreignActivity.value = null
         }
     }
 
     private suspend fun followElsewhere(storedId: String, st: SessionStore) {
         var state = ForeignFollow.State()
-        var delayMs = ForeignFollow.WARM_POLL_MS
+        // The first read is immediate (3.1.0-beta.4): the loop slept WARM_POLL_MS (8 s) BEFORE
+        // its first pulse, so opening or switching to a session another door was driving
+        // showed no banner and no new rows for eight seconds and read as idle.
+        var delayMs = ForeignFollow.firstDelayMs()
         while (currentCoroutineContext().isActive) {
-            delay(delayMs)
+            // The wait between reads ends early when the app comes back on screen: a room left
+            // open behind the launcher was mid-way through a 20 s cold wait and came back stale.
+            if (delayMs > 0) kotlinx.coroutines.withTimeoutOrNull(delayMs) {
+                foreground.first { !it }
+                foreground.first { it }
+            }
             // Off screen nobody reads the banner or the transcript (2.13.10): the room stays
             // open in the ViewModel, so without this the poll ran every 20 s all night —
             // each pulse the full session record, system prompt and all. Back on screen it
@@ -1504,6 +1516,14 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
             // so a foreign turn's long silent tool call keeps the banner lit — and a session
             // that ended (or a label gone stale) lets it settle.
             if (!busy && pulse != null) st.agentTyping.value = ForeignFollow.isLive(pulse, now)
+            // And what it is doing, in words (3.1.0-beta.4): the gateway's own label, since no
+            // live frames exist for a turn another door runs. A local turn owns the banner
+            // outright; a failed read keeps the last words rather than blinking them out.
+            if (busy) st.foreignActivity.value = null
+            else if (pulse != null) st.foreignActivity.value =
+                if (ForeignFollow.isLive(pulse, now)) ForeignFollow.activityLabel(pulse.activity) ?: "Working" else null
+            // The drawer hears it too, from this same read — no second poller (3.1.0-beta.4).
+            if (pulse != null) notePulseInRoster(storedId, pulse)
             // The ring's reading arrives at turn END — a forty-minute agent run showed the
             // number it started with the whole way through, and the compaction in the middle
             // came from nowhere (2.13.11). While a turn runs here, ask for it.
@@ -1513,10 +1533,59 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
                 val grown = (pulse?.messageCount ?: 0L) - seenBefore
                 runCatching { rehydrateTail(storedId, st, grown) }
                     .onFailure { android.util.Log.w("KeryxGw", "follow ${storedId.take(8)}: re-read failed", it) }
+                // New rows from elsewhere: the drawer's preview line is behind too. One coalesced
+                // quick read (the top few rows), floored like every other roster refresh.
+                listRefresh.poke()
             }
             delayMs = ForeignFollow.nextDelayMs(pulse, now, action)
         }
     }
+
+    /**
+     * The open room's pulse, written into the roster row it describes (3.1.0-beta.4): the
+     * drawer's working mark, message count and activity order move with the follower's read
+     * instead of waiting for the next list refresh — a turn from another door fires no
+     * `sessions.changed` at this phone, so that refresh could be a minute and a half away.
+     * Only a row already held is touched, and only when something it shows changed.
+     */
+    private fun notePulseInRoster(storedId: String, pulse: chat.keryx.core.protocol.SessionPulse) {
+        val rows = _sessionRows.value
+        val i = rows.indexOfFirst { it.id == storedId }
+        if (i < 0) return
+        val row = rows[i]
+        val next = row.copy(
+            messageCount = maxOf(row.messageCount, pulse.messageCount),
+            lastActive = maxOf(row.lastActive, pulse.lastActiveMs),
+            activity = pulse.activity,
+            ended = pulse.ended,
+        )
+        if (next != row) _sessionRows.value = rows.toMutableList().also { it[i] = next }
+    }
+
+    /**
+     * Sessions some OTHER door is working right now, by the gateway's own mid-turn label on
+     * the list rows (3.1.0-beta.4) — see [chat.keryx.core.protocol.ForeignFollow.isLive] for
+     * why a label alone is not enough (a crashed run leaves one behind). The drawer joins this
+     * to [busySessionIds]; it is not mixed into that set itself, which also drives the run
+     * notice and the keep-alive service, neither of which has any business with a turn this
+     * phone is not running. Fresh as the rows: each list read, and the open room's pulse.
+     */
+    override fun foreignLiveIds(): Flow<Set<String>> = _sessionRows.map { rows ->
+        val now = System.currentTimeMillis()
+        rows.filter { r ->
+            ForeignFollow.isLive(
+                chat.keryx.core.protocol.SessionPulse(
+                    messageCount = r.messageCount, lastActiveMs = r.lastActive, ended = r.ended,
+                    working = r.activity != null, activity = r.activity,
+                ),
+                now,
+            )
+        }.mapTo(HashSet()) { it.id }
+    }.distinctUntilChanged()
+
+    /** What a turn from another door is doing in [sessionId], in the banner's words; null when
+     *  nothing foreign is running there (3.1.0-beta.4). */
+    fun foreignActivity(sessionId: String): Flow<String?> = store(sessionId).foreignActivity
 
     /** When each session's usage was last asked for — the throttle every usage read shares. */
     private val lastUsageReadAt = java.util.concurrent.ConcurrentHashMap<String, Long>()
@@ -3170,7 +3239,10 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
      *  logout mid-turn kept the "agent running" notice and Gate notifications up for good, and
      *  each open room's follower kept polling (2.19.1). */
     private fun dropLiveState() {
-        stores.values.forEach { st -> st.followJob?.cancel(); st.followJob = null; st.agentTyping.value = false }
+        stores.values.forEach { st ->
+            st.followJob?.cancel(); st.followJob = null
+            st.agentTyping.value = false; st.foreignActivity.value = null
+        }
         _runs.value = emptyMap()
         _busyStored.value = emptySet()
         lastFrameAt.clear()

@@ -5,6 +5,17 @@ each entry's facts cross-checked against the shipped source. Some versions never
 marked, and their numbers come from the version header in their own plan doc plus the commit that names
 them.
 
+## 3.1.0-beta.4 · versionCode 151 (pre-release)
+
+- **Chats started somewhere else keep up.** Opening a chat the agent is working on from the
+  terminal, a scheduled job or another device now shows its state straight away; it used to sit
+  still for about ten seconds and look idle. While the agent works there, the working cloud says
+  what it is doing (running a tool, reasoning, compacting) instead of nothing, and new messages
+  follow within a couple of seconds. A turn you send from the phone still owns the cloud.
+- **The session list shows work from other places.** A chat the agent is working on elsewhere
+  wears the working mark in the list too, and its message count and place in the list catch up
+  when you open it or come back to the app, without any extra checking in the background.
+
 ## 3.1.0-beta.1 · versionCode 147 (pre-release)
 
 - **Bot looks.** Every bot gets a dot mascot of its own, drawn from its name: a little cluster of
