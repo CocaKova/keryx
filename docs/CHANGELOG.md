@@ -5,6 +5,33 @@ each entry's facts cross-checked against the shipped source. Some versions never
 marked, and their numbers come from the version header in their own plan doc plus the commit that names
 them.
 
+## 3.1.0 · versionCode 153
+
+Keryx 3.1. The betas below have the detail; this is the whole release in one place.
+
+- **Bot looks.** Every bot gets a dot mascot of its own, drawn from its name, that blinks, glances
+  about and ripples while it works. Change look builds one from bodies, eyes and a colour, picks a
+  pet, or uses a photo, and saves it as the profile's picture so the desktop app shows it too.
+- **Texts (opt-in).** Your agent can read your text messages and send texts, each switch off until
+  you turn it on. Every send waits on a card for you, with a ten-an-hour cap and an activity list.
+  Include RCS chats copies Google Messages notifications so the agent can read and reply in RCS
+  chats too. Needs keryx-stream 0.8 or newer.
+- **Watch chats that run somewhere else, live.** A chat the agent is working on from the terminal,
+  a scheduled job or another device shows its state at once, wears the working mark in the
+  session list, and (with keryx-stream 0.9 or newer) streams its thinking, words and tools as they
+  happen.
+- **Runs in tabs.** Active, Paused and Failing tabs with counts, and a pause switch on each job.
+- **Missions cards that read as a record.** The ask in the worker's own words, what it handed you,
+  a reply box whose button names what it does on the board, complete or archive yourself, and a
+  receipt saying what happens next.
+- **Lists you can read at a glance.** Drawn bullets, accent numbers, a little more air, upright
+  quotes. Applies to chat, Missions and group chat.
+- **Update says what is out.** On the stable channel the Update panel names the new release
+  instead of "behind by an unknown number of commits" or "up to date".
+- **Fixes.** A short flick closes a sheet. Lists stay above the keyboard. A stuck artifact download
+  gives up after 90 seconds with Try again. Long ask cards scroll instead of losing their top. The
+  context ring stays round. The fix from 3.0.1 (no crash when a day comes back out of order) is in.
+
 ## 3.1.0-beta.5 · versionCode 152 (pre-release)
 
 - **Watch a chat that runs somewhere else, live.** When the agent works on a chat you did not
