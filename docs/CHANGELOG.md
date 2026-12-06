@@ -5,7 +5,7 @@ each entry's facts cross-checked against the shipped source. Some versions never
 marked, and their numbers come from the version header in their own plan doc plus the commit that names
 them.
 
-## 3.1.0 · versionCode 153
+## 3.1.0 · versionCode 168
 
 Keryx 3.1. The betas below have the detail; this is the whole release in one place.
 
@@ -16,6 +16,17 @@ Keryx 3.1. The betas below have the detail; this is the whole release in one pla
   you turn it on. Every send waits on a card for you, with a ten-an-hour cap and an activity list.
   Include RCS chats copies Google Messages notifications so the agent can read and reply in RCS
   chats too. Needs keryx-stream 0.8 or newer.
+- **Google Messages from the server.** Texts › Google Messages (RCS) › Connect signs the agent's
+  Google Messages bridge in with your Google account, then you tap the matching emoji in Google
+  Messages. Your agent then reads every conversation, RCS included, even while the phone is off.
+  Needs keryx-stream 0.10 and a bridge on the server.
+- **Agents in the drawer.** When sessions belong to more than one agent, a picker shows all of
+  them or one agent's, and each row names its agent. The model picker's Agent tab starts a new
+  chat with another agent; a chat stays with its own.
+- **Screenshots from tools show in the chat** on their own when a browser or computer-use tool
+  takes one.
+- **Audio plays in the chat**, one track at a time, and keeps playing when its bubble scrolls away.
+- **Pages grow out of what you tapped.**
 - **Watch chats that run somewhere else, live.** A chat the agent is working on from the terminal,
   a scheduled job or another device shows its state at once, wears the working mark in the
   session list, and (with keryx-stream 0.9 or newer) streams its thinking, words and tools as they

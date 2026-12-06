@@ -792,6 +792,8 @@ class HermesStreamClient(
         snapshotAs: String? = null,
         /** false = never cache this GET (per-run status polls would grow the store forever). */
         snapshot: Boolean = true,
+        /** How long to wait for the answer; a long-poll route asks for more than the default. */
+        readTimeoutSeconds: Long = 8,
     ): kotlinx.serialization.json.JsonObject = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
         val request = Request.Builder()
             .url(baseUrl.trimEnd('/') + path)
@@ -808,7 +810,7 @@ class HermesStreamClient(
                 }
             }
             .build()
-        val probe = client.newBuilder().readTimeout(8, TimeUnit.SECONDS).build()
+        val probe = client.newBuilder().readTimeout(readTimeoutSeconds, TimeUnit.SECONDS).build()
         probe.newCall(request).execute().use { resp ->
             val text = resp.body?.string().orEmpty()
             if (!resp.isSuccessful) {
@@ -843,7 +845,9 @@ class HermesStreamClient(
         path: String,
         method: String = "GET",
         body: kotlinx.serialization.json.JsonObject? = null,
-    ): kotlinx.serialization.json.JsonObject = apiCall(path, method = method, body = body, snapshot = false)
+        readTimeoutSeconds: Long = 8,
+    ): kotlinx.serialization.json.JsonObject =
+        apiCall(path, method = method, body = body, snapshot = false, readTimeoutSeconds = readTimeoutSeconds)
 
     suspend fun kanbanBoard(): Result<KanbanBoard> = runCatching {
         HubJson.kanbanBoard(kanbanCall("/keryx/kanban/board"))

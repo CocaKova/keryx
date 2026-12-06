@@ -154,6 +154,8 @@ internal fun Composer(
     onContextTap: (() -> Unit)? = null,
     /** Who summarizes this chat, for the chat-memory sheet's sentence; null = "the agent". */
     agentName: String? = null,
+    /** The model picker's Agent tab (3.1); null keeps the sheet models only. */
+    agents: chat.keryx.app.presentation.ui.components.AgentChoice? = null,
     onSteer: () -> Unit = {},
     onQueue: () -> Unit = {},
     onStop: () -> Unit = {},
@@ -453,6 +455,7 @@ internal fun Composer(
         busyAction = busyAction,
         onContextTap = onContextTap,
         agentName = agentName,
+        agents = agents,
     )
     } // end composer surface Column
     } // end Column (attach bloom + composer row)
@@ -486,6 +489,7 @@ internal fun ComposerFooter(
     /** "What's using it" in the chat-memory sheet (2.10's breakdown). Null where the door cannot itemise. */
     onContextTap: (() -> Unit)? = null,
     agentName: String? = null,
+    agents: chat.keryx.app.presentation.ui.components.AgentChoice? = null,
 ) {
     val usage = contextUsage?.takeIf { roomId != null && it.roomId == roomId }
     // This room's recent readings (3.0), for "about N replies left": the ring's estimate is the
@@ -518,7 +522,13 @@ internal fun ComposerFooter(
         val modelName = (usage?.model ?: "").ifBlank { catalog?.model.orEmpty() }
             .ifBlank { caps?.model.orEmpty() }.ifBlank { stringResource(R.string.chat_reasoning_model) }.substringAfter('/')
         val modelPillLabel = stringResource(R.string.chat_model_label, modelName)
-        Box {
+        // The model pill is the one readout that gives way when the line is short (12-03): a Row
+        // measures its unweighted children in order, so the ring, last, got whatever width was
+        // left — on a phone with a long model name that was less than its label, and the ring was
+        // pressed against the bar's edge. Weighted (fill = false), the pill is measured after the
+        // reasoning pill and the ring, keeps its natural width when there is room, and ellipsizes
+        // its name when there is not.
+        Box(Modifier.weight(1f, fill = false)) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier
@@ -538,6 +548,8 @@ internal fun ComposerFooter(
                             .togetherWith(fadeOut(KeryxMotion.leave) + slideOutVertically(KeryxMotion.leaveInt) { -it / 2 })
                     },
                     label = "modelPill",
+                    // The name gives way inside the pill, so the ▾ stays whole when it is short.
+                    modifier = Modifier.weight(1f, fill = false),
                 ) { name ->
                     Text(
                         name,
@@ -560,6 +572,7 @@ internal fun ComposerFooter(
                 onPick = onModelSelect,
                 onBrainPick = onBrainSelect,
                 onRefresh = { onRefreshCaps(); onRefreshCatalogHard() },
+                agents = agents,
             )
         }
         Spacer(modifier = Modifier.width(4.dp))
@@ -629,7 +642,6 @@ internal fun ComposerFooter(
                 modifier = Modifier.weight(1f, fill = false),
             )
         }
-        Spacer(modifier = Modifier.weight(1f))
     }
 }
 

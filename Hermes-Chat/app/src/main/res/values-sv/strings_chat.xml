@@ -126,6 +126,7 @@
     <string name="chat_mic_unavailable">Mikrofonen är inte tillgänglig</string>
     <string name="chat_transcription_failed">Transkriberingen misslyckades: %1$s</string>
     <string name="chat_mic_permission">Keryx behöver mikrofonåtkomst för att diktera</string>
+    <string name="chat_camera_permission">Keryx behöver kameraåtkomst för att ta ett foto</string>
     <string name="chat_nothing_to_read">Inget att läsa upp</string>
     <string name="chat_typing_one">%1$s skriver…</string>
     <string name="chat_typing_two">%1$s och %2$s skriver…</string>
@@ -615,4 +616,11 @@
     <string name="chat_delete_many_body">Raderar dessa sessioner och hela deras transkript från gatewayen. Kan inte ångras. Arkivering behåller dem i stället.</string>
     <string name="chat_row_picked">Vald</string>
     <string name="chat_row_not_picked">Inte vald</string>
+    <string name="chat_agents_all">Alla</string>
+    <string name="chat_row_agent">Agent: %1$s</string>
+    <string name="chat_audio_play">Spela upp</string>
+    <string name="chat_audio_pause">Pausa</string>
+    <string name="chat_agent_this_chat">Den här chatten</string>
+    <string name="chat_agent_new_chat">Ny chatt</string>
+    <string name="chat_agent_tab_blurb">En chatt stannar hos sin agent. Välj en annan för att starta en ny chatt med den.</string>
 </resources>

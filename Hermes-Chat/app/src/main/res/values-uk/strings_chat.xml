@@ -130,6 +130,7 @@
     <string name="chat_mic_unavailable">Мікрофон недоступний</string>
     <string name="chat_transcription_failed">Не вдалося розпізнати мовлення: %1$s</string>
     <string name="chat_mic_permission">Для диктування Keryx потрібен доступ до мікрофона</string>
+    <string name="chat_camera_permission">Щоб зробити фото, Keryx потрібен доступ до камери</string>
     <string name="chat_nothing_to_read">Нічого читати вголос</string>
     <string name="chat_typing_one">%1$s друкує…</string>
     <string name="chat_typing_two">%1$s і %2$s друкують…</string>
@@ -626,4 +627,11 @@
     <string name="chat_delete_many_body">Видаляє ці сеанси та всю їхню історію зі шлюзу. Це не можна скасувати. Архів їх зберігає.</string>
     <string name="chat_row_picked">Вибрано</string>
     <string name="chat_row_not_picked">Не вибрано</string>
+    <string name="chat_agents_all">Усі</string>
+    <string name="chat_row_agent">Агент: %1$s</string>
+    <string name="chat_audio_play">Відтворити</string>
+    <string name="chat_audio_pause">Пауза</string>
+    <string name="chat_agent_this_chat">Цей чат</string>
+    <string name="chat_agent_new_chat">Новий чат</string>
+    <string name="chat_agent_tab_blurb">Чат лишається зі своїм агентом. Виберіть іншого, щоб почати з ним новий чат.</string>
 </resources>

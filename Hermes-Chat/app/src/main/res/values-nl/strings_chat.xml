@@ -124,6 +124,7 @@
     <string name="chat_mic_unavailable">Microfoon niet beschikbaar</string>
     <string name="chat_transcription_failed">Transcriptie mislukt: %1$s</string>
     <string name="chat_mic_permission">Keryx heeft toegang tot de microfoon nodig om te dicteren</string>
+    <string name="chat_camera_permission">Keryx heeft toegang tot de camera nodig om een foto te maken</string>
     <string name="chat_nothing_to_read">Niets om voor te lezen</string>
     <string name="chat_typing_one">%1$s typt…</string>
     <string name="chat_typing_two">%1$s en %2$s typen…</string>
@@ -580,4 +581,11 @@
     <string name="chat_delete_many_body">Verwijdert deze sessies en hun volledige transcripten van de gateway. Dit kan niet ongedaan worden. Archiveren bewaart ze.</string>
     <string name="chat_row_picked">Geselecteerd</string>
     <string name="chat_row_not_picked">Niet geselecteerd</string>
+    <string name="chat_agents_all">Alle</string>
+    <string name="chat_row_agent">Agent: %1$s</string>
+    <string name="chat_audio_play">Afspelen</string>
+    <string name="chat_audio_pause">Pauzeren</string>
+    <string name="chat_agent_this_chat">Deze chat</string>
+    <string name="chat_agent_new_chat">Nieuwe chat</string>
+    <string name="chat_agent_tab_blurb">Een chat blijft bij zijn agent. Kies een andere om een nieuwe chat met die agent te beginnen.</string>
 </resources>

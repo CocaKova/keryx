@@ -126,6 +126,7 @@
     <string name="chat_mic_unavailable">Mikrofon kullanılamıyor</string>
     <string name="chat_transcription_failed">Yazıya dökme başarısız: %1$s</string>
     <string name="chat_mic_permission">Keryx dikte için mikrofon erişimine ihtiyaç duyuyor</string>
+    <string name="chat_camera_permission">Keryx fotoğraf çekmek için kamera erişimine ihtiyaç duyuyor</string>
     <string name="chat_nothing_to_read">Sesli okunacak bir şey yok</string>
     <string name="chat_typing_one">%1$s yazıyor…</string>
     <string name="chat_typing_two">%1$s ve %2$s yazıyor…</string>
@@ -615,4 +616,11 @@
     <string name="chat_delete_many_body">Bu oturumları ve tüm dökümlerini ağ geçidinden siler. Geri alınamaz. Arşivlemek onları saklar.</string>
     <string name="chat_row_picked">Seçili</string>
     <string name="chat_row_not_picked">Seçili değil</string>
+    <string name="chat_agents_all">Tümü</string>
+    <string name="chat_row_agent">Ajan: %1$s</string>
+    <string name="chat_audio_play">Oynat</string>
+    <string name="chat_audio_pause">Duraklat</string>
+    <string name="chat_agent_this_chat">Bu sohbet</string>
+    <string name="chat_agent_new_chat">Yeni sohbet</string>
+    <string name="chat_agent_tab_blurb">Bir sohbet kendi ajanında kalır. Onunla yeni bir sohbet başlatmak için başka birini seç.</string>
 </resources>

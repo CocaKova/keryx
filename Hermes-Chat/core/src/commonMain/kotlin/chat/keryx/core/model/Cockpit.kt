@@ -168,7 +168,7 @@ data class SessionSearchHit(
 data class BlockingRequest(
     val kind: BlockingKind,
     val requestId: String,
-    /** Clarify: the question. Secret: the gateway's prompt line. Sudo: unused. */
+    /** Clarify: the question. Secret: the gateway's prompt line. Sudo: unused (see [command]). */
     val prompt: String = "",
     /** Clarify only: offered answers. Empty = free text. */
     val choices: List<String> = emptyList(),
@@ -176,6 +176,10 @@ data class BlockingRequest(
     val multiSelect: Boolean = false,
     /** Secret only: the env var the value will be stored as (e.g. `OPENROUTER_API_KEY`). */
     val envVar: String = "",
+    /** Sudo only: the command the password is for, as the gateway sent it (already redacted
+     *  there). Blank from gateways that don't send one; the card then says only that a
+     *  command needs it. */
+    val command: String = "",
     /** Batch clarify only: which question of the batch this card shows (`q0`, `q1`, …); the
      *  answer is locked per question (`clarify.lock`) and the last lock resolves the request. */
     val questionId: String = "",

@@ -126,6 +126,7 @@
     <string name="chat_mic_unavailable">Mikrofoni ei saatavilla</string>
     <string name="chat_transcription_failed">Litterointi epäonnistui: %1$s</string>
     <string name="chat_mic_permission">Keryx tarvitsee mikrofonin käyttöoikeuden sanelua varten</string>
+    <string name="chat_camera_permission">Keryx tarvitsee kameran käyttöoikeuden kuvan ottamiseen</string>
     <string name="chat_nothing_to_read">Ei mitään luettavaa ääneen</string>
     <string name="chat_typing_one">%1$s kirjoittaa…</string>
     <string name="chat_typing_two">%1$s ja %2$s kirjoittavat…</string>
@@ -615,4 +616,11 @@
     <string name="chat_delete_many_body">Poistaa nämä istunnot ja niiden koko keskusteluhistorian yhdyskäytävästä. Tätä ei voi perua. Arkistointi säilyttää ne.</string>
     <string name="chat_row_picked">Valittu</string>
     <string name="chat_row_not_picked">Ei valittu</string>
+    <string name="chat_agents_all">Kaikki</string>
+    <string name="chat_row_agent">Agentti: %1$s</string>
+    <string name="chat_audio_play">Toista</string>
+    <string name="chat_audio_pause">Tauko</string>
+    <string name="chat_agent_this_chat">Tämä keskustelu</string>
+    <string name="chat_agent_new_chat">Uusi keskustelu</string>
+    <string name="chat_agent_tab_blurb">Keskustelu pysyy agenttinsa luona. Valitse toinen aloittaaksesi uuden keskustelun sen kanssa.</string>
 </resources>

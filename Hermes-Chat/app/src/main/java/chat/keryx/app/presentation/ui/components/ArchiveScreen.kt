@@ -540,7 +540,7 @@ private fun MediaCell(e: ArchiveStore.Entry, viewModel: ChatViewModel, onOpen: (
             val bitmap by produceState<ImageBitmap?>(initialValue = cached, cacheKey) {
                 if (cached != null) return@produceState
                 value = viewModel.media.loadMessageMedia(e.roomId, e.eventId)?.let { bytes ->
-                    decodeSampled(bytes, targetPx = 384)?.also { KeryxBitmapCache.put(cacheKey, it) }
+                    decodeSampledAsync(bytes, targetPx = 384)?.also { KeryxBitmapCache.put(cacheKey, it) }
                 }
             }
             val bmp = bitmap

@@ -123,6 +123,7 @@
     <string name="chat_mic_unavailable">Micro không khả dụng</string>
     <string name="chat_transcription_failed">Chép lời thất bại: %1$s</string>
     <string name="chat_mic_permission">Keryx cần quyền micro để đọc chính tả</string>
+    <string name="chat_camera_permission">Keryx cần quyền máy ảnh để chụp ảnh</string>
     <string name="chat_nothing_to_read">Không có gì để đọc to</string>
     <string name="chat_typing_one">%1$s đang nhập…</string>
     <string name="chat_typing_two">%1$s và %2$s đang nhập…</string>
@@ -592,4 +593,11 @@
     <string name="chat_delete_many_body">Xóa các phiên này cùng toàn bộ bản ghi khỏi gateway. Không thể hoàn tác. Lưu trữ sẽ giữ chúng lại.</string>
     <string name="chat_row_picked">Đã chọn</string>
     <string name="chat_row_not_picked">Chưa chọn</string>
+    <string name="chat_agents_all">Tất cả</string>
+    <string name="chat_row_agent">Tác tử: %1$s</string>
+    <string name="chat_audio_play">Phát</string>
+    <string name="chat_audio_pause">Tạm dừng</string>
+    <string name="chat_agent_this_chat">Cuộc trò chuyện này</string>
+    <string name="chat_agent_new_chat">Cuộc trò chuyện mới</string>
+    <string name="chat_agent_tab_blurb">Cuộc trò chuyện luôn đi cùng tác tử của nó. Chọn tác tử khác để bắt đầu cuộc trò chuyện mới với tác tử đó.</string>
 </resources>

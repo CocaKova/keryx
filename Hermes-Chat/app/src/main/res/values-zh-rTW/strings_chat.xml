@@ -123,6 +123,7 @@
     <string name="chat_mic_unavailable">無法使用麥克風</string>
     <string name="chat_transcription_failed">轉錄失敗：%1$s</string>
     <string name="chat_mic_permission">Keryx 需要麥克風權限才能聽寫</string>
+    <string name="chat_camera_permission">Keryx 需要相機權限才能拍照</string>
     <string name="chat_nothing_to_read">沒有可朗讀的內容</string>
     <string name="chat_typing_one">%1$s 正在輸入…</string>
     <string name="chat_typing_two">%1$s 和 %2$s 正在輸入…</string>
@@ -592,4 +593,11 @@
     <string name="chat_delete_many_body">將從閘道刪除這些工作階段及其完整紀錄，無法復原。封存則會保留它們。</string>
     <string name="chat_row_picked">已選取</string>
     <string name="chat_row_not_picked">未選取</string>
+    <string name="chat_agents_all">全部</string>
+    <string name="chat_row_agent">代理：%1$s</string>
+    <string name="chat_audio_play">播放</string>
+    <string name="chat_audio_pause">暫停</string>
+    <string name="chat_agent_this_chat">此對話</string>
+    <string name="chat_agent_new_chat">新對話</string>
+    <string name="chat_agent_tab_blurb">對話始終屬於它的代理。選另一個，就會和它開始新對話。</string>
 </resources>

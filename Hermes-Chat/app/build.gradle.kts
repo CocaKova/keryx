@@ -30,7 +30,7 @@ android {
         // not cover.
         minSdk = 26
         targetSdk = 36
-        versionCode = 153
+        versionCode = 168
         versionName = "3.1.0"
         // The on-device canary (app/src/androidTest) runs on this; without it `connectedCheck`
         // finds no instrumentation and reports green having run nothing.
@@ -181,6 +181,8 @@ dependencies {
   // Inline video playback (media3/ExoPlayer)
   implementation(libs.androidx.media3.exoplayer)
   implementation(libs.androidx.media3.ui)
+  // Music the agent sends: background playback + lock-screen controls (3.1)
+  implementation(libs.androidx.media3.session)
   // Tooling
   debugImplementation(libs.androidx.compose.ui.tooling)
   // Instrumented tests

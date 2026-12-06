@@ -203,6 +203,7 @@ object TranscriptBuilder {
                                 name = row.toolName ?: "tool",
                                 status = resultStatus(row.content),
                                 result = ToolText.displayResult(row.content),
+                                imagePath = ToolShots.pathOf(row.toolName ?: "tool", row.content),
                             )
                         ),
                     )
@@ -241,6 +242,7 @@ object TranscriptBuilder {
                 else -> resultStatus(resultRow.content)
             },
             result = resultRow?.let { ToolText.displayResult(it.content) } ?: "",
+            imagePath = resultRow?.let { ToolShots.pathOf(call.name, it.content) } ?: "",
         )
     }
 

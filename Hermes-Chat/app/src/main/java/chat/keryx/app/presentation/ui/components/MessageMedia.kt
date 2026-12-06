@@ -1,5 +1,9 @@
 package chat.keryx.app.presentation.ui.components
 
+import androidx.compose.runtime.collectAsState
+import androidx.compose.material.icons.filled.Pause
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.foundation.layout.height
 import androidx.compose.ui.res.stringResource
 import chat.keryx.app.R
 import android.graphics.BitmapFactory
@@ -112,9 +116,31 @@ fun decodeSampled(bytes: ByteArray, targetPx: Int, longEdge: Boolean = true): Im
         else minOf(bounds.outWidth, bounds.outHeight)
     var sample = 1
     while (edge / (sample * 2) >= targetPx) sample *= 2
-    val opts = BitmapFactory.Options().apply { inSampleSize = sample }
-    BitmapFactory.decodeByteArray(bytes, 0, bytes.size, opts)?.asImageBitmap()
+    val opts = BitmapFactory.Options().apply {
+        inSampleSize = sample
+        // inSampleSize only halves, so a 1500px screenshot stayed 1500px (6 MB of ARGB) for a
+        // 1024px budget, and eight of them filled KeryxBitmapCache — scrolling back re-decoded.
+        // The density pair finishes the job in the same decode: an exact scale to the target.
+        val sampled = edge / sample
+        if (sampled > targetPx) {
+            inScaled = true
+            inDensity = sampled
+            inTargetDensity = targetPx
+        }
+    }
+    BitmapFactory.decodeByteArray(bytes, 0, bytes.size, opts)
+        // Start the GPU upload now, off the frame that first draws it.
+        ?.also { it.prepareToDraw() }
+        ?.asImageBitmap()
 }.getOrNull()
+
+/**
+ * [decodeSampled] off the main thread. Every list cell that decodes on its way into view must
+ * use this: produceState runs on the UI dispatcher, and a ~1500px PNG decode there is the
+ * stutter you feel when a picture scrolls onto the screen.
+ */
+suspend fun decodeSampledAsync(bytes: ByteArray, targetPx: Int, longEdge: Boolean = true): ImageBitmap? =
+    withContext(Dispatchers.Default) { decodeSampled(bytes, targetPx, longEdge) }
 
 /**
  * Whether a moving picture can be played here, and whether these bytes are one.
@@ -282,7 +308,7 @@ fun MessageMedia(
             if (AnimatedImageSupport.canPlay(bytes)) { moving = bytes; return@produceState }
             // Bubble-sized decode: the render box is ≤260×320dp, so ~1024px on the long edge
             // covers the densest screens; full-resolution pixels only exist for fullscreen.
-            value = decodeSampled(bytes, targetPx = 1_024)?.also { KeryxBitmapCache.put(loadKey, it) }
+            value = decodeSampledAsync(bytes, targetPx = 1_024)?.also { KeryxBitmapCache.put(loadKey, it) }
         }
         val bmp = bitmap
         val animated = moving
@@ -324,7 +350,7 @@ fun MessageMedia(
                 // transient) so pinch-zoom doesn't inherit the bubble's downsample; the bubble
                 // bitmap shows until it lands.
                 val fullRes by produceState<ImageBitmap?>(initialValue = null, loadKey) {
-                    value = loader()?.let { decodeSampled(it, targetPx = 1_080, longEdge = false) }
+                    value = loader()?.let { decodeSampledAsync(it, targetPx = 1_080, longEdge = false) }
                 }
                 FullscreenImageViewer(
                     image = fullRes ?: bmp,
@@ -345,6 +371,8 @@ fun MessageMedia(
         }
     } else if (kind == MediaKind.VIDEO) {
         InlineVideo(loadKey, fileName, textColor, loader)
+    } else if (kind == MediaKind.AUDIO) {
+        InlineAudio(loadKey, fileName, textColor, loader)
     } else {
         // Audio / files: tap to download (once) and hand off to the system viewer/player;
         // long-press saves a copy into Music/Download so it outlives the cache.
@@ -378,6 +406,167 @@ fun MessageMedia(
 }
 
 /** A downloaded, file-backed video ready to render: poster frame + duration for the card. */
+private data class ReadyAudio(val file: java.io.File, val durationMs: Long)
+
+/**
+ * Built-in audio player (3.1): a card in the bubble with play/pause, a scrubber and the time, so a
+ * track the agent made plays right here instead of in some other app. Playback runs through
+ * [chat.keryx.app.audio.KeryxAudio] — one player for the app, so it keeps going when this bubble
+ * scrolls away or the phone locks, with the system's media controls. Long-press saves a copy, as
+ * the old chip did. The bytes are fetched once and cached as a file (the player needs a seekable
+ * source).
+ */
+@Composable
+private fun InlineAudio(
+    loadKey: String,
+    fileName: String,
+    textColor: Color,
+    loader: suspend () -> ByteArray?,
+) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val snack = LocalKeryxSnack.current
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    val accent = androidx.compose.material3.MaterialTheme.colorScheme.primary
+    val title = fileName.ifBlank { stringResource(R.string.chat_reply_attachment) }
+
+    // Fetched when asked for (the first play), not when the bubble scrolls past: a chat full of
+    // tracks must not download all of them to draw itself. A file already cached is used at once.
+    var ready by remember(loadKey) { mutableStateOf<ReadyAudio?>(null) }
+    var fetching by remember(loadKey) { mutableStateOf(false) }
+    val cacheFile = remember(loadKey, fileName) {
+        val dir = java.io.File(context.cacheDir, "media")
+        val safeKey = loadKey.replace(Regex("[^A-Za-z0-9._-]"), "_")
+        val ext = fileName.substringAfterLast('.', "mp3").take(5).ifBlank { "mp3" }
+        java.io.File(dir, "audio_$safeKey.$ext")
+    }
+    LaunchedEffect(cacheFile) {
+        if (ready == null) ready = withContext(Dispatchers.IO) {
+            cacheFile.takeIf { it.length() > 0L }?.let { ReadyAudio(it, audioDuration(it)) }
+        }
+    }
+    suspend fun prepare(): ReadyAudio? = ready ?: withContext(Dispatchers.IO) {
+        runCatching {
+            cacheFile.parentFile?.mkdirs()
+            val bytes = loader() ?: return@runCatching null
+            cacheFile.writeBytes(bytes)
+            ReadyAudio(cacheFile, audioDuration(cacheFile))
+        }.getOrNull()
+    }.also { ready = it }
+
+    val player by chat.keryx.app.audio.KeryxAudio.state.collectAsState()
+    val current = player.key == loadKey
+    val playing = current && player.playing
+    val durationMs = (if (current) player.durationMs else 0L).takeIf { it > 0 } ?: ready?.durationMs ?: 0L
+
+    // The playhead, read while this card is the one playing and on screen. Not a ticker of its
+    // own: four reads a second of a number the player already keeps, stopped the moment it pauses.
+    var positionMs by remember(loadKey) { mutableStateOf(0L) }
+    LaunchedEffect(current, playing) {
+        if (!current) { positionMs = 0L; return@LaunchedEffect }
+        positionMs = chat.keryx.app.audio.KeryxAudio.position(loadKey)
+        while (playing) {
+            kotlinx.coroutines.delay(250)
+            positionMs = chat.keryx.app.audio.KeryxAudio.position(loadKey)
+        }
+    }
+    var dragging by remember { mutableStateOf<Float?>(null) }
+
+    fun play() {
+        if (fetching) return
+        scope.launch {
+            fetching = true
+            val audio = prepare()
+            fetching = false
+            if (audio == null) snack.show(context.getString(R.string.chat_load_attachment_failed))
+            else chat.keryx.app.audio.KeryxAudio.toggle(context, loadKey, audio.file, title)
+        }
+    }
+
+    androidx.compose.foundation.layout.Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .widthIn(min = 220.dp, max = 280.dp)
+            .clip(RoundedCornerShape(16.dp))
+            .background(textColor.copy(alpha = 0.08f))
+            .combinedClickable(
+                onClick = { play() },
+                onLongClick = {
+                    scope.launch {
+                        val bytes = loader()
+                        val where = bytes?.let { saveMediaToDevice(context, it, fileName.ifBlank { "audio" }, MediaKind.AUDIO) }
+                        snack.show(if (where != null) context.getString(R.string.chat_saved_to, where) else context.getString(R.string.chat_save_failed))
+                    }
+                },
+            )
+            .padding(start = 8.dp, end = 12.dp, top = 8.dp, bottom = 6.dp),
+    ) {
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier
+                .size(44.dp)
+                .clip(androidx.compose.foundation.shape.CircleShape)
+                .background(accent)
+                .clickable { play() },
+        ) {
+            val busy = fetching || (current && player.loading)
+            if (busy) {
+                androidx.compose.material3.CircularProgressIndicator(
+                    color = androidx.compose.material3.MaterialTheme.colorScheme.onPrimary,
+                    strokeWidth = 2.dp,
+                    modifier = Modifier.size(20.dp),
+                )
+            } else {
+                androidx.compose.material3.Icon(
+                    if (playing) Icons.Filled.Pause else Icons.Filled.PlayArrow,
+                    contentDescription = stringResource(if (playing) R.string.chat_audio_pause else R.string.chat_audio_play),
+                    tint = androidx.compose.material3.MaterialTheme.colorScheme.onPrimary,
+                )
+            }
+        }
+        androidx.compose.foundation.layout.Column(Modifier.padding(start = 10.dp).weight(1f)) {
+            Text(
+                title,
+                color = textColor,
+                fontSize = KeryxType.caption,
+                maxLines = 1,
+                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+            )
+            val fraction = dragging ?: if (durationMs > 0) (positionMs.toFloat() / durationMs).coerceIn(0f, 1f) else 0f
+            androidx.compose.material3.Slider(
+                value = fraction,
+                onValueChange = { dragging = it },
+                onValueChangeFinished = {
+                    dragging?.let { f -> chat.keryx.app.audio.KeryxAudio.seek(loadKey, (f * durationMs).toLong()); positionMs = (f * durationMs).toLong() }
+                    dragging = null
+                },
+                enabled = current && durationMs > 0,
+                colors = androidx.compose.material3.SliderDefaults.colors(
+                    thumbColor = accent,
+                    activeTrackColor = accent,
+                    inactiveTrackColor = textColor.copy(alpha = 0.18f),
+                    disabledThumbColor = textColor.copy(alpha = 0.35f),
+                    disabledInactiveTrackColor = textColor.copy(alpha = 0.18f),
+                ),
+                modifier = Modifier.height(24.dp),
+            )
+            val shownPos = dragging?.let { (it * durationMs).toLong() } ?: positionMs
+            Text(
+                if (durationMs > 0) "${formatDuration(shownPos)} / ${formatDuration(durationMs)}" else "🎵",
+                color = textColor.copy(alpha = 0.6f),
+                fontSize = KeryxType.micro,
+            )
+        }
+    }
+}
+
+private fun audioDuration(file: java.io.File): Long = runCatching {
+    val mmr = android.media.MediaMetadataRetriever()
+    try {
+        mmr.setDataSource(file.path)
+        mmr.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull() ?: 0L
+    } finally { mmr.release() }
+}.getOrDefault(0L)
+
 private data class ReadyVideo(val file: java.io.File, val poster: ImageBitmap?, val durationMs: Long)
 
 /**

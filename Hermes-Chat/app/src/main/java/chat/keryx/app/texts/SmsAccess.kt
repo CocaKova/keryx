@@ -202,6 +202,29 @@ class SmsAccess(private val context: Context) {
         verdict ?: Result.failure(IllegalStateException("the phone didn't confirm the send within a minute"))
     }
 
+    /**
+     * Whether a text Google Messages just sent to [number] went as SMS: it files SMS in the
+     * phone's store and keeps RCS in its own. Null when Keryx can't read the store to tell.
+     */
+    suspend fun sentAsSms(number: String, body: String, since: Long): Boolean? = withContext(Dispatchers.IO) {
+        if (!canRead) return@withContext null
+        runCatching {
+            context.contentResolver.query(
+                Telephony.Sms.CONTENT_URI,
+                arrayOf(Telephony.Sms.ADDRESS),
+                "${Telephony.Sms.TYPE} IN (${Telephony.Sms.MESSAGE_TYPE_SENT}, ${Telephony.Sms.MESSAGE_TYPE_OUTBOX}) AND ${Telephony.Sms.DATE} >= ? AND ${Telephony.Sms.BODY} = ?",
+                arrayOf((since - 5_000).toString(), body),
+                null,
+            )?.use { c ->
+                var hit = false
+                while (c.moveToNext()) {
+                    if (TextRules.sameNumber(c.getString(0) ?: "", number)) { hit = true; break }
+                }
+                hit
+            } ?: false
+        }.getOrNull()
+    }
+
     private fun sendError(code: Int): String = when (code) {
         SmsManager.RESULT_ERROR_NO_SERVICE -> "no mobile service"
         SmsManager.RESULT_ERROR_RADIO_OFF -> "the phone's radio is off (airplane mode?)"

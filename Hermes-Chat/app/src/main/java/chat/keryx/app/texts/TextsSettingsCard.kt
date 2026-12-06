@@ -155,6 +155,8 @@ fun TextsSettingsCard(modifier: Modifier = Modifier) {
                     )
                     if (rcsOn) RcsStatusLine(rcs) { scope.launch { rcs.clear() } }
                 }
+                // The server's Google Messages bridge, when the gateway has one.
+                RcsBridgeSection(readOn = readOn)
                 if (refused) {
                     Spacer(Modifier.height(6.dp))
                     Text(stringResource(R.string.texts_settings_refused), fontSize = KeryxType.caption, color = KeryxStatus.warn)

@@ -135,4 +135,15 @@ class ShadeNoticeTest {
         assertFalse(secret.lockScreenBody.contains("STRIPE"))
         assertTrue(secret.lockScreenBody.isNotBlank())
     }
+
+    @Test
+    fun `the sudo notice names the command but never on the lock screen`() {
+        val named = ShadeNotices.forBlocking(
+            BlockingRequest(BlockingKind.SUDO, "r1", command = "sudo systemctl restart nginx"),
+        )
+        assertEquals("sudo systemctl restart nginx", named.body)
+        assertFalse(named.lockScreenBody.contains("nginx"))
+        val bare = ShadeNotices.forBlocking(BlockingRequest(BlockingKind.SUDO, "r2"))
+        assertTrue(bare.body.isNotBlank())
+    }
 }

@@ -177,6 +177,7 @@
     <string name="chat_mic_unavailable">Mic unavailable</string>
     <string name="chat_transcription_failed">Transcription failed: %1$s</string>
     <string name="chat_mic_permission">Keryx needs mic access to dictate</string>
+    <string name="chat_camera_permission">Keryx needs camera access to take a photo</string>
     <string name="chat_nothing_to_read">Nothing to read aloud</string>
     <string name="chat_typing_one">%1$s is typing…</string>
     <string name="chat_typing_two">%1$s and %2$s are typing…</string>
@@ -846,4 +847,14 @@
     <string name="chat_delete_many_body">Deletes these sessions and their whole transcripts from the gateway. This can\'t be undone. Archive keeps them instead.</string>
     <string name="chat_row_picked">Selected</string>
     <string name="chat_row_not_picked">Not selected</string>
+    <!-- The drawer's agent picker: the chip that shows every agent's sessions. -->
+    <string name="chat_agents_all">All</string>
+    <!-- TalkBack: the agent a session in the drawer belongs to. -->
+    <string name="chat_row_agent">Agent: %1$s</string>
+    <string name="chat_audio_play">Play</string>
+    <string name="chat_audio_pause">Pause</string>
+    <!-- The model picker's Agent tab (3.1): the chat's own agent, the others start a new chat. -->
+    <string name="chat_agent_this_chat">This chat</string>
+    <string name="chat_agent_new_chat">New chat</string>
+    <string name="chat_agent_tab_blurb">A chat stays with its agent. Pick another to start a new chat with it.</string>
 </resources>

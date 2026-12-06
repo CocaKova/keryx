@@ -249,6 +249,12 @@ class SettingsRepositoryImpl(
             if (value.isNullOrBlank()) remove(ledgerKey("mission_board")) else putString(ledgerKey("mission_board"), value)
         }.apply()
 
+    override var drawerAgent: String?
+        get() = prefs.getString(ledgerKey("drawer_agent"), null)?.takeIf { it.isNotBlank() }
+        set(value) = prefs.edit().apply {
+            if (value.isNullOrBlank()) remove(ledgerKey("drawer_agent")) else putString(ledgerKey("drawer_agent"), value)
+        }.apply()
+
     override var hiddenProjects: Set<String>
         get() = prefs.getStringSet(ledgerKey("hidden_projects"), null)?.toSet().orEmpty()
         set(value) = prefs.edit().apply {

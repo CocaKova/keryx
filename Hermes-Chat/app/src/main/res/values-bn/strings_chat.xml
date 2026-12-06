@@ -124,6 +124,7 @@
     <string name="chat_mic_unavailable">মাইক উপলব্ধ নয়</string>
     <string name="chat_transcription_failed">ট্রান্সক্রিপশন ব্যর্থ: %1$s</string>
     <string name="chat_mic_permission">ডিক্টেট করতে Keryx-এর মাইকের অনুমতি লাগবে</string>
+    <string name="chat_camera_permission">ছবি তুলতে Keryx-এর ক্যামেরার অনুমতি লাগবে</string>
     <string name="chat_nothing_to_read">পড়ে শোনানোর মতো কিছু নেই</string>
     <string name="chat_typing_one">%1$s টাইপ করছে…</string>
     <string name="chat_typing_two">%1$s আর %2$s টাইপ করছে…</string>
@@ -580,4 +581,11 @@
     <string name="chat_delete_many_body">এই সেশনগুলো ও তাদের পুরো ট্রান্সক্রিপ্ট গেটওয়ে থেকে মুছে যাবে। এটি ফেরানো যাবে না। আর্কাইভ করলে সেগুলো থেকে যায়।</string>
     <string name="chat_row_picked">নির্বাচিত</string>
     <string name="chat_row_not_picked">নির্বাচিত নয়</string>
+    <string name="chat_agents_all">সব</string>
+    <string name="chat_row_agent">এজেন্ট: %1$s</string>
+    <string name="chat_audio_play">চালান</string>
+    <string name="chat_audio_pause">বিরতি</string>
+    <string name="chat_agent_this_chat">এই চ্যাট</string>
+    <string name="chat_agent_new_chat">নতুন চ্যাট</string>
+    <string name="chat_agent_tab_blurb">একটি চ্যাট তার এজেন্টের সঙ্গেই থাকে। অন্য একজনকে বেছে নিলে তার সঙ্গে নতুন চ্যাট শুরু হবে।</string>
 </resources>

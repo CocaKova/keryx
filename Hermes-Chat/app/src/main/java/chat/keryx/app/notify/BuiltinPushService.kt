@@ -213,8 +213,15 @@ class BuiltinPushService : Service() {
                 name,
                 // MIN: lives collapsed at the bottom of the shade, no icon in the status bar.
                 NotificationManager.IMPORTANCE_MIN,
-            ).apply { description = about },
+            ).apply {
+                description = about
+                // The link is always there; it is not news. Samsung's launcher counts every notice
+                // in a badge-enabled channel, so this one kept a "1" on the icon forever.
+                setShowBadge(false)
+            },
         )
+        // A channel's badge setting is fixed once created: the old id is retired, not edited.
+        runCatching { mgr.deleteNotificationChannel(CHANNEL_ID_V1) }
     }
 
     private fun buildStatusNotification(status: String) =
@@ -242,7 +249,8 @@ class BuiltinPushService : Service() {
     }
 
     companion object {
-        private const val CHANNEL_ID = "keryx_push_link"
+        private const val CHANNEL_ID = "keryx_push_link_v2"
+        private const val CHANNEL_ID_V1 = "keryx_push_link"
         private const val NOTIF_ID = 0x4B50 // "KP"
 
         fun start(context: Context) {

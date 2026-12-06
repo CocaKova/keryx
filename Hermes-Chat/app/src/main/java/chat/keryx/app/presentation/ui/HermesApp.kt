@@ -71,6 +71,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import chat.keryx.app.presentation.ChatViewModel
 import chat.keryx.app.presentation.ui.nav.KeryxDest
 import chat.keryx.app.presentation.ui.nav.KeryxNavHost
+import chat.keryx.app.presentation.ui.components.trackKeryxPress
 import chat.keryx.app.presentation.ui.nav.rememberKeryxNav
 import kotlinx.coroutines.launch
 import androidx.compose.ui.text.style.TextOverflow
@@ -424,7 +425,8 @@ fun HermesApp(viewModel: ChatViewModel) {
             overrides = heraldAccents,
         )
     ) {
-    Box(Modifier.fillMaxSize()) {
+    // 3.1: every press is noted (never consumed) so whatever it opens grows out of that spot.
+    Box(Modifier.fillMaxSize().trackKeryxPress()) {
     // While the tour talks, the app under it is not there for TalkBack either: the card is
     // the only thing to read, as it is the only thing to touch.
     Box(Modifier.fillMaxSize().then(if (touring) Modifier.clearAndSetSemantics { } else Modifier)) {

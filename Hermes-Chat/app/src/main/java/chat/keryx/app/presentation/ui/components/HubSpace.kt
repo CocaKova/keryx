@@ -4,7 +4,6 @@ import chat.keryx.app.R
 import androidx.compose.ui.res.stringResource
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -391,24 +390,17 @@ fun GatewaySpace(viewModel: ChatViewModel, health: LinkHealth, onDismiss: () -> 
         val scope = remember(viewModel, health, onDismiss) { HubPanelScope(viewModel, health, onDismiss) }
         // Stepping into a spoke and back is a page turn, not a pager — the same settle/leave
         // pair every other place uses.
-        val rtl = androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl
+        val reduced by rememberReducedMotion()
+        val pages = rememberGrowPages()
         AnimatedContent(
             targetState = spoke,
-            // Deeper slides in from the right, home slides back — the Settings move (makeover).
-            transitionSpec = {
-                val deeper = targetState != null
-                val sign = (if (deeper) 1 else -1) * (if (rtl) -1 else 1)
-                (androidx.compose.animation.slideInHorizontally(KeryxMotion.settleInt) { w -> sign * w / 5 } +
-                    androidx.compose.animation.fadeIn(KeryxMotion.settle))
-                    .togetherWith(
-                        androidx.compose.animation.slideOutHorizontally(KeryxMotion.leaveInt) { w -> -sign * w / 8 } +
-                            androidx.compose.animation.fadeOut(KeryxMotion.leave),
-                    )
-            },
+            // 3.1: a spoke grows out of the row you pressed and folds back into it on the way home.
+            transitionSpec = { pages.transition(deeper = targetState != null) },
             label = "gatewaySpoke",
-            modifier = Modifier.fillMaxSize(),
+            modifier = pages.track(Modifier.fillMaxSize()),
         ) { page ->
-            Box(modifier = Modifier.fillMaxSize()) {
+            val reveal = pageReveal(pages, isDeeper = page != null, reduced = reduced, surface = MaterialTheme.colorScheme.background)
+            Box(modifier = reveal.fillMaxSize()) {
                 if (page == null) {
                     AgentLanding(viewModel, health, onDismiss) { spokeId = it }
                 } else page.content(scope)

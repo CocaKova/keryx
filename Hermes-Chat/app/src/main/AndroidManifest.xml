@@ -35,6 +35,8 @@
          push transport" — and unlike dataSync it may restart straight from BOOT_COMPLETED. -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <!-- Music the agent sends keeps playing with the screen off (3.1, audio.KeryxAudioService). -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
     <!-- The hands (2.8.1): an agent-proposed alarm/timer lands in the clock app on a tap. -->
@@ -161,6 +163,16 @@
             android:launchMode="singleTop"
             android:exported="false" />
 
+        <!-- Texts (3.1): Settings → Texts → Google Messages → Connect. Signs the server's Google
+             Messages bridge in through Google's own page in a WebView. Not exported: only the
+             Texts settings open it. Rotation keeps the half-typed sign-in page. -->
+        <activity
+            android:name=".texts.RcsConnectActivity"
+            android:theme="@style/Theme.HermesChat"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
+            android:windowSoftInputMode="adjustResize"
+            android:exported="false" />
+
         <!-- Texts (3.1): "Include RCS chats" reads only texting apps' notifications, only while
              that switch is on. Off by default; Android asks the user to grant notification access. -->
         <service
@@ -234,6 +246,15 @@
         <!-- The run notice: alive exactly while an agent's turn is in flight. One silent status
              line instead of an alert per event, and the keep-alive that lets the turn's answer
              reach a backgrounded phone when it is said rather than at the next unlock. -->
+        <!-- The built-in music player (3.1): Media3 runs it as a foreground service while playing. -->
+        <service
+            android:name=".audio.KeryxAudioService"
+            android:exported="true"
+            android:foregroundServiceType="mediaPlayback">
+            <intent-filter>
+                <action android:name="androidx.media3.session.MediaSessionService" />
+            </intent-filter>
+        </service>
         <service
             android:name=".notify.AgentRunService"
             android:exported="false"

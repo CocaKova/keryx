@@ -54,7 +54,13 @@ data class ToolCall(
     val risk: String = "",
     /** The scanner's finding ids (`prompt_injection`, …), as the gateway named them. */
     val riskFindings: List<String> = emptyList(),
+    /** A screenshot this call took, as a path on the gateway host ([chat.keryx.core.protocol.ToolShots]);
+     *  blank when it took none. The agent does nothing for this: the browser and computer-use
+     *  tools name their capture in the result, and the gateway's `image_path` repeats it. */
+    val imagePath: String = "",
 ) {
+    val hasShot: Boolean get() = imagePath.isNotBlank() && status != ToolStatus.FAILED
+
     /** Worth a warning line: anything the gateway raised above "low". */
     val flagged: Boolean get() = risk.isNotBlank() && risk != "low"
 

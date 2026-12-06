@@ -132,6 +132,7 @@
     <string name="chat_mic_unavailable">Mikrofon niedostępny</string>
     <string name="chat_transcription_failed">Transkrypcja nie powiodła się: %1$s</string>
     <string name="chat_mic_permission">Keryx potrzebuje dostępu do mikrofonu, aby dyktować</string>
+    <string name="chat_camera_permission">Keryx potrzebuje dostępu do aparatu, aby zrobić zdjęcie</string>
     <string name="chat_nothing_to_read">Nie ma czego czytać na głos</string>
     <string name="chat_typing_one">%1$s pisze…</string>
     <string name="chat_typing_two">%1$s i %2$s piszą…</string>
@@ -661,4 +662,11 @@
     <string name="chat_delete_many_body">Usuwa te sesje i ich pełne transkrypcje z bramy. Tego nie można cofnąć. Archiwizacja je zachowuje.</string>
     <string name="chat_row_picked">Zaznaczone</string>
     <string name="chat_row_not_picked">Niezaznaczone</string>
+    <string name="chat_agents_all">Wszystkie</string>
+    <string name="chat_row_agent">Agent: %1$s</string>
+    <string name="chat_audio_play">Odtwórz</string>
+    <string name="chat_audio_pause">Wstrzymaj</string>
+    <string name="chat_agent_this_chat">Ten czat</string>
+    <string name="chat_agent_new_chat">Nowy czat</string>
+    <string name="chat_agent_tab_blurb">Czat zostaje przy swoim agencie. Wybierz innego, aby zacząć z nim nowy czat.</string>
 </resources>

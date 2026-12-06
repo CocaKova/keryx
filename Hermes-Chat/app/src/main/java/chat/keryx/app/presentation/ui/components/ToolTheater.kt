@@ -312,6 +312,9 @@ fun ToolTheaterRow(
                 )
             }
         }
+        // What the agent saw, when this call was a look at a screen (3.1).
+        val shot = if (call.hasShot) call else beat?.takeIf { it.hasShot }
+        if (shot != null) ToolShot(shot, baseColor, Modifier.padding(start = 19.dp, bottom = 2.dp))
     }
 }
 
@@ -596,6 +599,16 @@ fun ToolTheaterRun(
                             ?.let { chat.keryx.core.model.AgentDeliveryCommand.replyText(it.text) },
                     )
                 }
+            }
+        }
+
+        // Folded, the run still shows its newest screenshot under the header (3.1): a run of
+        // clicks and captures is mostly "what's on the screen now", and that shouldn't need a
+        // tap. Open, each step shows its own instead.
+        if (!expanded) {
+            val shots = remember(calls) { calls.filter { it.hasShot } }
+            shots.lastOrNull()?.let { newest ->
+                ToolShot(newest, baseColor, Modifier.padding(start = 8.dp), more = shots.size - 1)
             }
         }
 

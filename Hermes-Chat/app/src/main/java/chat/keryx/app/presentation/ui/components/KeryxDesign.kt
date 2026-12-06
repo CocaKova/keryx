@@ -163,6 +163,10 @@ object KeryxType {
     /** Not a reading size: characters that must keep their place in a string but take no room
      *  (the live paragraph's hidden markdown markers). Outside [steps] on purpose. */
     val vanish: TextUnit = 0.01.sp
+
+    /** Not a reading size either: one glyph that is the whole screen (the emoji Google Messages
+     *  asks you to tap when the server's bridge signs in). Outside [steps] on purpose. */
+    val glyph: TextUnit = 96.sp
 }
 
 /** Semantic status colors — the exact values already used across the Hub and board, named. */

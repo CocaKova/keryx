@@ -59,4 +59,14 @@ class PendingAsksTest {
         assertNull(asks.approval("s3").value)
         assertTrue(asks.shade().value.isEmpty())
     }
+
+    @Test
+    fun `a sudo ask carries the command it is for, and an old gateway's bare ask still lands`() {
+        val asks = PendingAsks { null }
+        asks.onServerRequest(req("srq-3", "sudo", "command" to "sudo apt-get install -y ffmpeg"), "s1")
+        assertEquals("sudo apt-get install -y ffmpeg", asks.blocking("s1").value?.command)
+        asks.onServerRequest(req("srq-4", "sudo"), "s2")
+        assertEquals(BlockingKind.SUDO, asks.blocking("s2").value?.kind)
+        assertEquals("", asks.blocking("s2").value?.command)
+    }
 }
