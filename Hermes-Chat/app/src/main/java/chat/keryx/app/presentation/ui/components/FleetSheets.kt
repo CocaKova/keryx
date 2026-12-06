@@ -357,6 +357,7 @@ fun AddGatewaySheet(
                     url.trim(), key.trim(),
                     launchBrowser = { authorize ->
                         context.startActivity(
+                            // feel: OAuth sign-in uses the system browser (RFC 8252)
                             android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(authorize)),
                         )
                     },

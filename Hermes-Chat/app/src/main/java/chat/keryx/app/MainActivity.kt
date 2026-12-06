@@ -239,6 +239,7 @@ class MainActivity : androidx.fragment.app.FragmentActivity() {
      * is consumed once (its data cleared) so a resume doesn't replay it.
      */
     private fun handleDeepLink(intent: Intent?) {
+        // feel: a link arriving INTO Keryx, not one leaving it
         if (intent?.action != Intent.ACTION_VIEW || !::viewModel.isInitialized) return
         // A pairing code read by the camera app (3.0) arrives here as a link. Links from outside
         // never pair anything; say where the scanner is instead of opening silently.

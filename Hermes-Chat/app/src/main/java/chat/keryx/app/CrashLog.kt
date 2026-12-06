@@ -62,6 +62,7 @@ object CrashLog {
             putExtra(Intent.EXTRA_TEXT, text.takeLast(60_000))
         }
         context.startActivity(
+            // feel: sharing the crash log out is the point
             Intent.createChooser(send, context.getString(R.string.app_crash_log_share)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         )
     }

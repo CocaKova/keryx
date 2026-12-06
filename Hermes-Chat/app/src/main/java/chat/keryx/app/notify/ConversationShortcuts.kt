@@ -25,6 +25,7 @@ object ConversationShortcuts {
             val label = name.trim().ifBlank { "Keryx" }
             val person = Person.Builder().setName(label).setKey(roomId).setBot(true).build()
             val intent = Intent(
+                // feel: the shortcut opens Keryx itself
                 Intent.ACTION_VIEW,
                 Uri.parse(chat.keryx.core.model.KeryxLink.session(roomId)),
                 context,

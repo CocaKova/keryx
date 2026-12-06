@@ -349,6 +349,7 @@ fun LoginScreen(viewModel: ChatViewModel) {
                             // the password manager lives there, not in any embedded webview.
                             context.startActivity(
                                 android.content.Intent(
+                                    // feel: sign-in uses the system browser (RFC 8252, password manager)
                                     android.content.Intent.ACTION_VIEW,
                                     android.net.Uri.parse(url),
                                 ),

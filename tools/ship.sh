@@ -144,6 +144,14 @@ else
   say "  $DRIFT_NOTE"
 fi
 
+# ── feel ───────────────────────────────────────────────────────────────────────
+# docs/FEEL.md's machine-checkable rules as a ratchet (tools/feel-baseline.json): a count that
+# rises fails, a count that falls asks for `tools/feel_check.py --update` to lock it in.
+step "feel"
+FEEL_OUT="$(python3 "$REPO_ROOT/tools/feel_check.py" 2>&1)"; FEEL_RC=$?
+printf '%s\n' "$FEEL_OUT" | sed 's/^/  /' | tee -a "$LOG"
+if [ "$FEEL_RC" = 0 ]; then record "feel" pass; else record "feel" fail; fi
+
 # ── unit ───────────────────────────────────────────────────────────────────────
 gradle_stage "core unit tests"  :core:jvmTest
 gradle_stage "app unit tests"   :app:testDebugUnitTest

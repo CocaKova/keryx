@@ -1,0 +1,43 @@
+{
+ "adhoc-spring": {
+  "chat/keryx/app/presentation/tour/TourOverlay.kt": 2,
+  "chat/keryx/app/presentation/ui/Composer.kt": 3,
+  "chat/keryx/app/presentation/ui/HermesApp.kt": 1,
+  "chat/keryx/app/presentation/ui/components/AgentPanels.kt": 1,
+  "chat/keryx/app/presentation/ui/components/CallScreen.kt": 3,
+  "chat/keryx/app/presentation/ui/components/HermesUpdatePanel.kt": 1,
+  "chat/keryx/app/presentation/ui/components/KeryxContextRing.kt": 1,
+  "chat/keryx/app/presentation/ui/components/MessageBubble.kt": 4,
+  "chat/keryx/app/presentation/ui/components/ToolTheater.kt": 1,
+  "chat/keryx/app/presentation/ui/components/TurnRenderers.kt": 1
+ },
+ "leaves-app": {
+  "chat/keryx/app/hands/PhoneHands.kt": 1,
+  "chat/keryx/app/presentation/artifact/ArtifactSpace.kt": 1,
+  "chat/keryx/app/presentation/ui/components/InlineImageActions.kt": 1,
+  "chat/keryx/app/presentation/ui/components/MessageMedia.kt": 2
+ },
+ "raw-haptic": {},
+ "stuck-dialog": {
+  "chat/keryx/app/presentation/pair/PairScanner.kt": 1,
+  "chat/keryx/app/presentation/ui/components/CallScreen.kt": 1,
+  "chat/keryx/app/presentation/ui/components/MessageMedia.kt": 2
+ },
+ "timed-motion": {
+  "chat/keryx/app/presentation/tour/TourOverlay.kt": 3,
+  "chat/keryx/app/presentation/ui/ChatScreen.kt": 3,
+  "chat/keryx/app/presentation/ui/Composer.kt": 2,
+  "chat/keryx/app/presentation/ui/LoginScreen.kt": 1,
+  "chat/keryx/app/presentation/ui/MessageRow.kt": 1,
+  "chat/keryx/app/presentation/ui/NavigationDrawer.kt": 1,
+  "chat/keryx/app/presentation/ui/components/CallScreen.kt": 11,
+  "chat/keryx/app/presentation/ui/components/DelegationWings.kt": 2,
+  "chat/keryx/app/presentation/ui/components/DotMascot.kt": 6,
+  "chat/keryx/app/presentation/ui/components/MessageBubble.kt": 4,
+  "chat/keryx/app/presentation/ui/components/MissionsScreen.kt": 1,
+  "chat/keryx/app/presentation/ui/components/RichBlockViews.kt": 1,
+  "chat/keryx/app/presentation/ui/components/RoomTransition.kt": 1,
+  "chat/keryx/app/presentation/ui/components/SettingsPreviews.kt": 2,
+  "chat/keryx/app/presentation/ui/components/SettingsPrimitives.kt": 1
+ }
+}
