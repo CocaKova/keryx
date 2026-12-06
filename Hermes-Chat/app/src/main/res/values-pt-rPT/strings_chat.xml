@@ -126,6 +126,7 @@
     <string name="chat_mic_unavailable">Microfone indisponível</string>
     <string name="chat_transcription_failed">Falha na transcrição: %1$s</string>
     <string name="chat_mic_permission">O Keryx precisa de acesso ao microfone para ditar</string>
+    <string name="chat_camera_permission">O Keryx precisa de acesso à câmara para tirar uma fotografia</string>
     <string name="chat_nothing_to_read">Nada para ler em voz alta</string>
     <string name="chat_typing_one">%1$s está a escrever…</string>
     <string name="chat_typing_two">%1$s e %2$s estão a escrever…</string>
@@ -615,4 +616,11 @@
     <string name="chat_delete_many_body">Elimina estas sessões e as respetivas transcrições completas do gateway. Não pode ser anulado. Arquivar mantém-nas.</string>
     <string name="chat_row_picked">Selecionada</string>
     <string name="chat_row_not_picked">Não selecionada</string>
+    <string name="chat_agents_all">Todos</string>
+    <string name="chat_row_agent">Agente: %1$s</string>
+    <string name="chat_audio_play">Reproduzir</string>
+    <string name="chat_audio_pause">Pausa</string>
+    <string name="chat_agent_this_chat">Esta conversa</string>
+    <string name="chat_agent_new_chat">Nova conversa</string>
+    <string name="chat_agent_tab_blurb">Uma conversa fica com o seu agente. Escolha outro para começar uma nova conversa com ele.</string>
 </resources>

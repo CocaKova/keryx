@@ -113,7 +113,9 @@ object ShadeNotices {
         }
         BlockingKind.SUDO -> ShadeNotice(
             title = CoreWords.t(Phrase.SHADE_SUDO_TITLE),
-            body = CoreWords.t(Phrase.SHADE_SUDO_BODY),
+            // Say WHAT wants root, as the approval notice does; the lock screen keeps the
+            // generic line, so the command never shows on a locked phone.
+            body = req.command.ifBlank { CoreWords.t(Phrase.SHADE_SUDO_BODY) },
             actions = emptyList(),
             freeTextReply = false,
             timeoutMs = BLOCKING_TIMEOUT_MS,

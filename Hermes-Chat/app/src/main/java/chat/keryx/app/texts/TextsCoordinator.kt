@@ -268,6 +268,48 @@ class TextsCoordinator(
         if (!first) return onDone(null)
         timers.remove(callId)?.cancel() // they answered; the clock stops
         scope.launch {
+            // Google Messages on the server first (RCS when the person has it, as if typed in
+            // Messages). Only a send that certainly didn't go falls through to the old ways.
+            if (!to.group && to.number.isNotBlank()) {
+                val since = System.currentTimeMillis()
+                when (val r = RcsBridgeClient.of(app)?.send(d.sessionId, d.callId, to.number, text)) {
+                    is RcsSend.Sent -> {
+                        delay(1_500) // Messages files an SMS in the phone's store a beat after
+                        val channel = when (sms.sentAsSms(to.number, text, since)) {
+                            true -> "sms"
+                            false -> "rcs"
+                            null -> null
+                        }
+                        settle(d, TextActivity.Kind.SENT, buildJsonObject {
+                            put("success", JsonPrimitive(true))
+                            put("status", JsonPrimitive("sent"))
+                            put("to", JsonPrimitive(to.display))
+                            put("number", JsonPrimitive(to.number))
+                            put("via", JsonPrimitive("google_messages"))
+                            channel?.let { put("channel", JsonPrimitive(it)) }
+                            put("body", JsonPrimitive(text))
+                            if (text != d.call.body) put("edited_by_user", JsonPrimitive(true))
+                        }, to.display)
+                        _sending.update { it - callId }
+                        return@launch onDone(null)
+                    }
+                    RcsSend.Unconfirmed -> {
+                        settle(d, TextActivity.Kind.SENT, buildJsonObject {
+                            put("success", JsonPrimitive(true))
+                            put("status", JsonPrimitive("unconfirmed"))
+                            put("to", JsonPrimitive(to.display))
+                            put("number", JsonPrimitive(to.number))
+                            put("via", JsonPrimitive("google_messages"))
+                            put("body", JsonPrimitive(text))
+                            put("note", JsonPrimitive("Handed to Google Messages, but it didn't confirm in time. It most likely went; check Messages before sending again."))
+                        }, to.display)
+                        _sending.update { it - callId }
+                        return@launch onDone(null)
+                    }
+                    is RcsSend.NotSent -> android.util.Log.i("KeryxTexts", "Google Messages send didn't go (${r.why}); sending the old way")
+                    null -> Unit
+                }
+            }
             val sent: Result<Unit> = if (to.viaChat) {
                 val hook = rcs.hookById(to.rcsChat!!)
                 val r = hook?.let { rcs.reply(it, text) } ?: Result.failure(IllegalStateException("gone"))

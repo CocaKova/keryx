@@ -393,6 +393,14 @@ class ChatViewModel(
     private val _collapsedRosterGroups = MutableStateFlow(settingsRepository.collapsedRosterGroups)
     val collapsedRosterGroups: StateFlow<Set<String>> = _collapsedRosterGroups.asStateFlow()
 
+    /** The drawer's agent pick (3.1) — see [chat.keryx.core.model.AgentLens]; null = every agent. */
+    private val _drawerAgent = MutableStateFlow(settingsRepository.drawerAgent)
+    val drawerAgent: StateFlow<String?> = _drawerAgent.asStateFlow()
+    fun setDrawerAgent(pick: String?) {
+        _drawerAgent.value = pick
+        settingsRepository.drawerAgent = pick
+    }
+
     private val _resumeLastRoom = MutableStateFlow(settingsRepository.resumeLastRoom)
     val resumeLastRoom: StateFlow<Boolean> = _resumeLastRoom.asStateFlow()
     fun setResumeLastRoom(on: Boolean) {

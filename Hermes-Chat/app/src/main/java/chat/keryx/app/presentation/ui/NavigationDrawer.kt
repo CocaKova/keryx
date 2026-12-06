@@ -108,6 +108,7 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.liveRegion
 import chat.keryx.app.presentation.ui.components.keryxLightSweep
@@ -275,6 +276,10 @@ fun NavigationDrawerContent(
     val hasRuns = caps != null || cronBoard.data != null
     val botsUnread by viewModel.bots.unreadCount.collectAsState()
     val direct = viewModel.transportIsDirect
+    // The agent picker's faces and names (3.1): the roster when it has landed, the profile name
+    // until then.
+    val botRoster by viewModel.bots.roster.collectAsState()
+    val launchProfile by viewModel.agent.profile.collectAsState()
 
     // Image picker for setting a Quick Room's avatar (server-side m.room.avatar).
     val context = LocalContext.current
@@ -502,7 +507,17 @@ fun NavigationDrawerContent(
             LaunchedEffect(lens, drawerVisible) {
                 if (lens == LENS_ARCHIVED && drawerVisible) viewModel.sessions.loadArchivedSessions()
             }
-            val lensRows = if (lens == LENS_ARCHIVED && query.isBlank()) archivedRooms else rooms
+            // The agent picker (3.1, direct door): every agent's sessions, or one agent's. It
+            // scopes the list, the lenses and their counts, and the pinned deck; search still
+            // reaches everything, the same rule the projects follow. Offered only when sessions
+            // belong to more than one agent — see [chat.keryx.core.model.AgentLens].
+            val savedAgent by viewModel.drawerAgent.collectAsState()
+            val agentChoices = remember(rooms) {
+                if (direct) chat.keryx.core.model.AgentLens.choices(rooms) else emptyList()
+            }
+            val agentPick = chat.keryx.core.model.AgentLens.effective(savedAgent, agentChoices)
+            val agentRooms = if (query.isBlank()) chat.keryx.core.model.AgentLens.filter(rooms, agentPick) else rooms
+            val lensRows = if (lens == LENS_ARCHIVED && query.isBlank()) chat.keryx.core.model.AgentLens.filter(archivedRooms, agentPick) else agentRooms
             // Select mode (3.1): long-press → Select, then tap rows to gather them and archive,
             // restore or delete the lot at once. Leaves on Back, on a lens change, and when the
             // drawer shuts, so a half-made pick never waits behind a closed drawer.
@@ -510,7 +525,7 @@ fun NavigationDrawerContent(
             var picked by remember { mutableStateOf(emptySet<String>()) }
             var confirmBulkDelete by remember { mutableStateOf(false) }
             val endPicking = { picking = false; picked = emptySet(); confirmBulkDelete = false }
-            LaunchedEffect(lens, drawerVisible) { if (!drawerVisible || picking) endPicking() }
+            LaunchedEffect(lens, agentPick, drawerVisible) { if (!drawerVisible || picking) endPicking() }
             androidx.activity.compose.BackHandler(enabled = picking && drawerVisible) { endPicking() }
             val filtered = when {
                 query.isNotBlank() -> rooms.filter {
@@ -751,6 +766,18 @@ fun NavigationDrawerContent(
                             modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp)
                                 .keryxSunken(RoundedCornerShape(14.dp)),
                         )
+                        // Whose sessions (3.1): appears once a second agent has sessions, and
+                        // folds away again when only one does.
+                        AnimatedVisibility(
+                            visible = direct && query.isBlank() && chat.keryx.core.model.AgentLens.shows(agentChoices),
+                        ) {
+                            AgentPicker(
+                                viewModel = viewModel,
+                                choices = agentChoices,
+                                pick = agentPick,
+                                onPick = viewModel::setDrawerAgent,
+                            )
+                        }
                         if (direct && query.isBlank()) {
                             Row(
                                 horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -767,9 +794,9 @@ fun NavigationDrawerContent(
                                     LENS_ARCHIVED to stringResource(R.string.chat_lens_archived),
                                 ).forEach { (id, label) ->
                                     val count = when (id) {
-                                        LENS_NEEDS_YOU -> rooms.count { it.id in needsYou }
-                                        LENS_RUNNING -> rooms.count { it.id in busy }
-                                        LENS_UNREAD -> rooms.count { it.hasUnread }
+                                        LENS_NEEDS_YOU -> agentRooms.count { it.id in needsYou }
+                                        LENS_RUNNING -> agentRooms.count { it.id in busy }
+                                        LENS_UNREAD -> agentRooms.count { it.hasUnread }
                                         else -> 0
                                     }
                                     LensChip(
@@ -934,8 +961,19 @@ fun NavigationDrawerContent(
                         )
                     }
                     if (open) items(section.rows, key = { it.id }) { room ->
+                    // Another agent's session wears that agent's face on its avatar, whenever the
+                    // list spans agents (the all-agents view, and search, which ignores the pick);
+                    // the gateway's own agent's rows stay unmarked.
+                    val badgeBot = (if (direct) chat.keryx.core.model.AgentLens.badgeFor(room, agentPick.takeIf { query.isBlank() }) else null)
+                        ?.let { drawerAgentBot(it, botRoster.data, launchProfile) }
                     RoomRow(
                         room = room,
+                        // On the direct door the badge says whose a row is; the generic staff
+                        // sigil it used to wear said only "not yours" (2.17.3).
+                        plainPlate = direct,
+                        agentBadge = if (badgeBot == null) null else {
+                            { AgentRowBadge(badgeBot, viewModel) }
+                        },
                         running = room.id in busy,
                         breathe = drawerVisible,
                         isSelected = currentRoom?.id == room.id,
@@ -1321,6 +1359,133 @@ private fun LensChip(
     }
 }
 
+/**
+ * The bot behind a drawer agent key ([chat.keryx.core.model.AgentLens]): the roster's own entry
+ * when it has landed — its face, title and light — else a bare profile, which still draws the
+ * mascot its name gives it. [chat.keryx.core.model.AgentLens.HOME] is the launch profile.
+ */
+internal fun drawerAgentBot(
+    key: String,
+    roster: chat.keryx.core.model.BotRosterSnapshot?,
+    launchProfile: String?,
+): chat.keryx.core.model.BotProfile {
+    if (key != chat.keryx.core.model.AgentLens.HOME) return roster?.byName(key) ?: chat.keryx.core.model.BotProfile(name = key)
+    val name = launchProfile?.takeIf { it.isNotBlank() } ?: "default"
+    return roster?.byName(name)
+        ?: roster?.bots?.firstOrNull { it.isDefault }?.takeIf { launchProfile.isNullOrBlank() }
+        ?: chat.keryx.core.model.BotProfile(name = name, isDefault = name == "default")
+}
+
+/**
+ * The agent picker (3.1): "All", then one chip per agent that has sessions, each wearing the
+ * face it wears everywhere else. The lens chips' grammar, one row above them: the agent is the
+ * wider question (whose), the lens the narrower one (which of them). Tap the picked chip again
+ * to go back to all.
+ */
+@Composable
+private fun AgentPicker(
+    viewModel: ChatViewModel,
+    choices: List<String>,
+    pick: String?,
+    onPick: (String?) -> Unit,
+) {
+    val roster by viewModel.bots.roster.collectAsState()
+    val launch by viewModel.agent.profile.collectAsState()
+    val homeName = chat.keryx.app.presentation.ui.components.agentDisplayName(viewModel)
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .fillMaxWidth()
+            .horizontalScroll(rememberScrollState())
+            .padding(bottom = 8.dp),
+    ) {
+        AgentChip(
+            label = stringResource(R.string.chat_agents_all),
+            selected = pick == null,
+            accent = null,
+            onClick = { onPick(null) },
+        )
+        choices.forEach { key ->
+            val bot = drawerAgentBot(key, roster.data, launch)
+            val light = chat.keryx.app.presentation.ui.components.botLightFor(bot.name, bot.label, bot.isDefault)
+            AgentChip(
+                label = if (key == chat.keryx.core.model.AgentLens.HOME) homeName else bot.label,
+                selected = pick == key,
+                accent = light.accent,
+                onClick = { onPick(if (pick == key) null else key) },
+            ) {
+                chat.keryx.app.presentation.ui.components.BotFace(bot = bot, viewModel = viewModel, size = 20.dp, animate = false)
+            }
+        }
+    }
+}
+
+/**
+ * One agent chip: a [LensChip]'s shape and height, the agent's face before its name. Picked, it
+ * takes the agent's own light as a wash and an edge rather than a solid fill — a solid accent
+ * would swallow the mascot, whose dots are drawn in that same accent. "All" ([accent] null)
+ * picks the way a lens does, in ink.
+ */
+@Composable
+private fun AgentChip(
+    label: String,
+    selected: Boolean,
+    accent: Color?,
+    onClick: () -> Unit,
+    face: (@Composable () -> Unit)? = null,
+) {
+    val ink = MaterialTheme.colorScheme.onSurface
+    val ground = MaterialTheme.colorScheme.surfaceVariant
+    val fill by animateColorAsState(
+        when {
+            !selected -> ground
+            accent == null -> ink
+            else -> accent.copy(alpha = 0.20f).compositeOver(MaterialTheme.colorScheme.surface)
+        },
+        label = "agentFill",
+    )
+    val edge by animateColorAsState(
+        if (selected && accent != null) accent.copy(alpha = 0.85f) else Color.Transparent, label = "agentEdge",
+    )
+    val text = when {
+        !selected -> ink
+        accent == null -> MaterialTheme.colorScheme.surface
+        else -> chat.keryx.app.theme.KeryxInk.readable(accent, fill)
+    }
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        modifier = Modifier
+            .heightIn(min = 36.dp)
+            .clip(RoundedCornerShape(12.dp))
+            .background(fill)
+            .border(1.5.dp, edge, RoundedCornerShape(12.dp))
+            .selectable(selected = selected, role = androidx.compose.ui.semantics.Role.Tab, onClick = onClick)
+            .padding(start = if (face != null) 7.dp else 12.dp, end = 12.dp),
+    ) {
+        if (face != null) Box(Modifier.clearAndSetSemantics { }) { face() }
+        Text(
+            label,
+            color = text,
+            fontSize = KeryxType.caption,
+            fontWeight = FontWeight.SemiBold,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.widthIn(max = 120.dp),
+        )
+    }
+}
+
+/** A row's agent mark (3.1): the agent's face, still, and its name for TalkBack. */
+@Composable
+private fun AgentRowBadge(bot: chat.keryx.core.model.BotProfile, viewModel: ChatViewModel) {
+    val description = stringResource(R.string.chat_row_agent, bot.label)
+    Box(Modifier.clearAndSetSemantics { contentDescription = description }) {
+        chat.keryx.app.presentation.ui.components.BotFace(bot = bot, viewModel = viewModel, size = 15.dp, animate = false)
+    }
+}
+
 @Composable
 fun RoomRow(
     room: RoomProfile,
@@ -1360,6 +1525,10 @@ fun RoomRow(
     /** The drawer is on screen: the breath only animates then. The drawer stays composed while
      *  shut, and a breathing row behind it repainted every frame of every turn (3.0 perf). */
     breathe: Boolean = true,
+    /** Whose session this is (3.1): a small face set into the avatar's corner; null = none. */
+    agentBadge: (@Composable () -> Unit)? = null,
+    /** The lettered plate even when the row carries heralds (the direct door: see [agentBadge]). */
+    plainPlate: Boolean = false,
     modifier: Modifier = Modifier,
 ) {
     val haptics = chat.keryx.app.presentation.ui.components.LocalKeryxHaptics.current
@@ -1479,7 +1648,18 @@ fun RoomRow(
                 onLongClick = onSetAvatar,
             ) else Modifier
         ) {
-            RoomAvatar(room = room, selected = isSelected, avatarLoader = avatarLoader, running = running, live = breathe)
+            RoomAvatar(room = room, selected = isSelected, avatarLoader = avatarLoader, running = running, live = breathe, plainPlate = plainPlate)
+            // Set into the plate's corner like a status dot, ringed in the row's own ground so it
+            // reads as cut into the avatar rather than stuck on it. Outside the running ring's
+            // draw, so the turning arc never strikes through it.
+            if (agentBadge != null) Box(
+                contentAlignment = Alignment.Center,
+                modifier = Modifier
+                    .align(Alignment.BottomEnd)
+                    .size(19.dp)
+                    .clip(CircleShape)
+                    .background(rowFill.compositeOver(MaterialTheme.colorScheme.surface)),
+            ) { agentBadge() }
         }
         Spacer(modifier = Modifier.width(12.dp))
         Column(modifier = Modifier.weight(1f)) {
@@ -1915,6 +2095,7 @@ private fun RoomAvatar(
     running: Boolean = false,
     /** The drawer is on screen: only then does the ring turn (see RoomRow's breathe). */
     live: Boolean = true,
+    plainPlate: Boolean = false,
 ) {
     val ringInk = chat.keryx.app.presentation.ui.components.roomTint(room.name).ink
     // Reduced motion (and Battery Saver) hold the ring still: it still says "running".
@@ -1953,7 +2134,7 @@ private fun RoomAvatar(
                 )
             },
     ) {
-        RoomAvatarPlate(room, selected, avatarLoader)
+        RoomAvatarPlate(room, selected, avatarLoader, plainPlate)
     }
 }
 
@@ -1962,6 +2143,7 @@ private fun RoomAvatarPlate(
     room: RoomProfile,
     selected: Boolean,
     avatarLoader: suspend (String) -> ByteArray?,
+    plainPlate: Boolean = false,
 ) {
     val url = room.avatarUrl
     val cached = remember(url) { url?.let { chat.keryx.app.presentation.ui.components.KeryxBitmapCache.get(it) } }
@@ -1983,7 +2165,7 @@ private fun RoomAvatarPlate(
         )
     } else {
         val base = roomAvatarColor(room.name)
-        val sigil = RoomSigils.of(room.heraldIds)
+        val sigil = if (plainPlate) RoomSigil.None else RoomSigils.of(room.heraldIds)
         if (sigil != RoomSigil.None) {
             RoomSigilAvatar(sigil = sigil, base = base, size = 34.dp, highlighted = selected)
         } else {

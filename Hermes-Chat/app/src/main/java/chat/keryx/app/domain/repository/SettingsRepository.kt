@@ -25,6 +25,14 @@ interface SettingsRepository {
         get() = null
         set(@Suppress("UNUSED_PARAMETER") value) {}
     /**
+     * The drawer's agent pick (3.1, [chat.keryx.core.model.AgentLens]): a profile name, the
+     * gateway's own agent ([chat.keryx.core.model.AgentLens.HOME]), or null for every agent's
+     * sessions. Per gateway — another gateway's profiles are other agents.
+     */
+    var drawerAgent: String?
+        get() = null
+        set(@Suppress("UNUSED_PARAMETER") value) {}
+    /**
      * Auto projects (repos Hermes finds from chats' folders) this install hides from Projects
      * (3.0), by project id. Keryx's own list, per gateway: stock Hermes has no way to remove an
      * auto project, so the gateway and the desktop still show them.

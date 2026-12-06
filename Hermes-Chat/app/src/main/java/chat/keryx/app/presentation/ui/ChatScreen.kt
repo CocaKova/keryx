@@ -342,8 +342,10 @@ fun ChatScreen(
     val filePicker = rememberLauncherForActivityResult(ActivityResultContracts.GetMultipleContents()) { uris ->
         stageAll(uris.take(MAX_ATTACHMENTS), fallbackType = "application/octet-stream")
     }
-    // Camera (2.16): the system camera writes into our cache through the FileProvider; no
-    // CAMERA permission, because Keryx never opens the camera itself.
+    // Camera (2.16): the system camera writes into our cache through the FileProvider. Keryx
+    // never opens the camera itself, but since QR pairing (3.0) the manifest declares CAMERA, and
+    // Android then refuses ACTION_IMAGE_CAPTURE with a SecurityException until it is granted.
+    // So ask first, and only blame a missing camera app when there really is none.
     // Saveable: the camera app often outlives a rotation, or this process, while it is up.
     var cameraUri by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<android.net.Uri?>(null) }
     val cameraLauncher = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { saved ->
@@ -351,14 +353,30 @@ fun ChatScreen(
         if (saved && uri != null) stageFromUri(uri, fallbackType = "image/jpeg")
         cameraUri = null
     }
-    fun launchCamera() {
+    fun openCameraApp() {
         val dir = java.io.File(context.cacheDir, "camera").apply { mkdirs() }
         dir.listFiles()?.filter { System.currentTimeMillis() - it.lastModified() > 86_400_000L }?.forEach { it.delete() }
         val file = java.io.File(dir, "keryx-${System.currentTimeMillis()}.jpg")
         val uri = androidx.core.content.FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
         cameraUri = uri
         runCatching { cameraLauncher.launch(uri) }
-            .onFailure { viewModel.toast(context.getString(R.string.chat_no_camera)) }
+            .onFailure { e ->
+                cameraUri = null
+                viewModel.toast(context.getString(
+                    if (e is SecurityException) R.string.chat_camera_permission else R.string.chat_no_camera
+                ))
+            }
+    }
+    val cameraPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        if (granted) openCameraApp()
+        else viewModel.toast(context.getString(R.string.chat_camera_permission))
+    }
+    fun launchCamera() {
+        val granted = androidx.core.content.ContextCompat.checkSelfPermission(
+            context, android.Manifest.permission.CAMERA
+        ) == android.content.pm.PackageManager.PERMISSION_GRANTED
+        if (granted) openCameraApp()
+        else cameraPermission.launch(android.Manifest.permission.CAMERA)
     }
 
     // Composer state. A TextFieldState (2.13.12), not a TextFieldValue: only the state-based field
@@ -817,11 +835,17 @@ fun ChatScreen(
         val sandPour = remember {
             { chat.keryx.app.presentation.ui.components.sandPour(liveRateState.value, System.currentTimeMillis()) }
         }
+        // One function for the life of the screen: a static local re-provided with a new
+        // reference would recompose every row under it.
+        val toolShotLoader: suspend (chat.keryx.core.model.ToolCall) -> ByteArray? =
+            remember(viewModel) { { call -> viewModel.media.loadToolShot(call) } }
         androidx.compose.runtime.CompositionLocalProvider(
             chat.keryx.app.presentation.ui.components.LocalTurnRates provides turnRates,
             chat.keryx.app.presentation.ui.components.LocalSandPour provides sandPour,
             // A waiting bubble says what the cloud says (3.0), read only where it's drawn.
             chat.keryx.app.presentation.ui.components.LocalWorkLabel provides viewModel.workLabel,
+            // Screenshots under the calls that took them (3.1).
+            chat.keryx.app.presentation.ui.components.LocalToolShotLoader provides toolShotLoader,
         ) {
         LazyColumn(
             state = listState,
@@ -1306,7 +1330,24 @@ fun ChatScreen(
                     ?.let { chat.keryx.app.presentation.MissionStory.agentName(it.name, bots) }
                     ?: bots.firstOrNull { it.isDefault }?.let { chat.keryx.app.presentation.MissionStory.friendlyName(it) }
             }
+            // The model picker's Agent tab (3.1): direct door only, where a chat is a session on
+            // one profile. Picking another agent opens a new chat with it; this one stays put.
+            val agentChoice = if (!viewModel.transportIsDirect) null else remember(currentRoom?.id, botRoster) {
+                val current = viewModel.bots.agentOf(currentRoom?.id)?.let { chat.keryx.core.model.AgentLens.keyOf(it) }.orEmpty()
+                val bots = chat.keryx.core.model.AgentLens.startable(botRoster.data?.bots.orEmpty(), current)
+                chat.keryx.app.presentation.ui.components.AgentChoice(
+                    bots = bots,
+                    current = current,
+                    face = { bot -> chat.keryx.app.presentation.ui.components.BotFace(bot = bot, viewModel = viewModel, size = 32.dp, animate = false) },
+                    onNewChat = { bot ->
+                        viewModel.sessions.createSession("", profile = bot.takeIf { !it.isDefault }) { err ->
+                            if (err != null) viewModel.toast(context.getString(R.string.chat_new_session_failed, chat.keryx.core.model.FriendlyError.of(err)))
+                        }
+                    },
+                )
+            }
             Composer(
+                agents = agentChoice,
                 agentName = chatAgentName,
                 ringCacheWarm = (cacheHit ?: 0) >= 80,
                 ringDrainSince = drainSince,

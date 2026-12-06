@@ -132,6 +132,7 @@
     <string name="chat_mic_unavailable">Mikrofon nedostupný</string>
     <string name="chat_transcription_failed">Přepis se nezdařil: %1$s</string>
     <string name="chat_mic_permission">Keryx potřebuje k diktování přístup k mikrofonu</string>
+    <string name="chat_camera_permission">Keryx potřebuje k pořízení fotky přístup k fotoaparátu</string>
     <string name="chat_nothing_to_read">Není co číst nahlas</string>
     <string name="chat_typing_one">%1$s píše…</string>
     <string name="chat_typing_two">%1$s a %2$s píšou…</string>
@@ -661,4 +662,11 @@
     <string name="chat_delete_many_body">Smaže tyto relace i celé jejich přepisy z brány. Nelze vrátit zpět. Archivace je naopak zachová.</string>
     <string name="chat_row_picked">Vybráno</string>
     <string name="chat_row_not_picked">Nevybráno</string>
+    <string name="chat_agents_all">Vše</string>
+    <string name="chat_row_agent">Agent: %1$s</string>
+    <string name="chat_audio_play">Přehrát</string>
+    <string name="chat_audio_pause">Pozastavit</string>
+    <string name="chat_agent_this_chat">Tento chat</string>
+    <string name="chat_agent_new_chat">Nový chat</string>
+    <string name="chat_agent_tab_blurb">Chat zůstává u svého agenta. Vyberte jiného a začnete s ním nový chat.</string>
 </resources>

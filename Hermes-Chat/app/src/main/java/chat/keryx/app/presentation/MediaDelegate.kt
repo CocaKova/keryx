@@ -79,6 +79,19 @@ class MediaDelegate(
         return deferred.await() // cancellation propagates to the caller, not the download
     }
 
+    /** A tool call's screenshot (3.1), through the same byte budget as message media. */
+    suspend fun loadToolShot(call: chat.keryx.core.model.ToolCall): ByteArray? {
+        if (!call.hasShot) return null
+        val key = "toolshot:" + call.toolId.ifBlank { call.imagePath }
+        mediaBytesCache.get(key)?.let { return it }
+        val deferred = mediaInFlight.getOrPut(key) {
+            scope.async(Dispatchers.IO) {
+                transport.toolShotBytes(call.toolId, call.imagePath)?.also { mediaBytesCache.put(key, it) }
+            }.also { d -> d.invokeOnCompletion { mediaInFlight.remove(key, d) } }
+        }
+        return deferred.await()
+    }
+
     // Drawer previews: the latest meaningful message per room, fetched lazily (only when a drawer
     // row actually composes) and cached against the room's last-event timestamp so re-opening the
     // drawer is free until new activity lands. Deliberately NOT folded into the rooms flow — that

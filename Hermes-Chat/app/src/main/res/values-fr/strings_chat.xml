@@ -127,6 +127,7 @@
     <string name="chat_mic_unavailable">Micro indisponible</string>
     <string name="chat_transcription_failed">Échec de la transcription : %1$s</string>
     <string name="chat_mic_permission">Keryx a besoin du micro pour la dictée</string>
+    <string name="chat_camera_permission">Keryx a besoin de l\'appareil photo pour prendre une photo</string>
     <string name="chat_nothing_to_read">Rien à lire à voix haute</string>
     <string name="chat_typing_one">%1$s écrit…</string>
     <string name="chat_typing_two">%1$s et %2$s écrivent…</string>
@@ -603,4 +604,11 @@
     <string name="chat_delete_many_body">Supprime ces sessions et leurs transcriptions complètes de la passerelle. Action irréversible. L\'archivage les conserve.</string>
     <string name="chat_row_picked">Sélectionnée</string>
     <string name="chat_row_not_picked">Non sélectionnée</string>
+    <string name="chat_agents_all">Tous</string>
+    <string name="chat_row_agent">Agent : %1$s</string>
+    <string name="chat_audio_play">Lire</string>
+    <string name="chat_audio_pause">Pause</string>
+    <string name="chat_agent_this_chat">Cette discussion</string>
+    <string name="chat_agent_new_chat">Nouvelle discussion</string>
+    <string name="chat_agent_tab_blurb">Une discussion reste avec son agent. Choisissez-en un autre pour démarrer une nouvelle discussion avec lui.</string>
 </resources>

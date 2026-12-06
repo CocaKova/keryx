@@ -14,6 +14,10 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.ui.layout.onGloballyPositioned
+import chat.keryx.app.presentation.ui.components.containerReveal
+import chat.keryx.app.presentation.ui.components.revealScrim
+import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -236,6 +240,10 @@ fun rememberKeryxNav(): KeryxNavState = rememberSaveable(
 private class NavLayer(val dest: KeryxDest) {
     val progress = Animatable(0f)
     var exiting by mutableStateOf(false)
+
+    /** The thing that was pressed to open this place (window coordinates), or null when no
+     *  finger opened it. Kept for the layer's life, so back folds the place into it (3.1). */
+    val from: androidx.compose.ui.geometry.Rect? = chat.keryx.app.presentation.ui.components.KeryxPress.pressedBounds()
 }
 
 private object NavMotion {
@@ -309,23 +317,56 @@ fun KeryxNavHost(
     }
 
     val liftPx = with(LocalDensity.current) { 28.dp.toPx() }
+    // The host's own place in the window, to turn a pressed thing's bounds into layer coordinates.
+    val hostAt = remember { floatArrayOf(0f, 0f) }
+    val hostOffset = remember { { androidx.compose.ui.geometry.Offset(hostAt[0], hostAt[1]) } }
+    val surface = androidx.compose.material3.MaterialTheme.colorScheme.background
+    val revealCorner = with(LocalDensity.current) { 18.dp.toPx() }
+    // Reduced motion (Battery Saver, the system's remove-animations) keeps the old arrival.
+    val reducedMotion by chat.keryx.app.presentation.ui.components.rememberReducedMotion()
     val sweepAccent = androidx.compose.material3.MaterialTheme.colorScheme.primary
     val sweepAccent2 = androidx.compose.material3.MaterialTheme.colorScheme.tertiary
     val sweepCore = chat.keryx.app.presentation.ui.components.keryxSweepCore()
-    Box(modifier.fillMaxSize()) {
+    Box(
+        modifier
+            .fillMaxSize()
+            .onGloballyPositioned { val p = it.positionInWindow(); hostAt[0] = p.x; hostAt[1] = p.y },
+    ) {
         root()
         layers.forEach { layer ->
             key(layer) {
+                val reveal = !reducedMotion && layer.from != null && originOf(layer.dest) == null
                 LaunchedEffect(layer.exiting) {
                     if (!layer.exiting) {
-                        layer.progress.animateTo(1f, NavMotion.settle)
+                        if (reveal && layer.progress.value == 0f) {
+                            // Start the clock after the place's first frames: composing a whole
+                            // place is the heaviest frame of the open, and a timed animation that
+                            // starts under it jumps its first stretch (the lag on arrival).
+                            androidx.compose.runtime.withFrameNanos { }
+                            androidx.compose.runtime.withFrameNanos { }
+                        }
+                        layer.progress.animateTo(1f, if (reveal) chat.keryx.app.presentation.ui.components.RevealMotion.open else NavMotion.settle)
                     } else {
-                        layer.progress.animateTo(0f, NavMotion.leave)
+                        layer.progress.animateTo(0f, if (reveal) chat.keryx.app.presentation.ui.components.RevealMotion.close else NavMotion.leave)
                         layers.remove(layer)
                     }
                 }
+                val from = layer.from
+                // The floor dims a little as the place comes forward: a layer rising, not a shape stretching.
+                if (reveal && from != null) Box(Modifier.fillMaxSize().revealScrim { layer.progress.value })
                 Box(
-                    Modifier
+                    if (reveal && from != null) Modifier
+                        .fillMaxSize()
+                        // 3.1: the place opens out of the thing that was pressed, and back folds
+                        // it into that thing. No light sweep or blur on this path: the container
+                        // edge IS the motion, and both cost a full-screen pass every frame.
+                        .containerReveal({ layer.progress.value }, from, hostOffset, surface, revealCorner)
+                        .clickable(
+                            interactionSource = remember { MutableInteractionSource() },
+                            indication = null,
+                            onClick = {},
+                        )
+                    else Modifier
                         .fillMaxSize()
                         // Before graphicsLayer on purpose: inside the layer the sweep would be
                         // blurred and alpha-faded along with the arriving page — the light must

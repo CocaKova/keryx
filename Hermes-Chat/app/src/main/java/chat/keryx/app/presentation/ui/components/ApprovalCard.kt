@@ -187,6 +187,23 @@ fun BlockingRequestCard(
             val promptShown = if (request.kind == BlockingKind.SUDO) stringResource(R.string.p2_sudo_prompt) else request.prompt
             Text(promptShown, fontSize = KeryxType.body, lineHeight = 18.sp, color = onSurface)
         }
+        if (request.kind == BlockingKind.SUDO && request.command.isNotBlank()) {
+            // The password is only half the question: WHAT it's for. Shown whole, in the same
+            // mono box as the approval card, inside the spoken block so TalkBack reads it too.
+            Spacer(Modifier.height(8.dp))
+            Text(
+                request.command,
+                fontSize = KeryxType.caption,
+                fontFamily = FontFamily.Monospace,
+                lineHeight = 16.sp,
+                color = onSurface.copy(alpha = 0.85f),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(4.dp))
+                    .background(MaterialTheme.colorScheme.onBackground.copy(alpha = 0.06f))
+                    .padding(horizontal = 10.dp, vertical = 8.dp),
+            )
+        }
         }
         if (request.envVar.isNotBlank()) {
             Spacer(Modifier.height(4.dp))

@@ -49,6 +49,10 @@ interface ChatTransport {
     /** Download bytes for a media message (plaintext or E2EE-encrypted on Matrix; a file URL on direct). */
     suspend fun mediaBytes(roomId: String, eventId: String): ByteArray?
 
+    /** The screenshot a tool call took ([chat.keryx.core.model.ToolCall.imagePath]), as kept
+     *  when it landed or fetched from the gateway host; null where the door has no way to it. */
+    suspend fun toolShotBytes(toolId: String, path: String): ByteArray? = null
+
     /** Upload and send a media attachment (image -> image, otherwise file). A non-null [caption]
      *  rides with the media so text + media land as one turn. */
     suspend fun sendAttachment(roomId: String, bytes: ByteArray, fileName: String, contentType: String, caption: String? = null)

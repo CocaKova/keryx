@@ -123,6 +123,7 @@
     <string name="chat_mic_unavailable">マイクを使用できません</string>
     <string name="chat_transcription_failed">文字起こしに失敗しました：%1$s</string>
     <string name="chat_mic_permission">音声入力には Keryx にマイクへのアクセスを許可してください</string>
+    <string name="chat_camera_permission">写真を撮るには Keryx にカメラへのアクセスを許可してください</string>
     <string name="chat_nothing_to_read">読み上げる内容がありません</string>
     <string name="chat_typing_one">%1$s が入力中…</string>
     <string name="chat_typing_two">%1$s と %2$s が入力中…</string>
@@ -592,4 +593,11 @@
     <string name="chat_delete_many_body">これらのセッションと全履歴をゲートウェイから削除します。元に戻せません。アーカイブなら残せます。</string>
     <string name="chat_row_picked">選択済み</string>
     <string name="chat_row_not_picked">未選択</string>
+    <string name="chat_agents_all">すべて</string>
+    <string name="chat_row_agent">エージェント: %1$s</string>
+    <string name="chat_audio_play">再生</string>
+    <string name="chat_audio_pause">一時停止</string>
+    <string name="chat_agent_this_chat">このチャット</string>
+    <string name="chat_agent_new_chat">新しいチャット</string>
+    <string name="chat_agent_tab_blurb">チャットはそのエージェントとつながったままです。別のエージェントを選ぶと、そのエージェントと新しいチャットを始めます。</string>
 </resources>

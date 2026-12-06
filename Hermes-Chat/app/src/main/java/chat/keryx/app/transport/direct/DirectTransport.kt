@@ -23,6 +23,7 @@ import chat.keryx.core.model.RoomType
 import chat.keryx.core.protocol.ForeignFollow
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -634,6 +635,9 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
                 val rawName = pStr("name") ?: "tool"
                 val call = chat.keryx.core.protocol.ToolFrames.completed(p, "tool-${System.nanoTime()}")
                 store.toolComplete(call)
+                // A screenshot is kept the moment its call lands: the browser harness writes the
+                // next capture over the same file, so later is too late.
+                if (call.hasShot) captureToolShot(call.toolId, call.imagePath)
                 // The agent updated its plan — every `todo` result is the full list, so
                 // the Flight Plan strip repaints from this alone. A gateway that also sends
                 // `todo.updated` repaints it again from that, identically.
@@ -1699,6 +1703,32 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
     // session has no bytes; its user photos come back as `@image:<path>` lines, which
     // expandMediaTags lifts into media rows fetched over /api/files/download like MEDIA: files.
     private val localMediaBytes = chat.keryx.app.util.BoundedByteCache(32L * 1024 * 1024) // every photo sent stayed in memory for the life of the process
+
+    // ---- Tool screenshots (3.1) ----------------------------------------------------------
+    // Shown under the call that took them, with nothing asked of the agent: the capture tools
+    // name their file in the result (core ToolShots). Kept on the phone by call id when the
+    // call lands; a session opened later shows what was kept, or fetches a capture whose file
+    // is never written over (Hermes' media cache), and otherwise shows none.
+    private val toolShotStore = ToolShotStore(cacheDir?.let { java.io.File(it, "toolshots") })
+    private val toolShotsInFlight = java.util.concurrent.ConcurrentHashMap<String, kotlinx.coroutines.Deferred<ByteArray?>>()
+
+    private fun captureToolShot(toolId: String, path: String): kotlinx.coroutines.Deferred<ByteArray?> =
+        toolShotsInFlight.getOrPut(toolId) {
+            scope.async(kotlinx.coroutines.Dispatchers.IO) {
+                val r = rest ?: return@async null
+                val raw = r.downloadFile(path).getOrElse { e ->
+                    android.util.Log.w("KeryxGw", "tool screenshot fetch failed for $path: ${e.message}"); null
+                } ?: return@async null
+                toolShotStore.save(toolId, raw)
+            }.also { d -> d.invokeOnCompletion { toolShotsInFlight.remove(toolId, d) } }
+        }
+
+    override suspend fun toolShotBytes(toolId: String, path: String): ByteArray? {
+        toolShotsInFlight[toolId]?.let { return it.await() }
+        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { toolShotStore.read(toolId) }?.let { return it }
+        if (!chat.keryx.core.protocol.ToolShots.isDurable(path)) return null
+        return captureToolShot(toolId, path).await()
+    }
 
     override suspend fun mediaBytes(sessionId: String, eventId: String): ByteArray? {
         localMediaBytes.get(eventId)?.let { return it }
@@ -3220,7 +3250,10 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
             heraldIds = listOfNotNull(onProfile?.name),
         )
         store(stored).hydrated = true // nothing to hydrate; skip the REST round trip
-        refreshSessions()
+        // The placeholder above already lists and opens the chat. Waiting here on the full roster
+        // read (three pages, one across every profile: ~0.8 s on the gateway plus three phone
+        // round trips) made the new-session tap a two-second wait for a list nobody was looking at.
+        listRefresh.poke()
         stored
     }
 }

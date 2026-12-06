@@ -126,6 +126,7 @@
     <string name="chat_mic_unavailable">Microfono non disponibile</string>
     <string name="chat_transcription_failed">Trascrizione non riuscita: %1$s</string>
     <string name="chat_mic_permission">Keryx ha bisogno del microfono per la dettatura</string>
+    <string name="chat_camera_permission">Keryx ha bisogno della fotocamera per scattare una foto</string>
     <string name="chat_nothing_to_read">Niente da leggere ad alta voce</string>
     <string name="chat_typing_one">%1$s sta scrivendo…</string>
     <string name="chat_typing_two">%1$s e %2$s stanno scrivendo…</string>
@@ -615,4 +616,11 @@
     <string name="chat_delete_many_body">Elimina queste sessioni e le loro trascrizioni complete dal gateway. Non si può annullare. L\'archiviazione le conserva.</string>
     <string name="chat_row_picked">Selezionata</string>
     <string name="chat_row_not_picked">Non selezionata</string>
+    <string name="chat_agents_all">Tutti</string>
+    <string name="chat_row_agent">Agente: %1$s</string>
+    <string name="chat_audio_play">Riproduci</string>
+    <string name="chat_audio_pause">Pausa</string>
+    <string name="chat_agent_this_chat">Questa chat</string>
+    <string name="chat_agent_new_chat">Nuova chat</string>
+    <string name="chat_agent_tab_blurb">Una chat resta con il suo agente. Scegline un altro per iniziare una nuova chat con lui.</string>
 </resources>

@@ -123,6 +123,7 @@
     <string name="chat_mic_unavailable">麦克风不可用</string>
     <string name="chat_transcription_failed">转写失败：%1$s</string>
     <string name="chat_mic_permission">Keryx 需要麦克风权限才能听写</string>
+    <string name="chat_camera_permission">Keryx 需要相机权限才能拍照</string>
     <string name="chat_nothing_to_read">没有可朗读的内容</string>
     <string name="chat_typing_one">%1$s 正在输入…</string>
     <string name="chat_typing_two">%1$s 和 %2$s 正在输入…</string>
@@ -592,4 +593,11 @@
     <string name="chat_delete_many_body">将从网关删除这些会话及其完整记录，无法撤销。归档则会保留它们。</string>
     <string name="chat_row_picked">已选</string>
     <string name="chat_row_not_picked">未选</string>
+    <string name="chat_agents_all">全部</string>
+    <string name="chat_row_agent">智能体：%1$s</string>
+    <string name="chat_audio_play">播放</string>
+    <string name="chat_audio_pause">暂停</string>
+    <string name="chat_agent_this_chat">此对话</string>
+    <string name="chat_agent_new_chat">新对话</string>
+    <string name="chat_agent_tab_blurb">对话始终属于它的智能体。选另一个，就会和它开始新对话。</string>
 </resources>

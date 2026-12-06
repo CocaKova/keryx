@@ -129,6 +129,7 @@
     <string name="chat_mic_unavailable">Microfon indisponibil</string>
     <string name="chat_transcription_failed">Transcriere eșuată: %1$s</string>
     <string name="chat_mic_permission">Keryx are nevoie de acces la microfon pentru dictare</string>
+    <string name="chat_camera_permission">Keryx are nevoie de acces la cameră pentru a face o fotografie</string>
     <string name="chat_nothing_to_read">Nimic de citit cu voce tare</string>
     <string name="chat_typing_one">%1$s scrie…</string>
     <string name="chat_typing_two">%1$s și %2$s scriu…</string>
@@ -638,4 +639,11 @@
     <string name="chat_delete_many_body">Șterge aceste sesiuni și transcrierile lor complete din gateway. Nu se poate anula. Arhivarea le păstrează.</string>
     <string name="chat_row_picked">Selectată</string>
     <string name="chat_row_not_picked">Neselectată</string>
+    <string name="chat_agents_all">Toți</string>
+    <string name="chat_row_agent">Agent: %1$s</string>
+    <string name="chat_audio_play">Redă</string>
+    <string name="chat_audio_pause">Pauză</string>
+    <string name="chat_agent_this_chat">Acest chat</string>
+    <string name="chat_agent_new_chat">Chat nou</string>
+    <string name="chat_agent_tab_blurb">Un chat rămâne la agentul său. Alege altul ca să începi un chat nou cu el.</string>
 </resources>

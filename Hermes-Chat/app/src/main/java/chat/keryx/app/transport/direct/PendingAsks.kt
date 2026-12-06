@@ -134,6 +134,7 @@ internal class PendingAsks(private val rpc: () -> GatewayRpc?) {
                     kind = BlockingKind.SUDO,
                     requestId = pStr("request_id") ?: "",
                     prompt = "A command on the host needs your sudo password.",
+                    command = pStr("command").orEmpty().trim(),
                 ),
             )
             "secret.request" -> setBlocking(
@@ -203,6 +204,7 @@ internal class PendingAsks(private val rpc: () -> GatewayRpc?) {
                     kind = BlockingKind.SUDO,
                     requestId = req.id,
                     prompt = "A command on the host needs your sudo password.",
+                    command = pStr("command").orEmpty().trim(),
                 ),
             )
             "secret" -> setBlocking(

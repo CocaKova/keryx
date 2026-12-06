@@ -46,6 +46,7 @@ object ToolFrames {
             summary = p.str("summary") ?: "",
             durationS = p.str("duration_s")?.toDoubleOrNull(),
             inlineDiff = p.str("inline_diff") ?: "",
+            imagePath = ToolShots.pathOf(call.name, result?.toString().orEmpty(), p.str("image_path")),
         )
     }
 }

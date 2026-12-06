@@ -124,6 +124,7 @@
     <string name="chat_mic_unavailable">माइक उपलब्ध नहीं</string>
     <string name="chat_transcription_failed">ट्रांसक्रिप्शन विफल: %1$s</string>
     <string name="chat_mic_permission">डिक्टेट करने के लिए Keryx को माइक की अनुमति चाहिए</string>
+    <string name="chat_camera_permission">फ़ोटो लेने के लिए Keryx को कैमरे की अनुमति चाहिए</string>
     <string name="chat_nothing_to_read">पढ़कर सुनाने को कुछ नहीं</string>
     <string name="chat_typing_one">%1$s टाइप कर रहा है…</string>
     <string name="chat_typing_two">%1$s और %2$s टाइप कर रहे हैं…</string>
@@ -580,4 +581,11 @@
     <string name="chat_delete_many_body">ये सेशन और उनकी पूरी ट्रांसक्रिप्ट गेटवे से हट जाएँगी। इसे वापस नहीं किया जा सकता। आर्काइव करने से वे बने रहते हैं।</string>
     <string name="chat_row_picked">चुना गया</string>
     <string name="chat_row_not_picked">नहीं चुना गया</string>
+    <string name="chat_agents_all">सभी</string>
+    <string name="chat_row_agent">एजेंट: %1$s</string>
+    <string name="chat_audio_play">चलाएँ</string>
+    <string name="chat_audio_pause">रोकें</string>
+    <string name="chat_agent_this_chat">यह चैट</string>
+    <string name="chat_agent_new_chat">नई चैट</string>
+    <string name="chat_agent_tab_blurb">चैट अपने एजेंट के साथ ही रहती है। किसी दूसरे को चुनें, उसके साथ नई चैट शुरू होगी।</string>
 </resources>

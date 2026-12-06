@@ -83,6 +83,11 @@ import kotlinx.coroutines.launch
  * shown and its tail folded behind "N more". The Spire machine roster keeps its own section at
  * the foot ("Machines"): swapping the brain under the gateway is a different verb from routing
  * a session, and the two must never look like one list.
+ *
+ * 3.1: with [agents] the sheet has two tabs, Agent | Model, and opens on Model as it always did.
+ * They are kept apart on purpose: a model is changed in place, for this chat; an agent is not
+ * (a Hermes session belongs to one profile for life), so picking another agent starts a new chat
+ * with it and leaves this one as it is. The Agent tab says so in one line above the list.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -96,6 +101,8 @@ fun ModelPickerSheet(
     onPick: (ModelChoice, Boolean) -> Unit,
     onBrainPick: (String) -> Unit,
     onRefresh: () -> Unit,
+    /** The Agent tab; null, or a single agent, keeps the sheet the model picker alone. */
+    agents: AgentChoice? = null,
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val haptics = LocalKeryxHaptics.current
@@ -128,7 +135,21 @@ fun ModelPickerSheet(
         onDismiss()
     }
 
+    val tabbed = agents != null && agents.bots.size > 1
+    var tab by rememberSaveable { mutableStateOf(TAB_MODEL) }
     KeryxSheet(onDismiss = onDismiss, title = stringResource(R.string.settings_brain_model), sheetState = sheetState) {
+        if (tabbed) {
+            KeryxSegmented(
+                options = listOf(TAB_AGENT to stringResource(R.string.chat_agent), TAB_MODEL to stringResource(R.string.settings_brain_model)),
+                selected = tab,
+                onSelect = { haptics.press(); tab = it },
+                modifier = Modifier.padding(horizontal = 16.dp).padding(top = 2.dp, bottom = 4.dp),
+            )
+        }
+        if (tabbed && tab == TAB_AGENT) {
+            AgentTab(agents!!) { bot -> haptics.commit(); onDismiss(); agents.onNewChat(bot) }
+            return@KeryxSheet
+        }
         Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
             Spacer(Modifier.height(6.dp))
             CurrentBrainCard(plan.current, catalog, loading, onRefresh)
@@ -217,6 +238,95 @@ fun ModelPickerSheet(
 }
 
 private const val KEY_SEP = '\u001F'
+private const val TAB_AGENT = "agent"
+private const val TAB_MODEL = "model"
+
+/**
+ * What the Agent tab needs (3.1): the agents a chat can start as ([AgentLens.startable]), the
+ * one this chat runs as ("" = the default profile, [AgentLens.keyOf]'s key), each agent's face
+ * (drawn by the caller, which holds the avatars), and the new chat itself.
+ */
+class AgentChoice(
+    val bots: List<chat.keryx.core.model.BotProfile>,
+    val current: String,
+    val face: @Composable (chat.keryx.core.model.BotProfile) -> Unit,
+    val onNewChat: (chat.keryx.core.model.BotProfile) -> Unit,
+)
+
+/** The Agent tab: one line on what a pick does, then this chat's agent, then the others. */
+@Composable
+private fun AgentTab(agents: AgentChoice, onNewChat: (chat.keryx.core.model.BotProfile) -> Unit) {
+    val here = agents.bots.firstOrNull { chat.keryx.core.model.AgentLens.keyOf(it) == agents.current }
+    val others = agents.bots.filter { it !== here }
+    LazyColumn(
+        modifier = Modifier.fillMaxWidth().heightIn(max = 520.dp),
+        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 28.dp),
+    ) {
+        item(key = "blurb") {
+            Text(
+                stringResource(R.string.chat_agent_tab_blurb),
+                fontSize = KeryxType.caption,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(bottom = 10.dp),
+            )
+        }
+        here?.let { bot -> item(key = "here") { AgentRow(bot, agents.face, here = true, onClick = null) } }
+        items(others, key = { "agent/${it.name}" }) { bot ->
+            AgentRow(bot, agents.face, here = false) { onNewChat(bot) }
+        }
+    }
+}
+
+@Composable
+private fun AgentRow(
+    bot: chat.keryx.core.model.BotProfile,
+    face: @Composable (chat.keryx.core.model.BotProfile) -> Unit,
+    here: Boolean,
+    onClick: (() -> Unit)?,
+) {
+    val light = botLightFor(bot.name, bot.label, bot.isDefault)
+    val shape = RoundedCornerShape(KeryxRadius.card)
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 3.dp)
+            .clip(shape)
+            .background(if (here) light.accent.copy(alpha = 0.12f) else Color.Transparent)
+            .border(1.dp, if (here) light.accent.copy(alpha = 0.6f) else Color.Transparent, shape)
+            .let { m -> if (onClick != null) m.clickable(onClick = onClick) else m }
+            .heightIn(min = 52.dp)
+            .padding(horizontal = 12.dp, vertical = 8.dp),
+    ) {
+        face(bot)
+        Spacer(Modifier.width(12.dp))
+        Column(Modifier.weight(1f)) {
+            Text(
+                bot.label,
+                fontSize = KeryxType.body,
+                fontWeight = if (here) FontWeight.SemiBold else FontWeight.Medium,
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            if (bot.description.isNotBlank()) Text(
+                bot.description,
+                fontSize = KeryxType.micro,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        Spacer(Modifier.width(8.dp))
+        Text(
+            if (here) stringResource(R.string.chat_agent_this_chat) else stringResource(R.string.chat_agent_new_chat) + " →",
+            fontSize = KeryxType.micro,
+            fontFamily = FontFamily.Monospace,
+            color = if (here) keryxAccentInk(light.accent) else MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 1,
+        )
+    }
+}
 
 // ---- rows ---------------------------------------------------------------------------------------
 
