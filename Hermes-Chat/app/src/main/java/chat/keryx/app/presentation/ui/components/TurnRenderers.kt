@@ -325,12 +325,16 @@ internal fun TelemetryMessageRow(message: Message, textScale: Float) {
 }
 
 @Composable
-internal fun WaitingIndicator(style: String) {
+internal fun WaitingIndicator(
+    style: String,
+    pose: MascotPose = MascotPose.WORKING,
+    heard: (() -> Int)? = null,
+) {
     // Before the turn's first sign of life: the user's own thinking style and the turn's own
     // words, as the waiting bubble shows them (3.0). Its rotating quips ("Catching the dropped
     // thread…") went with the bubble's on 10-16 (the owner's pick: say what is happening); this
     // row kept them until it was seen in the demo.
     Box(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
-        HermesThinkingAnimation(style = style)
+        HermesThinkingAnimation(style = style, pose = pose, heard = heard)
     }
 }

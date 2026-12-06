@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="places32_projects_more">프로젝트 옵션 더보기</string>
+    <string name="places32_archive_more">보관함 옵션 더보기</string>
+    <string name="places32_message_actions">메시지 작업</string>
+</resources>

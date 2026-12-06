@@ -67,6 +67,7 @@ Use these instead of tuning things on the spot. They live in `KeryxDesign.kt`,
 | A setting that is on or off | `SettingsSwitchRow` |
 | A place's primary action | `KeryxEdgeBar`: a bar along the bottom edge, full width, in the thumb's seat |
 | Everything else a screen can do | `KeryxMoreMenu` (the ⋯) |
+| A menu from a long-press or a filter | `KeryxMenu` + `KeryxMenuRow`, anchored in a Box with what it opens from |
 | A list that slides under a bar | `Modifier.keryxEdgeFade`: it fades at the edge, never sliced |
 
 ## Signature moments
@@ -76,7 +77,7 @@ One per surface. Status: planned, building, shipped.
 | Surface | Moment | Status |
 |---|---|---|
 | Chat: photos | Photos in one message form a stack you flick through. Tap to open full screen, where they grow from the stack, swipe between them, and drag down to put them back. | shipped (3.2.0-beta.1) |
-| Chat: the agent working | The mascot is the working indicator: the chat's own agent pops in, ripples and sways while it thinks (beta.2). Still to come: it leans in while you type and hops when done. | building |
+| Chat: the agent working | The chat's own agent lives in the slot under the newest message: it leans in and nods while you type, pops into work when you send, ripples and sways while it thinks, and hops off when the turn shows its first sign of life. | shipped (3.2.0-beta.4) |
 | Chat: tools | Many tool calls form a deck. The top card is the one running; tap to fan the deck out. | planned |
 | Chat: rich blocks | Progress fills, charts draw and numbers count up as they scroll in. | planned |
 | Drawer / sessions | Pull past refresh and the mascot stretches out: release for a new chat, pull further for a call. | planned |

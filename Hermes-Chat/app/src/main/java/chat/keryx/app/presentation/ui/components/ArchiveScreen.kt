@@ -3,34 +3,38 @@ package chat.keryx.app.presentation.ui.components
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import chat.keryx.app.R
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.grid.items as gridItems
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
-import androidx.compose.material.icons.filled.BookmarkRemove
-import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.InsertDriveFile
 import androidx.compose.material.icons.filled.Image as ImageIcon
 import androidx.compose.material.icons.filled.PlayCircle
@@ -39,7 +43,6 @@ import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -59,13 +62,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import chat.keryx.app.data.archive.ArchiveStore
 import chat.keryx.core.model.MediaKind
 import chat.keryx.core.model.Message
@@ -114,72 +117,51 @@ fun ArchiveScreen(
                 when {
                     p == null -> {
                         KeryxBreathingDot(KeryxStatus.idle, alive = false)
-                        Spacer(Modifier.width(6.dp))
+                        Spacer(Modifier.width(KeryxSpacing.s))
                         StatusLine(stringResource(R.string.chat_archive_waking))
                     }
                     p.running -> {
                         KeryxBreathingDot(KeryxStatus.good, alive = true)
-                        Spacer(Modifier.width(6.dp))
+                        Spacer(Modifier.width(KeryxSpacing.s))
                         StatusLine(pluralStringResource(R.plurals.chat_archive_reaching, p.indexed, "%,d".format(p.indexed)))
                     }
                     p.error != null -> {
                         KeryxBreathingDot(KeryxStatus.warn, alive = false)
-                        Spacer(Modifier.width(6.dp))
+                        Spacer(Modifier.width(KeryxSpacing.s))
                         StatusLine(pluralStringResource(R.plurals.chat_archive_error, p.indexed, "%,d".format(p.indexed), archiveErrorShown(p.error.orEmpty())))
                     }
                     else -> {
                         KeryxBreathingDot(KeryxStatus.good, alive = false)
-                        Spacer(Modifier.width(6.dp))
+                        Spacer(Modifier.width(KeryxSpacing.s))
                         StatusLine(pluralStringResource(R.plurals.chat_archive_done, p.indexed, "%,d".format(p.indexed)))
                     }
                 }
             }
         },
         actions = {
-            IconButton(onClick = { showDatePicker = true }) {
-                Icon(
-                    Icons.Default.CalendarMonth,
-                    contentDescription = stringResource(R.string.chat_archive_jump_date),
-                    tint = MaterialTheme.colorScheme.primary,
+            // 3.2 "Ordered": the header holds one ⋯. Jumping to a day is not the place's primary
+            // action (finding a thing is: the search field and the tabs), so it waits in here.
+            KeryxMoreMenu(
+                contentDescription = stringResource(R.string.places32_archive_more),
+                items = listOf(
+                    KeryxMenuItem(KeryxGlyphs.Calendar, stringResource(R.string.chat_archive_jump_date)) { showDatePicker = true },
+                ),
+            )
+        },
+        // The three tabs are the place's navigation, so they are a bar along the bottom edge
+        // (as Missions' lane switcher is), in the thumb's seat, instead of chips over the list.
+        // The space puts the bar away while the keyboard is up: the search field has it then.
+        bottomBar = {
+            KeryxEdgeBar {
+                val haptics = LocalKeryxHaptics.current
+                ArchiveTabTrack(
+                    current = tab,
+                    onPick = { t -> if (t != tab) haptics.press(); tab = t },
+                    modifier = Modifier.weight(1f),
                 )
             }
         },
     ) {
-        // Tab chips, in the board's lane-jump voice.
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            modifier = Modifier.padding(horizontal = KeryxSpacing.gutter, vertical = KeryxSpacing.m),
-        ) {
-            ArchiveTab.entries.forEach { t ->
-                val selected = t == tab
-                val accent = MaterialTheme.colorScheme.primary
-                // Selection was accent text on a 14% wash of the SAME accent: 2.96:1 on paper,
-                // 4.45:1 on the void — so the one signal telling you which tab you are on was
-                // the least readable thing in the row. Ground keeps the wash, label takes the
-                // ink. And 7dp of padding round a 12sp cap is a 28dp target for the space's
-                // primary navigation; these are 44dp now.
-                Box(
-                    contentAlignment = Alignment.Center,
-                    modifier = Modifier
-                        .defaultMinSize(minHeight = 44.dp)
-                        .clip(RoundedCornerShape(50))
-                        .background(
-                            if (selected) accent.copy(alpha = 0.14f)
-                            else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f)
-                        )
-                        .keryxPressable { tab = t }
-                        .padding(horizontal = 16.dp, vertical = 7.dp),
-                ) {
-                    Text(
-                        stringResource(t.label),
-                        fontSize = KeryxType.caption,
-                        fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
-                        color = if (selected) keryxAccentInk(accent)
-                        else MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-            }
-        }
         val rooms by viewModel.rooms.collectAsState()
         val names = remember(rooms, viewModel.archive.crossSession) {
             if (viewModel.archive.crossSession) rooms.associate { it.id to it.name } else null
@@ -267,35 +249,36 @@ private fun SearchTab(
         shape = RoundedCornerShape(KeryxRadius.field),
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = KeryxSpacing.gutter),
+            .padding(start = KeryxSpacing.gutter, end = KeryxSpacing.gutter, top = KeryxSpacing.s),
     )
     // ⚠️ Empty-state copy is the ONLY thing on screen when it shows, and it is the sentence that
     // tells you what to do next. It used to be the secondary ink dimmed a further 40%, which on
     // parchment measures **2.50:1** and on the void 3.40:1 — under AA in both themes. The
     // secondary ink at full strength (5.65:1 / 7.38:1) IS the quiet voice; it does not need help.
     when {
-        query.isBlank() && recent.isNotEmpty() -> LazyColumn(
-            contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = KeryxSpacing.gutter, vertical = KeryxSpacing.m),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-            modifier = Modifier.fillMaxSize(),
-        ) {
-            item(key = "recent-label") {
-                Text(
-                    stringResource(R.string.chat_archive_recent),
-                    fontSize = KeryxType.micro, fontWeight = FontWeight.Bold, letterSpacing = 2.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            items(recent, key = { "recent-" + it.eventId }) { e ->
-                KeryxCard(onClick = { onOpen(e) }) {
-                    EntryHeader(e, myId, roomName(e.roomId))
-                    Spacer(Modifier.height(4.dp))
-                    if (e.mediaKind != null) MediaLine(e)
-                    else Text(
-                        unmarked(e.body.lineSequence().firstOrNull { it.isNotBlank() }?.trim().orEmpty()),
-                        fontSize = KeryxType.body, maxLines = 3, overflow = TextOverflow.Ellipsis,
-                        color = MaterialTheme.colorScheme.onSurface,
-                    )
+        // The newest things, one inset group per day under the day's name (3.2): the day was
+        // repeated on every card; now it is said once and each row keeps only its time.
+        query.isBlank() && recent.isNotEmpty() -> {
+            val days = remember(recent) { byDay(recent) { it.timestamp } }
+            LazyColumn(
+                contentPadding = archiveListPadding,
+                modifier = Modifier.fillMaxSize().keryxEdgeFade(top = KeryxSpacing.s, bottom = KeryxSpacing.l),
+            ) {
+                days.forEach { day ->
+                    item(key = "recent-" + day.first().eventId) {
+                        KeryxHubGroup(label = archiveDayLabel(day.first().timestamp)) {
+                            day.forEachIndexed { i, e ->
+                                if (i > 0) KeryxHubDivider()
+                                ArchiveRow(
+                                    e = e,
+                                    myId = myId,
+                                    title = AnnotatedString(entryLine(e)),
+                                    trailing = archiveTime(e.timestamp),
+                                    onOpen = { onOpen(e) },
+                                )
+                            }
+                        }
+                    }
                 }
             }
         }
@@ -318,27 +301,29 @@ private fun SearchTab(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        else -> LazyColumn(
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-            contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = KeryxSpacing.gutter, vertical = 12.dp),
-            modifier = Modifier.fillMaxSize(),
-        ) {
-            items(hits, key = { it.entry.eventId }) { hit ->
-                KeryxCard(onClick = { onOpen(hit.entry) }) {
-                    EntryHeader(hit.entry, myId, roomName(hit.entry.roomId))
-                    Spacer(Modifier.height(4.dp))
-                    if (hit.entry.mediaKind != null) {
-                        MediaLine(hit.entry)
-                        if (hit.snippet.isNotBlank()) Spacer(Modifier.height(2.dp))
-                    }
-                    if (hit.snippet.isNotBlank() || hit.entry.mediaKind == null) {
-                        Text(
-                            snippetAnnotated(hit.snippet, MaterialTheme.colorScheme.primary),
-                            fontSize = KeryxType.body,
-                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.9f),
-                            maxLines = 4,
-                            overflow = TextOverflow.Ellipsis,
-                        )
+        else -> {
+            val days = remember(hits) { byDay(hits) { it.entry.timestamp } }
+            val accent = MaterialTheme.colorScheme.primary
+            LazyColumn(
+                contentPadding = archiveListPadding,
+                modifier = Modifier.fillMaxSize().keryxEdgeFade(top = KeryxSpacing.s, bottom = KeryxSpacing.l),
+            ) {
+                days.forEach { day ->
+                    item(key = "hits-" + day.first().entry.eventId) {
+                        KeryxHubGroup(label = archiveDayLabel(day.first().entry.timestamp)) {
+                            day.forEachIndexed { i, hit ->
+                                if (i > 0) KeryxHubDivider()
+                                ArchiveRow(
+                                    e = hit.entry,
+                                    myId = myId,
+                                    // The match, lit; a file with no words in it reads as its name.
+                                    title = if (hit.snippet.isNotBlank()) snippetAnnotated(hit.snippet, accent)
+                                        else AnnotatedString(entryLine(hit.entry)),
+                                    trailing = archiveTime(hit.entry.timestamp),
+                                    onOpen = { onOpen(hit.entry) },
+                                )
+                            }
+                        }
                     }
                 }
             }
@@ -422,51 +407,45 @@ private fun SavedTab(
         )
         return
     }
+    // Kept in the order they were kept (newest first), so one inset group rather than days:
+    // a day label would repeat whenever an old message was kept after a new one. Each row says
+    // its own date instead; removing it from Saved is its long-press (it was a button on the card).
+    val unsave: (ArchiveStore.Entry) -> Unit = { e ->
+        scope.launch {
+            viewModel.archive.toggleSaved(
+                Message(
+                    id = e.eventId,
+                    roomId = e.roomId,
+                    sender = SenderType.OTHER,
+                    content = e.body,
+                    timestamp = e.timestamp,
+                    senderId = e.sender,
+                )
+            )
+            // toggleSaved is fire-and-forget on IO; give it a beat, then re-pull.
+            delay(150)
+            refreshKey++
+        }
+    }
     LazyColumn(
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = KeryxSpacing.gutter, vertical = 12.dp),
-        modifier = Modifier.fillMaxSize(),
+        contentPadding = archiveListPadding,
+        modifier = Modifier.fillMaxSize().keryxEdgeFade(top = KeryxSpacing.s, bottom = KeryxSpacing.l),
     ) {
-        items(entries, key = { it.eventId }) { e ->
-            KeryxCard(onClick = { onOpen(e) }) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Column(Modifier.weight(1f)) {
-                        EntryHeader(e, myId, roomName(e.roomId))
-                        Spacer(Modifier.height(4.dp))
-                        if (e.mediaKind != null) MediaLine(e)
-                        if (e.body.isNotBlank()) {
-                            Text(
-                                unmarked(e.body),
-                                fontSize = KeryxType.body,
-                                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.9f),
-                                maxLines = 5,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        }
-                    }
-                    IconButton(onClick = {
-                        scope.launch {
-                            viewModel.archive.toggleSaved(
-                                Message(
-                                    id = e.eventId,
-                                    roomId = e.roomId,
-                                    sender = SenderType.OTHER,
-                                    content = e.body,
-                                    timestamp = e.timestamp,
-                                    senderId = e.sender,
-                                )
-                            )
-                            // toggleSaved is fire-and-forget on IO; give it a beat, then re-pull.
-                            delay(150)
-                            refreshKey++
-                        }
-                    }) {
-                        Icon(
-                            Icons.Default.BookmarkRemove,
-                            contentDescription = stringResource(R.string.chat_action_unsave),
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
+        item(key = "saved") {
+            KeryxHubGroup {
+                entries.forEachIndexed { i, e ->
+                    if (i > 0) KeryxHubDivider()
+                    ArchiveRow(
+                        e = e,
+                        myId = myId,
+                        title = AnnotatedString(entryLine(e)),
+                        trailing = archiveShortDate(e.timestamp),
+                        onOpen = { onOpen(e) },
+                        menu = { close ->
+                            KeryxMenuRow(KeryxGlyphs.ChevronRight, stringResource(R.string.chat_open)) { close(); onOpen(e) }
+                            KeryxMenuRow(KeryxGlyphs.Bookmark, stringResource(R.string.chat_action_unsave)) { close(); unsave(e) }
+                        },
+                    )
                 }
             }
         }
@@ -510,12 +489,14 @@ private fun MediaTab(
     }
     LazyVerticalGrid(
         columns = GridCells.Fixed(3),
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
-        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = KeryxSpacing.gutter, vertical = 12.dp),
-        modifier = Modifier.fillMaxSize(),
+        horizontalArrangement = Arrangement.spacedBy(KeryxSpacing.xs),
+        verticalArrangement = Arrangement.spacedBy(KeryxSpacing.xs),
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(
+            start = KeryxSpacing.gutter, end = KeryxSpacing.gutter, top = KeryxSpacing.m, bottom = KeryxSpacing.xl,
+        ),
+        modifier = Modifier.fillMaxSize().keryxEdgeFade(bottom = KeryxSpacing.l),
     ) {
-        items(entries, key = { it.eventId }) { e ->
+        gridItems(entries, key = { it.eventId }) { e ->
             MediaCell(e, viewModel, onOpen)
         }
     }
@@ -555,7 +536,7 @@ private fun MediaCell(e: ArchiveStore.Entry, viewModel: ChatViewModel, onOpen: (
                 KeryxBreathingDot(KeryxStatus.idle, alive = true)
             }
         } else {
-            Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(6.dp)) {
+            Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(KeryxSpacing.s)) {
                 Icon(
                     when (e.mediaKind) {
                         MediaKind.VIDEO.name -> Icons.Default.PlayCircle
@@ -593,55 +574,208 @@ private fun roomName(roomId: String): String? {
 /** Session id → title, provided by the screen for the cards (null on the Matrix door). */
 private val LocalArchiveRooms = androidx.compose.runtime.staticCompositionLocalOf<Map<String, String>?> { null }
 
+/** Top and bottom room for a tab's list: off the field above, clear of the edge bar below. */
+private val archiveListPadding = androidx.compose.foundation.layout.PaddingValues(
+    start = KeryxSpacing.gutter, end = KeryxSpacing.gutter, top = KeryxSpacing.xs, bottom = KeryxSpacing.xl,
+)
+
+/**
+ * One remembered message, as a calm row (3.2): who said it (or what kind of file it is), the
+ * words, one line of who and where, and the time. Tap opens the moment; [menu], when given, is
+ * the row's long-press.
+ */
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun EntryHeader(e: ArchiveStore.Entry, myId: String?, roomName: String? = null) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Text(
-            text = senderLabel(e.sender, myId, stringResource(R.string.chat_you)) + (roomName?.let { " · $it" } ?: ""),
-            fontSize = KeryxType.micro,
-            fontWeight = FontWeight.SemiBold,
-            color = MaterialTheme.colorScheme.primary,
-        )
-        Spacer(Modifier.width(8.dp))
-        Text(
-            text = archiveDate(e.timestamp),
-            fontSize = KeryxType.micro,
-            color = chat.keryx.app.theme.quietInk(alpha = 0.7f),
-        )
+private fun ArchiveRow(
+    e: ArchiveStore.Entry,
+    myId: String?,
+    title: AnnotatedString,
+    trailing: String,
+    onOpen: () -> Unit,
+    menu: (@Composable androidx.compose.foundation.layout.ColumnScope.(close: () -> Unit) -> Unit)? = null,
+) {
+    val haptics = LocalKeryxHaptics.current
+    var open by remember { mutableStateOf(false) }
+    val source = remember { MutableInteractionSource() }
+    val who = senderLabel(e.sender, myId, stringResource(R.string.chat_you))
+    val subtitle = who + (roomName(e.roomId)?.let { " · $it" } ?: "")
+    Box {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier
+                .fillMaxWidth()
+                .keryxPressScale(source, scale = GROUPED_PRESS_SCALE)
+                .clip(RoundedCornerShape(KeryxRadius.field))
+                .combinedClickable(
+                    interactionSource = source,
+                    indication = androidx.compose.material3.ripple(),
+                    onLongClickLabel = if (menu != null) stringResource(R.string.places32_message_actions) else null,
+                    onLongClick = if (menu != null) ({ haptics.press(); open = true }) else null,
+                    onClick = onOpen,
+                )
+                .heightIn(min = KeryxSpacing.rowMin)
+                .padding(horizontal = KeryxSpacing.m, vertical = KeryxSpacing.m),
+        ) {
+            // The leading seat is 22 dp, as on every hub row, so the group's dividers line up.
+            Box(Modifier.size(22.dp), contentAlignment = Alignment.Center) {
+                if (e.mediaKind != null) {
+                    Icon(
+                        mediaGlyph(e.mediaKind),
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(20.dp),
+                    )
+                } else {
+                    // A face: the sender's initial in their own light.
+                    val light = roomLight(e.sender)
+                    Box(
+                        contentAlignment = Alignment.Center,
+                        modifier = Modifier.size(22.dp).clip(CircleShape).background(light.copy(alpha = 0.16f)),
+                    ) {
+                        Text(
+                            who.take(1).uppercase(),
+                            fontSize = KeryxType.micro,
+                            fontWeight = FontWeight.SemiBold,
+                            color = light,
+                            maxLines = 1,
+                        )
+                    }
+                }
+            }
+            Spacer(Modifier.width(KeryxSpacing.l))
+            Column(Modifier.weight(1f)) {
+                Text(
+                    title,
+                    fontSize = KeryxType.bodyLarge,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Text(
+                    subtitle,
+                    fontSize = KeryxType.caption,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+            Spacer(Modifier.width(KeryxSpacing.s))
+            Text(
+                trailing,
+                fontSize = KeryxType.micro,
+                color = chat.keryx.app.theme.quietInk(alpha = 0.7f),
+                maxLines = 1,
+            )
+        }
+        if (menu != null) {
+            KeryxMenu(expanded = open, onDismiss = { open = false }) { menu(this) { open = false } }
+        }
     }
 }
 
+/** The words a row shows for an entry: its first line, or the file's name when it has none. */
 @Composable
-private fun MediaLine(e: ArchiveStore.Entry) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Icon(
-            when (e.mediaKind) {
-                MediaKind.IMAGE.name -> Icons.Default.ImageIcon
-                MediaKind.VIDEO.name -> Icons.Default.PlayCircle
-                MediaKind.AUDIO.name -> Icons.AutoMirrored.Filled.VolumeUp
-                else -> Icons.Default.InsertDriveFile
-            },
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.size(14.dp),
-        )
-        Spacer(Modifier.width(5.dp))
-        Text(
-            e.fileName.ifBlank { e.mediaKind?.lowercase() ?: stringResource(R.string.chat_reply_attachment) },
-            fontSize = KeryxType.caption,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-        )
+private fun entryLine(e: ArchiveStore.Entry): String {
+    val line = unmarked(e.body.lineSequence().firstOrNull { it.isNotBlank() }?.trim().orEmpty())
+    if (line.isNotBlank() && (e.mediaKind == null || line != e.fileName.trim())) return line
+    return e.fileName.ifBlank { e.mediaKind?.lowercase() ?: stringResource(R.string.chat_reply_attachment) }
+}
+
+private fun mediaGlyph(kind: String?): androidx.compose.ui.graphics.vector.ImageVector = when (kind) {
+    MediaKind.IMAGE.name -> Icons.Default.ImageIcon
+    MediaKind.VIDEO.name -> Icons.Default.PlayCircle
+    MediaKind.AUDIO.name -> Icons.AutoMirrored.Filled.VolumeUp
+    else -> Icons.Default.InsertDriveFile
+}
+
+/** Runs of consecutive items on the same local day; the lists are newest first already. */
+private fun <T> byDay(items: List<T>, ts: (T) -> Long): List<List<T>> {
+    val out = mutableListOf<MutableList<T>>()
+    items.forEach { item ->
+        val last = out.lastOrNull()
+        if (last != null && sameDay(ts(last.first()), ts(item))) last.add(item) else out.add(mutableListOf(item))
+    }
+    return out
+}
+
+/** A day group's label: Today, Yesterday, a weekday and date this year, a full date before. */
+@Composable
+private fun archiveDayLabel(ts: Long): String {
+    val today = stringResource(R.string.chat_today)
+    val yesterdayWord = stringResource(R.string.chat_yesterday)
+    return remember(ts, today, yesterdayWord) {
+        val now = java.util.Calendar.getInstance()
+        val yesterday = (now.clone() as java.util.Calendar).apply { add(java.util.Calendar.DAY_OF_YEAR, -1) }
+        val then = java.util.Calendar.getInstance().apply { timeInMillis = ts }
+        when {
+            sameDay(now.timeInMillis, ts) -> today
+            sameDay(yesterday.timeInMillis, ts) -> yesterdayWord
+            else -> java.text.SimpleDateFormat(
+                android.text.format.DateFormat.getBestDateTimePattern(
+                    java.util.Locale.getDefault(),
+                    if (now.get(java.util.Calendar.YEAR) == then.get(java.util.Calendar.YEAR)) "EEEEMMMd" else "yMMMd",
+                ),
+                java.util.Locale.getDefault(),
+            ).format(then.time)
+        }
+    }
+}
+
+private fun archiveTime(ts: Long): String =
+    java.text.DateFormat.getTimeInstance(java.text.DateFormat.SHORT, java.util.Locale.getDefault())
+        .format(java.util.Date(ts))
+
+/** A short date for a row that sits under no day label (Saved): "Dec 6", or "Dec 6, 2025". */
+private fun archiveShortDate(ts: Long): String {
+    val sameYear = java.util.Calendar.getInstance().get(java.util.Calendar.YEAR) ==
+        java.util.Calendar.getInstance().apply { timeInMillis = ts }.get(java.util.Calendar.YEAR)
+    return java.text.SimpleDateFormat(
+        android.text.format.DateFormat.getBestDateTimePattern(java.util.Locale.getDefault(), if (sameYear) "MMMd" else "yMMMd"),
+        java.util.Locale.getDefault(),
+    ).format(java.util.Date(ts))
+}
+
+/**
+ * The tabs, as one segmented track in the bottom bar (3.2): equal segments, the tab on screen
+ * lit and set heavier, so the choice doesn't rest on the tint alone.
+ */
+@Composable
+private fun ArchiveTabTrack(current: ArchiveTab, onPick: (ArchiveTab) -> Unit, modifier: Modifier = Modifier) {
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(KeryxSpacing.xs),
+        modifier = modifier
+            .height(KeryxSpacing.rowMin)
+            .clip(RoundedCornerShape(KeryxRadius.field))
+            .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f))
+            .selectableGroup()
+            // The track's inset and the segment's corner add up to the track's corner.
+            .padding(KeryxSpacing.xs),
+    ) {
+        ArchiveTab.entries.forEach { t ->
+            val here = t == current
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight()
+                    .clip(RoundedCornerShape(KeryxRadius.chip))
+                    .background(if (here) MaterialTheme.colorScheme.primary.copy(alpha = 0.18f) else androidx.compose.ui.graphics.Color.Transparent)
+                    .selectable(selected = here, role = Role.Tab, onClick = { onPick(t) }),
+            ) {
+                Text(
+                    stringResource(t.label),
+                    fontSize = KeryxType.caption,
+                    fontWeight = if (here) FontWeight.SemiBold else FontWeight.Medium,
+                    color = if (here) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                )
+            }
+        }
     }
 }
 
 internal fun senderLabel(sender: String, myId: String?, you: String = "You"): String =
     if (sender == myId) you else sender.removePrefix("@").substringBefore(':')
-
-private fun archiveDate(ts: Long): String =
-    java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.MEDIUM, java.text.DateFormat.SHORT, java.util.Locale.getDefault())
-        .format(java.util.Date(ts))
 
 /** The M3 date picker hands back UTC midnight; the archive thinks in local days. */
 internal fun utcDayToLocalStart(utcMidnight: Long): Long {
@@ -770,7 +904,7 @@ private fun sameDay(a: Long, b: Long): Boolean {
 
 @Composable
 private fun ReachButton(label: String, busy: Boolean, onClick: () -> Unit) {
-    Box(Modifier.fillMaxWidth().padding(vertical = 6.dp), contentAlignment = Alignment.Center) {
+    Box(Modifier.fillMaxWidth().padding(vertical = KeryxSpacing.xs), contentAlignment = Alignment.Center) {
         if (busy) {
             KeryxBreathingDot(KeryxStatus.good, alive = true)
         } else {
@@ -787,7 +921,7 @@ private fun ContextRow(m: Message, anchor: Boolean, viewModel: ChatViewModel) {
     val accent = MaterialTheme.colorScheme.primary
     val shape = RoundedCornerShape(KeryxRadius.card)
     Row(
-        modifier = Modifier.fillMaxWidth().padding(vertical = 3.dp),
+        modifier = Modifier.fillMaxWidth().padding(vertical = KeryxSpacing.xs),
         horizontalArrangement = if (isMe) Arrangement.End else Arrangement.Start,
     ) {
         Column(
@@ -803,7 +937,7 @@ private fun ContextRow(m: Message, anchor: Boolean, viewModel: ChatViewModel) {
                         .padding(1.dp)
                     else it
                 }
-                .padding(horizontal = 10.dp, vertical = 8.dp),
+                .padding(horizontal = KeryxSpacing.m, vertical = KeryxSpacing.s),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
@@ -812,7 +946,7 @@ private fun ContextRow(m: Message, anchor: Boolean, viewModel: ChatViewModel) {
                     fontWeight = FontWeight.SemiBold,
                     color = if (anchor) accent else MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                Spacer(Modifier.width(6.dp))
+                Spacer(Modifier.width(KeryxSpacing.s))
                 Text(
                     java.text.SimpleDateFormat("HH:mm", java.util.Locale.getDefault())
                         .format(java.util.Date(m.timestamp)),
@@ -820,7 +954,7 @@ private fun ContextRow(m: Message, anchor: Boolean, viewModel: ChatViewModel) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            Spacer(Modifier.height(3.dp))
+            Spacer(Modifier.height(KeryxSpacing.xs))
             // Bound to a local: `mediaKind` is a public property of a different module now
             // (:core), and Kotlin will not smart-cast across that boundary.
             val mediaKind = m.mediaKind
@@ -835,7 +969,7 @@ private fun ContextRow(m: Message, anchor: Boolean, viewModel: ChatViewModel) {
                     mediaPath = m.mediaUrl?.takeIf { it.startsWith("/") },
                 )
                 if (MessageParser.extractKeryx(m.content).text.isNotBlank() && m.content != m.fileName) {
-                    Spacer(Modifier.height(3.dp))
+                    Spacer(Modifier.height(KeryxSpacing.xs))
                 }
             }
             val body = if (m.sender == SenderType.HERMES) {

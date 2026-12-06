@@ -30,6 +30,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.drop
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
@@ -50,6 +52,16 @@ data class WorkingFace(val face: DotFace, val accent: Color)
 val LocalWorkingFace = compositionLocalOf<WorkingFace?> { null }
 
 /**
+ * What the chat's agent is doing in the slot under the newest message (3.2, docs/FEEL.md "Chat:
+ * the agent working"). One mascot plays all three, so it never re-enters between them: it leans
+ * in while you type, works while it thinks, and hops off when it has something to show.
+ */
+enum class MascotPose { LISTENING, WORKING, HOP }
+
+/** How long the slot is held for the hop before it closes. */
+const val MASCOT_HOP_MS = 640L
+
+/**
  * What the open turn is doing, in the gateway's own words: the label the working cloud wears
  * ("Thinking", "Reading importer.py"). The chat provides it so a waiting bubble says the same
  * thing instead of a made-up quip (3.0). Null = the bubble says nothing (a group room, a preview).
@@ -66,6 +78,10 @@ fun HermesThinkingAnimation(
     accent2: Color? = null,
     /** What to say beside the spinner; null = the turn's own label ([LocalWorkLabel]), if any. */
     label: String? = null,
+    /** The mascot's pose (3.2). Only WORKING says anything beside it. */
+    pose: MascotPose = MascotPose.WORKING,
+    /** While LISTENING: the draft's length, read off the composer, so the mascot nods as you type. */
+    heard: (() -> Int)? = null,
 ) {
     // Subtle pulsing alpha on the spinner — decoration wrapped around it, so Battery Saver stills
     // it and holds full opacity instead of the dim end of the breath. The words beside it stay
@@ -91,7 +107,7 @@ fun HermesThinkingAnimation(
     // The turn's own words. Before 3.0 this was a random quip ("ALIGNING TENSORS") that could
     // contradict the cloud right above it.
     val workFlow = LocalWorkLabel.current
-    val said = label ?: workFlow?.collectAsState()?.value
+    val said = if (pose != MascotPose.WORKING) null else label ?: workFlow?.collectAsState()?.value
     val primaryColor = accent ?: MaterialTheme.colorScheme.primary
     val secondColor = accent2 ?: MaterialTheme.colorScheme.tertiary
 
@@ -107,7 +123,7 @@ fun HermesThinkingAnimation(
                 "Constellation" -> ConstellationSpinner(primaryColor, secondColor)
                 "Ember Drift" -> EmberDriftSpinner(primaryColor, secondColor)
                 "Caduceus" -> CaduceusSpinner(primaryColor, secondColor)
-                else -> MascotSpinner(accent ?: LocalWorkingFace.current?.accent ?: primaryColor)
+                else -> MascotSpinner(accent ?: LocalWorkingFace.current?.accent ?: primaryColor, pose = pose, heard = heard)
             }
         }
         if (!said.isNullOrBlank()) {
@@ -130,26 +146,63 @@ fun HermesThinkingAnimation(
  * its own [accent]; everywhere else the chat's agent provides its face and light.
  */
 @Composable
-fun MascotSpinner(accent: Color, size: androidx.compose.ui.unit.Dp = 28.dp) {
+fun MascotSpinner(
+    accent: Color,
+    size: androidx.compose.ui.unit.Dp = 28.dp,
+    pose: MascotPose = MascotPose.WORKING,
+    heard: (() -> Int)? = null,
+) {
     val who = LocalWorkingFace.current
     val face = who?.face ?: remember { DotFaces.forName("keryx") }
     val reduced by rememberReducedMotion()
+    val working = pose == MascotPose.WORKING
     // battery-saver-exempt: a spinner's motion is its message. Reduce motion keeps the bob (the
-    // "still working" signal) and drops the sway, the flourish.
+    // "still working" signal) and drops the sway, the lean, the nods and the hop: the flourishes.
     val phase by rememberInfiniteTransition(label = "mascot").animateFloat(initialValue = 0f, targetValue = (2 * PI).toFloat(), animationSpec = infiniteRepeatable(tween(2_400, easing = LinearEasing)), label = "mascot_phase")
     val arrive = remember { Animatable(if (reduced) 1f else 0.4f) }
     LaunchedEffect(Unit) { arrive.animateTo(1f, KeryxMotion.settle) }
+    // Leaning in toward what you are writing: a tilt toward the composer, eased on a spring so
+    // sending mid-lean straightens it up with momentum instead of a snap.
+    val lean by animateFloatAsState(if (pose == MascotPose.LISTENING && !reduced) 1f else 0f, KeryxMotion.settle, label = "mascot_lean")
+    // The bob and sway fade in and out with work rather than cutting on and off.
+    val busy by animateFloatAsState(if (working) 1f else 0f, KeryxMotion.glide, label = "mascot_busy")
+    // A small nod per keystroke while listening.
+    val nod = remember { Animatable(0f) }
+    if (heard != null && pose == MascotPose.LISTENING && !reduced) {
+        LaunchedEffect(heard) {
+            androidx.compose.runtime.snapshotFlow { heard() }
+                .drop(1)
+                .collectLatest { nod.snapTo(1f); nod.animateTo(0f, KeryxMotion.settle) }
+        }
+    }
+    // Done: up, back down onto the line, and gone.
+    val hop = remember { Animatable(0f) }
+    val gone = remember { Animatable(1f) }
+    LaunchedEffect(pose) {
+        if (pose != MascotPose.HOP) { hop.snapTo(0f); gone.snapTo(1f); return@LaunchedEffect }
+        if (!reduced) {
+            hop.animateTo(1f, KeryxMotion.leave)
+            hop.animateTo(0f, KeryxMotion.settle)
+        }
+        gone.animateTo(0f, KeryxMotion.leave)
+    }
     Box(
         modifier = Modifier
             .size(size)
             .graphicsLayer {
-                scaleX = arrive.value; scaleY = arrive.value
-                translationY = -kotlin.math.abs(sin(phase * 2f)) * size.toPx() * 0.10f
-                rotationZ = if (reduced) 0f else sin(phase) * 8f
+                val s = arrive.value * gone.value
+                // A squash on the way up and a stretch on landing read as weight.
+                scaleX = s * (1f + hop.value * 0.06f)
+                scaleY = s * (1f - hop.value * 0.06f)
+                translationY = -kotlin.math.abs(sin(phase * 2f)) * size.toPx() * 0.10f * busy +
+                    nod.value * size.toPx() * 0.08f -
+                    hop.value * size.toPx() * 0.55f
+                translationX = lean * size.toPx() * 0.08f
+                rotationZ = (if (reduced) 0f else sin(phase) * 8f * busy) + lean * 10f
             },
         contentAlignment = Alignment.Center,
     ) {
-        DotMascot(face = face, accent = accent, size = size, mood = MascotMood.WORKING)
+        DotMascot(face = face, accent = accent, size = size, mood = if (working) MascotMood.WORKING else MascotMood.IDLE)
     }
 }
 

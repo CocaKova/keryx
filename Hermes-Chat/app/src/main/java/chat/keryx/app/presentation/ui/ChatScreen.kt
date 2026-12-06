@@ -864,6 +864,35 @@ fun ChatScreen(
                 )
             }
         }
+        // The agent's slot under the newest message (3.2, docs/FEEL.md "Chat: the agent working").
+        // With the Mascot style, the chat's agent leans in while you write, works while it thinks,
+        // and hops off when the turn shows its first sign of life.
+        val mascotStyle = workingFace != null &&
+            chat.keryx.app.presentation.ui.components.thinkingStyleOf(animationStyle) == "Mascot"
+        val streamShown = liveStream?.let { st ->
+            st.roomId == currentRoom?.id && (st.text.isNotBlank() || st.reasoning.isNotBlank() ||
+                st.status == chat.keryx.app.presentation.LiveStreamStatus.INTERRUPTED)
+        } == true
+        val waitingShown = awaitingReply && liveTheater == null && !liveTurnSigns && !streamShown
+        val drafting by remember { derivedStateOf { composerField.text.isNotBlank() } }
+        var hopRoom by remember { mutableStateOf<String?>(null) }
+        val lastWaiting = remember { object { var room: String? = null; var on = false } }
+        LaunchedEffect(waitingShown, currentRoom?.id) {
+            val room = currentRoom?.id
+            val was = lastWaiting.on && lastWaiting.room == room
+            lastWaiting.room = room; lastWaiting.on = waitingShown
+            if (was && !waitingShown && mascotStyle) {
+                hopRoom = room
+                try { kotlinx.coroutines.delay(chat.keryx.app.presentation.ui.components.MASCOT_HOP_MS) }
+                finally { if (hopRoom == room) hopRoom = null }
+            } else {
+                hopRoom = null
+            }
+        }
+        val hopping = hopRoom != null && hopRoom == currentRoom?.id && !waitingShown
+        val listening = mascotStyle && drafting && !awaitingReply && !streamShown &&
+            typingHumans.isEmpty() && currentRoom != null
+        val heardDraft: () -> Int = remember(composerField) { { composerField.text.length } }
         androidx.compose.runtime.CompositionLocalProvider(
             chat.keryx.app.presentation.ui.components.LocalTurnRates provides turnRates,
             chat.keryx.app.presentation.ui.components.LocalSandPour provides sandPour,
@@ -920,6 +949,14 @@ fun ChatScreen(
                     }
                 }
             }
+            // The mascot hopping off: below everything, in the slot it worked in, until it lands.
+            if (hopping) {
+                item(key = "waiting") {
+                    Box(modifier = Modifier.animateItem()) {
+                        WaitingIndicator(animationStyle, pose = chat.keryx.app.presentation.ui.components.MascotPose.HOP)
+                    }
+                }
+            }
             val stream = liveStream
             val streamVisible = stream != null && stream.roomId == currentRoom?.id &&
                 (stream.text.isNotBlank() || stream.reasoning.isNotBlank() ||
@@ -941,6 +978,17 @@ fun ChatScreen(
                 // door, whose live overlay and tool rows render inside the transcript itself —
                 // without it the quips ran the whole turn there (3.1 §C3, device-caught).
                 item(key = "waiting") { Box(modifier = Modifier.animateItem()) { WaitingIndicator(animationStyle) } }
+            } else if (listening && !hopping) {
+                // Same key as the working slot: sending turns this mascot to work in place.
+                item(key = "waiting") {
+                    Box(modifier = Modifier.animateItem()) {
+                        WaitingIndicator(
+                            animationStyle,
+                            pose = chat.keryx.app.presentation.ui.components.MascotPose.LISTENING,
+                            heard = heardDraft,
+                        )
+                    }
+                }
             } else if (typingHumans.isNotEmpty()) {
                 // Humans typing get a plain low-contrast line in the same slot — never the
                 // agent's working cloud.

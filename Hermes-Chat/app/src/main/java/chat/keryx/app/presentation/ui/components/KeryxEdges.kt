@@ -3,6 +3,7 @@ package chat.keryx.app.presentation.ui.components
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
@@ -107,26 +108,55 @@ fun KeryxMoreMenu(
         IconButton(onClick = { haptics.press(); open = true }) {
             Icon(KeryxGlyphs.Kebab, contentDescription = contentDescription, tint = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        DropdownMenu(
-            expanded = open,
-            onDismissRequest = { open = false },
-            modifier = Modifier.widthIn(min = 200.dp),
-            shape = RoundedCornerShape(KeryxRadius.card),
-            containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.97f),
-            shadowElevation = 16.dp,
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f)),
-        ) {
+        KeryxMenu(expanded = open, onDismiss = { open = false }) {
             items.forEach { item ->
-                val tint = if (item.destructive) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface
-                DropdownMenuItem(
-                    text = { Text(item.label, fontSize = KeryxType.bodyLarge, color = tint) },
-                    leadingIcon = { Icon(item.icon, contentDescription = null, tint = tint.copy(alpha = 0.8f), modifier = Modifier.size(20.dp)) },
-                    onClick = { open = false; item.onClick() },
-                    modifier = Modifier.heightIn(min = KeryxSpacing.rowMin),
-                )
+                KeryxMenuRow(item.icon, item.label, item.destructive) { open = false; item.onClick() }
             }
         }
     }
+}
+
+/**
+ * A menu in Keryx's voice: the same glass, corners and row height as the ⋯, for menus that open
+ * from something else (a row's long-press, a filter). Anchor it by putting it in a Box with the
+ * thing it opens from.
+ */
+@Composable
+fun KeryxMenu(
+    expanded: Boolean,
+    onDismiss: () -> Unit,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    DropdownMenu(
+        expanded = expanded,
+        onDismissRequest = onDismiss,
+        modifier = Modifier.widthIn(min = 200.dp),
+        shape = RoundedCornerShape(KeryxRadius.card),
+        containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.97f),
+        shadowElevation = 16.dp,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f)),
+        content = content,
+    )
+}
+
+/** One row of a [KeryxMenu]. A null [icon] keeps the label on the same line as its siblings'. */
+@Composable
+fun KeryxMenuRow(
+    icon: ImageVector?,
+    label: String,
+    destructive: Boolean = false,
+    onClick: () -> Unit,
+) {
+    val tint = if (destructive) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface
+    DropdownMenuItem(
+        text = { Text(label, fontSize = KeryxType.bodyLarge, color = tint, maxLines = 1) },
+        leadingIcon = {
+            if (icon != null) Icon(icon, contentDescription = null, tint = tint.copy(alpha = 0.8f), modifier = Modifier.size(20.dp))
+            else Spacer(Modifier.size(20.dp))
+        },
+        onClick = onClick,
+        modifier = Modifier.heightIn(min = KeryxSpacing.rowMin),
+    )
 }
 
 /**

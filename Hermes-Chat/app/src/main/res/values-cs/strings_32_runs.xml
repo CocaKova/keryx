@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Runs place, 3.2 layout pass: the header ⋯, a job row's long-press label, the Active tab's group labels. -->
+    <string name="runs32_more">Další možnosti běhů</string>
+    <string name="runs32_actions_for">Akce pro %1$s</string>
+    <string name="runs32_group_running">Běží</string>
+    <string name="runs32_group_upcoming">Na řadě</string>
+</resources>

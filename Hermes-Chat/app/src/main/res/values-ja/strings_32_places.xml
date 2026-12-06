@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="places32_projects_more">プロジェクトのその他のオプション</string>
+    <string name="places32_archive_more">アーカイブのその他のオプション</string>
+    <string name="places32_message_actions">メッセージの操作</string>
+</resources>

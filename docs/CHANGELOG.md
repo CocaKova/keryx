@@ -5,6 +5,30 @@ each entry's facts cross-checked against the shipped source. Some versions never
 marked, and their numbers come from the version header in their own plan doc plus the commit that names
 them.
 
+## 3.2.0-beta.4 · versionCode 172 (pre-release)
+
+The layout pass, finished: the remaining places get the same edges, and the agent keeps you company.
+
+- **The agent, listening.** With the Mascot style, the chat's own agent sits under the newest
+  message while you write, leaning in and nodding as you type. Send, and the same mascot gets to
+  work in place; when the turn shows its first sign of life it hops and is gone. Reduce motion
+  keeps it there and still, with no lean, nods or hop.
+- **Runs.** Active, Paused and Failing are one segmented control in a bar along the bottom edge,
+  with counts, beside a round + for a new job. Jobs sit in inset groups (needs attention,
+  running, up next); each row is a face in the job's colour, the name, one line saying how it
+  went and what's next, and the pause switch. Long-press a job for run now, fix with agent,
+  pause, edit, pin, open newest run, details or delete. Search opens from a glyph; "mark read"
+  is under ⋯.
+- **Projects.** Calm rows in one group with "New project" in a bar on the bottom edge (inside a
+  project, "New chat here"). Archive, hide and delete are a long-press away; show hidden is
+  under ⋯. A project's sessions are grouped by lane.
+- **Archive.** Search, Saved and Media are a segmented control on the bottom edge. Messages are
+  grouped by day; jump to date is under ⋯; remove from Saved is a long-press.
+- **Shipyard.** Repos are one group of rows. In a repo, Commit (or Push) is the bar's one
+  button, Stage all and Refresh are under ⋯, and files are a group with a long-press menu.
+- **Under the hood.** KeryxMenu and KeryxMenuRow are the one menu for long-presses and filters.
+  The feel ratchet fell to 560 off-grid gaps and 120 ad-hoc radii.
+
 ## 3.2.0-beta.3 · versionCode 171 (pre-release)
 
 The layout pass: every main screen reorganised around one idea, chrome lives on the edges.

@@ -3,7 +3,7 @@ package chat.keryx.app.presentation.ui.components
 import chat.keryx.app.R
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import android.content.Context
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -12,13 +12,14 @@ import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -31,13 +32,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -47,6 +44,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.produceState
@@ -56,11 +54,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.compositeOver
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
@@ -76,11 +77,9 @@ import chat.keryx.app.presentation.ChatViewModel
 import chat.keryx.core.model.CronHumanize
 import chat.keryx.core.model.CronJobCard
 import chat.keryx.core.model.CronRun
-import chat.keryx.core.model.CronFilter
 import chat.keryx.core.model.CronHealth
 import chat.keryx.core.model.CronJobFacts
 import chat.keryx.core.model.CronRow
-import chat.keryx.core.model.CronSection
 import chat.keryx.core.model.CronTick
 import chat.keryx.core.model.CronTriage
 import chat.keryx.core.model.CronTab
@@ -93,31 +92,22 @@ import kotlinx.coroutines.isActive
 /**
  * RUNS — everything the agent does on a schedule, as a place of its own (was the hub's 4th
  * tab; three taps deep it went unread — feedback: "the crons are hard to get to and digest").
+ * On the direct door a run opens as a real room (the full renderer), on the Matrix door in the
+ * transcript reader.
  *
- * The layout is Talaria's CronSpace, the second harvest from that donor: a shelf of the runs
- * you KEPT first (pinned on the gateway — the report worth coming back to has an address), then
- * an arrivals rail — what landed since you last looked, each report wearing its own headline
- * so it can be READ here rather than merely counted — then the jobs. You don't converse with
- * the Daily Brief; on the direct door a run opens as a real room (the full renderer), on the
- * Matrix door in the transcript reader. Jobs (hub) still manages the schedules; this reads
- * their work.
+ * 11-16: three tabs split on the switch — Active, Paused, Failing — each job one row with its
+ * pause switch on it; a row opens in place to its outcome strip, failure, newest headline and
+ * runs.
  *
- * 2.14 — the page for A LOT of jobs (the owner's gateway: 24, seven of them failing). One card per
- * job, newest first, sank the failures (a failed script dispatch writes no session, so those
- * jobs read as "no runs yet" and sorted last) and made every job cost a card's height. Now:
- *  - a control strip that stays put above the list — search (name, newest headline, schedule
- *    in words), filter chips with counts (only the ones that would match), Cards ↔ List;
- *  - the jobs triaged into Needs attention → Recent (24 h) → Quiet (folded, a count), by
- *    STATE rather than cadence — the failures span three cadences, and they belong together
- *    ([CronTriage]'s header has the numbers);
- *  - List mode: one ~52dp row per job — status dot, name, last/next run, the last eight
- *    outcomes as ticks — that opens in place to the same run list the card has;
- *  - the arrivals rail folds to one summary line past [CronTriage.RAIL_FOLD_AT] unread.
- * The shelf, the rail, the cards and every menu are unchanged underneath.
+ * 3.2 (docs/FEEL.md "Ordered"): the page is laid out like the rest of the app. The tabs and
+ * the one primary action (a new job) live in a bar along the bottom edge, in the thumb's seat;
+ * the header holds only the magnifier and the ⋯. Jobs sit in inset groups (Active: needs
+ * attention, running, up next) and each row is face, name, one line of when, and one trailing
+ * thing: the pause switch. Everything else a job can do is one long-press away.
  *
- * Every run row here answers a long press with the same small menu: keep it / release it, and
- * read it when it's new. The pin is the gateway's own keep flag (Desktop parity), so a report
- * pinned on the phone is pinned everywhere and exempt from the auto-archive sweep.
+ * Every run row answers a long press with the same small menu: keep it / release it, and read
+ * it when it's new. The pin is the gateway's own keep flag (Desktop parity), so a report pinned
+ * on the phone is pinned everywhere and exempt from the auto-archive sweep.
  */
 @Composable
 fun RunsSpace(
@@ -175,10 +165,8 @@ fun RunsSpace(
     )
 
     // --- The viewer's controls ---------------------------------------------------------------
-    // 11-16 revamp: three tabs split on the switch — Active, Paused, Failing — instead of the
-    // old Needs attention / Recent / Quiet shelves, which sorted by WHEN a job last ran and hid
-    // every paused job in a folded "Quiet" beside healthy weekly ones. The tab and the search are
-    // the visit's: coming back to a page you don't remember narrowing is how a broken job hides.
+    // The tab and the search are the visit's: coming back to a page you don't remember
+    // narrowing is how a broken job hides.
     var tabName by rememberSaveable("runs-tab") { mutableStateOf(CronTab.ACTIVE.name) }
     val tab = CronTab.entries.firstOrNull { it.name == tabName } ?: CronTab.ACTIVE
     var searchOpen by rememberSaveable("runs-search-open") { mutableStateOf(false) }
@@ -230,6 +218,12 @@ fun RunsSpace(
     }
 
     val counts = remember(rows) { CronTriage.tabCounts(rows) }
+    val haptics = LocalKeryxHaptics.current
+    val hasJobs = board != null && board.cards.isNotEmpty()
+    // Only where there is something to clear: a "mark all read" on a quiet screen is a button
+    // that does nothing, which teaches people not to press buttons.
+    val unread = board?.unread
+    val markAllLabel = if (unread != null && unread.any) stringResource(R.string.work_runs_mark_n_read, unread.total) else null
 
     KeryxSpace(
         title = stringResource(R.string.work_runs),
@@ -237,27 +231,44 @@ fun RunsSpace(
         onClose = onClose,
         standalone = false,
         actions = {
-            IconButton(onClick = {
-                searchOpen = !searchOpen
-                if (!searchOpen) query = ""
-            }) {
-                Icon(
-                    if (searchOpen) KeryxGlyphs.Close else KeryxGlyphs.Search,
-                    contentDescription = stringResource(if (searchOpen) R.string.work_clear_search else R.string.chat_archive_tab_search),
-                )
-            }
-            IconButton(onClick = { openEditor(null) }) {
-                Icon(KeryxGlyphs.Plus, contentDescription = stringResource(R.string.work_job_new), tint = MaterialTheme.colorScheme.primary)
-            }
-            // Only where there is something to clear: a permanent "mark all read" on a quiet
-            // screen is a button that does nothing, which teaches people not to press buttons.
-            val unread = board?.unread
-            if (unread != null && unread.any) {
-                TextButton(onClick = { viewModel.hub.cronMarkAllSeen() }) {
-                    Text(stringResource(R.string.work_runs_mark_n_read, unread.total), fontSize = KeryxType.caption)
+            // 3.2: the header holds the magnifier and the ⋯, nothing else. The new-job "+" moved
+            // to the bar along the bottom edge; "mark all read" waits in the ⋯.
+            if (hasJobs) {
+                IconButton(onClick = {
+                    searchOpen = !searchOpen
+                    if (!searchOpen) query = ""
+                }) {
+                    Icon(
+                        KeryxGlyphs.Search,
+                        contentDescription = stringResource(if (searchOpen) R.string.work_clear_search else R.string.chat_archive_tab_search),
+                        tint = if (searchOpen) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                 }
             }
+            KeryxMoreMenu(
+                contentDescription = stringResource(R.string.runs32_more),
+                items = buildList {
+                    if (markAllLabel != null) add(KeryxMenuItem(KeryxGlyphs.Check, markAllLabel) { viewModel.hub.cronMarkAllSeen() })
+                },
+            )
         },
+        // The bottom edge: Active · Paused · Failing beside the one primary action, in the
+        // thumb's seat. The empty state carries its own "schedule a job" button, so no bar
+        // there: two buttons for one thing would be two primary actions.
+        bottomBar = if (hasJobs) {
+            {
+                KeryxEdgeBar {
+                    RunsTabs(
+                        tab = tab,
+                        counts = counts,
+                        onTab = { haptics.press(); tabName = it.name },
+                        modifier = Modifier.weight(1f),
+                    )
+                    KeryxEdgeGap(KeryxSpacing.m)
+                    NewJobButton(onClick = { openEditor(null) })
+                }
+            }
+        } else null,
     ) {
         PanelErrorLine(panel.error)
         when {
@@ -270,13 +281,18 @@ fun RunsSpace(
                 onAction = { openEditor(null) },
             )
             else -> {
-                RunsTabs(tab = tab, counts = counts, onTab = { tabName = it.name })
                 if (searchOpen) RunsSearchField(query = query, onQuery = { query = it })
                 val visible = CronTriage.tabRows(rows, tab, query, headlines)
+                val groups = jobGroups(visible, tab)
                 val unreadIds = board.unread.ids
                 LazyColumn(
-                    modifier = Modifier.weight(1f),
-                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
+                    // The list fades as it reaches the edge bar, so rows slide under the edge
+                    // instead of being sliced by it; the bottom padding lets the last row clear it.
+                    modifier = Modifier.weight(1f).keryxEdgeFade(top = KeryxSpacing.s, bottom = KeryxSpacing.l),
+                    contentPadding = PaddingValues(
+                        start = KeryxSpacing.gutter, end = KeryxSpacing.gutter,
+                        bottom = KeryxSpacing.xl,
+                    ),
                 ) {
                     if (visible.isEmpty()) {
                         item(key = "runs-none") {
@@ -285,22 +301,30 @@ fun RunsSpace(
                                 else stringResource(R.string.work_runs_no_filtered, tabLabel(tab)),
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 fontSize = KeryxType.body,
-                                modifier = Modifier.padding(horizontal = 4.dp, vertical = 16.dp),
+                                modifier = Modifier.padding(horizontal = KeryxSpacing.l, vertical = KeryxSpacing.xl),
                             )
                         }
                     }
-                    // One grouped card: the rows sit flush, the ends round.
-                    itemsIndexed(visible, key = { _, it -> "job-${it.name}" }) { i, row ->
-                        CompactRunRow(
-                            row = row,
-                            job = board.jobsByName[row.name],
-                            unreadIds = unreadIds,
-                            nowMs = nowMs,
-                            viewModel = viewModel,
-                            verbs = verbs,
-                            first = i == 0,
-                            last = i == visible.lastIndex,
-                        )
+                    // One inset group per kind of job, under its label (only when there is
+                    // another group to tell it apart from).
+                    groups.forEach { (group, groupRows) ->
+                        item(key = "group-${group.name}") {
+                            KeryxHubGroup(label = if (groups.size > 1) groupLabel(group) else null) {
+                                groupRows.forEachIndexed { i, row ->
+                                    key(row.name) {
+                                        if (i > 0) JobDivider()
+                                        JobRow(
+                                            row = row,
+                                            job = board.jobsByName[row.name],
+                                            unreadIds = unreadIds,
+                                            nowMs = nowMs,
+                                            viewModel = viewModel,
+                                            verbs = verbs,
+                                        )
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
             }
@@ -320,89 +344,115 @@ private fun tabLabel(t: CronTab): String = stringResource(
     },
 )
 
+/** The inset groups a tab's rows fall into. Paused and Failing are one kind each. */
+private enum class JobGroup { ATTENTION, RUNNING, UPCOMING, ALL }
+
+/** Active splits by what the job needs from you; the order [CronTriage.tabRows] gave is kept. */
+private fun jobGroups(rows: List<CronRow>, tab: CronTab): List<Pair<JobGroup, List<CronRow>>> {
+    if (rows.isEmpty()) return emptyList()
+    if (tab != CronTab.ACTIVE) return listOf(JobGroup.ALL to rows)
+    return rows
+        .groupBy {
+            when (it.health) {
+                CronHealth.FAILED -> JobGroup.ATTENTION
+                CronHealth.RUNNING -> JobGroup.RUNNING
+                else -> JobGroup.UPCOMING
+            }
+        }
+        .toList()
+        .sortedBy { it.first.ordinal }
+}
+
+@Composable
+private fun groupLabel(g: JobGroup): String = stringResource(
+    when (g) {
+        JobGroup.ATTENTION -> R.string.work_runs_section_attention
+        JobGroup.RUNNING -> R.string.runs32_group_running
+        JobGroup.UPCOMING -> R.string.runs32_group_upcoming
+        JobGroup.ALL -> R.string.work_runs_filter_all
+    },
+)
+
 /**
- * Active · Paused · Failing — a segmented bar with a count on each. Failing's count turns red
- * when it's above zero, so a broken job is visible from whichever tab you're on.
+ * Active · Paused · Failing — one segmented control in the bottom bar, a count on each.
+ * Failing's count turns red when it's above zero, so a broken job is visible from whichever
+ * tab you're on.
  */
 @Composable
-private fun RunsTabs(tab: CronTab, counts: Map<CronTab, Int>, onTab: (CronTab) -> Unit) {
-    val lit = MaterialTheme.colorScheme.primary
+private fun RunsTabs(
+    tab: CronTab,
+    counts: Map<CronTab, Int>,
+    onTab: (CronTab) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val onSurface = MaterialTheme.colorScheme.onSurface
     val quiet = MaterialTheme.colorScheme.onSurfaceVariant
+    val lit = MaterialTheme.colorScheme.primary
     Row(
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(start = 16.dp, end = 16.dp, top = 8.dp)
-            .clip(RoundedCornerShape(KeryxRadius.sheet))
-            .background(groupGround())
-            .padding(4.dp),
+        // The track's inset and the segment's corner add up to the track's corner, so the lit
+        // segment nests inside it the way a segmented control's thumb does.
+        horizontalArrangement = Arrangement.spacedBy(KeryxSpacing.xs),
+        modifier = modifier
+            .height(40.dp)
+            .clip(RoundedCornerShape(KeryxRadius.field))
+            .background(onSurface.copy(alpha = 0.06f))
+            .selectableGroup()
+            .padding(KeryxSpacing.xs),
     ) {
         CronTab.entries.forEach { t ->
             val on = t == tab
             val n = counts[t] ?: 0
             val alarm = t == CronTab.FAILING && n > 0
+            val fill by animateColorAsState(if (on) lit.copy(alpha = 0.18f) else Color.Transparent, label = "runs-tab")
             Row(
                 horizontalArrangement = Arrangement.Center,
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier
                     .weight(1f)
-                    .heightIn(min = 44.dp)
-                    .clip(RoundedCornerShape(KeryxRadius.field))
-                    .background(if (on) MaterialTheme.colorScheme.surfaceVariant else Color.Transparent)
-                    .keryxPressable(onClick = { onTab(t) })
-                    .padding(horizontal = 6.dp),
+                    .fillMaxHeight()
+                    .clip(RoundedCornerShape(KeryxRadius.chip))
+                    .background(fill)
+                    .selectable(selected = on, role = Role.Tab, onClick = { onTab(t) })
+                    .padding(horizontal = KeryxSpacing.xs),
             ) {
                 Text(
                     tabLabel(t),
-                    fontSize = KeryxType.body, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                    fontSize = KeryxType.caption, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                    // The lit tab is set heavier too, so the choice doesn't rest on the tint alone.
                     fontWeight = if (on) FontWeight.SemiBold else FontWeight.Medium,
-                    color = if (on) MaterialTheme.colorScheme.onSurface else quiet,
+                    color = if (on) onSurface else quiet,
                     modifier = Modifier.weight(1f, fill = false),
                 )
-                Spacer(Modifier.width(6.dp))
+                Spacer(Modifier.width(KeryxSpacing.xs))
                 Text(
-                    n.toString(),
-                    fontSize = KeryxType.micro, fontWeight = FontWeight.SemiBold, fontFamily = FontFamily.Monospace,
-                    maxLines = 1,
-                    color = when {
-                        alarm -> Color.White
-                        on -> keryxAccentInk()
-                        else -> quiet
-                    },
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(KeryxRadius.chip))
-                        .background(
-                            when {
-                                alarm -> KeryxStatus.bad
-                                on -> lit.copy(alpha = 0.16f)
-                                else -> Color.Transparent
-                            },
-                        )
-                        .padding(horizontal = 6.dp, vertical = 1.dp),
+                    "$n",
+                    fontSize = KeryxType.micro, maxLines = 1,
+                    fontWeight = if (alarm) FontWeight.SemiBold else FontWeight.Normal,
+                    color = if (alarm) KeryxStatus.bad else quiet,
                 )
             }
         }
     }
 }
 
-/** The view prefs file and its one knob. Values are words, so a future third density reads. */
-private const val RUNS_VIEW_PREFS = "keryx_runs_view"
-private const val KEY_DENSITY = "density"
-private const val DENSITY_CARDS = "cards"
-private const val DENSITY_LIST = "list"
-
-/** With no saved choice, more jobs than this opens in List mode. */
-private const val COMPACT_AUTO_AT = 12
-
-/** The gap under a card or a shelf; a grouped section's rows have none between them. */
-private val ITEM_GAP = 10.dp
-
-/** The makeover's card ground — [KeryxHubGroup]'s fill — so Runs reads as the same app. */
+/** The one primary action: the sunset thread (the app's two accents) on a round "+". */
 @Composable
-private fun groupGround(): Color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f)
-
-@Composable
-private fun groupEdge(): Color = MaterialTheme.colorScheme.outline.copy(alpha = 0.18f)
+private fun NewJobButton(onClick: () -> Unit) {
+    val accent = MaterialTheme.colorScheme.primary
+    val accent2 = MaterialTheme.colorScheme.tertiary
+    val source = remember { MutableInteractionSource() }
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier = Modifier
+            .size(40.dp)
+            .keryxPressScale(source)
+            .clip(CircleShape)
+            .background(Brush.linearGradient(listOf(accent, accent2)))
+            .clickable(interactionSource = source, indication = androidx.compose.material3.ripple(), onClick = onClick),
+    ) {
+        Icon(KeryxGlyphs.Plus, contentDescription = stringResource(R.string.work_job_new), tint = contrastColorFor(accent))
+    }
+}
 
 /** The app's job rows → :core's facts. By name, like every other pairing on this page. */
 private fun factsOf(jobs: Map<String, HubJob>): Map<String, CronJobFacts> =
@@ -420,7 +470,7 @@ private fun factsOf(jobs: Map<String, HubJob>): Map<String, CronJobFacts> =
         )
     }
 
-/** What a run row can do — one bundle so every row (shelf, rail, card) offers the same verbs. */
+/** What a run row can do — one bundle so every row offers the same verbs. */
 private class RunVerbs(
     val open: (CronRun) -> Unit,
     val setPinned: (CronRun, Boolean) -> Unit,
@@ -430,292 +480,6 @@ private class RunVerbs(
     /** Hand a failing job to the agent: a fresh chat, the brief in the composer. */
     val askFix: (CronJobCard, HubJob) -> Unit,
 )
-
-/** How many arrivals the rail reads out loud before it stops counting. Past a dozen unread
- *  reports the honest summary is "and N more", not a scroll. */
-private const val NEW_RAIL_MAX = 12
-
-/** The shelf shows this many kept runs before folding the rest behind "show all" — a shelf
- *  that grows without bound stops being a shelf and becomes the list it sits above. */
-private const val PINNED_SHOWN = 5
-
-/**
- * The kept shelf — pinned runs newest-first across every job, each with its report's own
- * headline and lead. Calmer than the arrivals rail on purpose: news is tinted with the accent
- * and asks to be read; the shelf is ink on paper, because what's on it has been read already
- * and is here to be found again. Rows wear their job's identity bar and a filled pin. Tap
- * opens; long-press releases the pin.
- */
-@Composable
-private fun PinnedShelf(
-    board: chat.keryx.app.presentation.HubDelegate.CronBoard,
-    viewModel: ChatViewModel,
-    verbs: RunVerbs,
-) {
-    val onSurface = MaterialTheme.colorScheme.onSurface
-    val quiet = MaterialTheme.colorScheme.onSurfaceVariant
-    val jobOf = remember(board.cards) { jobIndex(board.cards) }
-    var showAll by rememberSaveable("runs-pinned-all") { mutableStateOf(false) }
-    var folded by rememberSaveable("runs-pinned-folded") { mutableStateOf(false) }
-    val shown = if (showAll || folded) board.pinned else board.pinned.take(PINNED_SHOWN)
-    val foldSource = remember { MutableInteractionSource() }
-    Column(
-        Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(KeryxRadius.sheet))
-            .background(groupGround())
-            .border(0.5.dp, groupEdge(), RoundedCornerShape(KeryxRadius.sheet))
-            .animateContentSize()
-            .padding(horizontal = 12.dp, vertical = 12.dp),
-    ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier
-                .fillMaxWidth()
-                .keryxPressScale(foldSource, scale = GROUPED_PRESS_SCALE)
-                .clip(RoundedCornerShape(KeryxRadius.chip))
-                .clickable(interactionSource = foldSource, indication = androidx.compose.material3.ripple()) { folded = !folded }
-                .padding(vertical = 2.dp),
-        ) {
-            Icon(
-                KeryxGlyphs.PinFilled,
-                contentDescription = null,
-                tint = onSurface.copy(alpha = 0.7f),
-                modifier = Modifier.size(12.dp),
-            )
-            Spacer(Modifier.width(7.dp))
-            KeryxSectionHeader(stringResource(R.string.work_runs_pinned), count = board.pinned.size, color = onSurface.copy(alpha = 0.8f))
-            Spacer(Modifier.weight(1f))
-            Text(if (folded) "▸" else "▾", color = quiet.copy(alpha = 0.6f), fontSize = KeryxType.micro)
-        }
-        if (!folded) {
-            Spacer(Modifier.height(2.dp))
-            shown.forEach { run ->
-                val jobName = jobOf[run.id] ?: run.title.substringBefore(" · ", run.title)
-                RunHeadlineRow(
-                    run = run,
-                    jobName = jobName,
-                    // The shelf keeps things for days: a date reads better than "9d ago".
-                    whenText = keptWhen(run.timestamp),
-                    titleAlpha = 0.85f,
-                    leadLines = 2,
-                    unread = board.unread.isNew(run.id),
-                    trailing = {
-                        Icon(
-                            KeryxGlyphs.PinFilled,
-                            contentDescription = stringResource(R.string.work_runs_pinned),
-                            tint = onSurface.copy(alpha = 0.45f),
-                            modifier = Modifier.size(11.dp),
-                        )
-                    },
-                    viewModel = viewModel,
-                    verbs = verbs,
-                )
-            }
-            if (board.pinned.size > PINNED_SHOWN) {
-                TextButton(
-                    onClick = { showAll = !showAll },
-                    modifier = Modifier.padding(top = 2.dp),
-                ) {
-                    Text(
-                        if (showAll) stringResource(R.string.work_runs_show_fewer) else stringResource(R.string.work_runs_show_all, board.pinned.size),
-                        fontSize = KeryxType.micro, color = quiet,
-                    )
-                }
-            }
-        }
-    }
-}
-
-/**
- * The arrivals rail — unread runs newest-first across every job, each with its report's own
- * headline. Deliberately not a badge-and-nothing-else: a number says there is homework, a
- * headline says whether it's homework you care about. Rows carry their job's identity tint,
- * so the rail and the cards below name the same things the same way.
- */
-@Composable
-private fun NewArrivals(
-    board: chat.keryx.app.presentation.HubDelegate.CronBoard,
-    viewModel: ChatViewModel,
-    verbs: RunVerbs,
-) {
-    val accent = MaterialTheme.colorScheme.primary
-    val quiet = MaterialTheme.colorScheme.onSurfaceVariant
-    // The run's job name gives the row its tint and its address.
-    val jobOf = remember(board.cards) { jobIndex(board.cards) }
-    val prevOf = remember(board.cards) { previousIndex(board.cards) }
-    Column(
-        Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(KeryxRadius.sheet))
-            .background(accent.copy(alpha = 0.05f).compositeOver(groupGround()))
-            .border(0.5.dp, accent.copy(alpha = 0.30f), RoundedCornerShape(KeryxRadius.sheet))
-            .padding(horizontal = 12.dp, vertical = 12.dp),
-    ) {
-        KeryxSectionHeader(stringResource(R.string.work_runs_new_since), count = board.unread.total, color = accent)
-        Spacer(Modifier.height(2.dp))
-        board.unread.runs.take(NEW_RAIL_MAX).forEach { run ->
-            val jobName = jobOf[run.id] ?: run.title.substringBefore(" · ", run.title)
-            RunHeadlineRow(
-                run = run,
-                jobName = jobName,
-                whenText = relativeWhen(run.timestamp),
-                titleAlpha = 0.75f,
-                leadLines = 0,
-                unread = true,
-                previous = prevOf[run.id],
-                trailing = if (run.pinned) ({
-                    Icon(
-                        KeryxGlyphs.PinFilled,
-                        contentDescription = stringResource(R.string.work_runs_pinned),
-                        tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f),
-                        modifier = Modifier.size(11.dp),
-                    )
-                }) else null,
-                viewModel = viewModel,
-                verbs = verbs,
-            )
-        }
-        if (board.unread.total > NEW_RAIL_MAX) {
-            Text(
-                stringResource(R.string.work_runs_more_below, board.unread.total - NEW_RAIL_MAX),
-                color = quiet.copy(alpha = 0.7f),
-                fontSize = KeryxType.micro, fontFamily = FontFamily.Monospace,
-                modifier = Modifier.padding(top = 8.dp, start = 12.dp),
-            )
-        }
-    }
-}
-
-/** run id → job name, so a rail or shelf row can wear its job's tint and address. */
-private fun jobIndex(cards: List<CronJobCard>): Map<String, String> =
-    cards.flatMap { c -> c.runs.map { it.id to c.name } }.toMap()
-
-/** run id → the run before it in the same job (newest-first lists), for a row's delta badge. */
-private fun previousIndex(cards: List<CronJobCard>): Map<String, CronRun> =
-    cards.flatMap { c -> c.runs.zipWithNext().map { (run, prev) -> run.id to prev } }.toMap()
-
-/**
- * One headline row — the shelf's and the rail's shared shape: identity bar, job name, when,
- * then the report's own title (and lead, where the row has room for it). Tap opens; a long
- * press opens the run menu. The pin state the menu shows is the run's own flag, so the shelf
- * and the rail can never disagree about a run they both list.
- */
-@Composable
-private fun RunHeadlineRow(
-    run: CronRun,
-    jobName: String,
-    whenText: String,
-    titleAlpha: Float,
-    leadLines: Int,
-    unread: Boolean,
-    trailing: (@Composable () -> Unit)?,
-    viewModel: ChatViewModel,
-    verbs: RunVerbs,
-    /** The run before this one in its job, when the row should say what changed since it. */
-    previous: CronRun? = null,
-) {
-    val onSurface = MaterialTheme.colorScheme.onSurface
-    val quiet = MaterialTheme.colorScheme.onSurfaceVariant
-    val accent = MaterialTheme.colorScheme.primary
-    val haptics = LocalKeryxHaptics.current
-    val tint = RUN_TINTS[CronHumanize.tintIndex(jobName, RUN_TINTS.size)]
-    var menuOpen by remember { mutableStateOf(false) }
-    // Headline per row, once per run id — the delegate caches, so a settled row costs
-    // nothing on re-composition or poll. (read, digest): read says the answer is in.
-    val headline by produceState<Pair<Boolean, chat.keryx.core.model.CronDigest?>>(false to null, run.id) {
-        value = true to viewModel.hub.cronDigest(run.id)
-    }
-    val digest = headline.second
-    // "+3" beside the clock: the arrival's news in one glyph, before its headline is read.
-    val delta by produceState<chat.keryx.core.model.CronDelta?>(null, run.id, previous?.id) {
-        value = previous?.let { viewModel.hub.cronDelta(run.id, it.id) }
-    }
-    val source = remember { MutableInteractionSource() }
-    Box {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(top = 8.dp)
-                .keryxPressScale(source, scale = GROUPED_PRESS_SCALE)
-                .clip(RoundedCornerShape(KeryxRadius.field))
-                .combinedClickable(
-                    interactionSource = source,
-                    indication = androidx.compose.material3.ripple(),
-                    onClick = { verbs.open(run) },
-                    onLongClick = { haptics.press(); menuOpen = true },
-                )
-                .height(IntrinsicSize.Min),
-        ) {
-            Box(Modifier.width(3.dp).fillMaxHeight().background(tint.copy(alpha = 0.8f)))
-            Column(Modifier.padding(start = 9.dp, end = 2.dp, top = 1.dp, bottom = 3.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        jobName,
-                        color = onSurface.copy(alpha = 0.9f),
-                        fontSize = KeryxType.caption, fontWeight = FontWeight.Medium,
-                        maxLines = 1, overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f, fill = false),
-                    )
-                    Spacer(Modifier.width(8.dp))
-                    delta?.badge?.let { badge ->
-                        Text(
-                            badge,
-                            // Accent text on a 12% wash of the same accent is 3.03:1 on
-                            // parchment; the ground stays the light, the label takes the ink.
-                            color = keryxAccentInk(accent),
-                            fontSize = KeryxType.micro, fontWeight = FontWeight.SemiBold,
-                            fontFamily = FontFamily.Monospace,
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(KeryxRadius.chip))
-                                .background(accent.copy(alpha = 0.12f))
-                                .padding(horizontal = 5.dp, vertical = 1.dp),
-                        )
-                        Spacer(Modifier.width(6.dp))
-                    }
-                    Text(
-                        whenText,
-                        color = quiet.copy(alpha = 0.8f),
-                        fontSize = KeryxType.micro, fontFamily = FontFamily.Monospace,
-                    )
-                    if (trailing != null) {
-                        Spacer(Modifier.width(6.dp))
-                        trailing()
-                    }
-                }
-                val d = digest
-                // Makeover: the headline's shape while it is read, not the word "reading…".
-                if (!headline.first) KeryxSkeletonLine(fraction = 0.7f, modifier = Modifier.padding(top = 4.dp, bottom = 2.dp))
-                else Text(
-                    // A report with no headline of its own keeps the run's name, dimmed.
-                    d?.title ?: run.title.substringAfter(" · ", run.title),
-                    color = onSurface.copy(alpha = if (d?.title != null) titleAlpha else 0.35f),
-                    fontSize = KeryxType.caption, lineHeight = 15.5.sp,
-                    maxLines = 2, overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.padding(top = 1.dp),
-                )
-                if (leadLines > 0) {
-                    d?.lead?.let {
-                        Text(
-                            it,
-                            color = quiet.copy(alpha = 0.85f),
-                            fontSize = KeryxType.micro, lineHeight = 14.5.sp,
-                            maxLines = leadLines, overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.padding(top = 1.dp),
-                        )
-                    }
-                }
-            }
-        }
-        RunMenu(
-            expanded = menuOpen,
-            onDismiss = { menuOpen = false },
-            run = run,
-            unread = unread,
-            verbs = verbs,
-        )
-    }
-}
 
 /**
  * The run menu — the same three verbs wherever a run is a row. "Pin" is worded as what it
@@ -729,34 +493,15 @@ private fun RunMenu(
     unread: Boolean,
     verbs: RunVerbs,
 ) {
-    DropdownMenu(expanded = expanded, onDismissRequest = onDismiss) {
-        DropdownMenuItem(
-            text = { Text(if (run.pinned) stringResource(R.string.work_runs_unpin) else stringResource(R.string.work_runs_pin_keep)) },
-            leadingIcon = {
-                Icon(
-                    if (run.pinned) KeryxGlyphs.PinFilled else KeryxGlyphs.Pin,
-                    contentDescription = null,
-                    modifier = Modifier.size(16.dp),
-                )
-            },
-            onClick = { onDismiss(); verbs.setPinned(run, !run.pinned) },
-        )
+    KeryxMenu(expanded = expanded, onDismiss = onDismiss) {
+        KeryxMenuRow(
+            if (run.pinned) KeryxGlyphs.PinFilled else KeryxGlyphs.Pin,
+            if (run.pinned) stringResource(R.string.work_runs_unpin) else stringResource(R.string.work_runs_pin_keep),
+        ) { onDismiss(); verbs.setPinned(run, !run.pinned) }
         if (unread) {
-            DropdownMenuItem(
-                text = { Text(stringResource(R.string.work_runs_mark_read)) },
-                leadingIcon = {
-                    Icon(KeryxGlyphs.Check, contentDescription = null, modifier = Modifier.size(16.dp))
-                },
-                onClick = { onDismiss(); verbs.markRead(run) },
-            )
+            KeryxMenuRow(KeryxGlyphs.Check, stringResource(R.string.work_runs_mark_read)) { onDismiss(); verbs.markRead(run) }
         }
-        DropdownMenuItem(
-            text = { Text(stringResource(R.string.work_artifact_open)) },
-            leadingIcon = {
-                Icon(KeryxGlyphs.ChevronRight, contentDescription = null, modifier = Modifier.size(16.dp))
-            },
-            onClick = { onDismiss(); verbs.open(run) },
-        )
+        KeryxMenuRow(KeryxGlyphs.ChevronRight, stringResource(R.string.work_artifact_open)) { onDismiss(); verbs.open(run) }
     }
 }
 
@@ -777,249 +522,7 @@ private val RUN_TINTS = listOf(
     Color(0xFF8FA3AD), // slate
 )
 
-@Composable
-private fun RunCard(
-    card: CronJobCard,
-    job: HubJob?,
-    unreadCount: Int,
-    isNew: (String) -> Boolean,
-    viewModel: ChatViewModel,
-    verbs: RunVerbs,
-) {
-    val onSurface = MaterialTheme.colorScheme.onSurface
-    val quiet = MaterialTheme.colorScheme.onSurfaceVariant
-    val good = KeryxStatus.good
-    val bad = KeryxStatus.bad
-    val haptics = LocalKeryxHaptics.current
-    var open by rememberSaveable("runs-${card.name}") { mutableStateOf(false) }
-    var jobMenu by remember { mutableStateOf(false) }
-    val pinnedJobs by viewModel.hub.pinnedJobs.collectAsState()
-    val jobPinned = card.name in pinnedJobs
-    val tint = RUN_TINTS[CronHumanize.tintIndex(card.name, RUN_TINTS.size)]
-
-    // The newest run's own headline — fetched once per run id (the delegate caches), so a
-    // settled card costs nothing on re-composition or poll.
-    val digest by produceState<chat.keryx.core.model.CronDigest?>(null, card.latest?.id) {
-        value = card.latest?.let { viewModel.hub.cronDigest(it.id) }
-    }
-    // The diff feed: what the newest report says that the one before it didn't. Only when
-    // there IS a run before it — a first report has nothing to be measured against.
-    val previous = card.runs.getOrNull(1)
-    val delta by produceState<chat.keryx.core.model.CronDelta?>(null, card.latest?.id, previous?.id) {
-        val latest = card.latest
-        value = if (latest != null && previous != null) viewModel.hub.cronDelta(latest.id, previous.id) else null
-    }
-
-    val source = remember { MutableInteractionSource() }
-    Box {
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .keryxPressScale(source)
-            .clip(RoundedCornerShape(KeryxRadius.sheet))
-            .background(groupGround())
-            .border(0.5.dp, groupEdge(), RoundedCornerShape(KeryxRadius.sheet))
-            // Tap opens the card; a long press is about the JOB — pin it to the top of the
-            // session list, where its newest output then waits every morning.
-            .combinedClickable(
-                interactionSource = source,
-                indication = androidx.compose.material3.ripple(),
-                onClick = { open = !open },
-                onLongClick = { haptics.press(); jobMenu = true },
-            )
-            .animateContentSize()
-            .height(IntrinsicSize.Min),
-    ) {
-        // The job's identity, readable from across the room — same bar the rail rows wear.
-        Box(Modifier.width(3.dp).fillMaxHeight().background(tint.copy(alpha = 0.7f)))
-        Column(Modifier.padding(start = 11.dp, end = 14.dp, top = 10.dp, bottom = 10.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                if (jobPinned) {
-                    // The job sits at the top of the sessions: say so where its name is.
-                    Icon(
-                        KeryxGlyphs.PinFilled,
-                        contentDescription = stringResource(R.string.work_runs_pinned_sessions),
-                        tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.size(11.dp),
-                    )
-                    Spacer(Modifier.width(5.dp))
-                }
-                Text(
-                    card.name,
-                    fontSize = KeryxType.bodyLarge, fontWeight = FontWeight.SemiBold, color = onSurface,
-                    maxLines = 1, overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1f, fill = false),
-                )
-                if (unreadCount > 0) {
-                    Spacer(Modifier.width(8.dp))
-                    Text(
-                        stringResource(R.string.work_runs_n_new, unreadCount),
-                        fontSize = KeryxType.micro, fontWeight = FontWeight.SemiBold,
-                        color = keryxAccentInk(),
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(KeryxRadius.chip))
-                            .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f))
-                            .padding(horizontal = 7.dp, vertical = 2.dp),
-                    )
-                }
-                // How many of this job's runs are kept — a quiet count, not a badge: a pin
-                // is a decision already made, and it has nothing to shout about.
-                if (card.pinnedCount > 0) {
-                    Spacer(Modifier.width(8.dp))
-                    Icon(
-                        KeryxGlyphs.PinFilled,
-                        contentDescription = pluralStringResource(R.plurals.work_runs_n_pinned, card.pinnedCount, card.pinnedCount),
-                        tint = quiet.copy(alpha = 0.7f),
-                        modifier = Modifier.size(10.dp),
-                    )
-                    Spacer(Modifier.width(2.dp))
-                    Text(
-                        "${card.pinnedCount}",
-                        fontSize = KeryxType.micro, fontFamily = FontFamily.Monospace,
-                        color = quiet.copy(alpha = 0.7f),
-                    )
-                }
-                Spacer(Modifier.weight(1f))
-                Text(if (open) "▾" else "▸", color = quiet.copy(alpha = 0.6f), fontSize = KeryxType.micro)
-            }
-
-            // The meta line: schedule in words, distance to the next run, last verdict.
-            val meta = buildList {
-                job?.let { j ->
-                    CronHumanize.schedule(j.scheduleDisplay).takeIf { it.isNotBlank() }?.let { add(it) }
-                    j.nextRunAt?.let { CronHumanize.nextIn(it, System.currentTimeMillis()) }?.let { add(it) }
-                    if (!j.enabled) add(stringResource(R.string.work_runs_paused))
-                }
-                if (!card.scheduled) add(stringResource(R.string.work_runs_unscheduled))
-                if (card.neverRun) add(stringResource(R.string.work_runs_no_runs))
-            }
-            if (meta.isNotEmpty()) {
-                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 2.dp)) {
-                    val failed = job?.lastStatus?.contains("error", ignoreCase = true) == true ||
-                        job?.lastError?.isNotBlank() == true
-                    if (job != null && !card.neverRun) {
-                        Text(
-                            if (failed) "✕" else "✓",
-                            fontSize = KeryxType.micro,
-                            color = if (failed) bad else good.copy(alpha = 0.7f),
-                        )
-                        Spacer(Modifier.width(5.dp))
-                    }
-                    Text(
-                        meta.joinToString(" · "),
-                        fontSize = KeryxType.micro, fontFamily = FontFamily.Monospace,
-                        color = quiet.copy(alpha = 0.8f),
-                        maxLines = 1, overflow = TextOverflow.Ellipsis,
-                    )
-                }
-            }
-
-            // Why it failed, in the scheduler's words — the card sits under "Needs attention"
-            // now, and a heading that says so without saying what is half an answer.
-            job?.takeIf { it.enabled }?.lastError?.takeIf { it.isNotBlank() }?.let { err ->
-                FailureLine(err, maxLines = if (open) 4 else 1)
-                FailureActions(card, job, viewModel, verbs, onDetails = { jobMenu = true })
-            }
-
-            // The newest run's own words — title and lead, never the prompt that produced it.
-            val d = digest
-            if (!card.neverRun && d?.title != null) {
-                Text(
-                    d.title!!,
-                    fontSize = KeryxType.body, color = onSurface.copy(alpha = 0.85f),
-                    maxLines = 1, overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.padding(top = 5.dp),
-                )
-                d.lead?.let {
-                    Text(
-                        it,
-                        fontSize = KeryxType.caption, color = quiet.copy(alpha = 0.85f), lineHeight = 15.sp,
-                        maxLines = if (open) 3 else 1, overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.padding(top = 1.dp),
-                    )
-                }
-            }
-
-            // Since last run — the line the forty-first report is actually read for. Quiet
-            // when nothing moved; accent-marked when something did. Open the card and the new
-            // and changed lines themselves are listed, in the report's own words.
-            delta?.let { d ->
-                val accent = MaterialTheme.colorScheme.primary
-                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 5.dp)) {
-                    Box(
-                        Modifier
-                            .size(5.dp)
-                            .clip(CircleShape)
-                            .background(if (d.same) quiet.copy(alpha = 0.35f) else accent),
-                    )
-                    Spacer(Modifier.width(6.dp))
-                    Text(
-                        stringResource(R.string.work_runs_since_last, d.summary),
-                        fontSize = KeryxType.micro, fontFamily = FontFamily.Monospace,
-                        color = if (d.same) quiet.copy(alpha = 0.7f) else onSurface.copy(alpha = 0.8f),
-                        maxLines = 1, overflow = TextOverflow.Ellipsis,
-                    )
-                }
-                if (open && !d.same) {
-                    Spacer(Modifier.height(4.dp))
-                    DeltaLines(prefix = "+", lines = d.added, color = accent, max = 6)
-                    DeltaLines(prefix = "~", lines = d.updated, color = onSurface.copy(alpha = 0.7f), max = 4)
-                    DeltaLines(prefix = "−", lines = d.removed, color = quiet.copy(alpha = 0.7f), max = 3)
-                }
-            }
-
-            if (open && card.runs.isNotEmpty()) {
-                Spacer(Modifier.height(6.dp))
-                RunList(card = card, isNew = isNew, verbs = verbs)
-            }
-        }
-    }
-    JobMenu(
-        expanded = jobMenu,
-        onDismiss = { jobMenu = false },
-        card = card,
-        jobPinned = jobPinned,
-        viewModel = viewModel,
-        verbs = verbs,
-    )
-    } // job-menu anchor
-}
-
-/**
- * One kind of change, listed: a prefix bar in the kind's colour, then the lines in the
- * report's own words. Past [max] the rest is a count — the card is a card, not the diff.
- */
-@Composable
-private fun DeltaLines(prefix: String, lines: List<String>, color: Color, max: Int) {
-    if (lines.isEmpty()) return
-    val onSurface = MaterialTheme.colorScheme.onSurface
-    lines.take(max).forEach { line ->
-        Row(modifier = Modifier.padding(start = 2.dp, top = 2.dp)) {
-            Text(
-                prefix,
-                fontSize = KeryxType.micro, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold,
-                color = color,
-                modifier = Modifier.width(12.dp),
-            )
-            Text(
-                line,
-                fontSize = KeryxType.caption, lineHeight = 15.sp,
-                color = onSurface.copy(alpha = 0.8f),
-                maxLines = 2, overflow = TextOverflow.Ellipsis,
-            )
-        }
-    }
-    if (lines.size > max) {
-        Text(
-            stringResource(R.string.work_runs_delta_more, prefix, lines.size - max),
-            fontSize = KeryxType.micro, fontFamily = FontFamily.Monospace,
-            color = color.copy(alpha = 0.7f),
-            modifier = Modifier.padding(start = 2.dp, top = 2.dp),
-        )
-    }
-}
-
-/** "4h ago" — the rail and run rows answer "how stale" faster than a clock time does. */
+/** "4h ago" — run rows answer "how stale" faster than a clock time does. */
 @Composable
 private fun relativeWhen(ts: Long, nowMs: Long = System.currentTimeMillis()): String {
     val mins = ((nowMs - ts) / 60_000L).coerceAtLeast(0).toInt()
@@ -1035,45 +538,9 @@ private fun relativeWhen(ts: Long, nowMs: Long = System.currentTimeMillis()): St
 @Composable
 private fun agoOrDash(ts: Long, nowMs: Long): String = if (ts <= 0L) "—" else relativeWhen(ts, nowMs)
 
-/** A [CronFilter]'s chip name, in the app's language. */
-@Composable
-private fun filterLabel(f: CronFilter): String = stringResource(
-    when (f) {
-        CronFilter.ALL -> R.string.work_runs_filter_all
-        CronFilter.UNREAD -> R.string.work_runs_filter_unread
-        CronFilter.FAILING -> R.string.work_runs_filter_failing
-        CronFilter.PAUSED -> R.string.work_runs_filter_paused
-        CronFilter.NEVER_RUN -> R.string.work_runs_filter_never_run
-    },
-)
-
-/** A [CronSection]'s header, in the app's language. */
-@Composable
-private fun sectionLabel(s: CronSection): String = stringResource(
-    when (s) {
-        CronSection.ATTENTION -> R.string.work_runs_section_attention
-        CronSection.RECENT -> R.string.work_runs_section_recent
-        CronSection.SCRIPTS -> R.string.work_runs_section_scripts
-        CronSection.QUIET -> R.string.work_runs_section_quiet
-    },
-)
-
-/** The shelf's clock: today's kept run still reads as "4h ago", but a run kept for weeks is
- *  "Aug 12" — a date you can cite, not a countdown you have to convert. Past a year, the year. */
-@Composable
-private fun keptWhen(ts: Long): String {
-    val ageDays = (System.currentTimeMillis() - ts) / 86_400_000L
-    if (ageDays < 1) return relativeWhen(ts)
-    val locale = java.util.Locale.getDefault()
-    val pattern = android.text.format.DateFormat.getBestDateTimePattern(locale, if (ageDays < 365) "MMMd" else "yMMMd")
-    return java.text.SimpleDateFormat(pattern, locale).format(java.util.Date(ts))
-}
-
-// --- 2.14: the page for A LOT of jobs ------------------------------------------------------------
-
 /**
- * A job's runs, newest first — the list a card opens to, and the list a List-mode row opens to.
- * One composable so the two densities can't drift: same unread dot, same pin glyph, same menu.
+ * A job's runs, newest first — the list a job row opens to. Same unread dot, same pin glyph,
+ * same menu on every run.
  */
 @Composable
 private fun RunList(
@@ -1093,28 +560,29 @@ private fun RunList(
                 modifier = Modifier
                     .fillMaxWidth()
                     .keryxPressScale(source, scale = GROUPED_PRESS_SCALE)
-                    .clip(RoundedCornerShape(8.dp))
+                    .clip(RoundedCornerShape(KeryxRadius.chip))
                     .combinedClickable(
                         interactionSource = source,
                         indication = androidx.compose.material3.ripple(),
                         onClick = { verbs.open(run) },
                         onLongClick = { haptics.press(); menuOpen = true },
                     )
-                    .padding(horizontal = 4.dp, vertical = 5.dp),
+                    .heightIn(min = KeryxSpacing.rowMin)
+                    .padding(horizontal = KeryxSpacing.xs),
             ) {
                 // The unread dot dies the moment the run is opened — the ledger, visible.
                 Box(
                     Modifier
-                        .size(5.dp)
+                        .size(6.dp)
                         .clip(CircleShape)
                         .background(
                             if (isNew(run.id)) MaterialTheme.colorScheme.primary
                             else Color.Transparent,
                         ),
                 )
-                Spacer(Modifier.width(8.dp))
+                Spacer(Modifier.width(KeryxSpacing.s))
                 Text(
-                    // The gateway titles runs "<job> · <when>"; the job half is the card.
+                    // The gateway titles runs "<job> · <when>"; the job half is the row above.
                     run.title.substringAfter(" · ", run.title),
                     fontSize = KeryxType.caption, color = onSurface.copy(alpha = 0.8f),
                     maxLines = 1, overflow = TextOverflow.Ellipsis,
@@ -1125,9 +593,9 @@ private fun RunList(
                         KeryxGlyphs.PinFilled,
                         contentDescription = stringResource(R.string.work_runs_pinned),
                         tint = onSurface.copy(alpha = 0.45f),
-                        modifier = Modifier.size(10.dp),
+                        modifier = Modifier.size(12.dp),
                     )
-                    Spacer(Modifier.width(6.dp))
+                    Spacer(Modifier.width(KeryxSpacing.s))
                 }
                 Text(
                     relativeWhen(run.timestamp),
@@ -1148,18 +616,16 @@ private fun RunList(
         Text(
             stringResource(R.string.work_runs_older, card.runs.size - 20),
             fontSize = KeryxType.micro, color = quiet.copy(alpha = 0.6f),
-            modifier = Modifier.padding(top = 2.dp),
+            modifier = Modifier.padding(top = KeryxSpacing.xs),
         )
     }
 }
 
 /**
- * The job's sheet — about the JOB, not a run (long-press any job, or "Details" on a failing one).
- * It was a two-item menu (pin, open newest) and a failing job offered nothing to DO: the red
- * line said what broke and the page stopped there (09-27 feedback: "the need attention crons I
- * can't really do anything with"). Now the whole error, and the verbs the gateway already had —
- * run it now, pause/resume, delete — plus the one that fixes what the phone can't: hand the
- * failure to the agent. Shared by both densities.
+ * The job's sheet — about the JOB, not a run ("Details" from a job's long-press or from a
+ * failing job's actions). The whole error, and the verbs the gateway already had — run it now,
+ * pause/resume, delete — plus the one that fixes what the phone can't: hand the failure to the
+ * agent. Then the job's history.
  */
 @OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
@@ -1182,7 +648,13 @@ private fun JobMenu(
     val sheetState = androidx.compose.material3.rememberModalBottomSheetState(skipPartiallyExpanded = true)
     KeryxSheet(onDismiss = onDismiss, title = card.name, sheetState = sheetState) {
         // Scrolls: with the history under the verbs (2.16) a tall error no longer fits a screen.
-        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).padding(bottom = 24.dp)) {
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = KeryxSpacing.gutter)
+                .padding(bottom = KeryxSpacing.xl),
+        ) {
             if (job != null) {
                 val paused = !job.enabled || job.state.equals("paused", ignoreCase = true)
                 Text(
@@ -1202,19 +674,19 @@ private fun JobMenu(
                 )
                 val err = job.lastError?.takeIf { it.isNotBlank() }
                 if (err != null) {
-                    Spacer(Modifier.height(12.dp))
+                    Spacer(Modifier.height(KeryxSpacing.m))
                     Text(
                         if (job.failureStreak > 1) stringResource(R.string.work_runs_failed_streak, job.failureStreak) else stringResource(R.string.work_runs_last_failed),
                         fontSize = KeryxType.micro, letterSpacing = 1.5.sp, color = KeryxStatus.bad,
                     )
-                    Spacer(Modifier.height(4.dp))
+                    Spacer(Modifier.height(KeryxSpacing.xs))
                     Text(
                         CronTriage.errorGist(err),
                         fontSize = KeryxType.body, fontWeight = FontWeight.SemiBold, fontFamily = FontFamily.Monospace,
                         color = MaterialTheme.colorScheme.onSurface,
                     )
-                    Spacer(Modifier.height(6.dp))
-                    // The whole error, selectable: the one-line clip on the card is a pointer,
+                    Spacer(Modifier.height(KeryxSpacing.s))
+                    // The whole error, selectable: the one-line clip on the row is a pointer,
                     // this is the thing itself — what gets pasted into an issue or a chat.
                     androidx.compose.foundation.text.selection.SelectionContainer {
                         Text(
@@ -1227,19 +699,19 @@ private fun JobMenu(
                                 .clip(RoundedCornerShape(KeryxRadius.field))
                                 .verticalScroll(rememberScrollState())
                                 .background(KeryxStatus.bad.copy(alpha = 0.08f))
-                                .padding(10.dp),
+                                .padding(KeryxSpacing.m),
                         )
                     }
                     TextButton(onClick = { clipboard.setText(androidx.compose.ui.text.AnnotatedString(err)) }) {
-                        Icon(KeryxGlyphs.Copy, contentDescription = null, modifier = Modifier.size(14.dp))
-                        Spacer(Modifier.width(6.dp))
+                        Icon(KeryxGlyphs.Copy, contentDescription = null, modifier = Modifier.size(16.dp))
+                        Spacer(Modifier.width(KeryxSpacing.s))
                         Text(stringResource(R.string.work_runs_copy_error), fontSize = KeryxType.caption)
                     }
                     SheetAction(KeryxGlyphs.Wrench, stringResource(R.string.work_runs_ask_fix), stringResource(R.string.work_runs_ask_fix_detail)) {
                         onDismiss(); verbs.askFix(card, job)
                     }
                 }
-                Spacer(Modifier.height(8.dp))
+                Spacer(Modifier.height(KeryxSpacing.s))
                 SheetAction(KeryxGlyphs.Play, stringResource(R.string.work_runs_run_now), if (err != null) stringResource(R.string.work_runs_run_now_retry) else stringResource(R.string.work_runs_run_now_detail)) {
                     onDismiss(); viewModel.hub.jobAction(job.id, "run")
                 }
@@ -1274,18 +746,28 @@ private fun JobMenu(
         }
     }
     if (confirmDelete && job != null) {
-        androidx.compose.material3.AlertDialog(
-            onDismissRequest = { confirmDelete = false },
-            title = { Text(stringResource(R.string.work_runs_delete_title, card.name)) },
-            text = { Text(stringResource(R.string.work_runs_delete_body)) },
-            confirmButton = {
-                TextButton(onClick = { confirmDelete = false; onDismiss(); viewModel.hub.jobDelete(job.id) }) {
-                    Text(stringResource(R.string.work_delete), color = KeryxStatus.bad)
-                }
-            },
-            dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text(stringResource(R.string.work_keep)) } },
+        DeleteJobConfirm(
+            name = card.name,
+            onConfirm = { confirmDelete = false; onDismiss(); viewModel.hub.jobDelete(job.id) },
+            onDismiss = { confirmDelete = false },
         )
     }
+}
+
+/** "Delete this job?" — shared by the job sheet and a row's long-press menu. */
+@Composable
+private fun DeleteJobConfirm(name: String, onConfirm: () -> Unit, onDismiss: () -> Unit) {
+    androidx.compose.material3.AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.work_runs_delete_title, name)) },
+        text = { Text(stringResource(R.string.work_runs_delete_body)) },
+        confirmButton = {
+            TextButton(onClick = onConfirm) {
+                Text(stringResource(R.string.work_delete), color = KeryxStatus.bad)
+            }
+        },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.work_keep)) } },
+    )
 }
 
 /** One verb in the job sheet: glyph, label, what it will do. */
@@ -1305,10 +787,11 @@ private fun SheetAction(
             .keryxPressScale(source, scale = GROUPED_PRESS_SCALE)
             .clip(RoundedCornerShape(KeryxRadius.field))
             .clickable(interactionSource = source, indication = androidx.compose.material3.ripple(), onClick = onClick)
-            .padding(vertical = 10.dp, horizontal = 4.dp),
+            .heightIn(min = KeryxSpacing.rowMin)
+            .padding(vertical = KeryxSpacing.s, horizontal = KeryxSpacing.xs),
     ) {
-        Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(18.dp))
-        Spacer(Modifier.width(14.dp))
+        Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(20.dp))
+        Spacer(Modifier.width(KeryxSpacing.l))
         Column {
             Text(label, fontSize = KeryxType.bodyLarge, color = tint)
             if (detail != null) Text(detail, fontSize = KeryxType.caption, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -1318,16 +801,16 @@ private fun SheetAction(
 
 /**
  * What a failing job offers without a long-press: the two verbs that usually settle it, and the
- * door to the rest. Sits under the red line on both densities — a heading that says "needs
+ * door to the rest. Sits under the red line in an opened row — a heading that says "needs
  * attention" and then offers nothing to do with the attention was the complaint.
  */
 @Composable
 private fun FailureActions(card: CronJobCard, job: HubJob?, viewModel: ChatViewModel, verbs: RunVerbs, onDetails: () -> Unit) {
     if (job == null) return
     Row(
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        horizontalArrangement = Arrangement.spacedBy(KeryxSpacing.s),
         verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier.padding(top = 6.dp).horizontalScroll(rememberScrollState()),
+        modifier = Modifier.padding(top = KeryxSpacing.s).horizontalScroll(rememberScrollState()),
     ) {
         FailureChip(KeryxGlyphs.Play, stringResource(R.string.work_runs_run_now)) { viewModel.hub.jobAction(job.id, "run") }
         FailureChip(KeryxGlyphs.Wrench, stringResource(R.string.work_runs_fix_with_agent)) { verbs.askFix(card, job) }
@@ -1342,16 +825,16 @@ private fun FailureChip(icon: androidx.compose.ui.graphics.vector.ImageVector?, 
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
-            .height(30.dp)
+            .height(32.dp)
             .keryxPressScale(source)
             .clip(RoundedCornerShape(KeryxRadius.chip))
             .border(1.dp, accent.copy(alpha = 0.45f), RoundedCornerShape(KeryxRadius.chip))
             .clickable(interactionSource = source, indication = androidx.compose.material3.ripple(), onClick = onClick)
-            .padding(horizontal = 10.dp),
+            .padding(horizontal = KeryxSpacing.m),
     ) {
         if (icon != null) {
-            Icon(icon, contentDescription = null, tint = accent, modifier = Modifier.size(13.dp))
-            Spacer(Modifier.width(5.dp))
+            Icon(icon, contentDescription = null, tint = accent, modifier = Modifier.size(14.dp))
+            Spacer(Modifier.width(KeryxSpacing.xs))
         }
         Text(label, fontSize = KeryxType.caption, color = MaterialTheme.colorScheme.onSurface)
     }
@@ -1363,14 +846,14 @@ private const val ERROR_SHOWN = 4000
 /** The scheduler's own failure text, in the verdict colour. Mono, because it IS machine text. */
 @Composable
 private fun FailureLine(error: String, maxLines: Int) {
-    Row(verticalAlignment = Alignment.Top, modifier = Modifier.padding(top = 4.dp)) {
+    Row(verticalAlignment = Alignment.Top, modifier = Modifier.padding(top = KeryxSpacing.xs)) {
         Icon(
             KeryxGlyphs.Warning,
             contentDescription = null,
             tint = KeryxStatus.bad,
-            modifier = Modifier.padding(top = 1.dp).size(11.dp),
+            modifier = Modifier.padding(top = 2.dp).size(12.dp),
         )
-        Spacer(Modifier.width(5.dp))
+        Spacer(Modifier.width(KeryxSpacing.xs))
         Text(
             // The cause, not the wrapper: the full text lives in the job sheet.
             CronTriage.errorGist(error).ifBlank { error.trim() },
@@ -1387,229 +870,119 @@ private fun RunsSearchField(query: String, onQuery: (String) -> Unit) {
     val onSurface = MaterialTheme.colorScheme.onSurface
     val quiet = MaterialTheme.colorScheme.onSurfaceVariant
     val focus = LocalFocusManager.current
-    Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 8.dp)) {
-        // A 40dp field rather than the 56dp OutlinedTextField: on this page the strip is
-        // chrome above the list, and every dp it takes is a row it hides. The density switch
-        // rides beside it: sharing the chip row, it squeezed the chips until the last one was
-        // cut in half on a phone (device walk 09-27).
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier
-                    .weight(1f)
-                    .height(40.dp)
-                    .clip(RoundedCornerShape(KeryxRadius.field))
-                    .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f))
-                    .border(
-                        1.dp,
-                        MaterialTheme.colorScheme.outline.copy(alpha = 0.25f),
-                        RoundedCornerShape(KeryxRadius.field),
-                    )
-                    .padding(start = 12.dp, end = 4.dp),
-            ) {
-                Icon(
-                    KeryxGlyphs.Search,
-                    contentDescription = null,
-                    tint = quiet,
-                    modifier = Modifier.size(16.dp),
-                )
-                Spacer(Modifier.width(8.dp))
-                Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
-                    if (query.isEmpty()) {
-                        Text(
-                            stringResource(R.string.work_runs_search_hint),
-                            fontSize = KeryxType.body, color = quiet.copy(alpha = 0.7f),
-                            maxLines = 1, overflow = TextOverflow.Ellipsis,
-                        )
-                    }
-                    BasicTextField(
-                        value = query,
-                        onValueChange = onQuery,
-                        singleLine = true,
-                        textStyle = TextStyle(textDirection = androidx.compose.ui.text.style.TextDirection.Content, fontSize = KeryxType.body, color = onSurface),
-                        cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                        keyboardActions = KeyboardActions(onSearch = { focus.clearFocus() }),
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                }
-                if (query.isNotEmpty()) {
-                    IconButton(onClick = { onQuery("") }, modifier = Modifier.size(32.dp)) {
-                        Icon(KeryxGlyphs.Close, contentDescription = stringResource(R.string.work_clear_search), modifier = Modifier.size(14.dp))
-                    }
-                }
-            }
-        }
-    }
-}
-
-/** A filter chip: verdict dot, label, count. Tapping the lit chip goes back to All. */
-@Composable
-private fun FilterPill(filter: CronFilter, count: Int, selected: Boolean, onClick: () -> Unit) {
-    val dot: Color? = when (filter) {
-        CronFilter.ALL -> null
-        CronFilter.UNREAD -> MaterialTheme.colorScheme.primary
-        CronFilter.FAILING -> KeryxStatus.bad
-        CronFilter.PAUSED, CronFilter.NEVER_RUN -> KeryxStatus.idle
-    }
-    val lit = MaterialTheme.colorScheme.primary
+    val focusRequester = remember { FocusRequester() }
+    // Opened from the magnifier means "I want to type": the keyboard comes with it.
+    LaunchedEffect(Unit) { runCatching { focusRequester.requestFocus() } }
+    // A 40dp field rather than the 56dp OutlinedTextField: on this page the field is chrome
+    // above the list, and every dp it takes is a row it hides.
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
-            .clip(RoundedCornerShape(KeryxRadius.chip))
-            .background(
-                if (selected) lit.copy(alpha = 0.16f)
-                else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f),
-            )
+            .fillMaxWidth()
+            .padding(start = KeryxSpacing.gutter, end = KeryxSpacing.gutter, top = KeryxSpacing.s)
+            .height(40.dp)
+            .clip(RoundedCornerShape(KeryxRadius.field))
+            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f))
             .border(
                 1.dp,
-                if (selected) lit.copy(alpha = 0.55f) else MaterialTheme.colorScheme.outline.copy(alpha = 0.25f),
-                RoundedCornerShape(KeryxRadius.chip),
+                MaterialTheme.colorScheme.outline.copy(alpha = 0.25f),
+                RoundedCornerShape(KeryxRadius.field),
             )
-            .keryxPressable(onClick = onClick)
-            .padding(horizontal = 10.dp, vertical = 6.dp),
+            .padding(start = KeryxSpacing.m, end = KeryxSpacing.xs),
     ) {
-        if (dot != null) {
-            Box(Modifier.size(6.dp).clip(CircleShape).background(dot))
-            Spacer(Modifier.width(6.dp))
-        }
-        Text(
-            filterLabel(filter), fontSize = KeryxType.micro, letterSpacing = 0.4.sp, maxLines = 1,
-            color = if (selected) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
+        Icon(
+            KeryxGlyphs.Search,
+            contentDescription = null,
+            tint = quiet,
+            modifier = Modifier.size(16.dp),
         )
-        Spacer(Modifier.width(5.dp))
-        Text(
-            "$count", fontSize = KeryxType.micro, fontFamily = FontFamily.Monospace, maxLines = 1,
-            color = chat.keryx.app.theme.quietInk(alpha = 0.8f),
-        )
-    }
-}
-
-/** Cards ↔ List — two words, not two glyphs: nobody should have to guess which icon is dense. */
-@Composable
-private fun DensitySwitch(compact: Boolean, onCompact: (Boolean) -> Unit) {
-    val lit = MaterialTheme.colorScheme.primary
-    Row(
-        modifier = Modifier
-            .clip(RoundedCornerShape(KeryxRadius.chip))
-            .border(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.25f), RoundedCornerShape(KeryxRadius.chip)),
-    ) {
-        listOf(false to stringResource(R.string.work_runs_density_cards), true to stringResource(R.string.work_runs_density_list)).forEach { (isList, label) ->
-            val on = isList == compact
-            Text(
-                label,
-                fontSize = KeryxType.micro, maxLines = 1,
-                color = if (on) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
-                fontWeight = if (on) FontWeight.SemiBold else FontWeight.Normal,
-                modifier = Modifier
-                    .background(if (on) lit.copy(alpha = 0.18f) else Color.Transparent)
-                    .clickable { if (!on) onCompact(isList) }
-                    .padding(horizontal = 10.dp, vertical = 6.dp),
-            )
-        }
-    }
-}
-
-/** A shelf's heading: verdict dot, the section voice, a count, and a fold chevron when it folds. */
-@Composable
-private fun SectionHead(
-    section: CronSection,
-    count: Int,
-    open: Boolean,
-    onToggle: (() -> Unit)?,
-) {
-    val dot = when (section) {
-        CronSection.ATTENTION -> KeryxStatus.bad
-        CronSection.RECENT -> KeryxStatus.good
-        CronSection.SCRIPTS, CronSection.QUIET -> KeryxStatus.idle
-    }
-    val quiet = MaterialTheme.colorScheme.onSurfaceVariant
-    val source = remember { MutableInteractionSource() }
-    // Makeover: a section heads its grouped card the way a KeryxHubGroup's label does.
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(top = 6.dp)
-            .keryxPressScale(source, scale = GROUPED_PRESS_SCALE)
-            .clip(RoundedCornerShape(KeryxRadius.chip))
-            .let {
-                if (onToggle != null) it.clickable(interactionSource = source, indication = androidx.compose.material3.ripple(), onClick = onToggle)
-                else it
+        Spacer(Modifier.width(KeryxSpacing.s))
+        Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
+            if (query.isEmpty()) {
+                Text(
+                    stringResource(R.string.work_runs_search_hint),
+                    fontSize = KeryxType.body, color = quiet.copy(alpha = 0.7f),
+                    maxLines = 1, overflow = TextOverflow.Ellipsis,
+                )
             }
-            .padding(top = 4.dp, bottom = 8.dp, start = 6.dp, end = 4.dp),
-    ) {
-        KeryxSectionHeader(
-            sectionLabel(section),
-            dotColor = dot,
-            count = count,
-            // Attention speaks in its verdict; the other two in the page's ordinary ink.
-            color = if (section == CronSection.ATTENTION) KeryxStatus.bad else quiet,
-        )
-        Spacer(Modifier.weight(1f))
-        if (onToggle != null) {
-            Text(
-                if (open) "▾" else stringResource(R.string.work_runs_show_folded),
-                color = quiet.copy(alpha = 0.6f), fontSize = KeryxType.micro,
+            BasicTextField(
+                value = query,
+                onValueChange = onQuery,
+                singleLine = true,
+                textStyle = TextStyle(textDirection = androidx.compose.ui.text.style.TextDirection.Content, fontSize = KeryxType.body, color = onSurface),
+                cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
+                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                keyboardActions = KeyboardActions(onSearch = { focus.clearFocus() }),
+                modifier = Modifier.fillMaxWidth().focusRequester(focusRequester),
             )
         }
-    }
-}
-
-/**
- * The arrivals rail, folded to one line — past [CronTriage.RAIL_FOLD_AT] unread, a column of
- * headlines above the jobs pushes every job off the first screen (and launches a headline
- * fetch per row). The line says how much and from how many jobs; tap unfolds the rail.
- */
-@Composable
-private fun RailSummary(
-    board: chat.keryx.app.presentation.HubDelegate.CronBoard,
-    open: Boolean,
-    onToggle: () -> Unit,
-    onMarkAll: () -> Unit,
-) {
-    val accent = MaterialTheme.colorScheme.primary
-    val quiet = MaterialTheme.colorScheme.onSurfaceVariant
-    val source = remember { MutableInteractionSource() }
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier
-            .fillMaxWidth()
-            .keryxPressScale(source)
-            .clip(RoundedCornerShape(KeryxRadius.sheet))
-            .background(accent.copy(alpha = 0.05f).compositeOver(groupGround()))
-            .border(0.5.dp, accent.copy(alpha = 0.30f), RoundedCornerShape(KeryxRadius.sheet))
-            .clickable(interactionSource = source, indication = androidx.compose.material3.ripple(), onClick = onToggle)
-            .padding(start = 12.dp, end = 4.dp, top = 2.dp, bottom = 2.dp),
-    ) {
-        Box(Modifier.size(7.dp).clip(CircleShape).background(accent))
-        Spacer(Modifier.width(8.dp))
-        Text(
-            stringResource(R.string.work_runs_n_new, board.unread.total) + " · " + pluralStringResource(R.plurals.work_runs_jobs, board.unread.byJob.size, board.unread.byJob.size),
-            color = keryxAccentInk(accent),
-            fontSize = KeryxType.body, fontWeight = FontWeight.SemiBold,
-            maxLines = 1, overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f, fill = false),
-        )
-        Spacer(Modifier.width(6.dp))
-        Text(if (open) "▾" else "▸", color = quiet.copy(alpha = 0.6f), fontSize = KeryxType.micro)
-        Spacer(Modifier.weight(1f))
-        TextButton(onClick = onMarkAll) {
-            Text(stringResource(R.string.work_runs_mark_read), fontSize = KeryxType.caption)
+        if (query.isNotEmpty()) {
+            IconButton(onClick = { onQuery("") }, modifier = Modifier.size(32.dp)) {
+                Icon(KeryxGlyphs.Close, contentDescription = stringResource(R.string.work_clear_search), modifier = Modifier.size(16.dp))
+            }
         }
     }
 }
 
+/** A job's face: its identity hue round its initial, its verdict as a dot on the corner. */
+private val JOB_FACE = 32.dp
+
+/** Where a job row's text column starts: row inset + face + gap. Dividers and the opened
+ *  part of a row start here, so everything under a name lines up with it. */
+private val JOB_TEXT_INSET = KeryxSpacing.m + JOB_FACE + KeryxSpacing.m
+
+@Composable
+private fun JobFace(name: String, tint: Color, status: Color, running: Boolean) {
+    // The first character, whole (an emoji is two chars): the face says which job at a glance.
+    val initial = remember(name) {
+        name.trim().let { if (it.isEmpty()) "·" else it.substring(0, Character.charCount(it.codePointAt(0))).uppercase() }
+    }
+    Box(Modifier.size(JOB_FACE)) {
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier.fillMaxSize().clip(CircleShape).background(tint.copy(alpha = 0.24f)),
+        ) {
+            Text(
+                initial,
+                fontSize = KeryxType.bodyLarge, fontWeight = FontWeight.SemiBold, maxLines = 1,
+                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.85f),
+            )
+        }
+        // The verdict on the face's corner, ringed in the page so it reads on any hue.
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier
+                .align(Alignment.BottomEnd)
+                .size(12.dp)
+                .clip(CircleShape)
+                .background(MaterialTheme.colorScheme.surface),
+        ) {
+            KeryxBreathingDot(color = status, alive = running, size = 8.dp)
+        }
+    }
+}
+
+/** The hairline between two job rows, starting under the names. */
+@Composable
+private fun JobDivider() {
+    androidx.compose.material3.HorizontalDivider(
+        thickness = 0.5.dp,
+        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f),
+        modifier = Modifier.padding(start = JOB_TEXT_INSET, end = KeryxSpacing.m),
+    )
+}
+
 /**
- * One job as one line (~52dp): status dot, name, when it last ran and when it runs next, the
- * last eight outcomes as ticks, the unread count. Tap opens it in place — the failure text,
- * the newest headline, then the same run list a card opens to; long-press is the job menu.
+ * One job as one row: face (identity hue + verdict dot), name, one line of when (verdict, next
+ * fire, schedule in words), and one trailing thing — the pause switch (or, where there is no job
+ * to switch, the fold mark). Tap opens it in place: the outcome strip, the failure text and its
+ * fixes, the newest headline, then the runs. Long-press lists everything else the job can do.
  *
  * No headline fetch while closed: at two hundred rows a `produceState` per row is two hundred
  * transcript fetches for a page that only needed names. It starts when the row is opened.
  */
 @Composable
-private fun CompactRunRow(
+private fun JobRow(
     row: CronRow,
     /** The live job behind the row; null when only runs of a deleted job remain (no switch). */
     job: HubJob?,
@@ -1617,23 +990,23 @@ private fun CompactRunRow(
     nowMs: Long,
     viewModel: ChatViewModel,
     verbs: RunVerbs,
-    /** Where the row sits in its section's grouped card: the ends round, the middle lies flat. */
-    first: Boolean = true,
-    last: Boolean = true,
 ) {
     val card = row.card
     val facts = row.facts
     val onSurface = MaterialTheme.colorScheme.onSurface
     val quiet = MaterialTheme.colorScheme.onSurfaceVariant
     val haptics = LocalKeryxHaptics.current
-    // Same key as the card's, so a job opened in one density is still open in the other.
     var open by rememberSaveable("runs-${card.name}") { mutableStateOf(false) }
-    var jobMenu by remember { mutableStateOf(false) }
+    var menuOpen by remember { mutableStateOf(false) }
+    var detailsOpen by remember { mutableStateOf(false) }
+    var confirmDelete by remember { mutableStateOf(false) }
     val pinnedJobs by viewModel.hub.pinnedJobs.collectAsState()
     val jobPinned = card.name in pinnedJobs
     val tint = RUN_TINTS[CronHumanize.tintIndex(card.name, RUN_TINTS.size)]
     val failed = row.health == CronHealth.FAILED
     val ticks = remember(card, facts, unreadIds) { CronTriage.strip(card, facts, unreadIds) }
+    val done = facts?.state.equals("completed", ignoreCase = true)
+    val jobPaused = job != null && (!job.enabled || job.state.equals("paused", ignoreCase = true))
 
     val dotColor = when (row.health) {
         CronHealth.FAILED -> KeryxStatus.bad
@@ -1641,159 +1014,198 @@ private fun CompactRunRow(
         CronHealth.OK -> KeryxStatus.good
         CronHealth.PAUSED, CronHealth.IDLE -> KeryxStatus.idle
     }
-    // The meta line, most urgent word first so an ellipsis eats the schedule, never the verdict.
+    // The subtitle, most urgent word first so an ellipsis eats the schedule, never the verdict.
     val meta = buildList {
         when (row.health) {
             CronHealth.FAILED -> add(stringResource(R.string.work_runs_failed_ago, agoOrDash(row.lastActivity, nowMs)))
             CronHealth.RUNNING -> add(stringResource(R.string.work_runs_running_now))
             CronHealth.PAUSED -> {
-                add(if (facts?.state.equals("completed", ignoreCase = true)) stringResource(R.string.work_runs_done) else stringResource(R.string.work_runs_paused))
+                add(if (done) stringResource(R.string.work_runs_done) else stringResource(R.string.work_runs_paused))
                 if (row.lastActivity > 0L) add(stringResource(R.string.work_runs_last_ago, agoOrDash(row.lastActivity, nowMs)))
             }
             CronHealth.IDLE -> add(stringResource(R.string.work_runs_never_run))
             CronHealth.OK -> add(agoOrDash(row.lastActivity, nowMs))
         }
+        if (row.unread > 0) add(stringResource(R.string.work_runs_n_new, row.unread))
         if (row.health != CronHealth.PAUSED) {
             facts?.nextRunAt?.let { CronHumanize.nextIn(it, nowMs) }?.let { add(it) }
         }
         facts?.schedule?.let { CronHumanize.schedule(it) }?.takeIf { it.isNotBlank() }?.let { add(it) }
         if (!card.scheduled) add(stringResource(R.string.work_runs_unscheduled))
     }
+    val actionsFor = stringResource(R.string.runs32_actions_for, card.name)
 
     val source = remember { MutableInteractionSource() }
-    val top = if (first) KeryxRadius.sheet else 0.dp
-    val bottom = if (last) KeryxRadius.sheet else 0.dp
-    val shape = RoundedCornerShape(topStart = top, topEnd = top, bottomStart = bottom, bottomEnd = bottom)
-    val ground = groupGround()
-    Box {
-        Row(
-            Modifier
-                .fillMaxWidth()
-                .clip(shape)
-                // A failing row carries a breath of its verdict, so the shelf reads as red
-                // from across the room, not only its dots.
-                .background(if (failed) KeryxStatus.bad.copy(alpha = 0.06f).compositeOver(ground) else ground)
-                .keryxPressScale(source, scale = GROUPED_PRESS_SCALE)
-                .combinedClickable(
-                    interactionSource = source,
-                    indication = androidx.compose.material3.ripple(),
-                    onClick = { open = !open },
-                    onLongClick = { haptics.press(); jobMenu = true },
-                )
-                .animateContentSize()
-                .height(IntrinsicSize.Min),
-        ) {
-            // The job's identity bar, thinner than the card's: here the status dot is the loud one.
-            Box(Modifier.width(2.dp).fillMaxHeight().background(tint.copy(alpha = 0.6f)))
-            Column(Modifier.weight(1f)) {
-                // The group's hairline, inset to start under the names.
-                if (!first) androidx.compose.material3.HorizontalDivider(
-                    thickness = 0.5.dp,
-                    color = onSurface.copy(alpha = 0.08f),
-                    modifier = Modifier.padding(start = 28.dp, end = 10.dp),
-                )
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = 52.dp)
-                        .padding(start = 10.dp, end = 10.dp, top = 6.dp, bottom = 6.dp),
-                ) {
-                    KeryxBreathingDot(color = dotColor, alive = row.health == CronHealth.RUNNING, size = 8.dp)
-                    Spacer(Modifier.width(10.dp))
-                    Column(Modifier.weight(1f)) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            if (jobPinned) {
-                                Icon(
-                                    KeryxGlyphs.PinFilled,
-                                    contentDescription = stringResource(R.string.work_runs_pinned_sessions),
-                                    tint = MaterialTheme.colorScheme.primary,
-                                    modifier = Modifier.size(10.dp),
-                                )
-                                Spacer(Modifier.width(4.dp))
-                            }
-                            Text(
-                                card.name,
-                                fontSize = KeryxType.body, fontWeight = FontWeight.Medium,
-                                color = onSurface.copy(alpha = if (row.health == CronHealth.PAUSED) 0.6f else 0.95f),
-                                maxLines = 1, overflow = TextOverflow.Ellipsis,
+    Column(Modifier.fillMaxWidth().animateContentSize(KeryxMotion.settleSize)) {
+        // The menu is anchored to the row: it opens from the job that was pressed.
+        Box {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .keryxPressScale(source, scale = GROUPED_PRESS_SCALE)
+                    .clip(RoundedCornerShape(KeryxRadius.field))
+                    .combinedClickable(
+                        interactionSource = source,
+                        indication = androidx.compose.material3.ripple(),
+                        onLongClickLabel = actionsFor,
+                        onLongClick = { haptics.press(); menuOpen = true },
+                        onClick = { open = !open },
+                    )
+                    .heightIn(min = KeryxSpacing.rowMin)
+                    .padding(horizontal = KeryxSpacing.m, vertical = KeryxSpacing.xs),
+            ) {
+                JobFace(name = card.name, tint = tint, status = dotColor, running = row.health == CronHealth.RUNNING)
+                Spacer(Modifier.width(KeryxSpacing.m))
+                Column(Modifier.weight(1f).padding(vertical = KeryxSpacing.xs)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            card.name,
+                            fontSize = KeryxType.bodyLarge, fontWeight = FontWeight.SemiBold,
+                            color = onSurface.copy(alpha = if (row.health == CronHealth.PAUSED) 0.6f else 1f),
+                            maxLines = 1, overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f, fill = false),
+                        )
+                        if (jobPinned) {
+                            // The job sits at the top of the sessions: say so where its name is.
+                            Spacer(Modifier.width(KeryxSpacing.xs))
+                            Icon(
+                                KeryxGlyphs.PinFilled,
+                                contentDescription = stringResource(R.string.work_runs_pinned_sessions),
+                                tint = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.size(12.dp),
                             )
                         }
-                        Text(
-                            meta.joinToString(" · "),
-                            fontSize = KeryxType.micro, fontFamily = FontFamily.Monospace,
-                            color = if (failed) KeryxStatus.bad else quiet.copy(alpha = 0.8f),
-                            maxLines = 1, overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.padding(top = 1.dp),
-                        )
+                        if (row.unread > 0) {
+                            Spacer(Modifier.width(KeryxSpacing.s))
+                            Box(Modifier.size(8.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primary))
+                        }
                     }
-                    if (row.unread > 0) {
-                        Spacer(Modifier.width(6.dp))
-                        Text(
-                            "${row.unread}",
-                            fontSize = KeryxType.micro, fontWeight = FontWeight.SemiBold, fontFamily = FontFamily.Monospace,
-                            color = keryxAccentInk(),
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(KeryxRadius.chip))
-                                .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f))
-                                .padding(horizontal = 5.dp, vertical = 1.dp),
-                        )
+                    Text(
+                        meta.joinToString(" · "),
+                        fontSize = KeryxType.caption,
+                        color = if (failed) KeryxStatus.bad else quiet,
+                        maxLines = 1, overflow = TextOverflow.Ellipsis,
+                    )
+                }
+                // The pause switch, on the row (11-16): pausing a job was three taps into a
+                // long-press menu. A one-shot that has done its one thing has nothing to
+                // resume, and runs of a deleted job have no job to switch; those rows show
+                // the fold mark instead, so every row has exactly one thing at its end.
+                Spacer(Modifier.width(KeryxSpacing.s))
+                if (job != null && !done) {
+                    val isOn = row.health != CronHealth.PAUSED
+                    // Shown flipped at once; the next poll brings the gateway's word.
+                    var pending by remember(isOn) { mutableStateOf<Boolean?>(null) }
+                    val label = stringResource(if (pending ?: isOn) R.string.work_move_pause else R.string.work_runs_resume) + " " + card.name
+                    androidx.compose.material3.Switch(
+                        checked = pending ?: isOn,
+                        onCheckedChange = { want ->
+                            haptics.press()
+                            pending = want
+                            viewModel.hub.jobAction(job.id, if (want) "resume" else "pause")
+                        },
+                        modifier = Modifier.semantics { contentDescription = label },
+                    )
+                } else {
+                    Icon(
+                        KeryxGlyphs.ChevronDown,
+                        contentDescription = null,
+                        tint = quiet.copy(alpha = 0.5f),
+                        modifier = Modifier.size(20.dp).rotate(if (open) 180f else 0f),
+                    )
+                }
+            }
+            KeryxMenu(expanded = menuOpen, onDismiss = { menuOpen = false }) {
+                if (job != null) {
+                    KeryxMenuRow(KeryxGlyphs.Play, stringResource(R.string.work_runs_run_now)) {
+                        menuOpen = false
+                        viewModel.hub.jobAction(job.id, "run")
                     }
-                    // The pause switch, on the row (11-16): pausing a job was three taps into a
-                    // long-press menu. A one-shot that has done its one thing has nothing to
-                    // resume, and runs of a deleted job have no job to switch.
-                    val done = facts?.state.equals("completed", ignoreCase = true)
-                    if (job != null && !done) {
-                        val isOn = row.health != CronHealth.PAUSED
-                        // Shown flipped at once; the next poll brings the gateway's word.
-                        var pending by remember(isOn) { mutableStateOf<Boolean?>(null) }
-                        val label = stringResource(if (pending ?: isOn) R.string.work_move_pause else R.string.work_runs_resume) + " " + card.name
-                        Spacer(Modifier.width(8.dp))
-                        androidx.compose.material3.Switch(
-                            checked = pending ?: isOn,
-                            onCheckedChange = { want ->
-                                haptics.press()
-                                pending = want
-                                viewModel.hub.jobAction(job.id, if (want) "resume" else "pause")
-                            },
-                            modifier = Modifier.semantics { contentDescription = label },
-                        )
+                    if (job.lastError?.isNotBlank() == true) {
+                        KeryxMenuRow(KeryxGlyphs.Wrench, stringResource(R.string.work_runs_fix_with_agent)) {
+                            menuOpen = false
+                            verbs.askFix(card, job)
+                        }
+                    }
+                    if (!done) {
+                        KeryxMenuRow(
+                            if (jobPaused) KeryxGlyphs.Play else KeryxGlyphs.StopSquare,
+                            if (jobPaused) stringResource(R.string.work_runs_resume) else stringResource(R.string.work_move_pause),
+                        ) {
+                            menuOpen = false
+                            viewModel.hub.jobAction(job.id, if (jobPaused) "resume" else "pause")
+                        }
+                    }
+                    KeryxMenuRow(KeryxGlyphs.Sliders, stringResource(R.string.work_job_edit)) {
+                        menuOpen = false
+                        verbs.edit(job)
                     }
                 }
-                if (open) {
-                    Column(Modifier.padding(start = 12.dp, end = 10.dp, bottom = 8.dp)) {
-                        if (ticks.isNotEmpty()) OutcomeStrip(ticks)
-                        if (failed) {
-                            facts?.lastError?.takeIf { it.isNotBlank() }?.let { FailureLine(it, maxLines = 4) }
-                            FailureActions(card, viewModel.hub.cron.collectAsState().value.data?.jobsByName?.get(card.name), viewModel, verbs, onDetails = { jobMenu = true })
-                        }
-                        OpenedHeadline(card = card, viewModel = viewModel)
-                        if (card.runs.isNotEmpty()) {
-                            Spacer(Modifier.height(4.dp))
-                            RunList(card = card, isNew = { it in unreadIds }, verbs = verbs)
-                        } else if (!failed) {
-                            Text(
-                                stringResource(R.string.work_runs_no_transcripts),
-                                fontSize = KeryxType.micro, color = quiet.copy(alpha = 0.7f),
-                                modifier = Modifier.padding(top = 4.dp),
-                            )
-                        }
+                KeryxMenuRow(
+                    if (jobPinned) KeryxGlyphs.PinFilled else KeryxGlyphs.Pin,
+                    if (jobPinned) stringResource(R.string.work_runs_unpin_sessions) else stringResource(R.string.work_runs_pin_sessions),
+                ) {
+                    menuOpen = false
+                    viewModel.hub.cronSetJobPinned(card.name, !jobPinned)
+                }
+                card.latest?.let { latest ->
+                    KeryxMenuRow(KeryxGlyphs.ChevronRight, stringResource(R.string.work_runs_open_newest)) {
+                        menuOpen = false
+                        verbs.open(latest)
+                    }
+                }
+                KeryxMenuRow(KeryxGlyphs.Bars, stringResource(R.string.work_details)) {
+                    menuOpen = false
+                    detailsOpen = true
+                }
+                if (job != null) {
+                    KeryxMenuRow(KeryxGlyphs.Trash, stringResource(R.string.work_runs_delete_job), destructive = true) {
+                        menuOpen = false
+                        confirmDelete = true
                     }
                 }
             }
         }
-        JobMenu(
-            expanded = jobMenu,
-            onDismiss = { jobMenu = false },
-            card = card,
-            jobPinned = jobPinned,
-            viewModel = viewModel,
-            verbs = verbs,
+        if (open) {
+            Column(Modifier.fillMaxWidth().padding(start = JOB_TEXT_INSET, end = KeryxSpacing.m, bottom = KeryxSpacing.m)) {
+                if (ticks.isNotEmpty()) OutcomeStrip(ticks)
+                if (failed) {
+                    facts?.lastError?.takeIf { it.isNotBlank() }?.let { FailureLine(it, maxLines = 4) }
+                    FailureActions(card, job, viewModel, verbs, onDetails = { detailsOpen = true })
+                }
+                OpenedHeadline(card = card, viewModel = viewModel)
+                if (card.runs.isNotEmpty()) {
+                    Spacer(Modifier.height(KeryxSpacing.xs))
+                    RunList(card = card, isNew = { it in unreadIds }, verbs = verbs)
+                } else if (!failed) {
+                    Text(
+                        stringResource(R.string.work_runs_no_transcripts),
+                        fontSize = KeryxType.micro, color = quiet.copy(alpha = 0.7f),
+                        modifier = Modifier.padding(top = KeryxSpacing.xs),
+                    )
+                }
+            }
+        }
+    }
+    JobMenu(
+        expanded = detailsOpen,
+        onDismiss = { detailsOpen = false },
+        card = card,
+        jobPinned = jobPinned,
+        viewModel = viewModel,
+        verbs = verbs,
+    )
+    if (confirmDelete && job != null) {
+        DeleteJobConfirm(
+            name = card.name,
+            onConfirm = { confirmDelete = false; viewModel.hub.jobDelete(job.id) },
+            onDismiss = { confirmDelete = false },
         )
     }
 }
 
-/** The newest report's headline and lead — composed only inside an OPENED list row, so its
+/** The newest report's headline and lead — composed only inside an OPENED row, so its
  *  fetch is paid for by the one row you asked about. The delegate caches it after that. */
 @Composable
 private fun OpenedHeadline(card: CronJobCard, viewModel: ChatViewModel) {
@@ -1807,7 +1219,7 @@ private fun OpenedHeadline(card: CronJobCard, viewModel: ChatViewModel) {
         title,
         fontSize = KeryxType.body, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.85f),
         maxLines = 2, overflow = TextOverflow.Ellipsis,
-        modifier = Modifier.padding(top = 4.dp),
+        modifier = Modifier.padding(top = KeryxSpacing.xs),
     )
     d.lead?.let {
         Text(
@@ -1822,8 +1234,8 @@ private fun OpenedHeadline(card: CronJobCard, viewModel: ChatViewModel) {
 
 /**
  * The last [CronTriage.STRIP_MAX] outcomes as ticks, newest at the right edge: accent = unread,
- * verdict red = failed, faded good = delivered. Fixed width, right-aligned, so every row's
- * newest tick sits in the same column and a streak reads DOWN the page as well as across.
+ * verdict red = failed, faded good = delivered. Fixed width, right-aligned, so every opened
+ * row's newest tick sits in the same column.
  */
 @Composable
 private fun OutcomeStrip(ticks: List<CronTick>) {
@@ -1840,17 +1252,18 @@ private fun OutcomeStrip(ticks: List<CronTick>) {
         horizontalArrangement = Arrangement.spacedBy(2.dp, Alignment.End),
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
+            .padding(vertical = KeryxSpacing.xs)
             .width((CronTriage.STRIP_MAX * 5).dp)
             .semantics {
                 contentDescription = stripLabel
             },
     ) {
         ticks.forEach { t ->
+            // Square ticks: at 3 dp wide a rounded corner is a smudge, not a shape.
             Box(
                 Modifier
                     .width(3.dp)
                     .height(if (t.failed) 14.dp else 11.dp)
-                    .clip(RoundedCornerShape(1.dp))
                     .background(
                         when {
                             t.failed -> bad

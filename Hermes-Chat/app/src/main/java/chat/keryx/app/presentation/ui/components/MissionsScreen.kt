@@ -608,19 +608,19 @@ fun MissionsScreen(
                                                 }
                                             },
                                         )
-                                        MissionMenu(expanded = menuOpen, onDismiss = { menuOpen = false }) {
-                                            MissionMenuRow(KeryxGlyphs.ChevronRight, stringResource(R.string.chat_open)) {
+                                        KeryxMenu(expanded = menuOpen, onDismiss = { menuOpen = false }) {
+                                            KeryxMenuRow(KeryxGlyphs.ChevronRight, stringResource(R.string.chat_open)) {
                                                 menuOpen = false
                                                 openCards = listOf(task.id)
                                             }
                                             // What a long-press used to do on its own: start
                                             // picking, with this card already ticked.
-                                            MissionMenuRow(KeryxGlyphs.Check, stringResource(R.string.chat_select)) {
+                                            KeryxMenuRow(KeryxGlyphs.Check, stringResource(R.string.chat_select)) {
                                                 menuOpen = false
                                                 selecting = true
                                                 selected = setOf(task.id)
                                             }
-                                            if (bulk == null) MissionMenuRow(KeryxGlyphs.Archive, stringResource(R.string.work_move_archive), destructive = true) {
+                                            if (bulk == null) KeryxMenuRow(KeryxGlyphs.Archive, stringResource(R.string.work_move_archive), destructive = true) {
                                                 menuOpen = false
                                                 pendingArchive = listOf(task.id) to false
                                             }
@@ -913,59 +913,19 @@ private fun OwnerFilter(owners: List<Pair<String, Int>>, chosen: String?, onPick
                 Icon(KeryxGlyphs.Sliders, contentDescription = stringResource(R.string.work_mission_owner), tint = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
-        MissionMenu(expanded = open, onDismiss = { open = false }) {
-            MissionMenuRow(if (chosen == null) KeryxGlyphs.Check else null, stringResource(R.string.work_runs_filter_all)) {
+        KeryxMenu(expanded = open, onDismiss = { open = false }) {
+            KeryxMenuRow(if (chosen == null) KeryxGlyphs.Check else null, stringResource(R.string.work_runs_filter_all)) {
                 open = false
                 onPick(null)
             }
             owners.forEach { (owner, n) ->
-                MissionMenuRow(if (chosen == owner) KeryxGlyphs.Check else null, "${name(owner)} · $n") {
+                KeryxMenuRow(if (chosen == owner) KeryxGlyphs.Check else null, "${name(owner)} · $n") {
                     open = false
                     onPick(if (chosen == owner) null else owner)
                 }
             }
         }
     }
-}
-
-/** A menu in the board's voice: the same glass, corners and row height as [KeryxMoreMenu], for
- *  the menus that open from something other than a ⋯ (a card's long-press, the owner filter). */
-@Composable
-private fun MissionMenu(
-    expanded: Boolean,
-    onDismiss: () -> Unit,
-    content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit,
-) {
-    DropdownMenu(
-        expanded = expanded,
-        onDismissRequest = onDismiss,
-        modifier = Modifier.widthIn(min = 200.dp),
-        shape = RoundedCornerShape(KeryxRadius.card),
-        containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.97f),
-        shadowElevation = 16.dp,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f)),
-        content = content,
-    )
-}
-
-/** One row of a [MissionMenu]. A null [icon] keeps the label on the same line as its siblings'. */
-@Composable
-private fun MissionMenuRow(
-    icon: androidx.compose.ui.graphics.vector.ImageVector?,
-    label: String,
-    destructive: Boolean = false,
-    onClick: () -> Unit,
-) {
-    val tint = if (destructive) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface
-    DropdownMenuItem(
-        text = { Text(label, fontSize = KeryxType.bodyLarge, color = tint, maxLines = 1) },
-        leadingIcon = {
-            if (icon != null) Icon(icon, contentDescription = null, tint = tint.copy(alpha = 0.8f), modifier = Modifier.size(20.dp))
-            else Spacer(Modifier.size(20.dp))
-        },
-        onClick = onClick,
-        modifier = Modifier.heightIn(min = KeryxSpacing.rowMin),
-    )
 }
 
 /** "Ring me when missions finish" — the gateway door's one-time nudge toward the watcher. */
