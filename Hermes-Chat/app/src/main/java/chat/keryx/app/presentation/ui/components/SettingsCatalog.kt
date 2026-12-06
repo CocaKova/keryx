@@ -58,9 +58,11 @@ enum class SettingsRow(
     PRIVACY_SENSES(R.string.settings_row_privacy_senses, "Senses", listOf("battery", "time", "place", "location", "context"), "Privacy & Security", "Privacy & Security"),
     PRIVACY_TEXTS(R.string.texts_settings_title, "Texts", listOf("sms", "text messages", "messages", "send text", "read texts", "contacts"), "Privacy & Security", "Privacy & Security"),
     SESSIONS_ARCHIVED(R.string.settings_row_sessions_archived, "Archived sessions", listOf("archive", "hidden", "restore"), "Sessions", null),
-    SESSIONS_PRUNE(R.string.settings_row_sessions_prune, "Prune sessions", listOf("delete old", "clean up", "sweep"), "Sessions", null),
+    // SESSIONS_PRUNE and ABOUT_CRASH live under Advanced since 3.2. Their names stay as they
+    // were: the name is the id a palette hit or deep link carries, and renaming it would break those.
+    SESSIONS_PRUNE(R.string.settings_row_sessions_prune, "Prune sessions", listOf("delete old", "clean up", "sweep", "advanced"), "Advanced", null),
     ABOUT_TOUR(R.string.settings_row_about_tour, "Take the tour", listOf("tutorial", "help", "guide", "walkthrough", "how", "getting started", "hints", "tips"), "About", "About"),
-    ABOUT_CRASH(R.string.settings_row_about_crash, "Crash log", listOf("diagnostics", "bug", "report", "share"), "About", "About"),
+    ABOUT_CRASH(R.string.settings_row_about_crash, "Crash log", listOf("diagnostics", "bug", "report", "share", "advanced"), "Advanced", "Advanced"),
     ABOUT_VERSION(R.string.settings_row_about_version, "Version", listOf("about", "build", "keryx", "hermes"), "About", "About"),
     ;
 
@@ -88,6 +90,8 @@ fun settingsSectionLabel(key: String?): Int? = when (key) {
     "Privacy & Security" -> R.string.settings_section_privacy
     "Sessions" -> R.string.settings_section_sessions
     "About" -> R.string.settings_section_about
+    // The same word the sign-in screen's "Advanced" uses, already in every language.
+    "Advanced" -> R.string.settings_login_advanced
     else -> null
 }
 

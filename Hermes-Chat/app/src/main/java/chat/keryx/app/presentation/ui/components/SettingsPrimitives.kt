@@ -56,30 +56,75 @@ import kotlin.math.atan2
 // Split out of SettingsDialog.kt in 2.10 (Phase E): a move, zero behaviour change.
 
 /**
- * A settings group (2.10): a heading, its rows, one hairline after. Flat, not boxed — until 2.10
- * every group was a bordered card on the dusk sky, a box inside a page inside a box, and the
- * rows inside were the third frame deep. Whitespace groups; a single hairline divides. (The
- * Desktop's DESIGN.md rule, word for word: "no card-in-card, no divider borders inside a panel.")
- * [anchor] names the group for search — a hit scrolls here and lights the heading.
+ * A settings group (3.2, docs/FEEL.md "Ordered"): a small label, then the rows on one raised
+ * ground, the same anatomy as the hub's [KeryxHubGroup]. Until 3.2 a detail page was flat
+ * headings with a hairline after each, while the hub one tap up was inset groups: two grouping
+ * styles on one surface, so the page you opened did not look like it belonged to the list you
+ * opened it from. Separate rows inside with [SettingsDivider].
+ *
+ * [anchor] names the group for search: a hit scrolls here and lights it.
+ * [title] null draws the ground with no label, for a group that continues the one above it.
  */
 @Composable
-internal fun SettingsCard(title: String, anchor: SettingsRow? = null, content: @Composable ColumnScope.() -> Unit) {
-    val body: @Composable ColumnScope.() -> Unit = {
-        KeryxSectionHeader(title, modifier = Modifier.padding(start = KeryxSpacing.xs, top = KeryxSpacing.xl, bottom = KeryxSpacing.s))
-        Column(modifier = Modifier.fillMaxWidth().padding(horizontal = KeryxSpacing.xs), content = content)
-        HorizontalDivider(
-            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f),
-            modifier = Modifier.padding(top = KeryxSpacing.l),
-        )
+internal fun SettingsCard(title: String?, anchor: SettingsRow? = null, content: @Composable ColumnScope.() -> Unit) {
+    // A labelled group stands a full group-gap from the last; an unlabelled one continues the
+    // group above it, so it sits closer.
+    Column(Modifier.fillMaxWidth().padding(top = if (title != null) KeryxSpacing.group else KeryxSpacing.m)) {
+        // The label starts where the rows' text starts, so label and rows read as one column.
+        if (title != null) KeryxSectionHeader(title, modifier = Modifier.padding(start = KeryxSpacing.l, bottom = KeryxSpacing.s))
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .keryxRaised(RoundedCornerShape(KeryxRadius.sheet))
+                .padding(horizontal = KeryxSpacing.l, vertical = KeryxSpacing.m),
+        ) {
+            // The search glow sits inside the ground: behind it, the raised fill would hide it.
+            if (anchor != null) SettingsAnchor(anchor, content) else content()
+        }
     }
-    if (anchor != null) SettingsAnchor(anchor, body) else Column(content = body)
 }
 
-/** A choice's name, above its segmented row. */
+/**
+ * Content that is its own surface (3.2): the bubble and loading-animation pickers are grids of
+ * preview cards, and the transition preview is a little window. Inside a group's ground they
+ * would be cards in a card, so they stand on the page between groups instead, edge-aligned with
+ * the groups' grounds. A [SettingsChoiceLabel] inside one lines up with the group labels.
+ */
+@Composable
+internal fun SettingsShowcase(
+    anchor: SettingsRow? = null,
+    top: androidx.compose.ui.unit.Dp = KeryxSpacing.group,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    Column(Modifier.fillMaxWidth().padding(top = top)) {
+        CompositionLocalProvider(LocalSettingsShowcase provides true) {
+            if (anchor != null) SettingsAnchor(anchor, content) else Column(content = content)
+        }
+    }
+}
+
+/** True inside a [SettingsShowcase]: a choice label there indents to the group-label line. */
+private val LocalSettingsShowcase = staticCompositionLocalOf { false }
+
+/**
+ * The hairline between two rows of a [SettingsCard]. It spans the rows' text, not the ground,
+ * so the ground still reads as one surface with rows on it.
+ */
+@Composable
+internal fun SettingsDivider(modifier: Modifier = Modifier) {
+    HorizontalDivider(
+        thickness = 0.5.dp,
+        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f),
+        modifier = modifier,
+    )
+}
+
+/** A choice's name, above its segmented row or picker. */
 @Composable
 internal fun SettingsChoiceLabel(text: String) {
+    val showcase = LocalSettingsShowcase.current
     Text(text, fontWeight = FontWeight.SemiBold, fontSize = KeryxType.bodyLarge, color = MaterialTheme.colorScheme.onSurface,
-        modifier = Modifier.padding(bottom = 8.dp))
+        modifier = Modifier.padding(start = if (showcase) KeryxSpacing.l else 0.dp, bottom = KeryxSpacing.s))
 }
 
 /**

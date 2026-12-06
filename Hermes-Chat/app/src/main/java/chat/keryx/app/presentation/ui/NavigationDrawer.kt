@@ -326,13 +326,15 @@ fun NavigationDrawerContent(
                         )
                     )
                 )
-                .windowInsetsPadding(WindowInsets.systemBars.union(WindowInsets.ime))
-                .padding(16.dp)
+                // 3.2 edges: only the top steps down here. The sides are the content's own
+                // gutter, and the bottom belongs to the dock, which runs to the screen's edge.
+                .windowInsetsPadding(WindowInsets.statusBars)
+                .padding(top = 16.dp)
         ) {
             // Profile / identity header — the animated Keryx emblem as the brand/identity mark.
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.padding(top = 12.dp, bottom = 16.dp),
+                modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 16.dp),
             ) {
                 Box(modifier = Modifier.size(44.dp), contentAlignment = Alignment.Center) {
                     chat.keryx.app.presentation.ui.components.BrailleSnakeAnimation(
@@ -623,7 +625,7 @@ fun NavigationDrawerContent(
             // a pick whose row has left the list (archived elsewhere, deleted) drops out.
             val pickable = remember(sections) { sections.flatMap { sec -> sec.rows.map { it.id } }.toSet() }
             val livePick = picked intersect pickable
-            if (picking) SessionPickBar(
+            if (picking) Box(Modifier.padding(horizontal = 16.dp)) { SessionPickBar(
                 count = livePick.size,
                 allPicked = pickable.isNotEmpty() && livePick.size == pickable.size,
                 archivedLens = lens == LENS_ARCHIVED,
@@ -635,7 +637,7 @@ fun NavigationDrawerContent(
                 },
                 onDelete = { confirmBulkDelete = true },
                 onClose = endPicking,
-            )
+            ) }
             if (confirmBulkDelete && livePick.isNotEmpty()) AlertDialog(
                 shape = androidx.compose.foundation.shape.RoundedCornerShape(KeryxRadius.sheet),
                 onDismissRequest = { confirmBulkDelete = false },
@@ -650,7 +652,11 @@ fun NavigationDrawerContent(
                     TextButton(onClick = { confirmBulkDelete = false }) { Text(stringResource(R.string.chat_cancel)) }
                 },
             )
-            LazyColumn(state = drawerList, modifier = Modifier.weight(1f)) {
+            LazyColumn(
+                state = drawerList,
+                modifier = Modifier.weight(1f),
+                contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 16.dp),
+            ) {
                 // 3.0: the drawer's head scrolls with the list. The agent, the bot lights, the
                 // places, search and the lenses open the drawer at the top; scroll into your
                 // sessions and the whole height is theirs (it was two rows on a phone).
@@ -690,65 +696,6 @@ fun NavigationDrawerContent(
                             },
                             modifier = Modifier.padding(bottom = 8.dp).tourTarget(KeryxTour.BOT_LIGHTS),
                         )
-                        // The places (2.10). Two kinds of thing used to share one grid of nine: the places
-                        // you read daily and the machine you visit on purpose. The grid keeps the places —
-                        // icon over a small label, the phone-launcher grammar, three to a row so six make
-                        // two even rows and a seventh still costs a list entry, not a re-layout. The
-                        // machine went to the strip below.
-                        androidx.compose.foundation.layout.FlowRow(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(top = 8.dp, bottom = 4.dp),
-                            horizontalArrangement = Arrangement.spacedBy(6.dp),
-                            maxItemsInEachRow = 3,
-                        ) {
-                            // The needs-you orb (2.14.1): cards waiting on you, board-wide — warm and
-                            // breathing, so it never reads as one more unread count. Fresh on every drawer
-                            // open (one quiet GET), and kept current meanwhile by the on-screen pulse.
-                            val missionsNeedYou by viewModel.missions.needsYouCount.collectAsState()
-                            LaunchedEffect(drawerVisible) {
-                                if (drawerVisible) viewModel.missions.refreshKanbanQuietly()
-                            }
-                            DrawerDoor(
-                                KeryxGlyphs.Board, stringResource(R.string.chat_place_missions), Modifier.weight(1f).tourTarget(KeryxTour.MISSIONS),
-                                badge = missionsNeedYou,
-                                urgent = true,
-                                // The drawer composes while closed: the glow only breathes while it's seen.
-                                alive = drawerVisible,
-                            ) {
-                                onOpenSpace(chat.keryx.app.presentation.ui.nav.KeryxDest.Missions)
-                            }
-                            // Scheduled work reads at floor level. Gated on [hasRuns]: keryx-stream's probe
-                            // or the stock board having loaded over the same Link. Badged with what has
-                            // landed since you last looked — the same ledger the Runs place's arrivals
-                            // rail reads, so door and rail never disagree.
-                            if (hasRuns) DrawerDoor(
-                                KeryxGlyphs.Watch, stringResource(R.string.chat_place_runs), Modifier.weight(1f).tourTarget(KeryxTour.RUNS),
-                                badge = cronBoard.data?.unread?.total ?: 0,
-                            ) {
-                                onOpenSpace(chat.keryx.app.presentation.ui.nav.KeryxDest.Runs)
-                            }
-                            // Bot Mode (2.8): the roster of profiles, badged with the bots that have news
-                            // since you last looked. Direct door only — on Matrix a room already is a
-                            // profile, so the door would open onto the drawer you are standing in.
-                            if (direct) DrawerDoor(
-                                KeryxGlyphs.Robot, stringResource(R.string.chat_place_bots), Modifier.weight(1f).tourTarget(KeryxTour.BOTS),
-                                badge = botsUnread,
-                            ) {
-                                onOpenSpace(chat.keryx.app.presentation.ui.nav.KeryxDest.Bots)
-                            }
-                            // Only where the gateway serves projects.* — the probe is the overview fetch.
-                            if (hasProjects) DrawerDoor(KeryxGlyphs.Folder, stringResource(R.string.chat_place_projects), Modifier.weight(1f)) {
-                                onOpenSpace(chat.keryx.app.presentation.ui.nav.KeryxDest.Projects)
-                            }
-                            // Only where the gateway declares `git` (keryx.git.enabled) — a capability, not a probe.
-                            if (caps?.git == true) DrawerDoor(KeryxGlyphs.GitBranch, stringResource(R.string.chat_place_shipyard), Modifier.weight(1f)) {
-                                onOpenSpace(chat.keryx.app.presentation.ui.nav.KeryxDest.Shipyard)
-                            }
-                            DrawerDoor(KeryxGlyphs.Archive, stringResource(R.string.chat_place_archive), Modifier.weight(1f).tourTarget(KeryxTour.ARCHIVE)) {
-                                onOpenSpace(chat.keryx.app.presentation.ui.nav.KeryxDest.Archive)
-                            }
-                        }
                         OutlinedTextField(
                             value = query,
                             onValueChange = { query = it },
@@ -1103,7 +1050,6 @@ fun NavigationDrawerContent(
                 }
             }
 
-            Divider(color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f))
 
             // The status strip (2.10): the machine, in one line — the link's dot, the brain,
             // the gateway's version — and Settings at its end. The strip IS the Gateway door:
@@ -1112,22 +1058,94 @@ fun NavigationDrawerContent(
             val hubHealth by viewModel.hub.health.collectAsState()
             val linkHealth by viewModel.linkHealth.collectAsState()
             val stripContext = androidx.compose.ui.platform.LocalContext.current
-            DrawerStatusStrip(
-                health = linkHealth,
-                model = if (viewModel.isDemo) stringResource(R.string.chat_demo_gateway) else caps?.model.orEmpty(),
-                version = hubHealth.data?.version.orEmpty(),
-                onOpenGateway = {
-                    // The demo has no gateway page to show; the offer is the real one.
-                    if (viewModel.isDemo) viewModel.toast(stripContext.getString(R.string.chat_demo_gateway_page), stripContext.getString(R.string.chat_connect)) {
-                        viewModel.doors.leaveDemo()
-                        chat.keryx.app.presentation.ui.components.relaunchApp(stripContext)
-                    } else {
-                        viewModel.hub.refreshReasoningCaps()
-                        onOpenSpace(chat.keryx.app.presentation.ui.nav.KeryxDest.Gateway)
+            // 3.2 edges: the dock. The places used to be six raised tiles in the drawer's
+            // scrolling head, pushing your sessions down; now they are a bar along the bottom
+            // edge, always in reach of the thumb, with the machine's status line on top of it.
+            // It steps aside while the keyboard is up (you are searching, not travelling).
+            val imeUp = WindowInsets.ime.getBottom(androidx.compose.ui.platform.LocalDensity.current) > 0
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.94f))
+                    .windowInsetsPadding(WindowInsets.navigationBars.union(WindowInsets.ime)),
+            ) {
+                androidx.compose.material3.HorizontalDivider(
+                    thickness = 0.5.dp,
+                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f),
+                )
+                Box(Modifier.padding(horizontal = 8.dp)) {
+                    DrawerStatusStrip(
+                        health = linkHealth,
+                        model = if (viewModel.isDemo) stringResource(R.string.chat_demo_gateway) else caps?.model.orEmpty(),
+                        version = hubHealth.data?.version.orEmpty(),
+                        onOpenGateway = {
+                            // The demo has no gateway page to show; the offer is the real one.
+                            if (viewModel.isDemo) viewModel.toast(stripContext.getString(R.string.chat_demo_gateway_page), stripContext.getString(R.string.chat_connect)) {
+                                viewModel.doors.leaveDemo()
+                                chat.keryx.app.presentation.ui.components.relaunchApp(stripContext)
+                            } else {
+                                viewModel.hub.refreshReasoningCaps()
+                                onOpenSpace(chat.keryx.app.presentation.ui.nav.KeryxDest.Gateway)
+                            }
+                        },
+                        onOpenSettings = { onOpenSpace(chat.keryx.app.presentation.ui.nav.KeryxDest.Settings) },
+                    )
+                }
+                if (!imeUp) Row(
+                    modifier = Modifier.fillMaxWidth().padding(start = 8.dp, end = 8.dp, bottom = 8.dp),
+                    verticalAlignment = Alignment.Top,
+                ) {
+                    // The needs-you orb (2.14.1): cards waiting on you, board-wide — warm and
+                    // breathing, so it never reads as one more unread count. Fresh on every drawer
+                    // open (one quiet GET), and kept current meanwhile by the on-screen pulse.
+                    val missionsNeedYou by viewModel.missions.needsYouCount.collectAsState()
+                    LaunchedEffect(drawerVisible) {
+                        if (drawerVisible) viewModel.missions.refreshKanbanQuietly()
                     }
-                },
-                onOpenSettings = { onOpenSpace(chat.keryx.app.presentation.ui.nav.KeryxDest.Settings) },
-            )
+                    DrawerDoor(
+                        KeryxGlyphs.Board, stringResource(R.string.chat_place_missions), Modifier.weight(1f).tourTarget(KeryxTour.MISSIONS),
+                        docked = true,
+                        badge = missionsNeedYou,
+                        urgent = true,
+                        // The drawer composes while closed: the glow only breathes while it's seen.
+                        alive = drawerVisible,
+                    ) {
+                        onOpenSpace(chat.keryx.app.presentation.ui.nav.KeryxDest.Missions)
+                    }
+                    // Scheduled work reads at floor level. Gated on [hasRuns]: keryx-stream's probe
+                    // or the stock board having loaded over the same Link. Badged with what has
+                    // landed since you last looked — the same ledger the Runs place's arrivals
+                    // rail reads, so door and rail never disagree.
+                    if (hasRuns) DrawerDoor(
+                        KeryxGlyphs.Watch, stringResource(R.string.chat_place_runs), Modifier.weight(1f).tourTarget(KeryxTour.RUNS),
+                        docked = true,
+                        badge = cronBoard.data?.unread?.total ?: 0,
+                    ) {
+                        onOpenSpace(chat.keryx.app.presentation.ui.nav.KeryxDest.Runs)
+                    }
+                    // Bot Mode (2.8): the roster of profiles, badged with the bots that have news
+                    // since you last looked. Direct door only — on Matrix a room already is a
+                    // profile, so the door would open onto the drawer you are standing in.
+                    if (direct) DrawerDoor(
+                        KeryxGlyphs.Robot, stringResource(R.string.chat_place_bots), Modifier.weight(1f).tourTarget(KeryxTour.BOTS),
+                        docked = true,
+                        badge = botsUnread,
+                    ) {
+                        onOpenSpace(chat.keryx.app.presentation.ui.nav.KeryxDest.Bots)
+                    }
+                    // Only where the gateway serves projects.* — the probe is the overview fetch.
+                    if (hasProjects) DrawerDoor(KeryxGlyphs.Folder, stringResource(R.string.chat_place_projects), Modifier.weight(1f), docked = true) {
+                        onOpenSpace(chat.keryx.app.presentation.ui.nav.KeryxDest.Projects)
+                    }
+                    // Only where the gateway declares `git` (keryx.git.enabled) — a capability, not a probe.
+                    if (caps?.git == true) DrawerDoor(KeryxGlyphs.GitBranch, stringResource(R.string.chat_place_shipyard), Modifier.weight(1f), docked = true) {
+                        onOpenSpace(chat.keryx.app.presentation.ui.nav.KeryxDest.Shipyard)
+                    }
+                    DrawerDoor(KeryxGlyphs.Archive, stringResource(R.string.chat_place_archive), Modifier.weight(1f).tourTarget(KeryxTour.ARCHIVE), docked = true) {
+                        onOpenSpace(chat.keryx.app.presentation.ui.nav.KeryxDest.Archive)
+                    }
+                }
+            }
         }
     }
 }
@@ -2240,6 +2258,9 @@ private fun DrawerDoor(
     /** Whether the urgent glow may move; the host passes the drawer's real visibility.
      *  Reduced motion stills it regardless (breathingAlpha's own rule). */
     alive: Boolean = true,
+    /** In the drawer's dock (3.2 edges): the bar is the ground, so the door lies flat on it
+     *  instead of standing up as its own tile. */
+    docked: Boolean = false,
     onClick: () -> Unit,
 ) {
     val orb = if (urgent) chat.keryx.app.presentation.ui.components.KeryxStatus.warn
@@ -2254,10 +2275,12 @@ private fun DrawerDoor(
         modifier = modifier
             // Each door stands up from the drawer as a small tile (3.0 depth): a row of bare
             // icons read as labels, not as places you can step into.
-            .padding(vertical = 3.dp)
-            .keryxRaised(RoundedCornerShape(12.dp))
+            .then(
+                if (docked) Modifier.clip(RoundedCornerShape(chat.keryx.app.presentation.ui.components.KeryxRadius.field))
+                else Modifier.padding(vertical = 4.dp).keryxRaised(RoundedCornerShape(chat.keryx.app.presentation.ui.components.KeryxRadius.field))
+            )
             .keryxPressable(onClick = onClick)
-            .padding(vertical = 9.dp),
+            .padding(vertical = 8.dp),
     ) {
         // The box is the icon's exact size: the badge overflows its corner and never adds
         // height, so a badged door's label sits level with its neighbours.
@@ -2335,9 +2358,9 @@ private fun DrawerDoor(
                 }
             }
         }
-        Spacer(modifier = Modifier.height(3.dp))
+        Spacer(modifier = Modifier.height(4.dp))
         Text(
-            label, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.85f),
+            label, color = MaterialTheme.colorScheme.onSurface.copy(alpha = if (docked) 0.7f else 0.85f),
             autoSize = TextAutoSize.StepBased(minFontSize = 8.sp, maxFontSize = 10.5.sp, stepSize = 0.25.sp),
             maxLines = 1, softWrap = false,
         )

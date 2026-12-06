@@ -174,9 +174,12 @@ fun SettingsScreen(
                 Column(
                     modifier = reveal
                         .fillMaxSize()
+                        // 3.2: rows slide under the header and the bottom edge instead of being
+                        // sliced by them. Applied before the scroll, so it fades the viewport.
+                        .keryxEdgeFade(top = KeryxSpacing.m, bottom = KeryxSpacing.xl)
                         .verticalScroll(scrollState)
                         .onGloballyPositioned { contentTop = it.positionInRoot().y - scrollState.value }
-                        .padding(horizontal = 16.dp)
+                        .padding(horizontal = KeryxSpacing.gutter)
                 ) {
                     // Gateway-backed state for the Agent and Companion sections (and their hub
                     // subtitles). Cheap to collect here — both flows are already hot for the
@@ -186,7 +189,8 @@ fun SettingsScreen(
                     val petInfo by viewModel.pet.petInfo.collectAsState()
 
                     if (shown == null) {
-                        Spacer(Modifier.height(4.dp))
+                        // Clear of the top fade, so the field's outline is never dimmed at rest.
+                        Spacer(Modifier.height(KeryxSpacing.m))
                         // Search (2.10): every row in the app, by name or by the words you'd
                         // use for it; a hit opens its section scrolled to the row, lit for a
                         // beat. The Desktop's settings search, without the schema.
@@ -199,36 +203,29 @@ fun SettingsScreen(
                                 { TextButton(onClick = { query = "" }) { Text(stringResource(R.string.settings_clear), fontSize = KeryxType.micro) } }
                             } else null,
                             singleLine = true,
-                            shape = RoundedCornerShape(14.dp),
-                            modifier = Modifier.fillMaxWidth().padding(bottom = 10.dp),
+                            shape = RoundedCornerShape(KeryxRadius.card),
+                            modifier = Modifier.fillMaxWidth(),
                         )
                         val shownTitles = SettingsRow.entries.associateWith { stringResource(it.label) }
                         val hits = remember(query, direct, shownTitles) { SettingsCatalog.search(query, direct) { shownTitles.getValue(it) } }
                         if (query.isNotBlank()) {
+                            // 3.2: a hit is the same row as the hub's own, with its section's
+                            // glyph, so the result list reads like a slice of the hub rather
+                            // than a second kind of list.
                             if (hits.isEmpty()) Text(
                                 stringResource(R.string.settings_search_none),
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 fontSize = KeryxType.body,
-                                modifier = Modifier.padding(8.dp),
-                            )
-                            hits.forEach { e ->
-                                Row(
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .clip(RoundedCornerShape(10.dp))
-                                        .clickable { section = e.section(direct); focusId = e.id; query = "" }
-                                        .padding(horizontal = 10.dp, vertical = 12.dp),
-                                ) {
-                                    Column(modifier = Modifier.weight(1f)) {
-                                        Text(stringResource(e.label), fontSize = KeryxType.title, fontWeight = FontWeight.Medium,
-                                            color = MaterialTheme.colorScheme.onSurface)
-                                        Text(settingsSectionLabel(e.section(direct))?.let { stringResource(it) } ?: e.section(direct).orEmpty(), fontSize = KeryxType.caption,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                    }
-                                    Icon(KeryxGlyphs.ChevronRight, contentDescription = null,
-                                        tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
-                                        modifier = Modifier.size(18.dp))
+                                modifier = Modifier.padding(KeryxSpacing.l),
+                            ) else KeryxHubGroup {
+                                hits.forEachIndexed { i, e ->
+                                    if (i > 0) KeryxHubDivider()
+                                    val where = e.section(direct)
+                                    KeryxHubRow(
+                                        settingsSectionIcon(where),
+                                        stringResource(e.label),
+                                        settingsSectionLabel(where)?.let { stringResource(it) } ?: where.orEmpty(),
+                                    ) { section = where; focusId = e.id; query = "" }
                                 }
                             }
                         } else {
@@ -292,8 +289,9 @@ fun SettingsScreen(
                             if (direct) {
                                 val archived by viewModel.sessions.archivedRooms.collectAsState()
                                 KeryxHubDivider()
+                                // Pruning moved to Advanced (3.2); what is left here is the archive.
                                 KeryxHubRow(KeryxGlyphs.Stack, stringResource(R.string.settings_section_sessions),
-                                    stringResource(R.string.settings_hub_sessions),
+                                    stringResource(R.string.settings_row_sessions_archived),
                                     trailing = archived.size.takeIf { it > 0 }?.let { pluralStringResource(R.plurals.settings_hub_archived, it, it) }) { section = "Sessions" }
                             }
                         }
@@ -301,6 +299,15 @@ fun SettingsScreen(
                             KeryxHubRow(Icons.Default.BugReport, stringResource(R.string.settings_section_about),
                                 "Keryx v${chat.keryx.app.BuildConfig.VERSION_NAME}" +
                                     (hubHealth.data?.version?.takeIf { it.isNotBlank() }?.let { " · hermes $it" } ?: "")) { section = "About" }
+                            KeryxHubDivider()
+                            // 3.2 "The common case first": the crash log and the session sweep
+                            // are for a bad day, not every day, so they wait one row away at
+                            // the bottom instead of sitting among the switches people flip.
+                            KeryxHubRow(Icons.Default.Tune, stringResource(R.string.settings_login_advanced),
+                                listOfNotNull(
+                                    stringResource(R.string.settings_card_diagnostics),
+                                    if (direct) stringResource(R.string.settings_card_pruning) else null,
+                                ).joinToString(" · ")) { section = "Advanced" }
                         }
                         }
                     }
@@ -320,7 +327,7 @@ fun SettingsScreen(
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             fontSize = KeryxType.caption,
                         )
-                        Spacer(Modifier.height(14.dp))
+                        Spacer(Modifier.height(KeryxSpacing.m))
                         Button(onClick = {
                             viewModel.doors.leaveDemo()
                             relaunchApp(demoContext)
@@ -339,13 +346,13 @@ fun SettingsScreen(
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             fontSize = KeryxType.caption,
                         )
-                        Spacer(Modifier.height(14.dp))
+                        Spacer(Modifier.height(KeryxSpacing.m))
                         OutlinedButton(
                             onClick = onLogout,
                             colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
                         ) {
                             Icon(Icons.AutoMirrored.Filled.Logout, contentDescription = null, modifier = Modifier.size(18.dp))
-                            Spacer(Modifier.width(8.dp))
+                            Spacer(Modifier.width(KeryxSpacing.s))
                             Text(stringResource(R.string.settings_sign_out))
                         }
                     }
@@ -371,7 +378,7 @@ fun SettingsScreen(
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             fontSize = KeryxType.caption,
                         )
-                        Spacer(Modifier.height(10.dp))
+                        Spacer(Modifier.height(KeryxSpacing.s))
                         Text(
                             text = when {
                                 direct && otherReady -> stringResource(R.string.settings_switch_matrix_ready)
@@ -382,7 +389,7 @@ fun SettingsScreen(
                             color = chat.keryx.app.theme.quietInk(alpha = 0.8f),
                             fontSize = KeryxType.caption,
                         )
-                        Spacer(Modifier.height(10.dp))
+                        Spacer(Modifier.height(KeryxSpacing.m))
                         OutlinedButton(onClick = { confirmSwitch = true }) {
                             Text(if (direct) stringResource(R.string.settings_switch_to_matrix) else stringResource(R.string.settings_switch_to_direct))
                         }
@@ -428,14 +435,14 @@ fun SettingsScreen(
                                     fontSize = KeryxType.caption,
                                 )
                             } else rows.forEach { (k, v) ->
-                                Row(modifier = Modifier.padding(vertical = 3.dp)) {
+                                Row(modifier = Modifier.padding(vertical = KeryxSpacing.xs)) {
                                     Text(k, fontSize = KeryxType.body, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        modifier = Modifier.width(86.dp))
+                                        modifier = Modifier.width(88.dp))
                                     Text(v, fontSize = KeryxType.body, fontWeight = FontWeight.Medium,
                                         color = MaterialTheme.colorScheme.onSurface)
                                 }
                             }
-                            Spacer(Modifier.height(6.dp))
+                            Spacer(Modifier.height(KeryxSpacing.s))
                             Text(
                                 stringResource(R.string.settings_brain_console),
                                 color = chat.keryx.app.theme.quietInk(alpha = 0.7f),
@@ -450,6 +457,7 @@ fun SettingsScreen(
                                 checked = showTelemetry,
                                 onCheckedChange = onShowTelemetryChanged,
                             )
+                            SettingsDivider()
                             SettingsSwitchRow(
                                 anchor = SettingsRow.AGENT_ALERTS,
                                 title = stringResource(R.string.settings_row_agent_alerts),
@@ -457,6 +465,7 @@ fun SettingsScreen(
                                 checked = missionAlertsEnabled,
                                 onCheckedChange = onMissionAlertsChanged,
                             )
+                            SettingsDivider()
                             val resume by viewModel.resumeLastRoom.collectAsState()
                             SettingsSwitchRow(
                                 anchor = SettingsRow.AGENT_RESUME,
@@ -465,6 +474,7 @@ fun SettingsScreen(
                                 checked = resume,
                                 onCheckedChange = { viewModel.setResumeLastRoom(it) },
                             )
+                            SettingsDivider()
                             val starters by viewModel.starters.starterSuggestions.collectAsState()
                             SettingsSwitchRow(
                                 anchor = SettingsRow.AGENT_STARTERS,
@@ -475,6 +485,7 @@ fun SettingsScreen(
                             )
                             if (starters) {
                                 val aiStarters by viewModel.starters.starterAiPrompts.collectAsState()
+                                SettingsDivider()
                                 SettingsSwitchRow(
                                     title = stringResource(R.string.settings_starters_ai),
                                     subtitle = stringResource(R.string.settings_starters_ai_sub),
@@ -482,6 +493,7 @@ fun SettingsScreen(
                                     onCheckedChange = { viewModel.starters.setStarterAiPrompts(it) },
                                 )
                                 val reminders by viewModel.starters.starterReminders.collectAsState()
+                                SettingsDivider()
                                 SettingsSwitchRow(
                                     title = stringResource(R.string.settings_starters_reminders),
                                     subtitle = stringResource(R.string.settings_starters_reminders_sub),
@@ -491,6 +503,7 @@ fun SettingsScreen(
                             }
                             if (direct) {
                                 val sticky by viewModel.sessions.stickyModel.collectAsState()
+                                SettingsDivider()
                                 SettingsSwitchRow(
                                     anchor = SettingsRow.AGENT_STICKY_MODEL,
                                     title = stringResource(R.string.settings_row_agent_sticky_model),
@@ -518,7 +531,7 @@ fun SettingsScreen(
                                     running = true,
                                     modifier = Modifier.height(52.dp).width(48.dp),
                                 )
-                                Spacer(Modifier.width(12.dp))
+                                Spacer(Modifier.width(KeryxSpacing.m))
                                 Column {
                                     Text(pet.displayName.ifBlank { pet.slug },
                                         fontWeight = FontWeight.SemiBold, fontSize = KeryxType.title,
@@ -534,7 +547,7 @@ fun SettingsScreen(
                                 fontSize = KeryxType.caption,
                             )
                         }
-                        Spacer(Modifier.height(12.dp))
+                        Spacer(Modifier.height(KeryxSpacing.m))
                         OutlinedButton(onClick = { showPetPicker = true }) {
                             Text(if (petInfo != null) stringResource(R.string.settings_companion_change) else stringResource(R.string.settings_companion_choose))
                         }
@@ -547,12 +560,18 @@ fun SettingsScreen(
                     // The fleet (2.11): the Desktop's Settings → Gateways registry. One card holds
                     // every gateway the phone can reach; the row that used to say "sign out and
                     // connect again" is now "Add gateway".
-                    if (shown == "Gateway") SettingsCard(stringResource(R.string.settings_row_connection_gateway), anchor = SettingsRow.CONNECTION_GATEWAY) {
+                    // 3.2: each gateway is already a tinted tile of its own, so the registry stands on
+                    // the page rather than in a group (no card in a card), and the switches that
+                    // govern it sit in an unlabelled group just under it.
+                    if (shown == "Gateway") SettingsShowcase(anchor = SettingsRow.CONNECTION_GATEWAY) {
+                        KeryxSectionHeader(stringResource(R.string.settings_row_connection_gateway),
+                            modifier = Modifier.padding(start = KeryxSpacing.l, bottom = KeryxSpacing.s))
                         val settingsContext = androidx.compose.ui.platform.LocalContext.current
                         GatewayRegistry(viewModel, onRelaunch = { relaunchApp(settingsContext) })
+                    }
+                    if (shown == "Gateway") SettingsCard(null) {
                         val fleet by viewModel.doors.fleet.collectAsState()
                         if (fleet.hasChoice) {
-                            Spacer(Modifier.height(8.dp))
                             SettingsSwitchRow(
                                 anchor = SettingsRow.CONNECTION_FLEET_RESUME,
                                 title = stringResource(R.string.settings_row_connection_fleet_resume),
@@ -561,8 +580,8 @@ fun SettingsScreen(
                                 checked = fleet.resumeLastGateway,
                                 onCheckedChange = viewModel.doors::setResumeLastGateway,
                             )
+                            SettingsDivider()
                         }
-                        Spacer(Modifier.height(12.dp))
                         SettingsSwitchRow(
                             anchor = SettingsRow.CONNECTION_INSECURE,
                             title = stringResource(R.string.settings_row_connection_insecure),
@@ -579,7 +598,7 @@ fun SettingsScreen(
                             modifier = Modifier.fillMaxWidth(),
                             singleLine = true
                         )
-                        Spacer(Modifier.height(12.dp))
+                        Spacer(Modifier.height(KeryxSpacing.m))
                         OutlinedTextField(
                             value = agentMatrixId,
                             onValueChange = onAgentMatrixIdChanged,
@@ -598,7 +617,8 @@ fun SettingsScreen(
                             onSetAccent = { key, hex -> viewModel.prefs.setHeraldAccent(key, hex) },
                         )
                         }
-                        Spacer(Modifier.height(8.dp))
+                        Spacer(Modifier.height(KeryxSpacing.s))
+                        SettingsDivider()
                         SettingsSwitchRow(
                             anchor = SettingsRow.CONNECTION_INSECURE,
                             title = stringResource(R.string.settings_row_connection_insecure),
@@ -606,6 +626,7 @@ fun SettingsScreen(
                             checked = allowInsecure,
                             onCheckedChange = onAllowInsecureChanged,
                         )
+                        SettingsDivider()
                         SettingsSwitchRow(
                             anchor = SettingsRow.CONNECTION_PUSH,
                             title = stringResource(R.string.settings_row_connection_push),
@@ -621,7 +642,7 @@ fun SettingsScreen(
                         )
                         // Progressive disclosure: the gateway URL only matters while push is on.
                         if (pushEnabled) {
-                            Spacer(Modifier.height(4.dp))
+                            Spacer(Modifier.height(KeryxSpacing.xs))
                             OutlinedTextField(
                                 value = pushGatewayUrl,
                                 onValueChange = onPushGatewayUrlChanged,
@@ -636,6 +657,7 @@ fun SettingsScreen(
                         }
 
                         var reauth by remember { mutableStateOf(false) }
+                        SettingsDivider()
                         SettingsAnchor(SettingsRow.CONNECTION_REAUTH) {
                         TextButton(onClick = { reauth = !reauth }) {
                             Text(if (reauth) stringResource(R.string.settings_reauth_hide) else stringResource(R.string.settings_row_connection_reauth))
@@ -657,7 +679,7 @@ fun SettingsScreen(
                                 modifier = Modifier.fillMaxWidth(),
                                 singleLine = true
                             )
-                            Spacer(Modifier.height(12.dp))
+                            Spacer(Modifier.height(KeryxSpacing.m))
                             OutlinedTextField(
                                 value = passwordInput,
                                 onValueChange = { passwordInput = it },
@@ -671,7 +693,7 @@ fun SettingsScreen(
                                 modifier = Modifier.fillMaxWidth(),
                                 singleLine = true
                             )
-                            Spacer(Modifier.height(12.dp))
+                            Spacer(Modifier.height(KeryxSpacing.m))
                             Button(
                                 onClick = {
                                     if (usernameInput.isBlank() || passwordInput.isBlank()) {
@@ -686,7 +708,7 @@ fun SettingsScreen(
                                 modifier = Modifier.fillMaxWidth(),
                             ) { Text(stringResource(R.string.settings_login)) }
                             if (testStatus.isNotEmpty()) {
-                                Text(testStatus, color = MaterialTheme.colorScheme.primary, fontSize = KeryxType.caption, modifier = Modifier.padding(top = 8.dp))
+                                Text(testStatus, color = MaterialTheme.colorScheme.primary, fontSize = KeryxType.caption, modifier = Modifier.padding(top = KeryxSpacing.s))
                             }
                         }
                     }
@@ -706,7 +728,7 @@ fun SettingsScreen(
                             checked = sideChannelEnabled,
                             onCheckedChange = onSideChannelEnabledChanged,
                         )
-                        Spacer(Modifier.height(8.dp))
+                        SettingsDivider(Modifier.padding(bottom = KeryxSpacing.m))
                         OutlinedTextField(
                             value = gatewayUrl,
                             onValueChange = onGatewayUrlChanged,
@@ -716,7 +738,7 @@ fun SettingsScreen(
                             singleLine = true,
                             enabled = sideChannelEnabled,
                         )
-                        Spacer(Modifier.height(12.dp))
+                        Spacer(Modifier.height(KeryxSpacing.m))
                         var keyVisible by remember { mutableStateOf(false) }
                         OutlinedTextField(
                             value = gatewayApiKey,
@@ -732,7 +754,7 @@ fun SettingsScreen(
                             singleLine = true,
                             enabled = sideChannelEnabled,
                         )
-                        Spacer(Modifier.height(10.dp))
+                        Spacer(Modifier.height(KeryxSpacing.m))
                         // One-tap sanity check: probes the gateway's /health with the values above
                         // and toasts the result, so "why isn't it streaming" is never a mystery.
                         OutlinedButton(
@@ -751,7 +773,7 @@ fun SettingsScreen(
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             fontSize = KeryxType.caption,
                         )
-                        Spacer(Modifier.height(12.dp))
+                        Spacer(Modifier.height(KeryxSpacing.m))
                         OutlinedTextField(
                             value = sttUrl,
                             onValueChange = onSttUrlChanged,
@@ -761,7 +783,7 @@ fun SettingsScreen(
                             modifier = Modifier.fillMaxWidth(),
                             singleLine = true,
                         )
-                        Spacer(Modifier.height(12.dp))
+                        Spacer(Modifier.height(KeryxSpacing.m))
                         var sttKeyVisible by remember { mutableStateOf(false) }
                         OutlinedTextField(
                             value = sttApiKey,
@@ -776,7 +798,7 @@ fun SettingsScreen(
                             modifier = Modifier.fillMaxWidth(),
                             singleLine = true,
                         )
-                        Spacer(Modifier.height(12.dp))
+                        Spacer(Modifier.height(KeryxSpacing.m))
                         OutlinedTextField(
                             value = sttModel,
                             onValueChange = onSttModelChanged,
@@ -793,14 +815,14 @@ fun SettingsScreen(
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             fontSize = KeryxType.caption,
                         )
-                        Spacer(Modifier.height(4.dp))
+                        Spacer(Modifier.height(KeryxSpacing.xs))
                         SettingsSwitchRow(
                             title = stringResource(R.string.settings_tts_autospeak),
                             subtitle = stringResource(R.string.settings_tts_autospeak_sub),
                             checked = ttsAutoSpeak,
                             onCheckedChange = onTtsAutoSpeakChanged,
                         )
-                        Spacer(Modifier.height(8.dp))
+                        SettingsDivider(Modifier.padding(bottom = KeryxSpacing.m))
                         OutlinedTextField(
                             value = ttsUrl,
                             onValueChange = onTtsUrlChanged,
@@ -810,7 +832,7 @@ fun SettingsScreen(
                             modifier = Modifier.fillMaxWidth(),
                             singleLine = true,
                         )
-                        Spacer(Modifier.height(12.dp))
+                        Spacer(Modifier.height(KeryxSpacing.m))
                         var ttsKeyVisible by remember { mutableStateOf(false) }
                         OutlinedTextField(
                             value = ttsApiKey,
@@ -825,7 +847,7 @@ fun SettingsScreen(
                             modifier = Modifier.fillMaxWidth(),
                             singleLine = true,
                         )
-                        Spacer(Modifier.height(12.dp))
+                        Spacer(Modifier.height(KeryxSpacing.m))
                         OutlinedTextField(
                             value = ttsVoice,
                             onValueChange = onTtsVoiceChanged,
@@ -834,7 +856,7 @@ fun SettingsScreen(
                             modifier = Modifier.fillMaxWidth(),
                             singleLine = true,
                         )
-                        Spacer(Modifier.height(12.dp))
+                        Spacer(Modifier.height(KeryxSpacing.m))
                         OutlinedTextField(
                             value = ttsModel,
                             onValueChange = onTtsModelChanged,
@@ -846,6 +868,9 @@ fun SettingsScreen(
                     }
 
                     // --- Message Appearance ---
+                    // 3.2: the two plain choices share one group; the pickers that are grids of
+                    // preview cards stand on the page as showcases (a card in a group's ground
+                    // would be a card in a card).
                     if (shown == "Appearance") SettingsCard(stringResource(R.string.settings_card_look)) {
                         val isDark by viewModel.prefs.isDarkTheme.collectAsState()
                         SettingsAnchor(SettingsRow.APPEARANCE_THEME) {
@@ -856,14 +881,7 @@ fun SettingsScreen(
                                 onSelect = { viewModel.prefs.toggleTheme(when (it) { "dark" -> true; "light" -> false; else -> null }) },
                             )
                         }
-                        Spacer(Modifier.height(18.dp))
-                        SettingsAnchor(SettingsRow.APPEARANCE_BUBBLES) {
-                            SettingsChoiceLabel(stringResource(R.string.settings_bubbles))
-                            // Makeover: pick by looking — four little conversations, drawn with
-                            // the real bubble look and your accents.
-                            BubbleStylePicker(selected = bubbleStyle, onSelect = onBubbleStyleChanged)
-                        }
-                        Spacer(Modifier.height(18.dp))
+                        SettingsDivider(Modifier.padding(vertical = KeryxSpacing.m))
                         SettingsAnchor(SettingsRow.APPEARANCE_TEXT) {
                             SettingsChoiceLabel(stringResource(R.string.settings_row_appearance_text))
                             val sizes = listOf("small" to 0.85f, "default" to 1.0f, "large" to 1.2f)
@@ -878,37 +896,42 @@ fun SettingsScreen(
                                 onSelect = { pick -> sizes.firstOrNull { it.first == pick }?.let { onMessageTextScaleChanged(it.second) } },
                             )
                         }
-                        Spacer(Modifier.height(18.dp))
-                        // Makeover: palettes first — pairs that already go together, one tap for
-                        // both — then each accent's presets, and the full wheel only behind the
-                        // rainbow circle. Two 180dp wheels used to open the page.
-                        SettingsAnchor(SettingsRow.APPEARANCE_ACCENT) {
-                            SettingsChoiceLabel(stringResource(R.string.settings_palette))
-                            // Which mode these colours belong to (3.0): each keeps its own.
-                            Text(
-                                stringResource(
-                                    if (MaterialTheme.colorScheme.background.luminance() >= 0.5f) R.string.settings_accent_for_light
-                                    else R.string.settings_accent_for_dark,
-                                ),
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                fontSize = KeryxType.micro,
-                                modifier = Modifier.padding(bottom = 8.dp),
-                            )
-                            AccentPalettes(currentAccentColor, currentAccentColor2) { a, b ->
-                                onAccentColorChanged(a); onAccentColor2Changed(b)
-                            }
+                    }
+                    if (shown == "Appearance") SettingsShowcase(anchor = SettingsRow.APPEARANCE_BUBBLES) {
+                        SettingsChoiceLabel(stringResource(R.string.settings_bubbles))
+                        // Makeover: pick by looking — four little conversations, drawn with
+                        // the real bubble look and your accents.
+                        BubbleStylePicker(selected = bubbleStyle, onSelect = onBubbleStyleChanged)
+                    }
+                    // Makeover: palettes first — pairs that already go together, one tap for
+                    // both — then each accent's presets, and the full wheel only behind the
+                    // rainbow circle. Two 180dp wheels used to open the page.
+                    if (shown == "Appearance") SettingsShowcase(anchor = SettingsRow.APPEARANCE_ACCENT) {
+                        SettingsChoiceLabel(stringResource(R.string.settings_palette))
+                        // Which mode these colours belong to (3.0): each keeps its own.
+                        Text(
+                            stringResource(
+                                if (MaterialTheme.colorScheme.background.luminance() >= 0.5f) R.string.settings_accent_for_light
+                                else R.string.settings_accent_for_dark,
+                            ),
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            fontSize = KeryxType.micro,
+                            modifier = Modifier.padding(start = KeryxSpacing.l, bottom = KeryxSpacing.s),
+                        )
+                        AccentPalettes(currentAccentColor, currentAccentColor2) { a, b ->
+                            onAccentColorChanged(a); onAccentColor2Changed(b)
                         }
-                        Spacer(Modifier.height(18.dp))
+                        Spacer(Modifier.height(KeryxSpacing.l))
                         AccentRow(stringResource(R.string.settings_accent), currentAccentColor, onAccentColorChanged, discSize = 180.dp)
-                        Spacer(Modifier.height(16.dp))
+                        Spacer(Modifier.height(KeryxSpacing.l))
                         AccentRow(stringResource(R.string.settings_accent_2), currentAccentColor2, onAccentColor2Changed, discSize = 150.dp)
                         Text(
                             stringResource(R.string.settings_accent_2_help),
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             fontSize = KeryxType.micro,
-                            modifier = Modifier.padding(top = 6.dp),
+                            modifier = Modifier.padding(top = KeryxSpacing.s),
                         )
-                        Spacer(Modifier.height(12.dp))
+                        Spacer(Modifier.height(KeryxSpacing.m))
                         // Live gradient preview: how Accent → Accent 2 will actually blend.
                         Box(
                             modifier = Modifier
@@ -918,12 +941,12 @@ fun SettingsScreen(
                                         listOf(currentAccentColor.copy(alpha = 0.25f), currentAccentColor2.copy(alpha = 0.25f))
                                     )
                                 )
-                                .padding(horizontal = 16.dp, vertical = 8.dp)
+                                .padding(horizontal = KeryxSpacing.l, vertical = KeryxSpacing.s)
                                 .align(Alignment.CenterHorizontally)
                         ) {
                             Text(stringResource(R.string.settings_accent_preview), color = currentAccentColor2, fontWeight = FontWeight.Bold, fontSize = KeryxType.bodyLarge)
                         }
-                        Spacer(Modifier.height(16.dp))
+                        Spacer(Modifier.height(KeryxSpacing.l))
                         OutlinedButton(onClick = onResetAppearance, modifier = Modifier.align(Alignment.CenterHorizontally)) {
                             Text(stringResource(R.string.settings_reset_default))
                         }
@@ -940,7 +963,7 @@ fun SettingsScreen(
                         )
                         // E2EE is a Matrix room property; the direct door has no rooms to encrypt.
                         if (!viewModel.transportIsDirect) {
-                            Spacer(Modifier.height(8.dp))
+                            SettingsDivider()
                             SettingsSwitchRow(
                                 anchor = SettingsRow.PRIVACY_E2EE,
                                 title = stringResource(R.string.settings_row_privacy_e2ee),
@@ -958,6 +981,9 @@ fun SettingsScreen(
                     if (shown == "Privacy & Security") SettingsAnchor(SettingsRow.PRIVACY_TEXTS) { chat.keryx.app.texts.TextsSettingsCard() }
 
                     // --- Interface ---
+                    // 3.2: the switch and the two transition choices are one group; the
+                    // transition preview and the loading-animation cards are surfaces of their
+                    // own, so they follow it on the page.
                     if (shown == "Appearance") SettingsCard(stringResource(R.string.settings_card_feel)) {
                         SettingsSwitchRow(
                             anchor = SettingsRow.APPEARANCE_HAPTICS,
@@ -966,25 +992,7 @@ fun SettingsScreen(
                             checked = hapticsEnabled,
                             onCheckedChange = onHapticsChanged
                         )
-                        Spacer(Modifier.height(16.dp))
-                        SettingsAnchor(SettingsRow.APPEARANCE_LOADING) {
-                            SettingsChoiceLabel("Loading animation")
-                            // Makeover: each one runs in its own card, so you pick the motion,
-                            // not its name.
-                            LoadingStylePicker(
-                                options = listOf(
-                                    "Mascot" to "Mascot",
-                                    "Caduceus" to "Caduceus",
-                                    "Quill" to "Quill",
-                                    "Constellation" to "Constellation",
-                                    "Braille" to "Braille",
-                                    "Ember Drift" to "Ember",
-                                ),
-                                selected = animationStyle,
-                                onSelect = onAnimationStyleChanged,
-                            )
-                        }
-                        Spacer(Modifier.height(18.dp))
+                        SettingsDivider(Modifier.padding(bottom = KeryxSpacing.m))
                         SettingsAnchor(SettingsRow.APPEARANCE_TRANSITION) {
                             val transition by viewModel.prefs.roomTransition.collectAsState()
                             SettingsChoiceLabel(stringResource(R.string.settings_row_appearance_transition))
@@ -993,13 +1001,13 @@ fun SettingsScreen(
                                 selected = transition.key,
                                 onSelect = { viewModel.prefs.setRoomTransition(RoomTransition.of(it)) },
                             )
-                            Spacer(Modifier.height(6.dp))
+                            Spacer(Modifier.height(KeryxSpacing.s))
                             Text(
                                 stringResource(R.string.settings_transition_blurb, stringResource(transition.blurbRes)),
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 fontSize = KeryxType.caption,
                             )
-                            Spacer(Modifier.height(12.dp))
+                            Spacer(Modifier.height(KeryxSpacing.m))
                             val speed by viewModel.prefs.roomTransitionSpeed.collectAsState()
                             SettingsChoiceLabel(stringResource(R.string.settings_transition_speed))
                             KeryxSegmented(
@@ -1007,11 +1015,31 @@ fun SettingsScreen(
                                 selected = speed.key,
                                 onSelect = { viewModel.prefs.setRoomTransitionSpeed(RoomTransitionSpeed.of(it)) },
                             )
-                            // Makeover: the crossing itself, playing at the speed above — the
-                            // same draw the transcript uses, between two little rooms.
-                            Spacer(Modifier.height(12.dp))
-                            RoomTransitionPreview(style = transition, speed = speed)
                         }
+                    }
+                    if (shown == "Appearance") SettingsShowcase(top = KeryxSpacing.m) {
+                        // Makeover: the crossing itself, playing at the speed above — the
+                        // same draw the transcript uses, between two little rooms.
+                        val transition by viewModel.prefs.roomTransition.collectAsState()
+                        val speed by viewModel.prefs.roomTransitionSpeed.collectAsState()
+                        RoomTransitionPreview(style = transition, speed = speed)
+                    }
+                    if (shown == "Appearance") SettingsShowcase(anchor = SettingsRow.APPEARANCE_LOADING) {
+                        SettingsChoiceLabel("Loading animation")
+                        // Makeover: each one runs in its own card, so you pick the motion,
+                        // not its name.
+                        LoadingStylePicker(
+                            options = listOf(
+                                "Mascot" to "Mascot",
+                                "Caduceus" to "Caduceus",
+                                "Quill" to "Quill",
+                                "Constellation" to "Constellation",
+                                "Braille" to "Braille",
+                                "Ember Drift" to "Ember",
+                            ),
+                            selected = animationStyle,
+                            onSelect = onAnimationStyleChanged,
+                        )
                     }
 
                     // --- Sessions (direct door): what left the list, and the sweep ---
@@ -1023,17 +1051,19 @@ fun SettingsScreen(
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             fontSize = KeryxType.caption,
                         )
-                        archived.forEach { room ->
+                        archived.forEachIndexed { i, room ->
+                            if (i > 0) SettingsDivider()
                             Row(
                                 verticalAlignment = Alignment.CenterVertically,
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .clip(RoundedCornerShape(10.dp))
+                                    .clip(RoundedCornerShape(KeryxRadius.chip))
                                     .clickable {
                                         viewModel.selectRoom(room)
                                         onDismissRequest()
                                     }
-                                    .padding(vertical = 8.dp, horizontal = 4.dp),
+                                    .heightIn(min = KeryxSpacing.rowMin)
+                                    .padding(vertical = KeryxSpacing.xs),
                             ) {
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(room.name, fontSize = KeryxType.bodyLarge, fontWeight = FontWeight.Medium,
@@ -1049,14 +1079,17 @@ fun SettingsScreen(
                             }
                         }
                     }
-                    if (shown == "Sessions") SettingsCard(stringResource(R.string.settings_card_pruning), anchor = SettingsRow.SESSIONS_PRUNE) {
+                    // --- Advanced (3.2): tools for a bad day, one row away from the everyday ones ---
+                    // The sweep deletes sessions in bulk; the crash log is for bug reports. Both
+                    // stay a search away (their catalog entries point here), just not in the way.
+                    if (shown == "Advanced" && direct) SettingsCard(stringResource(R.string.settings_card_pruning), anchor = SettingsRow.SESSIONS_PRUNE) {
                         var pruneOpen by remember { mutableStateOf(false) }
                         Text(
                             stringResource(R.string.settings_prune_blurb),
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             fontSize = KeryxType.caption,
                         )
-                        Spacer(Modifier.height(10.dp))
+                        Spacer(Modifier.height(KeryxSpacing.m))
                         OutlinedButton(onClick = { pruneOpen = true }, shape = RoundedCornerShape(KeryxRadius.field)) {
                             Text(stringResource(R.string.settings_prune_button), fontSize = KeryxType.body)
                         }
@@ -1073,8 +1106,8 @@ fun SettingsScreen(
                             fontSize = KeryxType.body,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
-                        Spacer(Modifier.height(10.dp))
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Spacer(Modifier.height(KeryxSpacing.m))
+                        Row(horizontalArrangement = Arrangement.spacedBy(KeryxSpacing.s)) {
                             OutlinedButton(
                                 onClick = { viewModel.requestTour(chat.keryx.core.tour.TourPreset.QUICK) },
                                 shape = RoundedCornerShape(KeryxRadius.field),
@@ -1087,7 +1120,7 @@ fun SettingsScreen(
                         TextButton(onClick = { viewModel.requestWhatsNew() }) {
                             Text(stringResource(R.string.settings_whats_new, "3.0"), fontSize = KeryxType.body)
                         }
-                        Spacer(Modifier.height(4.dp))
+                        Spacer(Modifier.height(KeryxSpacing.xs))
                         // First-visit hints (3.0): Missions, Runs and the rest explain themselves once.
                         val hintsAgain = stringResource(R.string.settings_hints_again_toast)
                         TextButton(onClick = {
@@ -1095,7 +1128,7 @@ fun SettingsScreen(
                             viewModel.toast(hintsAgain)
                         }) { Text(stringResource(R.string.settings_hints_again), fontSize = KeryxType.body) }
                     }
-                    if (shown == "About") SettingsCard(stringResource(R.string.settings_card_diagnostics), anchor = SettingsRow.ABOUT_CRASH) {
+                    if (shown == "Advanced") SettingsCard(stringResource(R.string.settings_card_diagnostics), anchor = SettingsRow.ABOUT_CRASH) {
                         val diagContext = androidx.compose.ui.platform.LocalContext.current
                         var crashText by remember { mutableStateOf(chat.keryx.app.CrashLog.read(diagContext)) }
                         Text(
@@ -1109,8 +1142,8 @@ fun SettingsScreen(
                             color = chat.keryx.app.theme.quietInk(alpha = 0.6f),
                             fontSize = KeryxType.micro,
                         )
-                        Spacer(Modifier.height(10.dp))
-                        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Spacer(Modifier.height(KeryxSpacing.m))
+                        Row(horizontalArrangement = Arrangement.spacedBy(KeryxSpacing.s)) {
                             OutlinedButton(
                                 onClick = { chat.keryx.app.CrashLog.share(diagContext) },
                                 enabled = crashText.isNotBlank(),
@@ -1137,14 +1170,14 @@ fun SettingsScreen(
                             "Android" to "${android.os.Build.VERSION.RELEASE} (API ${android.os.Build.VERSION.SDK_INT})",
                         )
                         lines.forEach { (k, v) ->
-                            Row(modifier = Modifier.padding(vertical = 3.dp)) {
+                            Row(modifier = Modifier.padding(vertical = KeryxSpacing.xs)) {
                                 Text(k, fontSize = KeryxType.body, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.width(86.dp))
+                                    modifier = Modifier.width(88.dp))
                                 Text(v, fontSize = KeryxType.body, fontWeight = FontWeight.Medium,
                                     color = MaterialTheme.colorScheme.onSurface)
                             }
                         }
-                        Spacer(Modifier.height(10.dp))
+                        Spacer(Modifier.height(KeryxSpacing.m))
                         // The Desktop's "Copy error details": versions, door, brain — the lines a
                         // bug report needs and a person never remembers. No secrets ride along.
                         val copied = stringResource(R.string.settings_diagnostics_copied)
@@ -1159,12 +1192,33 @@ fun SettingsScreen(
                         ) { Text(stringResource(R.string.settings_copy_diagnostics), fontSize = KeryxType.body) }
                     }
 
-                    Spacer(Modifier.height(40.dp))
+                    // Room to scroll the last group clear of the bottom fade.
+                    Spacer(Modifier.height(KeryxSpacing.xxl + KeryxSpacing.s))
                 }
                 }
                 }
             }
         }
+}
+
+/**
+ * The glyph a section wears on the hub (3.2), so a search hit carries the same mark as the row
+ * it lives under. Kept beside the hub so the two cannot drift far apart.
+ */
+private fun settingsSectionIcon(section: String?): ImageVector = when (section) {
+    "Account" -> Icons.Default.Person
+    "Agent" -> Icons.Default.Memory
+    "Companion" -> Icons.Default.Pets
+    "Gateway", "Connection" -> Icons.Default.Dns
+    "Hermes Link" -> Icons.Default.Bolt
+    "Voice" -> Icons.Default.Mic
+    "Appearance" -> Icons.Default.Palette
+    "Language" -> Icons.Default.Translate
+    "Privacy & Security" -> Icons.Default.Lock
+    "Sessions" -> KeryxGlyphs.Stack
+    "About" -> Icons.Default.BugReport
+    "Advanced" -> Icons.Default.Tune
+    else -> Icons.Default.Tune
 }
 
 /**

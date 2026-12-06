@@ -140,24 +140,15 @@ fun SensesSettingsCard(modifier: Modifier = Modifier) {
 }
 
 /**
- * The settings-group card, matched to `SettingsDialog`'s private `SettingsCard` — same section
- * header, radius, surface wash and hairline. Copied rather than shared because that one is
- * file-private; if it ever goes internal, delete this.
+ * The Senses group (3.2): Settings' own [chat.keryx.app.presentation.ui.components.SettingsCard],
+ * so it reads as one more group on the page rather than a bordered box of its own.
  */
 @Composable
 private fun SensesCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     Column(modifier = modifier.fillMaxWidth()) {
-        KeryxSectionHeader(
+        chat.keryx.app.presentation.ui.components.SettingsCard(
             stringResource(R.string.settings_row_privacy_senses),
-            modifier = Modifier.padding(start = 4.dp, top = 18.dp, bottom = 8.dp),
+            content = content,
         )
-        Surface(
-            shape = RoundedCornerShape(KeryxRadius.card),
-            color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f),
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.25f)),
-            modifier = Modifier.fillMaxWidth(),
-        ) {
-            Column(modifier = Modifier.padding(16.dp), content = content)
-        }
     }
 }

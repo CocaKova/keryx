@@ -5,6 +5,30 @@ each entry's facts cross-checked against the shipped source. Some versions never
 marked, and their numbers come from the version header in their own plan doc plus the commit that names
 them.
 
+## 3.2.0-beta.3 · versionCode 171 (pre-release)
+
+The layout pass: every main screen reorganised around one idea, chrome lives on the edges.
+
+- **Chat top bar.** It names the conversation, not the app. One quiet line under the name
+  says who answers and how the link is, and while a reply is on its way it says what the agent
+  is doing. New chat is the one button; find, call, pin and the connection are under ⋯. Older
+  messages fade as they slide under the bar.
+- **Drawer.** The places are a dock along the bottom edge, under the status line, instead of
+  six tiles at the top. Your sessions get the middle. The dock steps aside while you search.
+- **Bots.** Calm rows: face, name, one status line, one mark. Everything else a bot can do is
+  a long-press away. "New agent" sits in a bar along the bottom edge; new group chat and hidden
+  bots are under ⋯.
+- **Missions.** One bar along the bottom edge holds the lane switcher and the + for a new
+  mission, and becomes the toolbar while you select. Search opens from a glyph, the owner
+  filter is one control, and refresh, switch board, select and clear done are under ⋯. Cards
+  show a title, one meta line and at most one status; long-press for open, select or archive.
+- **Settings.** Detail pages use the same inset groups as the main page, previews stand
+  between groups, search results look like the main page's rows, and pruning and the crash
+  log moved under a new "Advanced" row. Texts and Senses are groups like the rest.
+- **Under the hood.** KeryxEdgeBar, KeryxMoreMenu and keryxEdgeFade (KeryxEdges.kt), and a
+  bottom-bar slot on every place. The feel ratchet fell to 641 off-grid gaps and 124 ad-hoc
+  radii.
+
 ## 3.2.0-beta.2 · versionCode 170 (pre-release)
 
 The feel pass goes on, and takes in layout.

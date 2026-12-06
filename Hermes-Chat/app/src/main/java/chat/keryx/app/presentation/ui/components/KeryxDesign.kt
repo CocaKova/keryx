@@ -33,6 +33,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -791,6 +793,13 @@ fun KeryxSpace(
     onBack: (() -> Unit)? = null,
     /** The first-visit hint the header wears (3.0, [chat.keryx.app.presentation.tour.KeryxHints]). */
     hint: String? = null,
+    /** A bar along the bottom edge (3.2 edges, usually a [KeryxEdgeBar]): drawn to the screen's
+     *  true edge, below the content, padding for the navigation bar itself. */
+    bottomBar: (@Composable () -> Unit)? = null,
+    /** The content draws its own bar on the bottom edge (one that needs the content's state,
+     *  like Missions' lane switcher): the space stops padding the bottom, and the bar pads for
+     *  the navigation bar itself ([KeryxEdgeBar] does). */
+    ownsBottomEdge: Boolean = false,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     if (standalone) {
@@ -801,11 +810,11 @@ fun KeryxSpace(
             // Its own window, so its own notice layer: a notice raised in here (Tap-In's
             // "steered") is drawn in here, not under the dialog in the activity.
             KeryxSnackLayer(Modifier.fillMaxSize()) {
-                KeryxSpaceBody(title, onClose, modifier, liveSlot, actions, floating, onBack, hint, content)
+                KeryxSpaceBody(title, onClose, modifier, liveSlot, actions, floating, onBack, hint, bottomBar, ownsBottomEdge, content)
             }
         }
     } else {
-        KeryxSpaceBody(title, onClose, modifier, liveSlot, actions, floating, onBack, hint, content)
+        KeryxSpaceBody(title, onClose, modifier, liveSlot, actions, floating, onBack, hint, bottomBar, ownsBottomEdge, content)
     }
 }
 
@@ -1037,8 +1046,14 @@ private fun KeryxSpaceBody(
     floating: (@Composable () -> Unit)? = null,
     onBack: (() -> Unit)? = null,
     hint: String? = null,
+    bottomBar: (@Composable () -> Unit)? = null,
+    ownsBottomEdge: Boolean = false,
     content: @Composable ColumnScope.() -> Unit,
 ) {
+    // The bottom bar steps aside while the keyboard is up: the keyboard is the bottom edge then.
+    val imeUp = WindowInsets.ime.getBottom(androidx.compose.ui.platform.LocalDensity.current) > 0
+    val bar = bottomBar?.takeIf { !imeUp }
+    val edge = (bar != null || ownsBottomEdge) && !imeUp
     // Arrival breath (2.0): the space's contents rise the last few dp into place just behind the
     // nav transition — a trailing second layer of the same motion, so arriving reads as depth.
     val reduced by rememberReducedMotion()
@@ -1050,9 +1065,12 @@ private fun KeryxSpaceBody(
         Column(
             modifier = modifier
                 .fillMaxSize()
-                .padding(bottom = 12.dp)
-                // The keyboard counts as a bar: a search field's results end above it, not under it.
-                .windowInsetsPadding(WindowInsets.systemBars.union(WindowInsets.ime))
+                .then(
+                    // The keyboard counts as a bar: a search field's results end above it, not under it.
+                    if (!edge) Modifier.padding(bottom = 12.dp).windowInsetsPadding(WindowInsets.systemBars.union(WindowInsets.ime))
+                    // With a bottom bar the bar owns the bottom edge and its inset.
+                    else Modifier.windowInsetsPadding(WindowInsets.systemBars.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))
+                )
                 .graphicsLayer {
                     alpha = 0.4f + 0.6f * arrival.value
                     translationY = (1f - arrival.value) * 10.dp.toPx()
@@ -1116,7 +1134,11 @@ private fun KeryxSpaceBody(
                     )
                 }
             }
-            content()
+            if (bar == null) content()
+            else {
+                Column(Modifier.weight(1f).fillMaxWidth(), content = content)
+                bar()
+            }
         }
         if (floating != null) {
             Box(

@@ -33,6 +33,9 @@ to a touch.
    - **One row.** A row is leading icon or face, title, an optional one-line subtitle, and one
      trailing thing (a value, a switch or a chevron). It is at least `KeryxSpacing.rowMin`
      (48 dp) tall, and the whole row is the target: a switch row flips from anywhere on it.
+   - **Chrome lives on the edges.** Bars run the full width of the edge they sit on (the
+     drawer's dock, a place's action bar) and content fades as it slides under them, so the
+     controls read as part of the app's frame, not as things floating on the page.
    - **One primary action** per screen, always in the same seat. Everything else goes behind
      a ⋯ menu or a long-press. A row offers one tap; its other actions live on its page.
    - **The common case first.** What most people need most days is on the page; the rest is one
@@ -62,6 +65,9 @@ Use these instead of tuning things on the spot. They live in `KeryxDesign.kt`,
 | A list heading | `KeryxSectionHeader`, the one section voice |
 | Rows that belong together | `KeryxHubGroup` with `KeryxHubRow`s and `KeryxHubDivider`s |
 | A setting that is on or off | `SettingsSwitchRow` |
+| A place's primary action | `KeryxEdgeBar`: a bar along the bottom edge, full width, in the thumb's seat |
+| Everything else a screen can do | `KeryxMoreMenu` (the ⋯) |
+| A list that slides under a bar | `Modifier.keryxEdgeFade`: it fades at the edge, never sliced |
 
 ## Signature moments
 

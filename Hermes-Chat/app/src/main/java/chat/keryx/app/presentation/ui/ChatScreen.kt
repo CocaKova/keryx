@@ -86,6 +86,7 @@ import chat.keryx.app.presentation.ui.components.PendingSendBubble
 import chat.keryx.app.presentation.ui.components.StreamingBubble
 import chat.keryx.app.presentation.ui.components.TelemetryMessageRow
 import chat.keryx.app.presentation.ui.components.WaitingIndicator
+import chat.keryx.app.presentation.ui.components.keryxEdgeFade
 import chat.keryx.app.presentation.ui.components.WorkingStatusBar
 import chat.keryx.app.presentation.ui.components.replyPreviewText
 import chat.keryx.app.presentation.ui.components.shortSender
@@ -877,6 +878,9 @@ fun ChatScreen(
             state = listState,
             modifier = Modifier
                 .fillMaxSize()
+                // 3.2 edges: older messages fade as they slide up under the bar instead of
+                // being sliced off by it.
+                .keryxEdgeFade(top = 20.dp)
                 .then(
                     if (roomTransition == chat.keryx.app.presentation.ui.components.RoomTransition.DISSOLVE) Modifier
                         .graphicsLayer {

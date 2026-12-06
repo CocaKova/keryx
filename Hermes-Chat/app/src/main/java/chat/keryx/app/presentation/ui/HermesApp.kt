@@ -19,6 +19,7 @@ import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
+import androidx.compose.animation.togetherWith
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.background
@@ -516,79 +517,66 @@ fun HermesApp(viewModel: ChatViewModel) {
                 Column {
                 TopAppBar(
                     title = {
-                        Column {
+                        // 3.2 "Ordered": the bar names the conversation, not the app. The chat's
+                        // name is the title; one quiet line under it says who answers and how the
+                        // link is, and while a reply is on its way it says what the agent is doing
+                        // ("Reading importer.py"), the way a messaging app says "typing…". It used
+                        // to stack the KERYX wordmark, the name and up to two tinted chips.
+                        val room = currentRoom
+                        if (room == null) {
                             chat.keryx.app.presentation.ui.components.KeryxWordmark(fontSize = KeryxType.headline)
-                            currentRoom?.let { room ->
-                                // Bot Mode (2.8): a bot's forever-chat wears the bot — its
-                                // sigil in its own light, its name, and the one-word chip
-                                // that says this conversation never resets.
-                                val botHere = viewModel.bots.botForSession(room.id)
-                                // 3.0: in a bot's chat the name is the way to the other bots —
-                                // a tap opens the drawer on the bot lights.
-                                val switchBots = stringResource(R.string.chat_place_bots)
-                                Row(
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    modifier = if (botHere != null) Modifier
-                                        .clip(RoundedCornerShape(8.dp))
-                                        .clickable(onClickLabel = switchBots) { scope.launch { drawerState.open() } }
-                                    else Modifier,
-                                ) {
-                                    // A plain session on another profile (2.17.3) wears its
-                                    // agent's sigil too — just not the forever-chat chip.
-                                    val agentHere = botHere ?: viewModel.bots.agentOf(room.id)
-                                    if (agentHere != null) {
-                                        val light = chat.keryx.app.presentation.ui.components.botLightFor(agentHere.name, agentHere.label, agentHere.isDefault)
-                                        chat.keryx.app.presentation.ui.components.HeraldSigil(light, fontSize = KeryxType.caption)
-                                        Spacer(Modifier.width(4.dp))
-                                    }
-                                    Text(
-                                        text = if (botHere != null) botHere.label else shownRoomName(room.name),
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        fontSize = KeryxType.body,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis,
-                                        modifier = Modifier.weight(1f, fill = false),
-                                    )
-                                    // The two chips below print 10sp of accent on a 14% wash of
-                                    // the same accent. On parchment that is 2.77:1 — the label
-                                    // was there and could not be read. The GROUND keeps the raw
-                                    // accent (it is a light); the TEXT takes keryxAccentInk,
-                                    // which hands the accent straight back on the void.
-                                    val chipInk = chat.keryx.app.presentation.ui.components.keryxAccentInk()
-                                    val chipShape = RoundedCornerShape(
-                                        chat.keryx.app.presentation.ui.components.KeryxRadius.chip
-                                    )
-                                    if (botHere != null) {
-                                        Spacer(Modifier.width(6.dp))
+                        } else {
+                            val botHere = viewModel.bots.botForSession(room.id)
+                            val agentHere = botHere ?: viewModel.bots.agentOf(room.id)
+                            val switchBots = stringResource(R.string.chat_place_bots)
+                            val caps by viewModel.hub.reasoningCaps.collectAsState()
+                            val workLabel by viewModel.workLabel.collectAsState()
+                            val working = awaitingReply && workLabel.isNotBlank()
+                            // Who answers, in words: a bot's chat says it is one; a session on a
+                            // routed profile names the profile ("default" is the unnamed home
+                            // profile, and naming it was noise); otherwise the agent, else the model.
+                            val routed = caps?.roomProfiles?.get(room.id)
+                                ?.takeIf { !it.equals("default", ignoreCase = true) }
+                                ?.replaceFirstChar { it.uppercase() }
+                            val who = listOfNotNull(
+                                if (botHere != null) stringResource(R.string.chat_bot_chat_chip) else agentHere?.label,
+                                routed,
+                            ).joinToString(" · ").ifBlank { caps?.model.orEmpty() }
+                            Column(
+                                modifier = if (botHere != null) Modifier
+                                    .clip(RoundedCornerShape(chat.keryx.app.presentation.ui.components.KeryxRadius.chip))
+                                    // 3.0: in a bot's chat the name is the way to the other bots.
+                                    .clickable(onClickLabel = switchBots) { scope.launch { drawerState.open() } }
+                                else Modifier,
+                            ) {
+                                Text(
+                                    text = if (botHere != null) botHere.label else shownRoomName(room.name),
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    fontSize = KeryxType.titleLarge,
+                                    fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    // The link's health rides on the line: the dot breathes while
+                                    // tokens flow and warms red when the gateway is unreachable.
+                                    chat.keryx.app.presentation.ui.components.LinkHealthDot(health = linkHealth, compact = true)
+                                    Spacer(Modifier.width(chat.keryx.app.presentation.ui.components.KeryxSpacing.xs + 2.dp))
+                                    androidx.compose.animation.AnimatedContent(
+                                        targetState = if (working) workLabel else who,
+                                        transitionSpec = {
+                                            chat.keryx.app.presentation.ui.components.keryxPop()
+                                                .togetherWith(chat.keryx.app.presentation.ui.components.keryxVanish())
+                                        },
+                                        label = "barSubtitle",
+                                    ) { line ->
                                         Text(
-                                            text = stringResource(R.string.chat_bot_chat_chip),
-                                            color = chipInk,
-                                            fontSize = KeryxType.micro,
+                                            text = line,
+                                            color = if (working) chat.keryx.app.presentation.ui.components.keryxAccentInk()
+                                                else MaterialTheme.colorScheme.onSurfaceVariant,
+                                            fontSize = KeryxType.caption,
                                             maxLines = 1,
-                                            modifier = Modifier
-                                                .clip(chipShape)
-                                                .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.14f))
-                                                .padding(horizontal = 6.dp, vertical = 1.dp),
-                                        )
-                                    }
-                                    // Which agent profile answers in this room (from the gateway's
-                                    // room→profile routing map): a small tinted chip by the name.
-                                    val caps by viewModel.hub.reasoningCaps.collectAsState()
-                                    caps?.roomProfiles?.get(room.id)
-                                        // "default" is the unnamed home profile — a "Default" chip
-                                        // is noise; only the named secondaries earn the badge.
-                                        ?.takeIf { !it.equals("default", ignoreCase = true) }
-                                        ?.let { profile ->
-                                        Spacer(Modifier.width(6.dp))
-                                        Text(
-                                            text = profile.replaceFirstChar { it.uppercase() },
-                                            color = chipInk,
-                                            fontSize = KeryxType.micro,
-                                            maxLines = 1,
-                                            modifier = Modifier
-                                                .clip(chipShape)
-                                                .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.14f))
-                                                .padding(horizontal = 6.dp, vertical = 1.dp),
+                                            overflow = TextOverflow.Ellipsis,
                                         )
                                     }
                                 }
@@ -676,15 +664,6 @@ fun HermesApp(viewModel: ChatViewModel) {
                         }
                     },
                     actions = {
-                        // Hermes Link health, whispered: a tiny dot that breathes while tokens flow,
-                        // dims when idle, warms red when the gateway is unreachable. Tap opens the
-                        // Gateway — the live who/what/how of the system Keryx is pointed at. The dot
-                        // reports on the link, so it lands on the space that is about the link; the
-                        // Workshop is reached from the drawer, where you go looking for it on purpose.
-                        chat.keryx.app.presentation.ui.components.LinkHealthDot(health = linkHealth, onClick = {
-                            viewModel.hub.refreshReasoningCaps()
-                            openSpace(KeryxDest.Gateway)
-                        })
                         // Direct door: the rows ARE sessions, so "new session" means a new row.
                         // ONE tap makes it and lands you in it — no sheet, no title prompt (the
                         // first exchange titles it). Long-press for the sheet when you do want a
@@ -732,26 +711,6 @@ fun HermesApp(viewModel: ChatViewModel) {
                                     viewModel = viewModel,
                                     onDismiss = { showNewSession = false },
                                 )
-                            }
-                        }
-                        // A scheduled run, open as a room: the pin is right here, where you
-                        // finished reading it. Only over a run the Runs board knows (never over
-                        // a conversation — those pin from the drawer), and it reads the run's
-                        // own flag so the glyph and the shelf never disagree.
-                        currentRoom?.let { room ->
-                            val cronBoard by viewModel.hub.cron.collectAsState()
-                            val board = cronBoard.data
-                            if (board != null && board.isRun(room.id)) {
-                                val pinned = board.isPinned(room.id)
-                                IconButton(onClick = { viewModel.hub.cronSetPinned(room.id, !pinned) }) {
-                                    Icon(
-                                        if (pinned) chat.keryx.app.presentation.ui.components.KeryxGlyphs.PinFilled
-                                        else chat.keryx.app.presentation.ui.components.KeryxGlyphs.Pin,
-                                        contentDescription = if (pinned) stringResource(R.string.chat_unpin_run) else stringResource(R.string.chat_pin_run),
-                                        tint = if (pinned) MaterialTheme.colorScheme.primary
-                                        else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
-                                    )
-                                }
                             }
                         }
                         if (currentRoom != null) {
@@ -802,29 +761,49 @@ fun HermesApp(viewModel: ChatViewModel) {
                                     },
                                 )
                             }
-                            // Find in chat (2.16).
-                            IconButton(onClick = { viewModel.setFindOpen(!viewModel.findOpen.value) }) {
-                                Icon(
-                                    chat.keryx.app.presentation.ui.components.KeryxGlyphs.Search,
-                                    contentDescription = stringResource(R.string.chat_find_in_chat),
-                                    tint = MaterialTheme.colorScheme.primary,
-                                )
-                            }
-                            // Reasoning moved to the composer footer (2.2, the Talaria
-                            // treatment) — the dial now lives where the thinking happens.
-                            // The Call (1.22): a voice conversation with this room's agent. Needs
-                            // both voice endpoints; a missing one gets a pointer, not a dead mic.
-                            IconButton(onClick = {
-                                if (viewModel.voice.callReady()) showCall = true
-                                else viewModel.toast(appContext.getString(R.string.chat_call_needs_voice))
-                            }) {
-                                Icon(
-                                    chat.keryx.app.presentation.ui.components.KeryxGlyphs.Phone,
-                                    contentDescription = stringResource(R.string.chat_call),
-                                    tint = MaterialTheme.colorScheme.primary,
-                                )
-                            }
                         }
+                        // 3.2 "Ordered": one primary action (new chat, above) and everything else
+                        // behind ⋯ — find, the call, a run's pin, the connection. They were four
+                        // more glyphs and a dot, all the same weight as "new".
+                        val cronBoard by viewModel.hub.cron.collectAsState()
+                        val menuItems = buildList {
+                            val room = currentRoom
+                            if (room != null) {
+                                add(chat.keryx.app.presentation.ui.components.KeryxMenuItem(
+                                    chat.keryx.app.presentation.ui.components.KeryxGlyphs.Search,
+                                    stringResource(R.string.chat_find_in_chat),
+                                ) { viewModel.setFindOpen(!viewModel.findOpen.value) })
+                                // The Call (1.22): needs both voice endpoints; a missing one gets
+                                // a pointer, not a dead mic.
+                                add(chat.keryx.app.presentation.ui.components.KeryxMenuItem(
+                                    chat.keryx.app.presentation.ui.components.KeryxGlyphs.Phone,
+                                    stringResource(R.string.chat_call),
+                                ) {
+                                    if (viewModel.voice.callReady()) showCall = true
+                                    else viewModel.toast(appContext.getString(R.string.chat_call_needs_voice))
+                                })
+                                // A scheduled run, open as a room, pins from here: only over a run
+                                // the Runs board knows, reading the run's own flag.
+                                val board = cronBoard.data
+                                if (board != null && board.isRun(room.id)) {
+                                    val pinned = board.isPinned(room.id)
+                                    add(chat.keryx.app.presentation.ui.components.KeryxMenuItem(
+                                        if (pinned) chat.keryx.app.presentation.ui.components.KeryxGlyphs.PinFilled
+                                        else chat.keryx.app.presentation.ui.components.KeryxGlyphs.Pin,
+                                        if (pinned) stringResource(R.string.chat_unpin_run) else stringResource(R.string.chat_pin_run),
+                                    ) { viewModel.hub.cronSetPinned(room.id, !pinned) })
+                                }
+                            }
+                            // The link's own place; its health shows on the line under the title.
+                            add(chat.keryx.app.presentation.ui.components.KeryxMenuItem(
+                                chat.keryx.app.presentation.ui.components.KeryxGlyphs.Plug,
+                                stringResource(R.string.chat_open_gateway),
+                            ) {
+                                viewModel.hub.refreshReasoningCaps()
+                                openSpace(KeryxDest.Gateway)
+                            })
+                        }
+                        chat.keryx.app.presentation.ui.components.KeryxMoreMenu(menuItems)
                     },
                     colors = TopAppBarDefaults.topAppBarColors(
                         containerColor = Color.Transparent,

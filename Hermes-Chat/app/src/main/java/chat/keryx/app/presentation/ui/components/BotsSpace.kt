@@ -3,12 +3,14 @@ package chat.keryx.app.presentation.ui.components
 import chat.keryx.app.R
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -19,20 +21,22 @@ import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -52,7 +56,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
@@ -77,9 +80,12 @@ import kotlinx.coroutines.isActive
  * the same conversation, a Bot's routines are `hermes cron list` jobs named `[bot:<name>]`).
  *
  * Above the roster an "Active now" strip names every bot working this minute; under it the
- * rows, activity-ordered, wearing the bot's light, its role line (or the last thing said in
- * its chat), when, and a news dot. Long-press a row for its verbs: pin to the top of the
- * session list, rename, hide, routines. A quiet card at the foot says whether the gateway is
+ * rows, activity-ordered, in inset groups (group chats, then bots). Each row is calm (3.2): the
+ * bot's face in its light, its name, one quiet line (working, or when it last spoke and what
+ * it said), and one trailing mark (working, news, or a chevron). Long-press a row for its verbs:
+ * sessions, pin to the top of the session list, rename, look, routines, hide. A new bot is the
+ * place's one primary action, in the bar along the bottom edge; the rest of the header is a ⋯.
+ * A quiet card at the foot says whether the gateway is
  * armed for bot-to-bot messaging and arms it in one tap — the `hermes-bots` block on each
  * profile is exactly the flag the gateway reads before it hands a Bot Chat `message_agent`.
  */
@@ -153,6 +159,13 @@ fun BotsSpace(
         all.firstOrNull { it.name == wanted }?.let { editing = it; bots.consumeManage() }
     }
 
+    // Group chats (2.18): rooms of 2–6 bots the gateway runs. Starting one is offered once
+    // there are enough bots to fill a room, or once a room exists.
+    val groupRows = groupsPanel.data.orEmpty()
+    val canGroup = groupRows.isNotEmpty() || all.size >= chat.keryx.core.model.GroupChats.MIN_MEMBERS
+    val newGroupLabel = stringResource(R.string.agent_new_group_chat)
+    val hiddenLabel = if (showHidden) stringResource(R.string.agent_bots_hide_hidden) else stringResource(R.string.agent_bots_show_hidden)
+
     KeryxSpace(
         title = stringResource(R.string.agent_bots_title),
         hint = chat.keryx.app.presentation.tour.KeryxHints.BOTS,
@@ -162,24 +175,43 @@ fun BotsSpace(
             if (active.isNotEmpty()) ActiveNowStrip(active = active, viewModel = viewModel, onOpen = ::open)
         },
         actions = {
-            if (anyHidden) {
-                IconButton(onClick = { bots.setShowHidden(!showHidden) }) {
-                    Icon(
-                        KeryxGlyphs.Scope,
-                        contentDescription = if (showHidden) stringResource(R.string.agent_bots_hide_hidden) else stringResource(R.string.agent_bots_show_hidden),
-                        tint = if (showHidden) MaterialTheme.colorScheme.primary
-                        else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
-                    )
+            // 3.2 "Ordered": one primary action per place. A new bot is that action and sits in
+            // the bar along the bottom edge; everything else the header used to carry (show
+            // hidden bots, a new group chat) waits behind the one ⋯ here.
+            KeryxMoreMenu(
+                contentDescription = stringResource(R.string.bots32_more),
+                items = buildList {
+                    if (canGroup) add(KeryxMenuItem(KeryxGlyphs.Robot, newGroupLabel) { creatingGroup = true })
+                    if (anyHidden) add(KeryxMenuItem(KeryxGlyphs.Scope, hiddenLabel) { bots.setShowHidden(!showHidden) })
+                },
+            )
+        },
+        // The place's one primary action, full width along the bottom edge: the thumb's seat,
+        // the same on every place that has one. The empty state carries its own "make the first
+        // one" button, so no bar there: two buttons for one thing would be two primary actions.
+        bottomBar = if (snap != null && all.isNotEmpty()) {
+            {
+                KeryxEdgeBar {
+                    val fill = keryxAccentInk()
+                    Button(
+                        onClick = { creating = true },
+                        shape = RoundedCornerShape(KeryxRadius.field),
+                        colors = ButtonDefaults.buttonColors(containerColor = fill, contentColor = contrastColorFor(fill)),
+                        modifier = Modifier.weight(1f).heightIn(min = KeryxSpacing.rowMin),
+                    ) {
+                        Icon(KeryxGlyphs.Plus, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Spacer(Modifier.width(KeryxSpacing.s))
+                        Text(stringResource(R.string.agent_new_agent), fontWeight = FontWeight.SemiBold)
+                    }
                 }
             }
-            IconButton(onClick = { creating = true }) {
-                Icon(KeryxGlyphs.Plus, contentDescription = stringResource(R.string.agent_new_agent), tint = MaterialTheme.colorScheme.primary)
-            }
-        },
+        } else null,
     ) {
         PanelErrorLine(panel.error)
         when {
             snap == null -> if (panel.error == null) PanelLoading()
+            // The empty state carries its own "make the first one" button, so no edge bar here:
+            // two buttons for the same thing would be two primary actions.
             all.isEmpty() -> KeryxEmptyState(
                 title = stringResource(R.string.agent_bots_empty_title),
                 body = stringResource(R.string.agent_bots_empty_body),
@@ -187,91 +219,90 @@ fun BotsSpace(
                 actionLabel = stringResource(R.string.agent_bots_make_first),
                 onAction = { creating = true },
             )
-            else -> LazyColumn(
-                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                if (all.size > 5) {
-                    item(key = "search") {
-                        OutlinedTextField(
-                            value = query,
-                            onValueChange = { query = it },
-                            singleLine = true,
-                            placeholder = { Text(stringResource(R.string.agent_bots_search), fontSize = KeryxType.body) },
-                            leadingIcon = { Icon(KeryxGlyphs.Search, contentDescription = null, modifier = Modifier.size(16.dp)) },
-                            shape = RoundedCornerShape(KeryxRadius.field),
-                            modifier = Modifier.fillMaxWidth(),
-                        )
-                    }
-                }
-                // Group chats (2.18): rooms of 2–6 bots the gateway runs, above the roster.
-                val groupRows = groupsPanel.data.orEmpty()
-                if (groupRows.isNotEmpty() || all.size >= chat.keryx.core.model.GroupChats.MIN_MEMBERS) {
-                    item(key = "groups-head") {
-                        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-                            Text(
-                                stringResource(R.string.agent_group_chats),
-                                fontSize = KeryxType.caption,
-                                fontWeight = FontWeight.SemiBold,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.weight(1f),
+            else -> {
+                LazyColumn(
+                    // The list fades as it reaches the edge bar, so rows slide under the edge
+                    // instead of being sliced by it; the bottom padding lets the last row clear it.
+                    modifier = Modifier.weight(1f).keryxEdgeFade(bottom = KeryxSpacing.l),
+                    contentPadding = PaddingValues(
+                        start = KeryxSpacing.gutter, end = KeryxSpacing.gutter,
+                        top = KeryxSpacing.s, bottom = KeryxSpacing.xl,
+                    ),
+                ) {
+                    if (all.size > 5) {
+                        item(key = "search") {
+                            OutlinedTextField(
+                                value = query,
+                                onValueChange = { query = it },
+                                singleLine = true,
+                                placeholder = { Text(stringResource(R.string.agent_bots_search), fontSize = KeryxType.body) },
+                                leadingIcon = { Icon(KeryxGlyphs.Search, contentDescription = null, modifier = Modifier.size(16.dp)) },
+                                shape = RoundedCornerShape(KeryxRadius.field),
+                                modifier = Modifier.fillMaxWidth(),
                             )
-                            TextButton(onClick = { creatingGroup = true }) { Text(stringResource(R.string.agent_new_group_chat)) }
                         }
                     }
-                    items(groupRows, key = { "group:" + it.room.roomId }) { row ->
-                        GroupRoomRow(row = row, onOpen = { onOpenGroup(row.room) })
+                    // Rooms and bots are two kinds of thing, so two inset groups under two labels
+                    // (3.2): rooms above, as before, because a room holds several of the bots below.
+                    if (groupRows.isNotEmpty()) {
+                        item(key = "groups") {
+                            KeryxHubGroup(label = stringResource(R.string.agent_group_chats)) {
+                                groupRows.forEachIndexed { i, row ->
+                                    if (i > 0) BotDivider()
+                                    GroupRoomRow(row = row, onOpen = { onOpenGroup(row.room) })
+                                }
+                            }
+                        }
                     }
-                    item(key = "bots-head") {
-                        Text(
-                            stringResource(R.string.agent_bots_title),
-                            fontSize = KeryxType.caption,
-                            fontWeight = FontWeight.SemiBold,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.padding(top = 6.dp),
+                    if (ordered.isNotEmpty()) {
+                        item(key = "bots") {
+                            // The label only earns its place when there is another group to tell apart.
+                            KeryxHubGroup(label = if (groupRows.isNotEmpty()) stringResource(R.string.agent_bots_title) else null) {
+                                ordered.forEachIndexed { i, bot ->
+                                    if (i > 0) BotDivider()
+                                    BotRow(
+                                        bot = bot,
+                                        viewModel = viewModel,
+                                        active = bot.name in busy || BotRoster.isActive(bot, now, busy),
+                                        unread = BotRoster.unread(bot, seen),
+                                        pinned = bot.name in pinned,
+                                        routines = routineCounts[bot.name.lowercase()] ?: 0,
+                                        onOpen = { open(bot) },
+                                        onNewSession = {
+                                            viewModel.sessions.createSession("", profile = bot) { err ->
+                                                err?.let { viewModel.toast(botsCtx.getString(R.string.agent_bots_session_failed, bot.label, chat.keryx.core.model.FriendlyError.of(it.toString()))) }
+                                            }
+                                            onOpened()
+                                        },
+                                        onPin = { bots.setPinned(bot.name, !(bot.name in pinned)) },
+                                        onEdit = { editing = bot },
+                                        onLook = { looking = bot },
+                                        onHide = { bots.configure(bot, hidden = !bot.hidden) { err -> err?.let(viewModel::toast) } },
+                                        onRoutines = { routinesFor = bot },
+                                        onSessions = { sessionsFor = bot },
+                                        onFresh = { freshFor = bot },
+                                    )
+                                }
+                            }
+                        }
+                    }
+                    item(key = "messaging") {
+                        Spacer(Modifier.height(KeryxSpacing.group))
+                        MessagingCard(
+                            armed = snap.messagingArmed,
+                            protocolOn = snap.protocolEnabled,
+                            managed = all.count { it.managed },
+                            total = all.size,
+                            busy = enabling,
+                            onEnable = {
+                                enabling = true
+                                bots.enableMessaging { err ->
+                                    enabling = false
+                                    viewModel.toast(err?.let { botsCtx.getString(R.string.agent_bots_arm_failed, it) } ?: botsCtx.getString(R.string.agent_bots_armed))
+                                }
+                            },
                         )
                     }
-                }
-                items(ordered, key = { it.name }) { bot ->
-                    BotRow(
-                        bot = bot,
-                        viewModel = viewModel,
-                        active = bot.name in busy || BotRoster.isActive(bot, now, busy),
-                        unread = BotRoster.unread(bot, seen),
-                        pinned = bot.name in pinned,
-                        routines = routineCounts[bot.name.lowercase()] ?: 0,
-                        onOpen = { open(bot) },
-                        onNewSession = {
-                            viewModel.sessions.createSession("", profile = bot) { err ->
-                                err?.let { viewModel.toast(botsCtx.getString(R.string.agent_bots_session_failed, bot.label, chat.keryx.core.model.FriendlyError.of(it.toString()))) }
-                            }
-                            onOpened()
-                        },
-                        onPin = { bots.setPinned(bot.name, !(bot.name in pinned)) },
-                        onEdit = { editing = bot },
-                        onLook = { looking = bot },
-                        onHide = { bots.configure(bot, hidden = !bot.hidden) { err -> err?.let(viewModel::toast) } },
-                        onRoutines = { routinesFor = bot },
-                        onSessions = { sessionsFor = bot },
-                        onFresh = { freshFor = bot },
-                    )
-                }
-                item(key = "messaging") {
-                    Spacer(Modifier.height(6.dp))
-                    MessagingCard(
-                        armed = snap.messagingArmed,
-                        protocolOn = snap.protocolEnabled,
-                        managed = all.count { it.managed },
-                        total = all.size,
-                        busy = enabling,
-                        onEnable = {
-                            enabling = true
-                            bots.enableMessaging { err ->
-                                enabling = false
-                                viewModel.toast(err?.let { botsCtx.getString(R.string.agent_bots_arm_failed, it) } ?: botsCtx.getString(R.string.agent_bots_armed))
-                            }
-                        },
-                    )
                 }
             }
         }
@@ -338,36 +369,63 @@ fun BotsSpace(
     }
 }
 
-/** One group chat in the list: its members' sigils, its name, and the newest thing said. */
+/**
+ * One group chat, lying flat in its group (3.2): its members' sigils, its name, the newest thing
+ * said, and when. The whole row opens the room.
+ */
 @Composable
 private fun GroupRoomRow(row: chat.keryx.app.presentation.GroupsDelegate.RoomRow, onOpen: () -> Unit) {
-    KeryxCard(onClick = onOpen) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            row.room.members.take(chat.keryx.core.model.GroupChats.MAX_MEMBERS).forEach { m ->
-                HeraldSigil(botLightFor(m.profile, m.label, m.profile == "default"), fontSize = KeryxType.caption)
-            }
-            Spacer(Modifier.width(8.dp))
+    val source = remember { MutableInteractionSource() }
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .fillMaxWidth()
+            .keryxPressScale(source, scale = GROUPED_PRESS_SCALE)
+            .clip(RoundedCornerShape(KeryxRadius.field))
+            .clickable(interactionSource = source, indication = androidx.compose.material3.ripple(), onClick = onOpen)
+            .heightIn(min = KeryxSpacing.rowMin)
+            .padding(horizontal = KeryxSpacing.m, vertical = KeryxSpacing.s),
+    ) {
+        row.room.members.take(chat.keryx.core.model.GroupChats.MAX_MEMBERS).forEach { m ->
+            HeraldSigil(botLightFor(m.profile, m.label, m.profile == "default"), fontSize = KeryxType.caption)
+        }
+        Spacer(Modifier.width(KeryxSpacing.m))
+        Column(Modifier.weight(1f)) {
             Text(
                 row.room.name,
                 fontSize = KeryxType.title,
                 fontWeight = FontWeight.Medium,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(1f),
             )
-            if (row.room.updatedAt > 0) {
-                Text(relativeWhen(row.room.updatedAt), fontSize = KeryxType.micro, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
+            Text(
+                row.preview ?: row.room.members.joinToString(", ") { it.label },
+                fontSize = KeryxType.caption,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
-        Text(
-            row.preview ?: row.room.members.joinToString(", ") { it.label },
-            fontSize = KeryxType.caption,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-        )
+        if (row.room.updatedAt > 0) {
+            Spacer(Modifier.width(KeryxSpacing.s))
+            Text(relativeWhen(row.room.updatedAt), fontSize = KeryxType.micro, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
     }
 }
+
+/** The hairline between two rows of a group, starting under the names rather than the faces. */
+@Composable
+private fun BotDivider() {
+    androidx.compose.material3.HorizontalDivider(
+        thickness = 0.5.dp,
+        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f),
+        // Row inset + face + gap, so the line runs from the text column to the row's end.
+        modifier = Modifier.padding(start = KeryxSpacing.m + BOT_FACE + KeryxSpacing.m, end = KeryxSpacing.m),
+    )
+}
+
+/** A face in the roster. 40 dp sits inside a 48 dp row with the row's own 4 dp breathing room. */
+private val BOT_FACE = 40.dp
 
 /** Start a group chat: a name and 2–6 bots. The gateway hosts it from then on. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -384,7 +442,7 @@ private fun NewGroupSheet(
     var error by remember { mutableStateOf<String?>(null) }
     val count = picked.size
     KeryxSheet(onDismiss = onDismiss, title = stringResource(R.string.agent_new_group_chat)) {
-        Column(Modifier.padding(horizontal = 20.dp).padding(bottom = 28.dp)) {
+        Column(Modifier.padding(horizontal = KeryxSpacing.gutter).padding(bottom = 28.dp)) {
             OutlinedTextField(
                 value = name,
                 onValueChange = { name = it },
@@ -393,7 +451,7 @@ private fun NewGroupSheet(
                 shape = RoundedCornerShape(KeryxRadius.field),
                 modifier = Modifier.fillMaxWidth(),
             )
-            Spacer(Modifier.height(10.dp))
+            Spacer(Modifier.height(KeryxSpacing.m))
             Text(
                 stringResource(R.string.agent_group_pick, chat.keryx.core.model.GroupChats.MIN_MEMBERS, chat.keryx.core.model.GroupChats.MAX_MEMBERS, count),
                 fontSize = KeryxType.caption,
@@ -417,12 +475,12 @@ private fun NewGroupSheet(
                         .padding(vertical = 8.dp),
                 ) {
                     androidx.compose.material3.Checkbox(checked = on, onCheckedChange = null)
-                    Spacer(Modifier.width(6.dp))
+                    Spacer(Modifier.width(KeryxSpacing.s))
                     HeraldSigil(botLightFor(bot.name, bot.label, bot.isDefault), fontSize = KeryxType.caption)
                     Spacer(Modifier.width(4.dp))
                     Text(bot.label, fontSize = KeryxType.body)
                     if (!joinable || bot.description.isNotBlank()) {
-                        Spacer(Modifier.width(6.dp))
+                        Spacer(Modifier.width(KeryxSpacing.s))
                         Text(
                             if (joinable) bot.description else stringResource(R.string.agent_group_cant_join),
                             fontSize = KeryxType.micro,
@@ -467,8 +525,8 @@ private fun BotSessionsSheet(
         value = viewModel.bots.sessions(bot)
     }
     KeryxSheet(onDismiss = onDismiss, title = stringResource(R.string.agent_bot_sessions_title, bot.label)) {
-        Column(Modifier.padding(horizontal = 20.dp).padding(bottom = 28.dp)) {
-            Spacer(Modifier.height(6.dp))
+        Column(Modifier.padding(horizontal = KeryxSpacing.gutter).padding(bottom = 28.dp)) {
+            Spacer(Modifier.height(KeryxSpacing.s))
             val r = result
             when {
                 r == null -> Text(stringResource(R.string.agent_loading), fontSize = KeryxType.caption, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -533,7 +591,7 @@ private fun ActiveNowStrip(active: List<BotProfile>, viewModel: ChatViewModel, o
             fontSize = KeryxType.micro, letterSpacing = 1.5.sp, fontWeight = FontWeight.SemiBold,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        Spacer(Modifier.width(10.dp))
+        Spacer(Modifier.width(KeryxSpacing.s))
         active.forEach { bot ->
             val light = botLightFor(bot.name, bot.label, bot.isDefault)
             Row(
@@ -546,7 +604,7 @@ private fun ActiveNowStrip(active: List<BotProfile>, viewModel: ChatViewModel, o
                     .padding(horizontal = 8.dp, vertical = 4.dp),
             ) {
                 BotFace(bot = bot, viewModel = viewModel, size = 18.dp, working = true)
-                Spacer(Modifier.width(6.dp))
+                Spacer(Modifier.width(KeryxSpacing.xs))
                 Text(bot.label, fontSize = KeryxType.caption, color = light.accent, fontWeight = FontWeight.Medium, maxLines = 1)
             }
         }
@@ -628,6 +686,18 @@ fun BotFace(
     }
 }
 
+/**
+ * One bot in the roster (3.2, calm): its face, its name, one quiet line, one trailing thing.
+ * The face carries the bot's light and its mascot (3.1), and ripples while the bot works, so the
+ * row needs no chips for that. The quiet line says what it is doing: "Working…", or when it last
+ * spoke and what it said (else its role, else an invitation to start).
+ *
+ * Tap opens its Bot Chat, as it always has. Everything else a bot can do (its sessions, a side
+ * session, a fresh Bot Chat, pin, edit, look, routines, hide) is in its long-press menu, which
+ * also names what the row no longer spells out: main, model, and whether the gateway manages it.
+ * A bot that is not managed (no `hermes-bots` block yet) still opens and chats; it just cannot be
+ * messaged by other bots until the card at the foot arms it.
+ */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun BotRow(
@@ -654,100 +724,140 @@ private fun BotRow(
     val haptics = LocalKeryxHaptics.current
     var menu by remember { mutableStateOf(false) }
     val light = botLightFor(bot.name, bot.label, bot.isDefault)
-    val shape = RoundedCornerShape(KeryxRadius.card)
-    val fill = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = if (bot.hidden) 0.18f else 0.35f)
+    val source = remember { MutableInteractionSource() }
+    // A hidden bot (shown only while "show hidden" is on) reads as set aside, not as broken.
+    val ink = MaterialTheme.colorScheme.onSurface.copy(alpha = if (bot.hidden) 0.55f else 1f)
+    val said = bot.canonical?.preview?.takeIf { it.isNotBlank() && !chat.keryx.core.model.SilenceTokens.isSilent(it) }
+        ?: bot.description.takeIf { it.isNotBlank() }
+        ?: stringResource(R.string.agent_bot_tap_to_start, bot.label)
+    val whenSaid = bot.canonical?.lastActive?.takeIf { it > 0 }?.let { relativeWhen(it) }
+    val line = when {
+        active -> stringResource(R.string.chat_working)
+        whenSaid != null -> "$whenSaid · $said"
+        else -> said
+    }
     Box {
         Row(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
                 .fillMaxWidth()
-                .clip(shape)
-                .background(fill)
-                .keryxShimmerBorder(active = active, baseColor = light.accent.copy(alpha = if (unread) 0.45f else 0.2f), shape = shape)
+                .keryxPressScale(source, scale = GROUPED_PRESS_SCALE)
+                .clip(RoundedCornerShape(KeryxRadius.field))
                 .combinedClickable(
-                    onClick = onOpen,
+                    interactionSource = source,
+                    indication = androidx.compose.material3.ripple(),
+                    onLongClickLabel = stringResource(R.string.bots32_actions_for, bot.label),
                     onLongClick = { haptics.press(); menu = true },
+                    onClick = onOpen,
                 )
-                .padding(horizontal = 12.dp, vertical = 10.dp),
+                .heightIn(min = KeryxSpacing.rowMin)
+                .padding(horizontal = KeryxSpacing.m, vertical = KeryxSpacing.s),
         ) {
-            BotFace(bot = bot, viewModel = viewModel, size = 40.dp, working = active)
-            Spacer(Modifier.width(12.dp))
+            BotFace(bot = bot, viewModel = viewModel, size = BOT_FACE, working = active)
+            Spacer(Modifier.width(KeryxSpacing.m))
             Column(Modifier.weight(1f)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        bot.label,
-                        fontSize = KeryxType.title,
-                        fontWeight = if (unread) FontWeight.SemiBold else FontWeight.Medium,
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = if (bot.hidden) 0.55f else 1f),
-                        maxLines = 1, overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f, fill = false),
-                    )
-                    if (bot.isDefault) Chip(stringResource(R.string.agent_bot_main), MaterialTheme.colorScheme.primary)
-                    if (pinned) {
-                        Spacer(Modifier.width(4.dp))
-                        Icon(KeryxGlyphs.PinFilled, contentDescription = stringResource(R.string.agent_pinned), tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(12.dp))
-                    }
-                    if (routines > 0) Chip(pluralStringResource(R.plurals.agent_routines_count, routines, routines), light.accent)
-                }
-                val line = bot.canonical?.preview?.takeIf { it.isNotBlank() && !chat.keryx.core.model.SilenceTokens.isSilent(it) }
-                    ?: bot.description.takeIf { it.isNotBlank() }
-                    ?: stringResource(R.string.agent_bot_tap_to_start, bot.label)
+                Text(
+                    bot.label,
+                    fontSize = KeryxType.title,
+                    fontWeight = if (unread) FontWeight.SemiBold else FontWeight.Medium,
+                    color = ink,
+                    maxLines = 1, overflow = TextOverflow.Ellipsis,
+                )
                 Text(
                     line,
                     fontSize = KeryxType.caption,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1, overflow = TextOverflow.Ellipsis,
                 )
-                val meta = buildString {
-                    bot.canonical?.lastActive?.takeIf { it > 0 }?.let { append(relativeWhen(it)) }
-                    if (bot.model.isNotBlank()) { if (isNotEmpty()) append(" · "); append(bot.model) }
-                    if (!bot.managed) { if (isNotEmpty()) append(" · "); append(stringResource(R.string.agent_bot_not_armed)) }
-                }
-                if (meta.isNotEmpty()) Text(meta, fontSize = KeryxType.micro, color = chat.keryx.app.theme.quietInk(alpha = 0.7f), maxLines = 1)
             }
-            if (unread) {
-                Spacer(Modifier.width(8.dp))
-                Box(Modifier.size(8.dp).clip(CircleShape).background(light.accent))
+            Spacer(Modifier.width(KeryxSpacing.s))
+            // One trailing thing, the most urgent first: working (the same green the Active now
+            // strip breathes), then news in the bot's own light, else the way in.
+            when {
+                active -> KeryxBreathingDot(color = KeryxStatus.good, alive = true, size = 8.dp)
+                unread -> Box(Modifier.size(8.dp).clip(CircleShape).background(light.accent))
+                else -> Icon(
+                    KeryxGlyphs.ChevronRight, contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
+                    modifier = Modifier.size(20.dp),
+                )
             }
         }
-        DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-            DropdownMenuItem(text = { Text(stringResource(R.string.agent_open_chat)) }, onClick = { menu = false; onOpen() })
-            DropdownMenuItem(text = { Text(stringResource(R.string.agent_spoke_sessions)) }, onClick = { menu = false; onSessions() })
-            DropdownMenuItem(text = { Text(stringResource(R.string.agent_new_side_session)) }, onClick = { menu = false; onNewSession() })
-            if (bot.canonical != null) {
-                DropdownMenuItem(text = { Text(stringResource(R.string.agent_start_fresh_bot_chat)) }, onClick = { menu = false; onFresh() })
-            }
-            DropdownMenuItem(
-                text = { Text(if (pinned) stringResource(R.string.agent_unpin_sessions) else stringResource(R.string.agent_pin_sessions)) },
-                onClick = { menu = false; onPin() },
-            )
-            DropdownMenuItem(text = { Text(stringResource(R.string.agent_edit_name_role)) }, onClick = { menu = false; onEdit() })
-            DropdownMenuItem(text = { Text(stringResource(R.string.look_change)) }, onClick = { menu = false; onLook() })
-            DropdownMenuItem(text = { Text(if (routines > 0) stringResource(R.string.agent_routines_n, routines) else stringResource(R.string.agent_routines)) }, onClick = { menu = false; onRoutines() })
-            DropdownMenuItem(
-                text = { Text(if (bot.hidden) stringResource(R.string.agent_unhide) else stringResource(R.string.agent_hide_from_roster)) },
-                onClick = { menu = false; onHide() },
-            )
-        }
+        BotMenu(
+            open = menu,
+            onDismiss = { menu = false },
+            bot = bot,
+            routines = routines,
+            items = listOfNotNull(
+                KeryxMenuItem(KeryxGlyphs.NewChat, stringResource(R.string.agent_open_chat), onClick = onOpen),
+                KeryxMenuItem(KeryxGlyphs.Stack, stringResource(R.string.agent_spoke_sessions), onClick = onSessions),
+                KeryxMenuItem(KeryxGlyphs.Plus, stringResource(R.string.agent_new_side_session), onClick = onNewSession),
+                if (bot.canonical != null) KeryxMenuItem(KeryxGlyphs.Refresh, stringResource(R.string.agent_start_fresh_bot_chat), onClick = onFresh) else null,
+                KeryxMenuItem(
+                    if (pinned) KeryxGlyphs.PinFilled else KeryxGlyphs.Pin,
+                    if (pinned) stringResource(R.string.agent_unpin_sessions) else stringResource(R.string.agent_pin_sessions),
+                    onClick = onPin,
+                ),
+                KeryxMenuItem(KeryxGlyphs.Person, stringResource(R.string.agent_edit_name_role), onClick = onEdit),
+                KeryxMenuItem(KeryxGlyphs.Swatch, stringResource(R.string.look_change), onClick = onLook),
+                KeryxMenuItem(
+                    KeryxGlyphs.Calendar,
+                    if (routines > 0) stringResource(R.string.agent_routines_n, routines) else stringResource(R.string.agent_routines),
+                    onClick = onRoutines,
+                ),
+                KeryxMenuItem(
+                    KeryxGlyphs.Scope,
+                    if (bot.hidden) stringResource(R.string.agent_unhide) else stringResource(R.string.agent_hide_from_roster),
+                    onClick = onHide,
+                ),
+            ),
+        )
     }
 }
 
+/**
+ * A bot's long-press menu, dressed like [KeryxMoreMenu] so every "what else can this do" in the
+ * app looks the same, but opened by the row's long-press rather than a ⋯ button. Its head names
+ * the bot and the facts the calm row leaves out (main, model, not armed), so they are one
+ * long-press away instead of gone.
+ */
 @Composable
-private fun Chip(text: String, color: Color) {
-    Spacer(Modifier.width(6.dp))
-    Text(
-        text,
-        // 9sp of a hue on a 14% wash of the SAME hue: 2.96:1 on parchment with the default
-        // accent. The ground is the light, the label is ink pressed out of it — and on the
-        // void keryxAccentInk hands the hue straight back, so dark mode is unchanged.
-        color = keryxAccentInk(color),
-        fontSize = KeryxType.micro,
-        maxLines = 1,
-        modifier = Modifier
-            .clip(RoundedCornerShape(KeryxRadius.chip))
-            .background(color.copy(alpha = 0.14f))
-            .padding(horizontal = 5.dp, vertical = 1.dp),
-    )
+private fun BotMenu(open: Boolean, onDismiss: () -> Unit, bot: BotProfile, routines: Int, items: List<KeryxMenuItem>) {
+    val facts = listOfNotNull(
+        if (bot.isDefault) stringResource(R.string.agent_bot_main) else null,
+        bot.model.takeIf { it.isNotBlank() },
+        if (!bot.managed) stringResource(R.string.agent_bot_not_armed) else null,
+        if (routines > 0) pluralStringResource(R.plurals.agent_routines_count, routines, routines) else null,
+    ).joinToString(" · ")
+    DropdownMenu(
+        expanded = open,
+        onDismissRequest = onDismiss,
+        modifier = Modifier.widthIn(min = 200.dp),
+        shape = RoundedCornerShape(KeryxRadius.card),
+        containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.97f),
+        shadowElevation = 16.dp,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f)),
+    ) {
+        Column(Modifier.padding(horizontal = KeryxSpacing.gutter, vertical = KeryxSpacing.s)) {
+            Text(bot.label, fontSize = KeryxType.body, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            if (facts.isNotEmpty()) {
+                Text(facts, fontSize = KeryxType.micro, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            }
+        }
+        androidx.compose.material3.HorizontalDivider(
+            thickness = 0.5.dp,
+            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f),
+        )
+        items.forEach { item ->
+            val tint = if (item.destructive) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface
+            DropdownMenuItem(
+                text = { Text(item.label, fontSize = KeryxType.bodyLarge, color = tint) },
+                leadingIcon = { Icon(item.icon, contentDescription = null, tint = tint.copy(alpha = 0.8f), modifier = Modifier.size(20.dp)) },
+                onClick = { onDismiss(); item.onClick() },
+                modifier = Modifier.heightIn(min = KeryxSpacing.rowMin),
+            )
+        }
+    }
 }
 
 /**
@@ -816,8 +926,8 @@ private fun BotEditSheet(
     val slug = BotRoster.slug(name)
     val taken = bot == null && existing.any { it.name == slug }
     KeryxSheet(onDismiss = onDismiss, title = if (bot == null) stringResource(R.string.agent_new_agent) else stringResource(R.string.agent_edit_named, bot.label), sheetState = sheetState) {
-        Column(Modifier.padding(horizontal = 20.dp).padding(bottom = 28.dp)) {
-            Spacer(Modifier.height(6.dp))
+        Column(Modifier.padding(horizontal = KeryxSpacing.gutter).padding(bottom = 28.dp)) {
+            Spacer(Modifier.height(KeryxSpacing.s))
             if (bot != null) {
                 // The face is the door to its own picker: tap it to change how the bot looks.
                 Row(
@@ -826,10 +936,10 @@ private fun BotEditSheet(
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(KeryxRadius.card))
                         .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onLook)
-                        .padding(vertical = 6.dp),
+                        .padding(vertical = KeryxSpacing.s),
                 ) {
                     BotFace(bot = bot, viewModel = viewModel, size = 56.dp)
-                    Spacer(Modifier.width(14.dp))
+                    Spacer(Modifier.width(KeryxSpacing.l))
                     Column(Modifier.weight(1f)) {
                         Text(stringResource(R.string.look_change), fontSize = KeryxType.body, fontWeight = FontWeight.Medium)
                         Text(stringResource(R.string.look_change_hint), fontSize = KeryxType.micro, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -874,9 +984,9 @@ private fun BotEditSheet(
                 modifier = Modifier.fillMaxWidth(),
             )
             if (bot == null && existing.isNotEmpty()) {
-                Spacer(Modifier.height(10.dp))
+                Spacer(Modifier.height(KeryxSpacing.m))
                 KeryxSectionHeader(stringResource(R.string.agent_start_from))
-                Spacer(Modifier.height(6.dp))
+                Spacer(Modifier.height(KeryxSpacing.s))
                 Row(Modifier.horizontalScroll(rememberScrollState())) {
                     ClonePill(stringResource(R.string.agent_fresh_profile), cloneFrom == null) { cloneFrom = null }
                     existing.filter { !it.hidden }.forEach { src ->
@@ -891,7 +1001,7 @@ private fun BotEditSheet(
                 )
             }
             error?.let {
-                Spacer(Modifier.height(6.dp))
+                Spacer(Modifier.height(KeryxSpacing.s))
                 Text(it, color = KeryxStatus.bad, fontSize = KeryxType.caption)
             }
             Spacer(Modifier.height(12.dp))
@@ -938,12 +1048,12 @@ private fun ClonePill(label: String, selected: Boolean, onClick: () -> Unit) {
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier
-            .padding(end = 6.dp)
+            .padding(end = KeryxSpacing.s)
             .defaultMinSize(minHeight = 44.dp)
             .clip(RoundedCornerShape(KeryxRadius.chip))
             .background(if (selected) accent.copy(alpha = 0.16f) else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f))
             .keryxPressable(onClick = onClick)
-            .padding(horizontal = 12.dp, vertical = 5.dp),
+            .padding(horizontal = 12.dp, vertical = KeryxSpacing.xs),
     ) {
         Text(
             label,
@@ -961,8 +1071,8 @@ private fun BotRoutinesSheet(bot: BotProfile, viewModel: ChatViewModel, onOpenRu
     LaunchedEffect(Unit) { viewModel.hub.refreshJobs() }
     val jobs = remember(jobsPanel.data) { viewModel.bots.routines(bot) }
     KeryxSheet(onDismiss = onDismiss, title = stringResource(R.string.agent_bot_routines_title, bot.label)) {
-        Column(Modifier.padding(horizontal = 20.dp).padding(bottom = 28.dp)) {
-            Spacer(Modifier.height(6.dp))
+        Column(Modifier.padding(horizontal = KeryxSpacing.gutter).padding(bottom = 28.dp)) {
+            Spacer(Modifier.height(KeryxSpacing.s))
             if (jobs.isEmpty()) {
                 Text(
                     stringResource(R.string.agent_routines_empty, bot.label, BotRoster.routineTag(bot.name)),
@@ -981,7 +1091,7 @@ private fun BotRoutinesSheet(bot: BotProfile, viewModel: ChatViewModel, onOpenRu
                             fontSize = KeryxType.micro, color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
-                    Spacer(Modifier.height(6.dp))
+                    Spacer(Modifier.height(KeryxSpacing.s))
                 }
             }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
