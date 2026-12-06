@@ -335,6 +335,10 @@ fun MessageMedia(
                 ) { showFullscreen = false }
             }
         } else if (bmp != null) {
+            // 3.2: the app's viewer when the root hosts one, so the photo grows out of this spot
+            // and can be dragged back into it; the old full-screen dialog only without a host.
+            val viewer = LocalPhotoViewer.current
+            val origin = remember { OriginTracker() }
             Image(
                 bitmap = bmp,
                 contentDescription = fileName.ifBlank { stringResource(R.string.chat_image) },
@@ -342,8 +346,12 @@ fun MessageMedia(
                 modifier = Modifier
                     .widthIn(max = 260.dp)
                     .heightIn(max = 320.dp)
+                    .then(origin.modifier())
                     .clip(RoundedCornerShape(12.dp))
-                    .clickable { showFullscreen = true },
+                    .clickable {
+                        if (viewer != null) viewer.show(listOf(ViewerPhoto(loadKey, fileName, loader)), 0, origin.rect)
+                        else showFullscreen = true
+                    },
             )
             if (showFullscreen) {
                 // Fullscreen gets its own sharper decode (short edge ≈ screen width, uncached,
@@ -796,7 +804,7 @@ private fun FullscreenImageViewer(
  * icons survive light content behind them.
  */
 @Composable
-private fun MediaActionBar(
+internal fun MediaActionBar(
     fileName: String,
     kind: MediaKind,
     bytesProvider: suspend () -> ByteArray?,

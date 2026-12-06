@@ -854,4 +854,6 @@
     <string name="chat_agent_this_chat">Este chat</string>
     <string name="chat_agent_new_chat">Chat nuevo</string>
     <string name="chat_agent_tab_blurb">Un chat se queda con su agente. Elige otro para empezar un chat nuevo con él.</string>
+    <string name="chat_photo_stack">Foto %1$d de %2$d. Toca para abrir.</string>
+    <string name="chat_photo_next">Foto siguiente</string>
 </resources>

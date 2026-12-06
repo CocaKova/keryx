@@ -623,4 +623,6 @@
     <string name="chat_agent_this_chat">Ez a csevegés</string>
     <string name="chat_agent_new_chat">Új csevegés</string>
     <string name="chat_agent_tab_blurb">A csevegés az ügynökénél marad. Válassz másikat, hogy új csevegést indíts vele.</string>
+    <string name="chat_photo_stack">%1$d. fotó / %2$d. Koppints a megnyitáshoz.</string>
+    <string name="chat_photo_next">Következő fotó</string>
 </resources>

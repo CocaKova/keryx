@@ -600,4 +600,6 @@
     <string name="chat_agent_this_chat">แชทนี้</string>
     <string name="chat_agent_new_chat">แชทใหม่</string>
     <string name="chat_agent_tab_blurb">แชทจะอยู่กับเอเจนต์ของมันเสมอ เลือกเอเจนต์อื่นเพื่อเริ่มแชทใหม่กับเอเจนต์นั้น</string>
+    <string name="chat_photo_stack">รูปที่ %1$d จาก %2$d แตะเพื่อเปิด</string>
+    <string name="chat_photo_next">รูปถัดไป</string>
 </resources>

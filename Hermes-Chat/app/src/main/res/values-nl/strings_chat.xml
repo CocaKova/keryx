@@ -588,4 +588,6 @@
     <string name="chat_agent_this_chat">Deze chat</string>
     <string name="chat_agent_new_chat">Nieuwe chat</string>
     <string name="chat_agent_tab_blurb">Een chat blijft bij zijn agent. Kies een andere om een nieuwe chat met die agent te beginnen.</string>
+    <string name="chat_photo_stack">Foto %1$d van %2$d. Tik om te openen.</string>
+    <string name="chat_photo_next">Volgende foto</string>
 </resources>

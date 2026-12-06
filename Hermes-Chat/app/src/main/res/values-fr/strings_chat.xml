@@ -611,4 +611,6 @@
     <string name="chat_agent_this_chat">Cette discussion</string>
     <string name="chat_agent_new_chat">Nouvelle discussion</string>
     <string name="chat_agent_tab_blurb">Une discussion reste avec son agent. Choisissez-en un autre pour démarrer une nouvelle discussion avec lui.</string>
+    <string name="chat_photo_stack">Photo %1$d sur %2$d. Touchez pour ouvrir.</string>
+    <string name="chat_photo_next">Photo suivante</string>
 </resources>

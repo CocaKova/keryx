@@ -634,4 +634,6 @@
     <string name="chat_agent_this_chat">Цей чат</string>
     <string name="chat_agent_new_chat">Новий чат</string>
     <string name="chat_agent_tab_blurb">Чат лишається зі своїм агентом. Виберіть іншого, щоб почати з ним новий чат.</string>
+    <string name="chat_photo_stack">Фото %1$d з %2$d. Торкніться, щоб відкрити.</string>
+    <string name="chat_photo_next">Наступне фото</string>
 </resources>

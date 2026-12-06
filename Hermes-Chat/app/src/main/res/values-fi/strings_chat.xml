@@ -623,4 +623,6 @@
     <string name="chat_agent_this_chat">Tämä keskustelu</string>
     <string name="chat_agent_new_chat">Uusi keskustelu</string>
     <string name="chat_agent_tab_blurb">Keskustelu pysyy agenttinsa luona. Valitse toinen aloittaaksesi uuden keskustelun sen kanssa.</string>
+    <string name="chat_photo_stack">Kuva %1$d/%2$d. Avaa napauttamalla.</string>
+    <string name="chat_photo_next">Seuraava kuva</string>
 </resources>

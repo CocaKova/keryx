@@ -669,4 +669,6 @@
     <string name="chat_agent_this_chat">Tento chat</string>
     <string name="chat_agent_new_chat">Nový chat</string>
     <string name="chat_agent_tab_blurb">Chat zůstává u svého agenta. Vyberte jiného a začnete s ním nový chat.</string>
+    <string name="chat_photo_stack">Fotka %1$d z %2$d. Klepnutím otevřete.</string>
+    <string name="chat_photo_next">Další fotka</string>
 </resources>

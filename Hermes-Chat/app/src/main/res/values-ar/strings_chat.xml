@@ -715,4 +715,6 @@
     <string name="chat_agent_this_chat">هذه المحادثة</string>
     <string name="chat_agent_new_chat">محادثة جديدة</string>
     <string name="chat_agent_tab_blurb">تبقى المحادثة مع وكيلها. اختر وكيلاً آخر لبدء محادثة جديدة معه.</string>
+    <string name="chat_photo_stack">الصورة %1$d من %2$d. انقر للفتح.</string>
+    <string name="chat_photo_next">الصورة التالية</string>
 </resources>

@@ -623,4 +623,6 @@
     <string name="chat_agent_this_chat">Dieser Chat</string>
     <string name="chat_agent_new_chat">Neuer Chat</string>
     <string name="chat_agent_tab_blurb">Ein Chat bleibt bei seinem Agenten. Wähle einen anderen, um mit ihm einen neuen Chat zu beginnen.</string>
+    <string name="chat_photo_stack">Foto %1$d von %2$d. Zum Öffnen tippen.</string>
+    <string name="chat_photo_next">Nächstes Foto</string>
 </resources>

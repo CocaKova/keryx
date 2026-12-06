@@ -5,6 +5,18 @@ each entry's facts cross-checked against the shipped source. Some versions never
 marked, and their numbers come from the version header in their own plan doc plus the commit that names
 them.
 
+## 3.2.0-beta.1 · versionCode 169 (pre-release)
+
+The first step of the 3.2 feel pass (docs/FEEL.md).
+
+- **Photo stacks.** Photos sent together become one stack of prints in the chat. Flick the top
+  photo either way and it tucks in at the back; the others step forward. Tap to open.
+- **A new photo viewer.** A photo grows out of the spot you tapped. Swipe between the photos it
+  came with, pinch or double-tap to zoom, and drag down (or swipe back) to put it away: it
+  shrinks back into its place. Tap to hide the buttons.
+- **Under the hood.** docs/FEEL.md is the standard every screen is held to, and the ship gate
+  now counts what breaks it, so the app can only get better at it.
+
 ## 3.1.0 · versionCode 168
 
 Keryx 3.1. The betas below have the detail; this is the whole release in one place.

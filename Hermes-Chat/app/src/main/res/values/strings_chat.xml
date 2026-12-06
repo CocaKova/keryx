@@ -857,4 +857,9 @@
     <string name="chat_agent_this_chat">This chat</string>
     <string name="chat_agent_new_chat">New chat</string>
     <string name="chat_agent_tab_blurb">A chat stays with its agent. Pick another to start a new chat with it.</string>
+    <!-- The photo stack and viewer (3.2): which photo of how many. -->
+    <string name="chat_photo_counter" translatable="false">%1$d / %2$d</string>
+    <!-- TalkBack: the photo stack in the chat, and its action that brings the next photo to the top. -->
+    <string name="chat_photo_stack">Photo %1$d of %2$d. Tap to open.</string>
+    <string name="chat_photo_next">Next photo</string>
 </resources>

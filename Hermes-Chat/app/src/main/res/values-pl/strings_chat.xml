@@ -669,4 +669,6 @@
     <string name="chat_agent_this_chat">Ten czat</string>
     <string name="chat_agent_new_chat">Nowy czat</string>
     <string name="chat_agent_tab_blurb">Czat zostaje przy swoim agencie. Wybierz innego, aby zacząć z nim nowy czat.</string>
+    <string name="chat_photo_stack">Zdjęcie %1$d z %2$d. Dotknij, aby otworzyć.</string>
+    <string name="chat_photo_next">Następne zdjęcie</string>
 </resources>

@@ -600,4 +600,6 @@
     <string name="chat_agent_this_chat">이 채팅</string>
     <string name="chat_agent_new_chat">새 채팅</string>
     <string name="chat_agent_tab_blurb">채팅은 해당 에이전트와 계속 연결됩니다. 다른 에이전트를 고르면 그 에이전트와 새 채팅을 시작합니다.</string>
+    <string name="chat_photo_stack">사진 %1$d/%2$d. 탭하여 열기.</string>
+    <string name="chat_photo_next">다음 사진</string>
 </resources>

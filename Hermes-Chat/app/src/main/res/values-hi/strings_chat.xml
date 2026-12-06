@@ -588,4 +588,6 @@
     <string name="chat_agent_this_chat">यह चैट</string>
     <string name="chat_agent_new_chat">नई चैट</string>
     <string name="chat_agent_tab_blurb">चैट अपने एजेंट के साथ ही रहती है। किसी दूसरे को चुनें, उसके साथ नई चैट शुरू होगी।</string>
+    <string name="chat_photo_stack">फ़ोटो %1$d / %2$d. खोलने के लिए टैप करें।</string>
+    <string name="chat_photo_next">अगली फ़ोटो</string>
 </resources>

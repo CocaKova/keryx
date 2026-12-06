@@ -600,4 +600,6 @@
     <string name="chat_agent_this_chat">Cuộc trò chuyện này</string>
     <string name="chat_agent_new_chat">Cuộc trò chuyện mới</string>
     <string name="chat_agent_tab_blurb">Cuộc trò chuyện luôn đi cùng tác tử của nó. Chọn tác tử khác để bắt đầu cuộc trò chuyện mới với tác tử đó.</string>
+    <string name="chat_photo_stack">Ảnh %1$d/%2$d. Nhấn để mở.</string>
+    <string name="chat_photo_next">Ảnh tiếp theo</string>
 </resources>

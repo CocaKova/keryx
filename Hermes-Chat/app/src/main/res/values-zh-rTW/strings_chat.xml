@@ -600,4 +600,6 @@
     <string name="chat_agent_this_chat">此對話</string>
     <string name="chat_agent_new_chat">新對話</string>
     <string name="chat_agent_tab_blurb">對話始終屬於它的代理。選另一個，就會和它開始新對話。</string>
+    <string name="chat_photo_stack">第 %1$d 張，共 %2$d 張。輕觸開啟。</string>
+    <string name="chat_photo_next">下一張</string>
 </resources>

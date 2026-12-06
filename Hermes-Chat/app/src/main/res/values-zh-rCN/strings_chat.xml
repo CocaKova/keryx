@@ -600,4 +600,6 @@
     <string name="chat_agent_this_chat">此对话</string>
     <string name="chat_agent_new_chat">新对话</string>
     <string name="chat_agent_tab_blurb">对话始终属于它的智能体。选另一个，就会和它开始新对话。</string>
+    <string name="chat_photo_stack">第 %1$d 张，共 %2$d 张。点按打开。</string>
+    <string name="chat_photo_next">下一张</string>
 </resources>

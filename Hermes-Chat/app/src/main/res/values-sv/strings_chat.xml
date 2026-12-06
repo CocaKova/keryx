@@ -623,4 +623,6 @@
     <string name="chat_agent_this_chat">Den här chatten</string>
     <string name="chat_agent_new_chat">Ny chatt</string>
     <string name="chat_agent_tab_blurb">En chatt stannar hos sin agent. Välj en annan för att starta en ny chatt med den.</string>
+    <string name="chat_photo_stack">Foto %1$d av %2$d. Tryck för att öppna.</string>
+    <string name="chat_photo_next">Nästa foto</string>
 </resources>

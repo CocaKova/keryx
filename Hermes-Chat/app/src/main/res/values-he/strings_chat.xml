@@ -646,4 +646,6 @@
     <string name="chat_agent_this_chat">הצ׳אט הזה</string>
     <string name="chat_agent_new_chat">צ׳אט חדש</string>
     <string name="chat_agent_tab_blurb">צ׳אט נשאר עם הסוכן שלו. בחרו סוכן אחר כדי לפתוח איתו צ׳אט חדש.</string>
+    <string name="chat_photo_stack">תמונה %1$d מתוך %2$d. הקש כדי לפתוח.</string>
+    <string name="chat_photo_next">התמונה הבאה</string>
 </resources>

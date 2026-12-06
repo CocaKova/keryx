@@ -455,6 +455,12 @@ fun ChatScreen(
             )
         }
     }
+    // What the list draws: photos sent together fold into one stack (3.2). Display-only, so
+    // find, Tap-In and the theater still see one bubble per photo; anything that turns an index
+    // into a scroll position reads this list.
+    val shownItems by remember {
+        derivedStateOf { chat.keryx.app.presentation.ui.components.gatherAlbums(renderItems) }
+    }
     // Which bubbles an arrival announced — they get the single light sweep as they first compose.
     val arrivalIds by remember {
         derivedStateOf { renderItems.filterIsInstance<ChatRenderItem.Arrival>().mapTo(HashSet()) { it.message.id } }
@@ -703,7 +709,7 @@ fun ChatScreen(
 
     // Pagination: when the oldest loaded item scrolls into view, request more history.
     LaunchedEffect(listState) {
-        snapshotFlow { (listState.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0) to renderItems.size }
+        snapshotFlow { (listState.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0) to shownItems.size }
             .distinctUntilChanged()
             .collect { (lastVisible, size) ->
                 if (size > 0 && lastVisible >= size - 3) {
@@ -760,7 +766,10 @@ fun ChatScreen(
     LaunchedEffect(currentRoom?.id) { viewModel.setFindOpen(false); findQuery = "" }
 
     fun jumpToMessage(id: String) {
-        val idx = renderItems.indexOfFirst { it is ChatRenderItem.Single && it.message.id == id }
+        val idx = shownItems.indexOfFirst {
+            (it is ChatRenderItem.Single && it.message.id == id) ||
+                (it is ChatRenderItem.Album && it.photos.any { p -> p.id == id })
+        }
         if (idx >= 0) {
             flashMessageId = id
             scope.launch { listState.animateScrollToItem(idx) }
@@ -947,7 +956,7 @@ fun ChatScreen(
                 }
             }
             itemsIndexed(
-                items = renderItems,
+                items = shownItems,
                 key = { _, item -> item.key },
                 // Heterogeneous rows: telling Lazy layout which kind each item is lets it reuse
                 // compositions within a kind during scroll instead of across unrelated shapes.
@@ -957,6 +966,7 @@ fun ChatScreen(
                         is ChatRenderItem.ToolRun -> "run"
                         is ChatRenderItem.Single -> "single"
                         is ChatRenderItem.Arrival -> "arrival"
+                        is ChatRenderItem.Album -> "album"
                     }
                 },
             ) { index, item ->
@@ -970,6 +980,10 @@ fun ChatScreen(
                     when (item) {
                         is ChatRenderItem.DayHeader -> DaySeparator(item.epochMillis)
                         is ChatRenderItem.Arrival -> ArrivalMark(item.message)
+                        is ChatRenderItem.Album -> chat.keryx.app.presentation.ui.components.PhotoStack(
+                            album = item,
+                            load = { m -> rowActions.media(m) },
+                        )
                         is ChatRenderItem.ToolRun -> ToolTheaterRun(
                             run = item,
                             // Only the newest run, and only in the room it was watched in: the
