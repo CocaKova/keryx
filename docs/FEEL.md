@@ -36,6 +36,8 @@ to a touch.
    - **Chrome lives on the edges.** Bars run the full width of the edge they sit on (the
      drawer's dock, a place's action bar) and content fades as it slides under them, so the
      controls read as part of the app's frame, not as things floating on the page.
+   - **The agent writes on the page.** Its words are not in a bubble; only what you said is.
+     A turn that arrives in pieces reads as one turn, with one clock under its last piece.
    - **One primary action** per screen, always in the same seat. Everything else goes behind
      a ⋯ menu or a long-press. A row offers one tap; its other actions live on its page.
    - **The common case first.** What most people need most days is on the page; the rest is one

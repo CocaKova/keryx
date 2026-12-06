@@ -154,21 +154,29 @@ internal fun StreamingBubble(
     // isStreaming dust is the Matrix-sync fallback twin.
     val glow = 0.3f
 
-    val shape = RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp, bottomStart = 4.dp, bottomEnd = 16.dp)
+    // Open (3.2): the words grow on the page at the width they will settle at, so the
+    // finished message takes over without a jump.
+    val open = bubbleStyle == BubbleStyles.OPEN
+    val shape = if (open) RoundedCornerShape(KeryxRadius.field)
+    else RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp, bottomStart = 4.dp, bottomEnd = 16.dp)
     val baseDensity = LocalDensity.current
     Column(horizontalAlignment = Alignment.Start, modifier = Modifier.fillMaxWidth()) {
         Box(
             modifier = Modifier
-                .widthIn(max = 340.dp)
+                .then(if (open) Modifier.fillMaxWidth() else Modifier.widthIn(max = 340.dp))
                 .keryxMagicDust(active = streaming, shape = shape)
                 .clip(shape)
                 .background(appearance.brush)
-                .border(
-                    1.dp,
-                    Brush.verticalGradient(listOf(accent.copy(alpha = glow), accent2.copy(alpha = glow * 0.7f))),
-                    shape,
+                .then(
+                    if (open) Modifier.padding(KeryxSpacing.xs)
+                    else Modifier
+                        .border(
+                            1.dp,
+                            Brush.verticalGradient(listOf(accent.copy(alpha = glow), accent2.copy(alpha = glow * 0.7f))),
+                            shape,
+                        )
+                        .padding(horizontal = 14.dp, vertical = 10.dp)
                 )
-                .padding(horizontal = 14.dp, vertical = 10.dp)
         ) {
             CompositionLocalProvider(
                 LocalDensity provides Density(baseDensity.density, baseDensity.fontScale * textScale)
@@ -247,7 +255,9 @@ internal fun StreamingBubble(
 internal fun PendingSendBubble(text: String, bubbleStyle: String, textScale: Float) {
     val accent = MaterialTheme.colorScheme.primary
     val appearance = bubbleAppearance(isMine = true, style = bubbleStyle)
-    val shape = RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp, bottomStart = 16.dp, bottomEnd = 4.dp)
+    val open = bubbleStyle == BubbleStyles.OPEN
+    val shape = if (open) RoundedCornerShape(KeryxRadius.sheet)
+    else RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp, bottomStart = 16.dp, bottomEnd = 4.dp)
 
     // The bloom: one-shot entrance driven by a single progress animatable (0 → 1).
     val bloom = remember { androidx.compose.animation.core.Animatable(0f) }
@@ -282,7 +292,10 @@ internal fun PendingSendBubble(text: String, bubbleStyle: String, textScale: Flo
                 .clip(shape)
                 .background(appearance.brush)
                 .border(1.dp, accent.copy(alpha = glowAlpha), shape)
-                .padding(horizontal = 14.dp, vertical = 10.dp)
+                .then(
+                    if (open) Modifier.padding(horizontal = KeryxSpacing.l, vertical = KeryxSpacing.m)
+                    else Modifier.padding(horizontal = 14.dp, vertical = 10.dp)
+                )
         ) {
             CompositionLocalProvider(
                 LocalDensity provides Density(baseDensity.density, baseDensity.fontScale * textScale)

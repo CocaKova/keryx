@@ -312,7 +312,7 @@ class SettingsRepositoryImpl(
         set(value) = prefs.edit().putString("animation_style", value).apply()
 
     override var bubbleStyle: String
-        get() = prefs.getString("bubble_style", "Gilded") ?: "Gilded"
+        get() = prefs.getString("bubble_style", "Open") ?: "Open"
         set(value) = prefs.edit().putString("bubble_style", value).apply()
 
     override var roomTransition: String

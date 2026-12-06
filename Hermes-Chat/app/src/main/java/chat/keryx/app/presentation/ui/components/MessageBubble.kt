@@ -133,6 +133,9 @@ fun MessageBubble(
     /** Whether this message is kept in the Archive's Saved list; null hides the affordance. */
     kept: Boolean? = null,
     onToggleKeep: (() -> Unit)? = null,
+    /** The clock line under the message. Off for every piece of a turn but its last (3.2): one
+     *  turn, one time, the way a reply with two files reads as one reply. */
+    showFooter: Boolean = true,
     modifier: Modifier = Modifier,
 ) {
     val isMine = message.sender == SenderType.ME
@@ -275,7 +278,11 @@ fun MessageBubble(
                 accent2 = herald?.accent2 ?: MaterialTheme.colorScheme.tertiary,
                 heraldRim = heraldRim,
             )
-            val shape = RoundedCornerShape(
+            // Open (3.2): the agent's words sit on the page, full width, with no bubble round
+            // them; yours are a soft pill. The other styles keep their tailed bubbles.
+            val openStyle = bubbleStyle == BubbleStyles.OPEN
+            val open = openStyle && !isMine
+            val shape = if (openStyle) RoundedCornerShape(if (open) KeryxRadius.field else KeryxRadius.sheet) else RoundedCornerShape(
                 topStart = 16.dp,
                 topEnd = 16.dp,
                 bottomStart = if (isMine) 16.dp else 4.dp,
@@ -295,7 +302,7 @@ fun MessageBubble(
             Box {
             Box(
                 modifier = Modifier
-                    .widthIn(max = 340.dp)
+                    .then(if (open) Modifier.fillMaxWidth() else Modifier.widthIn(max = 340.dp))
                     .keryxLightSweep(
                         herald?.accent ?: MaterialTheme.colorScheme.primary,
                         herald?.accent2 ?: MaterialTheme.colorScheme.tertiary,
@@ -323,7 +330,11 @@ fun MessageBubble(
                         onLongClick = { showReactionPicker = true },
                         onDoubleClick = { heartBloomTick++; onReact("❤️") },
                     )
-                    .padding(horizontal = 14.dp, vertical = 10.dp)
+                    .then(
+                        if (open) Modifier.padding(horizontal = KeryxSpacing.xs, vertical = KeryxSpacing.xs)
+                        else if (openStyle) Modifier.padding(horizontal = KeryxSpacing.l, vertical = KeryxSpacing.m)
+                        else Modifier.padding(horizontal = 14.dp, vertical = 10.dp)
+                    )
             ) {
                 Column {
                     if (replyTo != null) ReplyQuote(replyTo, appearance.textColor, onClick = onQuoteClick)
@@ -496,7 +507,7 @@ fun MessageBubble(
             ReactionChips(reactions, isMine, onReact)
         }
 
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 3.dp, start = 4.dp, end = 4.dp)) {
+        if (showFooter || speaking) Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 3.dp, start = 4.dp, end = 4.dp)) {
             if (message.timestamp > 0L) {
                 // ⚠️ The secondary ink is tuned to land at 5.24:1 on parchment — there is no
                 // headroom in it. `alpha = 0.7f` spent headroom it did not have and put the

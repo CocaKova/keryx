@@ -5,6 +5,18 @@ each entry's facts cross-checked against the shipped source. Some versions never
 marked, and their numbers come from the version header in their own plan doc plus the commit that names
 them.
 
+## 3.2.0-beta.5 · versionCode 173 (pre-release)
+
+The chat reads like a page.
+
+- **Open, the new default bubble style.** The agent's words sit on the page at full width, with
+  no bubble round them; what you said is a soft pill on the right. Files, audio and pictures in
+  a reply sit in it as cards of their own instead of each in its own bubble. A reply streams in
+  at the width it settles at, so nothing jumps when it finishes. Gilded, Solid, Gradient and
+  Glass are still in Appearance.
+- **One clock per turn.** A reply that comes in pieces (its words, then two tracks) shows the
+  time once, under the last piece, in every bubble style.
+
 ## 3.2.0-beta.4 · versionCode 172 (pre-release)
 
 The layout pass, finished: the remaining places get the same edges, and the agent keeps you company.

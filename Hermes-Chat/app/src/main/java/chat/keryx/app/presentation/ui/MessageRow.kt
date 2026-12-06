@@ -89,6 +89,8 @@ internal fun MessageRow(
     canRetry: Boolean,
     actions: MessageRowActions,
     viewModel: ChatViewModel,
+    /** False for a piece of a turn that has more of the same turn below it (3.2). */
+    showFooter: Boolean = true,
 ) {
     val message = item.message
     // Structured reasoning (both producers fill Message.reasoning — 3.1 §B1): the quiet "Thought
@@ -169,6 +171,7 @@ internal fun MessageRow(
                 textScale = textScale,
             )
         } else MessageBubble(
+            showFooter = showFooter,
             message = message,
             replyTo = replyTo,
             bubbleStyle = bubbleStyle,

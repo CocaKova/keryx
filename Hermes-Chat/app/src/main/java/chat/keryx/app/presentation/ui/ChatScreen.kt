@@ -1112,6 +1112,9 @@ fun ChatScreen(
                                 canRetry = isDirect && message.id == lastAgentId && !awaitingReply && canRetryLast,
                                 actions = rowActions,
                                 viewModel = viewModel,
+                                // One clock per turn (3.2): a piece with more of the same
+                                // sender's turn right below it leaves the time to the last.
+                                showFooter = !continuesBelow(message, shownItems.getOrNull(index - 1)),
                             )
                         }
                     }
@@ -1833,3 +1836,17 @@ private const val MAX_ATTACHMENTS = 6
 
 /** How long a tool run's reveal takes to settle before the list checks its header is on screen. */
 private const val RUN_REVEAL_SETTLE_MS = 420L
+
+/** A minute and a half: pieces of one reply (its words, then its files) land within seconds. */
+private const val TURN_PIECE_GAP_MS = 90_000L
+
+/**
+ * The item just below [message] (newer, under reverseLayout) is more of the same turn: the
+ * same sender, a plain message, close in time. That piece carries the turn's clock instead.
+ */
+internal fun continuesBelow(message: Message, below: ChatRenderItem?): Boolean {
+    val next = (below as? ChatRenderItem.Single)?.message ?: return false
+    if (next.sender != message.sender || next.senderId != message.senderId) return false
+    if (message.timestamp <= 0L || next.timestamp <= 0L) return false
+    return next.timestamp - message.timestamp in 0..TURN_PIECE_GAP_MS
+}
