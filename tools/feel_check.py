@@ -61,12 +61,32 @@ def _leaves_app(lines: list[str], i: int) -> bool:
     return bool(re.search(r"Intent\.createChooser\(|Intent\.ACTION_VIEW", lines[i]))
 
 
+SPACING = re.compile(r"\b(padding|PaddingValues|spacedBy|Spacer)\b")
+DP = re.compile(r"(?<![\w.])(\d+(?:\.\d+)?)\.dp\b")
+
+
+def _off_grid(lines: list[str], i: int) -> bool:
+    """A gap that is not on the 4 dp grid (FEEL.md "Ordered"). Hairlines (up to 2 dp) are not
+    gaps. Things lined up on one grid read as organised even when nobody can say why."""
+    line = lines[i]
+    if not SPACING.search(line):
+        return False
+    return any(float(v) > 2 and float(v) % 4 != 0 for v in DP.findall(line))
+
+
+def _adhoc_radius(lines: list[str], i: int) -> bool:
+    """A corner radius picked on the spot instead of KeryxRadius's four."""
+    return bool(re.search(r"RoundedCornerShape\(\s*\d+(\.\d+)?\.dp\s*\)", lines[i]))
+
+
 RULES = {
     "timed-motion": _timed,
     "adhoc-spring": _adhoc_spring,
     "raw-haptic": _raw_haptic,
     "stuck-dialog": _stuck_dialog,
     "leaves-app": _leaves_app,
+    "off-grid": _off_grid,
+    "adhoc-radius": _adhoc_radius,
 }
 
 
@@ -103,6 +123,12 @@ def main(argv: list[str]) -> int:
         print(f"feel: baseline written ({sum(sum(v.values()) for v in counts.values())} places)")
         return 0
     rises, falls = [], []
+    new_rules = [r for r in RULES if r not in base]
+    if new_rules:
+        for r in new_rules:
+            base[r] = counts[r]
+        BASELINE.write_text(json.dumps(base, indent=1, sort_keys=True) + "\n")
+        print("feel: new rule(s) start from today's count: " + ", ".join(new_rules))
     for rule in RULES:
         old, new = base.get(rule, {}), counts[rule]
         for f in sorted(set(old) | set(new)):

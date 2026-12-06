@@ -8,22 +8,22 @@ import java.io.File
 
 /**
  * The loading animations (3.0): Quill and Constellation joined, Dots and the ASCII wave retired.
- * Someone who had picked a retired one lands on the Caduceus, and Settings offers exactly what
+ * Someone who had picked a retired one lands on the Mascot (3.2's default), and Settings offers exactly what
  * the animation draws.
  */
 class ThinkingStylesTest {
 
     @Test
-    fun `the five on offer, in Settings order`() {
-        assertEquals(listOf("Caduceus", "Quill", "Constellation", "Braille", "Ember Drift"), THINKING_STYLES)
+    fun `the six on offer, in Settings order`() {
+        assertEquals(listOf("Mascot", "Caduceus", "Quill", "Constellation", "Braille", "Ember Drift"), THINKING_STYLES)
     }
 
     @Test
-    fun `a retired or unknown style reads as the Caduceus, a current one as itself`() {
-        assertEquals("Caduceus", thinkingStyleOf("Dots"))
-        assertEquals("Caduceus", thinkingStyleOf("ASCII Wave"))
-        assertEquals("Caduceus", thinkingStyleOf(""))
-        assertEquals("Caduceus", thinkingStyleOf(null))
+    fun `a retired or unknown style reads as the Mascot, a current one as itself`() {
+        assertEquals("Mascot", thinkingStyleOf("Dots"))
+        assertEquals("Mascot", thinkingStyleOf("ASCII Wave"))
+        assertEquals("Mascot", thinkingStyleOf(""))
+        assertEquals("Mascot", thinkingStyleOf(null))
         for (s in THINKING_STYLES) assertEquals(s, thinkingStyleOf(s))
     }
 

@@ -1276,14 +1276,10 @@ internal fun DrawerShelfHeader(
 
 @Composable
 fun DrawerSectionHeader(title: String) {
-    Text(
-        text = title.uppercase(),
-        color = chat.keryx.app.presentation.ui.components.keryxAccentInk(),
-        fontFamily = chat.keryx.app.theme.CinzelFamily,
-        fontSize = KeryxType.caption,
-        fontWeight = FontWeight.Bold,
-        letterSpacing = 1.6.sp,
-        modifier = Modifier.padding(top = 8.dp, bottom = 8.dp, start = 8.dp)
+    // 3.2: the app's one section voice, as every other list heading is.
+    chat.keryx.app.presentation.ui.components.KeryxSectionHeader(
+        title,
+        modifier = Modifier.padding(top = 8.dp, bottom = 8.dp, start = 8.dp),
     )
 }
 

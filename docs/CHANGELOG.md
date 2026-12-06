@@ -5,6 +5,24 @@ each entry's facts cross-checked against the shipped source. Some versions never
 marked, and their numbers come from the version header in their own plan doc plus the commit that names
 them.
 
+## 3.2.0-beta.2 · versionCode 170 (pre-release)
+
+The feel pass goes on, and takes in layout.
+
+- **The agent is the loading animation.** While a reply is on its way, the chat's own agent
+  (its dot mascot, in its colours) pops in and sways as it thinks, instead of a spinner. It is
+  the new default; the old animations are still in Settings → Appearance.
+- **Everything lines up.** Place headers put the back and close buttons on the same line as
+  the content below them. Archive, group chats, New chat and the fleet sheets use the same
+  margin as everywhere else. Grouped rows are at least a finger tall, and their labels line
+  up with their icons.
+- **Switches.** A settings switch now flips from anywhere on its row.
+- **One heading style.** The drawer and the pet picker use the same section headings as the
+  rest of the app.
+- **Under the hood.** docs/FEEL.md gains a sixth rule, Ordered (one grid, one margin, grouped
+  rows, one primary action), and the gate counts gaps off the 4 dp grid and corner radii
+  picked on the spot.
+
 ## 3.2.0-beta.1 · versionCode 169 (pre-release)
 
 The first step of the 3.2 feel pass (docs/FEEL.md).

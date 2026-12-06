@@ -125,7 +125,8 @@ class AttentionBudgetTest {
         assertEquals(
             "Battery-saver exemptions changed — every one must be a spinner whose motion IS the " +
                 "information it carries:\n" + exempt.joinToString("\n"),
-            5, exempt.size,
+            // 6 since 3.2: the Mascot loading style joined the five spinners (it IS a spinner).
+            6, exempt.size,
         )
     }
 }

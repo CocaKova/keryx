@@ -1,10 +1,11 @@
 # How Keryx should feel
 
 Keryx should feel like one object you hold, not a set of screens. It should be fluid,
-physical and a little playful. This page is the standard every screen, sheet and card is held
-to. Read it before you build anything that moves, opens or responds to a touch.
+physical, a little playful, and calmly organised. This page is the standard every screen,
+sheet and card is held to. Read it before you build anything that moves, opens or responds
+to a touch.
 
-## The five rules
+## The six rules
 
 1. **Physical.** Things have mass. A move from A to B is a spring from `KeryxMotion`, so a
    second touch mid-way redirects it with momentum instead of restarting it. A timed `tween`
@@ -21,6 +22,21 @@ to. Read it before you build anything that moves, opens or responds to a touch.
    spinners and status words. Waiting should look like something is happening, because it is.
 5. **Self-contained.** Files, links and media open inside Keryx. You leave the app only when
    leaving is the point: sharing, directions, a sign-in that belongs in the system browser.
+6. **Ordered.** Everything lines up, so the app reads as organised before you read a word.
+   - **One grid.** Every gap is a multiple of 4 dp, from `KeryxSpacing` (hairlines of 1–2 dp
+     aside). One radius scale (`KeryxRadius`), one type scale (`KeryxType`).
+   - **One margin.** Content sits `KeryxSpacing.gutter` (16 dp) from the screen's edge on every
+     place, sheet and dialog, and icons in the header sit on that same line.
+   - **Grouped.** Rows that belong together sit in one inset group under one small label
+     (`KeryxHubGroup` + `KeryxSectionHeader`), groups `KeryxSpacing.group` apart. Nine equal
+     tiles read as nine equal things; three labelled groups read as a map. No card in a card.
+   - **One row.** A row is leading icon or face, title, an optional one-line subtitle, and one
+     trailing thing (a value, a switch or a chevron). It is at least `KeryxSpacing.rowMin`
+     (48 dp) tall, and the whole row is the target: a switch row flips from anywhere on it.
+   - **One primary action** per screen, always in the same seat. Everything else goes behind
+     a ⋯ menu or a long-press. A row offers one tap; its other actions live on its page.
+   - **The common case first.** What most people need most days is on the page; the rest is one
+     "Advanced" row away. Chips and badges only where they change what you do next.
 
 **Restraint.** Each surface gets **one** signature moment. Delight that is everywhere stops
 being delight. Haptics stay inside the three-tick vocabulary (`KeryxHaptics`: commit, press,
@@ -42,6 +58,10 @@ Use these instead of tuning things on the spot. They live in `KeryxDesign.kt`,
 | A page or place opens | `KeryxPress` + `containerReveal` (grows from what was tapped) |
 | A buzz | `LocalKeryxHaptics`: `commit`, `press` or `completion`, nothing else |
 | Reduced motion | `rememberReducedMotion()`: still the flourish, keep the state change |
+| A gap, margin or row height | `KeryxSpacing` (`gutter`, `group`, `rowPad`, `rowMin`, or a step) |
+| A list heading | `KeryxSectionHeader`, the one section voice |
+| Rows that belong together | `KeryxHubGroup` with `KeryxHubRow`s and `KeryxHubDivider`s |
+| A setting that is on or off | `SettingsSwitchRow` |
 
 ## Signature moments
 
@@ -49,8 +69,8 @@ One per surface. Status: planned, building, shipped.
 
 | Surface | Moment | Status |
 |---|---|---|
-| Chat: photos | Photos in one message form a stack you flick through. Tap to open full screen, where they grow from the stack, swipe between them, and drag down to put them back. | building |
-| Chat: the agent working | The mascot is the working indicator. It leans in while you type, swirls while it thinks, scatters into the reply, and hops when done. | planned |
+| Chat: photos | Photos in one message form a stack you flick through. Tap to open full screen, where they grow from the stack, swipe between them, and drag down to put them back. | shipped (3.2.0-beta.1) |
+| Chat: the agent working | The mascot is the working indicator: the chat's own agent pops in, ripples and sways while it thinks (beta.2). Still to come: it leans in while you type and hops when done. | building |
 | Chat: tools | Many tool calls form a deck. The top card is the one running; tap to fan the deck out. | planned |
 | Chat: rich blocks | Progress fills, charts draw and numbers count up as they scroll in. | planned |
 | Drawer / sessions | Pull past refresh and the mascot stretches out: release for a new chat, pull further for a call. | planned |
@@ -76,6 +96,11 @@ gate runs it as the **feel** stage, against `tools/feel-baseline.json`:
 - `raw-haptic`: a buzz outside `KeryxHaptics`
 - `stuck-dialog`: a full-screen Dialog, which can't grow from its source or be dragged away
 - `leaves-app`: a file or link handed to another app
+- `off-grid`: a padding, gap or spacer that is not a multiple of 4 dp
+- `adhoc-radius`: a `RoundedCornerShape(n.dp)` instead of a `KeryxRadius` step
+
+A rule added later starts from the count the app had that day, so adding a rule never fails
+the gate by itself; from then on it only goes down.
 
 A count that rises fails the gate. A count that falls is progress, so lock it in with
 `tools/feel_check.py --update`; the baseline only ever goes down. A real exception says why
@@ -84,6 +109,8 @@ on the line with `// feel: <reason>` (or on the line above it) and is then not c
 
 ## Checklist for a screen
 
+- [ ] Content on the 16 dp gutter; every gap on the 4 dp grid; rows at least 48 dp.
+- [ ] Rows grouped under labels; one primary action; extras behind ⋯ or "Advanced".
 - [ ] Every move uses a `KeryxMotion` spring; it redirects when touched mid-way.
 - [ ] It opens from what was tapped and closes back into it, and predictive back previews that.
 - [ ] Sheets, cards and full-screen views can be dragged away.

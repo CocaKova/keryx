@@ -292,7 +292,7 @@ fun AddGatewaySheet(
             text = stringResource(R.string.agent_fleet_add_intro),
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             fontSize = KeryxType.caption,
-            modifier = Modifier.padding(horizontal = 20.dp),
+            modifier = Modifier.padding(horizontal = KeryxSpacing.gutter),
         )
         Spacer(Modifier.height(12.dp))
         val scanned = pair
@@ -300,14 +300,14 @@ fun AddGatewaySheet(
             chat.keryx.app.presentation.pair.ScanPairingButton(
                 enabled = !connecting,
                 onClick = { scanning = true },
-                modifier = Modifier.padding(horizontal = 20.dp).padding(bottom = 12.dp),
+                modifier = Modifier.padding(horizontal = KeryxSpacing.gutter).padding(bottom = 12.dp),
             )
         } else {
             chat.keryx.app.presentation.pair.PairingBanner(
                 scanned,
                 onCancel = { pair = null; url = ""; error = null },
                 enabled = !connecting,
-                modifier = Modifier.padding(horizontal = 20.dp).padding(bottom = 12.dp),
+                modifier = Modifier.padding(horizontal = KeryxSpacing.gutter).padding(bottom = 12.dp),
             )
         }
         OutlinedTextField(
@@ -318,7 +318,7 @@ fun AddGatewaySheet(
             supportingText = { Text(stringResource(R.string.agent_fleet_name_required)) },
             singleLine = true,
             enabled = !connecting,
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = KeryxSpacing.gutter),
         )
         OutlinedTextField(
             value = url,
@@ -328,7 +328,7 @@ fun AddGatewaySheet(
             singleLine = true,
             enabled = !connecting && pair == null,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 6.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = KeryxSpacing.gutter, vertical = KeryxSpacing.s),
         )
         OutlinedTextField(
             value = key,
@@ -339,14 +339,14 @@ fun AddGatewaySheet(
             enabled = !connecting,
             visualTransformation = PasswordVisualTransformation(),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = KeryxSpacing.gutter),
         )
         error?.let {
             Text(
                 text = it,
                 color = MaterialTheme.colorScheme.error,
                 fontSize = KeryxType.body,
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp),
+                modifier = Modifier.fillMaxWidth().padding(horizontal = KeryxSpacing.gutter, vertical = 8.dp),
             )
         }
         Button(
@@ -371,7 +371,7 @@ fun AddGatewaySheet(
                 )
             },
             enabled = !connecting && url.isNotBlank() && name.isNotBlank(),
-            modifier = Modifier.fillMaxWidth().height(52.dp).padding(horizontal = 20.dp).padding(top = 8.dp),
+            modifier = Modifier.fillMaxWidth().height(52.dp).padding(horizontal = KeryxSpacing.gutter).padding(top = 8.dp),
         ) {
             if (connecting) CircularProgressIndicator(modifier = Modifier.size(22.dp), color = MaterialTheme.colorScheme.onPrimary, strokeWidth = 2.dp)
             else Text(stringResource(R.string.agent_fleet_connect), fontSize = KeryxType.titleLarge, fontWeight = FontWeight.SemiBold)

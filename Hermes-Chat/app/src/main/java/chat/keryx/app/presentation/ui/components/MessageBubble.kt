@@ -105,7 +105,7 @@ fun MessageBubble(
     message: Message,
     replyTo: Message?,
     bubbleStyle: String,
-    animationStyle: String = "Caduceus",
+    animationStyle: String = "Mascot",
     textScale: Float,
     showSender: Boolean,
     /** This bubble was announced by an [ChatRenderItem.Arrival] — it gets one light sweep as it

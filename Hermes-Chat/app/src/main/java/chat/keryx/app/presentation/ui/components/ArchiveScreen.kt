@@ -148,7 +148,7 @@ fun ArchiveScreen(
         // Tab chips, in the board's lane-jump voice.
         Row(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
-            modifier = Modifier.padding(horizontal = 20.dp, vertical = 10.dp),
+            modifier = Modifier.padding(horizontal = KeryxSpacing.gutter, vertical = KeryxSpacing.m),
         ) {
             ArchiveTab.entries.forEach { t ->
                 val selected = t == tab
@@ -267,7 +267,7 @@ private fun SearchTab(
         shape = RoundedCornerShape(KeryxRadius.field),
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 20.dp),
+            .padding(horizontal = KeryxSpacing.gutter),
     )
     // ⚠️ Empty-state copy is the ONLY thing on screen when it shows, and it is the sentence that
     // tells you what to do next. It used to be the secondary ink dimmed a further 40%, which on
@@ -275,7 +275,7 @@ private fun SearchTab(
     // secondary ink at full strength (5.65:1 / 7.38:1) IS the quiet voice; it does not need help.
     when {
         query.isBlank() && recent.isNotEmpty() -> LazyColumn(
-            contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 20.dp, vertical = 10.dp),
+            contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = KeryxSpacing.gutter, vertical = KeryxSpacing.m),
             verticalArrangement = Arrangement.spacedBy(8.dp),
             modifier = Modifier.fillMaxSize(),
         ) {
@@ -320,7 +320,7 @@ private fun SearchTab(
         }
         else -> LazyColumn(
             verticalArrangement = Arrangement.spacedBy(8.dp),
-            contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 20.dp, vertical = 12.dp),
+            contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = KeryxSpacing.gutter, vertical = 12.dp),
             modifier = Modifier.fillMaxSize(),
         ) {
             items(hits, key = { it.entry.eventId }) { hit ->
@@ -424,7 +424,7 @@ private fun SavedTab(
     }
     LazyColumn(
         verticalArrangement = Arrangement.spacedBy(8.dp),
-        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 20.dp, vertical = 12.dp),
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = KeryxSpacing.gutter, vertical = 12.dp),
         modifier = Modifier.fillMaxSize(),
     ) {
         items(entries, key = { it.eventId }) { e ->
@@ -512,7 +512,7 @@ private fun MediaTab(
         columns = GridCells.Fixed(3),
         horizontalArrangement = Arrangement.spacedBy(6.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
-        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 20.dp, vertical = 12.dp),
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = KeryxSpacing.gutter, vertical = 12.dp),
         modifier = Modifier.fillMaxSize(),
     ) {
         items(entries, key = { it.eventId }) { e ->
@@ -710,7 +710,7 @@ fun ArchiveContextViewer(
         }
         LazyColumn(
             state = listState,
-            contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 14.dp, vertical = 8.dp),
+            contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = KeryxSpacing.gutter, vertical = KeryxSpacing.s),
             modifier = Modifier.fillMaxSize(),
         ) {
             item(key = "earlier") {

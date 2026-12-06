@@ -132,7 +132,7 @@ fun GroupChatSpace(dest: KeryxDest.Group, viewModel: ChatViewModel, onClose: () 
             LazyColumn(
                 state = listState,
                 modifier = Modifier.weight(1f).fillMaxWidth(),
-                contentPadding = PaddingValues(horizontal = 14.dp, vertical = 10.dp),
+                contentPadding = PaddingValues(horizontal = KeryxSpacing.gutter, vertical = KeryxSpacing.m),
             ) {
                 if (v == null || (v.loading && lines.isEmpty())) {
                     item { PanelLoading() }

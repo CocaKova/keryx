@@ -848,6 +848,21 @@ fun ChatScreen(
         // reference would recompose every row under it.
         val toolShotLoader: suspend (chat.keryx.core.model.ToolCall) -> ByteArray? =
             remember(viewModel) { { call -> viewModel.media.loadToolShot(call) } }
+        // Whose face works in this chat (3.2): the session's agent, else the gateway's own bot.
+        val botRoster by viewModel.bots.roster.collectAsState()
+        val botLocalFaces by viewModel.bots.localFaces.collectAsState()
+        val workingBot = remember(currentRoom?.id, botRoster) {
+            viewModel.bots.agentOf(currentRoom?.id) ?: botRoster.data?.bots?.firstOrNull { it.isDefault }
+        }
+        val workingFace = workingBot?.let { b ->
+            val accent = chat.keryx.app.presentation.ui.components.botLightFor(b.name, b.label, b.isDefault).accent
+            remember(b, botLocalFaces, accent) {
+                chat.keryx.app.presentation.ui.components.WorkingFace(
+                    face = viewModel.bots.chosenFace(b, botLocalFaces) ?: chat.keryx.core.model.DotFaces.forName(b.name),
+                    accent = accent,
+                )
+            }
+        }
         androidx.compose.runtime.CompositionLocalProvider(
             chat.keryx.app.presentation.ui.components.LocalTurnRates provides turnRates,
             chat.keryx.app.presentation.ui.components.LocalSandPour provides sandPour,
@@ -855,6 +870,8 @@ fun ChatScreen(
             chat.keryx.app.presentation.ui.components.LocalWorkLabel provides viewModel.workLabel,
             // Screenshots under the calls that took them (3.1).
             chat.keryx.app.presentation.ui.components.LocalToolShotLoader provides toolShotLoader,
+            // The Mascot loading style wears this chat's agent (3.2).
+            chat.keryx.app.presentation.ui.components.LocalWorkingFace provides workingFace,
         ) {
         LazyColumn(
             state = listState,

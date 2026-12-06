@@ -128,6 +128,29 @@ object KeryxRadius {
 }
 
 /**
+ * The one spacing grid (3.2, docs/FEEL.md "Ordered"). Every gap is a multiple of 4 dp; the
+ * feel ratchet counts the ones that are not. Pick by role where a role exists ([gutter],
+ * [group], [rowPad]); otherwise take the step.
+ */
+object KeryxSpacing {
+    val xs: Dp = 4.dp
+    val s: Dp = 8.dp
+    val m: Dp = 12.dp
+    val l: Dp = 16.dp
+    val xl: Dp = 24.dp
+    val xxl: Dp = 32.dp
+
+    /** Content's distance from the screen's edge, on every place, sheet and dialog. */
+    val gutter: Dp = 16.dp
+    /** Between two groups of rows on one page. */
+    val group: Dp = 24.dp
+    /** Inside a grouped card, around each row. */
+    val rowPad: Dp = 12.dp
+    /** A tappable row is never shorter than this. */
+    val rowMin: Dp = 48.dp
+}
+
+/**
  * The one type scale (2.16). Replaces about 800 `fontSize` literals in 22 sizes, 151 of them under
  * 11 sp (9 sp instrument labels, a 9.5 sp "▸ output"). Each literal moved to the nearest step, so
  * the app reads as it did, except that nothing meant to be read sits below [micro] any more.
@@ -899,14 +922,15 @@ fun KeryxHubRow(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .fillMaxWidth()
-            .let { if (grouped) it else it.padding(vertical = 4.dp) }
+            .let { if (grouped) it else it.padding(vertical = KeryxSpacing.xs) }
             .keryxPressScale(source, scale = if (grouped) GROUPED_PRESS_SCALE else KeryxMotion.PRESS_SCALE)
             .let {
                 if (grouped) it.clip(RoundedCornerShape(KeryxRadius.field))
                 else it.keryxRaised(RoundedCornerShape(KeryxRadius.card))
             }
             .clickable(interactionSource = source, indication = androidx.compose.material3.ripple(), onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = if (grouped) 12.dp else 14.dp),
+            .heightIn(min = KeryxSpacing.rowMin)
+            .padding(horizontal = KeryxSpacing.m, vertical = if (grouped) KeryxSpacing.m else KeryxSpacing.l),
     ) {
         Box(modifier = Modifier.size(22.dp)) {
             Icon(
@@ -934,7 +958,7 @@ fun KeryxHubRow(
                 )
             }
         }
-        Spacer(Modifier.width(14.dp))
+        Spacer(Modifier.width(KeryxSpacing.l))
         Column(modifier = Modifier.weight(1f)) {
             Text(title, fontWeight = FontWeight.SemiBold, fontSize = KeryxType.title, color = MaterialTheme.colorScheme.onSurface)
             if (subtitle.isNotBlank()) Text(
@@ -944,14 +968,14 @@ fun KeryxHubRow(
             )
         }
         if (!trailing.isNullOrBlank()) {
-            Spacer(Modifier.width(10.dp))
+            Spacer(Modifier.width(KeryxSpacing.s))
             Text(
                 trailing, fontSize = KeryxType.body,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
             )
         }
-        Spacer(Modifier.width(6.dp))
+        Spacer(Modifier.width(KeryxSpacing.xs))
         Icon(
             KeryxGlyphs.ChevronRight, contentDescription = null,
             tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
@@ -977,8 +1001,9 @@ fun KeryxHubGroup(
     modifier: Modifier = Modifier,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    Column(modifier = modifier.fillMaxWidth().padding(top = if (label != null) 16.dp else 12.dp)) {
-        if (label != null) KeryxSectionHeader(label, modifier = Modifier.padding(start = 6.dp, bottom = 8.dp))
+    Column(modifier = modifier.fillMaxWidth().padding(top = if (label != null) KeryxSpacing.xl else KeryxSpacing.m)) {
+        // The label starts where the rows' icons start, so the group reads as one column.
+        if (label != null) KeryxSectionHeader(label, modifier = Modifier.padding(start = KeryxSpacing.l, bottom = KeryxSpacing.s))
         val shape = RoundedCornerShape(KeryxRadius.sheet)
         Column(
             modifier = Modifier
@@ -997,7 +1022,8 @@ fun KeryxHubDivider() {
     androidx.compose.material3.HorizontalDivider(
         thickness = 0.5.dp,
         color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f),
-        modifier = Modifier.padding(start = 50.dp, end = 14.dp),
+        // Starts under the titles: group inset + row inset + icon + gap.
+        modifier = Modifier.padding(start = KeryxSpacing.xs + KeryxSpacing.m + 22.dp + KeryxSpacing.l, end = KeryxSpacing.m),
     )
 }
 
@@ -1034,9 +1060,11 @@ private fun KeryxSpaceBody(
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.padding(start = 20.dp, end = 8.dp, top = 6.dp),
+                // 3.2 "Ordered": the seat's icon and the close button's icon both sit on the
+                // gutter, in line with the content's edge below them.
+                modifier = Modifier.padding(start = KeryxSpacing.xs, end = KeryxSpacing.xs, top = KeryxSpacing.s),
             ) {
-                // The emblem's seat: the snake on a hub, the way back on a spoke. Same 44dp,
+                // The emblem's seat: the snake on a hub, the way back on a spoke. Same 48dp,
                 // so the title does not shift when you step in or out.
                 if (onBack != null) {
                     IconButton(onClick = onBack, modifier = Modifier.size(48.dp)) {
@@ -1057,7 +1085,7 @@ private fun KeryxSpaceBody(
                     )
                 }
                 Column(
-                    modifier = Modifier.padding(start = 14.dp).weight(1f)
+                    modifier = Modifier.padding(start = KeryxSpacing.m).weight(1f)
                         .then(if (hint != null) Modifier.tourTarget(hint) else Modifier),
                 ) {
                     // One line, shrinking to fit: a space with a full row of actions (the artifact
@@ -1095,7 +1123,7 @@ private fun KeryxSpaceBody(
                 Modifier
                     .align(Alignment.BottomEnd)
                     .windowInsetsPadding(WindowInsets.systemBars)
-                    .padding(20.dp),
+                    .padding(KeryxSpacing.gutter),
             ) { floating() }
         }
     }
@@ -1224,7 +1252,7 @@ fun KeryxSheet(
             if (title != null) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.padding(horizontal = 18.dp),
+                    modifier = Modifier.padding(horizontal = KeryxSpacing.gutter),
                 ) {
                     KeryxSectionHeader(title)
                 }

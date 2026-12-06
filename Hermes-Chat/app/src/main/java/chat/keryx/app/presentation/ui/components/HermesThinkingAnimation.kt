@@ -14,6 +14,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.ui.graphics.graphicsLayer
+import chat.keryx.core.model.DotFace
+import chat.keryx.core.model.DotFaces
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -31,12 +35,19 @@ import kotlin.math.cos
 import kotlin.math.sin
 
 /**
- * The loading animations Settings offers (3.0: Quill and Constellation joined, Dots and the ASCII
- * wave retired), by their stored names. A retired or unknown name reads as the Caduceus.
+ * The loading animations Settings offers, by their stored names (3.0: Quill and Constellation
+ * joined, Dots and the ASCII wave retired; 3.2: the Mascot leads and is the default). A retired
+ * or unknown name reads as the Mascot.
  */
-val THINKING_STYLES = listOf("Caduceus", "Quill", "Constellation", "Braille", "Ember Drift")
+val THINKING_STYLES = listOf("Mascot", "Caduceus", "Quill", "Constellation", "Braille", "Ember Drift")
 
-fun thinkingStyleOf(saved: String?): String = saved?.takeIf { it in THINKING_STYLES } ?: "Caduceus"
+fun thinkingStyleOf(saved: String?): String = saved?.takeIf { it in THINKING_STYLES } ?: "Mascot"
+
+/** Whose face the Mascot style wears (3.2, docs/FEEL.md): the agent of the chat on screen. */
+data class WorkingFace(val face: DotFace, val accent: Color)
+
+/** Provided by the chat. Null (a group room, Settings' preview) = the app's own face in the theme accent. */
+val LocalWorkingFace = compositionLocalOf<WorkingFace?> { null }
 
 /**
  * What the open turn is doing, in the gateway's own words: the label the working cloud wears
@@ -88,13 +99,15 @@ fun HermesThinkingAnimation(
         verticalAlignment = Alignment.CenterVertically,
         modifier = modifier.padding(horizontal = 8.dp, vertical = 8.dp)
     ) {
-        Box(Modifier.alpha(alpha)) {
+        // The mascot is a face, not a widget: it does not fade in and out with the others.
+        Box(Modifier.alpha(if (thinkingStyleOf(style) == "Mascot") 1f else alpha)) {
             when (thinkingStyleOf(style)) {
                 "Braille" -> BrailleSpinner(primaryColor, secondColor)
                 "Quill" -> QuillSpinner(primaryColor, secondColor)
                 "Constellation" -> ConstellationSpinner(primaryColor, secondColor)
                 "Ember Drift" -> EmberDriftSpinner(primaryColor, secondColor)
-                else -> CaduceusSpinner(primaryColor, secondColor)
+                "Caduceus" -> CaduceusSpinner(primaryColor, secondColor)
+                else -> MascotSpinner(accent ?: LocalWorkingFace.current?.accent ?: primaryColor)
             }
         }
         if (!said.isNullOrBlank()) {
@@ -107,6 +120,36 @@ fun HermesThinkingAnimation(
                 overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
             )
         }
+    }
+}
+
+/**
+ * The agent itself, working (3.2, docs/FEEL.md "Chat: the agent working"). Its own dot face pops
+ * in on a spring, its dots ripple, and it sways and bobs as if turning the question over, so a
+ * wait looks like someone thinking rather than a progress widget. A herald in a group room passes
+ * its own [accent]; everywhere else the chat's agent provides its face and light.
+ */
+@Composable
+fun MascotSpinner(accent: Color, size: androidx.compose.ui.unit.Dp = 28.dp) {
+    val who = LocalWorkingFace.current
+    val face = who?.face ?: remember { DotFaces.forName("keryx") }
+    val reduced by rememberReducedMotion()
+    // battery-saver-exempt: a spinner's motion is its message. Reduce motion keeps the bob (the
+    // "still working" signal) and drops the sway, the flourish.
+    val phase by rememberInfiniteTransition(label = "mascot").animateFloat(initialValue = 0f, targetValue = (2 * PI).toFloat(), animationSpec = infiniteRepeatable(tween(2_400, easing = LinearEasing)), label = "mascot_phase")
+    val arrive = remember { Animatable(if (reduced) 1f else 0.4f) }
+    LaunchedEffect(Unit) { arrive.animateTo(1f, KeryxMotion.settle) }
+    Box(
+        modifier = Modifier
+            .size(size)
+            .graphicsLayer {
+                scaleX = arrive.value; scaleY = arrive.value
+                translationY = -kotlin.math.abs(sin(phase * 2f)) * size.toPx() * 0.10f
+                rotationZ = if (reduced) 0f else sin(phase) * 8f
+            },
+        contentAlignment = Alignment.Center,
+    ) {
+        DotMascot(face = face, accent = accent, size = size, mood = MascotMood.WORKING)
     }
 }
 

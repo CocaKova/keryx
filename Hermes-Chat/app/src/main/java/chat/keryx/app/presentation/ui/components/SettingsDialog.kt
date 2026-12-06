@@ -973,6 +973,7 @@ fun SettingsScreen(
                             // not its name.
                             LoadingStylePicker(
                                 options = listOf(
+                                    "Mascot" to "Mascot",
                                     "Caduceus" to "Caduceus",
                                     "Quill" to "Quill",
                                     "Constellation" to "Constellation",

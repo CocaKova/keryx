@@ -308,7 +308,7 @@ class SettingsRepositoryImpl(
         set(value) = prefs.edit().putBoolean("haptics_enabled", value).apply()
 
     override var animationStyle: String
-        get() = prefs.getString("animation_style", "Caduceus") ?: "Caduceus"
+        get() = prefs.getString("animation_style", "Mascot") ?: "Mascot"
         set(value) = prefs.edit().putString("animation_style", value).apply()
 
     override var bubbleStyle: String

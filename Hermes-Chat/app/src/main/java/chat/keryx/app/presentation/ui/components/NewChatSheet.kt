@@ -77,7 +77,7 @@ fun NewChatSheet(
     }
 
     KeryxSheet(onDismiss = onDismiss, title = if (viewModel.transportIsDirect) stringResource(R.string.chat_new_session) else stringResource(R.string.chat_new_conversation), sheetState = sheetState) {
-        Column(Modifier.padding(horizontal = 20.dp).padding(bottom = 28.dp)) {
+        Column(Modifier.padding(horizontal = KeryxSpacing.gutter).padding(bottom = 28.dp)) {
             Spacer(Modifier.height(4.dp))
 
             if (viewModel.transportIsDirect) {

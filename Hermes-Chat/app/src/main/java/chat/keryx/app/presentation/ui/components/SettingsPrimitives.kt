@@ -12,6 +12,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.Logout
@@ -64,11 +65,11 @@ import kotlin.math.atan2
 @Composable
 internal fun SettingsCard(title: String, anchor: SettingsRow? = null, content: @Composable ColumnScope.() -> Unit) {
     val body: @Composable ColumnScope.() -> Unit = {
-        KeryxSectionHeader(title, modifier = Modifier.padding(start = 4.dp, top = 22.dp, bottom = 6.dp))
-        Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp), content = content)
+        KeryxSectionHeader(title, modifier = Modifier.padding(start = KeryxSpacing.xs, top = KeryxSpacing.xl, bottom = KeryxSpacing.s))
+        Column(modifier = Modifier.fillMaxWidth().padding(horizontal = KeryxSpacing.xs), content = content)
         HorizontalDivider(
             color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f),
-            modifier = Modifier.padding(top = 18.dp),
+            modifier = Modifier.padding(top = KeryxSpacing.l),
         )
     }
     if (anchor != null) SettingsAnchor(anchor, body) else Column(content = body)
@@ -125,11 +126,6 @@ fun SettingsAnchor(row: SettingsRow, content: @Composable ColumnScope.() -> Unit
 
 internal fun Int?.orZero(): Float = (this ?: 0).toFloat()
 
-@Composable
-fun SettingsSectionHeader(title: String) {
-    KeryxSectionHeader(title, modifier = Modifier.padding(bottom = 16.dp))
-}
-
 /** The one switch row: title, caption, switch. [anchor] names it for search. */
 @Composable
 fun SettingsSwitchRow(
@@ -140,15 +136,23 @@ fun SettingsSwitchRow(
     anchor: SettingsRow? = null,
 ) {
     val row: @Composable ColumnScope.() -> Unit = {
+        // 3.2 "Ordered": the whole row is the switch (a tap anywhere on it flips it, and a
+        // screen reader hears one switch with its name), never shorter than a row.
         Row(
-            modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(KeryxRadius.chip))
+                .toggleable(value = checked, role = androidx.compose.ui.semantics.Role.Switch, onValueChange = onCheckedChange)
+                .heightIn(min = KeryxSpacing.rowMin)
+                .padding(vertical = KeryxSpacing.s),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(text = title, fontWeight = FontWeight.SemiBold, fontSize = KeryxType.title, color = MaterialTheme.colorScheme.onSurface)
                 Text(text = subtitle, fontSize = KeryxType.caption, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            Switch(checked = checked, onCheckedChange = onCheckedChange)
+            Spacer(Modifier.width(KeryxSpacing.l))
+            Switch(checked = checked, onCheckedChange = null)
         }
     }
     if (anchor != null) SettingsAnchor(anchor, row) else Column(content = row)
