@@ -5,6 +5,13 @@ each entry's facts cross-checked against the shipped source. Some versions never
 marked, and their numbers come from the version header in their own plan doc plus the commit that names
 them.
 
+## 3.2.0-beta.7 · versionCode 175 (pre-release)
+
+- **The filters sit under the search.** Needs you, Running, Unread and Archived are now the first
+  row under the drawer's search field. The project chips that sat there are gone: they were the
+  gateway's auto-found working folders, which read as unexplained names. Projects and Code are still
+  one search away (type their name in the drawer), and the Projects page is unchanged.
+
 ## 3.2.0-beta.6 · versionCode 174 (pre-release)
 
 Getting around: one map, plain names, one way into each thing.

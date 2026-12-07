@@ -364,55 +364,7 @@ fun NavigationDrawerContent(
         )
     }
 
-    // The project chips (3.2 navigation): the Projects place's own list, as filters over the
-    // session list. A picked project's sessions come from its drill-in payload, the same read
-    // the Projects place makes, so membership is the gateway's (cwd), never guessed here.
-    val projectsTree by viewModel.projects.projectsTree.collectAsState()
-    val hiddenProjects by viewModel.projects.hiddenProjects.collectAsState()
-    val projectNodes = remember(projectsTree, hiddenProjects) {
-        projectsTree?.projects.orEmpty()
-            .filter { !it.isNoProject && !(it.isAuto && it.id in hiddenProjects) }
-            .sortedByDescending { it.lastActiveMs }
-    }
-    var projectPick by rememberSaveable { mutableStateOf<String?>(null) }
-    val pickedNode = projectNodes.firstOrNull { it.id == projectPick }
-    // A picked project that has gone (archived, deleted, hidden) hands the list back to All.
-    LaunchedEffect(projectNodes, projectPick) {
-        if (projectPick != null && projectsTree != null && pickedNode == null) projectPick = null
-    }
-    val projectDetail by viewModel.projects.projectDetail.collectAsState()
-    // ⚠️ The drill-in is one shared slot (the Projects place reads it too), so the pick is
-    // re-asked whenever the drawer opens on a slot that holds another project.
-    LaunchedEffect(projectPick, drawerVisible) {
-        val pick = projectPick ?: return@LaunchedEffect
-        if (drawerVisible && viewModel.projects.projectDetail.value?.id != pick) viewModel.projects.openProjectDetail(pick)
-    }
-    val pickedDetail = projectDetail?.takeIf { it.id == projectPick }
-    val projectRooms: List<RoomProfile>? = remember(projectPick, pickedDetail, allRooms) {
-        if (projectPick == null) null
-        else {
-            // The roster's copy when it has one (live unread, pins, previews), else the row the
-            // project carries (a cron run or desktop work the roster never adopted).
-            val byId = allRooms.associateBy { it.id }
-            pickedDetail?.flatSessions().orEmpty()
-                .map { (row, _) -> byId[row.id] ?: row }
-                .filterNot { it.source in HIDDEN_ROSTER_SOURCES }
-                .distinctBy { it.id }
-        }
-    }
     val rosterIds = remember(allRooms) { allRooms.mapTo(HashSet()) { it.id } }
-    // The Code row (was the Shipyard door): a picked project with a git repo, where the gateway
-    // declares `git`. It opens the Shipyard straight onto that repo when the Shipyard knows it.
-    val gitOn = caps?.git == true
-    val shipRepos by viewModel.shipyard.repos.collectAsState()
-    LaunchedEffect(projectPick, gitOn, drawerVisible) {
-        if (projectPick != null && gitOn && drawerVisible) viewModel.shipyard.refreshRepos()
-    }
-    val pickedRepo = pickedNode?.let { node ->
-        val paths = (listOfNotNull(node.path) + node.repos.mapNotNull { it.path }).map { it.trimEnd('/') }.toSet()
-        shipRepos.firstOrNull { it.path.trimEnd('/') in paths }
-    }
-    val showCode = gitOn && pickedNode != null && (pickedRepo != null || pickedNode.repos.isNotEmpty())
     val agentContext = LocalContext.current
     val openAgent: () -> Unit = {
         // The demo has no agent page to show; the offer is the real one.
@@ -598,14 +550,9 @@ fun NavigationDrawerContent(
                 if (direct) chat.keryx.core.model.AgentLens.choices(rooms) else emptyList()
             }
             val agentPick = chat.keryx.core.model.AgentLens.effective(savedAgent, agentChoices)
-            // A picked project (3.2 navigation) is the list's ground; the agent and the lens
-            // narrow it from there. Search still reaches everything.
-            val baseRooms = projectRooms ?: rooms
-            val agentRooms = if (query.isBlank()) chat.keryx.core.model.AgentLens.filter(baseRooms, agentPick) else rooms
-            val projectIdSet = projectRooms?.mapTo(HashSet()) { it.id }
+            val agentRooms = if (query.isBlank()) chat.keryx.core.model.AgentLens.filter(rooms, agentPick) else rooms
             val lensRows = if (lens == LENS_ARCHIVED && query.isBlank()) {
                 chat.keryx.core.model.AgentLens.filter(archivedRooms, agentPick)
-                    .let { archived -> if (projectIdSet == null) archived else archived.filter { it.id in projectIdSet } }
             } else agentRooms
             // Select mode (3.1): long-press → Select, then tap rows to gather them and archive,
             // restore or delete the lot at once. Leaves on Back, on a lens change, and when the
@@ -614,7 +561,7 @@ fun NavigationDrawerContent(
             var picked by remember { mutableStateOf(emptySet<String>()) }
             var confirmBulkDelete by remember { mutableStateOf(false) }
             val endPicking = { picking = false; picked = emptySet(); confirmBulkDelete = false }
-            LaunchedEffect(lens, agentPick, projectPick, drawerVisible) { if (!drawerVisible || picking) endPicking() }
+            LaunchedEffect(lens, agentPick, drawerVisible) { if (!drawerVisible || picking) endPicking() }
             androidx.activity.compose.BackHandler(enabled = picking && drawerVisible) { endPicking() }
             val filtered = when {
                 query.isNotBlank() -> rooms.filter {
@@ -641,7 +588,7 @@ fun NavigationDrawerContent(
             // tile whose tap goes nowhere on that door (found on device, 2026-09-24).
             // A picked project shows its own sessions only: the tiles are nobody's project.
             val cronTiles by viewModel.hub.cronTiles.collectAsState()
-            val tilesShown = direct && query.isBlank() && !lensed && projectPick == null
+            val tilesShown = direct && query.isBlank() && !lensed
             val tileRooms = if (tilesShown) cronTiles.map { t ->
                 RoomProfile(
                     id = t.id,
@@ -769,34 +716,47 @@ fun NavigationDrawerContent(
                 modifier = Modifier.weight(1f),
                 contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = KeryxSpacing.gutter),
             ) {
-                // 3.0: the drawer's head scrolls with the list. The project chips, the bot lights
-                // and the lenses open the drawer at the top; scroll into your sessions and the
+                // 3.0: the drawer's head scrolls with the list. The lenses, the bot lights
+                // and the agent picker open the drawer at the top; scroll into your sessions and the
                 // whole height is theirs. A search puts them away: the results are the page.
                 if (!resultsMode) item(key = "drawer-head") {
                     Column {
-                        // The project chips (3.2 navigation; was the Projects door): All, then
-                        // each project in its own colour. Only where the gateway serves projects
-                        // and there is at least one.
-                        if (direct && hasProjects) ProjectChips(
-                            nodes = projectNodes,
-                            pick = projectPick,
-                            onPick = { projectPick = it },
-                            // The Projects place itself (make, archive, hide a project) is the
-                            // last chip, so it is never only a search away.
-                            onManage = { onOpenSpace(chat.keryx.app.presentation.ui.nav.KeryxDest.Projects) },
-                        )
-                        // The picked project's code (3.2 navigation; was the Shipyard door).
-                        AnimatedVisibility(visible = showCode, enter = keryxReveal(), exit = keryxConceal()) {
-                            PaletteRow(
-                                icon = KeryxGlyphs.GitBranch,
-                                title = stringResource(R.string.nav32_code),
-                                subtitle = stringResource(
-                                    R.string.nav32_code_sub,
-                                    pickedRepo?.label ?: pickedNode?.label.orEmpty(),
-                                ),
+                        // What needs you, what is running, what is unread, what you archived
+                        // (3.2: first under the search, where the project chips were).
+                        if (direct) {
+                            Row(
+                                horizontalArrangement = Arrangement.spacedBy(KeryxSpacing.s),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .tourTarget(KeryxTour.LENSES)
+                                    .horizontalScroll(rememberScrollState())
+                                    .padding(bottom = KeryxSpacing.s),
                             ) {
-                                pickedRepo?.let(viewModel.shipyard::openRepo)
-                                onOpenSpace(chat.keryx.app.presentation.ui.nav.KeryxDest.Shipyard)
+                                listOf(
+                                    LENS_NEEDS_YOU to stringResource(R.string.chat_lens_needs_you),
+                                    LENS_RUNNING to stringResource(R.string.chat_lens_running),
+                                    LENS_UNREAD to stringResource(R.string.chat_lens_unread),
+                                    LENS_ARCHIVED to stringResource(R.string.chat_lens_archived),
+                                ).forEach { (id, label) ->
+                                    val count = when (id) {
+                                        LENS_NEEDS_YOU -> agentRooms.count { it.id in needsYou }
+                                        LENS_RUNNING -> agentRooms.count { it.id in busy }
+                                        LENS_UNREAD -> agentRooms.count { it.hasUnread }
+                                        else -> 0
+                                    }
+                                    LensChip(
+                                        label = label,
+                                        count = count,
+                                        selected = lens == id,
+                                        mark = when (id) {
+                                            LENS_NEEDS_YOU -> LensMark.NEEDS_YOU
+                                            LENS_RUNNING -> if (count > 0) LensMark.LIVE else LensMark.NONE
+                                            else -> LensMark.NONE
+                                        },
+                                        live = drawerVisible,
+                                        onClick = { lens = if (lens == id) null else id },
+                                    )
+                                }
                             }
                         }
                         // Which gateway (2.11, several on the fleet): everything under it is
@@ -837,42 +797,6 @@ fun NavigationDrawerContent(
                                 pick = agentPick,
                                 onPick = viewModel::setDrawerAgent,
                             )
-                        }
-                        if (direct) {
-                            Row(
-                                horizontalArrangement = Arrangement.spacedBy(KeryxSpacing.s),
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .tourTarget(KeryxTour.LENSES)
-                                    .horizontalScroll(rememberScrollState())
-                                    .padding(bottom = KeryxSpacing.s),
-                            ) {
-                                listOf(
-                                    LENS_NEEDS_YOU to stringResource(R.string.chat_lens_needs_you),
-                                    LENS_RUNNING to stringResource(R.string.chat_lens_running),
-                                    LENS_UNREAD to stringResource(R.string.chat_lens_unread),
-                                    LENS_ARCHIVED to stringResource(R.string.chat_lens_archived),
-                                ).forEach { (id, label) ->
-                                    val count = when (id) {
-                                        LENS_NEEDS_YOU -> agentRooms.count { it.id in needsYou }
-                                        LENS_RUNNING -> agentRooms.count { it.id in busy }
-                                        LENS_UNREAD -> agentRooms.count { it.hasUnread }
-                                        else -> 0
-                                    }
-                                    LensChip(
-                                        label = label,
-                                        count = count,
-                                        selected = lens == id,
-                                        mark = when (id) {
-                                            LENS_NEEDS_YOU -> LensMark.NEEDS_YOU
-                                            LENS_RUNNING -> if (count > 0) LensMark.LIVE else LensMark.NONE
-                                            else -> LensMark.NONE
-                                        },
-                                        live = drawerVisible,
-                                        onClick = { lens = if (lens == id) null else id },
-                                    )
-                                }
-                            }
                         }
                     }
                 }
@@ -1019,7 +943,6 @@ fun NavigationDrawerContent(
                         Text(
                             text = when {
                                 query.isNotBlank() -> stringResource(R.string.chat_drawer_no_matches)
-                                projectPick != null && pickedDetail == null -> stringResource(R.string.work_proj_loading)
                                 lens == LENS_ARCHIVED -> stringResource(R.string.chat_drawer_nothing_archived)
                                 lens == LENS_NEEDS_YOU -> stringResource(R.string.chat_drawer_nothing_waiting)
                                 lens == LENS_RUNNING -> stringResource(R.string.chat_drawer_nothing_running)
@@ -1148,7 +1071,7 @@ fun NavigationDrawerContent(
 
                 // The next page (2.10): the roster is fifty deep by default and a gateway you
                 // have talked to for weeks holds hundreds. One row, at the end, that asks.
-                if (sessionsShown && direct && query.isBlank() && !lensed && projectPick == null && hasMore) item(key = "show-older") {
+                if (sessionsShown && direct && query.isBlank() && !lensed && hasMore) item(key = "show-older") {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         modifier = Modifier
@@ -1308,55 +1231,6 @@ fun NavigationDrawerContent(
                 }
             }
         }
-    }
-}
-
-/**
- * The project chips (3.2 navigation): "All", then one chip per project, wearing the project's
- * own colour as a dot and, picked, as a wash and an edge (the agent chips' grammar). Tap the
- * picked chip again to go back to all.
- */
-@Composable
-private fun ProjectChips(
-    nodes: List<chat.keryx.core.model.ProjectTreeNode>,
-    pick: String?,
-    onPick: (String?) -> Unit,
-    onManage: () -> Unit,
-) {
-    Row(
-        horizontalArrangement = Arrangement.spacedBy(KeryxSpacing.s),
-        verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier
-            .fillMaxWidth()
-            .horizontalScroll(rememberScrollState())
-            .padding(bottom = KeryxSpacing.s),
-    ) {
-        if (nodes.isNotEmpty()) AgentChip(
-            label = stringResource(R.string.nav32_projects_all),
-            selected = pick == null,
-            accent = null,
-            onClick = { onPick(null) },
-        )
-        nodes.forEach { node ->
-            val dot = chat.keryx.app.presentation.ui.components.dotFaceColor(node.color)
-            AgentChip(
-                label = node.label,
-                selected = pick == node.id,
-                accent = dot,
-                onClick = { onPick(if (pick == node.id) null else node.id) },
-                face = if (dot != null) {
-                    { Box(Modifier.size(KeryxSpacing.s).clip(CircleShape).background(dot)) }
-                } else null,
-            )
-        }
-        val folderTint = MaterialTheme.colorScheme.onSurfaceVariant
-        AgentChip(
-            label = stringResource(R.string.chat_place_projects),
-            selected = false,
-            accent = null,
-            onClick = onManage,
-            face = { Icon(KeryxGlyphs.Folder, contentDescription = null, tint = folderTint, modifier = Modifier.size(KeryxSpacing.l)) },
-        )
     }
 }
 
