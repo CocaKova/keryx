@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav32_chats">聊天</string>
+    <string name="nav32_open_agent">開啟代理頁面</string>
+    <string name="nav32_new_chat">新聊天</string>
+    <string name="nav32_search_hint">搜尋聊天與訊息</string>
+    <string name="nav32_filter_everything">全部</string>
+    <string name="nav32_filter_saved">收藏</string>
+    <string name="nav32_filter_media">媒體</string>
+    <string name="nav32_this_chat">此聊天</string>
+    <string name="nav32_section_messages">訊息</string>
+    <string name="nav32_section_files">檔案</string>
+    <string name="nav32_projects_all">全部</string>
+    <string name="nav32_code">程式碼</string>
+    <string name="nav32_code_sub">審閱並發布 %1$s 中的變更</string>
+    <string name="nav32_door_bots">機器人</string>
+    <string name="nav32_door_tasks">任務</string>
+    <string name="nav32_door_schedule">排程</string>
+    <string name="nav32_door_settings">設定</string>
+    <string name="nav32_watch_it_work">看它工作</string>
+    <string name="nav32_files_in_chat">此聊天中的檔案</string>
+    <string name="nav32_delete_chat">刪除聊天</string>
+    <string name="nav32_archive_row">媒體網格與日曆</string>
+    <string name="nav32_archive_row_sub">每張照片與每個檔案，或任何一天</string>
+</resources>

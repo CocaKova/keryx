@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav32_chats">Sohbetler</string>
+    <string name="nav32_open_agent">Ajan sayfasını aç</string>
+    <string name="nav32_new_chat">Yeni sohbet</string>
+    <string name="nav32_search_hint">Sohbetlerde ve mesajlarda ara</string>
+    <string name="nav32_filter_everything">Tümü</string>
+    <string name="nav32_filter_saved">Kaydedilenler</string>
+    <string name="nav32_filter_media">Medya</string>
+    <string name="nav32_this_chat">Bu sohbet</string>
+    <string name="nav32_section_messages">Mesajlar</string>
+    <string name="nav32_section_files">Dosyalar</string>
+    <string name="nav32_projects_all">Tümü</string>
+    <string name="nav32_code">Kod</string>
+    <string name="nav32_code_sub">%1$s içindeki değişiklikleri incele ve yayınla</string>
+    <string name="nav32_door_bots">Botlar</string>
+    <string name="nav32_door_tasks">Görevler</string>
+    <string name="nav32_door_schedule">Zamanlama</string>
+    <string name="nav32_door_settings">Ayarlar</string>
+    <string name="nav32_watch_it_work">Çalışırken izle</string>
+    <string name="nav32_files_in_chat">Bu sohbetteki dosyalar</string>
+    <string name="nav32_delete_chat">Sohbeti sil</string>
+    <string name="nav32_archive_row">Medya ızgarası ve takvim</string>
+    <string name="nav32_archive_row_sub">Her fotoğraf ve dosya ya da herhangi bir gün</string>
+</resources>

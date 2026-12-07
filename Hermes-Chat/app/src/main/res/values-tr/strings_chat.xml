@@ -11,12 +11,12 @@
     <string name="chat_lens_archived">Arşivlenmiş</string>
     <string name="chat_drawer_invites">Davetler</string>
     <string name="chat_place_missions">Görevler</string>
-    <string name="chat_place_runs">Çalıştırmalar</string>
+    <string name="chat_place_runs">Zamanlama</string>
     <string name="chat_place_bots">Botlar</string>
     <string name="chat_place_projects">Projeler</string>
-    <string name="chat_place_shipyard">Tersane</string>
-    <string name="chat_place_archive">Arşiv</string>
-    <string name="chat_place_gateway">Ağ Geçidi</string>
+    <string name="chat_place_shipyard">Kod</string>
+    <string name="chat_place_archive">Arama</string>
+    <string name="chat_place_gateway">Bağlantı</string>
     <string name="chat_place_settings">Ayarlar</string>
     <string name="chat_return_to">%1$s bölümüne dön</string>
     <string name="chat_bot_light_manage">%1$s yönet</string>
@@ -35,7 +35,7 @@
     <string name="chat_demo_gateway">demo ağ geçidi</string>
     <string name="chat_demo_gateway_page">Bir ağ geçidi bağladığında sayfası burada olacak.</string>
     <string name="chat_connect">Bağlan</string>
-    <string name="chat_open_gateway">Ağ Geçidini aç</string>
+    <string name="chat_open_gateway">Bağlantı\'yı aç</string>
     <string name="chat_settings">Ayarlar</string>
     <string name="chat_shelf_fold">Daralt: %1$s</string>
     <string name="chat_shelf_open">Aç: %1$s</string>
@@ -172,7 +172,7 @@
     <string name="chat_action_saved">Kaydedildi</string>
     <string name="chat_action_save">Kaydet</string>
     <string name="chat_action_unsave">Kaydedilenlerden kaldır</string>
-    <string name="chat_action_keep_archive">Arşivde sakla</string>
+    <string name="chat_action_keep_archive">Kaydedilenlerde sakla</string>
     <string name="chat_action_stop">Durdur</string>
     <string name="chat_action_read_aloud">Sesli oku</string>
     <string name="chat_action_select">Seç</string>
@@ -188,7 +188,7 @@
     <string name="chat_reply_attachment">ek</string>
     <string name="chat_reply_message">mesaj</string>
 
-    <string name="chat_archive_title">Arşiv</string>
+    <string name="chat_archive_title">Arama</string>
     <string name="chat_archive_waking">dizin uyandırılıyor…</string>
     <plurals name="chat_archive_reaching">
         <item quantity="one">%1$s hatırlandı · geriye gidiliyor…</item>
@@ -214,7 +214,7 @@
     <string name="chat_archive_empty_body">Oturumlar tarandıkça dizin dolar. Sonra uygulamanın gördüğü her mesaj bir arama uzaklığında olur.</string>
     <string name="chat_archive_search_idle">Uygulamanın gördüğü her mesaj, bir arama uzaklığında.</string>
     <string name="chat_archive_no_hits">“%1$s” için henüz bir şey yok</string>
-    <string name="chat_archive_opening">Arşiv açılıyor…</string>
+    <string name="chat_archive_opening">Arama açılıyor…</string>
     <string name="chat_archive_saved_empty_title">Henüz saklanan bir şey yok</string>
     <string name="chat_archive_saved_empty_body">Burada saklamak için bir mesaja uzun bas ve yer işaretine dokun.</string>
     <string name="chat_archive_looking">Dizinlenenlere bakılıyor…</string>
@@ -299,7 +299,7 @@
     </plurals>
     <string name="chat_steps_fold">Adımları daralt</string>
     <string name="chat_steps_show">Adımları göster</string>
-    <string name="chat_tap_in_run">Bu çalıştırmayı tam ekran aç</string>
+    <string name="chat_tap_in_run">Bu çalıştırmayı izle</string>
     <string name="chat_state_open">Açık</string>
     <string name="chat_state_folded">Daraltılmış</string>
 
@@ -497,7 +497,7 @@
     <string name="chat_skill_distilled">Beceri Damıtıldı</string>
     <string name="chat_open_skill_forge">Beceri Atölyesi\'nde aç →</string>
 
-    <string name="chat_tap_in_turn">Turu tam ekran aç</string>
+    <string name="chat_tap_in_turn">Turu izle</string>
     <string name="chat_stream_dropped">Akış koptu — Matrix senkronuyla kurtarılıyor…</string>
 
     <string name="chat_context_direct_only">Pencereyi yalnızca doğrudan kapı ayrıntılandırabilir.</string>

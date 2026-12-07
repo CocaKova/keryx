@@ -27,7 +27,7 @@
     <string name="p2_story_stopped">%1$s: nastal problém, práce zastavena</string>
     <string name="p2_story_working">%1$s na tom pracuje</string>
     <string name="p2_story_last_sign">poslední známka života: %1$s</string>
-    <string name="p2_story_waiting_dependency">Čeká, až nejdřív skončí jiná mise</string>
+    <string name="p2_story_waiting_dependency">Čeká, až nejdřív skončí jiný úkol</string>
     <string name="p2_story_paused_moment">Na chvíli pozastaveno. Pokračuje samo</string>
     <string name="p2_story_paused">Pozastaveno</string>
     <string name="p2_story_ready">Připraveno. Na řadě: %1$s</string>
@@ -55,7 +55,7 @@
     <string name="p2_story_ev_timed_out">Vypršel čas</string>
     <string name="p2_story_ev_gave_up">Vzdáno po několika pokusech</string>
     <string name="p2_story_ev_reclaimed">Zastaveno a vráceno do fronty</string>
-    <string name="p2_story_ev_dependency">Čeká na jinou misi</string>
+    <string name="p2_story_ev_dependency">Čeká na jiný úkol</string>
     <string name="p2_story_ev_assigned">Předáno</string>
     <string name="p2_story_ev_commented">Přidána poznámka</string>
     <string name="p2_story_ev_edited">Upraveno</string>

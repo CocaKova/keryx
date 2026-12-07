@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="place32_group_knows">它知道什么</string>
+    <string name="place32_group_uses">它能用什么</string>
+    <string name="place32_group_runs">它如何运行</string>
+    <string name="place32_agent_settings">智能体设置</string>
+    <string name="place32_agent_settings_sub">遥测、建议、上次的聊天</string>
+    <string name="place32_new_chat">新聊天</string>
+    <string name="place32_idle">空闲</string>
+    <string name="place32_working">工作中</string>
+    <string name="place32_notifications">通知</string>
+    <string name="place32_alerts">提醒</string>
+    <string name="place32_alerts_off">没有额外提醒</string>
+    <string name="place32_privacy_lock">隐私与锁定</string>
+    <string name="place32_connection_matrix">%1$s · Matrix</string>
+    <string name="place32_phone_shared">已共享 %1$d/%2$d 项</string>
+    <string name="place32_phone_none">未共享任何内容</string>
+    <string name="place32_settings_footer">关于智能体本身的一切（模型、记忆、技能、灵魂）都在它的页面上。设置只管应用本身。</string>
+    <string name="place32_link_title">Hermes Link（实时流）</string>
+    <string name="place32_hermes_agent">Hermes 智能体</string>
+</resources>

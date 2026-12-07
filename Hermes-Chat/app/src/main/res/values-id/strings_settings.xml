@@ -3,11 +3,11 @@
     <string name="settings_row_account_identity">Akun</string>
     <string name="settings_row_account_transport">Transport</string>
     <string name="settings_row_agent_telemetry">Tampilkan telemetri</string>
-    <string name="settings_row_agent_alerts">Peringatan misi</string>
+    <string name="settings_row_agent_alerts">Peringatan tugas</string>
     <string name="settings_row_agent_resume">Buka lagi obrolan terakhir saat dibuka</string>
     <string name="settings_row_agent_starters">Saran di obrolan kosong</string>
     <string name="settings_row_agent_sticky_model">Sesi baru memakai model terakhir yang dipilih</string>
-    <string name="settings_row_companion_pick">Teman</string>
+    <string name="settings_row_companion_pick">Maskot</string>
     <string name="settings_row_connection_gateway">Gateway</string>
     <string name="settings_row_connection_fleet_resume">Saat dibuka, kembali ke gateway terakhir</string>
     <string name="settings_row_connection_insecure">Izinkan sertifikat self-signed</string>
@@ -28,7 +28,7 @@
     <string name="settings_row_appearance_transition">Transisi ruang</string>
     <string name="settings_row_privacy_lock">Kunci aplikasi biometrik</string>
     <string name="settings_row_privacy_e2ee">Enkripsi end-to-end</string>
-    <string name="settings_row_privacy_senses">Indra</string>
+    <string name="settings_row_privacy_senses">Konteks ponsel</string>
     <string name="settings_row_sessions_archived">Sesi yang diarsipkan</string>
     <string name="settings_row_sessions_prune">Pangkas sesi</string>
     <string name="settings_row_about_tour">Ikuti tur</string>
@@ -36,10 +36,10 @@
     <string name="settings_row_about_version">Versi</string>
     <string name="settings_section_account">Akun</string>
     <string name="settings_section_agent">Agen</string>
-    <string name="settings_section_companion">Teman</string>
-    <string name="settings_section_gateway">Gateway</string>
+    <string name="settings_section_companion">Maskot</string>
+    <string name="settings_section_gateway">Koneksi</string>
     <string name="settings_section_connection">Koneksi</string>
-    <string name="settings_section_hermes_link">Hermes Link</string>
+    <string name="settings_section_hermes_link">Koneksi</string>
     <string name="settings_section_voice">Suara</string>
     <string name="settings_section_appearance">Tampilan</string>
     <string name="settings_section_privacy">Privasi &amp; Keamanan</string>
@@ -68,7 +68,7 @@
     <string name="settings_hub_connection_blank">Homeserver &amp; agen</string>
     <string name="settings_link_streaming">Streaming token langsung</string>
     <string name="settings_hub_agent_blank">Otak, telemetri &amp; peringatan</string>
-    <string name="settings_hub_companion_blank">Maskot menu samping</string>
+    <string name="settings_hub_companion_blank">Wajah di menu sampingmu</string>
     <string name="settings_hub_voice_dictation">Dikte</string>
     <string name="settings_hub_voice_autospeak">Bacakan otomatis</string>
     <string name="settings_hub_voice_default">Balasan suara saat diketuk</string>
@@ -105,22 +105,22 @@
     <string name="settings_brain_reasoning">Penalaran</string>
     <string name="settings_brain_state">Status</string>
     <string name="settings_brain_probing">Memeriksa gateway…</string>
-    <string name="settings_brain_console">Konsol langsung — kontrol, tugas, sesi, keahlian, dan alat ada di Gateway.</string>
+    <string name="settings_brain_console">Konsol langsung — kontrol, jadwal, sesi, keahlian, dan alat ada di Koneksi.</string>
     <string name="settings_card_presence">Kehadiran</string>
     <string name="settings_telemetry_sub">Laporan otomatis dan footer runtime sebagai blok senyap. Tinjauan peningkatan diri selalu tampil</string>
-    <string name="settings_alerts_sub">Beri tahu saat misi di gateway mana pun selesai, terhambat, atau menyerah — diperiksa di latar belakang setiap 15 menit</string>
+    <string name="settings_alerts_sub">Beri tahu saat tugas di gateway mana pun selesai, terhambat, atau menyerah — diperiksa di latar belakang setiap 15 menit</string>
     <string name="settings_resume_sub">Mati: setiap awal baru dimulai di menu samping</string>
     <string name="settings_starters_sub">Obrolan baru menawarkan pengingat dan hal untuk ditanyakan, bukan halaman kosong</string>
     <string name="settings_starters_ai">Ditulis dari obrolanmu</string>
     <string name="settings_starters_ai_sub">Model judul gateway menyusunnya dari topik terbaru dan catatan profilmu — satu panggilan model kecil per agen setiap beberapa jam, berbayar jika model itu model cloud berbayar. Mati: set umum, tanpa panggilan model</string>
     <string name="settings_starters_reminders">Pengingat</string>
-    <string name="settings_starters_reminders_sub">Misi yang menunggumu, balasan belum dibaca, dan rutinitas yang segera jatuh tempo</string>
+    <string name="settings_starters_reminders_sub">Tugas yang menunggumu, balasan belum dibaca, dan rutinitas yang segera jatuh tempo</string>
     <string name="settings_sticky_sub">Mati: setiap sesi baru dimulai dengan default gateway</string>
 
     <string name="settings_companion_lives">Tinggal di kepala menu samping — berlari saat agen bekerja</string>
-    <string name="settings_companion_none">Belum ada teman yang diadopsi — pilih satu dari petdex gateway.</string>
-    <string name="settings_companion_change">Pilih teman lain</string>
-    <string name="settings_companion_choose">Pilih teman</string>
+    <string name="settings_companion_none">Belum ada maskot yang diadopsi — pilih satu dari petdex gateway.</string>
+    <string name="settings_companion_change">Pilih maskot lain</string>
+    <string name="settings_companion_choose">Pilih maskot</string>
 
     <string name="settings_fleet_resume_on">Awal baru membuka tempat terakhir kamu berada</string>
     <string name="settings_fleet_resume_off">Awal baru membuka gateway Utama — default Desktop</string>
@@ -142,7 +142,7 @@
     <string name="settings_login_ok">Berhasil!</string>
     <string name="settings_reauth_failed">Gagal.</string>
     <string name="settings_login">Login</string>
-    <string name="settings_link_direct_sub">Server API di balik Misi, Eksekusi, Galangan, dan ruang Gateway — obrolan sendiri mengalir lewat koneksi langsung</string>
+    <string name="settings_link_direct_sub">Server API di balik Tugas, Jadwal, Kode, dan Koneksi — obrolan sendiri mengalir lewat koneksi langsung</string>
     <string name="settings_link_matrix_sub">Alirkan balasan lewat kanal samping gateway (SSE); kembali ke sinkronisasi Matrix jika tidak terjangkau</string>
     <string name="settings_gateway_api_key">Kunci API gateway</string>
     <string name="settings_test_link">Uji tautan</string>
@@ -338,7 +338,7 @@
     <string name="settings_login_matrix_title">Hubungkan ke homeserver-mu</string>
     <string name="settings_login_pitch_watch">Beri agenmu pekerjaan dan saksikan setiap langkahnya.</string>
     <string name="settings_login_pitch_notify">Tahu saat itu juga ketika selesai, langsung dari layar kunci.</string>
-    <string name="settings_login_pitch_missions">Serahkan pekerjaan panjang sebagai misi dan kembali untuk melihat hasilnya.</string>
+    <string name="settings_login_pitch_missions">Serahkan pekerjaan panjang sebagai tugas dan kembali untuk melihat hasilnya.</string>
     <string name="settings_login_look_around">Lihat-lihat dulu</string>
     <string name="settings_login_demo_blurb">Demo dengan tur singkat. Tidak ada yang keluar dari ponselmu.</string>
     <string name="settings_login_name">Nama</string>
@@ -412,7 +412,7 @@
     <string name="settings_senses_send_next">Kirim bersama pesanku berikutnya</string>
     <string name="settings_senses_note">Ikut di dalam pesanmu sendiri, terenkripsi end-to-end. Tidak ada yang keluar dari ponsel sampai kamu mengirim.</string>
 
-    <string name="settings_tapin_title">Tap-In</string>
+    <string name="settings_tapin_title">Lihat ia bekerja</string>
     <string name="settings_tapin_just_started">baru dimulai</string>
     <string name="settings_tapin_nothing_yet">belum ada yang ditampilkan</string>
     <string name="settings_tapin_rail">Jalur</string>

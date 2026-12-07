@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="agent_gateway_title">閘道</string>
+    <string name="agent_gateway_title">連線</string>
     <string name="agent_spoke_controls">控制項</string>
     <string name="agent_spoke_update">更新</string>
-    <string name="agent_spoke_jobs">排程工作</string>
+    <string name="agent_spoke_jobs">排程</string>
     <string name="agent_spoke_sessions">工作階段</string>
     <string name="agent_spoke_skills">技能</string>
     <string name="agent_spoke_memory">記憶</string>
@@ -287,7 +287,7 @@
     <string name="agent_bot_routines_title">%1$s · 例行工作</string>
     <string name="agent_routines_empty">還沒有例行工作。在 %1$s 的聊天中請它排一個 — 名為 \"%2$s …\" 的排程工作會出現在這裡，並在自己的聊天記錄中執行。</string>
     <string name="agent_next_at">下次 %1$s</string>
-    <string name="agent_open_runs">開啟執行</string>
+    <string name="agent_open_runs">開啟排程</string>
 
     <string name="agent_room_stop">停止聊天室</string>
     <string name="agent_room_options">聊天室選項</string>

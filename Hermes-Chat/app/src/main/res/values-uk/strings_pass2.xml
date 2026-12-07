@@ -27,7 +27,7 @@
     <string name="p2_story_stopped">%1$s: виникла проблема, роботу зупинено</string>
     <string name="p2_story_working">%1$s: працює над цим</string>
     <string name="p2_story_last_sign">остання ознака життя %1$s</string>
-    <string name="p2_story_waiting_dependency">Спершу має завершитися інша місія</string>
+    <string name="p2_story_waiting_dependency">Спершу має завершитися інше завдання</string>
     <string name="p2_story_paused_moment">Коротка пауза. Продовжиться саме</string>
     <string name="p2_story_paused">На паузі</string>
     <string name="p2_story_ready">Готово до роботи. Наступним візьме: %1$s</string>
@@ -55,7 +55,7 @@
     <string name="p2_story_ev_timed_out">Час вичерпано</string>
     <string name="p2_story_ev_gave_up">Покинуто після кількох спроб</string>
     <string name="p2_story_ev_reclaimed">Зупинено й повернуто в чергу</string>
-    <string name="p2_story_ev_dependency">Чекає на іншу місію</string>
+    <string name="p2_story_ev_dependency">Чекає на інше завдання</string>
     <string name="p2_story_ev_assigned">Передано</string>
     <string name="p2_story_ev_commented">Додано нотатку</string>
     <string name="p2_story_ev_edited">Змінено</string>

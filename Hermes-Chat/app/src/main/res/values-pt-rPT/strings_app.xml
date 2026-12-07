@@ -29,7 +29,7 @@
     <string name="app_link_ok">Hermes Link OK — %1$s</string>
     <string name="app_link_failed">Falha no Hermes Link: %1$s</string>
     <string name="app_connection_error">erro de ligação</string>
-    <string name="app_link_up_api_down">O Hermes Link está ativo, mas o servidor API do Hermes por trás dele não está a correr, por isso Missões e Execuções não carregam. Define API_SERVER_ENABLED=true e uma API_SERVER_KEY em ~/.hermes/.env e reinicia o gateway.</string>
+    <string name="app_link_up_api_down">O Hermes Link está ativo, mas o servidor API do Hermes por trás dele não está a correr, por isso Tarefas e Agenda não carregam. Define API_SERVER_ENABLED=true e uma API_SERVER_KEY em ~/.hermes/.env e reinicia o gateway.</string>
 
     <string name="app_pinned">Fixada</string>
     <string name="app_pinned_named">“%1$s” fixada</string>
@@ -131,7 +131,7 @@
     <string name="app_export_unreadable">A exportação veio ilegível.</string>
 
     <string name="app_unsaved">Removida dos Guardados</string>
-    <string name="app_saved">Guardada — encontra-a no Arquivo</string>
+    <string name="app_saved">Guardada — encontra-a em Pesquisa</string>
     <string name="app_pet_adopt_failed">não foi possível adotar %1$s</string>
 
     <string name="app_channel_messages">Mensagens</string>
@@ -151,8 +151,8 @@
     <string name="app_channel_runs">Agente a trabalhar</string>
     <string name="app_channel_runs_desc">Uma linha de estado silenciosa enquanto um agente trabalha: o que está a fazer e há quanto tempo</string>
     <string name="app_notify_stop">Parar</string>
-    <string name="app_channel_missions">Missões</string>
-    <string name="app_channel_missions_desc">Missões concluídas, bloqueadas ou abandonadas no quadro do agente</string>
+    <string name="app_channel_missions">Tarefas</string>
+    <string name="app_channel_missions_desc">Tarefas concluídas, bloqueadas ou abandonadas no quadro do agente</string>
 
     <string name="app_push_checking">A verificar mensagens…</string>
     <string name="app_notify_sending_text">A enviar: %1$s</string>
@@ -224,18 +224,18 @@
     <string name="app_tour_drawer_text">As tuas sessões e o resto do Keryx estão atrás deste botão.</string>
     <string name="app_tour_lenses_title">O que precisa de ti</string>
     <string name="app_tour_lenses_text">Filtra a lista para sessões à tua espera, a correr agora ou não lidas.</string>
-    <string name="app_tour_missions_title">Missões</string>
+    <string name="app_tour_missions_title">Tarefas</string>
     <string name="app_tour_missions_text">Entrega ao teu agente tarefas mais longas como cartões num quadro. Ele trata delas e pergunta quando precisa de ti.</string>
-    <string name="app_tour_runs_title">Execuções</string>
+    <string name="app_tour_runs_title">Agenda</string>
     <string name="app_tour_runs_text">Tarefas agendadas e o que cada execução encontrou.</string>
     <string name="app_tour_bots_title">Bots</string>
     <string name="app_tour_bots_text">Os outros perfis do teu agente. Cada um tem a sua memória, competências e conversas.</string>
-    <string name="app_tour_archive_title">Arquivo</string>
+    <string name="app_tour_archive_title">Pesquisa</string>
     <string name="app_tour_archive_text">Tudo o que alguma vez foi dito, pesquisável no telemóvel, mesmo com o gateway em baixo.</string>
     <string name="app_tour_gateway_title">O teu gateway</string>
     <string name="app_tour_gateway_text_demo">Com o teu próprio Hermes, isto mostra a ligação, o modelo e a versão. Tudo o que acabaste de ver funciona igual num gateway real: liga o teu e fica ativo.</string>
-    <string name="app_tour_gateway_text">A ligação, o modelo e a versão do Hermes. Toca para abrir o Gateway; a roda dentada abre as Definições, onde também está esta visita.</string>
-    <string name="app_tour_gateway_text_direct">A ligação, o modelo e a versão do Hermes. Toca para abrir o Gateway; a roda dentada abre as Definições, onde também está esta visita. Tens mais de um Hermes? Adiciona-o e alterna entre eles aqui.</string>
+    <string name="app_tour_gateway_text">O seu agente e a ligação dele. Toque aqui para a página dele; as Definições estão na barra de baixo, onde também está esta visita.</string>
+    <string name="app_tour_gateway_text_direct">A ligação, o modelo e a versão do Hermes. Toca para abrir a Ligação; a roda dentada abre as Definições, onde também está esta visita. Tens mais de um Hermes? Adiciona-o e alterna entre eles aqui.</string>
     <string name="app_tour_cta_connect">Ligar o teu gateway</string>
     <string name="app_tour_cta_add_gateway">Adicionar um gateway</string>
 
@@ -249,26 +249,26 @@
     <string name="app_whatsnew_drawer_text_direct">Cada conversa tem a sua cor e marca, um anel mostra as que estão a trabalhar e estes filtros reduzem a lista ao que precisa de ti.</string>
     <string name="app_whatsnew_drawer_text">Cada conversa tem a sua cor e marca, e um anel mostra as que estão a trabalhar.</string>
     <string name="app_whatsnew_cards_title">Cartões em palavras simples</string>
-    <string name="app_whatsnew_cards_text">Um cartão de missão abre agora no que se passa e na próxima coisa a fazer. Os detalhes técnicos continuam lá, em Detalhes.</string>
+    <string name="app_whatsnew_cards_text">Um cartão de tarefa abre agora no que se passa e na próxima coisa a fazer. Os detalhes técnicos continuam lá, em Detalhes.</string>
     <string name="app_whatsnew_look_title">Aspeto e atualizações</string>
     <string name="app_whatsnew_look_text_direct">Definições › Aspeto tem novos estilos de raciocínio e cinco formas de passar entre conversas. Com um keryx-stream recente, o painel Atualizar do Gateway deixa-te escolher versões Stable ou Edge. Para adicionar outro Hermes, executa hermes keryx pair nele e lê o código.</string>
     <string name="app_whatsnew_look_text">Definições › Aspeto tem novos estilos de raciocínio e cinco formas de passar entre conversas. A visita e as dicas de cada espaço estão em Definições › Acerca.</string>
     <string name="app_whatsnew_more_text">Os espaços lembram-se de onde estava, e um chip leva-o de volta depois de um desvio. Bloqueie uma skill para que o seu agente não a possa alterar. Os modos claro e escuro guardam as suas próprias cores.</string>
     <string name="app_whatsnew_more_title">Pequenos detalhes</string>
     <string name="app_whatsnew_board_text">Os cartões ficam agora em colunas que percorre a deslizar, e pode ter mais do que um quadro.</string>
-    <string name="app_whatsnew_board_title">Missões num quadro</string>
+    <string name="app_whatsnew_board_title">Tarefas num quadro</string>
     <string name="app_tour_bot_lights_text">Toque num bot para abrir o chat dele ou mantenha premido para o gerir. Um anel a pulsar indica que está a trabalhar.</string>
     <string name="app_tour_bot_lights_title">Os seus bots</string>
 
-    <string name="app_hint_missions_title">Missões</string>
+    <string name="app_hint_missions_title">Tarefas</string>
     <string name="app_hint_missions_text">As tarefas mais longas ficam aqui como cartões. Os teus agentes pegam nelas e tratam delas, e um cartão que precisa de ti sobe para o topo. Toca em + para atribuir uma.</string>
-    <string name="app_hint_runs_title">Execuções</string>
+    <string name="app_hint_runs_title">Agenda</string>
     <string name="app_hint_runs_text">Tarefas agendadas, como um resumo matinal ou uma verificação noturna. O resultado de cada execução aparece aqui. Pede ao teu agente e ele configura uma por ti.</string>
     <string name="app_hint_bots_title">Bots</string>
     <string name="app_hint_bots_text">Cada bot é um perfil do teu Hermes, com a sua memória, competências e conversas. Abre um para falar com ele, ou junta vários numa conversa de grupo.</string>
     <string name="app_hint_gateway_title">O teu gateway</string>
-    <string name="app_hint_gateway_text">Como está o Hermes a que estás ligado e o que está por trás: o modelo e as definições, tarefas, competências, memória e ferramentas.</string>
-    <string name="app_hint_tapin_title">Tap-In</string>
+    <string name="app_hint_gateway_text">Como está o Hermes a que estás ligado e o que está por trás: o modelo e as definições, agenda, competências, memória e ferramentas.</string>
+    <string name="app_hint_tapin_title">Ver a trabalhar</string>
     <string name="app_hint_tapin_text">O teu agente a trabalhar, em ecrã inteiro: o que está a pensar, as ferramentas que executa e os ajudantes que envia. Também o podes orientar daqui.</string>
     <string name="app_hint_artifact_title">Uma página feita pelo teu agente</string>
     <string name="app_hint_artifact_text">Relatórios, maquetas e páginas que o teu agente escreve abrem aqui, no telemóvel. Guarda ou partilha com os botões lá em cima.</string>

@@ -6,11 +6,11 @@
     <string name="settings_row_account_identity">Account</string>
     <string name="settings_row_account_transport">Transport</string>
     <string name="settings_row_agent_telemetry">Show telemetry</string>
-    <string name="settings_row_agent_alerts">Mission alerts</string>
+    <string name="settings_row_agent_alerts">Task alerts</string>
     <string name="settings_row_agent_resume">Reopen last chat on launch</string>
     <string name="settings_row_agent_starters">Suggestions in empty chats</string>
     <string name="settings_row_agent_sticky_model">New sessions use the last model picked</string>
-    <string name="settings_row_companion_pick">Companion</string>
+    <string name="settings_row_companion_pick">Mascot</string>
     <string name="settings_row_connection_gateway">Gateways</string>
     <string name="settings_row_connection_fleet_resume">At startup, return to the last-used gateway</string>
     <string name="settings_row_connection_insecure">Allow self-signed certificates</string>
@@ -31,7 +31,7 @@
     <string name="settings_row_appearance_transition">Room transition</string>
     <string name="settings_row_privacy_lock">Biometric app lock</string>
     <string name="settings_row_privacy_e2ee">End-to-end encryption</string>
-    <string name="settings_row_privacy_senses">Senses</string>
+    <string name="settings_row_privacy_senses">Phone context</string>
     <string name="settings_row_sessions_archived">Archived sessions</string>
     <string name="settings_row_sessions_prune">Prune sessions</string>
     <string name="settings_row_about_tour">Take the tour</string>
@@ -40,10 +40,10 @@
     <!-- Settings: the names of its pages (also shown upper-cased as the page title). -->
     <string name="settings_section_account">Account</string>
     <string name="settings_section_agent">Agent</string>
-    <string name="settings_section_companion">Companion</string>
-    <string name="settings_section_gateway">Gateway</string>
+    <string name="settings_section_companion">Mascot</string>
+    <string name="settings_section_gateway">Connection</string>
     <string name="settings_section_connection">Connection</string>
-    <string name="settings_section_hermes_link">Hermes Link</string>
+    <string name="settings_section_hermes_link">Connection</string>
     <string name="settings_section_voice">Voice</string>
     <string name="settings_section_appearance">Appearance</string>
     <string name="settings_section_privacy">Privacy &amp; Security</string>
@@ -80,7 +80,7 @@
     <string name="settings_hub_connection_blank">Homeserver &amp; agent</string>
     <string name="settings_link_streaming">Live token streaming</string>
     <string name="settings_hub_agent_blank">Brain, telemetry &amp; alerts</string>
-    <string name="settings_hub_companion_blank">The drawer mascot</string>
+    <string name="settings_hub_companion_blank">The face in your drawer</string>
     <string name="settings_hub_voice_dictation">Dictation</string>
     <string name="settings_hub_voice_autospeak">Auto-speak</string>
     <string name="settings_hub_voice_default">Spoken replies on tap</string>
@@ -124,24 +124,24 @@
     <!-- Label: the gateway's current state (e.g. running). -->
     <string name="settings_brain_state">State</string>
     <string name="settings_brain_probing">Probing the gateway…</string>
-    <string name="settings_brain_console">Live console — controls, jobs, sessions, skills and tools live in the Gateway.</string>
+    <string name="settings_brain_console">Live console — controls, schedule, sessions, skills and tools live in Connection.</string>
     <!-- Card title: how the agent makes itself seen and heard. -->
     <string name="settings_card_presence">Presence</string>
     <string name="settings_telemetry_sub">Automated check-ins and the runtime footer as quiet blocks. The self-improvement review always shows</string>
-    <string name="settings_alerts_sub">Notify when a mission on any of your gateways completes, blocks, or gives up — checked in the background every 15 minutes</string>
+    <string name="settings_alerts_sub">Notify when a task on any of your gateways completes, blocks, or gives up — checked in the background every 15 minutes</string>
     <string name="settings_resume_sub">Off: every cold start begins on the drawer</string>
     <string name="settings_starters_sub">A new chat offers reminders and things to ask instead of a blank page</string>
     <string name="settings_starters_ai">Written from your chats</string>
     <string name="settings_starters_ai_sub">The gateway\'s title model drafts them from your recent topics and profile notes — one small model call per agent every few hours, billed if that model is a paid cloud one. Off: a generic set, no model calls</string>
     <string name="settings_starters_reminders">Reminders</string>
-    <string name="settings_starters_reminders_sub">Missions waiting on you, unread replies, and a routine due soon</string>
+    <string name="settings_starters_reminders_sub">Tasks waiting on you, unread replies, and a routine due soon</string>
     <string name="settings_sticky_sub">Off: every new session starts on the gateway\'s default</string>
 
     <!-- Settings › Companion (an animated mascot in the drawer). -->
     <string name="settings_companion_lives">Lives in the drawer header — runs while the agent works</string>
-    <string name="settings_companion_none">No companion adopted yet — pick one from the gateway\'s petdex.</string>
-    <string name="settings_companion_change">Choose a different companion</string>
-    <string name="settings_companion_choose">Choose a companion</string>
+    <string name="settings_companion_none">No mascot adopted yet — pick one from the gateway\'s petdex.</string>
+    <string name="settings_companion_change">Choose a different mascot</string>
+    <string name="settings_companion_choose">Choose a mascot</string>
 
     <!-- Settings › Gateway / Connection. -->
     <string name="settings_fleet_resume_on">A cold start opens where you left off</string>
@@ -166,7 +166,7 @@
     <string name="settings_reauth_failed">Failed.</string>
     <!-- Button: sign in. -->
     <string name="settings_login">Login</string>
-    <string name="settings_link_direct_sub">The API server behind Missions, Runs, Shipyard and the Gateway space — chat itself streams over the direct connection</string>
+    <string name="settings_link_direct_sub">The API server behind Tasks, Schedule, Code and the Connection page — chat itself streams over the direct connection</string>
     <string name="settings_link_matrix_sub">Stream replies over the gateway side-channel (SSE); falls back to Matrix sync when unreachable</string>
     <string name="settings_gateway_api_key">Gateway API key</string>
     <string name="settings_test_link">Test link</string>
@@ -413,7 +413,7 @@
     <string name="settings_login_matrix_title">Connect to your homeserver</string>
     <string name="settings_login_pitch_watch">Give your agent a job and watch every step it takes.</string>
     <string name="settings_login_pitch_notify">Know the moment it\'s done, right from your lock screen.</string>
-    <string name="settings_login_pitch_missions">Hand off long jobs as missions and come back to results.</string>
+    <string name="settings_login_pitch_missions">Hand off long jobs as tasks and come back to results.</string>
     <!-- Button: try the built-in demo instead of connecting. -->
     <string name="settings_login_look_around">Look around first</string>
     <string name="settings_login_demo_blurb">A demo with a short tour. Nothing leaves your phone.</string>
@@ -513,7 +513,7 @@
     <string name="settings_senses_note">Rides inside your own messages, end-to-end encrypted. Nothing leaves the phone until you send.</string>
 
     <!-- Tap-In: a live view of the agent's running turn. -->
-    <string name="settings_tapin_title">Tap-In</string>
+    <string name="settings_tapin_title">Watch it work</string>
     <string name="settings_tapin_just_started">just started</string>
     <string name="settings_tapin_nothing_yet">nothing to show yet</string>
     <!-- Section: the list of tool calls the turn made, in order. -->

@@ -10,13 +10,13 @@
     <string name="chat_lens_unread">Nepřečtené</string>
     <string name="chat_lens_archived">Archivované</string>
     <string name="chat_drawer_invites">Pozvánky</string>
-    <string name="chat_place_missions">Mise</string>
-    <string name="chat_place_runs">Běhy</string>
+    <string name="chat_place_missions">Úkoly</string>
+    <string name="chat_place_runs">Plán</string>
     <string name="chat_place_bots">Boti</string>
     <string name="chat_place_projects">Projekty</string>
-    <string name="chat_place_shipyard">Loděnice</string>
-    <string name="chat_place_archive">Archiv</string>
-    <string name="chat_place_gateway">Brána</string>
+    <string name="chat_place_shipyard">Kód</string>
+    <string name="chat_place_archive">Hledání</string>
+    <string name="chat_place_gateway">Připojení</string>
     <string name="chat_place_settings">Nastavení</string>
     <string name="chat_return_to">Zpět na %1$s</string>
     <string name="chat_bot_light_manage">Spravovat: %1$s</string>
@@ -35,7 +35,7 @@
     <string name="chat_demo_gateway">ukázková brána</string>
     <string name="chat_demo_gateway_page">Až připojíš bránu, bude tu její stránka.</string>
     <string name="chat_connect">Připojit</string>
-    <string name="chat_open_gateway">Otevřít Bránu</string>
+    <string name="chat_open_gateway">Otevřít Připojení</string>
     <string name="chat_settings">Nastavení</string>
     <string name="chat_shelf_fold">Sbalit: %1$s</string>
     <string name="chat_shelf_open">Rozbalit: %1$s</string>
@@ -180,7 +180,7 @@
     <string name="chat_action_saved">Uloženo</string>
     <string name="chat_action_save">Uložit</string>
     <string name="chat_action_unsave">Odebrat z Uložených</string>
-    <string name="chat_action_keep_archive">Uložit do Archivu</string>
+    <string name="chat_action_keep_archive">Uložit do Uložených</string>
     <string name="chat_action_stop">Zastavit</string>
     <string name="chat_action_read_aloud">Číst nahlas</string>
     <string name="chat_action_select">Vybrat</string>
@@ -196,7 +196,7 @@
     <string name="chat_reply_attachment">příloha</string>
     <string name="chat_reply_message">zpráva</string>
 
-    <string name="chat_archive_title">Archiv</string>
+    <string name="chat_archive_title">Hledání</string>
     <string name="chat_archive_waking">probouzím index…</string>
     <plurals name="chat_archive_reaching">
         <item quantity="one">Zapamatováno: %1$s · sahám do minulosti…</item>
@@ -228,7 +228,7 @@
     <string name="chat_archive_empty_body">Index se plní, jak se procházejí relace. Pak je každá zpráva, kterou aplikace viděla, jen jedno hledání daleko.</string>
     <string name="chat_archive_search_idle">Každá zpráva, kterou aplikace kdy viděla, jen jedno hledání daleko.</string>
     <string name="chat_archive_no_hits">Zatím nic pro „%1$s“</string>
-    <string name="chat_archive_opening">Otevírám archiv…</string>
+    <string name="chat_archive_opening">Otevírám hledání…</string>
     <string name="chat_archive_saved_empty_title">Zatím nic uloženo</string>
     <string name="chat_archive_saved_empty_body">Podrž zprávu a klepni na záložku, aby se uložila sem.</string>
     <string name="chat_archive_looking">Prohledávám zaindexované…</string>
@@ -325,7 +325,7 @@
     </plurals>
     <string name="chat_steps_fold">Sbalit kroky</string>
     <string name="chat_steps_show">Zobrazit kroky</string>
-    <string name="chat_tap_in_run">Vstoupit do tohoto běhu</string>
+    <string name="chat_tap_in_run">Sledovat tento běh</string>
     <string name="chat_state_open">Rozbaleno</string>
     <string name="chat_state_folded">Sbaleno</string>
 
@@ -533,7 +533,7 @@
     <string name="chat_skill_distilled">Nová dovednost</string>
     <string name="chat_open_skill_forge">Otevřít v Kovárně dovedností →</string>
 
-    <string name="chat_tap_in_turn">Vstoupit do tahu</string>
+    <string name="chat_tap_in_turn">Sledovat tah</string>
     <string name="chat_stream_dropped">Stream přerušen — obnovuji přes synchronizaci Matrix…</string>
 
     <string name="chat_context_direct_only">Rozpis okna umí jen přímé spojení s bránou.</string>
@@ -572,7 +572,7 @@
 
     <string name="chat_done">Hotovo</string>
 
-    <string name="chat_art_mission_board">Prázdná nástěnka misí, o kterou je opřená heroldova hůl</string>
+    <string name="chat_art_mission_board">Prázdná nástěnka úkolů, o kterou je opřená heroldova hůl</string>
     <string name="chat_art_winged_clock">Okřídlené hodiny s šipkou, která se kolem nich stáčí</string>
     <string name="chat_art_robot">Hlava robota s heroldovou okřídlenou koulí, po obou stranách prázdné místo</string>
     <string name="chat_art_folder">Složka se stránkou, na které je nakreslená větev</string>

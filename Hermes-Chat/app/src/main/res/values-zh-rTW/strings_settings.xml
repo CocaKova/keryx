@@ -7,7 +7,7 @@
     <string name="settings_row_agent_resume">啟動時重新開啟上次的聊天</string>
     <string name="settings_row_agent_starters">空白聊天中的建議</string>
     <string name="settings_row_agent_sticky_model">新的工作階段使用上次選擇的模型</string>
-    <string name="settings_row_companion_pick">夥伴</string>
+    <string name="settings_row_companion_pick">吉祥物</string>
     <string name="settings_row_connection_gateway">閘道</string>
     <string name="settings_row_connection_fleet_resume">啟動時回到上次使用的閘道</string>
     <string name="settings_row_connection_insecure">允許自行簽署的憑證</string>
@@ -28,7 +28,7 @@
     <string name="settings_row_appearance_transition">聊天室轉場效果</string>
     <string name="settings_row_privacy_lock">生物辨識應用程式鎖</string>
     <string name="settings_row_privacy_e2ee">端對端加密</string>
-    <string name="settings_row_privacy_senses">感知</string>
+    <string name="settings_row_privacy_senses">手機情境</string>
     <string name="settings_row_sessions_archived">已封存的工作階段</string>
     <string name="settings_row_sessions_prune">清理工作階段</string>
     <string name="settings_row_about_tour">開始導覽</string>
@@ -36,10 +36,10 @@
     <string name="settings_row_about_version">版本</string>
     <string name="settings_section_account">帳號</string>
     <string name="settings_section_agent">代理</string>
-    <string name="settings_section_companion">夥伴</string>
-    <string name="settings_section_gateway">閘道</string>
+    <string name="settings_section_companion">吉祥物</string>
+    <string name="settings_section_gateway">連線</string>
     <string name="settings_section_connection">連線</string>
-    <string name="settings_section_hermes_link">Hermes Link</string>
+    <string name="settings_section_hermes_link">連線</string>
     <string name="settings_section_voice">語音</string>
     <string name="settings_section_appearance">外觀</string>
     <string name="settings_section_privacy">隱私權與安全性</string>
@@ -68,7 +68,7 @@
     <string name="settings_hub_connection_blank">主伺服器與代理</string>
     <string name="settings_link_streaming">即時 token 串流</string>
     <string name="settings_hub_agent_blank">模型、遙測與提醒</string>
-    <string name="settings_hub_companion_blank">側邊選單吉祥物</string>
+    <string name="settings_hub_companion_blank">側邊選單裡的那張臉</string>
     <string name="settings_hub_voice_dictation">聽寫</string>
     <string name="settings_hub_voice_autospeak">自動朗讀</string>
     <string name="settings_hub_voice_default">輕觸即可朗讀回覆</string>
@@ -105,7 +105,7 @@
     <string name="settings_brain_reasoning">推理</string>
     <string name="settings_brain_state">狀態</string>
     <string name="settings_brain_probing">正在偵測閘道…</string>
-    <string name="settings_brain_console">即時主控台 — 控制項、排程工作、工作階段、技能和工具都在「閘道」中。</string>
+    <string name="settings_brain_console">即時主控台 — 控制項、排程、工作階段、技能和工具都在「連線」中。</string>
     <string name="settings_card_presence">呈現</string>
     <string name="settings_telemetry_sub">將自動報到和執行階段頁尾顯示為低調的區塊。自我改進回顧一律會顯示</string>
     <string name="settings_alerts_sub">當你任一個閘道上的任務完成、受阻或放棄時通知你 — 每 15 分鐘在背景檢查一次</string>
@@ -118,9 +118,9 @@
     <string name="settings_sticky_sub">關閉：每個新的工作階段都使用閘道的預設模型</string>
 
     <string name="settings_companion_lives">住在側邊選單頂端 — 代理工作時會跑來跑去</string>
-    <string name="settings_companion_none">還沒有領養夥伴 — 從閘道的 petdex 挑一隻吧。</string>
-    <string name="settings_companion_change">選擇其他夥伴</string>
-    <string name="settings_companion_choose">選擇夥伴</string>
+    <string name="settings_companion_none">還沒有領養吉祥物 — 從閘道的 petdex 挑一隻吧。</string>
+    <string name="settings_companion_change">選擇其他吉祥物</string>
+    <string name="settings_companion_choose">選擇吉祥物</string>
 
     <string name="settings_fleet_resume_on">冷啟動時回到上次離開的地方</string>
     <string name="settings_fleet_resume_off">冷啟動時開啟主要閘道 — 桌面版的預設行為</string>
@@ -142,7 +142,7 @@
     <string name="settings_login_ok">成功！</string>
     <string name="settings_reauth_failed">失敗。</string>
     <string name="settings_login">登入</string>
-    <string name="settings_link_direct_sub">支援任務、執行、船塢和閘道頁面的 API 伺服器 — 聊天本身則透過直接連線串流</string>
+    <string name="settings_link_direct_sub">支援任務、排程、程式碼和連線頁面的 API 伺服器 — 聊天本身則透過直接連線串流</string>
     <string name="settings_link_matrix_sub">透過閘道旁路通道（SSE）串流回覆；無法連線時改用 Matrix 同步</string>
     <string name="settings_gateway_api_key">閘道 API 金鑰</string>
     <string name="settings_test_link">測試連線</string>
@@ -412,7 +412,7 @@
     <string name="settings_senses_send_next">隨我的下一則訊息傳送</string>
     <string name="settings_senses_note">附在你自己的訊息中，經過端對端加密。在你傳送之前，任何內容都不會離開手機。</string>
 
-    <string name="settings_tapin_title">Tap-In</string>
+    <string name="settings_tapin_title">觀看工作過程</string>
     <string name="settings_tapin_just_started">剛開始</string>
     <string name="settings_tapin_nothing_yet">目前沒有內容</string>
     <string name="settings_tapin_rail">軌跡</string>

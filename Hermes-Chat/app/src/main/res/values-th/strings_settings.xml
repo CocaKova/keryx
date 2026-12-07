@@ -3,11 +3,11 @@
     <string name="settings_row_account_identity">บัญชี</string>
     <string name="settings_row_account_transport">ช่องทางเชื่อมต่อ</string>
     <string name="settings_row_agent_telemetry">แสดงข้อมูลการทำงาน</string>
-    <string name="settings_row_agent_alerts">การแจ้งเตือนภารกิจ</string>
+    <string name="settings_row_agent_alerts">การแจ้งเตือนงาน</string>
     <string name="settings_row_agent_resume">เปิดแชทล่าสุดอีกครั้งเมื่อเปิดแอป</string>
     <string name="settings_row_agent_starters">คำแนะนำในแชทว่าง</string>
     <string name="settings_row_agent_sticky_model">เซสชันใหม่ใช้โมเดลที่เลือกล่าสุด</string>
-    <string name="settings_row_companion_pick">เพื่อนคู่ใจ</string>
+    <string name="settings_row_companion_pick">มาสคอต</string>
     <string name="settings_row_connection_gateway">เกตเวย์</string>
     <string name="settings_row_connection_fleet_resume">เมื่อเริ่มต้น ให้กลับไปที่เกตเวย์ที่ใช้ล่าสุด</string>
     <string name="settings_row_connection_insecure">อนุญาตใบรับรองที่ลงนามเอง</string>
@@ -28,7 +28,7 @@
     <string name="settings_row_appearance_transition">การเปลี่ยนห้อง</string>
     <string name="settings_row_privacy_lock">ล็อกแอปด้วยไบโอเมตริก</string>
     <string name="settings_row_privacy_e2ee">การเข้ารหัสตั้งแต่ต้นทางถึงปลายทาง</string>
-    <string name="settings_row_privacy_senses">ประสาทสัมผัส</string>
+    <string name="settings_row_privacy_senses">บริบทของโทรศัพท์</string>
     <string name="settings_row_sessions_archived">เซสชันที่เก็บถาวร</string>
     <string name="settings_row_sessions_prune">ล้างเซสชัน</string>
     <string name="settings_row_about_tour">เริ่มทัวร์</string>
@@ -36,10 +36,10 @@
     <string name="settings_row_about_version">เวอร์ชัน</string>
     <string name="settings_section_account">บัญชี</string>
     <string name="settings_section_agent">เอเจนต์</string>
-    <string name="settings_section_companion">เพื่อนคู่ใจ</string>
-    <string name="settings_section_gateway">เกตเวย์</string>
+    <string name="settings_section_companion">มาสคอต</string>
+    <string name="settings_section_gateway">การเชื่อมต่อ</string>
     <string name="settings_section_connection">การเชื่อมต่อ</string>
-    <string name="settings_section_hermes_link">Hermes Link</string>
+    <string name="settings_section_hermes_link">การเชื่อมต่อ</string>
     <string name="settings_section_voice">เสียง</string>
     <string name="settings_section_appearance">รูปลักษณ์</string>
     <string name="settings_section_privacy">ความเป็นส่วนตัว &amp; ความปลอดภัย</string>
@@ -68,7 +68,7 @@
     <string name="settings_hub_connection_blank">โฮมเซิร์ฟเวอร์ &amp; เอเจนต์</string>
     <string name="settings_link_streaming">สตรีมโทเค็นสด</string>
     <string name="settings_hub_agent_blank">สมอง ข้อมูลการทำงาน &amp; การแจ้งเตือน</string>
-    <string name="settings_hub_companion_blank">มาสคอตในลิ้นชัก</string>
+    <string name="settings_hub_companion_blank">ใบหน้าในลิ้นชักของคุณ</string>
     <string name="settings_hub_voice_dictation">พิมพ์ด้วยเสียง</string>
     <string name="settings_hub_voice_autospeak">อ่านอัตโนมัติ</string>
     <string name="settings_hub_voice_default">อ่านคำตอบเมื่อแตะ</string>
@@ -105,22 +105,22 @@
     <string name="settings_brain_reasoning">การให้เหตุผล</string>
     <string name="settings_brain_state">สถานะ</string>
     <string name="settings_brain_probing">กำลังตรวจหาเกตเวย์…</string>
-    <string name="settings_brain_console">คอนโซลสด — การควบคุม งาน เซสชัน ทักษะ และเครื่องมืออยู่ในเกตเวย์</string>
+    <string name="settings_brain_console">คอนโซลสด — การควบคุม ตารางเวลา เซสชัน ทักษะ และเครื่องมืออยู่ในการเชื่อมต่อ</string>
     <string name="settings_card_presence">การปรากฏตัว</string>
     <string name="settings_telemetry_sub">การเช็กอินอัตโนมัติและส่วนท้ายรันไทม์แสดงเป็นบล็อกแบบเงียบ ส่วนการทบทวนเพื่อพัฒนาตัวเองแสดงเสมอ</string>
-    <string name="settings_alerts_sub">แจ้งเตือนเมื่อภารกิจบนเกตเวย์ใดก็ตามเสร็จ ติดขัด หรือล้มเลิก — ตรวจสอบเบื้องหลังทุก 15 นาที</string>
+    <string name="settings_alerts_sub">แจ้งเตือนเมื่องานบนเกตเวย์ใดก็ตามเสร็จ ติดขัด หรือล้มเลิก — ตรวจสอบเบื้องหลังทุก 15 นาที</string>
     <string name="settings_resume_sub">ปิด: ทุกครั้งที่เปิดแอปใหม่จะเริ่มที่ลิ้นชัก</string>
     <string name="settings_starters_sub">แชทใหม่จะเสนอการเตือนความจำและสิ่งที่น่าถามแทนหน้าว่าง</string>
     <string name="settings_starters_ai">เขียนจากแชทของคุณ</string>
     <string name="settings_starters_ai_sub">โมเดลตั้งชื่อของเกตเวย์จะร่างจากหัวข้อล่าสุดและบันทึกโปรไฟล์ของคุณ — เรียกโมเดลเล็กๆ หนึ่งครั้งต่อเอเจนต์ทุกๆ สองสามชั่วโมง มีค่าใช้จ่ายถ้าเป็นโมเดลคลาวด์แบบเสียเงิน ปิด: ใช้ชุดทั่วไป ไม่เรียกโมเดล</string>
     <string name="settings_starters_reminders">การเตือนความจำ</string>
-    <string name="settings_starters_reminders_sub">ภารกิจที่รอคุณ คำตอบที่ยังไม่อ่าน และรูทีนที่ใกล้ถึงกำหนด</string>
+    <string name="settings_starters_reminders_sub">งานที่รอคุณ คำตอบที่ยังไม่อ่าน และรูทีนที่ใกล้ถึงกำหนด</string>
     <string name="settings_sticky_sub">ปิด: ทุกเซสชันใหม่เริ่มด้วยค่าเริ่มต้นของเกตเวย์</string>
 
     <string name="settings_companion_lives">อยู่ที่ส่วนหัวของลิ้นชัก — วิ่งขณะที่เอเจนต์ทำงาน</string>
-    <string name="settings_companion_none">ยังไม่ได้รับเลี้ยงเพื่อนคู่ใจ — เลือกจาก petdex ของเกตเวย์</string>
-    <string name="settings_companion_change">เลือกเพื่อนคู่ใจตัวอื่น</string>
-    <string name="settings_companion_choose">เลือกเพื่อนคู่ใจ</string>
+    <string name="settings_companion_none">ยังไม่ได้รับเลี้ยงมาสคอต — เลือกจาก petdex ของเกตเวย์</string>
+    <string name="settings_companion_change">เลือกมาสคอตตัวอื่น</string>
+    <string name="settings_companion_choose">เลือกมาสคอต</string>
 
     <string name="settings_fleet_resume_on">เปิดแอปใหม่จะกลับไปที่เดิมที่คุณค้างไว้</string>
     <string name="settings_fleet_resume_off">เปิดแอปใหม่จะเริ่มที่เกตเวย์หลัก — ค่าเริ่มต้นของ Desktop</string>
@@ -142,7 +142,7 @@
     <string name="settings_login_ok">สำเร็จ!</string>
     <string name="settings_reauth_failed">ล้มเหลว</string>
     <string name="settings_login">เข้าสู่ระบบ</string>
-    <string name="settings_link_direct_sub">เซิร์ฟเวอร์ API ที่อยู่เบื้องหลังภารกิจ การรัน อู่เรือ และเกตเวย์ — ตัวแชทสตรีมผ่านการเชื่อมต่อโดยตรง</string>
+    <string name="settings_link_direct_sub">เซิร์ฟเวอร์ API ที่อยู่เบื้องหลังงาน ตารางเวลา โค้ด และการเชื่อมต่อ — ตัวแชทสตรีมผ่านการเชื่อมต่อโดยตรง</string>
     <string name="settings_link_matrix_sub">สตรีมคำตอบผ่านช่องทางเสริมของเกตเวย์ (SSE) และกลับไปใช้การซิงก์ Matrix เมื่อเชื่อมต่อไม่ได้</string>
     <string name="settings_gateway_api_key">คีย์ API ของเกตเวย์</string>
     <string name="settings_test_link">ทดสอบการเชื่อมต่อ</string>
@@ -338,7 +338,7 @@
     <string name="settings_login_matrix_title">เชื่อมต่อกับโฮมเซิร์ฟเวอร์ของคุณ</string>
     <string name="settings_login_pitch_watch">มอบงานให้เอเจนต์แล้วดูทุกขั้นตอนที่มันทำ</string>
     <string name="settings_login_pitch_notify">รู้ทันทีเมื่อเสร็จ จากหน้าจอล็อกเลย</string>
-    <string name="settings_login_pitch_missions">ส่งต่องานยาวๆ เป็นภารกิจ แล้วกลับมาดูผลลัพธ์</string>
+    <string name="settings_login_pitch_missions">ส่งต่องานยาวๆ ให้เอเจนต์ แล้วกลับมาดูผลลัพธ์</string>
     <string name="settings_login_look_around">ลองดูรอบๆ ก่อน</string>
     <string name="settings_login_demo_blurb">เดโมพร้อมทัวร์สั้นๆ ไม่มีอะไรออกจากโทรศัพท์ของคุณ</string>
     <string name="settings_login_name">ชื่อ</string>
@@ -412,7 +412,7 @@
     <string name="settings_senses_send_next">ส่งไปกับข้อความถัดไป</string>
     <string name="settings_senses_note">แนบไปในข้อความของคุณเอง เข้ารหัสตั้งแต่ต้นทางถึงปลายทาง ไม่มีอะไรออกจากโทรศัพท์จนกว่าคุณจะส่ง</string>
 
-    <string name="settings_tapin_title">Tap-In</string>
+    <string name="settings_tapin_title">ดูมันทำงาน</string>
     <string name="settings_tapin_just_started">เพิ่งเริ่ม</string>
     <string name="settings_tapin_nothing_yet">ยังไม่มีอะไรให้แสดง</string>
     <string name="settings_tapin_rail">ลำดับเครื่องมือ</string>

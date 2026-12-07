@@ -10,13 +10,13 @@
     <string name="chat_lens_unread">Belum dibaca</string>
     <string name="chat_lens_archived">Diarsipkan</string>
     <string name="chat_drawer_invites">Undangan</string>
-    <string name="chat_place_missions">Misi</string>
-    <string name="chat_place_runs">Eksekusi</string>
+    <string name="chat_place_missions">Tugas</string>
+    <string name="chat_place_runs">Jadwal</string>
     <string name="chat_place_bots">Bot</string>
     <string name="chat_place_projects">Proyek</string>
-    <string name="chat_place_shipyard">Galangan</string>
-    <string name="chat_place_archive">Arsip</string>
-    <string name="chat_place_gateway">Gateway</string>
+    <string name="chat_place_shipyard">Kode</string>
+    <string name="chat_place_archive">Pencarian</string>
+    <string name="chat_place_gateway">Koneksi</string>
     <string name="chat_place_settings">Setelan</string>
     <string name="chat_return_to">Kembali ke %1$s</string>
     <string name="chat_bot_light_manage">Kelola %1$s</string>
@@ -35,7 +35,7 @@
     <string name="chat_demo_gateway">gateway demo</string>
     <string name="chat_demo_gateway_page">Halaman gateway-mu ada di sini setelah kamu menghubungkannya.</string>
     <string name="chat_connect">Hubungkan</string>
-    <string name="chat_open_gateway">Buka Gateway</string>
+    <string name="chat_open_gateway">Buka Koneksi</string>
     <string name="chat_settings">Setelan</string>
     <string name="chat_shelf_fold">Ciutkan %1$s</string>
     <string name="chat_shelf_open">Buka %1$s</string>
@@ -168,7 +168,7 @@
     <string name="chat_action_saved">Tersimpan</string>
     <string name="chat_action_save">Simpan</string>
     <string name="chat_action_unsave">Hapus dari Tersimpan</string>
-    <string name="chat_action_keep_archive">Simpan di Arsip</string>
+    <string name="chat_action_keep_archive">Simpan di Tersimpan</string>
     <string name="chat_action_stop">Hentikan</string>
     <string name="chat_action_read_aloud">Bacakan</string>
     <string name="chat_action_select">Pilih</string>
@@ -184,7 +184,7 @@
     <string name="chat_reply_attachment">lampiran</string>
     <string name="chat_reply_message">pesan</string>
 
-    <string name="chat_archive_title">Arsip</string>
+    <string name="chat_archive_title">Pencarian</string>
     <string name="chat_archive_waking">membangunkan indeks…</string>
     <plurals name="chat_archive_reaching">
         <item quantity="other">%1$s diingat · menelusuri ke belakang…</item>
@@ -207,7 +207,7 @@
     <string name="chat_archive_empty_body">Indeks terisi seiring sesi dipindai. Setelah itu, setiap pesan yang pernah dilihat aplikasi bisa ditemukan dengan sekali cari.</string>
     <string name="chat_archive_search_idle">Setiap pesan yang pernah dilihat aplikasi, cukup sekali cari.</string>
     <string name="chat_archive_no_hits">Belum ada hasil untuk “%1$s”</string>
-    <string name="chat_archive_opening">Membuka arsip…</string>
+    <string name="chat_archive_opening">Membuka pencarian…</string>
     <string name="chat_archive_saved_empty_title">Belum ada yang disimpan</string>
     <string name="chat_archive_saved_empty_body">Tekan lama sebuah pesan dan ketuk penanda untuk menyimpannya di sini.</string>
     <string name="chat_archive_looking">Menelusuri yang sudah terindeks…</string>
@@ -286,7 +286,7 @@
     </plurals>
     <string name="chat_steps_fold">Ciutkan langkah-langkah</string>
     <string name="chat_steps_show">Tampilkan langkah-langkah</string>
-    <string name="chat_tap_in_run">Buka eksekusi ini layar penuh</string>
+    <string name="chat_tap_in_run">Tonton eksekusi ini</string>
     <string name="chat_state_open">Terbuka</string>
     <string name="chat_state_folded">Diciutkan</string>
 
@@ -479,7 +479,7 @@
     <string name="chat_skill_distilled">Keahlian Tersuling</string>
     <string name="chat_open_skill_forge">Buka di Bengkel Keahlian →</string>
 
-    <string name="chat_tap_in_turn">Buka giliran ini layar penuh</string>
+    <string name="chat_tap_in_turn">Tonton giliran ini</string>
     <string name="chat_stream_dropped">Stream terputus — memulihkan lewat sinkronisasi Matrix…</string>
 
     <string name="chat_context_direct_only">Hanya pintu langsung yang bisa merinci jendela konteks.</string>
@@ -515,7 +515,7 @@
 
     <string name="chat_done">Selesai</string>
 
-    <string name="chat_art_mission_board">Papan misi kosong dengan tongkat bentara bersandar padanya</string>
+    <string name="chat_art_mission_board">Papan tugas kosong dengan tongkat bentara bersandar padanya</string>
     <string name="chat_art_winged_clock">Jam bersayap dengan panah melengkung mengelilinginya</string>
     <string name="chat_art_robot">Kepala robot bermahkota bola bersayap sang bentara, dengan ruang kosong di kedua sisinya</string>
     <string name="chat_art_folder">Map berisi halaman dengan gambar cabang di atasnya</string>

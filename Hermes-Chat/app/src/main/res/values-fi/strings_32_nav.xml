@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav32_chats">Keskustelut</string>
+    <string name="nav32_open_agent">Avaa agentin sivu</string>
+    <string name="nav32_new_chat">Uusi keskustelu</string>
+    <string name="nav32_search_hint">Hae keskusteluista ja viesteistä</string>
+    <string name="nav32_filter_everything">Kaikki</string>
+    <string name="nav32_filter_saved">Tallennetut</string>
+    <string name="nav32_filter_media">Media</string>
+    <string name="nav32_this_chat">Tämä keskustelu</string>
+    <string name="nav32_section_messages">Viestit</string>
+    <string name="nav32_section_files">Tiedostot</string>
+    <string name="nav32_projects_all">Kaikki</string>
+    <string name="nav32_code">Koodi</string>
+    <string name="nav32_code_sub">Tarkista ja julkaise muutokset kohteessa %1$s</string>
+    <string name="nav32_door_bots">Botit</string>
+    <string name="nav32_door_tasks">Tehtävät</string>
+    <string name="nav32_door_schedule">Aikataulu</string>
+    <string name="nav32_door_settings">Asetukset</string>
+    <string name="nav32_watch_it_work">Katso sen työskentelyä</string>
+    <string name="nav32_files_in_chat">Tämän keskustelun tiedostot</string>
+    <string name="nav32_delete_chat">Poista keskustelu</string>
+    <string name="nav32_archive_row">Mediaruudukko ja kalenteri</string>
+    <string name="nav32_archive_row_sub">Jokainen kuva ja tiedosto, tai mikä tahansa päivä</string>
+</resources>

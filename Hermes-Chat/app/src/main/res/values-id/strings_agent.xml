@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="agent_gateway_title">Gateway</string>
+    <string name="agent_gateway_title">Koneksi</string>
     <string name="agent_spoke_controls">Kontrol</string>
     <string name="agent_spoke_update">Pembaruan</string>
-    <string name="agent_spoke_jobs">Tugas</string>
+    <string name="agent_spoke_jobs">Jadwal</string>
     <string name="agent_spoke_sessions">Sesi</string>
     <string name="agent_spoke_skills">Keahlian</string>
     <string name="agent_spoke_memory">Memori</string>
@@ -287,7 +287,7 @@
     <string name="agent_bot_routines_title">%1$s · rutinitas</string>
     <string name="agent_routines_empty">Belum ada rutinitas. Minta %1$s di obrolannya untuk menjadwalkan satu — tugas bernama \"%2$s …\" muncul di sini dan berjalan di riwayat obrolannya sendiri.</string>
     <string name="agent_next_at">berikutnya %1$s</string>
-    <string name="agent_open_runs">Buka Eksekusi</string>
+    <string name="agent_open_runs">Buka Jadwal</string>
 
     <string name="agent_room_stop">Hentikan ruang</string>
     <string name="agent_room_options">Opsi ruang</string>

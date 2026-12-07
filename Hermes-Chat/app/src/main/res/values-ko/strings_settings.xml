@@ -3,11 +3,11 @@
     <string name="settings_row_account_identity">계정</string>
     <string name="settings_row_account_transport">연결 방식</string>
     <string name="settings_row_agent_telemetry">원격 측정 표시</string>
-    <string name="settings_row_agent_alerts">미션 알림</string>
+    <string name="settings_row_agent_alerts">작업 알림</string>
     <string name="settings_row_agent_resume">실행 시 마지막 채팅 다시 열기</string>
     <string name="settings_row_agent_starters">빈 채팅에 제안 표시</string>
     <string name="settings_row_agent_sticky_model">새 세션에 마지막으로 고른 모델 사용</string>
-    <string name="settings_row_companion_pick">동반자</string>
+    <string name="settings_row_companion_pick">마스코트</string>
     <string name="settings_row_connection_gateway">게이트웨이</string>
     <string name="settings_row_connection_fleet_resume">시작 시 마지막으로 쓴 게이트웨이로 돌아가기</string>
     <string name="settings_row_connection_insecure">자체 서명 인증서 허용</string>
@@ -28,7 +28,7 @@
     <string name="settings_row_appearance_transition">방 전환</string>
     <string name="settings_row_privacy_lock">생체 인식 앱 잠금</string>
     <string name="settings_row_privacy_e2ee">종단 간 암호화</string>
-    <string name="settings_row_privacy_senses">감각</string>
+    <string name="settings_row_privacy_senses">휴대폰 상황</string>
     <string name="settings_row_sessions_archived">보관된 세션</string>
     <string name="settings_row_sessions_prune">세션 정리</string>
     <string name="settings_row_about_tour">둘러보기</string>
@@ -36,10 +36,10 @@
     <string name="settings_row_about_version">버전</string>
     <string name="settings_section_account">계정</string>
     <string name="settings_section_agent">에이전트</string>
-    <string name="settings_section_companion">동반자</string>
-    <string name="settings_section_gateway">게이트웨이</string>
+    <string name="settings_section_companion">마스코트</string>
+    <string name="settings_section_gateway">연결</string>
     <string name="settings_section_connection">연결</string>
-    <string name="settings_section_hermes_link">Hermes Link</string>
+    <string name="settings_section_hermes_link">연결</string>
     <string name="settings_section_voice">음성</string>
     <string name="settings_section_appearance">모양</string>
     <string name="settings_section_privacy">개인정보 및 보안</string>
@@ -68,7 +68,7 @@
     <string name="settings_hub_connection_blank">홈서버와 에이전트</string>
     <string name="settings_link_streaming">실시간 토큰 스트리밍</string>
     <string name="settings_hub_agent_blank">두뇌, 원격 측정, 알림</string>
-    <string name="settings_hub_companion_blank">서랍의 마스코트</string>
+    <string name="settings_hub_companion_blank">서랍 속 얼굴</string>
     <string name="settings_hub_voice_dictation">음성 입력</string>
     <string name="settings_hub_voice_autospeak">자동 읽기</string>
     <string name="settings_hub_voice_default">탭하면 답변 읽어 주기</string>
@@ -105,22 +105,22 @@
     <string name="settings_brain_reasoning">추론</string>
     <string name="settings_brain_state">상태</string>
     <string name="settings_brain_probing">게이트웨이 확인 중…</string>
-    <string name="settings_brain_console">실시간 콘솔 — 제어, 작업, 세션, 스킬, 도구는 게이트웨이에 있어요.</string>
+    <string name="settings_brain_console">실시간 콘솔 — 제어, 일정, 세션, 스킬, 도구는 연결에 있어요.</string>
     <string name="settings_card_presence">존재감</string>
     <string name="settings_telemetry_sub">자동 체크인과 실행 정보 바닥글을 조용한 블록으로 표시해요. 자기 개선 리뷰는 항상 보여요</string>
-    <string name="settings_alerts_sub">어느 게이트웨이에서든 미션이 완료되거나, 막히거나, 포기하면 알려 줘요 — 15분마다 백그라운드에서 확인</string>
+    <string name="settings_alerts_sub">어느 게이트웨이에서든 작업이 완료되거나, 막히거나, 포기하면 알려 줘요 — 15분마다 백그라운드에서 확인</string>
     <string name="settings_resume_sub">꺼짐: 앱을 처음 열 때마다 서랍에서 시작해요</string>
     <string name="settings_starters_sub">새 채팅에서 빈 페이지 대신 알림과 물어볼 거리를 제안해요</string>
     <string name="settings_starters_ai">내 채팅을 바탕으로 작성</string>
     <string name="settings_starters_ai_sub">게이트웨이의 제목 모델이 최근 주제와 프로필 메모로 초안을 써요 — 에이전트마다 몇 시간에 한 번 작은 모델 호출이 생기고, 유료 클라우드 모델이면 요금이 나와요. 꺼짐: 일반 제안, 모델 호출 없음</string>
     <string name="settings_starters_reminders">알림</string>
-    <string name="settings_starters_reminders_sub">나를 기다리는 미션, 읽지 않은 답변, 곧 실행될 루틴</string>
+    <string name="settings_starters_reminders_sub">나를 기다리는 작업, 읽지 않은 답변, 곧 실행될 루틴</string>
     <string name="settings_sticky_sub">꺼짐: 새 세션은 항상 게이트웨이 기본값으로 시작해요</string>
 
     <string name="settings_companion_lives">서랍 머리글에 살면서 에이전트가 일할 때 뛰어다녀요</string>
-    <string name="settings_companion_none">아직 입양한 동반자가 없어요 — 게이트웨이의 petdex에서 고르세요.</string>
-    <string name="settings_companion_change">다른 동반자 고르기</string>
-    <string name="settings_companion_choose">동반자 고르기</string>
+    <string name="settings_companion_none">아직 입양한 마스코트가 없어요 — 게이트웨이의 petdex에서 고르세요.</string>
+    <string name="settings_companion_change">다른 마스코트 고르기</string>
+    <string name="settings_companion_choose">마스코트 고르기</string>
 
     <string name="settings_fleet_resume_on">앱을 처음 열면 마지막으로 있던 곳에서 시작해요</string>
     <string name="settings_fleet_resume_off">앱을 처음 열면 기본 게이트웨이(데스크톱의 기본값)에서 시작해요</string>
@@ -142,7 +142,7 @@
     <string name="settings_login_ok">성공!</string>
     <string name="settings_reauth_failed">실패했어요.</string>
     <string name="settings_login">로그인</string>
-    <string name="settings_link_direct_sub">미션, 실행, 조선소, 게이트웨이 화면을 받치는 API 서버 — 채팅 자체는 직접 연결로 스트리밍돼요</string>
+    <string name="settings_link_direct_sub">작업, 일정, 코드, 연결 화면을 받치는 API 서버 — 채팅 자체는 직접 연결로 스트리밍돼요</string>
     <string name="settings_link_matrix_sub">게이트웨이 보조 채널(SSE)로 답변을 스트리밍하고, 연결할 수 없으면 Matrix 동기화로 돌아가요</string>
     <string name="settings_gateway_api_key">게이트웨이 API 키</string>
     <string name="settings_test_link">연결 테스트</string>
@@ -338,7 +338,7 @@
     <string name="settings_login_matrix_title">홈서버에 연결</string>
     <string name="settings_login_pitch_watch">에이전트에게 일을 맡기고 모든 단계를 지켜보세요.</string>
     <string name="settings_login_pitch_notify">끝나는 순간 잠금 화면에서 바로 알 수 있어요.</string>
-    <string name="settings_login_pitch_missions">긴 일은 미션으로 넘기고 나중에 결과를 받아 보세요.</string>
+    <string name="settings_login_pitch_missions">긴 일은 작업으로 넘기고 나중에 결과를 받아 보세요.</string>
     <string name="settings_login_look_around">먼저 둘러보기</string>
     <string name="settings_login_demo_blurb">짧은 둘러보기가 있는 데모예요. 휴대폰 밖으로 나가는 건 없어요.</string>
     <string name="settings_login_name">이름</string>
@@ -412,7 +412,7 @@
     <string name="settings_senses_send_next">다음 메시지와 함께 보내기</string>
     <string name="settings_senses_note">내 메시지 안에 담겨 종단 간 암호화로 전송돼요. 보내기 전까지는 휴대폰 밖으로 나가지 않아요.</string>
 
-    <string name="settings_tapin_title">Tap-In</string>
+    <string name="settings_tapin_title">일하는 모습 보기</string>
     <string name="settings_tapin_just_started">방금 시작함</string>
     <string name="settings_tapin_nothing_yet">아직 표시할 내용이 없어요</string>
     <string name="settings_tapin_rail">레일</string>

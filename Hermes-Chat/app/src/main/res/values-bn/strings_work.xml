@@ -46,7 +46,7 @@
     <string name="work_artifact_err_door">পাথ দিয়ে দেওয়া পেজ শুধু সরাসরি গেটওয়ে সংযোগে পড়া যায়।</string>
     <string name="work_artifact_err_no_answer">গেটওয়ে উত্তর দেয়নি।</string>
     <string name="work_artifact_err_download">ডাউনলোড ব্যর্থ হয়েছে।</string>
-    <string name="work_shipyard">শিপইয়ার্ড</string>
+    <string name="work_shipyard">কোড</string>
     <string name="work_dismiss_error">এই ত্রুটি সরান</string>
     <string name="work_ship_stage">স্টেজ</string>
     <string name="work_ship_unstage">আনস্টেজ</string>
@@ -207,7 +207,7 @@
     <string name="work_runs_script_no_transcript">স্ক্রিপ্ট, কোনো ট্রান্সক্রিপ্ট নেই</string>
     <string name="work_runs_since_last">শেষ রানের পর থেকে · %1$s</string>
     <string name="work_runs_delta_more">%1$s আরও %2$dটি</string>
-    <string name="work_runs_older">%1$dটি পুরোনো রান গেটওয়ে ▸ সেশনে</string>
+    <string name="work_runs_older">%1$dটি পুরোনো রান সংযোগ ▸ সেশনে</string>
     <string name="work_runs_failed_streak">পরপর %1$dটি রান ব্যর্থ</string>
     <string name="work_runs_last_failed">শেষ রান ব্যর্থ</string>
     <string name="work_runs_copy_error">ত্রুটি কপি করুন</string>
@@ -254,8 +254,8 @@
     <string name="work_clear">মুছুন</string>
     <string name="work_dismiss">সরান</string>
     <string name="work_turn_on">চালু করুন</string>
-    <string name="work_missions">মিশন</string>
-    <string name="work_mission_new">নতুন মিশন</string>
+    <string name="work_missions">টাস্ক</string>
+    <string name="work_mission_new">নতুন টাস্ক</string>
     <string name="work_lane_needs_you">আপনাকে দরকার</string>
     <string name="work_lane_running">চলছে</string>
     <string name="work_lane_ready">প্রস্তুত</string>
@@ -290,24 +290,24 @@
     <string name="work_missions_n_running">%1$dটি চলছে</string>
     <string name="work_missions_board_named">বোর্ড: %1$s</string>
     <string name="work_missions_board_default">এজেন্টের বোর্ড</string>
-    <string name="work_missions_search">মিশন খুঁজুন</string>
+    <string name="work_missions_search">টাস্ক খুঁজুন</string>
     <string name="work_missions_nobody">কেউ নয়</string>
     <string name="work_missions_unreachable">বোর্ড নাগালের বাইরে</string>
     <string name="work_missions_no_match">কিছুই মেলে না</string>
     <string name="work_missions_no_match_body">কোনো কার্ডে এটি লেখা নেই। পুরো বোর্ড দেখতে সার্চ মুছুন।</string>
     <string name="work_missions_no_match_owner_body">এই মালিকের কোনো কার্ডে এটি লেখা নেই। পুরো বোর্ড দেখতে সার্চ মুছুন।</string>
-    <string name="work_missions_empty">বোর্ডে কোনো মিশন নেই</string>
-    <string name="work_missions_empty_body">আপনার এজেন্টকে একটি মিশন দিন। ট্রায়াজ আগে স্পেকের জন্য এটি রেখে দেয়; নইলে ডিসপ্যাচার এটি তুলে নেয়।</string>
+    <string name="work_missions_empty">বোর্ডে কোনো টাস্ক নেই</string>
+    <string name="work_missions_empty_body">আপনার এজেন্টকে একটি টাস্ক দিন। ট্রায়াজ আগে স্পেকের জন্য এটি রেখে দেয়; নইলে ডিসপ্যাচার এটি তুলে নেয়।</string>
     <string name="work_missions_unselect_lane">লেন বাছাই বাতিল</string>
     <string name="work_missions_select_all">সব বাছুন</string>
     <string name="work_missions_clear_done">সম্পূর্ণগুলো সরান</string>
     <plurals name="work_missions_clear_title">
-        <item quantity="one">%dটি সম্পূর্ণ মিশন সরাবেন?</item>
-        <item quantity="other">%dটি সম্পূর্ণ মিশন সরাবেন?</item>
+        <item quantity="one">%dটি সম্পূর্ণ টাস্ক সরাবেন?</item>
+        <item quantity="other">%dটি সম্পূর্ণ টাস্ক সরাবেন?</item>
     </plurals>
     <plurals name="work_missions_archive_title">
-        <item quantity="one">%dটি মিশন আর্কাইভ করবেন?</item>
-        <item quantity="other">%dটি মিশন আর্কাইভ করবেন?</item>
+        <item quantity="one">%dটি টাস্ক আর্কাইভ করবেন?</item>
+        <item quantity="other">%dটি টাস্ক আর্কাইভ করবেন?</item>
     </plurals>
     <string name="work_missions_clear_body">সম্পূর্ণ-তে থাকা প্রতিটি কার্ড বোর্ড থেকে সরে যাবে।</string>
     <string name="work_missions_archive_body">এগুলো বোর্ড থেকে সরে যাবে।</string>
@@ -320,9 +320,9 @@
     <string name="work_missions_archiving">%2$dটির মধ্যে %1$dটি আর্কাইভ হচ্ছে…</string>
     <string name="work_missions_archiving_failed">%2$dটির মধ্যে %1$dটি আর্কাইভ হচ্ছে… · %3$dটি ব্যর্থ</string>
     <string name="work_missions_selected">%1$dটি বাছা হয়েছে</string>
-    <string name="work_alerts_hint">মিশন শেষ হলে আমাকে জানান</string>
-    <string name="work_alerts_hint_body">মিশন শেষ হলে, আটকে গেলে বা ছেড়ে দিলে একটি নোটিফিকেশন</string>
-    <string name="work_missions_give_mission">একে একটি মিশন দিন</string>
+    <string name="work_alerts_hint">টাস্ক শেষ হলে আমাকে জানান</string>
+    <string name="work_alerts_hint_body">টাস্ক শেষ হলে, আটকে গেলে বা ছেড়ে দিলে একটি নোটিফিকেশন</string>
+    <string name="work_missions_give_mission">একে একটি টাস্ক দিন</string>
     <string name="work_edit">এডিট</string>
     <string name="work_less">কম</string>
     <string name="work_more">আরও ›</string>
@@ -337,7 +337,7 @@
         <item quantity="other">%dবার ব্যর্থ</item>
     </plurals>
     <string name="work_mission_selected">বাছা হয়েছে</string>
-    <string name="work_mission_load_failed">এই মিশন লোড করা যায়নি: %1$s</string>
+    <string name="work_mission_load_failed">এই টাস্ক লোড করা যায়নি: %1$s</string>
     <string name="work_mission_run_title">%1$s · রান #%2$d</string>
     <string name="work_mission_note_approve">%1$s-এর জন্য একটি নোট (অনুমোদনে ঐচ্ছিক, পরিবর্তন চাইতে আবশ্যক)</string>
     <string name="work_mission_note_answer">আপনার উত্তর। %1$s এরপর এটি পড়বে</string>
@@ -404,16 +404,16 @@
     <string name="work_mission_notify_on">সম্পূর্ণ হলে আপনার রুমে একটি আসল মেসেজ আসে</string>
     <string name="work_mission_priority">অগ্রাধিকার — বেশিটি আগে চলে</string>
     <string name="work_mission_priority_normal">সাধারণ</string>
-    <string name="work_mission_edit">মিশন এডিট করুন</string>
+    <string name="work_mission_edit">টাস্ক এডিট করুন</string>
     <string name="work_mission_owner">মালিক</string>
     <string name="work_link_off">Hermes Link বন্ধ — সেটিংসে চালু করুন</string>
     <string name="work_board_unavailable">বোর্ড উপলব্ধ নয়</string>
     <string name="work_gateway_no_answer">গেটওয়ে উত্তর দেয়নি।</string>
-    <string name="work_alerts_armed">মিশন অ্যালার্ট চালু — মিশন শেষ হলে ফোন বাজবে (সেটিংস ▸ মিশন অ্যালার্ট)</string>
+    <string name="work_alerts_armed">টাস্ক অ্যালার্ট চালু — টাস্ক শেষ হলে ফোন বাজবে (সেটিংস ▸ টাস্ক অ্যালার্ট)</string>
     <string name="work_alert_need_session">আগে একটি সেশন খুলুন — অ্যালার্ট আসে শেষ খোলা চ্যাটে</string>
     <string name="work_alert_failed">অ্যালার্ট ব্যর্থ: %1$s</string>
-    <string name="work_mission_created">মিশন তৈরি হয়েছে</string>
-    <string name="work_mission_created_triage">মিশন তৈরি হয়েছে (ট্রায়াজ)</string>
+    <string name="work_mission_created">টাস্ক তৈরি হয়েছে</string>
+    <string name="work_mission_created_triage">টাস্ক তৈরি হয়েছে (ট্রায়াজ)</string>
     <string name="work_create_failed">তৈরি ব্যর্থ: %1$s</string>
     <string name="work_comment_failed">মন্তব্য ব্যর্থ: %1$s</string>
     <string name="work_answered_status">উত্তর দেওয়া হয়েছে — আবার %1$s-এ</string>
@@ -421,7 +421,7 @@
     <string name="work_answered_stays">উত্তর দেওয়া হয়েছে — কার্ড যেখানে আছে সেখানেই থাকবে (গেটওয়ে এখনও আনব্লক করতে পারে না)</string>
     <string name="work_answered">উত্তর দেওয়া হয়েছে</string>
     <string name="work_reply_failed">উত্তর ব্যর্থ: %1$s</string>
-    <string name="work_approved">অনুমোদিত — মিশন সম্পূর্ণ</string>
+    <string name="work_approved">অনুমোদিত — টাস্ক সম্পূর্ণ</string>
     <string name="work_changes_requested_status">পরিবর্তন চাওয়া হয়েছে — আবার %1$s-এ</string>
     <string name="work_changes_requested">পরিবর্তন চাওয়া হয়েছে — বাস্তবায়নকারীর কাছে ফেরত</string>
     <string name="work_verdict_needs_plugin">%1$s-এর জন্য 2.14 গেটওয়ে প্লাগইন লাগবে</string>
@@ -429,11 +429,11 @@
     <string name="work_model_pin_failed">মডেল পিন ব্যর্থ: %1$s</string>
     <string name="work_depth_pin_failed">গভীরতা পিন ব্যর্থ: %1$s</string>
     <string name="work_mission_edit_refused">এডিট প্রত্যাখ্যাত: %1$s</string>
-    <string name="work_mission_updated">মিশন আপডেট হয়েছে</string>
+    <string name="work_mission_updated">টাস্ক আপডেট হয়েছে</string>
     <string name="work_ship_committed">%1$s কমিট হয়েছে</string>
     <string name="work_ship_committed_pushed">%1$s কমিট ও পুশ হয়েছে</string>
     <string name="work_ship_pushed">%1$s পুশ হয়েছে</string>
-    <string name="work_ship_off">গেটওয়েতে শিপইয়ার্ড বন্ধ আছে (keryx.git.enabled)।</string>
+    <string name="work_ship_off">গেটওয়েতে কোড বন্ধ আছে (keryx.git.enabled)।</string>
     <string name="work_job_scheduled">কাজ নির্ধারিত হয়েছে</string>
     <string name="work_job_updated">কাজ আপডেট হয়েছে</string>
     <string name="work_job_save_failed">সেভ করা যায়নি: %1$s</string>

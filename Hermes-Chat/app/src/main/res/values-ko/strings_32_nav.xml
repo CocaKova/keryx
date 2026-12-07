@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav32_chats">채팅</string>
+    <string name="nav32_open_agent">에이전트 페이지 열기</string>
+    <string name="nav32_new_chat">새 채팅</string>
+    <string name="nav32_search_hint">채팅과 메시지 검색</string>
+    <string name="nav32_filter_everything">전체</string>
+    <string name="nav32_filter_saved">저장됨</string>
+    <string name="nav32_filter_media">미디어</string>
+    <string name="nav32_this_chat">이 채팅</string>
+    <string name="nav32_section_messages">메시지</string>
+    <string name="nav32_section_files">파일</string>
+    <string name="nav32_projects_all">전체</string>
+    <string name="nav32_code">코드</string>
+    <string name="nav32_code_sub">%1$s의 변경 사항 검토 및 배포</string>
+    <string name="nav32_door_bots">봇</string>
+    <string name="nav32_door_tasks">작업</string>
+    <string name="nav32_door_schedule">일정</string>
+    <string name="nav32_door_settings">설정</string>
+    <string name="nav32_watch_it_work">작업하는 모습 보기</string>
+    <string name="nav32_files_in_chat">이 채팅의 파일</string>
+    <string name="nav32_delete_chat">채팅 삭제</string>
+    <string name="nav32_archive_row">미디어 그리드와 캘린더</string>
+    <string name="nav32_archive_row_sub">모든 사진과 파일, 또는 원하는 날짜</string>
+</resources>

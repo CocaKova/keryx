@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav32_chats">แชท</string>
+    <string name="nav32_open_agent">เปิดหน้าเอเจนต์</string>
+    <string name="nav32_new_chat">แชทใหม่</string>
+    <string name="nav32_search_hint">ค้นหาแชทและข้อความ</string>
+    <string name="nav32_filter_everything">ทั้งหมด</string>
+    <string name="nav32_filter_saved">ที่บันทึกไว้</string>
+    <string name="nav32_filter_media">สื่อ</string>
+    <string name="nav32_this_chat">แชทนี้</string>
+    <string name="nav32_section_messages">ข้อความ</string>
+    <string name="nav32_section_files">ไฟล์</string>
+    <string name="nav32_projects_all">ทั้งหมด</string>
+    <string name="nav32_code">โค้ด</string>
+    <string name="nav32_code_sub">ตรวจและส่งการเปลี่ยนแปลงใน %1$s</string>
+    <string name="nav32_door_bots">บอท</string>
+    <string name="nav32_door_tasks">งาน</string>
+    <string name="nav32_door_schedule">ตารางเวลา</string>
+    <string name="nav32_door_settings">การตั้งค่า</string>
+    <string name="nav32_watch_it_work">ดูการทำงาน</string>
+    <string name="nav32_files_in_chat">ไฟล์ในแชทนี้</string>
+    <string name="nav32_delete_chat">ลบแชท</string>
+    <string name="nav32_archive_row">ตารางสื่อและปฏิทิน</string>
+    <string name="nav32_archive_row_sub">ทุกภาพและไฟล์ หรือวันใดก็ได้</string>
+</resources>

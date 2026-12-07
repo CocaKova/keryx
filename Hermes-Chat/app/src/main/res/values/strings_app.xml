@@ -53,7 +53,7 @@
     <!-- Fills in for an error with no message, inside another sentence. -->
     <string name="app_connection_error">connection error</string>
     <!-- Keep API_SERVER_ENABLED=true, API_SERVER_KEY and ~/.hermes/.env exactly as written. -->
-    <string name="app_link_up_api_down">Hermes Link is up, but Hermes\'s API server behind it isn\'t running, so Missions and Runs won\'t load. Set API_SERVER_ENABLED=true and an API_SERVER_KEY in ~/.hermes/.env, then restart the gateway.</string>
+    <string name="app_link_up_api_down">Hermes Link is up, but Hermes\'s API server behind it isn\'t running, so Tasks and Schedule won\'t load. Set API_SERVER_ENABLED=true and an API_SERVER_KEY in ~/.hermes/.env, then restart the gateway.</string>
 
     <!-- Sessions -->
     <!-- A session was pinned to the top of the list. -->
@@ -233,7 +233,7 @@
 
     <!-- Saved messages and pets -->
     <string name="app_unsaved">Removed from Saved</string>
-    <string name="app_saved">Kept — find it in the Archive</string>
+    <string name="app_saved">Kept — find it in Search</string>
     <!-- %1$s = a pet's name. -->
     <string name="app_pet_adopt_failed">could not adopt %1$s</string>
 
@@ -270,9 +270,9 @@
     <!-- Notification button: stop the agent's running turn. -->
     <string name="app_notify_stop">Stop</string>
     <!-- Notification channel name. -->
-    <string name="app_channel_missions">Missions</string>
+    <string name="app_channel_missions">Tasks</string>
     <!-- Notification channel description. -->
-    <string name="app_channel_missions_desc">Missions completing, blocking, or giving up on the agent\'s board</string>
+    <string name="app_channel_missions_desc">Tasks completing, blocking, or giving up on the agent\'s board</string>
 
     <!-- Background work shown in the shade -->
     <string name="app_push_checking">Checking for messages…</string>
@@ -380,22 +380,22 @@
     <string name="app_tour_lenses_title">What needs you</string>
     <string name="app_tour_lenses_text">Narrow the list to sessions waiting on you, running right now, or unread.</string>
     <!-- Name of a place in the app: a board of longer jobs. -->
-    <string name="app_tour_missions_title">Missions</string>
+    <string name="app_tour_missions_title">Tasks</string>
     <string name="app_tour_missions_text">Hand your agent longer jobs as cards on a board. It works through them and asks when it needs you.</string>
     <!-- Name of a place in the app: scheduled jobs. -->
-    <string name="app_tour_runs_title">Runs</string>
+    <string name="app_tour_runs_title">Schedule</string>
     <string name="app_tour_runs_text">Scheduled jobs, and what each run turned up.</string>
     <!-- Name of a place in the app: the agent's profiles. -->
     <string name="app_tour_bots_title">Bots</string>
     <string name="app_tour_bots_text">Your agent\'s other profiles. Each keeps its own memory, skills and chats.</string>
     <!-- Name of a place in the app: the searchable history. -->
-    <string name="app_tour_archive_title">Archive</string>
+    <string name="app_tour_archive_title">Search</string>
     <string name="app_tour_archive_text">Everything ever said, searchable on the phone, even with the gateway down.</string>
     <!-- The gateway is the Hermes server the app talks to. -->
     <string name="app_tour_gateway_title">Your gateway</string>
     <string name="app_tour_gateway_text_demo">With your own Hermes, this shows the link, the model and the version. Everything you just saw works the same on a real gateway: connect yours and it\'s live.</string>
-    <string name="app_tour_gateway_text">The link, the model and the Hermes version. Tap it for the Gateway; the gear opens Settings, where this tour lives too.</string>
-    <string name="app_tour_gateway_text_direct">The link, the model and the Hermes version. Tap it for the Gateway; the gear opens Settings, where this tour lives too. Run more than one Hermes? Add it and switch between them here.</string>
+    <string name="app_tour_gateway_text">Your agent and its link. Tap here for its page; Settings sits in the dock below, where this tour lives too.</string>
+    <string name="app_tour_gateway_text_direct">The link, the model and the Hermes version. Tap it for Connection; the gear opens Settings, where this tour lives too. Run more than one Hermes? Add it and switch between them here.</string>
     <!-- Button ending the demo's tour. -->
     <string name="app_tour_cta_connect">Connect your gateway</string>
     <!-- Button ending the tour. -->
@@ -415,7 +415,7 @@
     <string name="app_whatsnew_drawer_text">Each chat has its own colour and mark, and a ring shows the ones at work.</string>
     <string name="app_whatsnew_cards_title">Cards in plain words</string>
     <!-- "Details" names a section on the card. -->
-    <string name="app_whatsnew_cards_text">A mission card now opens on what\'s going on and the one thing to do next. The technical details are still there, under Details.</string>
+    <string name="app_whatsnew_cards_text">A task card now opens on what\'s going on and the one thing to do next. The technical details are still there, under Details.</string>
     <string name="app_whatsnew_look_title">Look and updates</string>
     <!-- Keep "keryx-stream" and the command "hermes keryx pair" as is. "Stable" and "Edge" are release channel names. -->
     <string name="app_whatsnew_look_text_direct">Settings › Appearance has new thinking styles and five ways to move between chats. With a recent keryx-stream, the Gateway\'s Update panel lets you pick Stable releases or Edge. To add another Hermes, run hermes keryx pair on it and scan the code.</string>
@@ -423,21 +423,21 @@
     <string name="app_whatsnew_more_text">Places remember where you were, and a chip takes you back after a detour. Lock a skill so your agent can\'t change it. Light and dark mode keep their own colours.</string>
     <string name="app_whatsnew_more_title">Small things</string>
     <string name="app_whatsnew_board_text">Cards now sit in lanes you swipe between, and you can keep more than one board.</string>
-    <string name="app_whatsnew_board_title">Missions on a board</string>
+    <string name="app_whatsnew_board_title">Tasks on a board</string>
     <string name="app_tour_bot_lights_text">Tap a bot to open its chat, or hold it to manage it. A breathing ring means it\'s working.</string>
     <string name="app_tour_bot_lights_title">Your bots</string>
 
     <!-- First-visit hints: one card the first time a place opens -->
-    <string name="app_hint_missions_title">Missions</string>
+    <string name="app_hint_missions_title">Tasks</string>
     <string name="app_hint_missions_text">Longer jobs live here as cards. Your agents pick them up and work through them, and a card that needs you moves to the top. Tap + to hand one out.</string>
-    <string name="app_hint_runs_title">Runs</string>
+    <string name="app_hint_runs_title">Schedule</string>
     <string name="app_hint_runs_text">Jobs on a schedule, like a morning brief or a nightly check. Each run\'s result lands here. Ask your agent and it can set one up for you.</string>
     <string name="app_hint_bots_title">Bots</string>
     <string name="app_hint_bots_text">Each bot is a profile of your Hermes, with its own memory, skills and chats. Open one to talk to it, or put a few in a group chat.</string>
     <string name="app_hint_gateway_title">Your gateway</string>
-    <string name="app_hint_gateway_text">How the Hermes you\'re connected to is doing, and what\'s behind it: its model and settings, jobs, skills, memory and tools.</string>
+    <string name="app_hint_gateway_text">How the Hermes you\'re connected to is doing, and what\'s behind it: its model and settings, schedule, skills, memory and tools.</string>
     <!-- Name of a full-screen view of the agent at work. -->
-    <string name="app_hint_tapin_title">Tap-In</string>
+    <string name="app_hint_tapin_title">Watch it work</string>
     <string name="app_hint_tapin_text">Your agent at work, full screen: what it\'s thinking, the tools it runs and the helpers it sends out. You can steer it from here too.</string>
     <string name="app_hint_artifact_title">A page your agent made</string>
     <string name="app_hint_artifact_text">Reports, mock-ups and pages your agent writes open here, on the phone. Save one or share it with the buttons up top.</string>

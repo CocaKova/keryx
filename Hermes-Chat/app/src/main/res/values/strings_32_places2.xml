@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.2 places: Settings is only the app; the agent page reads as three questions. -->
+    <string name="place32_group_knows">What it knows</string>
+    <string name="place32_group_uses">What it can use</string>
+    <string name="place32_group_runs">How it runs</string>
+    <string name="place32_agent_settings">Agent settings</string>
+    <string name="place32_agent_settings_sub">Telemetry, suggestions, last chat</string>
+    <string name="place32_new_chat">New chat</string>
+    <string name="place32_idle">Idle</string>
+    <string name="place32_working">Working</string>
+    <string name="place32_notifications">Notifications</string>
+    <string name="place32_alerts">Alerts</string>
+    <string name="place32_alerts_off">No extra alerts</string>
+    <string name="place32_privacy_lock">Privacy &amp; lock</string>
+    <string name="place32_connection_matrix">%1$s · Matrix</string>
+    <string name="place32_phone_shared">%1$d of %2$d shared</string>
+    <string name="place32_phone_none">Nothing shared</string>
+    <string name="place32_settings_footer">Everything about the agent itself (model, memory, skills, soul) lives on its page. Settings is only the app.</string>
+    <string name="place32_link_title">Hermes Link (live stream)</string>
+    <string name="place32_hermes_agent">Hermes agent</string>
+</resources>

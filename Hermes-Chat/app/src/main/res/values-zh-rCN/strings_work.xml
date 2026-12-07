@@ -49,7 +49,7 @@
     <string name="work_artifact_err_no_answer">网关没有响应。</string>
     <string name="work_artifact_err_download">下载失败。</string>
 
-    <string name="work_shipyard">船坞</string>
+    <string name="work_shipyard">代码</string>
     <string name="work_dismiss_error">关闭此错误</string>
     <string name="work_ship_stage">暂存</string>
     <string name="work_ship_unstage">取消暂存</string>
@@ -210,7 +210,7 @@
     <string name="work_runs_script_no_transcript">脚本，无对话记录</string>
     <string name="work_runs_since_last">自上次运行以来 · %1$s</string>
     <string name="work_runs_delta_more">%1$s 另有 %2$d 行</string>
-    <string name="work_runs_older">还有 %1$d 次更早的运行在 网关 ▸ 会话 中</string>
+    <string name="work_runs_older">还有 %1$d 次更早的运行在 连接 ▸ 会话 中</string>
     <string name="work_runs_failed_streak">连续 %1$d 次运行失败</string>
     <string name="work_runs_last_failed">上次运行失败</string>
     <string name="work_runs_copy_error">复制错误</string>
@@ -433,7 +433,7 @@
     <string name="work_ship_committed">已提交 %1$s</string>
     <string name="work_ship_committed_pushed">已提交 %1$s 并推送</string>
     <string name="work_ship_pushed">已推送 %1$s</string>
-    <string name="work_ship_off">网关上的船坞已关闭（keryx.git.enabled）。</string>
+    <string name="work_ship_off">网关上的代码功能已关闭（keryx.git.enabled）。</string>
     <string name="work_job_scheduled">作业已计划</string>
     <string name="work_job_updated">作业已更新</string>
     <string name="work_job_save_failed">无法保存：%1$s</string>

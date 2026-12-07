@@ -49,7 +49,7 @@
     <string name="work_artifact_err_no_answer">Gateway-ul nu a răspuns.</string>
     <string name="work_artifact_err_download">Descărcarea a eșuat.</string>
 
-    <string name="work_shipyard">Șantier</string>
+    <string name="work_shipyard">Cod</string>
     <string name="work_dismiss_error">Închide această eroare</string>
     <string name="work_ship_stage">Pregătește</string>
     <string name="work_ship_unstage">Scoate din pregătire</string>
@@ -222,7 +222,7 @@
     <string name="work_runs_script_no_transcript">script, fără transcriere</string>
     <string name="work_runs_since_last">de la ultima rulare · %1$s</string>
     <string name="work_runs_delta_more">%1$s încă %2$d</string>
-    <string name="work_runs_older">%1$d rulări mai vechi în Gateway ▸ Sesiuni</string>
+    <string name="work_runs_older">%1$d rulări mai vechi în Conexiune ▸ Sesiuni</string>
     <string name="work_runs_failed_streak">A EȘUAT %1$d RULĂRI LA RÂND</string>
     <string name="work_runs_last_failed">ULTIMA RULARE A EȘUAT</string>
     <string name="work_runs_copy_error">Copiază eroarea</string>
@@ -273,8 +273,8 @@
     <string name="work_dismiss">Închide</string>
     <string name="work_turn_on">Pornește</string>
 
-    <string name="work_missions">Misiuni</string>
-    <string name="work_mission_new">Misiune nouă</string>
+    <string name="work_missions">Sarcini</string>
+    <string name="work_mission_new">Sarcină nouă</string>
     <string name="work_lane_needs_you">Te așteaptă</string>
     <string name="work_lane_running">În lucru</string>
     <string name="work_lane_ready">Pregătite</string>
@@ -310,26 +310,26 @@
     <string name="work_missions_n_running">%1$d în lucru</string>
     <string name="work_missions_board_named">panou: %1$s</string>
     <string name="work_missions_board_default">panoul agentului</string>
-    <string name="work_missions_search">Caută o misiune</string>
+    <string name="work_missions_search">Caută o sarcină</string>
     <string name="work_missions_nobody">Nimeni</string>
     <string name="work_missions_unreachable">Panou inaccesibil</string>
     <string name="work_missions_no_match">Niciun rezultat</string>
     <string name="work_missions_no_match_body">Niciun card nu conține asta. Golește căutarea ca să vezi tot panoul.</string>
     <string name="work_missions_no_match_owner_body">Niciun card al acestui responsabil nu conține asta. Golește căutarea ca să vezi tot panoul.</string>
-    <string name="work_missions_empty">Nicio misiune pe panou</string>
-    <string name="work_missions_empty_body">Dă-i agentului o misiune. Triajul o ține mai întâi pentru o specificație; altfel o preia dispecerul.</string>
+    <string name="work_missions_empty">Nicio sarcină pe panou</string>
+    <string name="work_missions_empty_body">Dă-i agentului o sarcină. Triajul o ține mai întâi pentru o specificație; altfel o preia dispecerul.</string>
     <string name="work_missions_unselect_lane">Deselectează coloana</string>
     <string name="work_missions_select_all">Selectează tot</string>
     <string name="work_missions_clear_done">Golește finalizatele</string>
     <plurals name="work_missions_clear_title">
-        <item quantity="one">Elimini %d misiune finalizată?</item>
-        <item quantity="few">Elimini %d misiuni finalizate?</item>
-        <item quantity="other">Elimini %d de misiuni finalizate?</item>
+        <item quantity="one">Elimini %d sarcină finalizată?</item>
+        <item quantity="few">Elimini %d sarcini finalizate?</item>
+        <item quantity="other">Elimini %d de sarcini finalizate?</item>
     </plurals>
     <plurals name="work_missions_archive_title">
-        <item quantity="one">Arhivezi %d misiune?</item>
-        <item quantity="few">Arhivezi %d misiuni?</item>
-        <item quantity="other">Arhivezi %d de misiuni?</item>
+        <item quantity="one">Arhivezi %d sarcină?</item>
+        <item quantity="few">Arhivezi %d sarcini?</item>
+        <item quantity="other">Arhivezi %d de sarcini?</item>
     </plurals>
     <string name="work_missions_clear_body">Toate cardurile din Finalizate ies de pe panou.</string>
     <string name="work_missions_archive_body">Ies de pe panou.</string>
@@ -343,9 +343,9 @@
     <string name="work_missions_archiving">Se arhivează %1$d din %2$d…</string>
     <string name="work_missions_archiving_failed">Se arhivează %1$d din %2$d… · %3$d eșuate</string>
     <string name="work_missions_selected">%1$d selectate</string>
-    <string name="work_alerts_hint">Anunță-mă când se termină misiunile</string>
-    <string name="work_alerts_hint_body">O notificare când o misiune se finalizează, se blochează sau e abandonată</string>
-    <string name="work_missions_give_mission">Dă-i o misiune</string>
+    <string name="work_alerts_hint">Anunță-mă când se termină sarcinile</string>
+    <string name="work_alerts_hint_body">O notificare când o sarcină se finalizează, se blochează sau e abandonată</string>
+    <string name="work_missions_give_mission">Dă-i o sarcină</string>
 
     <string name="work_edit">Editează</string>
     <string name="work_less">Mai puțin</string>
@@ -363,7 +363,7 @@
         <item quantity="other">%d de eșecuri</item>
     </plurals>
     <string name="work_mission_selected">Selectat</string>
-    <string name="work_mission_load_failed">Misiunea nu a putut fi încărcată: %1$s</string>
+    <string name="work_mission_load_failed">Sarcina nu a putut fi încărcată: %1$s</string>
     <string name="work_mission_run_title">%1$s · rularea #%2$d</string>
     <string name="work_mission_note_approve">O notă pentru %1$s (opțională la aprobare, necesară pentru a cere modificări)</string>
     <string name="work_mission_note_answer">Răspunsul tău. %1$s îl citește în continuare</string>
@@ -433,17 +433,17 @@
     <string name="work_mission_notify_on">Un mesaj real ajunge în camera ta la finalizare</string>
     <string name="work_mission_priority">Prioritate — cele mai mari rulează primele</string>
     <string name="work_mission_priority_normal">Normală</string>
-    <string name="work_mission_edit">Editează misiunea</string>
+    <string name="work_mission_edit">Editează sarcina</string>
     <string name="work_mission_owner">Responsabil</string>
 
     <string name="work_link_off">Hermes Link e dezactivat — activează-l în Setări</string>
     <string name="work_board_unavailable">panou indisponibil</string>
     <string name="work_gateway_no_answer">Gateway-ul nu a răspuns.</string>
-    <string name="work_alerts_armed">Alerte de misiuni active — telefonul sună când se termină o misiune (Setări ▸ Alerte de misiuni)</string>
+    <string name="work_alerts_armed">Alerte de sarcini active — telefonul sună când se termină o sarcină (Setări ▸ Alerte de sarcini)</string>
     <string name="work_alert_need_session">Deschide mai întâi o sesiune — alertele ajung în chatul deschis ultima dată</string>
     <string name="work_alert_failed">Alertă eșuată: %1$s</string>
-    <string name="work_mission_created">Misiune creată</string>
-    <string name="work_mission_created_triage">Misiune creată (triaj)</string>
+    <string name="work_mission_created">Sarcină creată</string>
+    <string name="work_mission_created_triage">Sarcină creată (triaj)</string>
     <string name="work_create_failed">Creare eșuată: %1$s</string>
     <string name="work_comment_failed">Comentariu eșuat: %1$s</string>
     <string name="work_answered_status">Răspuns trimis — înapoi la %1$s</string>
@@ -451,7 +451,7 @@
     <string name="work_answered_stays">Răspuns trimis — cardul rămâne pe loc (gateway-ul nu poate debloca încă)</string>
     <string name="work_answered">Răspuns trimis</string>
     <string name="work_reply_failed">Răspuns eșuat: %1$s</string>
-    <string name="work_approved">Aprobat — misiune finalizată</string>
+    <string name="work_approved">Aprobat — sarcină finalizată</string>
     <string name="work_changes_requested_status">Modificări cerute — înapoi la %1$s</string>
     <string name="work_changes_requested">Modificări cerute — înapoi la executant</string>
     <string name="work_verdict_needs_plugin">%1$s necesită pluginul de gateway 2.14</string>
@@ -459,11 +459,11 @@
     <string name="work_model_pin_failed">Fixarea modelului a eșuat: %1$s</string>
     <string name="work_depth_pin_failed">Fixarea profunzimii a eșuat: %1$s</string>
     <string name="work_mission_edit_refused">Editare refuzată: %1$s</string>
-    <string name="work_mission_updated">Misiune actualizată</string>
+    <string name="work_mission_updated">Sarcină actualizată</string>
     <string name="work_ship_committed">Commit %1$s făcut</string>
     <string name="work_ship_committed_pushed">Commit %1$s făcut și trimis</string>
     <string name="work_ship_pushed">%1$s trimis</string>
-    <string name="work_ship_off">Șantierul e dezactivat pe gateway (keryx.git.enabled).</string>
+    <string name="work_ship_off">Cod e dezactivat pe gateway (keryx.git.enabled).</string>
     <string name="work_job_scheduled">Sarcină programată</string>
     <string name="work_job_updated">Sarcină actualizată</string>
     <string name="work_job_save_failed">Nu s-a putut salva: %1$s</string>

@@ -24,7 +24,7 @@
     <string name="p2_story_stopped">%1$s liep tegen een probleem aan en is gestopt</string>
     <string name="p2_story_working">%1$s werkt hieraan</string>
     <string name="p2_story_last_sign">laatste teken van leven %1$s</string>
-    <string name="p2_story_waiting_dependency">Wacht tot een andere missie eerst klaar is</string>
+    <string name="p2_story_waiting_dependency">Wacht tot een andere taak eerst klaar is</string>
     <string name="p2_story_paused_moment">Even gepauzeerd. Gaat vanzelf verder</string>
     <string name="p2_story_paused">Gepauzeerd</string>
     <string name="p2_story_ready">Klaar. %1$s pakt hem hierna op</string>
@@ -52,7 +52,7 @@
     <string name="p2_story_ev_timed_out">Tijd op</string>
     <string name="p2_story_ev_gave_up">Opgegeven na meerdere pogingen</string>
     <string name="p2_story_ev_reclaimed">Gestopt en terug in de rij gezet</string>
-    <string name="p2_story_ev_dependency">Wacht op een andere missie</string>
+    <string name="p2_story_ev_dependency">Wacht op een andere taak</string>
     <string name="p2_story_ev_assigned">Overgedragen</string>
     <string name="p2_story_ev_commented">Notitie toegevoegd</string>
     <string name="p2_story_ev_edited">Bewerkt</string>

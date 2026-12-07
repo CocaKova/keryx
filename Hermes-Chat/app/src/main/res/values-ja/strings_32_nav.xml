@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav32_chats">チャット</string>
+    <string name="nav32_open_agent">エージェントのページを開く</string>
+    <string name="nav32_new_chat">新しいチャット</string>
+    <string name="nav32_search_hint">チャットとメッセージを検索</string>
+    <string name="nav32_filter_everything">すべて</string>
+    <string name="nav32_filter_saved">保存済み</string>
+    <string name="nav32_filter_media">メディア</string>
+    <string name="nav32_this_chat">このチャット</string>
+    <string name="nav32_section_messages">メッセージ</string>
+    <string name="nav32_section_files">ファイル</string>
+    <string name="nav32_projects_all">すべて</string>
+    <string name="nav32_code">コード</string>
+    <string name="nav32_code_sub">%1$s の変更を確認して出荷</string>
+    <string name="nav32_door_bots">ボット</string>
+    <string name="nav32_door_tasks">タスク</string>
+    <string name="nav32_door_schedule">スケジュール</string>
+    <string name="nav32_door_settings">設定</string>
+    <string name="nav32_watch_it_work">作業の様子を見る</string>
+    <string name="nav32_files_in_chat">このチャットのファイル</string>
+    <string name="nav32_delete_chat">チャットを削除</string>
+    <string name="nav32_archive_row">メディア一覧とカレンダー</string>
+    <string name="nav32_archive_row_sub">すべての写真とファイル、または任意の日</string>
+</resources>

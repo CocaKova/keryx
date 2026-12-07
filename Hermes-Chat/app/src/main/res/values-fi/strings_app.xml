@@ -29,7 +29,7 @@
     <string name="app_link_ok">Hermes Link OK – %1$s</string>
     <string name="app_link_failed">Hermes Link epäonnistui: %1$s</string>
     <string name="app_connection_error">yhteysvirhe</string>
-    <string name="app_link_up_api_down">Hermes Link toimii, mutta sen takana oleva Hermesin API-palvelin ei ole käynnissä, joten Tehtävät ja Ajot eivät lataudu. Aseta API_SERVER_ENABLED=true ja API_SERVER_KEY tiedostoon ~/.hermes/.env ja käynnistä yhdyskäytävä uudelleen.</string>
+    <string name="app_link_up_api_down">Hermes Link toimii, mutta sen takana oleva Hermesin API-palvelin ei ole käynnissä, joten Tehtävät ja Aikataulu eivät lataudu. Aseta API_SERVER_ENABLED=true ja API_SERVER_KEY tiedostoon ~/.hermes/.env ja käynnistä yhdyskäytävä uudelleen.</string>
 
     <string name="app_pinned">Kiinnitetty</string>
     <string name="app_pinned_named">Kiinnitetty: “%1$s”</string>
@@ -131,7 +131,7 @@
     <string name="app_export_unreadable">Vienti palautui lukukelvottomana.</string>
 
     <string name="app_unsaved">Poistettu tallennetuista</string>
-    <string name="app_saved">Tallennettu – löydät sen Arkistosta</string>
+    <string name="app_saved">Tallennettu – löydät sen Hausta</string>
     <string name="app_pet_adopt_failed">adoptointi epäonnistui: %1$s</string>
 
     <string name="app_channel_messages">Viestit</string>
@@ -226,16 +226,16 @@
     <string name="app_tour_lenses_text">Rajaa lista istuntoihin, jotka odottavat sinua, ovat käynnissä juuri nyt tai ovat lukemattomia.</string>
     <string name="app_tour_missions_title">Tehtävät</string>
     <string name="app_tour_missions_text">Anna agentillesi pidempiä töitä kortteina taululla. Se käy ne läpi ja kysyy, kun tarvitsee sinua.</string>
-    <string name="app_tour_runs_title">Ajot</string>
+    <string name="app_tour_runs_title">Aikataulu</string>
     <string name="app_tour_runs_text">Ajastetut työt ja mitä kukin ajo sai selville.</string>
     <string name="app_tour_bots_title">Botit</string>
     <string name="app_tour_bots_text">Agenttisi muut profiilit. Kullakin on oma muisti, taidot ja keskustelut.</string>
-    <string name="app_tour_archive_title">Arkisto</string>
+    <string name="app_tour_archive_title">Haku</string>
     <string name="app_tour_archive_text">Kaikki koskaan sanottu, haettavissa puhelimessa, vaikka yhdyskäytävä olisi alhaalla.</string>
     <string name="app_tour_gateway_title">Yhdyskäytäväsi</string>
     <string name="app_tour_gateway_text_demo">Omalla Hermesilläsi tässä näkyvät yhteys, malli ja versio. Kaikki juuri näkemäsi toimii samoin oikealla yhdyskäytävällä: yhdistä omasi, niin se on käytössä.</string>
-    <string name="app_tour_gateway_text">Yhteys, malli ja Hermesin versio. Napauta avataksesi Yhdyskäytävän; ratas avaa Asetukset, josta löytyy myös tämä kierros.</string>
-    <string name="app_tour_gateway_text_direct">Yhteys, malli ja Hermesin versio. Napauta avataksesi Yhdyskäytävän; ratas avaa Asetukset, josta löytyy myös tämä kierros. Onko sinulla useampi Hermes? Lisää se ja vaihda niiden välillä täällä.</string>
+    <string name="app_tour_gateway_text">Agenttisi ja sen yhteys. Napauta tästä sen sivulle; Asetukset ovat alhaalla telakassa, ja siellä on myös tämä esittely.</string>
+    <string name="app_tour_gateway_text_direct">Yhteys, malli ja Hermesin versio. Napauta avataksesi Yhteyden; ratas avaa Asetukset, josta löytyy myös tämä kierros. Onko sinulla useampi Hermes? Lisää se ja vaihda niiden välillä täällä.</string>
     <string name="app_tour_cta_connect">Yhdistä yhdyskäytäväsi</string>
     <string name="app_tour_cta_add_gateway">Lisää yhdyskäytävä</string>
 
@@ -262,13 +262,13 @@
 
     <string name="app_hint_missions_title">Tehtävät</string>
     <string name="app_hint_missions_text">Pidemmät työt asuvat täällä kortteina. Agenttisi ottavat ne työn alle, ja sinua tarvitseva kortti nousee ylimmäksi. Jaa uusi napauttamalla +.</string>
-    <string name="app_hint_runs_title">Ajot</string>
+    <string name="app_hint_runs_title">Aikataulu</string>
     <string name="app_hint_runs_text">Ajastetut työt, kuten aamukatsaus tai yöllinen tarkistus. Kunkin ajon tulos tulee tänne. Pyydä agenttiasi, niin se voi luoda sellaisen puolestasi.</string>
     <string name="app_hint_bots_title">Botit</string>
     <string name="app_hint_bots_text">Jokainen botti on Hermesisi profiili, jolla on oma muisti, taidot ja keskustelut. Avaa yksi jutellaksesi sen kanssa tai laita muutama ryhmäkeskusteluun.</string>
     <string name="app_hint_gateway_title">Yhdyskäytäväsi</string>
-    <string name="app_hint_gateway_text">Miten yhdistetyllä Hermesilläsi menee ja mitä sen takana on: sen malli ja asetukset, työt, taidot, muisti ja työkalut.</string>
-    <string name="app_hint_tapin_title">Tap-In</string>
+    <string name="app_hint_gateway_text">Miten yhdistetyllä Hermesilläsi menee ja mitä sen takana on: sen malli ja asetukset, aikataulu, taidot, muisti ja työkalut.</string>
+    <string name="app_hint_tapin_title">Katso työskentelyä</string>
     <string name="app_hint_tapin_text">Agenttisi työssä koko näytöllä: mitä se ajattelee, mitä työkaluja se ajaa ja mitä apureita se lähettää. Voit myös ohjata sitä täältä.</string>
     <string name="app_hint_artifact_title">Agenttisi tekemä sivu</string>
     <string name="app_hint_artifact_text">Agenttisi kirjoittamat raportit, luonnokset ja sivut avautuvat tänne, puhelimeen. Tallenna tai jaa yläreunan painikkeilla.</string>

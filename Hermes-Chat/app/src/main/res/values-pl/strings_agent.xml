@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="agent_gateway_title">Bramka</string>
+    <string name="agent_gateway_title">Połączenie</string>
     <string name="agent_spoke_controls">Sterowanie</string>
     <string name="agent_spoke_update">Aktualizacja</string>
-    <string name="agent_spoke_jobs">Zadania</string>
+    <string name="agent_spoke_jobs">Harmonogram</string>
     <string name="agent_spoke_sessions">Sesje</string>
     <string name="agent_spoke_skills">Umiejętności</string>
     <string name="agent_spoke_memory">Pamięć</string>
@@ -332,7 +332,7 @@
     <string name="agent_bot_routines_title">%1$s · rutyny</string>
     <string name="agent_routines_empty">Brak rutyn. Poproś bota %1$s w jego czacie, aby jakąś zaplanował — zadanie o nazwie „%2$s …” pojawi się tutaj i będzie działać we własnej historii czatu.</string>
     <string name="agent_next_at">następne %1$s</string>
-    <string name="agent_open_runs">Otwórz Uruchomienia</string>
+    <string name="agent_open_runs">Otwórz Harmonogram</string>
 
     <string name="agent_room_stop">Zatrzymaj pokój</string>
     <string name="agent_room_options">Opcje pokoju</string>

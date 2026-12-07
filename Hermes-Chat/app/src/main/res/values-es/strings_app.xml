@@ -53,7 +53,7 @@
     <!-- Fills in for an error with no message, inside another sentence. -->
     <string name="app_connection_error">error de conexión</string>
     <!-- Keep API_SERVER_ENABLED=true, API_SERVER_KEY and ~/.hermes/.env exactly as written. -->
-    <string name="app_link_up_api_down">Hermes Link funciona, pero el servidor de API de Hermes detrás no está activo, así que Misiones y Ejecuciones no cargarán. Pon API_SERVER_ENABLED=true y una API_SERVER_KEY en ~/.hermes/.env y reinicia la pasarela.</string>
+    <string name="app_link_up_api_down">Hermes Link funciona, pero el servidor de API de Hermes detrás no está activo, así que Tareas y Programación no cargarán. Pon API_SERVER_ENABLED=true y una API_SERVER_KEY en ~/.hermes/.env y reinicia la pasarela.</string>
 
     <!-- Sessions -->
     <!-- A session was pinned to the top of the list. -->
@@ -233,7 +233,7 @@
 
     <!-- Saved messages and pets -->
     <string name="app_unsaved">Quitado de Guardados</string>
-    <string name="app_saved">Guardado — búscalo en el Archivo</string>
+    <string name="app_saved">Guardado — búscalo en Búsqueda</string>
     <!-- %1$s = a pet's name. -->
     <string name="app_pet_adopt_failed">no se pudo adoptar a %1$s</string>
 
@@ -270,9 +270,9 @@
     <!-- Notification button: stop the agent's running turn. -->
     <string name="app_notify_stop">Detener</string>
     <!-- Notification channel name. -->
-    <string name="app_channel_missions">Misiones</string>
+    <string name="app_channel_missions">Tareas</string>
     <!-- Notification channel description. -->
-    <string name="app_channel_missions_desc">Misiones que se completan, se bloquean o se abandonan en el tablero del agente</string>
+    <string name="app_channel_missions_desc">Tareas que se completan, se bloquean o se abandonan en el tablero del agente</string>
 
     <!-- Background work shown in the shade -->
     <string name="app_push_checking">Buscando mensajes…</string>
@@ -380,22 +380,22 @@
     <string name="app_tour_lenses_title">Lo que te necesita</string>
     <string name="app_tour_lenses_text">Filtra la lista a sesiones que te esperan, en curso o sin leer.</string>
     <!-- Name of a place in the app: a board of longer jobs. -->
-    <string name="app_tour_missions_title">Misiones</string>
+    <string name="app_tour_missions_title">Tareas</string>
     <string name="app_tour_missions_text">Encarga trabajos más largos a tu agente como tarjetas en un tablero. Los irá resolviendo y te preguntará cuando te necesite.</string>
     <!-- Name of a place in the app: scheduled jobs. -->
-    <string name="app_tour_runs_title">Ejecuciones</string>
+    <string name="app_tour_runs_title">Programación</string>
     <string name="app_tour_runs_text">Trabajos programados y lo que encontró cada ejecución.</string>
     <!-- Name of a place in the app: the agent's profiles. -->
     <string name="app_tour_bots_title">Bots</string>
     <string name="app_tour_bots_text">Los otros perfiles de tu agente. Cada uno tiene su propia memoria, habilidades y chats.</string>
     <!-- Name of a place in the app: the searchable history. -->
-    <string name="app_tour_archive_title">Archivo</string>
+    <string name="app_tour_archive_title">Búsqueda</string>
     <string name="app_tour_archive_text">Todo lo que se ha dicho, con búsqueda en el teléfono, incluso con la pasarela caída.</string>
     <!-- The gateway is the Hermes server the app talks to. -->
     <string name="app_tour_gateway_title">Tu pasarela</string>
     <string name="app_tour_gateway_text_demo">Con tu propio Hermes, aquí verás la conexión, el modelo y la versión. Todo lo que acabas de ver funciona igual en una pasarela real: conecta la tuya y estará en marcha.</string>
-    <string name="app_tour_gateway_text">La conexión, el modelo y la versión de Hermes. Tócalo para ir a la Pasarela; el engranaje abre Ajustes, donde también está este recorrido.</string>
-    <string name="app_tour_gateway_text_direct">La conexión, el modelo y la versión de Hermes. Tócalo para ir a la Pasarela; el engranaje abre Ajustes, donde también está este recorrido. ¿Tienes más de un Hermes? Añádelo y cambia entre ellos aquí.</string>
+    <string name="app_tour_gateway_text">Tu agente y su conexión. Toca aquí para ver su página; Ajustes está en la barra de abajo, donde también vive esta guía.</string>
+    <string name="app_tour_gateway_text_direct">La conexión, el modelo y la versión de Hermes. Tócalo para ir a Conexión; el engranaje abre Ajustes, donde también está este recorrido. ¿Tienes más de un Hermes? Añádelo y cambia entre ellos aquí.</string>
     <!-- Button ending the demo's tour. -->
     <string name="app_tour_cta_connect">Conectar tu pasarela</string>
     <!-- Button ending the tour. -->
@@ -415,7 +415,7 @@
     <string name="app_whatsnew_drawer_text">Cada chat tiene su propio color y marca, y un anillo muestra los que están trabajando.</string>
     <string name="app_whatsnew_cards_title">Tarjetas en palabras sencillas</string>
     <!-- "Details" names a section on the card. -->
-    <string name="app_whatsnew_cards_text">Una tarjeta de misión ahora se abre con lo que está pasando y lo siguiente que hay que hacer. Los detalles técnicos siguen ahí, en Detalles.</string>
+    <string name="app_whatsnew_cards_text">Una tarjeta de tarea ahora se abre con lo que está pasando y lo siguiente que hay que hacer. Los detalles técnicos siguen ahí, en Detalles.</string>
     <string name="app_whatsnew_look_title">Aspecto y actualizaciones</string>
     <!-- Keep "keryx-stream" and the command "hermes keryx pair" as is. "Stable" and "Edge" are release channel names. -->
     <string name="app_whatsnew_look_text_direct">Ajustes › Apariencia tiene nuevos estilos de razonamiento y cinco formas de pasar de un chat a otro. Con un keryx-stream reciente, el panel Actualizar de la Pasarela te deja elegir versiones Stable o Edge. Para añadir otro Hermes, ejecuta hermes keryx pair en él y escanea el código.</string>
@@ -423,21 +423,21 @@
     <string name="app_whatsnew_more_text">Los espacios recuerdan dónde estabas y una etiqueta te devuelve tras un desvío. Bloquea una habilidad para que tu agente no pueda cambiarla. Los modos claro y oscuro guardan sus propios colores.</string>
     <string name="app_whatsnew_more_title">Pequeños detalles</string>
     <string name="app_whatsnew_board_text">Las tarjetas ahora están en columnas que recorres deslizando, y puedes tener más de un tablero.</string>
-    <string name="app_whatsnew_board_title">Misiones en un tablero</string>
+    <string name="app_whatsnew_board_title">Tareas en un tablero</string>
     <string name="app_tour_bot_lights_text">Toca un bot para abrir su chat o mantenlo pulsado para gestionarlo. Un anillo que respira indica que está trabajando.</string>
     <string name="app_tour_bot_lights_title">Tus bots</string>
 
     <!-- First-visit hints: one card the first time a place opens -->
-    <string name="app_hint_missions_title">Misiones</string>
+    <string name="app_hint_missions_title">Tareas</string>
     <string name="app_hint_missions_text">Aquí viven los trabajos más largos, como tarjetas. Tus agentes los toman y los resuelven, y una tarjeta que te necesita sube arriba. Toca + para encargar una.</string>
-    <string name="app_hint_runs_title">Ejecuciones</string>
+    <string name="app_hint_runs_title">Programación</string>
     <string name="app_hint_runs_text">Trabajos programados, como un resumen matutino o una revisión nocturna. El resultado de cada ejecución llega aquí. Pídeselo a tu agente y puede configurarte uno.</string>
     <string name="app_hint_bots_title">Bots</string>
     <string name="app_hint_bots_text">Cada bot es un perfil de tu Hermes, con su propia memoria, habilidades y chats. Abre uno para hablarle o junta varios en un chat de grupo.</string>
     <string name="app_hint_gateway_title">Tu pasarela</string>
-    <string name="app_hint_gateway_text">Cómo está el Hermes al que estás conectado y qué hay detrás: su modelo y ajustes, trabajos, habilidades, memoria y herramientas.</string>
+    <string name="app_hint_gateway_text">Cómo está el Hermes al que estás conectado y qué hay detrás: su modelo y ajustes, programación, habilidades, memoria y herramientas.</string>
     <!-- Name of a full-screen view of the agent at work. -->
-    <string name="app_hint_tapin_title">Tap-In</string>
+    <string name="app_hint_tapin_title">Míralo trabajar</string>
     <string name="app_hint_tapin_text">Tu agente trabajando, a pantalla completa: lo que piensa, las herramientas que usa y los ayudantes que envía. También puedes guiarlo desde aquí.</string>
     <string name="app_hint_artifact_title">Una página que hizo tu agente</string>
     <string name="app_hint_artifact_text">Los informes, maquetas y páginas que escribe tu agente se abren aquí, en el teléfono. Guarda uno o compártelo con los botones de arriba.</string>

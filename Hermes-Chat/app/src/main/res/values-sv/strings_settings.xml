@@ -3,11 +3,11 @@
     <string name="settings_row_account_identity">Konto</string>
     <string name="settings_row_account_transport">Transport</string>
     <string name="settings_row_agent_telemetry">Visa telemetri</string>
-    <string name="settings_row_agent_alerts">Uppdragsaviseringar</string>
+    <string name="settings_row_agent_alerts">Uppgiftsaviseringar</string>
     <string name="settings_row_agent_resume">Öppna senaste chatten vid start</string>
     <string name="settings_row_agent_starters">Förslag i tomma chattar</string>
     <string name="settings_row_agent_sticky_model">Nya sessioner använder senast valda modell</string>
-    <string name="settings_row_companion_pick">Följeslagare</string>
+    <string name="settings_row_companion_pick">Maskot</string>
     <string name="settings_row_connection_gateway">Gateways</string>
     <string name="settings_row_connection_fleet_resume">Återgå till senast använda gateway vid start</string>
     <string name="settings_row_connection_insecure">Tillåt självsignerade certifikat</string>
@@ -28,7 +28,7 @@
     <string name="settings_row_appearance_transition">Rumsövergång</string>
     <string name="settings_row_privacy_lock">Biometriskt applås</string>
     <string name="settings_row_privacy_e2ee">End-to-end-kryptering</string>
-    <string name="settings_row_privacy_senses">Sinnen</string>
+    <string name="settings_row_privacy_senses">Telefonkontext</string>
     <string name="settings_row_sessions_archived">Arkiverade sessioner</string>
     <string name="settings_row_sessions_prune">Rensa sessioner</string>
     <string name="settings_row_about_tour">Gå rundturen</string>
@@ -36,10 +36,10 @@
     <string name="settings_row_about_version">Version</string>
     <string name="settings_section_account">Konto</string>
     <string name="settings_section_agent">Agent</string>
-    <string name="settings_section_companion">Följeslagare</string>
-    <string name="settings_section_gateway">Gateway</string>
+    <string name="settings_section_companion">Maskot</string>
+    <string name="settings_section_gateway">Anslutning</string>
     <string name="settings_section_connection">Anslutning</string>
-    <string name="settings_section_hermes_link">Hermes Link</string>
+    <string name="settings_section_hermes_link">Anslutning</string>
     <string name="settings_section_voice">Röst</string>
     <string name="settings_section_appearance">Utseende</string>
     <string name="settings_section_privacy">Integritet &amp; säkerhet</string>
@@ -68,7 +68,7 @@
     <string name="settings_hub_connection_blank">Hemserver &amp; agent</string>
     <string name="settings_link_streaming">Livestreaming av tokens</string>
     <string name="settings_hub_agent_blank">Hjärna, telemetri &amp; aviseringar</string>
-    <string name="settings_hub_companion_blank">Maskoten i sidomenyn</string>
+    <string name="settings_hub_companion_blank">Ansiktet i din sidomeny</string>
     <string name="settings_hub_voice_dictation">Diktering</string>
     <string name="settings_hub_voice_autospeak">Läs upp automatiskt</string>
     <string name="settings_hub_voice_default">Upplästa svar vid tryck</string>
@@ -106,22 +106,22 @@
     <string name="settings_brain_reasoning">Resonemang</string>
     <string name="settings_brain_state">Läge</string>
     <string name="settings_brain_probing">Kontrollerar gatewayen…</string>
-    <string name="settings_brain_console">Livekonsol – kontroller, jobb, sessioner, färdigheter och verktyg finns i Gateway.</string>
+    <string name="settings_brain_console">Livekonsol – kontroller, schema, sessioner, färdigheter och verktyg finns i Anslutning.</string>
     <string name="settings_card_presence">Närvaro</string>
     <string name="settings_telemetry_sub">Automatiska avstämningar och körtidsfoten som diskreta block. Självförbättringsgranskningen visas alltid</string>
-    <string name="settings_alerts_sub">Avisera när ett uppdrag på någon av dina gateways blir klart, fastnar eller ger upp – kontrolleras i bakgrunden var 15:e minut</string>
+    <string name="settings_alerts_sub">Avisera när en uppgift på någon av dina gateways blir klar, fastnar eller ger upp – kontrolleras i bakgrunden var 15:e minut</string>
     <string name="settings_resume_sub">Av: varje kallstart börjar i sidomenyn</string>
     <string name="settings_starters_sub">En ny chatt erbjuder påminnelser och saker att fråga i stället för en tom sida</string>
     <string name="settings_starters_ai">Skrivna utifrån dina chattar</string>
     <string name="settings_starters_ai_sub">Gatewayens titelmodell skriver utkast utifrån dina senaste ämnen och profilanteckningar – ett litet modellanrop per agent med några timmars mellanrum, som kostar om modellen är en betald molnmodell. Av: en allmän uppsättning, inga modellanrop</string>
     <string name="settings_starters_reminders">Påminnelser</string>
-    <string name="settings_starters_reminders_sub">Uppdrag som väntar på dig, olästa svar och en rutin som snart ska köras</string>
+    <string name="settings_starters_reminders_sub">Uppgifter som väntar på dig, olästa svar och en rutin som snart ska köras</string>
     <string name="settings_sticky_sub">Av: varje ny session startar med gatewayens standard</string>
 
     <string name="settings_companion_lives">Bor i sidomenyns sidhuvud – springer medan agenten arbetar</string>
-    <string name="settings_companion_none">Ingen följeslagare adopterad än – välj en från gatewayens petdex.</string>
-    <string name="settings_companion_change">Välj en annan följeslagare</string>
-    <string name="settings_companion_choose">Välj en följeslagare</string>
+    <string name="settings_companion_none">Ingen maskot adopterad än – välj en från gatewayens petdex.</string>
+    <string name="settings_companion_change">Välj en annan maskot</string>
+    <string name="settings_companion_choose">Välj en maskot</string>
 
     <string name="settings_fleet_resume_on">En kallstart öppnar där du slutade</string>
     <string name="settings_fleet_resume_off">En kallstart öppnar Primär – skrivbordsappens standard</string>
@@ -143,7 +143,7 @@
     <string name="settings_login_ok">Klart!</string>
     <string name="settings_reauth_failed">Misslyckades.</string>
     <string name="settings_login">Logga in</string>
-    <string name="settings_link_direct_sub">API-servern bakom Uppdrag, Körningar, Varvet och Gateway-ytan – själva chatten strömmar via den direkta anslutningen</string>
+    <string name="settings_link_direct_sub">API-servern bakom Uppgifter, Schema, Kod och Anslutning – själva chatten strömmar via den direkta anslutningen</string>
     <string name="settings_link_matrix_sub">Strömma svar via gatewayens sidokanal (SSE); faller tillbaka på Matrix-synk när den inte går att nå</string>
     <string name="settings_gateway_api_key">Gatewayens API-nyckel</string>
     <string name="settings_test_link">Testa länken</string>
@@ -343,7 +343,7 @@
     <string name="settings_login_matrix_title">Anslut till din hemserver</string>
     <string name="settings_login_pitch_watch">Ge din agent ett jobb och se varje steg den tar.</string>
     <string name="settings_login_pitch_notify">Få veta så fort den är klar, direkt på låsskärmen.</string>
-    <string name="settings_login_pitch_missions">Lämna över långa jobb som uppdrag och kom tillbaka till resultaten.</string>
+    <string name="settings_login_pitch_missions">Lämna över långa jobb som uppgifter och kom tillbaka till resultaten.</string>
     <string name="settings_login_look_around">Titta runt först</string>
     <string name="settings_login_demo_blurb">En demo med en kort rundtur. Inget lämnar din telefon.</string>
     <string name="settings_login_name">Namn</string>
@@ -418,7 +418,7 @@
     <string name="settings_senses_send_next">Skicka med mitt nästa meddelande</string>
     <string name="settings_senses_note">Följer med i dina egna meddelanden, end-to-end-krypterat. Inget lämnar telefonen förrän du skickar.</string>
 
-    <string name="settings_tapin_title">Tap-In</string>
+    <string name="settings_tapin_title">Se den arbeta</string>
     <string name="settings_tapin_just_started">nyss startad</string>
     <string name="settings_tapin_nothing_yet">inget att visa än</string>
     <string name="settings_tapin_rail">Spår</string>

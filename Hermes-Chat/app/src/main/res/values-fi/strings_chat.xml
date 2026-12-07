@@ -11,12 +11,12 @@
     <string name="chat_lens_archived">Arkistoidut</string>
     <string name="chat_drawer_invites">Kutsut</string>
     <string name="chat_place_missions">Tehtävät</string>
-    <string name="chat_place_runs">Ajot</string>
+    <string name="chat_place_runs">Aikataulu</string>
     <string name="chat_place_bots">Botit</string>
     <string name="chat_place_projects">Projektit</string>
-    <string name="chat_place_shipyard">Telakka</string>
-    <string name="chat_place_archive">Arkisto</string>
-    <string name="chat_place_gateway">Yhdyskäytävä</string>
+    <string name="chat_place_shipyard">Koodi</string>
+    <string name="chat_place_archive">Haku</string>
+    <string name="chat_place_gateway">Yhteys</string>
     <string name="chat_place_settings">Asetukset</string>
     <string name="chat_return_to">Takaisin: %1$s</string>
     <string name="chat_bot_light_manage">Hallitse: %1$s</string>
@@ -35,7 +35,7 @@
     <string name="chat_demo_gateway">demoyhdyskäytävä</string>
     <string name="chat_demo_gateway_page">Yhdyskäytäväsi sivu on täällä, kun yhdistät sellaisen.</string>
     <string name="chat_connect">Yhdistä</string>
-    <string name="chat_open_gateway">Avaa Yhdyskäytävä</string>
+    <string name="chat_open_gateway">Avaa Yhteys</string>
     <string name="chat_settings">Asetukset</string>
     <string name="chat_shelf_fold">Tiivistä: %1$s</string>
     <string name="chat_shelf_open">Avaa: %1$s</string>
@@ -172,7 +172,7 @@
     <string name="chat_action_saved">Tallennettu</string>
     <string name="chat_action_save">Tallenna</string>
     <string name="chat_action_unsave">Poista tallennetuista</string>
-    <string name="chat_action_keep_archive">Säilytä Arkistossa</string>
+    <string name="chat_action_keep_archive">Säilytä tallennetuissa</string>
     <string name="chat_action_stop">Pysäytä</string>
     <string name="chat_action_read_aloud">Lue ääneen</string>
     <string name="chat_action_select">Valitse</string>
@@ -188,7 +188,7 @@
     <string name="chat_reply_attachment">liite</string>
     <string name="chat_reply_message">viesti</string>
 
-    <string name="chat_archive_title">Arkisto</string>
+    <string name="chat_archive_title">Haku</string>
     <string name="chat_archive_waking">herätetään hakemistoa…</string>
     <plurals name="chat_archive_reaching">
         <item quantity="one">%1$s muistettu · haetaan vanhempia…</item>
@@ -214,7 +214,7 @@
     <string name="chat_archive_empty_body">Hakemisto täyttyy, kun istunnot käydään läpi. Sitten jokainen sovelluksen näkemä viesti on yhden haun päässä.</string>
     <string name="chat_archive_search_idle">Jokainen sovelluksen koskaan näkemä viesti, yhden haun päässä.</string>
     <string name="chat_archive_no_hits">Ei vielä tuloksia haulle “%1$s”</string>
-    <string name="chat_archive_opening">Avataan arkistoa…</string>
+    <string name="chat_archive_opening">Avataan hakua…</string>
     <string name="chat_archive_saved_empty_title">Mitään ei ole vielä tallennettu</string>
     <string name="chat_archive_saved_empty_body">Paina viestiä pitkään ja napauta kirjanmerkkiä säilyttääksesi sen täällä.</string>
     <string name="chat_archive_looking">Käydään läpi hakemistoa…</string>
@@ -299,7 +299,7 @@
     </plurals>
     <string name="chat_steps_fold">Piilota vaiheet</string>
     <string name="chat_steps_show">Näytä vaiheet</string>
-    <string name="chat_tap_in_run">Avaa tämä ajo koko näytölle</string>
+    <string name="chat_tap_in_run">Katso tämä ajo</string>
     <string name="chat_state_open">Auki</string>
     <string name="chat_state_folded">Kiinni</string>
 
@@ -497,7 +497,7 @@
     <string name="chat_skill_distilled">Taito tislattu</string>
     <string name="chat_open_skill_forge">Avaa Taitopajassa →</string>
 
-    <string name="chat_tap_in_turn">Avaa vuoro koko näytölle</string>
+    <string name="chat_tap_in_turn">Katso vuoroa</string>
     <string name="chat_stream_dropped">Suoratoisto katkesi – palautetaan Matrix-synkronoinnin kautta…</string>
 
     <string name="chat_context_direct_only">Vain suora yhteys pystyy erittelemään ikkunan.</string>

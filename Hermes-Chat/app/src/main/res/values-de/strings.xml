@@ -2,9 +2,9 @@
     <string name="app_name">Keryx</string>
     <string name="shortcut_new_chat">Neuer Chat</string>
     <string name="shortcut_new_chat_long">Neuen Chat starten</string>
-    <string name="shortcut_missions">Missionen</string>
-    <string name="shortcut_missions_long">Missionsboard öffnen</string>
-    <string name="shortcut_runs">Läufe</string>
+    <string name="shortcut_missions">Aufgaben</string>
+    <string name="shortcut_missions_long">Aufgabenboard öffnen</string>
+    <string name="shortcut_runs">Zeitplan</string>
     <string name="shortcut_runs_long">Geplante Läufe und ihre Berichte</string>
 
     <string name="widget_description">Der Agent auf einen Blick: Verbindung, neueste Sitzung, seine letzte Antwort und die laufende Runde.</string>

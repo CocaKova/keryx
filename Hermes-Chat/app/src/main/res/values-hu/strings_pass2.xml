@@ -23,7 +23,7 @@
     <string name="p2_story_stopped">%1$s hibába ütközött, és leállt</string>
     <string name="p2_story_working">%1$s ezen dolgozik</string>
     <string name="p2_story_last_sign">utolsó életjel: %1$s</string>
-    <string name="p2_story_waiting_dependency">Előbb egy másik küldetés befejezésére vár</string>
+    <string name="p2_story_waiting_dependency">Előbb egy másik feladat befejezésére vár</string>
     <string name="p2_story_paused_moment">Egy pillanatra szünetel. Magától folytatja</string>
     <string name="p2_story_paused">Szüneteltetve</string>
     <string name="p2_story_ready">Indításra kész. Következőként felveszi: %1$s</string>
@@ -51,7 +51,7 @@
     <string name="p2_story_ev_timed_out">Kifutott az időből</string>
     <string name="p2_story_ev_gave_up">Több próbálkozás után feladta</string>
     <string name="p2_story_ev_reclaimed">Leállítva és visszatéve a sorba</string>
-    <string name="p2_story_ev_dependency">Egy másik küldetésre vár</string>
+    <string name="p2_story_ev_dependency">Egy másik feladatra vár</string>
     <string name="p2_story_ev_assigned">Átadva</string>
     <string name="p2_story_ev_commented">Megjegyzés hozzáadva</string>
     <string name="p2_story_ev_edited">Szerkesztve</string>

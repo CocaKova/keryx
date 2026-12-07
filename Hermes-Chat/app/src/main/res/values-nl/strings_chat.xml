@@ -10,13 +10,13 @@
     <string name="chat_lens_unread">Ongelezen</string>
     <string name="chat_lens_archived">Gearchiveerd</string>
     <string name="chat_drawer_invites">Uitnodigingen</string>
-    <string name="chat_place_missions">Missies</string>
-    <string name="chat_place_runs">Uitvoeringen</string>
+    <string name="chat_place_missions">Taken</string>
+    <string name="chat_place_runs">Planning</string>
     <string name="chat_place_bots">Bots</string>
     <string name="chat_place_projects">Projecten</string>
-    <string name="chat_place_shipyard">Werf</string>
-    <string name="chat_place_archive">Archief</string>
-    <string name="chat_place_gateway">Gateway</string>
+    <string name="chat_place_shipyard">Code</string>
+    <string name="chat_place_archive">Zoeken</string>
+    <string name="chat_place_gateway">Verbinding</string>
     <string name="chat_place_settings">Instellingen</string>
     <string name="chat_return_to">Terug naar %1$s</string>
     <string name="chat_bot_light_manage">%1$s beheren</string>
@@ -35,7 +35,7 @@
     <string name="chat_demo_gateway">demogateway</string>
     <string name="chat_demo_gateway_page">De pagina van je gateway komt hier zodra je er een verbindt.</string>
     <string name="chat_connect">Verbinden</string>
-    <string name="chat_open_gateway">De Gateway openen</string>
+    <string name="chat_open_gateway">Verbinding openen</string>
     <string name="chat_settings">Instellingen</string>
     <string name="chat_shelf_fold">%1$s inklappen</string>
     <string name="chat_shelf_open">%1$s uitklappen</string>
@@ -169,7 +169,7 @@
     <string name="chat_action_saved">Bewaard</string>
     <string name="chat_action_save">Bewaren</string>
     <string name="chat_action_unsave">Verwijderen uit Bewaard</string>
-    <string name="chat_action_keep_archive">Bewaren in Archief</string>
+    <string name="chat_action_keep_archive">Bewaren in Bewaard</string>
     <string name="chat_action_stop">Stoppen</string>
     <string name="chat_action_read_aloud">Voorlezen</string>
     <string name="chat_action_select">Selecteren</string>
@@ -184,7 +184,7 @@
     <string name="chat_action_delete_desc">Bericht verwijderen</string>
     <string name="chat_reply_attachment">bijlage</string>
     <string name="chat_reply_message">bericht</string>
-    <string name="chat_archive_title">Archief</string>
+    <string name="chat_archive_title">Zoeken</string>
     <string name="chat_archive_waking">index wordt gewekt…</string>
     <plurals name="chat_archive_reaching">
         <item quantity="one">%1$s onthouden · verder terug laden…</item>
@@ -210,7 +210,7 @@
     <string name="chat_archive_empty_body">De index vult zich naarmate sessies worden doorlopen. Daarna is elk bericht dat de app heeft gezien één zoekopdracht ver.</string>
     <string name="chat_archive_search_idle">Elk bericht dat de app ooit heeft gezien, één zoekopdracht ver.</string>
     <string name="chat_archive_no_hits">Nog niets voor “%1$s”</string>
-    <string name="chat_archive_opening">Archief openen…</string>
+    <string name="chat_archive_opening">Zoeken openen…</string>
     <string name="chat_archive_saved_empty_title">Nog niets bewaard</string>
     <string name="chat_archive_saved_empty_body">Houd een bericht ingedrukt en tik op de bladwijzer om het hier te bewaren.</string>
     <string name="chat_archive_looking">Doorzoeken wat geïndexeerd is…</string>
@@ -293,7 +293,7 @@
     </plurals>
     <string name="chat_steps_fold">De stappen inklappen</string>
     <string name="chat_steps_show">De stappen tonen</string>
-    <string name="chat_tap_in_run">Deze uitvoering schermvullend volgen</string>
+    <string name="chat_tap_in_run">Deze uitvoering bekijken</string>
     <string name="chat_state_open">Uitgeklapt</string>
     <string name="chat_state_folded">Ingeklapt</string>
     <string name="chat_approval_needed">Goedkeuring nodig</string>
@@ -475,7 +475,7 @@
     <string name="chat_hand_opens">OPENT</string>
     <string name="chat_skill_distilled">Vaardigheid gedistilleerd</string>
     <string name="chat_open_skill_forge">Openen in Skill Forge →</string>
-    <string name="chat_tap_in_turn">De beurt schermvullend volgen</string>
+    <string name="chat_tap_in_turn">De beurt bekijken</string>
     <string name="chat_stream_dropped">Stream onderbroken — herstel via Matrix-sync…</string>
     <string name="chat_context_direct_only">Alleen de directe deur kan het venster uitsplitsen.</string>
     <string name="chat_context_read_failed">Kan het venster niet lezen</string>
@@ -506,7 +506,7 @@
     <string name="chat_show_drawing">tekening tonen</string>
     <string name="chat_drawing">Tekening</string>
     <string name="chat_done">Klaar</string>
-    <string name="chat_art_mission_board">Een leeg missiebord met de staf van de heraut ertegenaan</string>
+    <string name="chat_art_mission_board">Een leeg takenbord met de staf van de heraut ertegenaan</string>
     <string name="chat_art_winged_clock">Een gevleugelde klok met een gebogen pijl eromheen</string>
     <string name="chat_art_robot">Een robothoofd met de gevleugelde bol van de heraut erop, aan weerszijden een lege plek</string>
     <string name="chat_art_folder">Een map met een pagina erin, met een tak erop getekend</string>

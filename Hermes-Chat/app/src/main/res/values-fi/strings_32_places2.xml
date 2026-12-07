@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="place32_group_knows">Mitä se tietää</string>
+    <string name="place32_group_uses">Mitä se voi käyttää</string>
+    <string name="place32_group_runs">Miten se toimii</string>
+    <string name="place32_agent_settings">Agentin asetukset</string>
+    <string name="place32_agent_settings_sub">Telemetria, ehdotukset, viimeisin keskustelu</string>
+    <string name="place32_new_chat">Uusi keskustelu</string>
+    <string name="place32_idle">Vapaa</string>
+    <string name="place32_working">Työssä</string>
+    <string name="place32_notifications">Ilmoitukset</string>
+    <string name="place32_alerts">Hälytykset</string>
+    <string name="place32_alerts_off">Ei lisähälytyksiä</string>
+    <string name="place32_privacy_lock">Yksityisyys ja lukitus</string>
+    <string name="place32_connection_matrix">%1$s · Matrix</string>
+    <string name="place32_phone_shared">%1$d/%2$d jaettu</string>
+    <string name="place32_phone_none">Mitään ei jaeta</string>
+    <string name="place32_settings_footer">Kaikki agentista itsestään (malli, muisti, taidot, sielu) on sen sivulla. Asetukset koskevat vain sovellusta.</string>
+    <string name="place32_link_title">Hermes Link (suora lähetys)</string>
+    <string name="place32_hermes_agent">Hermes-agentti</string>
+</resources>

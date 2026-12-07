@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="agent_gateway_title">שער</string>
+    <string name="agent_gateway_title">חיבור</string>
     <string name="agent_spoke_controls">בקרות</string>
     <string name="agent_spoke_update">עדכון</string>
-    <string name="agent_spoke_jobs">עבודות מתוזמנות</string>
+    <string name="agent_spoke_jobs">תזמון</string>
     <string name="agent_spoke_sessions">סשנים</string>
     <string name="agent_spoke_skills">מיומנויות</string>
     <string name="agent_spoke_memory">זיכרון</string>
@@ -317,7 +317,7 @@
     <string name="agent_bot_routines_title">%1$s · שגרות</string>
     <string name="agent_routines_empty">אין עדיין שגרות. אפשר לבקש מ־%1$s בשיחה שלו לתזמן אחת — עבודה בשם \"%2$s …\" תופיע כאן ותרוץ בהיסטוריית שיחה משלה.</string>
     <string name="agent_next_at">הבא %1$s</string>
-    <string name="agent_open_runs">פתיחת הרצות</string>
+    <string name="agent_open_runs">פתיחת תזמון</string>
 
     <string name="agent_room_stop">עצירת החדר</string>
     <string name="agent_room_options">אפשרויות החדר</string>

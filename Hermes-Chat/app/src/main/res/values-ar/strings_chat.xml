@@ -11,12 +11,12 @@
     <string name="chat_lens_archived">مؤرشفة</string>
     <string name="chat_drawer_invites">الدعوات</string>
     <string name="chat_place_missions">المهام</string>
-    <string name="chat_place_runs">التشغيلات</string>
+    <string name="chat_place_runs">الجدولة</string>
     <string name="chat_place_bots">البوتات</string>
     <string name="chat_place_projects">المشاريع</string>
-    <string name="chat_place_shipyard">المرفأ</string>
-    <string name="chat_place_archive">الأرشيف</string>
-    <string name="chat_place_gateway">البوابة</string>
+    <string name="chat_place_shipyard">الكود</string>
+    <string name="chat_place_archive">البحث</string>
+    <string name="chat_place_gateway">الاتصال</string>
     <string name="chat_place_settings">الإعدادات</string>
     <string name="chat_return_to">العودة إلى %1$s</string>
     <string name="chat_bot_light_manage">إدارة %1$s</string>
@@ -35,7 +35,7 @@
     <string name="chat_demo_gateway">بوابة تجريبية</string>
     <string name="chat_demo_gateway_page">ستظهر صفحة بوابتك هنا بعد ربطها.</string>
     <string name="chat_connect">اتصال</string>
-    <string name="chat_open_gateway">فتح البوابة</string>
+    <string name="chat_open_gateway">فتح الاتصال</string>
     <string name="chat_settings">الإعدادات</string>
     <string name="chat_shelf_fold">طي %1$s</string>
     <string name="chat_shelf_open">فتح %1$s</string>
@@ -188,7 +188,7 @@
     <string name="chat_action_saved">محفوظة</string>
     <string name="chat_action_save">حفظ</string>
     <string name="chat_action_unsave">إزالة من المحفوظات</string>
-    <string name="chat_action_keep_archive">الاحتفاظ في الأرشيف</string>
+    <string name="chat_action_keep_archive">الاحتفاظ في المحفوظات</string>
     <string name="chat_action_stop">إيقاف</string>
     <string name="chat_action_read_aloud">قراءة بصوت عالٍ</string>
     <string name="chat_action_select">تحديد</string>
@@ -204,7 +204,7 @@
     <string name="chat_reply_attachment">مرفق</string>
     <string name="chat_reply_message">رسالة</string>
 
-    <string name="chat_archive_title">الأرشيف</string>
+    <string name="chat_archive_title">البحث</string>
     <string name="chat_archive_waking">جارٍ تنشيط الفهرس…</string>
     <plurals name="chat_archive_reaching">
         <item quantity="zero">%1$s محفوظة · جارٍ جلب الأقدم…</item>
@@ -242,7 +242,7 @@
     <string name="chat_archive_empty_body">يمتلئ الفهرس مع مسح الجلسات. بعدها تصبح كل رسالة رآها التطبيق على بُعد بحث واحد.</string>
     <string name="chat_archive_search_idle">كل رسالة رآها التطبيق على الإطلاق، على بُعد بحث واحد.</string>
     <string name="chat_archive_no_hits">لا شيء بعد لـ “%1$s”</string>
-    <string name="chat_archive_opening">جارٍ فتح الأرشيف…</string>
+    <string name="chat_archive_opening">جارٍ فتح البحث…</string>
     <string name="chat_archive_saved_empty_title">لا شيء محفوظ بعد</string>
     <string name="chat_archive_saved_empty_body">اضغط مطولًا على رسالة وانقر على الإشارة المرجعية للاحتفاظ بها هنا.</string>
     <string name="chat_archive_looking">جارٍ البحث فيما فُهرس…</string>
@@ -351,7 +351,7 @@
     </plurals>
     <string name="chat_steps_fold">طي الخطوات</string>
     <string name="chat_steps_show">إظهار الخطوات</string>
-    <string name="chat_tap_in_run">الدخول إلى هذا التشغيل</string>
+    <string name="chat_tap_in_run">شاهد هذا التشغيل</string>
     <string name="chat_state_open">مفتوح</string>
     <string name="chat_state_folded">مطوي</string>
 
@@ -569,7 +569,7 @@
     <string name="chat_skill_distilled">مهارة مستخلصة</string>
     <string name="chat_open_skill_forge">فتح في ورشة المهارات ←</string>
 
-    <string name="chat_tap_in_turn">الدخول إلى الدور</string>
+    <string name="chat_tap_in_turn">شاهد الدور</string>
     <string name="chat_stream_dropped">انقطع البث — جارٍ الاستعادة عبر مزامنة Matrix…</string>
 
     <string name="chat_context_direct_only">الباب المباشر وحده يستطيع تفصيل النافذة.</string>

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="agent_gateway_title">Gateway</string>
+    <string name="agent_gateway_title">Tilkobling</string>
     <string name="agent_spoke_controls">Kontroller</string>
     <string name="agent_spoke_update">Oppdatering</string>
-    <string name="agent_spoke_jobs">Jobber</string>
+    <string name="agent_spoke_jobs">Tidsplan</string>
     <string name="agent_spoke_sessions">Økter</string>
     <string name="agent_spoke_skills">Ferdigheter</string>
     <string name="agent_spoke_memory">Minne</string>
@@ -302,7 +302,7 @@
     <string name="agent_bot_routines_title">%1$s · rutiner</string>
     <string name="agent_routines_empty">Ingen rutiner ennå. Be %1$s i chatten om å planlegge en — en jobb som heter «%2$s …» dukker opp her og kjører i sin egen chathistorikk.</string>
     <string name="agent_next_at">neste %1$s</string>
-    <string name="agent_open_runs">Åpne Kjøringer</string>
+    <string name="agent_open_runs">Åpne Tidsplan</string>
 
     <string name="agent_room_stop">Stopp rommet</string>
     <string name="agent_room_options">Romvalg</string>

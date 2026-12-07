@@ -2,9 +2,9 @@
     <string name="app_name">Keryx</string>
     <string name="shortcut_new_chat">Chat nou</string>
     <string name="shortcut_new_chat_long">Începe un chat nou</string>
-    <string name="shortcut_missions">Misiuni</string>
-    <string name="shortcut_missions_long">Deschide panoul de misiuni</string>
-    <string name="shortcut_runs">Rulări</string>
+    <string name="shortcut_missions">Sarcini</string>
+    <string name="shortcut_missions_long">Deschide panoul de sarcini</string>
+    <string name="shortcut_runs">Program</string>
     <string name="shortcut_runs_long">Rulări programate și rapoartele lor</string>
 
     <string name="widget_description">Agentul dintr-o privire: legătura, cea mai nouă sesiune, ce a spus ultima dată și tura în desfășurare.</string>

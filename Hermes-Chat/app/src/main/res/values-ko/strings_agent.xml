@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="agent_gateway_title">게이트웨이</string>
+    <string name="agent_gateway_title">연결</string>
     <string name="agent_spoke_controls">제어</string>
     <string name="agent_spoke_update">업데이트</string>
-    <string name="agent_spoke_jobs">작업</string>
+    <string name="agent_spoke_jobs">일정</string>
     <string name="agent_spoke_sessions">세션</string>
     <string name="agent_spoke_skills">스킬</string>
     <string name="agent_spoke_memory">메모리</string>
@@ -287,7 +287,7 @@
     <string name="agent_bot_routines_title">%1$s · 루틴</string>
     <string name="agent_routines_empty">아직 루틴이 없어요. %1$s의 채팅에서 일정을 잡아 달라고 하세요 — “%2$s …”(이)라는 이름의 작업이 여기에 나타나고 자체 채팅 기록에서 실행돼요.</string>
     <string name="agent_next_at">다음 %1$s</string>
-    <string name="agent_open_runs">실행 열기</string>
+    <string name="agent_open_runs">일정 열기</string>
 
     <string name="agent_room_stop">방 멈추기</string>
     <string name="agent_room_options">방 옵션</string>

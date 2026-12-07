@@ -10,13 +10,13 @@
     <string name="chat_lens_unread">未読</string>
     <string name="chat_lens_archived">アーカイブ済み</string>
     <string name="chat_drawer_invites">招待</string>
-    <string name="chat_place_missions">ミッション</string>
-    <string name="chat_place_runs">実行</string>
+    <string name="chat_place_missions">タスク</string>
+    <string name="chat_place_runs">スケジュール</string>
     <string name="chat_place_bots">ボット</string>
     <string name="chat_place_projects">プロジェクト</string>
-    <string name="chat_place_shipyard">造船所</string>
-    <string name="chat_place_archive">アーカイブ</string>
-    <string name="chat_place_gateway">ゲートウェイ</string>
+    <string name="chat_place_shipyard">コード</string>
+    <string name="chat_place_archive">検索</string>
+    <string name="chat_place_gateway">接続</string>
     <string name="chat_place_settings">設定</string>
     <string name="chat_return_to">%1$s に戻る</string>
     <string name="chat_bot_light_manage">%1$s を管理</string>
@@ -35,7 +35,7 @@
     <string name="chat_demo_gateway">デモゲートウェイ</string>
     <string name="chat_demo_gateway_page">ゲートウェイを接続すると、そのページがここに表示されます。</string>
     <string name="chat_connect">接続</string>
-    <string name="chat_open_gateway">ゲートウェイを開く</string>
+    <string name="chat_open_gateway">接続を開く</string>
     <string name="chat_settings">設定</string>
     <string name="chat_shelf_fold">%1$s を折りたたむ</string>
     <string name="chat_shelf_open">%1$s を開く</string>
@@ -168,7 +168,7 @@
     <string name="chat_action_saved">保存済み</string>
     <string name="chat_action_save">保存</string>
     <string name="chat_action_unsave">保存済みから削除</string>
-    <string name="chat_action_keep_archive">アーカイブに保存</string>
+    <string name="chat_action_keep_archive">保存済みに残す</string>
     <string name="chat_action_stop">停止</string>
     <string name="chat_action_read_aloud">読み上げ</string>
     <string name="chat_action_select">選択</string>
@@ -184,7 +184,7 @@
     <string name="chat_reply_attachment">添付ファイル</string>
     <string name="chat_reply_message">メッセージ</string>
 
-    <string name="chat_archive_title">アーカイブ</string>
+    <string name="chat_archive_title">検索</string>
     <string name="chat_archive_waking">インデックスを起動中…</string>
     <plurals name="chat_archive_reaching">
         <item quantity="other">%1$s 件を記録 · さかのぼっています…</item>
@@ -207,7 +207,7 @@
     <string name="chat_archive_empty_body">セッションを巡回するとインデックスが埋まっていきます。そうすれば、アプリが見たすべてのメッセージを検索ひとつで探せます。</string>
     <string name="chat_archive_search_idle">アプリが見たすべてのメッセージを、検索ひとつで。</string>
     <string name="chat_archive_no_hits">「%1$s」はまだ見つかりません</string>
-    <string name="chat_archive_opening">アーカイブを開いています…</string>
+    <string name="chat_archive_opening">検索を開いています…</string>
     <string name="chat_archive_saved_empty_title">まだ保存したものはありません</string>
     <string name="chat_archive_saved_empty_body">メッセージを長押しして、しおりをタップするとここに保存されます。</string>
     <string name="chat_archive_looking">インデックスを検索中…</string>
@@ -286,7 +286,7 @@
     </plurals>
     <string name="chat_steps_fold">ステップを折りたたむ</string>
     <string name="chat_steps_show">ステップを表示</string>
-    <string name="chat_tap_in_run">この実行を全画面で見る</string>
+    <string name="chat_tap_in_run">この実行を見る</string>
     <string name="chat_state_open">展開</string>
     <string name="chat_state_folded">折りたたみ</string>
 
@@ -479,7 +479,7 @@
     <string name="chat_skill_distilled">スキルを抽出しました</string>
     <string name="chat_open_skill_forge">スキル工房で開く →</string>
 
-    <string name="chat_tap_in_turn">このターンを全画面で見る</string>
+    <string name="chat_tap_in_turn">このターンを見る</string>
     <string name="chat_stream_dropped">ストリームが切断されました — Matrix 同期で復旧中…</string>
 
     <string name="chat_context_direct_only">コンテキストの内訳は、ゲートウェイ直接接続でのみ表示できます。</string>
@@ -515,7 +515,7 @@
 
     <string name="chat_done">完了</string>
 
-    <string name="chat_art_mission_board">伝令の杖が立てかけられた空のミッションボード</string>
+    <string name="chat_art_mission_board">伝令の杖が立てかけられた空のタスクボード</string>
     <string name="chat_art_winged_clock">矢印が周りを回る、翼のある時計</string>
     <string name="chat_art_robot">伝令の翼のある球を頭に載せたロボット、両側には空いた場所</string>
     <string name="chat_art_folder">枝分かれの図が描かれたページが入ったフォルダ</string>

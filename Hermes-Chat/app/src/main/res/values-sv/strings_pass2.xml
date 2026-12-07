@@ -24,7 +24,7 @@
     <string name="p2_story_stopped">%1$s stötte på ett problem och stannade</string>
     <string name="p2_story_working">%1$s arbetar med det här</string>
     <string name="p2_story_last_sign">senaste livstecken %1$s</string>
-    <string name="p2_story_waiting_dependency">Väntar på att ett annat uppdrag blir klart först</string>
+    <string name="p2_story_waiting_dependency">Väntar på att en annan uppgift blir klar först</string>
     <string name="p2_story_paused_moment">Pausat en stund. Fortsätter av sig självt</string>
     <string name="p2_story_paused">Pausat</string>
     <string name="p2_story_ready">Redo. %1$s tar det härnäst</string>
@@ -52,7 +52,7 @@
     <string name="p2_story_ev_timed_out">Tiden tog slut</string>
     <string name="p2_story_ev_gave_up">Gav upp efter flera försök</string>
     <string name="p2_story_ev_reclaimed">Stoppat och lagt tillbaka i kön</string>
-    <string name="p2_story_ev_dependency">Väntar på ett annat uppdrag</string>
+    <string name="p2_story_ev_dependency">Väntar på en annan uppgift</string>
     <string name="p2_story_ev_assigned">Överlämnat</string>
     <string name="p2_story_ev_commented">Anteckning tillagd</string>
     <string name="p2_story_ev_edited">Redigerat</string>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav32_chats">Chats</string>
+    <string name="nav32_open_agent">Agentpagina openen</string>
+    <string name="nav32_new_chat">Nieuwe chat</string>
+    <string name="nav32_search_hint">Zoeken in chats en berichten</string>
+    <string name="nav32_filter_everything">Alles</string>
+    <string name="nav32_filter_saved">Bewaard</string>
+    <string name="nav32_filter_media">Media</string>
+    <string name="nav32_this_chat">Deze chat</string>
+    <string name="nav32_section_messages">Berichten</string>
+    <string name="nav32_section_files">Bestanden</string>
+    <string name="nav32_projects_all">Alle</string>
+    <string name="nav32_code">Code</string>
+    <string name="nav32_code_sub">Wijzigingen in %1$s nakijken en uitbrengen</string>
+    <string name="nav32_door_bots">Bots</string>
+    <string name="nav32_door_tasks">Taken</string>
+    <string name="nav32_door_schedule">Planning</string>
+    <string name="nav32_door_settings">Instellingen</string>
+    <string name="nav32_watch_it_work">Kijk hoe hij werkt</string>
+    <string name="nav32_files_in_chat">Bestanden in deze chat</string>
+    <string name="nav32_delete_chat">Chat verwijderen</string>
+    <string name="nav32_archive_row">Mediaraster en kalender</string>
+    <string name="nav32_archive_row_sub">Elke foto en elk bestand, of elke dag</string>
+</resources>

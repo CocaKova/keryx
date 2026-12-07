@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav32_chats">Чати</string>
+    <string name="nav32_open_agent">Відкрити сторінку агента</string>
+    <string name="nav32_new_chat">Новий чат</string>
+    <string name="nav32_search_hint">Пошук у чатах і повідомленнях</string>
+    <string name="nav32_filter_everything">Усе</string>
+    <string name="nav32_filter_saved">Збережене</string>
+    <string name="nav32_filter_media">Медіа</string>
+    <string name="nav32_this_chat">Цей чат</string>
+    <string name="nav32_section_messages">Повідомлення</string>
+    <string name="nav32_section_files">Файли</string>
+    <string name="nav32_projects_all">Усі</string>
+    <string name="nav32_code">Код</string>
+    <string name="nav32_code_sub">Переглянути й випустити зміни в %1$s</string>
+    <string name="nav32_door_bots">Боти</string>
+    <string name="nav32_door_tasks">Завдання</string>
+    <string name="nav32_door_schedule">Розклад</string>
+    <string name="nav32_door_settings">Налаштування</string>
+    <string name="nav32_watch_it_work">Дивитися, як працює</string>
+    <string name="nav32_files_in_chat">Файли в цьому чаті</string>
+    <string name="nav32_delete_chat">Видалити чат</string>
+    <string name="nav32_archive_row">Сітка медіа й календар</string>
+    <string name="nav32_archive_row_sub">Кожне фото й файл або будь-який день</string>
+</resources>

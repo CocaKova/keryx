@@ -29,7 +29,7 @@
     <string name="app_link_ok">Hermes Link תקין — %1$s</string>
     <string name="app_link_failed">Hermes Link נכשל: %1$s</string>
     <string name="app_connection_error">שגיאת חיבור</string>
-    <string name="app_link_up_api_down">Hermes Link פועל, אבל שרת ה־API של Hermes שמאחוריו לא רץ, ולכן משימות והרצות לא ייטענו. יש להגדיר API_SERVER_ENABLED=true ו־API_SERVER_KEY בקובץ ~/.hermes/.env, ואז להפעיל מחדש את השער.</string>
+    <string name="app_link_up_api_down">Hermes Link פועל, אבל שרת ה־API של Hermes שמאחוריו לא רץ, ולכן משימות ותזמון לא ייטענו. יש להגדיר API_SERVER_ENABLED=true ו־API_SERVER_KEY בקובץ ~/.hermes/.env, ואז להפעיל מחדש את השער.</string>
 
     <string name="app_pinned">הוצמד</string>
     <string name="app_pinned_named">„%1$s” הוצמד</string>
@@ -131,7 +131,7 @@
     <string name="app_export_unreadable">הייצוא חזר בפורמט לא קריא.</string>
 
     <string name="app_unsaved">הוסר מהשמורים</string>
-    <string name="app_saved">נשמר — אפשר למצוא אותו בארכיון</string>
+    <string name="app_saved">נשמר — אפשר למצוא אותו בחיפוש</string>
     <string name="app_pet_adopt_failed">לא ניתן לאמץ את %1$s</string>
 
     <string name="app_channel_messages">הודעות</string>
@@ -228,16 +228,16 @@
     <string name="app_tour_lenses_text">צמצום הרשימה לסשנים שמחכים לך, שרצים עכשיו או שלא נקראו.</string>
     <string name="app_tour_missions_title">משימות</string>
     <string name="app_tour_missions_text">אפשר למסור לסוכן עבודות ארוכות יותר ככרטיסים על לוח. הוא עובד עליהן ושואל כשהוא צריך אותך.</string>
-    <string name="app_tour_runs_title">הרצות</string>
+    <string name="app_tour_runs_title">תזמון</string>
     <string name="app_tour_runs_text">עבודות מתוזמנות, ומה שכל הרצה העלתה.</string>
     <string name="app_tour_bots_title">בוטים</string>
     <string name="app_tour_bots_text">הפרופילים האחרים של הסוכן שלך. לכל אחד זיכרון, מיומנויות ושיחות משלו.</string>
-    <string name="app_tour_archive_title">ארכיון</string>
+    <string name="app_tour_archive_title">חיפוש</string>
     <string name="app_tour_archive_text">כל מה שנאמר אי פעם, עם חיפוש בטלפון, גם כשהשער למטה.</string>
     <string name="app_tour_gateway_title">השער שלך</string>
     <string name="app_tour_gateway_text_demo">עם Hermes משלך, כאן יוצגו החיבור, המודל והגרסה. כל מה שראית עכשיו עובד אותו דבר בשער אמיתי: מחברים את שלך והוא פעיל.</string>
-    <string name="app_tour_gateway_text">החיבור, המודל וגרסת Hermes. הקשה כאן פותחת את השער; גלגל השיניים פותח את ההגדרות, ושם נמצא גם הסיור הזה.</string>
-    <string name="app_tour_gateway_text_direct">החיבור, המודל וגרסת Hermes. הקשה כאן פותחת את השער; גלגל השיניים פותח את ההגדרות, ושם נמצא גם הסיור הזה. יש לך יותר מ־Hermes אחד? אפשר להוסיף אותו ולעבור ביניהם מכאן.</string>
+    <string name="app_tour_gateway_text">הסוכן שלך והחיבור שלו. הקש כאן לעמוד שלו; ההגדרות נמצאות בסרגל למטה, ושם גם הסיור הזה.</string>
+    <string name="app_tour_gateway_text_direct">החיבור, המודל וגרסת Hermes. הקשה כאן פותחת את החיבור; גלגל השיניים פותח את ההגדרות, ושם נמצא גם הסיור הזה. יש לך יותר מ־Hermes אחד? אפשר להוסיף אותו ולעבור ביניהם מכאן.</string>
     <string name="app_tour_cta_connect">חיבור השער שלך</string>
     <string name="app_tour_cta_add_gateway">הוספת שער</string>
 
@@ -264,13 +264,13 @@
 
     <string name="app_hint_missions_title">משימות</string>
     <string name="app_hint_missions_text">עבודות ארוכות יותר נמצאות כאן ככרטיסים. הסוכנים שלך לוקחים אותן ועובדים עליהן, וכרטיס שצריך אותך עולה לראש. הקשה על + מוסרת משימה.</string>
-    <string name="app_hint_runs_title">הרצות</string>
+    <string name="app_hint_runs_title">תזמון</string>
     <string name="app_hint_runs_text">עבודות לפי לוח זמנים, כמו תדריך בוקר או בדיקה לילית. התוצאה של כל הרצה מגיעה לכאן. אפשר לבקש מהסוכן והוא יגדיר אחת בשבילך.</string>
     <string name="app_hint_bots_title">בוטים</string>
     <string name="app_hint_bots_text">כל בוט הוא פרופיל של Hermes שלך, עם זיכרון, מיומנויות ושיחות משלו. אפשר לפתוח אחד כדי לדבר איתו, או לשים כמה בשיחה קבוצתית.</string>
     <string name="app_hint_gateway_title">השער שלך</string>
-    <string name="app_hint_gateway_text">מה מצבו של Hermes שאליו התחברת, ומה מאחוריו: המודל וההגדרות, העבודות, המיומנויות, הזיכרון והכלים.</string>
-    <string name="app_hint_tapin_title">Tap-In</string>
+    <string name="app_hint_gateway_text">מה מצבו של Hermes שאליו התחברת, ומה מאחוריו: המודל וההגדרות, התזמון, המיומנויות, הזיכרון והכלים.</string>
+    <string name="app_hint_tapin_title">לצפות בעבודה</string>
     <string name="app_hint_tapin_text">הסוכן שלך בעבודה, במסך מלא: על מה הוא חושב, אילו כלים הוא מריץ ואילו עוזרים הוא שולח. אפשר גם להכווין אותו מכאן.</string>
     <string name="app_hint_artifact_title">דף שהסוכן שלך יצר</string>
     <string name="app_hint_artifact_text">דוחות, הדמיות ודפים שהסוכן כותב נפתחים כאן, בטלפון. אפשר לשמור או לשתף בעזרת הכפתורים למעלה.</string>

@@ -10,13 +10,13 @@
     <string name="chat_lens_unread">Olvasatlan</string>
     <string name="chat_lens_archived">Archivált</string>
     <string name="chat_drawer_invites">Meghívások</string>
-    <string name="chat_place_missions">Küldetések</string>
-    <string name="chat_place_runs">Futások</string>
+    <string name="chat_place_missions">Feladatok</string>
+    <string name="chat_place_runs">Ütemezés</string>
     <string name="chat_place_bots">Botok</string>
     <string name="chat_place_projects">Projektek</string>
-    <string name="chat_place_shipyard">Hajógyár</string>
-    <string name="chat_place_archive">Archívum</string>
-    <string name="chat_place_gateway">Átjáró</string>
+    <string name="chat_place_shipyard">Kód</string>
+    <string name="chat_place_archive">Keresés</string>
+    <string name="chat_place_gateway">Kapcsolat</string>
     <string name="chat_place_settings">Beállítások</string>
     <string name="chat_return_to">Vissza ide: %1$s</string>
     <string name="chat_bot_light_manage">%1$s kezelése</string>
@@ -35,7 +35,7 @@
     <string name="chat_demo_gateway">bemutató átjáró</string>
     <string name="chat_demo_gateway_page">Az átjáród oldala itt lesz, amint csatlakoztatsz egyet.</string>
     <string name="chat_connect">Csatlakozás</string>
-    <string name="chat_open_gateway">Az Átjáró megnyitása</string>
+    <string name="chat_open_gateway">A Kapcsolat megnyitása</string>
     <string name="chat_settings">Beállítások</string>
     <string name="chat_shelf_fold">Becsukás: %1$s</string>
     <string name="chat_shelf_open">Kinyitás: %1$s</string>
@@ -172,7 +172,7 @@
     <string name="chat_action_saved">Mentve</string>
     <string name="chat_action_save">Mentés</string>
     <string name="chat_action_unsave">Eltávolítás a mentettek közül</string>
-    <string name="chat_action_keep_archive">Megtartás az Archívumban</string>
+    <string name="chat_action_keep_archive">Megtartás a mentettek között</string>
     <string name="chat_action_stop">Leállítás</string>
     <string name="chat_action_read_aloud">Felolvasás</string>
     <string name="chat_action_select">Kijelölés</string>
@@ -188,7 +188,7 @@
     <string name="chat_reply_attachment">melléklet</string>
     <string name="chat_reply_message">üzenet</string>
 
-    <string name="chat_archive_title">Archívum</string>
+    <string name="chat_archive_title">Keresés</string>
     <string name="chat_archive_waking">az index ébresztése…</string>
     <plurals name="chat_archive_reaching">
         <item quantity="one">%1$s megjegyezve · régebbiek betöltése…</item>
@@ -214,7 +214,7 @@
     <string name="chat_archive_empty_body">Az index a munkamenetek átfésülésével telik meg. Ezután minden üzenet, amit az alkalmazás látott, egy keresésnyire van.</string>
     <string name="chat_archive_search_idle">Minden üzenet, amit az alkalmazás valaha látott, egy keresésnyire.</string>
     <string name="chat_archive_no_hits">Még nincs találat erre: „%1$s”</string>
-    <string name="chat_archive_opening">Az archívum megnyitása…</string>
+    <string name="chat_archive_opening">A keresés megnyitása…</string>
     <string name="chat_archive_saved_empty_title">Még nincs semmi megtartva</string>
     <string name="chat_archive_saved_empty_body">Nyomj hosszan egy üzenetet, és koppints a könyvjelzőre, hogy itt megtartsd.</string>
     <string name="chat_archive_looking">Keresés az indexeltek között…</string>
@@ -299,7 +299,7 @@
     </plurals>
     <string name="chat_steps_fold">Lépések becsukása</string>
     <string name="chat_steps_show">Lépések megjelenítése</string>
-    <string name="chat_tap_in_run">A futás megnyitása teljes képernyőn</string>
+    <string name="chat_tap_in_run">A futás megnézése</string>
     <string name="chat_state_open">Nyitva</string>
     <string name="chat_state_folded">Becsukva</string>
 
@@ -497,7 +497,7 @@
     <string name="chat_skill_distilled">Képesség lepárolva</string>
     <string name="chat_open_skill_forge">Megnyitás a Képességkovácsban →</string>
 
-    <string name="chat_tap_in_turn">A kör megnyitása teljes képernyőn</string>
+    <string name="chat_tap_in_turn">A kör megnézése</string>
     <string name="chat_stream_dropped">A stream megszakadt – helyreállítás Matrix-szinkronnal…</string>
 
     <string name="chat_context_direct_only">Csak közvetlen kapcsolattal bontható tételekre az ablak.</string>
@@ -534,7 +534,7 @@
 
     <string name="chat_done">Kész</string>
 
-    <string name="chat_art_mission_board">Üres küldetéstábla, nekitámasztva a hírnök botja</string>
+    <string name="chat_art_mission_board">Üres feladattábla, nekitámasztva a hírnök botja</string>
     <string name="chat_art_winged_clock">Szárnyas óra, körülötte íves nyíl</string>
     <string name="chat_art_robot">Robotfej a hírnök szárnyas gömbjével a tetején, két oldalán üres hely</string>
     <string name="chat_art_folder">Mappa egy lappal, rajta egy rajzolt ág</string>

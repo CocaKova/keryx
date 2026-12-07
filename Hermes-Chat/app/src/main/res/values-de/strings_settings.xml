@@ -3,11 +3,11 @@
     <string name="settings_row_account_identity">Konto</string>
     <string name="settings_row_account_transport">Transport</string>
     <string name="settings_row_agent_telemetry">Telemetrie zeigen</string>
-    <string name="settings_row_agent_alerts">Missionsalarme</string>
+    <string name="settings_row_agent_alerts">Aufgabenalarme</string>
     <string name="settings_row_agent_resume">Beim Start letzten Chat öffnen</string>
     <string name="settings_row_agent_starters">Vorschläge in leeren Chats</string>
     <string name="settings_row_agent_sticky_model">Neue Sitzungen nutzen das zuletzt gewählte Modell</string>
-    <string name="settings_row_companion_pick">Begleiter</string>
+    <string name="settings_row_companion_pick">Maskottchen</string>
     <string name="settings_row_connection_gateway">Gateways</string>
     <string name="settings_row_connection_fleet_resume">Beim Start zum zuletzt genutzten Gateway</string>
     <string name="settings_row_connection_insecure">Selbstsignierte Zertifikate erlauben</string>
@@ -28,7 +28,7 @@
     <string name="settings_row_appearance_transition">Raumwechsel</string>
     <string name="settings_row_privacy_lock">Biometrische App-Sperre</string>
     <string name="settings_row_privacy_e2ee">Ende-zu-Ende-Verschlüsselung</string>
-    <string name="settings_row_privacy_senses">Sinne</string>
+    <string name="settings_row_privacy_senses">Telefonkontext</string>
     <string name="settings_row_sessions_archived">Archivierte Sitzungen</string>
     <string name="settings_row_sessions_prune">Sitzungen bereinigen</string>
     <string name="settings_row_about_tour">Rundgang starten</string>
@@ -36,10 +36,10 @@
     <string name="settings_row_about_version">Version</string>
     <string name="settings_section_account">Konto</string>
     <string name="settings_section_agent">Agent</string>
-    <string name="settings_section_companion">Begleiter</string>
-    <string name="settings_section_gateway">Gateway</string>
+    <string name="settings_section_companion">Maskottchen</string>
+    <string name="settings_section_gateway">Verbindung</string>
     <string name="settings_section_connection">Verbindung</string>
-    <string name="settings_section_hermes_link">Hermes Link</string>
+    <string name="settings_section_hermes_link">Verbindung</string>
     <string name="settings_section_voice">Sprache</string>
     <string name="settings_section_appearance">Darstellung</string>
     <string name="settings_section_privacy">Datenschutz &amp; Sicherheit</string>
@@ -68,7 +68,7 @@
     <string name="settings_hub_connection_blank">Homeserver &amp; Agent</string>
     <string name="settings_link_streaming">Live-Token-Streaming</string>
     <string name="settings_hub_agent_blank">Gehirn, Telemetrie &amp; Alarme</string>
-    <string name="settings_hub_companion_blank">Das Maskottchen im Seitenmenü</string>
+    <string name="settings_hub_companion_blank">Das Gesicht in deinem Seitenmenü</string>
     <string name="settings_hub_voice_dictation">Diktat</string>
     <string name="settings_hub_voice_autospeak">Automatisch vorlesen</string>
     <string name="settings_hub_voice_default">Gesprochene Antworten per Tippen</string>
@@ -106,22 +106,22 @@
     <string name="settings_brain_reasoning">Denken</string>
     <string name="settings_brain_state">Zustand</string>
     <string name="settings_brain_probing">Prüfe das Gateway…</string>
-    <string name="settings_brain_console">Live-Konsole – Steuerung, Aufgaben, Sitzungen, Skills und Tools findest du im Gateway.</string>
+    <string name="settings_brain_console">Live-Konsole – Steuerung, Zeitplan, Sitzungen, Skills und Tools findest du unter Verbindung.</string>
     <string name="settings_card_presence">Präsenz</string>
     <string name="settings_telemetry_sub">Automatische Check-ins und die Laufzeit-Fußzeile als dezente Blöcke. Der Selbstverbesserungs-Review wird immer angezeigt</string>
-    <string name="settings_alerts_sub">Benachrichtigen, wenn eine Mission auf einem deiner Gateways fertig wird, hängt oder aufgibt – im Hintergrund alle 15 Minuten geprüft</string>
+    <string name="settings_alerts_sub">Benachrichtigen, wenn eine Aufgabe auf einem deiner Gateways fertig wird, hängt oder aufgibt – im Hintergrund alle 15 Minuten geprüft</string>
     <string name="settings_resume_sub">Aus: Jeder Kaltstart beginnt im Seitenmenü</string>
     <string name="settings_starters_sub">Ein neuer Chat bietet Erinnerungen und Fragen an statt einer leeren Seite</string>
     <string name="settings_starters_ai">Aus deinen Chats geschrieben</string>
     <string name="settings_starters_ai_sub">Das Titelmodell des Gateways entwirft sie aus deinen letzten Themen und Profilnotizen – ein kleiner Modellaufruf pro Agent alle paar Stunden, kostenpflichtig, wenn das Modell ein bezahltes Cloud-Modell ist. Aus: ein allgemeiner Satz, keine Modellaufrufe</string>
     <string name="settings_starters_reminders">Erinnerungen</string>
-    <string name="settings_starters_reminders_sub">Missionen, die auf dich warten, ungelesene Antworten und eine bald fällige Routine</string>
+    <string name="settings_starters_reminders_sub">Aufgaben, die auf dich warten, ungelesene Antworten und eine bald fällige Routine</string>
     <string name="settings_sticky_sub">Aus: Jede neue Sitzung startet mit dem Standard des Gateways</string>
 
     <string name="settings_companion_lives">Wohnt im Kopf des Seitenmenüs – läuft, während der Agent arbeitet</string>
-    <string name="settings_companion_none">Noch kein Begleiter adoptiert – wähl einen aus dem Petdex des Gateways.</string>
-    <string name="settings_companion_change">Anderen Begleiter wählen</string>
-    <string name="settings_companion_choose">Begleiter wählen</string>
+    <string name="settings_companion_none">Noch kein Maskottchen adoptiert – wähl eins aus dem Petdex des Gateways.</string>
+    <string name="settings_companion_change">Anderes Maskottchen wählen</string>
+    <string name="settings_companion_choose">Maskottchen wählen</string>
 
     <string name="settings_fleet_resume_on">Ein Kaltstart öffnet dort, wo du aufgehört hast</string>
     <string name="settings_fleet_resume_off">Ein Kaltstart öffnet das primäre Gateway – der Standard der Desktop-App</string>
@@ -143,7 +143,7 @@
     <string name="settings_login_ok">Erfolgreich!</string>
     <string name="settings_reauth_failed">Fehlgeschlagen.</string>
     <string name="settings_login">Anmelden</string>
-    <string name="settings_link_direct_sub">Der API-Server hinter Missionen, Läufen, Werft und dem Gateway-Bereich – der Chat selbst streamt über die direkte Verbindung</string>
+    <string name="settings_link_direct_sub">Der API-Server hinter Aufgaben, Zeitplan, Code und dem Bereich Verbindung – der Chat selbst streamt über die direkte Verbindung</string>
     <string name="settings_link_matrix_sub">Antworten über den Nebenkanal des Gateways (SSE) streamen; fällt auf Matrix-Sync zurück, wenn er nicht erreichbar ist</string>
     <string name="settings_gateway_api_key">Gateway-API-Schlüssel</string>
     <string name="settings_test_link">Link testen</string>
@@ -343,7 +343,7 @@
     <string name="settings_login_matrix_title">Mit deinem Homeserver verbinden</string>
     <string name="settings_login_pitch_watch">Gib deinem Agenten eine Aufgabe und sieh jeden seiner Schritte.</string>
     <string name="settings_login_pitch_notify">Erfahre sofort, wenn er fertig ist, direkt auf dem Sperrbildschirm.</string>
-    <string name="settings_login_pitch_missions">Gib lange Aufgaben als Missionen ab und komm zu den Ergebnissen zurück.</string>
+    <string name="settings_login_pitch_missions">Gib lange Arbeiten als Aufgaben ab und komm zu den Ergebnissen zurück.</string>
     <string name="settings_login_look_around">Erst umschauen</string>
     <string name="settings_login_demo_blurb">Eine Demo mit kurzem Rundgang. Nichts verlässt dein Handy.</string>
     <string name="settings_login_name">Name</string>
@@ -418,7 +418,7 @@
     <string name="settings_senses_send_next">Mit meiner nächsten Nachricht senden</string>
     <string name="settings_senses_note">Reist in deinen eigenen Nachrichten mit, Ende-zu-Ende-verschlüsselt. Nichts verlässt das Handy, bevor du sendest.</string>
 
-    <string name="settings_tapin_title">Tap-In</string>
+    <string name="settings_tapin_title">Bei der Arbeit zusehen</string>
     <string name="settings_tapin_just_started">gerade gestartet</string>
     <string name="settings_tapin_nothing_yet">noch nichts zu zeigen</string>
     <string name="settings_tapin_rail">Spur</string>

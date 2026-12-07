@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="agent_gateway_title">Passerelle</string>
+    <string name="agent_gateway_title">Connexion</string>
     <string name="agent_spoke_controls">Commandes</string>
     <string name="agent_spoke_update">Mise à jour</string>
-    <string name="agent_spoke_jobs">Tâches</string>
+    <string name="agent_spoke_jobs">Planification</string>
     <string name="agent_spoke_sessions">Sessions</string>
     <string name="agent_spoke_skills">Compétences</string>
     <string name="agent_spoke_memory">Mémoire</string>
@@ -309,7 +309,7 @@
     <string name="agent_bot_routines_title">%1$s · routines</string>
     <string name="agent_routines_empty">Aucune routine pour l\'instant. Demandez à %1$s dans sa discussion d\'en planifier une — une tâche nommée « %2$s … » apparaîtra ici et s\'exécutera dans son propre historique.</string>
     <string name="agent_next_at">prochaine %1$s</string>
-    <string name="agent_open_runs">Ouvrir Exécutions</string>
+    <string name="agent_open_runs">Ouvrir Planification</string>
     <string name="agent_room_stop">Arrêter le salon</string>
     <string name="agent_room_options">Options du salon</string>
     <string name="agent_room_disband">Dissoudre</string>

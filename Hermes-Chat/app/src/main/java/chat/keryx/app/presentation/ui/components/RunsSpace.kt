@@ -198,7 +198,7 @@ fun RunsSpace(
         // 3.0: a run's transcript stands in the place's own header, so the arrow (back to the
         // runs) and the X (out of Runs) sit where they sit everywhere else.
         KeryxSpace(
-            title = stringResource(R.string.work_runs),
+            title = stringResource(R.string.chat_place_runs),
             onClose = onClose,
             onBack = { openSession = null },
             standalone = false,
@@ -226,7 +226,7 @@ fun RunsSpace(
     val markAllLabel = if (unread != null && unread.any) stringResource(R.string.work_runs_mark_n_read, unread.total) else null
 
     KeryxSpace(
-        title = stringResource(R.string.work_runs),
+        title = stringResource(R.string.chat_place_runs),
         hint = chat.keryx.app.presentation.tour.KeryxHints.RUNS,
         onClose = onClose,
         standalone = false,

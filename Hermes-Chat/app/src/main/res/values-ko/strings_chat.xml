@@ -10,13 +10,13 @@
     <string name="chat_lens_unread">읽지 않음</string>
     <string name="chat_lens_archived">보관됨</string>
     <string name="chat_drawer_invites">초대</string>
-    <string name="chat_place_missions">미션</string>
-    <string name="chat_place_runs">실행</string>
+    <string name="chat_place_missions">작업</string>
+    <string name="chat_place_runs">일정</string>
     <string name="chat_place_bots">봇</string>
     <string name="chat_place_projects">프로젝트</string>
-    <string name="chat_place_shipyard">조선소</string>
-    <string name="chat_place_archive">보관함</string>
-    <string name="chat_place_gateway">게이트웨이</string>
+    <string name="chat_place_shipyard">코드</string>
+    <string name="chat_place_archive">검색</string>
+    <string name="chat_place_gateway">연결</string>
     <string name="chat_place_settings">설정</string>
     <string name="chat_return_to">%1$s(으)로 돌아가기</string>
     <string name="chat_bot_light_manage">%1$s 관리</string>
@@ -35,7 +35,7 @@
     <string name="chat_demo_gateway">데모 게이트웨이</string>
     <string name="chat_demo_gateway_page">게이트웨이를 연결하면 그 페이지가 여기에 표시돼요.</string>
     <string name="chat_connect">연결</string>
-    <string name="chat_open_gateway">게이트웨이 열기</string>
+    <string name="chat_open_gateway">연결 열기</string>
     <string name="chat_settings">설정</string>
     <string name="chat_shelf_fold">%1$s 접기</string>
     <string name="chat_shelf_open">%1$s 펼치기</string>
@@ -168,7 +168,7 @@
     <string name="chat_action_saved">저장됨</string>
     <string name="chat_action_save">저장</string>
     <string name="chat_action_unsave">저장됨에서 삭제</string>
-    <string name="chat_action_keep_archive">보관함에 저장</string>
+    <string name="chat_action_keep_archive">저장됨에 보관</string>
     <string name="chat_action_stop">중지</string>
     <string name="chat_action_read_aloud">소리 내어 읽기</string>
     <string name="chat_action_select">선택</string>
@@ -184,7 +184,7 @@
     <string name="chat_reply_attachment">첨부 파일</string>
     <string name="chat_reply_message">메시지</string>
 
-    <string name="chat_archive_title">보관함</string>
+    <string name="chat_archive_title">검색</string>
     <string name="chat_archive_waking">색인 깨우는 중…</string>
     <plurals name="chat_archive_reaching">
         <item quantity="other">%1$s개 기억함 · 이전 항목 불러오는 중…</item>
@@ -207,7 +207,7 @@
     <string name="chat_archive_empty_body">세션을 훑으면서 색인이 채워져요. 그러면 앱이 본 모든 메시지를 검색 한 번으로 찾을 수 있어요.</string>
     <string name="chat_archive_search_idle">앱이 본 모든 메시지를 검색 한 번으로.</string>
     <string name="chat_archive_no_hits">“%1$s”에 대한 결과가 아직 없어요</string>
-    <string name="chat_archive_opening">보관함 여는 중…</string>
+    <string name="chat_archive_opening">검색 여는 중…</string>
     <string name="chat_archive_saved_empty_title">아직 저장한 것이 없어요</string>
     <string name="chat_archive_saved_empty_body">메시지를 길게 누르고 책갈피를 탭하면 여기에 저장돼요.</string>
     <string name="chat_archive_looking">색인된 항목을 찾는 중…</string>
@@ -286,7 +286,7 @@
     </plurals>
     <string name="chat_steps_fold">단계 접기</string>
     <string name="chat_steps_show">단계 보기</string>
-    <string name="chat_tap_in_run">이 실행을 전체 화면으로 보기</string>
+    <string name="chat_tap_in_run">이 실행 지켜보기</string>
     <string name="chat_state_open">펼쳐짐</string>
     <string name="chat_state_folded">접힘</string>
 
@@ -479,7 +479,7 @@
     <string name="chat_skill_distilled">스킬 추출됨</string>
     <string name="chat_open_skill_forge">스킬 공방에서 열기 →</string>
 
-    <string name="chat_tap_in_turn">이 턴을 전체 화면으로 보기</string>
+    <string name="chat_tap_in_turn">이 턴 지켜보기</string>
     <string name="chat_stream_dropped">스트림이 끊겼어요 — Matrix 동기화로 복구 중…</string>
 
     <string name="chat_context_direct_only">컨텍스트 세부 내역은 게이트웨이 직접 연결에서만 볼 수 있어요.</string>
@@ -515,7 +515,7 @@
 
     <string name="chat_done">완료</string>
 
-    <string name="chat_art_mission_board">전령의 지팡이가 기대어 있는 빈 미션 보드</string>
+    <string name="chat_art_mission_board">전령의 지팡이가 기대어 있는 빈 작업 보드</string>
     <string name="chat_art_winged_clock">화살표가 둘러싼 날개 달린 시계</string>
     <string name="chat_art_robot">전령의 날개 달린 구슬을 머리에 얹은 로봇, 양옆은 비어 있음</string>
     <string name="chat_art_folder">가지 그림이 그려진 종이가 든 폴더</string>

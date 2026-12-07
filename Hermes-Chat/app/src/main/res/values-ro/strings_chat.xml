@@ -10,13 +10,13 @@
     <string name="chat_lens_unread">Necitite</string>
     <string name="chat_lens_archived">Arhivate</string>
     <string name="chat_drawer_invites">Invitații</string>
-    <string name="chat_place_missions">Misiuni</string>
-    <string name="chat_place_runs">Rulări</string>
+    <string name="chat_place_missions">Sarcini</string>
+    <string name="chat_place_runs">Program</string>
     <string name="chat_place_bots">Boți</string>
     <string name="chat_place_projects">Proiecte</string>
-    <string name="chat_place_shipyard">Șantier</string>
-    <string name="chat_place_archive">Arhivă</string>
-    <string name="chat_place_gateway">Gateway</string>
+    <string name="chat_place_shipyard">Cod</string>
+    <string name="chat_place_archive">Căutare</string>
+    <string name="chat_place_gateway">Conexiune</string>
     <string name="chat_place_settings">Setări</string>
     <string name="chat_return_to">Înapoi la %1$s</string>
     <string name="chat_bot_light_manage">Gestionează %1$s</string>
@@ -35,7 +35,7 @@
     <string name="chat_demo_gateway">gateway demo</string>
     <string name="chat_demo_gateway_page">Pagina gateway-ului tău apare aici după ce conectezi unul.</string>
     <string name="chat_connect">Conectează</string>
-    <string name="chat_open_gateway">Deschide Gateway-ul</string>
+    <string name="chat_open_gateway">Deschide Conexiune</string>
     <string name="chat_settings">Setări</string>
     <string name="chat_shelf_fold">Restrânge %1$s</string>
     <string name="chat_shelf_open">Deschide %1$s</string>
@@ -176,7 +176,7 @@
     <string name="chat_action_saved">Salvat</string>
     <string name="chat_action_save">Salvează</string>
     <string name="chat_action_unsave">Elimină din Salvate</string>
-    <string name="chat_action_keep_archive">Păstrează în Arhivă</string>
+    <string name="chat_action_keep_archive">Păstrează în Salvate</string>
     <string name="chat_action_stop">Oprește</string>
     <string name="chat_action_read_aloud">Citește cu voce tare</string>
     <string name="chat_action_select">Selectează</string>
@@ -192,7 +192,7 @@
     <string name="chat_reply_attachment">atașament</string>
     <string name="chat_reply_message">mesaj</string>
 
-    <string name="chat_archive_title">Arhivă</string>
+    <string name="chat_archive_title">Căutare</string>
     <string name="chat_archive_waking">se trezește indexul…</string>
     <plurals name="chat_archive_reaching">
         <item quantity="one">%1$s reținut · se caută mai în urmă…</item>
@@ -221,7 +221,7 @@
     <string name="chat_archive_empty_body">Indexul se umple pe măsură ce sesiunile sunt parcurse. Apoi orice mesaj văzut de aplicație e la o căutare distanță.</string>
     <string name="chat_archive_search_idle">Orice mesaj văzut vreodată de aplicație, la o căutare distanță.</string>
     <string name="chat_archive_no_hits">Încă nimic pentru „%1$s”</string>
-    <string name="chat_archive_opening">Se deschide arhiva…</string>
+    <string name="chat_archive_opening">Se deschide căutarea…</string>
     <string name="chat_archive_saved_empty_title">Nimic păstrat încă</string>
     <string name="chat_archive_saved_empty_body">Ține apăsat pe un mesaj și atinge semnul de carte ca să-l păstrezi aici.</string>
     <string name="chat_archive_looking">Se caută prin ce e indexat…</string>
@@ -312,7 +312,7 @@
     </plurals>
     <string name="chat_steps_fold">Restrânge pașii</string>
     <string name="chat_steps_show">Arată pașii</string>
-    <string name="chat_tap_in_run">Intră în această rulare</string>
+    <string name="chat_tap_in_run">Urmărește această rulare</string>
     <string name="chat_state_open">Deschis</string>
     <string name="chat_state_folded">Restrâns</string>
 
@@ -515,7 +515,7 @@
     <string name="chat_skill_distilled">Abilitate distilată</string>
     <string name="chat_open_skill_forge">Deschide în Skill Forge →</string>
 
-    <string name="chat_tap_in_turn">Intră în tură</string>
+    <string name="chat_tap_in_turn">Urmărește tura</string>
     <string name="chat_stream_dropped">Fluxul s-a întrerupt — se recuperează prin sincronizarea Matrix…</string>
 
     <string name="chat_context_direct_only">Doar ușa directă poate detalia fereastra.</string>
@@ -553,7 +553,7 @@
 
     <string name="chat_done">Gata</string>
 
-    <string name="chat_art_mission_board">Un panou de misiuni gol, cu toiagul crainicului sprijinit de el</string>
+    <string name="chat_art_mission_board">Un panou de sarcini gol, cu toiagul crainicului sprijinit de el</string>
     <string name="chat_art_winged_clock">Un ceas înaripat cu o săgeată curbată în jurul lui</string>
     <string name="chat_art_robot">Un cap de robot purtând globul înaripat al crainicului, cu un loc gol de fiecare parte</string>
     <string name="chat_art_folder">Un dosar cu o pagină, pe care e desenată o ramificație</string>

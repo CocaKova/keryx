@@ -11,12 +11,12 @@
     <string name="chat_lens_archived">已归档</string>
     <string name="chat_drawer_invites">邀请</string>
     <string name="chat_place_missions">任务</string>
-    <string name="chat_place_runs">运行</string>
+    <string name="chat_place_runs">定时</string>
     <string name="chat_place_bots">机器人</string>
     <string name="chat_place_projects">项目</string>
-    <string name="chat_place_shipyard">船坞</string>
-    <string name="chat_place_archive">归档</string>
-    <string name="chat_place_gateway">网关</string>
+    <string name="chat_place_shipyard">代码</string>
+    <string name="chat_place_archive">搜索</string>
+    <string name="chat_place_gateway">连接</string>
     <string name="chat_place_settings">设置</string>
     <string name="chat_return_to">返回%1$s</string>
     <string name="chat_bot_light_manage">管理%1$s</string>
@@ -35,7 +35,7 @@
     <string name="chat_demo_gateway">演示网关</string>
     <string name="chat_demo_gateway_page">连接网关后，它的页面会显示在这里。</string>
     <string name="chat_connect">连接</string>
-    <string name="chat_open_gateway">打开网关</string>
+    <string name="chat_open_gateway">打开连接</string>
     <string name="chat_settings">设置</string>
     <string name="chat_shelf_fold">收起%1$s</string>
     <string name="chat_shelf_open">展开%1$s</string>
@@ -168,7 +168,7 @@
     <string name="chat_action_saved">已收藏</string>
     <string name="chat_action_save">收藏</string>
     <string name="chat_action_unsave">从收藏中移除</string>
-    <string name="chat_action_keep_archive">保存到归档</string>
+    <string name="chat_action_keep_archive">保存到收藏</string>
     <string name="chat_action_stop">停止</string>
     <string name="chat_action_read_aloud">朗读</string>
     <string name="chat_action_select">选择</string>
@@ -184,7 +184,7 @@
     <string name="chat_reply_attachment">附件</string>
     <string name="chat_reply_message">消息</string>
 
-    <string name="chat_archive_title">归档</string>
+    <string name="chat_archive_title">搜索</string>
     <string name="chat_archive_waking">正在唤醒索引…</string>
     <plurals name="chat_archive_reaching">
         <item quantity="other">已记住 %1$s 条 · 正在往前查找…</item>
@@ -207,7 +207,7 @@
     <string name="chat_archive_empty_body">索引会在扫描会话时逐渐填充。之后，应用见过的每条消息都能一搜即得。</string>
     <string name="chat_archive_search_idle">应用见过的每条消息，一搜即得。</string>
     <string name="chat_archive_no_hits">还没有“%1$s”的结果</string>
-    <string name="chat_archive_opening">正在打开归档…</string>
+    <string name="chat_archive_opening">正在打开搜索…</string>
     <string name="chat_archive_saved_empty_title">还没有收藏任何内容</string>
     <string name="chat_archive_saved_empty_body">长按一条消息并点按书签，即可收藏到这里。</string>
     <string name="chat_archive_looking">正在查找已索引的内容…</string>
@@ -286,7 +286,7 @@
     </plurals>
     <string name="chat_steps_fold">收起步骤</string>
     <string name="chat_steps_show">显示步骤</string>
-    <string name="chat_tap_in_run">全屏查看此运行</string>
+    <string name="chat_tap_in_run">观看此次运行</string>
     <string name="chat_state_open">已展开</string>
     <string name="chat_state_folded">已收起</string>
 
@@ -479,7 +479,7 @@
     <string name="chat_skill_distilled">已提炼技能</string>
     <string name="chat_open_skill_forge">在技能工坊中打开 →</string>
 
-    <string name="chat_tap_in_turn">全屏查看本回合</string>
+    <string name="chat_tap_in_turn">观看本回合</string>
     <string name="chat_stream_dropped">数据流中断 — 正在通过 Matrix 同步恢复…</string>
 
     <string name="chat_context_direct_only">只有直连方式才能列出上下文窗口的明细。</string>

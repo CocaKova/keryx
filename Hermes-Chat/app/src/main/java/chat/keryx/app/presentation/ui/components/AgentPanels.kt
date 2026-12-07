@@ -63,6 +63,13 @@ import chat.keryx.app.transport.direct.McpServer
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.semantics.Role
+import kotlinx.coroutines.launch
 
 // The agent page (makeover): who the agent is up top, what it is doing in three numbers, then
 // every room of it in labelled cards with a count each — the Hermes Mobile bot page, in Keryx's
@@ -91,178 +98,260 @@ internal fun soulGist(content: String?): String? =
         ?.firstOrNull { it.isNotEmpty() && !it.startsWith("#") && !it.startsWith("---") }
         ?.take(90)
 
+/**
+ * The agent's header (3.2 places): its live face, its name, and one line of what it is doing,
+ * what it thinks with, and how hard. The face is the agent itself, not a picture of it: it
+ * ripples while a turn runs and blinks while it waits, and a tap makes it hop. That hop is the
+ * page's one signature moment; Reduce motion keeps the tick and stills the hop.
+ */
 @Composable
 internal fun AgentHero(viewModel: ChatViewModel, health: LinkHealth) {
-    val petInfo by viewModel.pet.petInfo.collectAsState()
     val caps by viewModel.hub.reasoningCaps.collectAsState()
     val panel by viewModel.hub.health.collectAsState()
+    val roster by viewModel.bots.roster.collectAsState()
+    val profile by viewModel.agent.profile.collectAsState()
+    val busyNames by viewModel.bots.busyNames.collectAsState()
     val name = agentDisplayName(viewModel)
     val accent = MaterialTheme.colorScheme.primary
-    val accent2 = MaterialTheme.colorScheme.tertiary
     val reduced by rememberReducedMotion()
+    val haptics = LocalKeryxHaptics.current
+    val scope = rememberCoroutineScope()
 
-    // Arrival: the tile lands with a little give — the one bounce on the page, so it reads as
-    // someone arriving rather than a screen loading.
+    // The face this install gave the agent (the Bots roster's), else one drawn from its name.
+    val bot = remember(roster, profile) {
+        roster.data?.bots?.let { chat.keryx.core.model.BotRoster.agentFor(it, profile) }
+    }
+    val turns = panel.data?.activeAgents ?: 0
+    val working = panel.data?.busy == true || turns > 0 || (bot != null && bot.name in busyNames)
+
+    // Arrival: the face lands with a little give, so the page reads as someone arriving.
     val land = remember { Animatable(if (reduced) 1f else 0.82f) }
-    LaunchedEffect(Unit) { land.animateTo(1f, androidx.compose.animation.core.spring(dampingRatio = 0.55f, stiffness = 420f)) }
+    LaunchedEffect(Unit) { land.animateTo(1f, KeryxMotion.settle) }
+    val hop = remember { Animatable(0f) }
+    val faceSize = 64.dp
 
-    Column(
-        horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 6.dp),
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier.fillMaxWidth().padding(top = KeryxSpacing.s, bottom = KeryxSpacing.l),
     ) {
-        Box(contentAlignment = Alignment.Center, modifier = Modifier.graphicsLayer {
-            scaleX = land.value; scaleY = land.value; alpha = (land.value - 0.6f) / 0.4f
-        }) {
-            Box(
-                contentAlignment = Alignment.Center,
-                modifier = Modifier
-                    .size(92.dp)
-                    .clip(RoundedCornerShape(30.dp))
-                    .background(Brush.linearGradient(listOf(accent.copy(alpha = 0.9f), accent2.copy(alpha = 0.75f))))
-                    .border(1.dp, Color.White.copy(alpha = 0.18f), RoundedCornerShape(30.dp)),
-            ) {
-                val pet = petInfo
-                if (pet != null) {
-                    PetSprite(
-                        info = pet,
-                        pose = if (panel.data?.busy == true) PetPose.RUN else PetPose.IDLE,
-                        running = true,
-                        modifier = Modifier.size(width = 60.dp, height = 65.dp),
-                    )
-                } else {
-                    Text(
-                        name.take(1).uppercase(),
-                        fontFamily = chat.keryx.app.theme.CinzelFamily,
-                        fontSize = KeryxType.hero,
-                        color = contrastColorFor(accent),
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier
+                .size(faceSize)
+                .graphicsLayer {
+                    val s = land.value
+                    scaleX = s * (1f + hop.value * 0.06f)
+                    scaleY = s * (1f - hop.value * 0.06f)
+                    alpha = ((s - 0.6f) / 0.4f).coerceIn(0f, 1f)
+                    translationY = -hop.value * faceSize.toPx() * 0.22f
+                }
+                .clickable(
+                    interactionSource = remember { MutableInteractionSource() },
+                    indication = null,
+                    onClickLabel = name,
+                ) {
+                    haptics.commit()
+                    if (!reduced) scope.launch {
+                        hop.animateTo(1f, KeryxMotion.leave)
+                        hop.animateTo(0f, KeryxMotion.settle)
+                    }
+                },
+        ) {
+            if (bot != null) {
+                BotFace(bot = bot, viewModel = viewModel, size = faceSize, working = working)
+            } else {
+                // No roster (Matrix, the demo, an older gateway): the same live face, drawn
+                // from the name, wearing the gilded ring the roster's faces wear.
+                Box(
+                    contentAlignment = Alignment.Center,
+                    modifier = Modifier.size(faceSize).border(1.dp, accent.copy(alpha = 0.40f), CircleShape),
+                ) {
+                    DotMascot(
+                        face = remember(name) { chat.keryx.core.model.DotFaces.forName(name) },
+                        accent = accent,
+                        size = faceSize,
+                        mood = if (working) MascotMood.WORKING else MascotMood.IDLE,
+                        label = name,
                     )
                 }
             }
-            // The status dot rides the tile's corner, like a presence light.
+            // The link's presence light rides the face's corner.
             Box(
+                contentAlignment = Alignment.Center,
                 modifier = Modifier
                     .align(Alignment.BottomEnd)
-                    .padding(2.dp)
-                    .size(18.dp)
+                    .size(16.dp)
                     .clip(CircleShape)
                     .background(MaterialTheme.colorScheme.background),
-                contentAlignment = Alignment.Center,
             ) {
                 KeryxBreathingDot(
                     color = linkHealthColor(health),
                     alive = health == LinkHealth.LIVE || health == LinkHealth.OK,
-                    size = 11.dp,
+                    size = 10.dp,
                 )
             }
         }
-        Spacer(Modifier.height(12.dp))
-        Text(
-            name,
-            fontFamily = chat.keryx.app.theme.CinzelFamily,
-            fontSize = KeryxType.display,
-            fontWeight = FontWeight.SemiBold,
-            letterSpacing = 1.5.sp,
-            color = MaterialTheme.colorScheme.onSurface,
-            textAlign = TextAlign.Center,
-        )
-        val line = listOfNotNull(
-            caps?.model?.takeIf { it.isNotBlank() },
-            panel.data?.version?.takeIf { it.isNotBlank() }?.let { "hermes $it" },
-        ).joinToString(" · ").ifBlank { linkHealthLabel(health) }
-        Text(
-            line,
-            fontSize = KeryxType.caption,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            maxLines = 1, overflow = TextOverflow.Ellipsis,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.padding(horizontal = 24.dp, vertical = 2.dp),
+        Spacer(Modifier.width(KeryxSpacing.l))
+        Column(Modifier.weight(1f)) {
+            Text(
+                name,
+                fontFamily = chat.keryx.app.theme.CinzelFamily,
+                fontSize = KeryxType.display,
+                fontWeight = FontWeight.SemiBold,
+                letterSpacing = 1.5.sp,
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 1, overflow = TextOverflow.Ellipsis,
+            )
+            // One line: idle or working · the model · the effort.
+            val state = when {
+                turns > 1 -> "$turns " + pluralStringResource(R.plurals.agent_stat_turns_running, turns)
+                working -> stringResource(R.string.place32_working)
+                health == LinkHealth.LIVE || health == LinkHealth.OK -> stringResource(R.string.place32_idle)
+                else -> linkHealthLabel(health)
+            }
+            val effort = caps?.let { chat.keryx.core.model.ReasoningEffort.label(it.current, it.labels) }?.takeIf { it.isNotBlank() }
+            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = KeryxSpacing.xs)) {
+                KeryxBreathingDot(
+                    color = if (working) accent else linkHealthColor(health),
+                    alive = working,
+                    size = 8.dp,
+                )
+                Spacer(Modifier.width(KeryxSpacing.s))
+                Text(
+                    listOfNotNull(state, caps?.model?.takeIf { it.isNotBlank() }, effort).joinToString(" · "),
+                    fontSize = KeryxType.caption,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1, overflow = TextOverflow.Ellipsis,
+                )
+            }
+        }
+    }
+}
+
+/**
+ * The three things people come to the agent's page to do (3.2 places): start a chat with it,
+ * call it, change what it thinks with. Raised tiles that sink under the finger, in one row.
+ */
+@Composable
+internal fun AgentQuickTiles(viewModel: ChatViewModel, onDismiss: () -> Unit) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val haptics = LocalKeryxHaptics.current
+    val currentRoom by viewModel.currentRoom.collectAsState()
+    var newChat by remember { mutableStateOf(false) }
+    var modelSheet by remember { mutableStateOf(false) }
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(KeryxSpacing.s),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        AgentQuickTile(KeryxGlyphs.NewChat, stringResource(R.string.place32_new_chat), Modifier.weight(1f)) {
+            newChat = true
+        }
+        AgentQuickTile(KeryxGlyphs.Phone, stringResource(R.string.chat_call), Modifier.weight(1f)) {
+            when {
+                currentRoom == null -> viewModel.toast(viewModel.lexicon.openOneFirst)
+                !viewModel.voice.callReady() -> viewModel.toast(context.getString(R.string.chat_call_needs_voice))
+                else -> {
+                    haptics.commit()
+                    // The call is drawn over the app; leave the page so hanging up lands in the chat.
+                    viewModel.callShown.value = true
+                    onDismiss()
+                }
+            }
+        }
+        AgentQuickTile(KeryxGlyphs.Routes, stringResource(R.string.settings_brain_model), Modifier.weight(1f)) {
+            viewModel.models.refreshReasoningCaps()
+            viewModel.hub.refreshBrains()
+            viewModel.models.refresh()
+            modelSheet = true
+        }
+    }
+    if (newChat) NewChatSheet(
+        viewModel = viewModel,
+        onDismiss = { newChat = false },
+        onCreated = onDismiss,
+    )
+    if (modelSheet) {
+        val catalog by viewModel.models.catalog.collectAsState()
+        val loading by viewModel.models.loading.collectAsState()
+        val recents by viewModel.models.recents.collectAsState()
+        val brains by viewModel.hub.brains.collectAsState()
+        ModelPickerSheet(
+            catalog = catalog,
+            loading = loading,
+            recents = recents,
+            brains = brains.data,
+            onDismiss = { modelSheet = false },
+            onPick = { choice, global -> viewModel.models.select(choice, global) },
+            onBrainPick = { viewModel.hub.brainSelect(it) },
+            onRefresh = {
+                viewModel.models.refreshReasoningCaps()
+                viewModel.hub.refreshBrains()
+                viewModel.models.refresh(force = true)
+            },
         )
     }
 }
 
-/** Three numbers: how full the context is, what is running, what is scheduled. */
 @Composable
-internal fun AgentStatStrip(viewModel: ChatViewModel, open: (String) -> Unit) {
+private fun AgentQuickTile(icon: ImageVector, label: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    val source = remember { MutableInteractionSource() }
+    val shape = RoundedCornerShape(KeryxRadius.card)
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
+        modifier = modifier
+            .keryxPressScale(source)
+            .keryxRaised(shape)
+            .clickable(interactionSource = source, indication = androidx.compose.material3.ripple(), role = Role.Button, onClick = onClick)
+            .heightIn(min = 64.dp)
+            .padding(horizontal = KeryxSpacing.s, vertical = KeryxSpacing.m),
+    ) {
+        androidx.compose.material3.Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
+        Spacer(Modifier.height(KeryxSpacing.xs))
+        Text(
+            label, fontSize = KeryxType.caption, fontWeight = FontWeight.Medium,
+            color = MaterialTheme.colorScheme.onSurface,
+            maxLines = 1, overflow = TextOverflow.Ellipsis,
+        )
+    }
+}
+
+/** How full the context is, as the stat strip read it: the last reply's footer, else the ring. */
+@Composable
+internal fun agentContextPct(viewModel: ChatViewModel): Int? {
     val footer by viewModel.runtimeFooter.collectAsState()
     val ring by viewModel.contextUsage.collectAsState()
-    val panel by viewModel.hub.health.collectAsState()
-    val jobs by viewModel.hub.jobs.collectAsState()
-    // The last reply's footer when there is one, else the open chat's ring reading — measured
-    // the way the ring measures it, toward the summary point when the gateway names one.
-    val pct = footer?.contextPct ?: ring?.let { u ->
+    return footer?.contextPct ?: ring?.let { u ->
         val to = u.compactAt.takeIf { it in 1..u.max } ?: u.max
         if (to > 0L) (u.used * 100 / to).toInt().coerceIn(0, 100) else null
     }
-    val turns = panel.data?.activeAgents ?: 0
-    Row(
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
-        modifier = Modifier.fillMaxWidth().padding(top = 14.dp),
-    ) {
-        StatTile(
-            value = pct?.let { "$it%" } ?: "—",
-            label = stringResource(R.string.agent_stat_context),
-            tint = when {
-                pct == null -> null
-                pct >= 80 -> KeryxStatus.bad
-                pct >= 50 -> KeryxStatus.warn
-                else -> KeryxStatus.good
-            },
-            fill = pct?.let { it.coerceIn(0, 100) / 100f },
-            onClick = { open("health") },
-            modifier = Modifier.weight(1f),
-        )
-        StatTile(
-            value = if (turns > 0) turns.toString() else stringResource(R.string.agent_stat_idle),
-            label = if (turns > 0) pluralStringResource(R.plurals.agent_stat_turns_running, turns)
-                else stringResource(R.string.agent_stat_right_now),
-            tint = if (turns > 0) MaterialTheme.colorScheme.primary else null,
-            onClick = { open("sessions") },
-            modifier = Modifier.weight(1f),
-        )
-        StatTile(
-            value = jobs.data?.size?.toString() ?: "—",
-            label = stringResource(R.string.agent_stat_scheduled),
-            tint = null,
-            onClick = { open("jobs") },
-            modifier = Modifier.weight(1f),
-        )
-    }
 }
 
+/**
+ * The agent's own settings (3.2 places: they left Settings, which is only the app now). The cards
+ * themselves live beside the screen they came from ([AgentSettingsCards] in SettingsDialog.kt),
+ * so Settings' search still anchors them; this is their page on the agent's place, and where a
+ * search hit for one of them lands, scrolled to and lit.
+ */
 @Composable
-private fun StatTile(
-    value: String,
-    label: String,
-    tint: Color?,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    fill: Float? = null,
-) {
-    val source = remember { MutableInteractionSource() }
-    val shape = RoundedCornerShape(KeryxRadius.sheet)
-    Column(
-        modifier = modifier
-            .keryxPressScale(source)
-            .clip(shape)
-            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f))
-            .border(0.5.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.18f), shape)
-            .clickable(interactionSource = source, indication = androidx.compose.material3.ripple(), onClick = onClick)
-            .padding(horizontal = 12.dp, vertical = 12.dp),
-    ) {
-        Text(
-            value,
-            fontSize = KeryxType.display,
-            fontWeight = FontWeight.SemiBold,
-            color = tint ?: MaterialTheme.colorScheme.onSurface,
-            maxLines = 1,
-        )
-        Text(label, fontSize = KeryxType.micro, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
-        if (fill != null) {
-            Spacer(Modifier.height(8.dp))
-            val animated by androidx.compose.animation.core.animateFloatAsState(fill, KeryxMotion.settle, label = "statFill")
-            Box(Modifier.fillMaxWidth().height(4.dp).clip(CircleShape).background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f))) {
-                Box(Modifier.fillMaxWidth(animated).height(4.dp).clip(CircleShape).background(tint ?: MaterialTheme.colorScheme.primary))
-            }
+internal fun AgentSettingsTab(viewModel: ChatViewModel) {
+    val scroll = rememberScrollState()
+    var contentTop by remember { mutableStateOf(0f) }
+    val pending by AgentPageJump.target.collectAsState()
+    val focus = remember(pending, scroll) {
+        SettingsFocus(target = pending, scroll = scroll, contentTop = { contentTop }) { AgentPageJump.target.value = null }
+    }
+    CompositionLocalProvider(LocalSettingsFocus provides focus) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .keryxEdgeFade(top = KeryxSpacing.m, bottom = KeryxSpacing.xl)
+                .verticalScroll(scroll)
+                .onGloballyPositioned { contentTop = it.positionInRoot().y - scroll.value }
+                .padding(horizontal = KeryxSpacing.gutter),
+        ) {
+            AgentSettingsCards(viewModel)
+            Spacer(Modifier.height(KeryxSpacing.xxl + KeryxSpacing.s))
         }
     }
 }
@@ -278,9 +367,9 @@ internal fun AgentQuickActions(viewModel: ChatViewModel, onDismiss: () -> Unit) 
         "/handoff" to stringResource(R.string.agent_qa_handoff_title),
         "/status" to stringResource(R.string.agent_spoke_status),
     )
-    Column(Modifier.fillMaxWidth().padding(top = 16.dp)) {
-        KeryxSectionHeader(stringResource(R.string.agent_in_this_chat), modifier = Modifier.padding(start = 6.dp, bottom = 8.dp))
-        LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(Modifier.fillMaxWidth().padding(top = KeryxSpacing.group)) {
+        KeryxSectionHeader(stringResource(R.string.agent_in_this_chat), modifier = Modifier.padding(start = KeryxSpacing.l, bottom = KeryxSpacing.s))
+        LazyRow(horizontalArrangement = Arrangement.spacedBy(KeryxSpacing.s)) {
             items(actions, key = { it.first }) { (cmd, title) ->
                 val source = remember { MutableInteractionSource() }
                 Row(
@@ -294,7 +383,7 @@ internal fun AgentQuickActions(viewModel: ChatViewModel, onDismiss: () -> Unit) 
                             viewModel.sendMessage(cmd)
                             onDismiss()
                         }
-                        .padding(horizontal = 14.dp, vertical = 9.dp),
+                        .padding(horizontal = KeryxSpacing.l, vertical = KeryxSpacing.s),
                 ) {
                     Text(
                         title,
@@ -309,7 +398,7 @@ internal fun AgentQuickActions(viewModel: ChatViewModel, onDismiss: () -> Unit) 
             viewModel.lexicon.openOneFirst,
             fontSize = KeryxType.micro,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(start = 6.dp, top = 6.dp),
+            modifier = Modifier.padding(start = KeryxSpacing.l, top = KeryxSpacing.s),
         )
     }
 }

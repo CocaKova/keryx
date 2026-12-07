@@ -38,7 +38,7 @@ import chat.keryx.app.presentation.ui.components.SettingsSwitchRow
 import chat.keryx.app.presentation.ui.components.KeryxType
 
 /**
- * Settings → "Senses" (2.3 §4). Three opt-in switches, the last-sent line, and the one promise
+ * Settings → Phone context (2.3 §4; "Senses" until 3.2). Three opt-in switches, the last-sent line, and the one promise
  * that makes the feature acceptable at all: this data never travels on its own.
  *
  * Reads and writes [SensesPrefs] directly — Senses owns its own preferences file, so this card
@@ -130,7 +130,7 @@ fun SensesSettingsCard(modifier: Modifier = Modifier) {
                 Text(stringResource(R.string.settings_senses_send_next), fontSize = KeryxType.caption)
             }
         }
-        Spacer(Modifier.height(6.dp))
+        Spacer(Modifier.height(8.dp))
         Text(
             text = stringResource(R.string.settings_senses_note),
             fontSize = KeryxType.micro,

@@ -49,7 +49,7 @@
     <string name="work_artifact_err_no_answer">เกตเวย์ไม่ตอบกลับ</string>
     <string name="work_artifact_err_download">ดาวน์โหลดไม่สำเร็จ</string>
 
-    <string name="work_shipyard">อู่เรือ</string>
+    <string name="work_shipyard">โค้ด</string>
     <string name="work_dismiss_error">ปิดข้อผิดพลาดนี้</string>
     <string name="work_ship_stage">Stage</string>
     <string name="work_ship_unstage">เลิก Stage</string>
@@ -210,7 +210,7 @@
     <string name="work_runs_script_no_transcript">สคริปต์ ไม่มีบันทึกสนทนา</string>
     <string name="work_runs_since_last">ตั้งแต่การรันครั้งก่อน · %1$s</string>
     <string name="work_runs_delta_more">%1$s อีก %2$d บรรทัด</string>
-    <string name="work_runs_older">การรันที่เก่ากว่า %1$d ครั้งใน เกตเวย์ ▸ เซสชัน</string>
+    <string name="work_runs_older">การรันที่เก่ากว่า %1$d ครั้งใน การเชื่อมต่อ ▸ เซสชัน</string>
     <string name="work_runs_failed_streak">ล้มเหลว %1$d ครั้งติดต่อกัน</string>
     <string name="work_runs_last_failed">การรันล่าสุดล้มเหลว</string>
     <string name="work_runs_copy_error">คัดลอกข้อผิดพลาด</string>
@@ -257,8 +257,8 @@
     <string name="work_dismiss">ปิด</string>
     <string name="work_turn_on">เปิด</string>
 
-    <string name="work_missions">ภารกิจ</string>
-    <string name="work_mission_new">ภารกิจใหม่</string>
+    <string name="work_missions">งาน</string>
+    <string name="work_mission_new">งานใหม่</string>
     <string name="work_lane_needs_you">รอคุณ</string>
     <string name="work_lane_running">กำลังรัน</string>
     <string name="work_lane_ready">พร้อม</string>
@@ -292,22 +292,22 @@
     <string name="work_missions_n_running">กำลังรัน %1$d</string>
     <string name="work_missions_board_named">บอร์ด: %1$s</string>
     <string name="work_missions_board_default">บอร์ดของเอเจนต์</string>
-    <string name="work_missions_search">ค้นหาภารกิจ</string>
+    <string name="work_missions_search">ค้นหางาน</string>
     <string name="work_missions_nobody">ไม่มีใคร</string>
     <string name="work_missions_unreachable">เข้าถึงบอร์ดไม่ได้</string>
     <string name="work_missions_no_match">ไม่พบผลลัพธ์</string>
     <string name="work_missions_no_match_body">ไม่มีการ์ดที่มีข้อความนั้น ล้างการค้นหาเพื่อดูบอร์ดทั้งหมด</string>
     <string name="work_missions_no_match_owner_body">ไม่มีการ์ดของเจ้าของนี้ที่มีข้อความนั้น ล้างการค้นหาเพื่อดูบอร์ดทั้งหมด</string>
-    <string name="work_missions_empty">ไม่มีภารกิจบนบอร์ด</string>
-    <string name="work_missions_empty_body">มอบภารกิจให้เอเจนต์ การคัดแยกจะพักไว้ให้เขียนสเปกก่อน ไม่เช่นนั้นตัวจัดสรรงานจะหยิบไปทำ</string>
+    <string name="work_missions_empty">ไม่มีงานบนบอร์ด</string>
+    <string name="work_missions_empty_body">มอบงานให้เอเจนต์ การคัดแยกจะพักไว้ให้เขียนสเปกก่อน ไม่เช่นนั้นตัวจัดสรรงานจะหยิบไปทำ</string>
     <string name="work_missions_unselect_lane">ยกเลิกเลือกคอลัมน์</string>
     <string name="work_missions_select_all">เลือกทั้งหมด</string>
     <string name="work_missions_clear_done">ล้างที่เสร็จแล้ว</string>
     <plurals name="work_missions_clear_title">
-        <item quantity="other">ล้างภารกิจที่เสร็จแล้ว %d รายการไหม</item>
+        <item quantity="other">ล้างงานที่เสร็จแล้ว %d รายการไหม</item>
     </plurals>
     <plurals name="work_missions_archive_title">
-        <item quantity="other">เก็บภารกิจ %d รายการถาวรไหม</item>
+        <item quantity="other">เก็บงาน %d รายการถาวรไหม</item>
     </plurals>
     <string name="work_missions_clear_body">ทุกการ์ดในเสร็จจะถูกนำออกจากบอร์ด</string>
     <string name="work_missions_archive_body">จะถูกนำออกจากบอร์ด</string>
@@ -319,9 +319,9 @@
     <string name="work_missions_archiving">กำลังเก็บถาวร %1$d จาก %2$d…</string>
     <string name="work_missions_archiving_failed">กำลังเก็บถาวร %1$d จาก %2$d… · ล้มเหลว %3$d</string>
     <string name="work_missions_selected">เลือกแล้ว %1$d</string>
-    <string name="work_alerts_hint">แจ้งฉันเมื่อภารกิจเสร็จ</string>
-    <string name="work_alerts_hint_body">แจ้งเตือนเมื่อภารกิจเสร็จ ติดขัด หรือล้มเลิก</string>
-    <string name="work_missions_give_mission">มอบภารกิจให้</string>
+    <string name="work_alerts_hint">แจ้งฉันเมื่องานเสร็จ</string>
+    <string name="work_alerts_hint_body">แจ้งเตือนเมื่องานเสร็จ ติดขัด หรือล้มเลิก</string>
+    <string name="work_missions_give_mission">มอบงานให้</string>
 
     <string name="work_edit">แก้ไข</string>
     <string name="work_less">น้อยลง</string>
@@ -337,7 +337,7 @@
         <item quantity="other">ล้มเหลว %d ครั้ง</item>
     </plurals>
     <string name="work_mission_selected">เลือกแล้ว</string>
-    <string name="work_mission_load_failed">โหลดภารกิจนี้ไม่ได้: %1$s</string>
+    <string name="work_mission_load_failed">โหลดงานนี้ไม่ได้: %1$s</string>
     <string name="work_mission_run_title">%1$s · การรัน #%2$d</string>
     <string name="work_mission_note_approve">โน้ตถึง %1$s (ไม่บังคับสำหรับการอนุมัติ จำเป็นเมื่อขอให้แก้)</string>
     <string name="work_mission_note_answer">คำตอบของคุณ %1$s จะอ่านถัดไป</string>
@@ -403,17 +403,17 @@
     <string name="work_mission_notify_on">ข้อความจริงจะส่งไปที่ห้องของคุณเมื่อเสร็จ</string>
     <string name="work_mission_priority">ลำดับความสำคัญ — สูงกว่ารันก่อน</string>
     <string name="work_mission_priority_normal">ปกติ</string>
-    <string name="work_mission_edit">แก้ไขภารกิจ</string>
+    <string name="work_mission_edit">แก้ไขงาน</string>
     <string name="work_mission_owner">เจ้าของ</string>
 
     <string name="work_link_off">Hermes Link ปิดอยู่ — เปิดได้ในการตั้งค่า</string>
     <string name="work_board_unavailable">ไม่มีบอร์ด</string>
     <string name="work_gateway_no_answer">เกตเวย์ไม่ตอบกลับ</string>
-    <string name="work_alerts_armed">เปิดการแจ้งเตือนภารกิจแล้ว — โทรศัพท์จะแจ้งเมื่อภารกิจจบ (การตั้งค่า ▸ การแจ้งเตือนภารกิจ)</string>
+    <string name="work_alerts_armed">เปิดการแจ้งเตือนงานแล้ว — โทรศัพท์จะแจ้งเมื่องานจบ (การตั้งค่า ▸ การแจ้งเตือนงาน)</string>
     <string name="work_alert_need_session">เปิดเซสชันก่อน — การแจ้งเตือนจะส่งไปที่แชทที่คุณเปิดล่าสุด</string>
     <string name="work_alert_failed">แจ้งเตือนไม่สำเร็จ: %1$s</string>
-    <string name="work_mission_created">สร้างภารกิจแล้ว</string>
-    <string name="work_mission_created_triage">สร้างภารกิจแล้ว (คัดแยก)</string>
+    <string name="work_mission_created">สร้างงานแล้ว</string>
+    <string name="work_mission_created_triage">สร้างงานแล้ว (คัดแยก)</string>
     <string name="work_create_failed">สร้างไม่สำเร็จ: %1$s</string>
     <string name="work_comment_failed">แสดงความคิดเห็นไม่สำเร็จ: %1$s</string>
     <string name="work_answered_status">ตอบแล้ว — กลับไปที่ %1$s</string>
@@ -421,7 +421,7 @@
     <string name="work_answered_stays">ตอบแล้ว — การ์ดอยู่ที่เดิม (เกตเวย์ยังปลดการติดขัดไม่ได้)</string>
     <string name="work_answered">ตอบแล้ว</string>
     <string name="work_reply_failed">ตอบไม่สำเร็จ: %1$s</string>
-    <string name="work_approved">อนุมัติแล้ว — ภารกิจเสร็จ</string>
+    <string name="work_approved">อนุมัติแล้ว — งานเสร็จ</string>
     <string name="work_changes_requested_status">ขอให้แก้แล้ว — กลับไปที่ %1$s</string>
     <string name="work_changes_requested">ขอให้แก้แล้ว — ส่งกลับไปที่ผู้ลงมือ</string>
     <string name="work_verdict_needs_plugin">%1$s ต้องใช้ปลั๊กอินเกตเวย์ 2.14</string>
@@ -429,11 +429,11 @@
     <string name="work_model_pin_failed">ล็อกโมเดลไม่สำเร็จ: %1$s</string>
     <string name="work_depth_pin_failed">ล็อกความลึกไม่สำเร็จ: %1$s</string>
     <string name="work_mission_edit_refused">การแก้ไขถูกปฏิเสธ: %1$s</string>
-    <string name="work_mission_updated">อัปเดตภารกิจแล้ว</string>
+    <string name="work_mission_updated">อัปเดตงานแล้ว</string>
     <string name="work_ship_committed">คอมมิต %1$s แล้ว</string>
     <string name="work_ship_committed_pushed">คอมมิต %1$s และพุชแล้ว</string>
     <string name="work_ship_pushed">พุช %1$s แล้ว</string>
-    <string name="work_ship_off">อู่เรือถูกปิดอยู่บนเกตเวย์ (keryx.git.enabled)</string>
+    <string name="work_ship_off">โค้ดถูกปิดอยู่บนเกตเวย์ (keryx.git.enabled)</string>
     <string name="work_job_scheduled">ตั้งเวลางานแล้ว</string>
     <string name="work_job_updated">อัปเดตงานแล้ว</string>
     <string name="work_job_save_failed">บันทึกไม่ได้: %1$s</string>

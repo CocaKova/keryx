@@ -23,7 +23,7 @@
     <string name="p2_story_stopped">%1$s βρήκε πρόβλημα και σταμάτησε</string>
     <string name="p2_story_working">%1$s δουλεύει πάνω σε αυτό</string>
     <string name="p2_story_last_sign">τελευταίο σημάδι ζωής %1$s</string>
-    <string name="p2_story_waiting_dependency">Περιμένει πρώτα να τελειώσει άλλη αποστολή</string>
+    <string name="p2_story_waiting_dependency">Περιμένει πρώτα να τελειώσει άλλη εργασία</string>
     <string name="p2_story_paused_moment">Σε παύση για λίγο. Συνεχίζει μόνη της</string>
     <string name="p2_story_paused">Σε παύση</string>
     <string name="p2_story_ready">Έτοιμη. Την αναλαμβάνει στη συνέχεια: %1$s</string>
@@ -51,7 +51,7 @@
     <string name="p2_story_ev_timed_out">Τελείωσε ο χρόνος</string>
     <string name="p2_story_ev_gave_up">Εγκαταλείφθηκε μετά από αρκετές προσπάθειες</string>
     <string name="p2_story_ev_reclaimed">Σταμάτησε και μπήκε ξανά στην ουρά</string>
-    <string name="p2_story_ev_dependency">Περιμένει άλλη αποστολή</string>
+    <string name="p2_story_ev_dependency">Περιμένει άλλη εργασία</string>
     <string name="p2_story_ev_assigned">Παραδόθηκε</string>
     <string name="p2_story_ev_commented">Προστέθηκε σημείωση</string>
     <string name="p2_story_ev_edited">Επεξεργάστηκε</string>

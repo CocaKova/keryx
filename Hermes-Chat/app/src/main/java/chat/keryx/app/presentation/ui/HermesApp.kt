@@ -29,6 +29,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
@@ -120,6 +121,26 @@ fun HermesApp(viewModel: ChatViewModel) {
         scope.launch { drawerState.close() }
         nav.open(dest)
     }
+    // The agent page (3.2 navigation), from the chat's name line: the page of the agent that
+    // answers in this chat. A bot's chat, or a session another profile runs, opens that bot in
+    // the Bots place; the gateway's own agent opens its page (the Hub's agent place).
+    val openAgentPage: (String?) -> Unit = { roomId ->
+        val other = viewModel.bots.agentOf(roomId)?.takeIf { !it.isDefault }
+        if (other != null) {
+            viewModel.bots.requestManage(other.name)
+            openSpace(KeryxDest.Bots)
+        } else {
+            viewModel.hub.refreshReasoningCaps()
+            openSpace(KeryxDest.Gateway)
+        }
+    }
+    val openConnection: () -> Unit = {
+        viewModel.hub.refreshReasoningCaps()
+        openSpace(KeryxDest.Gateway)
+    }
+    // "Files in this chat" (3.2 navigation): the drawer's search, opened on Media and narrowed
+    // to this chat. The drawer takes the request and clears it.
+    var drawerFilesRoom by remember { mutableStateOf<String?>(null) }
 
     // Tap-In asked for (the cloud, a run row, the shade): a layer on the nav stack (2.16).
     androidx.compose.runtime.LaunchedEffect(Unit) {
@@ -495,6 +516,8 @@ fun HermesApp(viewModel: ChatViewModel) {
                     // A new session from the drawer's plus lands you IN it: the drawer
                     // slides away as the ViewModel moves onto the new room.
                     onConversationCreated = { nav.forgetTrail(); scope.launch { drawerState.close() } },
+                    filesRequest = drawerFilesRoom,
+                    onFilesRequestHandled = { drawerFilesRoom = null },
                 )
             }
         }
@@ -528,7 +551,8 @@ fun HermesApp(viewModel: ChatViewModel) {
                         } else {
                             val botHere = viewModel.bots.botForSession(room.id)
                             val agentHere = botHere ?: viewModel.bots.agentOf(room.id)
-                            val switchBots = stringResource(R.string.chat_place_bots)
+                            val agentPageLabel = stringResource(R.string.nav32_open_agent)
+                            val connectionLabel = stringResource(R.string.chat_open_gateway)
                             val caps by viewModel.hub.reasoningCaps.collectAsState()
                             val workLabel by viewModel.workLabel.collectAsState()
                             val working = awaitingReply && workLabel.isNotBlank()
@@ -542,12 +566,13 @@ fun HermesApp(viewModel: ChatViewModel) {
                                 if (botHere != null) stringResource(R.string.chat_bot_chat_chip) else agentHere?.label,
                                 routed,
                             ).joinToString(" · ").ifBlank { caps?.model.orEmpty() }
+                            // 3.2 navigation: the name line is the way to the agent's page (its
+                            // model, memory, skills), with a chevron saying so. In a bot's chat it
+                            // used to open the drawer onto the other bots; the Bots door does that.
                             Column(
-                                modifier = if (botHere != null) Modifier
+                                modifier = Modifier
                                     .clip(RoundedCornerShape(chat.keryx.app.presentation.ui.components.KeryxRadius.chip))
-                                    // 3.0: in a bot's chat the name is the way to the other bots.
-                                    .clickable(onClickLabel = switchBots) { scope.launch { drawerState.open() } }
-                                else Modifier,
+                                    .clickable(onClickLabel = agentPageLabel) { openAgentPage(room.id) },
                             ) {
                                 Text(
                                     text = if (botHere != null) botHere.label else shownRoomName(room.name),
@@ -560,10 +585,29 @@ fun HermesApp(viewModel: ChatViewModel) {
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     // The link's health rides on the line: the dot breathes while
                                     // tokens flow and warms red when the gateway is unreachable.
-                                    chat.keryx.app.presentation.ui.components.LinkHealthDot(health = linkHealth, compact = true)
-                                    Spacer(Modifier.width(chat.keryx.app.presentation.ui.components.KeryxSpacing.xs + 2.dp))
+                                    // The dot is also the way to the connection (3.2 navigation): its
+                                    // tap area overhangs the line, so the line keeps its height.
+                                    Box(
+                                        contentAlignment = Alignment.Center,
+                                        modifier = Modifier.size(chat.keryx.app.presentation.ui.components.KeryxSpacing.s),
+                                    ) {
+                                        chat.keryx.app.presentation.ui.components.LinkHealthDot(health = linkHealth, compact = true)
+                                        Box(
+                                            Modifier
+                                                .requiredSize(chat.keryx.app.presentation.ui.components.KeryxSpacing.xl)
+                                                .clip(androidx.compose.foundation.shape.CircleShape)
+                                                .clickable(
+                                                    onClickLabel = connectionLabel,
+                                                    role = androidx.compose.ui.semantics.Role.Button,
+                                                    onClick = openConnection,
+                                                ),
+                                        )
+                                    }
+                                    Spacer(Modifier.width(chat.keryx.app.presentation.ui.components.KeryxSpacing.xs))
                                     androidx.compose.animation.AnimatedContent(
                                         targetState = if (working) workLabel else who,
+                                        // Yields to the chevron: a long line ellipsises before it.
+                                        modifier = Modifier.weight(1f, fill = false),
                                         transitionSpec = {
                                             chat.keryx.app.presentation.ui.components.keryxPop()
                                                 .togetherWith(chat.keryx.app.presentation.ui.components.keryxVanish())
@@ -579,6 +623,12 @@ fun HermesApp(viewModel: ChatViewModel) {
                                             overflow = TextOverflow.Ellipsis,
                                         )
                                     }
+                                    Icon(
+                                        chat.keryx.app.presentation.ui.components.KeryxGlyphs.ChevronRight,
+                                        contentDescription = null,
+                                        tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
+                                        modifier = Modifier.size(16.dp),
+                                    )
                                 }
                             }
                         }
@@ -763,9 +813,12 @@ fun HermesApp(viewModel: ChatViewModel) {
                             }
                         }
                         // 3.2 "Ordered": one primary action (new chat, above) and everything else
-                        // behind ⋯ — find, the call, a run's pin, the connection. They were four
-                        // more glyphs and a dot, all the same weight as "new".
+                        // behind ⋯ — find, watching the turn, the call, this chat's files, a run's
+                        // pin, the connection, delete. They were four more glyphs and a dot, all
+                        // the same weight as "new".
                         val cronBoard by viewModel.hub.cron.collectAsState()
+                        val turnInFlight by viewModel.liveTurnSigns.collectAsState()
+                        var confirmDeleteChat by remember { mutableStateOf(false) }
                         val menuItems = buildList {
                             val room = currentRoom
                             if (room != null) {
@@ -773,6 +826,12 @@ fun HermesApp(viewModel: ChatViewModel) {
                                     chat.keryx.app.presentation.ui.components.KeryxGlyphs.Search,
                                     stringResource(R.string.chat_find_in_chat),
                                 ) { viewModel.setFindOpen(!viewModel.findOpen.value) })
+                                // Watch it work (3.2 navigation; was only the working cloud and
+                                // the tool line): Tap-In, while a turn is in flight here.
+                                if (awaitingReply || turnInFlight) add(chat.keryx.app.presentation.ui.components.KeryxMenuItem(
+                                    chat.keryx.app.presentation.ui.components.KeryxGlyphs.Pulse,
+                                    stringResource(R.string.nav32_watch_it_work),
+                                ) { viewModel.requestTapIn(room.id) })
                                 // The Call (1.22): needs both voice endpoints; a missing one gets
                                 // a pointer, not a dead mic.
                                 add(chat.keryx.app.presentation.ui.components.KeryxMenuItem(
@@ -781,6 +840,17 @@ fun HermesApp(viewModel: ChatViewModel) {
                                 ) {
                                     if (viewModel.voice.callReady()) showCall = true
                                     else viewModel.toast(appContext.getString(R.string.chat_call_needs_voice))
+                                })
+                                // Files in this chat (3.2 navigation): the drawer's search on
+                                // Media, narrowed to this chat (the Archive's media, one chat's).
+                                add(chat.keryx.app.presentation.ui.components.KeryxMenuItem(
+                                    chat.keryx.app.presentation.ui.components.KeryxGlyphs.FileClip,
+                                    stringResource(R.string.nav32_files_in_chat),
+                                ) {
+                                    focusManager.clearFocus()
+                                    keyboard?.hide()
+                                    drawerFilesRoom = room.id
+                                    scope.launch { drawerState.open() }
                                 })
                                 // A scheduled run, open as a room, pins from here: only over a run
                                 // the Runs board knows, reading the run's own flag.
@@ -794,16 +864,45 @@ fun HermesApp(viewModel: ChatViewModel) {
                                     ) { viewModel.hub.cronSetPinned(room.id, !pinned) })
                                 }
                             }
-                            // The link's own place; its health shows on the line under the title.
+                            // The link's own place; its health shows on the line under the title,
+                            // and that dot opens it too.
                             add(chat.keryx.app.presentation.ui.components.KeryxMenuItem(
                                 chat.keryx.app.presentation.ui.components.KeryxGlyphs.Plug,
                                 stringResource(R.string.chat_open_gateway),
-                            ) {
-                                viewModel.hub.refreshReasoningCaps()
-                                openSpace(KeryxDest.Gateway)
-                            })
+                                onClick = openConnection,
+                            ))
+                            // Delete (3.2 navigation; was only the drawer row's long-press): a
+                            // gateway session, never a bot's forever-chat (the Bots place owns those).
+                            if (room != null && viewModel.transportIsDirect && !viewModel.isDemo &&
+                                viewModel.bots.botForSession(room.id) == null
+                            ) add(chat.keryx.app.presentation.ui.components.KeryxMenuItem(
+                                chat.keryx.app.presentation.ui.components.KeryxGlyphs.Trash,
+                                stringResource(R.string.nav32_delete_chat),
+                                destructive = true,
+                            ) { confirmDeleteChat = true })
                         }
                         chat.keryx.app.presentation.ui.components.KeryxMoreMenu(menuItems)
+                        val deleting = currentRoom
+                        if (confirmDeleteChat && deleting != null) AlertDialog(
+                            shape = RoundedCornerShape(chat.keryx.app.presentation.ui.components.KeryxRadius.sheet),
+                            onDismissRequest = { confirmDeleteChat = false },
+                            title = {
+                                Text(
+                                    stringResource(R.string.chat_delete_title, shownRoomName(deleting.name)),
+                                    fontSize = KeryxType.titleLarge,
+                                )
+                            },
+                            text = { Text(stringResource(R.string.chat_delete_session_body), fontSize = KeryxType.body) },
+                            confirmButton = {
+                                TextButton(onClick = {
+                                    confirmDeleteChat = false
+                                    viewModel.sessions.deleteSession(deleting.id)
+                                }) { Text(stringResource(R.string.chat_delete), color = MaterialTheme.colorScheme.error) }
+                            },
+                            dismissButton = {
+                                TextButton(onClick = { confirmDeleteChat = false }) { Text(stringResource(R.string.chat_cancel)) }
+                            },
+                        )
                     },
                     colors = TopAppBarDefaults.topAppBarColors(
                         containerColor = Color.Transparent,
@@ -897,6 +996,7 @@ fun HermesApp(viewModel: ChatViewModel) {
                 KeryxDest.Settings -> chat.keryx.app.presentation.ui.components.SettingsPlace(
                     viewModel = viewModel,
                     onClose = nav::back,
+                    onOpenAgentPage = { openSpace(KeryxDest.Gateway) },
                 )
                 KeryxDest.TapIn -> {
                     val feed by viewModel.tapInFeed.collectAsState()

@@ -3,11 +3,11 @@
     <string name="settings_row_account_identity">Účet</string>
     <string name="settings_row_account_transport">Transport</string>
     <string name="settings_row_agent_telemetry">Zobrazovat telemetrii</string>
-    <string name="settings_row_agent_alerts">Upozornění na mise</string>
+    <string name="settings_row_agent_alerts">Upozornění na úkoly</string>
     <string name="settings_row_agent_resume">Při spuštění otevřít poslední chat</string>
     <string name="settings_row_agent_starters">Návrhy v prázdných chatech</string>
     <string name="settings_row_agent_sticky_model">Nové relace používají naposledy vybraný model</string>
-    <string name="settings_row_companion_pick">Společník</string>
+    <string name="settings_row_companion_pick">Maskot</string>
     <string name="settings_row_connection_gateway">Brány</string>
     <string name="settings_row_connection_fleet_resume">Při spuštění se vrátit na poslední bránu</string>
     <string name="settings_row_connection_insecure">Povolit certifikáty podepsané sebou samým</string>
@@ -28,7 +28,7 @@
     <string name="settings_row_appearance_transition">Přechod mezi místnostmi</string>
     <string name="settings_row_privacy_lock">Biometrický zámek aplikace</string>
     <string name="settings_row_privacy_e2ee">Koncové šifrování</string>
-    <string name="settings_row_privacy_senses">Smysly</string>
+    <string name="settings_row_privacy_senses">Kontext telefonu</string>
     <string name="settings_row_sessions_archived">Archivované relace</string>
     <string name="settings_row_sessions_prune">Pročistit relace</string>
     <string name="settings_row_about_tour">Spustit prohlídku</string>
@@ -36,10 +36,10 @@
     <string name="settings_row_about_version">Verze</string>
     <string name="settings_section_account">Účet</string>
     <string name="settings_section_agent">Agent</string>
-    <string name="settings_section_companion">Společník</string>
-    <string name="settings_section_gateway">Brána</string>
+    <string name="settings_section_companion">Maskot</string>
+    <string name="settings_section_gateway">Připojení</string>
     <string name="settings_section_connection">Připojení</string>
-    <string name="settings_section_hermes_link">Hermes Link</string>
+    <string name="settings_section_hermes_link">Připojení</string>
     <string name="settings_section_voice">Hlas</string>
     <string name="settings_section_appearance">Vzhled</string>
     <string name="settings_section_privacy">Soukromí a zabezpečení</string>
@@ -68,7 +68,7 @@
     <string name="settings_hub_connection_blank">Domovský server a agent</string>
     <string name="settings_link_streaming">Živý stream tokenů</string>
     <string name="settings_hub_agent_blank">Mozek, telemetrie a upozornění</string>
-    <string name="settings_hub_companion_blank">Maskot v panelu</string>
+    <string name="settings_hub_companion_blank">Tvář ve tvém panelu</string>
     <string name="settings_hub_voice_dictation">Diktování</string>
     <string name="settings_hub_voice_autospeak">Automatické čtení</string>
     <string name="settings_hub_voice_default">Mluvené odpovědi na klepnutí</string>
@@ -108,22 +108,22 @@
     <string name="settings_brain_reasoning">Uvažování</string>
     <string name="settings_brain_state">Stav</string>
     <string name="settings_brain_probing">Zjišťuji stav brány…</string>
-    <string name="settings_brain_console">Živá konzole — ovládání, úlohy, relace, dovednosti a nástroje najdeš na Bráně.</string>
+    <string name="settings_brain_console">Živá konzole — ovládání, plán, relace, dovednosti a nástroje najdeš v Připojení.</string>
     <string name="settings_card_presence">Přítomnost</string>
     <string name="settings_telemetry_sub">Automatická hlášení a běhová patička jako tiché bloky. Revize sebezlepšení se zobrazuje vždy</string>
-    <string name="settings_alerts_sub">Upozornit, když mise na kterékoli z tvých bran skončí, zablokuje se nebo to vzdá — kontrolováno na pozadí každých 15 minut</string>
+    <string name="settings_alerts_sub">Upozornit, když úkol na kterékoli z tvých bran skončí, zablokuje se nebo to vzdá — kontrolováno na pozadí každých 15 minut</string>
     <string name="settings_resume_sub">Vyp.: každé studené spuštění začne v panelu</string>
     <string name="settings_starters_sub">Nový chat nabídne připomínky a otázky místo prázdné stránky</string>
     <string name="settings_starters_ai">Napsané podle tvých chatů</string>
     <string name="settings_starters_ai_sub">Model brány pro názvy je navrhne z tvých nedávných témat a poznámek profilu — jedno malé volání modelu na agenta každých pár hodin, placené, pokud je to placený cloudový model. Vyp.: obecná sada, bez volání modelu</string>
     <string name="settings_starters_reminders">Připomínky</string>
-    <string name="settings_starters_reminders_sub">Mise čekající na tebe, nepřečtené odpovědi a rutina, která brzy proběhne</string>
+    <string name="settings_starters_reminders_sub">Úkoly čekající na tebe, nepřečtené odpovědi a rutina, která brzy proběhne</string>
     <string name="settings_sticky_sub">Vyp.: každá nová relace začne s výchozím modelem brány</string>
 
     <string name="settings_companion_lives">Bydlí v záhlaví panelu — běhá, když agent pracuje</string>
-    <string name="settings_companion_none">Zatím žádný adoptovaný společník — vyber si ho z petdexu brány.</string>
-    <string name="settings_companion_change">Vybrat jiného společníka</string>
-    <string name="settings_companion_choose">Vybrat společníka</string>
+    <string name="settings_companion_none">Zatím žádný adoptovaný maskot — vyber si ho z petdexu brány.</string>
+    <string name="settings_companion_change">Vybrat jiného maskota</string>
+    <string name="settings_companion_choose">Vybrat maskota</string>
 
     <string name="settings_fleet_resume_on">Studené spuštění otevře, kde jsi skončil</string>
     <string name="settings_fleet_resume_off">Studené spuštění otevře Hlavní — výchozí pro Desktop</string>
@@ -145,7 +145,7 @@
     <string name="settings_login_ok">Hotovo!</string>
     <string name="settings_reauth_failed">Nezdařilo se.</string>
     <string name="settings_login">Přihlásit</string>
-    <string name="settings_link_direct_sub">API server za Misemi, Běhy, Loděnicí a Bránou — samotný chat proudí přímým spojením</string>
+    <string name="settings_link_direct_sub">API server za Úkoly, Plánem, Kódem a Připojením — samotný chat proudí přímým spojením</string>
     <string name="settings_link_matrix_sub">Streamovat odpovědi postranním kanálem brány (SSE); když není dostupný, přejde na synchronizaci Matrix</string>
     <string name="settings_gateway_api_key">API klíč brány</string>
     <string name="settings_test_link">Otestovat spojení</string>
@@ -353,7 +353,7 @@
     <string name="settings_login_matrix_title">Připoj se ke svému domovskému serveru</string>
     <string name="settings_login_pitch_watch">Zadej agentovi práci a sleduj každý jeho krok.</string>
     <string name="settings_login_pitch_notify">Dozvíš se hned, jak skončí, přímo na zamčené obrazovce.</string>
-    <string name="settings_login_pitch_missions">Předávej dlouhé úkoly jako mise a vrať se pro výsledky.</string>
+    <string name="settings_login_pitch_missions">Předávej dlouhou práci jako úkoly a vrať se pro výsledky.</string>
     <string name="settings_login_look_around">Nejdřív se rozhlédnout</string>
     <string name="settings_login_demo_blurb">Ukázka s krátkou prohlídkou. Nic neopustí tvůj telefon.</string>
     <string name="settings_login_name">Název</string>
@@ -430,7 +430,7 @@
     <string name="settings_senses_send_next">Poslat s mou další zprávou</string>
     <string name="settings_senses_note">Jede uvnitř tvých vlastních zpráv, koncově šifrované. Nic neopustí telefon, dokud neodešleš.</string>
 
-    <string name="settings_tapin_title">Tap-In</string>
+    <string name="settings_tapin_title">Sledovat práci</string>
     <string name="settings_tapin_just_started">právě začal</string>
     <string name="settings_tapin_nothing_yet">zatím nic k zobrazení</string>
     <string name="settings_tapin_rail">Dráha</string>

@@ -3,11 +3,11 @@
     <string name="settings_row_account_identity">Λογαριασμός</string>
     <string name="settings_row_account_transport">Μεταφορά</string>
     <string name="settings_row_agent_telemetry">Εμφάνιση τηλεμετρίας</string>
-    <string name="settings_row_agent_alerts">Ειδοποιήσεις αποστολών</string>
+    <string name="settings_row_agent_alerts">Ειδοποιήσεις εργασιών</string>
     <string name="settings_row_agent_resume">Άνοιγμα τελευταίας συνομιλίας κατά την εκκίνηση</string>
     <string name="settings_row_agent_starters">Προτάσεις σε κενές συνομιλίες</string>
     <string name="settings_row_agent_sticky_model">Οι νέες συνεδρίες χρησιμοποιούν το τελευταίο επιλεγμένο μοντέλο</string>
-    <string name="settings_row_companion_pick">Σύντροφος</string>
+    <string name="settings_row_companion_pick">Μασκότ</string>
     <string name="settings_row_connection_gateway">Πύλες</string>
     <string name="settings_row_connection_fleet_resume">Στην εκκίνηση, επιστροφή στην τελευταία πύλη</string>
     <string name="settings_row_connection_insecure">Αποδοχή αυτο-υπογεγραμμένων πιστοποιητικών</string>
@@ -28,7 +28,7 @@
     <string name="settings_row_appearance_transition">Μετάβαση δωματίου</string>
     <string name="settings_row_privacy_lock">Βιομετρικό κλείδωμα</string>
     <string name="settings_row_privacy_e2ee">Κρυπτογράφηση από άκρο σε άκρο</string>
-    <string name="settings_row_privacy_senses">Αισθήσεις</string>
+    <string name="settings_row_privacy_senses">Πλαίσιο τηλεφώνου</string>
     <string name="settings_row_sessions_archived">Αρχειοθετημένες συνεδρίες</string>
     <string name="settings_row_sessions_prune">Εκκαθάριση συνεδριών</string>
     <string name="settings_row_about_tour">Περιήγηση</string>
@@ -36,10 +36,10 @@
     <string name="settings_row_about_version">Έκδοση</string>
     <string name="settings_section_account">Λογαριασμός</string>
     <string name="settings_section_agent">Πράκτορας</string>
-    <string name="settings_section_companion">Σύντροφος</string>
-    <string name="settings_section_gateway">Πύλη</string>
+    <string name="settings_section_companion">Μασκότ</string>
+    <string name="settings_section_gateway">Σύνδεση</string>
     <string name="settings_section_connection">Σύνδεση</string>
-    <string name="settings_section_hermes_link">Hermes Link</string>
+    <string name="settings_section_hermes_link">Σύνδεση</string>
     <string name="settings_section_voice">Φωνή</string>
     <string name="settings_section_appearance">Εμφάνιση</string>
     <string name="settings_section_privacy">Απόρρητο και ασφάλεια</string>
@@ -68,7 +68,7 @@
     <string name="settings_hub_connection_blank">Homeserver και πράκτορας</string>
     <string name="settings_link_streaming">Ζωντανή ροή tokens</string>
     <string name="settings_hub_agent_blank">Εγκέφαλος, τηλεμετρία και ειδοποιήσεις</string>
-    <string name="settings_hub_companion_blank">Η μασκότ του πλαϊνού μενού</string>
+    <string name="settings_hub_companion_blank">Το πρόσωπο στο πλαϊνό σας μενού</string>
     <string name="settings_hub_voice_dictation">Υπαγόρευση</string>
     <string name="settings_hub_voice_autospeak">Αυτόματη ανάγνωση</string>
     <string name="settings_hub_voice_default">Προφορικές απαντήσεις με πάτημα</string>
@@ -106,22 +106,22 @@
     <string name="settings_brain_reasoning">Συλλογισμός</string>
     <string name="settings_brain_state">Κατάσταση</string>
     <string name="settings_brain_probing">Ανίχνευση της πύλης…</string>
-    <string name="settings_brain_console">Ζωντανή κονσόλα — χειριστήρια, εργασίες, συνεδρίες, δεξιότητες και εργαλεία βρίσκονται στην Πύλη.</string>
+    <string name="settings_brain_console">Ζωντανή κονσόλα — χειριστήρια, πρόγραμμα, συνεδρίες, δεξιότητες και εργαλεία βρίσκονται στη Σύνδεση.</string>
     <string name="settings_card_presence">Παρουσία</string>
     <string name="settings_telemetry_sub">Αυτόματοι έλεγχοι και το υποσέλιδο εκτέλεσης ως διακριτικά μπλοκ. Η ανασκόπηση αυτοβελτίωσης εμφανίζεται πάντα</string>
-    <string name="settings_alerts_sub">Ειδοποίηση όταν μια αποστολή σε οποιαδήποτε πύλη σας ολοκληρώνεται, μπλοκάρει ή εγκαταλείπεται — έλεγχος στο παρασκήνιο κάθε 15 λεπτά</string>
+    <string name="settings_alerts_sub">Ειδοποίηση όταν μια εργασία σε οποιαδήποτε πύλη σας ολοκληρώνεται, μπλοκάρει ή εγκαταλείπεται — έλεγχος στο παρασκήνιο κάθε 15 λεπτά</string>
     <string name="settings_resume_sub">Ανενεργό: κάθε εκκίνηση ξεκινά στο πλαϊνό μενού</string>
     <string name="settings_starters_sub">Μια νέα συνομιλία προσφέρει υπενθυμίσεις και ιδέες για ερωτήσεις αντί για κενή σελίδα</string>
     <string name="settings_starters_ai">Γραμμένες από τις συνομιλίες σας</string>
     <string name="settings_starters_ai_sub">Το μοντέλο τίτλων της πύλης τις συντάσσει από τα πρόσφατα θέματα και τις σημειώσεις προφίλ σας — μία μικρή κλήση μοντέλου ανά πράκτορα κάθε λίγες ώρες, με χρέωση αν το μοντέλο είναι επί πληρωμή στο cloud. Ανενεργό: ένα γενικό σύνολο, χωρίς κλήσεις μοντέλου</string>
     <string name="settings_starters_reminders">Υπενθυμίσεις</string>
-    <string name="settings_starters_reminders_sub">Αποστολές που σας περιμένουν, μη αναγνωσμένες απαντήσεις και μια ρουτίνα που πλησιάζει</string>
+    <string name="settings_starters_reminders_sub">Εργασίες που σας περιμένουν, μη αναγνωσμένες απαντήσεις και μια ρουτίνα που πλησιάζει</string>
     <string name="settings_sticky_sub">Ανενεργό: κάθε νέα συνεδρία ξεκινά με το προεπιλεγμένο της πύλης</string>
 
     <string name="settings_companion_lives">Ζει στην κεφαλίδα του πλαϊνού μενού — τρέχει όσο δουλεύει ο πράκτορας</string>
-    <string name="settings_companion_none">Δεν έχει υιοθετηθεί σύντροφος ακόμη — επιλέξτε έναν από το petdex της πύλης.</string>
-    <string name="settings_companion_change">Επιλογή άλλου συντρόφου</string>
-    <string name="settings_companion_choose">Επιλογή συντρόφου</string>
+    <string name="settings_companion_none">Δεν έχει υιοθετηθεί μασκότ ακόμη — επιλέξτε μία από το petdex της πύλης.</string>
+    <string name="settings_companion_change">Επιλογή άλλης μασκότ</string>
+    <string name="settings_companion_choose">Επιλογή μασκότ</string>
 
     <string name="settings_fleet_resume_on">Μια ψυχρή εκκίνηση ανοίγει εκεί που σταματήσατε</string>
     <string name="settings_fleet_resume_off">Μια ψυχρή εκκίνηση ανοίγει στην Κύρια — την προεπιλογή του Desktop</string>
@@ -143,7 +143,7 @@
     <string name="settings_login_ok">Επιτυχία!</string>
     <string name="settings_reauth_failed">Αποτυχία.</string>
     <string name="settings_login">Σύνδεση</string>
-    <string name="settings_link_direct_sub">Ο διακομιστής API πίσω από τις Αποστολές, τις Εκτελέσεις, το Ναυπηγείο και τον χώρο της Πύλης — η ίδια η συνομιλία ρέει μέσω της άμεσης σύνδεσης</string>
+    <string name="settings_link_direct_sub">Ο διακομιστής API πίσω από τις Εργασίες, το Πρόγραμμα, τον Κώδικα και τη Σύνδεση — η ίδια η συνομιλία ρέει μέσω της άμεσης σύνδεσης</string>
     <string name="settings_link_matrix_sub">Ροή απαντήσεων μέσω του πλευρικού καναλιού της πύλης (SSE)· επιστρέφει στον συγχρονισμό Matrix όταν δεν είναι προσβάσιμο</string>
     <string name="settings_gateway_api_key">Κλειδί API πύλης</string>
     <string name="settings_test_link">Δοκιμή σύνδεσης</string>
@@ -343,7 +343,7 @@
     <string name="settings_login_matrix_title">Συνδεθείτε στον homeserver σας</string>
     <string name="settings_login_pitch_watch">Δώστε στον πράκτορά σας μια δουλειά και δείτε κάθε βήμα του.</string>
     <string name="settings_login_pitch_notify">Μάθετε τη στιγμή που τελειώνει, απευθείας στην οθόνη κλειδώματος.</string>
-    <string name="settings_login_pitch_missions">Αναθέστε μεγάλες δουλειές ως αποστολές και επιστρέψτε για τα αποτελέσματα.</string>
+    <string name="settings_login_pitch_missions">Αναθέστε μεγάλες δουλειές ως εργασίες και επιστρέψτε για τα αποτελέσματα.</string>
     <string name="settings_login_look_around">Ρίξτε πρώτα μια ματιά</string>
     <string name="settings_login_demo_blurb">Μια επίδειξη με σύντομη περιήγηση. Τίποτα δεν φεύγει από το τηλέφωνό σας.</string>
     <string name="settings_login_name">Όνομα</string>
@@ -418,7 +418,7 @@
     <string name="settings_senses_send_next">Αποστολή με το επόμενο μήνυμά μου</string>
     <string name="settings_senses_note">Ταξιδεύει μέσα στα δικά σας μηνύματα, με κρυπτογράφηση από άκρο σε άκρο. Τίποτα δεν φεύγει από το τηλέφωνο μέχρι να στείλετε.</string>
 
-    <string name="settings_tapin_title">Tap-In</string>
+    <string name="settings_tapin_title">Παρακολούθηση εργασίας</string>
     <string name="settings_tapin_just_started">μόλις ξεκίνησε</string>
     <string name="settings_tapin_nothing_yet">τίποτα για εμφάνιση ακόμη</string>
     <string name="settings_tapin_rail">Διαδρομή</string>

@@ -149,21 +149,21 @@ class MissionBoardTest {
     fun `a block alert says why`() {
         val ev = HermesStreamClient.KanbanEvent(1, "t_1", "blocked", 0L, detail = "needs your yes: publish the draft")
         val line = MissionAlertsWorker.alertLine(ev, task("t_1", "blocked").copy(blockKind = "needs_input"))
-        assertEquals("Mission blocked — needs you: needs your yes: publish the draft", line)
+        assertEquals("Task blocked — needs you: needs your yes: publish the draft", line)
     }
 
     @Test
     fun `a self-clearing block does not summon`() {
         val ev = HermesStreamClient.KanbanEvent(1, "t_1", "blocked", 0L, detail = "run still going")
         val line = MissionAlertsWorker.alertLine(ev, task("t_1", "blocked").copy(blockKind = "transient"))
-        assertEquals("Mission paused: run still going", line)
+        assertEquals("Task paused: run still going", line)
     }
 
     @Test
     fun `an alert with no words keeps the old line`() {
         val ev = HermesStreamClient.KanbanEvent(1, "t_1", "blocked", 0L)
-        assertEquals("Mission blocked — it needs something from you", MissionAlertsWorker.alertLine(ev, null))
+        assertEquals("Task blocked — it needs something from you", MissionAlertsWorker.alertLine(ev, null))
         val done = HermesStreamClient.KanbanEvent(2, "t_1", "completed", 0L)
-        assertEquals("Mission complete", MissionAlertsWorker.alertLine(done, null))
+        assertEquals("Task complete", MissionAlertsWorker.alertLine(done, null))
     }
 }

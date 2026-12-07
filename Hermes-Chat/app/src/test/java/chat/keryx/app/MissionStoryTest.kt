@@ -79,7 +79,7 @@ class MissionStoryTest {
         assertEquals(Mood.STUCK, h(failed).mood)
         assertTrue(h(failed).text.startsWith("Atlas hit a problem and will try again"))
         assertEquals("Done · 3h ago", h(task("done", completed = now - 3 * 3600)).text)
-        assertEquals("Waiting for another mission to finish first", h(task("blocked", blockKind = "dependency")).text)
+        assertEquals("Waiting for another task to finish first", h(task("blocked", blockKind = "dependency")).text)
         assertEquals("Waiting for a plan before anyone starts", h(task("triage", started = null)).text)
         // No name: the sentence still reads.
         assertEquals("Your agent is working on this · started 25 min ago", MissionStory.headline(task("running"), null, null, now, words = en).text)

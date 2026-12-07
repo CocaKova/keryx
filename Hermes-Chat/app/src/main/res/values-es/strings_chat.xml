@@ -20,16 +20,16 @@
     <!-- Section header: pending room invitations. -->
     <string name="chat_drawer_invites">Invitaciones</string>
     <!-- A place in the app (the kanban board). -->
-    <string name="chat_place_missions">Misiones</string>
+    <string name="chat_place_missions">Tareas</string>
     <!-- A place in the app: scheduled job runs (noun). -->
-    <string name="chat_place_runs">Ejecuciones</string>
+    <string name="chat_place_runs">Programación</string>
     <string name="chat_place_bots">Bots</string>
     <string name="chat_place_projects">Proyectos</string>
     <!-- A place in the app for git work. -->
-    <string name="chat_place_shipyard">Astillero</string>
+    <string name="chat_place_shipyard">Código</string>
     <!-- A place in the app (noun). -->
-    <string name="chat_place_archive">Archivo</string>
-    <string name="chat_place_gateway">Pasarela</string>
+    <string name="chat_place_archive">Búsqueda</string>
+    <string name="chat_place_gateway">Conexión</string>
     <string name="chat_place_settings">Ajustes</string>
     <string name="chat_return_to">Volver a %1$s</string>
     <string name="chat_bot_light_manage">Gestionar %1$s</string>
@@ -56,7 +56,7 @@
     <!-- Button: connect a gateway. -->
     <string name="chat_connect">Conectar</string>
     <!-- Accessibility action label. -->
-    <string name="chat_open_gateway">Abrir la Pasarela</string>
+    <string name="chat_open_gateway">Abrir Conexión</string>
     <string name="chat_settings">Ajustes</string>
     <!-- Accessibility: collapse the named section. -->
     <string name="chat_shelf_fold">Plegar %1$s</string>
@@ -235,7 +235,7 @@
     <string name="chat_action_saved">Guardado</string>
     <string name="chat_action_save">Guardar</string>
     <string name="chat_action_unsave">Quitar de Guardados</string>
-    <string name="chat_action_keep_archive">Guardar en el Archivo</string>
+    <string name="chat_action_keep_archive">Guardar en Guardados</string>
     <string name="chat_action_stop">Detener</string>
     <string name="chat_action_read_aloud">Leer en voz alta</string>
     <string name="chat_action_select">Seleccionar</string>
@@ -256,7 +256,7 @@
 
     <!-- Archive -->
     <!-- Title of the Archive space (noun). -->
-    <string name="chat_archive_title">Archivo</string>
+    <string name="chat_archive_title">Búsqueda</string>
     <string name="chat_archive_waking">activando el índice…</string>
     <!-- %1$s is a formatted count of messages indexed so far. -->
     <plurals name="chat_archive_reaching">
@@ -291,7 +291,7 @@
     <string name="chat_archive_search_idle">Cada mensaje que ha visto la app, a una búsqueda.</string>
     <!-- %1$s is the search query. -->
     <string name="chat_archive_no_hits">Aún no hay nada para “%1$s”</string>
-    <string name="chat_archive_opening">Abriendo el archivo…</string>
+    <string name="chat_archive_opening">Abriendo la búsqueda…</string>
     <string name="chat_archive_saved_empty_title">Aún no has guardado nada</string>
     <string name="chat_archive_saved_empty_body">Mantén pulsado un mensaje y toca el marcador para guardarlo aquí.</string>
     <string name="chat_archive_looking">Buscando en lo indexado…</string>
@@ -397,7 +397,7 @@
     <string name="chat_steps_fold">Plegar los pasos</string>
     <string name="chat_steps_show">Mostrar los pasos</string>
     <!-- Accessibility: open this run full screen. -->
-    <string name="chat_tap_in_run">Abrir esta ejecución con Tap-In</string>
+    <string name="chat_tap_in_run">Ver esta ejecución</string>
     <!-- State of a fold: expanded. -->
     <string name="chat_state_open">Abierto</string>
     <!-- State of a fold: collapsed. -->
@@ -678,7 +678,7 @@
 
     <!-- Live turn renderers -->
     <!-- Accessibility: open the running turn full screen. -->
-    <string name="chat_tap_in_turn">Abrir el turno con Tap-In</string>
+    <string name="chat_tap_in_turn">Ver el turno</string>
     <!-- Matrix is a protocol name. -->
     <string name="chat_stream_dropped">Se cortó la transmisión — recuperando con la sincronización de Matrix…</string>
 
@@ -738,7 +738,7 @@
     <string name="chat_done">Listo</string>
 
     <!-- Empty-state illustrations (accessibility descriptions) -->
-    <string name="chat_art_mission_board">Un tablero de misiones vacío con el bastón del heraldo apoyado en él</string>
+    <string name="chat_art_mission_board">Un tablero de tareas vacío con el bastón del heraldo apoyado en él</string>
     <string name="chat_art_winged_clock">Un reloj con alas y una flecha curvándose a su alrededor</string>
     <string name="chat_art_robot">Una cabeza de robot coronada con el orbe alado del heraldo, con un hueco vacío a cada lado</string>
     <string name="chat_art_folder">Una carpeta con una página que tiene dibujada una rama</string>

@@ -49,7 +49,7 @@
     <string name="work_artifact_err_no_answer">Bramka nie odpowiedziała.</string>
     <string name="work_artifact_err_download">Pobieranie nie powiodło się.</string>
 
-    <string name="work_shipyard">Stocznia</string>
+    <string name="work_shipyard">Kod</string>
     <string name="work_dismiss_error">Odrzuć ten błąd</string>
     <string name="work_ship_stage">Dodaj</string>
     <string name="work_ship_unstage">Wycofaj</string>
@@ -228,7 +228,7 @@
     <string name="work_runs_script_no_transcript">skrypt, bez transkryptu</string>
     <string name="work_runs_since_last">od ostatniego uruchomienia · %1$s</string>
     <string name="work_runs_delta_more">%1$s jeszcze %2$d</string>
-    <string name="work_runs_older">Starsze uruchomienia (%1$d) w Bramka ▸ Sesje</string>
+    <string name="work_runs_older">Starsze uruchomienia (%1$d) w Połączenie ▸ Sesje</string>
     <string name="work_runs_failed_streak">NIEUDANE Z RZĘDU: %1$d</string>
     <string name="work_runs_last_failed">OSTATNIE URUCHOMIENIE NIEUDANE</string>
     <string name="work_runs_copy_error">Kopiuj błąd</string>
@@ -281,8 +281,8 @@
     <string name="work_dismiss">Odrzuć</string>
     <string name="work_turn_on">Włącz</string>
 
-    <string name="work_missions">Misje</string>
-    <string name="work_mission_new">Nowa misja</string>
+    <string name="work_missions">Zadania</string>
+    <string name="work_mission_new">Nowe zadanie</string>
     <string name="work_lane_needs_you">Czeka na ciebie</string>
     <string name="work_lane_running">W toku</string>
     <string name="work_lane_ready">Gotowe do startu</string>
@@ -319,28 +319,28 @@
     <string name="work_missions_n_running">w toku: %1$d</string>
     <string name="work_missions_board_named">tablica: %1$s</string>
     <string name="work_missions_board_default">tablica agenta</string>
-    <string name="work_missions_search">Znajdź misję</string>
+    <string name="work_missions_search">Znajdź zadanie</string>
     <string name="work_missions_nobody">Nikt</string>
     <string name="work_missions_unreachable">Tablica niedostępna</string>
     <string name="work_missions_no_match">Nic nie pasuje</string>
     <string name="work_missions_no_match_body">Żadna karta tego nie zawiera. Wyczyść wyszukiwanie, aby zobaczyć całą tablicę.</string>
     <string name="work_missions_no_match_owner_body">Żadna karta tego właściciela tego nie zawiera. Wyczyść wyszukiwanie, aby zobaczyć całą tablicę.</string>
-    <string name="work_missions_empty">Brak misji na tablicy</string>
-    <string name="work_missions_empty_body">Daj agentowi misję. Triaż najpierw odkłada ją do specyfikacji; w przeciwnym razie podejmie ją dyspozytor.</string>
+    <string name="work_missions_empty">Brak zadań na tablicy</string>
+    <string name="work_missions_empty_body">Daj agentowi zadanie. Triaż najpierw odkłada je do specyfikacji; w przeciwnym razie podejmie je dyspozytor.</string>
     <string name="work_missions_unselect_lane">Odznacz kolumnę</string>
     <string name="work_missions_select_all">Zaznacz wszystko</string>
     <string name="work_missions_clear_done">Wyczyść gotowe</string>
     <plurals name="work_missions_clear_title">
-        <item quantity="one">Wyczyścić %d gotową misję?</item>
-        <item quantity="few">Wyczyścić %d gotowe misje?</item>
-        <item quantity="many">Wyczyścić %d gotowych misji?</item>
-        <item quantity="other">Wyczyścić %d gotowej misji?</item>
+        <item quantity="one">Wyczyścić %d gotowe zadanie?</item>
+        <item quantity="few">Wyczyścić %d gotowe zadania?</item>
+        <item quantity="many">Wyczyścić %d gotowych zadań?</item>
+        <item quantity="other">Wyczyścić %d gotowego zadania?</item>
     </plurals>
     <plurals name="work_missions_archive_title">
-        <item quantity="one">Zarchiwizować %d misję?</item>
-        <item quantity="few">Zarchiwizować %d misje?</item>
-        <item quantity="many">Zarchiwizować %d misji?</item>
-        <item quantity="other">Zarchiwizować %d misji?</item>
+        <item quantity="one">Zarchiwizować %d zadanie?</item>
+        <item quantity="few">Zarchiwizować %d zadania?</item>
+        <item quantity="many">Zarchiwizować %d zadań?</item>
+        <item quantity="other">Zarchiwizować %d zadania?</item>
     </plurals>
     <string name="work_missions_clear_body">Każda karta z Gotowych zniknie z tablicy.</string>
     <string name="work_missions_archive_body">Znikną z tablicy.</string>
@@ -355,9 +355,9 @@
     <string name="work_missions_archiving">Archiwizowanie %1$d z %2$d…</string>
     <string name="work_missions_archiving_failed">Archiwizowanie %1$d z %2$d… · nieudane: %3$d</string>
     <string name="work_missions_selected">Zaznaczono: %1$d</string>
-    <string name="work_alerts_hint">Daj znać, gdy misje się skończą</string>
-    <string name="work_alerts_hint_body">Powiadomienie, gdy misja się kończy, blokuje lub jest porzucana</string>
-    <string name="work_missions_give_mission">Daj mu misję</string>
+    <string name="work_alerts_hint">Daj znać, gdy zadania się skończą</string>
+    <string name="work_alerts_hint_body">Powiadomienie, gdy zadanie się kończy, blokuje lub jest porzucane</string>
+    <string name="work_missions_give_mission">Daj mu zadanie</string>
 
     <string name="work_edit">Edytuj</string>
     <string name="work_less">Mniej</string>
@@ -376,7 +376,7 @@
         <item quantity="other">%d błędu</item>
     </plurals>
     <string name="work_mission_selected">Zaznaczona</string>
-    <string name="work_mission_load_failed">Nie udało się wczytać tej misji: %1$s</string>
+    <string name="work_mission_load_failed">Nie udało się wczytać tego zadania: %1$s</string>
     <string name="work_mission_run_title">%1$s · uruchomienie #%2$d</string>
     <string name="work_mission_note_approve">Notatka (odbiorca: %1$s) — opcjonalna przy akceptacji, wymagana przy prośbie o zmiany</string>
     <string name="work_mission_note_answer">Twoja odpowiedź. Przeczyta ją: %1$s</string>
@@ -448,17 +448,17 @@
     <string name="work_mission_notify_on">Po zakończeniu w twoim pokoju pojawi się prawdziwa wiadomość</string>
     <string name="work_mission_priority">Priorytet — wyższe idą pierwsze</string>
     <string name="work_mission_priority_normal">Normalny</string>
-    <string name="work_mission_edit">Edytuj misję</string>
+    <string name="work_mission_edit">Edytuj zadanie</string>
     <string name="work_mission_owner">Właściciel</string>
 
     <string name="work_link_off">Hermes Link jest wyłączony — włącz go w Ustawieniach</string>
     <string name="work_board_unavailable">tablica niedostępna</string>
     <string name="work_gateway_no_answer">Bramka nie odpowiedziała.</string>
-    <string name="work_alerts_armed">Alerty misji włączone — telefon da znać, gdy misja się skończy (Ustawienia ▸ Alerty misji)</string>
+    <string name="work_alerts_armed">Alerty zadań włączone — telefon da znać, gdy zadanie się skończy (Ustawienia ▸ Alerty zadań)</string>
     <string name="work_alert_need_session">Najpierw otwórz sesję — alerty trafiają do ostatnio otwartego czatu</string>
     <string name="work_alert_failed">Alert nie powiódł się: %1$s</string>
-    <string name="work_mission_created">Misja utworzona</string>
-    <string name="work_mission_created_triage">Misja utworzona (triaż)</string>
+    <string name="work_mission_created">Zadanie utworzone</string>
+    <string name="work_mission_created_triage">Zadanie utworzone (triaż)</string>
     <string name="work_create_failed">Tworzenie nie powiodło się: %1$s</string>
     <string name="work_comment_failed">Komentarz nie powiódł się: %1$s</string>
     <string name="work_answered_status">Odpowiedziano — z powrotem w: %1$s</string>
@@ -466,7 +466,7 @@
     <string name="work_answered_stays">Odpowiedziano — karta zostaje na miejscu (bramka jeszcze nie umie odblokować)</string>
     <string name="work_answered">Odpowiedziano</string>
     <string name="work_reply_failed">Odpowiedź nie powiodła się: %1$s</string>
-    <string name="work_approved">Zaakceptowano — misja gotowa</string>
+    <string name="work_approved">Zaakceptowano — zadanie gotowe</string>
     <string name="work_changes_requested_status">Poproszono o zmiany — z powrotem w: %1$s</string>
     <string name="work_changes_requested">Poproszono o zmiany — wraca do wykonawcy</string>
     <string name="work_verdict_needs_plugin">%1$s wymaga wtyczki bramki 2.14</string>
@@ -474,11 +474,11 @@
     <string name="work_model_pin_failed">Przypięcie modelu nie powiodło się: %1$s</string>
     <string name="work_depth_pin_failed">Przypięcie głębokości nie powiodło się: %1$s</string>
     <string name="work_mission_edit_refused">Edycja odrzucona: %1$s</string>
-    <string name="work_mission_updated">Misja zaktualizowana</string>
+    <string name="work_mission_updated">Zadanie zaktualizowane</string>
     <string name="work_ship_committed">Zatwierdzono %1$s</string>
     <string name="work_ship_committed_pushed">Zatwierdzono %1$s i wypchnięto</string>
     <string name="work_ship_pushed">Wypchnięto %1$s</string>
-    <string name="work_ship_off">Stocznia jest wyłączona na bramce (keryx.git.enabled).</string>
+    <string name="work_ship_off">Kod jest wyłączony na bramce (keryx.git.enabled).</string>
     <string name="work_job_scheduled">Zadanie zaplanowane</string>
     <string name="work_job_updated">Zadanie zaktualizowane</string>
     <string name="work_job_save_failed">Nie udało się zapisać: %1$s</string>

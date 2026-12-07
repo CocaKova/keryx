@@ -6,11 +6,11 @@
     <string name="settings_row_account_identity">Cuenta</string>
     <string name="settings_row_account_transport">Transporte</string>
     <string name="settings_row_agent_telemetry">Mostrar telemetría</string>
-    <string name="settings_row_agent_alerts">Alertas de misiones</string>
+    <string name="settings_row_agent_alerts">Alertas de tareas</string>
     <string name="settings_row_agent_resume">Reabrir el último chat al iniciar</string>
     <string name="settings_row_agent_starters">Sugerencias en chats vacíos</string>
     <string name="settings_row_agent_sticky_model">Las sesiones nuevas usan el último modelo elegido</string>
-    <string name="settings_row_companion_pick">Compañero</string>
+    <string name="settings_row_companion_pick">Mascota</string>
     <string name="settings_row_connection_gateway">Pasarelas</string>
     <string name="settings_row_connection_fleet_resume">Al iniciar, volver a la última pasarela usada</string>
     <string name="settings_row_connection_insecure">Permitir certificados autofirmados</string>
@@ -31,7 +31,7 @@
     <string name="settings_row_appearance_transition">Transición de sala</string>
     <string name="settings_row_privacy_lock">Bloqueo biométrico</string>
     <string name="settings_row_privacy_e2ee">Cifrado de extremo a extremo</string>
-    <string name="settings_row_privacy_senses">Sentidos</string>
+    <string name="settings_row_privacy_senses">Contexto del teléfono</string>
     <string name="settings_row_sessions_archived">Sesiones archivadas</string>
     <string name="settings_row_sessions_prune">Limpiar sesiones</string>
     <string name="settings_row_about_tour">Hacer el recorrido</string>
@@ -40,10 +40,10 @@
     <!-- Settings: the names of its pages (also shown upper-cased as the page title). -->
     <string name="settings_section_account">Cuenta</string>
     <string name="settings_section_agent">Agente</string>
-    <string name="settings_section_companion">Compañero</string>
-    <string name="settings_section_gateway">Pasarela</string>
+    <string name="settings_section_companion">Mascota</string>
+    <string name="settings_section_gateway">Conexión</string>
     <string name="settings_section_connection">Conexión</string>
-    <string name="settings_section_hermes_link">Hermes Link</string>
+    <string name="settings_section_hermes_link">Conexión</string>
     <string name="settings_section_voice">Voz</string>
     <string name="settings_section_appearance">Apariencia</string>
     <string name="settings_section_privacy">Privacidad y seguridad</string>
@@ -80,7 +80,7 @@
     <string name="settings_hub_connection_blank">Homeserver y agente</string>
     <string name="settings_link_streaming">Tokens en vivo</string>
     <string name="settings_hub_agent_blank">Cerebro, telemetría y alertas</string>
-    <string name="settings_hub_companion_blank">La mascota del menú lateral</string>
+    <string name="settings_hub_companion_blank">La cara de tu menú lateral</string>
     <string name="settings_hub_voice_dictation">Dictado</string>
     <string name="settings_hub_voice_autospeak">Lectura automática</string>
     <string name="settings_hub_voice_default">Respuestas habladas al tocar</string>
@@ -124,24 +124,24 @@
     <!-- Label: the gateway's current state (e.g. running). -->
     <string name="settings_brain_state">Estado</string>
     <string name="settings_brain_probing">Consultando la pasarela…</string>
-    <string name="settings_brain_console">Consola en vivo — los controles, trabajos, sesiones, habilidades y herramientas están en la Pasarela.</string>
+    <string name="settings_brain_console">Consola en vivo — los controles, la programación, las sesiones, habilidades y herramientas están en Conexión.</string>
     <!-- Card title: how the agent makes itself seen and heard. -->
     <string name="settings_card_presence">Presencia</string>
     <string name="settings_telemetry_sub">Los avisos automáticos y el pie de ejecución como bloques discretos. La revisión de automejora siempre se muestra</string>
-    <string name="settings_alerts_sub">Avisa cuando una misión en cualquiera de tus pasarelas se completa, se bloquea o se abandona — se comprueba en segundo plano cada 15 minutos</string>
+    <string name="settings_alerts_sub">Avisa cuando una tarea en cualquiera de tus pasarelas se completa, se bloquea o se abandona — se comprueba en segundo plano cada 15 minutos</string>
     <string name="settings_resume_sub">Desactivado: cada arranque en frío empieza en el menú lateral</string>
     <string name="settings_starters_sub">Un chat nuevo ofrece recordatorios y cosas que preguntar en lugar de una página en blanco</string>
     <string name="settings_starters_ai">Escritas a partir de tus chats</string>
     <string name="settings_starters_ai_sub">El modelo de títulos de la pasarela las redacta a partir de tus temas recientes y notas de perfil — una pequeña llamada al modelo por agente cada pocas horas, que se cobra si ese modelo es uno de pago en la nube. Desactivado: un conjunto genérico, sin llamadas al modelo</string>
     <string name="settings_starters_reminders">Recordatorios</string>
-    <string name="settings_starters_reminders_sub">Misiones que te esperan, respuestas sin leer y una rutina próxima</string>
+    <string name="settings_starters_reminders_sub">Tareas que te esperan, respuestas sin leer y una rutina próxima</string>
     <string name="settings_sticky_sub">Desactivado: cada sesión nueva empieza con el predeterminado de la pasarela</string>
 
     <!-- Settings › Companion (an animated mascot in the drawer). -->
     <string name="settings_companion_lives">Vive en la cabecera del menú lateral — corre mientras el agente trabaja</string>
-    <string name="settings_companion_none">Aún no has adoptado ningún compañero — elige uno del petdex de la pasarela.</string>
-    <string name="settings_companion_change">Elegir otro compañero</string>
-    <string name="settings_companion_choose">Elegir un compañero</string>
+    <string name="settings_companion_none">Aún no has adoptado ninguna mascota — elige una del petdex de la pasarela.</string>
+    <string name="settings_companion_change">Elegir otra mascota</string>
+    <string name="settings_companion_choose">Elegir una mascota</string>
 
     <!-- Settings › Gateway / Connection. -->
     <string name="settings_fleet_resume_on">Un arranque en frío abre donde lo dejaste</string>
@@ -166,7 +166,7 @@
     <string name="settings_reauth_failed">Falló.</string>
     <!-- Button: sign in. -->
     <string name="settings_login">Iniciar sesión</string>
-    <string name="settings_link_direct_sub">El servidor de API detrás de Misiones, Ejecuciones, Astillero y el espacio Pasarela — el chat en sí se transmite por la conexión directa</string>
+    <string name="settings_link_direct_sub">El servidor de API detrás de Tareas, Programación, Código y Conexión — el chat en sí se transmite por la conexión directa</string>
     <string name="settings_link_matrix_sub">Transmite las respuestas por el canal lateral de la pasarela (SSE); si no responde, vuelve a la sincronización de Matrix</string>
     <string name="settings_gateway_api_key">Clave de API de la pasarela</string>
     <string name="settings_test_link">Probar conexión</string>
@@ -413,7 +413,7 @@
     <string name="settings_login_matrix_title">Conéctate a tu homeserver</string>
     <string name="settings_login_pitch_watch">Dale un trabajo a tu agente y mira cada paso que da.</string>
     <string name="settings_login_pitch_notify">Entérate en cuanto termine, desde la pantalla de bloqueo.</string>
-    <string name="settings_login_pitch_missions">Encarga trabajos largos como misiones y vuelve a por los resultados.</string>
+    <string name="settings_login_pitch_missions">Encarga trabajos largos como tareas y vuelve a por los resultados.</string>
     <!-- Button: try the built-in demo instead of connecting. -->
     <string name="settings_login_look_around">Echar un vistazo primero</string>
     <string name="settings_login_demo_blurb">Una demo con un recorrido corto. Nada sale de tu teléfono.</string>
@@ -513,7 +513,7 @@
     <string name="settings_senses_note">Va dentro de tus propios mensajes, cifrado de extremo a extremo. Nada sale del teléfono hasta que envías.</string>
 
     <!-- Tap-In: a live view of the agent's running turn. -->
-    <string name="settings_tapin_title">Tap-In</string>
+    <string name="settings_tapin_title">Míralo trabajar</string>
     <string name="settings_tapin_just_started">recién empezado</string>
     <string name="settings_tapin_nothing_yet">aún no hay nada que mostrar</string>
     <!-- Section: the list of tool calls the turn made, in order. -->

@@ -87,7 +87,7 @@ data class HubPanel(
      *  doesn't show one that only ever errors. */
     val shown: @Composable (ChatViewModel) -> Boolean = { true },
     /** The labelled card the landing files it under (makeover) — [AGENT_GROUPS] orders them. */
-    val group: String = "Machine",
+    val group: String = "Runs",
     /** A short count or value at the row's end ("12", "9 of 12"); null for none. */
     val trailing: @Composable (ChatViewModel) -> String? = { null },
     /** The label as the screen shows it, from strings (makeover spokes, ready for translation);
@@ -99,99 +99,43 @@ data class HubPanel(
 @Composable
 internal fun HubPanel.shownLabel(): String = labelRes?.let { androidx.compose.ui.res.stringResource(it) } ?: label
 
-/** The landing's cards, in order: what the agent thinks with, reaches, does, and is. */
-val AGENT_GROUPS = listOf("Mind", "Reach", "Work", "Self", "Machine")
+/**
+ * The landing's cards, in order (3.2 places): what the agent knows, what it can use, and how it
+ * runs. Five cards (Mind, Reach, Work, Self, Machine) named the parts of an agent; three name the
+ * questions people bring to its page, so each answer is one card away.
+ */
+val AGENT_GROUPS = listOf("Knows", "Uses", "Runs")
 
 /** A card's heading as the screen shows it; [AGENT_GROUPS] keeps the stable English ids. */
 @Composable
 private fun agentGroupLabel(group: String): String = when (group) {
-    "Mind" -> stringResource(R.string.agent_group_mind)
-    "Reach" -> stringResource(R.string.agent_group_reach)
-    "Work" -> stringResource(R.string.agent_group_work)
-    "Self" -> stringResource(R.string.agent_group_self)
-    "Machine" -> stringResource(R.string.agent_group_machine)
+    "Knows" -> stringResource(R.string.place32_group_knows)
+    "Uses" -> stringResource(R.string.place32_group_uses)
+    "Runs" -> stringResource(R.string.place32_group_runs)
     else -> group
 }
+
+/** The agent's own settings (3.2: moved here from Settings, which is only the app now). */
+internal const val AGENT_SETTINGS_SPOKE = "agent-settings"
 
 private const val HUB_POLL_MS = 10_000L
 private const val LANDING = "status"
 
-/** The spokes, in the order the landing lists them: changing the machine, then reading it. */
+/** The spokes, in the order the landing lists them, card by card (3.2): knows, uses, runs. */
 val GATEWAY_SPOKES: List<HubPanel> = listOf(
     HubPanel(
-        id = "controls",
-        label = "Controls",
-        labelRes = R.string.agent_spoke_controls,
-        icon = KeryxGlyphs.Sliders,
-        refresh = { vm -> vm.hub.refreshConfig(); vm.hub.refreshBrains(); vm.hub.refreshReasoningCaps() },
-        subtitle = { vm ->
-            val caps by vm.hub.reasoningCaps.collectAsState()
-            caps?.model?.takeIf { it.isNotBlank() }?.let { stringResource(R.string.agent_controls_sub_model, it) }
-                ?: stringResource(R.string.agent_controls_sub)
-        },
-        content = { ControlsTab(it.viewModel) },
-        group = "Mind",
-    ),
-    HubPanel(
-        id = "update",
-        label = "Update",
-        labelRes = R.string.agent_spoke_update,
-        icon = KeryxGlyphs.Download,
-        refresh = { vm -> vm.hermesUpdate.refresh() },
-        subtitle = { vm -> updateSubtitle(vm) },
-        content = { UpdateTab(it.viewModel) },
-        group = "Machine",
+        id = "memory",
+        label = "Memory",
+        labelRes = R.string.agent_spoke_memory,
+        icon = KeryxGlyphs.Bookmark,
+        refresh = { vm -> vm.memory.refresh() },
+        subtitle = { vm -> memorySubtitle(vm) },
+        content = { MemoryTab(it.viewModel) },
+        group = "Knows",
         shown = { vm ->
-            val available by vm.hermesUpdate.available.collectAsState()
-            available != false
+            val available by vm.memory.available.collectAsState()
+            vm.transportIsDirect && available != false
         },
-    ),
-    HubPanel(
-        id = "jobs",
-        label = "Jobs",
-        labelRes = R.string.agent_spoke_jobs,
-        icon = KeryxGlyphs.Calendar,
-        live = true,
-        refresh = { vm -> vm.hub.refreshJobs() },
-        subtitle = { stringResource(R.string.agent_jobs_sub) },
-        content = { JobsTab(it.viewModel) },
-        group = "Work",
-        trailing = { vm ->
-            val jobs by vm.hub.jobs.collectAsState()
-            jobs.data?.size?.toString()
-        },
-    ),
-    HubPanel(
-        id = "sessions",
-        label = "Sessions",
-        labelRes = R.string.agent_spoke_sessions,
-        icon = KeryxGlyphs.Stack,
-        live = true,
-        refresh = { vm -> vm.hub.refreshSessions() },
-        subtitle = { stringResource(R.string.agent_sessions_sub) },
-        content = { SessionsTab(it.viewModel, it.closeSpace) },
-        group = "Work",
-        trailing = { vm ->
-            val sessions by vm.hub.sessions.collectAsState()
-            sessions.data?.size?.toString()
-        },
-    ),
-    // Makeover: what the work cost — the dashboard's Analytics, on the agent's page.
-    HubPanel(
-        id = "usage",
-        label = "Usage",
-        labelRes = chat.keryx.app.R.string.mk_usage,
-        icon = KeryxGlyphs.Bars,
-        refresh = { vm -> vm.agent.refreshUsage() },
-        subtitle = { vm -> usageSubtitle(vm) },
-        content = { UsageTab(it.viewModel) },
-        shown = { vm ->
-            // Only once the gateway has answered: no door (Matrix, the demo) means no row at all.
-            val available by vm.agent.usageAvailable.collectAsState()
-            vm.transportIsDirect && available == true
-        },
-        group = "Work",
-        trailing = { vm -> usageTrailing(vm) },
     ),
     HubPanel(
         id = "skills",
@@ -201,7 +145,7 @@ val GATEWAY_SPOKES: List<HubPanel> = listOf(
         refresh = { vm -> vm.hub.refreshSkills() },
         subtitle = { stringResource(R.string.agent_skills_sub) },
         content = { SkillsTab(it.viewModel) },
-        group = "Mind",
+        group = "Knows",
         trailing = { vm ->
             val skills by vm.hub.skills.collectAsState()
             skills.data?.let { l ->
@@ -210,18 +154,23 @@ val GATEWAY_SPOKES: List<HubPanel> = listOf(
         },
     ),
     HubPanel(
-        id = "memory",
-        label = "Memory",
-        labelRes = R.string.agent_spoke_memory,
-        icon = KeryxGlyphs.Bookmark,
-        refresh = { vm -> vm.memory.refresh() },
-        subtitle = { vm -> memorySubtitle(vm) },
-        content = { MemoryTab(it.viewModel) },
-        group = "Mind",
-        shown = { vm ->
-            val available by vm.memory.available.collectAsState()
-            vm.transportIsDirect && available != false
+        id = "soul",
+        label = "Soul",
+        labelRes = R.string.agent_spoke_soul,
+        icon = KeryxGlyphs.Star,
+        refresh = { vm -> vm.agent.refreshSoul() },
+        subtitle = { vm ->
+            val soul by vm.agent.soul.collectAsState()
+            soul.data?.let { s -> if (s.exists) soulGist(s.content) else stringResource(R.string.agent_soul_sub_none) }
+                ?: stringResource(R.string.agent_soul_sub)
         },
+        content = { SoulTab(it.viewModel) },
+        shown = { vm ->
+            // Only once the gateway has answered: no door (Matrix, the demo) means no row at all.
+            val available by vm.agent.soulAvailable.collectAsState()
+            vm.transportIsDirect && available == true
+        },
+        group = "Knows",
     ),
     HubPanel(
         id = "tools",
@@ -231,7 +180,7 @@ val GATEWAY_SPOKES: List<HubPanel> = listOf(
         refresh = { vm -> vm.hub.refreshToolsets() },
         subtitle = { stringResource(R.string.agent_tools_sub) },
         content = { ToolsTab(it.viewModel) },
-        group = "Reach",
+        group = "Uses",
         trailing = { vm ->
             val toolsets by vm.hub.toolsets.collectAsState()
             toolsets.data?.toolsets?.size?.toString()
@@ -255,7 +204,7 @@ val GATEWAY_SPOKES: List<HubPanel> = listOf(
             val available by vm.agent.mcpAvailable.collectAsState()
             vm.transportIsDirect && available == true
         },
-        group = "Reach",
+        group = "Uses",
         trailing = { vm ->
             val mcp by vm.agent.mcp.collectAsState()
             mcp.data?.let { l -> stringResource(R.string.agent_n_of_m, l.count { it.enabled }, l.size) }
@@ -280,30 +229,58 @@ val GATEWAY_SPOKES: List<HubPanel> = listOf(
             val available by vm.agent.pluginsAvailable.collectAsState()
             vm.transportIsDirect && !vm.isDemo && available != false
         },
-        group = "Reach",
+        group = "Uses",
         trailing = { vm ->
             val plugins by vm.agent.plugins.collectAsState()
             plugins.data?.filterNot { it.bundled }?.let { l -> stringResource(R.string.agent_n_of_m, l.count { it.enabled }, l.size) }
         },
     ),
     HubPanel(
-        id = "soul",
-        label = "Soul",
-        labelRes = R.string.agent_spoke_soul,
-        icon = KeryxGlyphs.Star,
-        refresh = { vm -> vm.agent.refreshSoul() },
-        subtitle = { vm ->
-            val soul by vm.agent.soul.collectAsState()
-            soul.data?.let { s -> if (s.exists) soulGist(s.content) else stringResource(R.string.agent_soul_sub_none) }
-                ?: stringResource(R.string.agent_soul_sub)
+        id = "sessions",
+        label = "Sessions",
+        labelRes = R.string.agent_spoke_sessions,
+        icon = KeryxGlyphs.Stack,
+        live = true,
+        refresh = { vm -> vm.hub.refreshSessions() },
+        subtitle = { stringResource(R.string.agent_sessions_sub) },
+        content = { SessionsTab(it.viewModel, it.closeSpace) },
+        group = "Runs",
+        trailing = { vm ->
+            val sessions by vm.hub.sessions.collectAsState()
+            sessions.data?.size?.toString()
         },
-        content = { SoulTab(it.viewModel) },
+    ),
+    HubPanel(
+        id = "jobs",
+        label = "Jobs",
+        labelRes = R.string.agent_spoke_jobs,
+        icon = KeryxGlyphs.Calendar,
+        live = true,
+        refresh = { vm -> vm.hub.refreshJobs() },
+        subtitle = { stringResource(R.string.agent_jobs_sub) },
+        content = { JobsTab(it.viewModel) },
+        group = "Runs",
+        trailing = { vm ->
+            val jobs by vm.hub.jobs.collectAsState()
+            jobs.data?.size?.toString()
+        },
+    ),
+    // Makeover: what the work cost — the dashboard's Analytics, on the agent's page.
+    HubPanel(
+        id = "usage",
+        label = "Usage",
+        labelRes = chat.keryx.app.R.string.mk_usage,
+        icon = KeryxGlyphs.Bars,
+        refresh = { vm -> vm.agent.refreshUsage() },
+        subtitle = { vm -> usageSubtitle(vm) },
+        content = { UsageTab(it.viewModel) },
         shown = { vm ->
             // Only once the gateway has answered: no door (Matrix, the demo) means no row at all.
-            val available by vm.agent.soulAvailable.collectAsState()
+            val available by vm.agent.usageAvailable.collectAsState()
             vm.transportIsDirect && available == true
         },
-        group = "Self",
+        group = "Runs",
+        trailing = { vm -> usageTrailing(vm) },
     ),
     HubPanel(
         id = "health",
@@ -314,7 +291,52 @@ val GATEWAY_SPOKES: List<HubPanel> = listOf(
         refresh = { vm -> vm.hub.refreshHealth(); vm.hub.refreshModels() },
         subtitle = { stringResource(R.string.agent_status_sub) },
         content = { StatusTab(it.viewModel, it.health, it.closeSpace) },
-        group = "Machine",
+        // The old stat strip's context reading (3.2): how full the open chat's context is.
+        trailing = { vm ->
+            val context = stringResource(R.string.agent_stat_context)
+            agentContextPct(vm)?.let { "$it% $context" }
+        },
+        group = "Runs",
+    ),
+    HubPanel(
+        id = "update",
+        label = "Update",
+        labelRes = R.string.agent_spoke_update,
+        icon = KeryxGlyphs.Download,
+        refresh = { vm -> vm.hermesUpdate.refresh() },
+        subtitle = { vm -> updateSubtitle(vm) },
+        content = { UpdateTab(it.viewModel) },
+        group = "Runs",
+        shown = { vm ->
+            val available by vm.hermesUpdate.available.collectAsState()
+            available != false
+        },
+    ),
+    HubPanel(
+        id = "controls",
+        label = "Controls",
+        labelRes = R.string.agent_spoke_controls,
+        icon = KeryxGlyphs.Sliders,
+        refresh = { vm -> vm.hub.refreshConfig(); vm.hub.refreshBrains(); vm.hub.refreshReasoningCaps() },
+        subtitle = { vm ->
+            val caps by vm.hub.reasoningCaps.collectAsState()
+            caps?.model?.takeIf { it.isNotBlank() }?.let { stringResource(R.string.agent_controls_sub_model, it) }
+                ?: stringResource(R.string.agent_controls_sub)
+        },
+        content = { ControlsTab(it.viewModel) },
+        group = "Runs",
+    ),
+    // 3.2 places: Settings → Agent moved here. Settings is only the app now; what the agent
+    // shows and how a chat with it starts belongs on the agent's own page.
+    HubPanel(
+        id = AGENT_SETTINGS_SPOKE,
+        label = "Agent settings",
+        labelRes = R.string.place32_agent_settings,
+        icon = KeryxGlyphs.Person,
+        refresh = { vm -> vm.hub.refreshReasoningCaps(); vm.hub.refreshHealth() },
+        subtitle = { stringResource(R.string.place32_agent_settings_sub) },
+        content = { AgentSettingsTab(it.viewModel) },
+        group = "Runs",
     ),
 )
 
@@ -325,6 +347,10 @@ fun GatewaySpace(viewModel: ChatViewModel, health: LinkHealth, onDismiss: () -> 
     var spokeId by rememberSaveable { mutableStateOf<String?>(null) }
     val spoke = GATEWAY_SPOKES.firstOrNull { it.id == spokeId }
     BackHandler(enabled = spoke != null) { spokeId = null }
+    // A Settings search hit for one of the agent's own settings (3.2) lands on their spoke;
+    // the spoke scrolls to the row, lights it, and clears the request.
+    val agentJump by AgentPageJump.target.collectAsState()
+    LaunchedEffect(agentJump) { if (agentJump != null) spokeId = AGENT_SETTINGS_SPOKE }
 
     // The landing's own refresh: health, models, caps — and one pull of each spoke's data, so
     // the rows can say what is behind them. Once per opening; the spokes re-pull on visit.
@@ -367,7 +393,7 @@ fun GatewaySpace(viewModel: ChatViewModel, health: LinkHealth, onDismiss: () -> 
                     color = linkHealthColor(health),
                     alive = health == LinkHealth.LIVE || health == LinkHealth.OK,
                 )
-                Spacer(Modifier.width(6.dp))
+                Spacer(Modifier.width(KeryxSpacing.s))
                 Text(
                     text = linkHealthLabel(health) +
                         (gatewayUrl.takeIf { it.isNotBlank() }?.let { url ->
@@ -386,7 +412,7 @@ fun GatewaySpace(viewModel: ChatViewModel, health: LinkHealth, onDismiss: () -> 
             }
         },
     ) {
-        Spacer(Modifier.height(6.dp))
+        Spacer(Modifier.height(KeryxSpacing.xs))
         val scope = remember(viewModel, health, onDismiss) { HubPanelScope(viewModel, health, onDismiss) }
         // Stepping into a spoke and back is a page turn, not a pager — the same settle/leave
         // pair every other place uses.
@@ -410,9 +436,11 @@ fun GatewaySpace(viewModel: ChatViewModel, health: LinkHealth, onDismiss: () -> 
 }
 
 /**
- * The landing (makeover): the agent itself up top, three live numbers, then every spoke filed
- * into its labelled card with a count at the end — the Hermes Mobile bot page. The old landing's
- * brain rows, platforms and models live one tap down in Status.
+ * The landing (3.2 places): the agent itself up top (its live face, its name, one line of what it
+ * is doing), the three things people come here to do as raised tiles, then every spoke filed into
+ * one of three labelled cards with a count at the end. The old stat strip's numbers moved onto
+ * the rows they described: context on Status, the schedule's size on Schedule, live turns in the
+ * header. The brain rows, platforms and models live one tap down in Status.
  */
 @Composable
 private fun AgentLanding(
@@ -424,10 +452,13 @@ private fun AgentLanding(
     val panel by viewModel.hub.health.collectAsState()
     val console by viewModel.console.ui.collectAsState()
     androidx.compose.foundation.lazy.LazyColumn(
-        contentPadding = androidx.compose.foundation.layout.PaddingValues(start = 16.dp, end = 16.dp, bottom = 28.dp),
+        modifier = Modifier.keryxEdgeFade(top = KeryxSpacing.m, bottom = KeryxSpacing.xl),
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(
+            start = KeryxSpacing.gutter, end = KeryxSpacing.gutter, bottom = KeryxSpacing.xxl,
+        ),
     ) {
         item(key = "hero") { AgentHero(viewModel, health) }
-        item(key = "stats") { AgentStatStrip(viewModel, open) }
+        item(key = "quick") { AgentQuickTiles(viewModel, onDismiss) }
         item(key = "error") { PanelErrorLine(panel.error) }
         if (console.live) item(key = "live") {
             KeryxHubGroup {

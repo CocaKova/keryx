@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav32_chats">Chats</string>
+    <string name="nav32_open_agent">Åbn agentens side</string>
+    <string name="nav32_new_chat">Ny chat</string>
+    <string name="nav32_search_hint">Søg i chats og beskeder</string>
+    <string name="nav32_filter_everything">Alt</string>
+    <string name="nav32_filter_saved">Gemte</string>
+    <string name="nav32_filter_media">Medier</string>
+    <string name="nav32_this_chat">Denne chat</string>
+    <string name="nav32_section_messages">Beskeder</string>
+    <string name="nav32_section_files">Filer</string>
+    <string name="nav32_projects_all">Alle</string>
+    <string name="nav32_code">Kode</string>
+    <string name="nav32_code_sub">Gennemgå og udgiv ændringer i %1$s</string>
+    <string name="nav32_door_bots">Bots</string>
+    <string name="nav32_door_tasks">Opgaver</string>
+    <string name="nav32_door_schedule">Tidsplan</string>
+    <string name="nav32_door_settings">Indstillinger</string>
+    <string name="nav32_watch_it_work">Se den arbejde</string>
+    <string name="nav32_files_in_chat">Filer i denne chat</string>
+    <string name="nav32_delete_chat">Slet chat</string>
+    <string name="nav32_archive_row">Mediegitter og kalender</string>
+    <string name="nav32_archive_row_sub">Hvert foto og hver fil, eller en hvilken som helst dag</string>
+</resources>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav32_chats">Csevegések</string>
+    <string name="nav32_open_agent">Az ügynök oldalának megnyitása</string>
+    <string name="nav32_new_chat">Új csevegés</string>
+    <string name="nav32_search_hint">Keresés a csevegésekben és üzenetekben</string>
+    <string name="nav32_filter_everything">Minden</string>
+    <string name="nav32_filter_saved">Mentett</string>
+    <string name="nav32_filter_media">Média</string>
+    <string name="nav32_this_chat">Ez a csevegés</string>
+    <string name="nav32_section_messages">Üzenetek</string>
+    <string name="nav32_section_files">Fájlok</string>
+    <string name="nav32_projects_all">Mind</string>
+    <string name="nav32_code">Kód</string>
+    <string name="nav32_code_sub">A(z) %1$s változásainak átnézése és kiadása</string>
+    <string name="nav32_door_bots">Botok</string>
+    <string name="nav32_door_tasks">Feladatok</string>
+    <string name="nav32_door_schedule">Ütemezés</string>
+    <string name="nav32_door_settings">Beállítások</string>
+    <string name="nav32_watch_it_work">Nézd, ahogy dolgozik</string>
+    <string name="nav32_files_in_chat">Fájlok ebben a csevegésben</string>
+    <string name="nav32_delete_chat">Csevegés törlése</string>
+    <string name="nav32_archive_row">Médiarács és naptár</string>
+    <string name="nav32_archive_row_sub">Minden fotó és fájl, vagy bármelyik nap</string>
+</resources>

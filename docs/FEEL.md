@@ -84,10 +84,10 @@ One per surface. Status: planned, building, shipped.
 | Chat: rich blocks | Progress fills, charts draw and numbers count up as they scroll in. | planned |
 | Drawer / sessions | Pull past refresh and the mascot stretches out: release for a new chat, pull further for a call. | planned |
 | Bots | Mascots react when tapped. Changing a look rebuilds the dots into the new face. | planned |
-| Missions | Cards are thrown between lanes and flip over to show their trail. | planned |
-| Runs | A running job has a live pulse. Flick a job sideways to pause it. | planned |
+| Tasks | Cards are thrown between lanes and flip over to show their trail. | planned |
+| Schedule | A running job has a live pulse. Flick a job sideways to pause it. | planned |
 | Projects | Opening a project fans its sessions out of the card. | planned |
-| Shipyard / Gateway | The gateway's health as a heartbeat, not a status word. | planned |
+| Code / Connection | The gateway's health as a heartbeat, not a status word. | planned |
 | Call | The mascot becomes an orb that answers both voices. | planned |
 | Agent page | Memory as cards you flip through; skills open from their tile into the editor. | planned |
 | Settings | Switches snap; a theme change ripples out from the finger. | planned |

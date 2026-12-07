@@ -10,13 +10,13 @@
     <string name="chat_lens_unread">অপঠিত</string>
     <string name="chat_lens_archived">আর্কাইভ</string>
     <string name="chat_drawer_invites">আমন্ত্রণ</string>
-    <string name="chat_place_missions">মিশন</string>
-    <string name="chat_place_runs">রান</string>
+    <string name="chat_place_missions">টাস্ক</string>
+    <string name="chat_place_runs">সময়সূচি</string>
     <string name="chat_place_bots">বট</string>
     <string name="chat_place_projects">প্রজেক্ট</string>
-    <string name="chat_place_shipyard">শিপইয়ার্ড</string>
-    <string name="chat_place_archive">আর্কাইভ</string>
-    <string name="chat_place_gateway">গেটওয়ে</string>
+    <string name="chat_place_shipyard">কোড</string>
+    <string name="chat_place_archive">অনুসন্ধান</string>
+    <string name="chat_place_gateway">সংযোগ</string>
     <string name="chat_place_settings">সেটিংস</string>
     <string name="chat_return_to">%1$s-এ ফিরে যান</string>
     <string name="chat_bot_light_manage">%1$s পরিচালনা করুন</string>
@@ -35,7 +35,7 @@
     <string name="chat_demo_gateway">ডেমো গেটওয়ে</string>
     <string name="chat_demo_gateway_page">গেটওয়ে সংযুক্ত করলে তার পেজ এখানে থাকবে।</string>
     <string name="chat_connect">সংযুক্ত করুন</string>
-    <string name="chat_open_gateway">গেটওয়ে খুলুন</string>
+    <string name="chat_open_gateway">সংযোগ খুলুন</string>
     <string name="chat_settings">সেটিংস</string>
     <string name="chat_shelf_fold">%1$s গুটিয়ে নিন</string>
     <string name="chat_shelf_open">%1$s খুলুন</string>
@@ -169,7 +169,7 @@
     <string name="chat_action_saved">সেভ করা</string>
     <string name="chat_action_save">সেভ করুন</string>
     <string name="chat_action_unsave">সেভ করা থেকে সরান</string>
-    <string name="chat_action_keep_archive">আর্কাইভে রাখুন</string>
+    <string name="chat_action_keep_archive">সেভ করায় রাখুন</string>
     <string name="chat_action_stop">থামান</string>
     <string name="chat_action_read_aloud">পড়ে শোনান</string>
     <string name="chat_action_select">বাছুন</string>
@@ -184,7 +184,7 @@
     <string name="chat_action_delete_desc">মেসেজ মুছুন</string>
     <string name="chat_reply_attachment">অ্যাটাচমেন্ট</string>
     <string name="chat_reply_message">মেসেজ</string>
-    <string name="chat_archive_title">আর্কাইভ</string>
+    <string name="chat_archive_title">অনুসন্ধান</string>
     <string name="chat_archive_waking">ইনডেক্স জাগানো হচ্ছে…</string>
     <plurals name="chat_archive_reaching">
         <item quantity="one">%1$sটি মনে আছে · পুরোনোগুলো আনা হচ্ছে…</item>
@@ -210,7 +210,7 @@
     <string name="chat_archive_empty_body">সেশন স্ক্যান হওয়ার সাথে সাথে ইনডেক্স ভরে ওঠে। তখন অ্যাপের দেখা প্রতিটি মেসেজ মাত্র একটি সার্চ দূরে।</string>
     <string name="chat_archive_search_idle">অ্যাপের দেখা প্রতিটি মেসেজ, মাত্র একটি সার্চ দূরে।</string>
     <string name="chat_archive_no_hits">“%1$s”-এর জন্য এখনও কিছু নেই</string>
-    <string name="chat_archive_opening">আর্কাইভ খুলছে…</string>
+    <string name="chat_archive_opening">অনুসন্ধান খুলছে…</string>
     <string name="chat_archive_saved_empty_title">এখনও কিছু রাখা নেই</string>
     <string name="chat_archive_saved_empty_body">কোনো মেসেজ চেপে ধরে বুকমার্কে ট্যাপ করুন, তাহলে এখানে থাকবে।</string>
     <string name="chat_archive_looking">ইনডেক্সে খোঁজা হচ্ছে…</string>
@@ -293,7 +293,7 @@
     </plurals>
     <string name="chat_steps_fold">ধাপগুলো গুটিয়ে নিন</string>
     <string name="chat_steps_show">ধাপগুলো দেখান</string>
-    <string name="chat_tap_in_run">এই রানে Tap-In করুন</string>
+    <string name="chat_tap_in_run">এই রান দেখুন</string>
     <string name="chat_state_open">খোলা</string>
     <string name="chat_state_folded">গোটানো</string>
     <string name="chat_approval_needed">অনুমোদন দরকার</string>
@@ -475,7 +475,7 @@
     <string name="chat_hand_opens">খোলে</string>
     <string name="chat_skill_distilled">স্কিল তৈরি হয়েছে</string>
     <string name="chat_open_skill_forge">Skill Forge-এ খুলুন →</string>
-    <string name="chat_tap_in_turn">এই টার্নে Tap-In করুন</string>
+    <string name="chat_tap_in_turn">টার্নটি দেখুন</string>
     <string name="chat_stream_dropped">স্ট্রিম কেটে গেছে — Matrix সিঙ্ক দিয়ে ফেরানো হচ্ছে…</string>
     <string name="chat_context_direct_only">শুধু সরাসরি সংযোগই উইন্ডোর খুঁটিনাটি দিতে পারে।</string>
     <string name="chat_context_read_failed">উইন্ডো পড়া যায়নি</string>
@@ -506,7 +506,7 @@
     <string name="chat_show_drawing">ছবিটি দেখান</string>
     <string name="chat_drawing">আঁকা ছবি</string>
     <string name="chat_done">হয়ে গেছে</string>
-    <string name="chat_art_mission_board">একটি ফাঁকা মিশন বোর্ড, তাতে দূতের দণ্ড হেলান দেওয়া</string>
+    <string name="chat_art_mission_board">একটি ফাঁকা টাস্ক বোর্ড, তাতে দূতের দণ্ড হেলান দেওয়া</string>
     <string name="chat_art_winged_clock">ডানাওয়ালা একটি ঘড়ি, চারপাশে বাঁকানো একটি তীর</string>
     <string name="chat_art_robot">একটি রোবটের মাথা, ওপরে দূতের ডানাওয়ালা গোলক, দুপাশে ফাঁকা জায়গা</string>
     <string name="chat_art_folder">একটি ফোল্ডারে একটি পাতা, তাতে একটি ব্রাঞ্চ আঁকা</string>

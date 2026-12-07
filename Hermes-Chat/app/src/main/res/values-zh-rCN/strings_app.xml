@@ -29,7 +29,7 @@
     <string name="app_link_ok">Hermes Link 正常 — %1$s</string>
     <string name="app_link_failed">Hermes Link 失败：%1$s</string>
     <string name="app_connection_error">连接错误</string>
-    <string name="app_link_up_api_down">Hermes Link 已连接，但其背后的 Hermes API 服务器没有运行，所以任务和运行无法加载。请在 ~/.hermes/.env 中设置 API_SERVER_ENABLED=true 和 API_SERVER_KEY，然后重启网关。</string>
+    <string name="app_link_up_api_down">Hermes Link 已连接，但其背后的 Hermes API 服务器没有运行，所以任务和定时无法加载。请在 ~/.hermes/.env 中设置 API_SERVER_ENABLED=true 和 API_SERVER_KEY，然后重启网关。</string>
 
     <string name="app_pinned">已置顶</string>
     <string name="app_pinned_named">已置顶“%1$s”</string>
@@ -131,7 +131,7 @@
     <string name="app_export_unreadable">导出的内容无法读取。</string>
 
     <string name="app_unsaved">已从收藏中移除</string>
-    <string name="app_saved">已收藏 — 可在归档中找到</string>
+    <string name="app_saved">已收藏 — 可在搜索中找到</string>
     <string name="app_pet_adopt_failed">无法领养 %1$s</string>
 
     <string name="app_channel_messages">消息</string>
@@ -224,16 +224,16 @@
     <string name="app_tour_lenses_text">把列表筛选为等你处理、正在运行或未读的会话。</string>
     <string name="app_tour_missions_title">任务</string>
     <string name="app_tour_missions_text">以看板卡片的形式把较长的工作交给智能体。它会逐一处理，需要你时会来问你。</string>
-    <string name="app_tour_runs_title">运行</string>
+    <string name="app_tour_runs_title">定时</string>
     <string name="app_tour_runs_text">定时作业，以及每次运行的结果。</string>
     <string name="app_tour_bots_title">机器人</string>
     <string name="app_tour_bots_text">你的智能体的其他配置档。每个都有自己的记忆、技能和聊天。</string>
-    <string name="app_tour_archive_title">归档</string>
+    <string name="app_tour_archive_title">搜索</string>
     <string name="app_tour_archive_text">说过的一切都在这里，可在手机上搜索，网关离线时也可以。</string>
     <string name="app_tour_gateway_title">你的网关</string>
     <string name="app_tour_gateway_text_demo">连接你自己的 Hermes 后，这里会显示连接、模型和版本。你刚才看到的一切在真实网关上都一样：连上你的网关就能用。</string>
-    <string name="app_tour_gateway_text">连接、模型和 Hermes 版本。点按进入网关；齿轮打开设置，导览也在那里。</string>
-    <string name="app_tour_gateway_text_direct">连接、模型和 Hermes 版本。点按进入网关；齿轮打开设置，导览也在那里。有不止一个 Hermes？添加后可在这里切换。</string>
+    <string name="app_tour_gateway_text">你的智能体及其连接。点这里打开它的页面；设置在底部栏里，本导览也在那里。</string>
+    <string name="app_tour_gateway_text_direct">连接、模型和 Hermes 版本。点按进入连接；齿轮打开设置，导览也在那里。有不止一个 Hermes？添加后可在这里切换。</string>
     <string name="app_tour_cta_connect">连接你的网关</string>
     <string name="app_tour_cta_add_gateway">添加网关</string>
 
@@ -260,13 +260,13 @@
 
     <string name="app_hint_missions_title">任务</string>
     <string name="app_hint_missions_text">较长的工作以卡片形式放在这里。智能体会领取并逐一处理，需要你的卡片会移到最上面。点按 + 来分配一项。</string>
-    <string name="app_hint_runs_title">运行</string>
+    <string name="app_hint_runs_title">定时</string>
     <string name="app_hint_runs_text">按计划执行的工作，比如晨间简报或夜间检查。每次运行的结果都会出现在这里。告诉智能体，它就能帮你设置一个。</string>
     <string name="app_hint_bots_title">机器人</string>
     <string name="app_hint_bots_text">每个机器人都是你的 Hermes 的一个配置档，有自己的记忆、技能和聊天。打开一个与它对话，或把几个放进群聊。</string>
     <string name="app_hint_gateway_title">你的网关</string>
-    <string name="app_hint_gateway_text">你连接的 Hermes 运行状况如何，以及它背后有什么：模型和设置、工作、技能、记忆和工具。</string>
-    <string name="app_hint_tapin_title">Tap-In</string>
+    <string name="app_hint_gateway_text">你连接的 Hermes 运行状况如何，以及它背后有什么：模型和设置、定时、技能、记忆和工具。</string>
+    <string name="app_hint_tapin_title">观看工作过程</string>
     <string name="app_hint_tapin_text">全屏查看智能体工作：它在想什么、运行了哪些工具、派出了哪些助手。你也可以在这里引导它。</string>
     <string name="app_hint_artifact_title">智能体制作的页面</string>
     <string name="app_hint_artifact_text">智能体写的报告、草图和页面会在手机上的这里打开。用顶部的按钮保存或分享。</string>

@@ -34,7 +34,7 @@
     <string name="p2_story_working">%1$s is working on this</string>
     <!-- %1$s = how long ago the agent last reported in, e.g. "1 min ago". -->
     <string name="p2_story_last_sign">last sign of life %1$s</string>
-    <string name="p2_story_waiting_dependency">Waiting for another mission to finish first</string>
+    <string name="p2_story_waiting_dependency">Waiting for another task to finish first</string>
     <string name="p2_story_paused_moment">Paused for a moment. It carries on by itself</string>
     <!-- A mission that is on hold. -->
     <string name="p2_story_paused">Paused</string>
@@ -66,7 +66,7 @@
     <string name="p2_story_ev_timed_out">Ran out of time</string>
     <string name="p2_story_ev_gave_up">Gave up after several tries</string>
     <string name="p2_story_ev_reclaimed">Stopped and put back in line</string>
-    <string name="p2_story_ev_dependency">Waiting on another mission</string>
+    <string name="p2_story_ev_dependency">Waiting on another task</string>
     <string name="p2_story_ev_assigned">Handed over</string>
     <string name="p2_story_ev_commented">Note added</string>
     <string name="p2_story_ev_edited">Edited</string>

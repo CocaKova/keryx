@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav32_chats">Conversații</string>
+    <string name="nav32_open_agent">Deschide pagina agentului</string>
+    <string name="nav32_new_chat">Conversație nouă</string>
+    <string name="nav32_search_hint">Caută în conversații și mesaje</string>
+    <string name="nav32_filter_everything">Tot</string>
+    <string name="nav32_filter_saved">Salvate</string>
+    <string name="nav32_filter_media">Media</string>
+    <string name="nav32_this_chat">Această conversație</string>
+    <string name="nav32_section_messages">Mesaje</string>
+    <string name="nav32_section_files">Fișiere</string>
+    <string name="nav32_projects_all">Toate</string>
+    <string name="nav32_code">Cod</string>
+    <string name="nav32_code_sub">Revizuiește și livrează modificările din %1$s</string>
+    <string name="nav32_door_bots">Boți</string>
+    <string name="nav32_door_tasks">Sarcini</string>
+    <string name="nav32_door_schedule">Program</string>
+    <string name="nav32_door_settings">Setări</string>
+    <string name="nav32_watch_it_work">Privește-l lucrând</string>
+    <string name="nav32_files_in_chat">Fișierele din această conversație</string>
+    <string name="nav32_delete_chat">Șterge conversația</string>
+    <string name="nav32_archive_row">Grilă media și calendar</string>
+    <string name="nav32_archive_row_sub">Fiecare fotografie și fișier, sau orice zi</string>
+</resources>

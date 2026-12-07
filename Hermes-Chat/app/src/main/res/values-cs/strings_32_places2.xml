@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="place32_group_knows">Co ví</string>
+    <string name="place32_group_uses">Co může používat</string>
+    <string name="place32_group_runs">Jak běží</string>
+    <string name="place32_agent_settings">Nastavení agenta</string>
+    <string name="place32_agent_settings_sub">Telemetrie, návrhy, poslední chat</string>
+    <string name="place32_new_chat">Nový chat</string>
+    <string name="place32_idle">Nečinný</string>
+    <string name="place32_working">Pracuje</string>
+    <string name="place32_notifications">Oznámení</string>
+    <string name="place32_alerts">Upozornění</string>
+    <string name="place32_alerts_off">Žádná další upozornění</string>
+    <string name="place32_privacy_lock">Soukromí a zámek</string>
+    <string name="place32_connection_matrix">%1$s · Matrix</string>
+    <string name="place32_phone_shared">Sdíleno %1$d z %2$d</string>
+    <string name="place32_phone_none">Nic se nesdílí</string>
+    <string name="place32_settings_footer">Vše o samotném agentovi (model, paměť, dovednosti, duše) najdete na jeho stránce. Nastavení se týká jen aplikace.</string>
+    <string name="place32_link_title">Hermes Link (živý přenos)</string>
+    <string name="place32_hermes_agent">Agent Hermes</string>
+</resources>

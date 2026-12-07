@@ -20,16 +20,16 @@
     <!-- Section header: pending room invitations. -->
     <string name="chat_drawer_invites">Invites</string>
     <!-- A place in the app (the kanban board). -->
-    <string name="chat_place_missions">Missions</string>
+    <string name="chat_place_missions">Tasks</string>
     <!-- A place in the app: scheduled job runs (noun). -->
-    <string name="chat_place_runs">Runs</string>
+    <string name="chat_place_runs">Schedule</string>
     <string name="chat_place_bots">Bots</string>
     <string name="chat_place_projects">Projects</string>
     <!-- A place in the app for git work. -->
-    <string name="chat_place_shipyard">Shipyard</string>
+    <string name="chat_place_shipyard">Code</string>
     <!-- A place in the app (noun). -->
-    <string name="chat_place_archive">Archive</string>
-    <string name="chat_place_gateway">Gateway</string>
+    <string name="chat_place_archive">Search</string>
+    <string name="chat_place_gateway">Connection</string>
     <string name="chat_place_settings">Settings</string>
     <string name="chat_return_to">Back to %1$s</string>
     <string name="chat_bot_light_manage">Manage %1$s</string>
@@ -56,7 +56,7 @@
     <!-- Button: connect a gateway. -->
     <string name="chat_connect">Connect</string>
     <!-- Accessibility action label. -->
-    <string name="chat_open_gateway">Open the Gateway</string>
+    <string name="chat_open_gateway">Open Connection</string>
     <string name="chat_settings">Settings</string>
     <!-- Accessibility: collapse the named section. -->
     <string name="chat_shelf_fold">Fold %1$s</string>
@@ -235,7 +235,7 @@
     <string name="chat_action_saved">Saved</string>
     <string name="chat_action_save">Save</string>
     <string name="chat_action_unsave">Remove from Saved</string>
-    <string name="chat_action_keep_archive">Keep in Archive</string>
+    <string name="chat_action_keep_archive">Keep in Saved</string>
     <string name="chat_action_stop">Stop</string>
     <string name="chat_action_read_aloud">Read aloud</string>
     <string name="chat_action_select">Select</string>
@@ -256,7 +256,7 @@
 
     <!-- Archive -->
     <!-- Title of the Archive space (noun). -->
-    <string name="chat_archive_title">Archive</string>
+    <string name="chat_archive_title">Search</string>
     <string name="chat_archive_waking">waking the index…</string>
     <!-- %1$s is a formatted count of messages indexed so far. -->
     <plurals name="chat_archive_reaching">
@@ -291,7 +291,7 @@
     <string name="chat_archive_search_idle">Every message the app has ever seen, one search away.</string>
     <!-- %1$s is the search query. -->
     <string name="chat_archive_no_hits">Nothing yet for “%1$s”</string>
-    <string name="chat_archive_opening">Opening the archive…</string>
+    <string name="chat_archive_opening">Opening search…</string>
     <string name="chat_archive_saved_empty_title">Nothing kept yet</string>
     <string name="chat_archive_saved_empty_body">Long-press a message and tap the bookmark to keep it here.</string>
     <string name="chat_archive_looking">Looking through what\'s indexed…</string>
@@ -397,7 +397,7 @@
     <string name="chat_steps_fold">Fold the steps away</string>
     <string name="chat_steps_show">Show the steps</string>
     <!-- Accessibility: open this run full screen. -->
-    <string name="chat_tap_in_run">Tap in to this run</string>
+    <string name="chat_tap_in_run">Watch this run</string>
     <!-- State of a fold: expanded. -->
     <string name="chat_state_open">Open</string>
     <!-- State of a fold: collapsed. -->
@@ -678,7 +678,7 @@
 
     <!-- Live turn renderers -->
     <!-- Accessibility: open the running turn full screen. -->
-    <string name="chat_tap_in_turn">Tap in to the turn</string>
+    <string name="chat_tap_in_turn">Watch the turn</string>
     <!-- Matrix is a protocol name. -->
     <string name="chat_stream_dropped">Stream dropped — recovering via Matrix sync…</string>
 
@@ -738,7 +738,7 @@
     <string name="chat_done">Done</string>
 
     <!-- Empty-state illustrations (accessibility descriptions) -->
-    <string name="chat_art_mission_board">An empty mission board with the herald\'s staff leaning on it</string>
+    <string name="chat_art_mission_board">An empty task board with the herald\'s staff leaning on it</string>
     <string name="chat_art_winged_clock">A winged clock with an arrow curving round it</string>
     <string name="chat_art_robot">A robot head topped with the herald\'s winged orb, an empty place either side</string>
     <string name="chat_art_folder">A folder holding a page, with a branch drawn on it</string>

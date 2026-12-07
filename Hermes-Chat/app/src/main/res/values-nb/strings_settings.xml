@@ -3,11 +3,11 @@
     <string name="settings_row_account_identity">Konto</string>
     <string name="settings_row_account_transport">Transport</string>
     <string name="settings_row_agent_telemetry">Vis telemetri</string>
-    <string name="settings_row_agent_alerts">Oppdragsvarsler</string>
+    <string name="settings_row_agent_alerts">Oppgavevarsler</string>
     <string name="settings_row_agent_resume">Åpne siste chat ved oppstart</string>
     <string name="settings_row_agent_starters">Forslag i tomme chatter</string>
     <string name="settings_row_agent_sticky_model">Nye økter bruker sist valgte modell</string>
-    <string name="settings_row_companion_pick">Følgesvenn</string>
+    <string name="settings_row_companion_pick">Maskot</string>
     <string name="settings_row_connection_gateway">Gatewayer</string>
     <string name="settings_row_connection_fleet_resume">Gå tilbake til sist brukte gateway ved oppstart</string>
     <string name="settings_row_connection_insecure">Tillat selvsignerte sertifikater</string>
@@ -28,7 +28,7 @@
     <string name="settings_row_appearance_transition">Romovergang</string>
     <string name="settings_row_privacy_lock">Biometrisk applås</string>
     <string name="settings_row_privacy_e2ee">Ende-til-ende-kryptering</string>
-    <string name="settings_row_privacy_senses">Sanser</string>
+    <string name="settings_row_privacy_senses">Telefonkontekst</string>
     <string name="settings_row_sessions_archived">Arkiverte økter</string>
     <string name="settings_row_sessions_prune">Rydd opp i økter</string>
     <string name="settings_row_about_tour">Ta omvisningen</string>
@@ -36,10 +36,10 @@
     <string name="settings_row_about_version">Versjon</string>
     <string name="settings_section_account">Konto</string>
     <string name="settings_section_agent">Agent</string>
-    <string name="settings_section_companion">Følgesvenn</string>
-    <string name="settings_section_gateway">Gateway</string>
+    <string name="settings_section_companion">Maskot</string>
+    <string name="settings_section_gateway">Tilkobling</string>
     <string name="settings_section_connection">Tilkobling</string>
-    <string name="settings_section_hermes_link">Hermes Link</string>
+    <string name="settings_section_hermes_link">Tilkobling</string>
     <string name="settings_section_voice">Stemme</string>
     <string name="settings_section_appearance">Utseende</string>
     <string name="settings_section_privacy">Personvern og sikkerhet</string>
@@ -68,7 +68,7 @@
     <string name="settings_hub_connection_blank">Hjemmeserver og agent</string>
     <string name="settings_link_streaming">Direktestrømming av tokens</string>
     <string name="settings_hub_agent_blank">Hjerne, telemetri og varsler</string>
-    <string name="settings_hub_companion_blank">Maskoten i sidemenyen</string>
+    <string name="settings_hub_companion_blank">Ansiktet i sidemenyen din</string>
     <string name="settings_hub_voice_dictation">Diktering</string>
     <string name="settings_hub_voice_autospeak">Automatisk opplesning</string>
     <string name="settings_hub_voice_default">Talesvar ved trykk</string>
@@ -106,22 +106,22 @@
     <string name="settings_brain_reasoning">Resonnering</string>
     <string name="settings_brain_state">Tilstand</string>
     <string name="settings_brain_probing">Undersøker gatewayen…</string>
-    <string name="settings_brain_console">Live-konsoll — kontroller, jobber, økter, ferdigheter og verktøy ligger i Gateway.</string>
+    <string name="settings_brain_console">Live-konsoll — kontroller, tidsplan, økter, ferdigheter og verktøy ligger i Tilkobling.</string>
     <string name="settings_card_presence">Tilstedeværelse</string>
     <string name="settings_telemetry_sub">Automatiske statusmeldinger og runtime-bunnteksten som diskré blokker. Selvforbedringsgjennomgangen vises alltid</string>
-    <string name="settings_alerts_sub">Varsle når et oppdrag på en av gatewayene dine fullføres, blokkeres eller gis opp — sjekkes i bakgrunnen hvert 15. minutt</string>
+    <string name="settings_alerts_sub">Varsle når en oppgave på en av gatewayene dine fullføres, blokkeres eller gis opp — sjekkes i bakgrunnen hvert 15. minutt</string>
     <string name="settings_resume_sub">Av: hver kaldstart begynner i sidemenyen</string>
     <string name="settings_starters_sub">En ny chat tilbyr påminnelser og ting å spørre om i stedet for en blank side</string>
     <string name="settings_starters_ai">Skrevet ut fra chattene dine</string>
     <string name="settings_starters_ai_sub">Gatewayens tittelmodell lager dem ut fra de siste temaene dine og profilnotatene — ett lite modellkall per agent med noen timers mellomrom, som koster penger hvis modellen er en betalt skymodell. Av: et generelt sett, ingen modellkall</string>
     <string name="settings_starters_reminders">Påminnelser</string>
-    <string name="settings_starters_reminders_sub">Oppdrag som venter på deg, uleste svar og en rutine som snart skal kjøre</string>
+    <string name="settings_starters_reminders_sub">Oppgaver som venter på deg, uleste svar og en rutine som snart skal kjøre</string>
     <string name="settings_sticky_sub">Av: hver ny økt starter med gatewayens standard</string>
 
     <string name="settings_companion_lives">Bor øverst i sidemenyen — løper mens agenten jobber</string>
-    <string name="settings_companion_none">Ingen følgesvenn adoptert ennå — velg en fra gatewayens petdex.</string>
-    <string name="settings_companion_change">Velg en annen følgesvenn</string>
-    <string name="settings_companion_choose">Velg en følgesvenn</string>
+    <string name="settings_companion_none">Ingen maskot adoptert ennå — velg en fra gatewayens petdex.</string>
+    <string name="settings_companion_change">Velg en annen maskot</string>
+    <string name="settings_companion_choose">Velg en maskot</string>
 
     <string name="settings_fleet_resume_on">En kaldstart åpner der du slapp</string>
     <string name="settings_fleet_resume_off">En kaldstart åpner på Primær — skrivebordets standard</string>
@@ -143,7 +143,7 @@
     <string name="settings_login_ok">Vellykket!</string>
     <string name="settings_reauth_failed">Mislyktes.</string>
     <string name="settings_login">Logg inn</string>
-    <string name="settings_link_direct_sub">API-serveren bak Oppdrag, Kjøringer, Shipyard og Gateway-området — selve chatten strømmes over den direkte tilkoblingen</string>
+    <string name="settings_link_direct_sub">API-serveren bak Oppgaver, Tidsplan, Kode og Tilkobling — selve chatten strømmes over den direkte tilkoblingen</string>
     <string name="settings_link_matrix_sub">Strøm svar over gatewayens sidekanal (SSE); faller tilbake til Matrix-synk når den ikke kan nås</string>
     <string name="settings_gateway_api_key">Gateway-API-nøkkel</string>
     <string name="settings_test_link">Test tilkobling</string>
@@ -343,7 +343,7 @@
     <string name="settings_login_matrix_title">Koble til hjemmeserveren din</string>
     <string name="settings_login_pitch_watch">Gi agenten en jobb og følg hvert steg den tar.</string>
     <string name="settings_login_pitch_notify">Få vite det i det øyeblikket den er ferdig, rett på låseskjermen.</string>
-    <string name="settings_login_pitch_missions">Overlat lange jobber som oppdrag, og kom tilbake til resultatene.</string>
+    <string name="settings_login_pitch_missions">Overlat lange jobber som oppgaver, og kom tilbake til resultatene.</string>
     <string name="settings_login_look_around">Se deg rundt først</string>
     <string name="settings_login_demo_blurb">En demo med en kort omvisning. Ingenting forlater telefonen din.</string>
     <string name="settings_login_name">Navn</string>
@@ -418,7 +418,7 @@
     <string name="settings_senses_send_next">Send med neste melding</string>
     <string name="settings_senses_note">Følger med inne i dine egne meldinger, ende-til-ende-kryptert. Ingenting forlater telefonen før du sender.</string>
 
-    <string name="settings_tapin_title">Tap-In</string>
+    <string name="settings_tapin_title">Se den jobbe</string>
     <string name="settings_tapin_just_started">nettopp startet</string>
     <string name="settings_tapin_nothing_yet">ingenting å vise ennå</string>
     <string name="settings_tapin_rail">Spor</string>

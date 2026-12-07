@@ -29,7 +29,7 @@
     <string name="app_link_ok">Hermes Link OK — %1$s</string>
     <string name="app_link_failed">Hermes Link gagal: %1$s</string>
     <string name="app_connection_error">kesalahan koneksi</string>
-    <string name="app_link_up_api_down">Hermes Link aktif, tetapi server API Hermes di belakangnya tidak berjalan, jadi Misi dan Eksekusi tidak akan dimuat. Atur API_SERVER_ENABLED=true dan sebuah API_SERVER_KEY di ~/.hermes/.env, lalu mulai ulang gateway.</string>
+    <string name="app_link_up_api_down">Hermes Link aktif, tetapi server API Hermes di belakangnya tidak berjalan, jadi Tugas dan Jadwal tidak akan dimuat. Atur API_SERVER_ENABLED=true dan sebuah API_SERVER_KEY di ~/.hermes/.env, lalu mulai ulang gateway.</string>
 
     <string name="app_pinned">Disematkan</string>
     <string name="app_pinned_named">“%1$s” disematkan</string>
@@ -131,7 +131,7 @@
     <string name="app_export_unreadable">Hasil ekspor tidak bisa dibaca.</string>
 
     <string name="app_unsaved">Dihapus dari Tersimpan</string>
-    <string name="app_saved">Disimpan — cari di Arsip</string>
+    <string name="app_saved">Disimpan — cari di Pencarian</string>
     <string name="app_pet_adopt_failed">tidak bisa mengadopsi %1$s</string>
 
     <string name="app_channel_messages">Pesan</string>
@@ -150,8 +150,8 @@
     <string name="app_channel_runs">Agen berjalan</string>
     <string name="app_channel_runs_desc">Baris status senyap saat agen bekerja: apa yang dikerjakan dan sudah berapa lama</string>
     <string name="app_notify_stop">Hentikan</string>
-    <string name="app_channel_missions">Misi</string>
-    <string name="app_channel_missions_desc">Misi yang selesai, terhambat, atau menyerah di papan agen</string>
+    <string name="app_channel_missions">Tugas</string>
+    <string name="app_channel_missions_desc">Tugas yang selesai, terhambat, atau menyerah di papan agen</string>
 
     <string name="app_push_checking">Memeriksa pesan…</string>
     <string name="app_notify_sending_text">Mengirim: %1$s</string>
@@ -222,18 +222,18 @@
     <string name="app_tour_drawer_text">Sesi-sesimu dan bagian Keryx lainnya ada di balik tombol ini.</string>
     <string name="app_tour_lenses_title">Yang menunggumu</string>
     <string name="app_tour_lenses_text">Persempit daftar ke sesi yang menunggumu, yang sedang berjalan, atau yang belum dibaca.</string>
-    <string name="app_tour_missions_title">Misi</string>
+    <string name="app_tour_missions_title">Tugas</string>
     <string name="app_tour_missions_text">Serahkan pekerjaan panjang ke agenmu sebagai kartu di papan. Ia mengerjakannya dan bertanya saat membutuhkanmu.</string>
-    <string name="app_tour_runs_title">Eksekusi</string>
+    <string name="app_tour_runs_title">Jadwal</string>
     <string name="app_tour_runs_text">Tugas terjadwal, dan hasil setiap eksekusinya.</string>
     <string name="app_tour_bots_title">Bot</string>
     <string name="app_tour_bots_text">Profil lain dari agenmu. Masing-masing punya memori, keahlian, dan obrolan sendiri.</string>
-    <string name="app_tour_archive_title">Arsip</string>
+    <string name="app_tour_archive_title">Pencarian</string>
     <string name="app_tour_archive_text">Semua yang pernah diucapkan, bisa dicari di ponsel, bahkan saat gateway mati.</string>
     <string name="app_tour_gateway_title">Gateway-mu</string>
     <string name="app_tour_gateway_text_demo">Dengan Hermes milikmu sendiri, di sini tampil koneksi, model, dan versinya. Semua yang baru kamu lihat bekerja sama persis di gateway sungguhan: hubungkan milikmu dan langsung aktif.</string>
-    <string name="app_tour_gateway_text">Koneksi, model, dan versi Hermes. Ketuk untuk Gateway; ikon roda gigi membuka Setelan, tempat tur ini juga berada.</string>
-    <string name="app_tour_gateway_text_direct">Koneksi, model, dan versi Hermes. Ketuk untuk Gateway; ikon roda gigi membuka Setelan, tempat tur ini juga berada. Punya lebih dari satu Hermes? Tambahkan dan beralih di antaranya di sini.</string>
+    <string name="app_tour_gateway_text">Agen Anda dan koneksinya. Ketuk di sini untuk halamannya; Pengaturan ada di dok bawah, tempat tur ini juga berada.</string>
+    <string name="app_tour_gateway_text_direct">Koneksi, model, dan versi Hermes. Ketuk untuk Koneksi; ikon roda gigi membuka Setelan, tempat tur ini juga berada. Punya lebih dari satu Hermes? Tambahkan dan beralih di antaranya di sini.</string>
     <string name="app_tour_cta_connect">Hubungkan gateway-mu</string>
     <string name="app_tour_cta_add_gateway">Tambah gateway</string>
 
@@ -247,26 +247,26 @@
     <string name="app_whatsnew_drawer_text_direct">Setiap obrolan punya warna dan tanda sendiri, cincin menandai yang sedang bekerja, dan filter ini mempersempit daftar ke yang menunggumu.</string>
     <string name="app_whatsnew_drawer_text">Setiap obrolan punya warna dan tanda sendiri, dan cincin menandai yang sedang bekerja.</string>
     <string name="app_whatsnew_cards_title">Kartu dengan bahasa sederhana</string>
-    <string name="app_whatsnew_cards_text">Kartu misi kini terbuka dengan apa yang sedang terjadi dan satu hal yang perlu dilakukan berikutnya. Detail teknisnya tetap ada, di bawah Detail.</string>
+    <string name="app_whatsnew_cards_text">Kartu tugas kini terbuka dengan apa yang sedang terjadi dan satu hal yang perlu dilakukan berikutnya. Detail teknisnya tetap ada, di bawah Detail.</string>
     <string name="app_whatsnew_look_title">Tampilan dan pembaruan</string>
     <string name="app_whatsnew_look_text_direct">Setelan › Tampilan punya gaya berpikir baru dan lima cara berpindah antarobrolan. Dengan keryx-stream terbaru, panel Pembaruan di Gateway memungkinkanmu memilih rilis Stabil atau Edge. Untuk menambah Hermes lain, jalankan hermes keryx pair di sana lalu pindai kodenya.</string>
     <string name="app_whatsnew_look_text">Setelan › Tampilan punya gaya berpikir baru dan lima cara berpindah antarobrolan. Tur dan petunjuk ruang ada di Setelan › Tentang.</string>
     <string name="app_whatsnew_more_text">Tempat-tempat mengingat posisi Anda, dan sebuah chip membawa Anda kembali setelah memutar. Kunci skill agar agen Anda tidak bisa mengubahnya. Mode terang dan gelap menyimpan warnanya sendiri.</string>
     <string name="app_whatsnew_more_title">Hal-hal kecil</string>
     <string name="app_whatsnew_board_text">Kartu kini berada di lajur yang bisa Anda geser, dan Anda bisa punya lebih dari satu papan.</string>
-    <string name="app_whatsnew_board_title">Misi di papan</string>
+    <string name="app_whatsnew_board_title">Tugas di papan</string>
     <string name="app_tour_bot_lights_text">Ketuk bot untuk membuka obrolannya, atau tahan untuk mengelolanya. Cincin yang berdenyut berarti bot sedang bekerja.</string>
     <string name="app_tour_bot_lights_title">Bot Anda</string>
 
-    <string name="app_hint_missions_title">Misi</string>
+    <string name="app_hint_missions_title">Tugas</string>
     <string name="app_hint_missions_text">Pekerjaan panjang ada di sini sebagai kartu. Agenmu mengambil dan mengerjakannya, dan kartu yang membutuhkanmu naik ke atas. Ketuk + untuk memberikan satu.</string>
-    <string name="app_hint_runs_title">Eksekusi</string>
+    <string name="app_hint_runs_title">Jadwal</string>
     <string name="app_hint_runs_text">Tugas terjadwal, seperti ringkasan pagi atau pemeriksaan malam. Hasil setiap eksekusi masuk ke sini. Tanya agenmu dan ia bisa membuatkannya.</string>
     <string name="app_hint_bots_title">Bot</string>
     <string name="app_hint_bots_text">Setiap bot adalah profil Hermes-mu, dengan memori, keahlian, dan obrolan sendiri. Buka satu untuk bicara dengannya, atau masukkan beberapa ke obrolan grup.</string>
     <string name="app_hint_gateway_title">Gateway-mu</string>
-    <string name="app_hint_gateway_text">Kondisi Hermes yang terhubung denganmu, dan apa di baliknya: model dan setelannya, tugas, keahlian, memori, dan alat.</string>
-    <string name="app_hint_tapin_title">Tap-In</string>
+    <string name="app_hint_gateway_text">Kondisi Hermes yang terhubung denganmu, dan apa di baliknya: model dan setelannya, jadwal, keahlian, memori, dan alat.</string>
+    <string name="app_hint_tapin_title">Lihat ia bekerja</string>
     <string name="app_hint_tapin_text">Agenmu saat bekerja, layar penuh: apa yang dipikirkannya, alat yang dijalankannya, dan pembantu yang dikirimnya. Kamu juga bisa mengarahkannya dari sini.</string>
     <string name="app_hint_artifact_title">Halaman buatan agenmu</string>
     <string name="app_hint_artifact_text">Laporan, mock-up, dan halaman yang ditulis agenmu terbuka di sini, di ponsel. Simpan atau bagikan dengan tombol di atas.</string>

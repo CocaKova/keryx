@@ -5,6 +5,27 @@ each entry's facts cross-checked against the shipped source. Some versions never
 marked, and their numbers come from the version header in their own plan doc plus the commit that names
 them.
 
+## 3.2.0-beta.6 · versionCode 174 (pre-release)
+
+Getting around: one map, plain names, one way into each thing.
+
+- **The drawer is the map.** Your agent's live face, "Chats", the link in one line and a round
+  new-chat button at the top; tap the face for the agent's page. The dock holds four doors:
+  Bots, Tasks, Schedule, Settings.
+- **Search finds everything.** The drawer's search field finds chats, messages and files from
+  the on-phone index (the old Archive), with Saved and Media as filters. A hit opens in place.
+- **Projects are chips.** All, then each project in its colour, filters your chats; the last
+  chip opens Projects itself. A project with a repo shows a Code row.
+- **Plain names.** Runs and Jobs are Schedule, Missions are Tasks, Archive is Search, Shipyard is
+  Code, Tap-In is Watch it work, Companion is Mascot, Senses is Phone context. Bots and Soul stay.
+- **The chat's top bar.** Tap the name line for the agent's page; tap the dot for Connection. ⋯
+  holds Find in chat, Watch it work, Call, Files in this chat, Pin, Connection and Delete chat.
+- **Settings is the app.** Connection is one page (Gateway, Connection and Hermes Link merged),
+  then Appearance (now with the Mascot and Language), Voice, Notifications, Phone context,
+  Privacy and lock, Advanced, About. Settings about the agent live on its page.
+- **The agent's page.** Its face (tap it, it hops), a status line, New chat / Call / Model, and
+  three groups: What it knows, What it can use, How it runs.
+
 ## 3.2.0-beta.5 · versionCode 173 (pre-release)
 
 The chat reads like a page.

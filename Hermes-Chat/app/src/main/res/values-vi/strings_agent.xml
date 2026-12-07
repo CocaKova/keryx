@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="agent_gateway_title">Cổng</string>
+    <string name="agent_gateway_title">Kết nối</string>
     <string name="agent_spoke_controls">Điều khiển</string>
     <string name="agent_spoke_update">Cập nhật</string>
-    <string name="agent_spoke_jobs">Tác vụ</string>
+    <string name="agent_spoke_jobs">Lịch trình</string>
     <string name="agent_spoke_sessions">Phiên</string>
     <string name="agent_spoke_skills">Kỹ năng</string>
     <string name="agent_spoke_memory">Bộ nhớ</string>
@@ -287,7 +287,7 @@
     <string name="agent_bot_routines_title">%1$s · việc định kỳ</string>
     <string name="agent_routines_empty">Chưa có việc định kỳ nào. Hãy nhờ %1$s lên lịch trong cuộc trò chuyện của nó — tác vụ tên \"%2$s …\" sẽ hiện ở đây và chạy trong lịch sử trò chuyện riêng.</string>
     <string name="agent_next_at">tiếp theo %1$s</string>
-    <string name="agent_open_runs">Mở Lượt chạy</string>
+    <string name="agent_open_runs">Mở Lịch trình</string>
 
     <string name="agent_room_stop">Dừng phòng</string>
     <string name="agent_room_options">Tùy chọn phòng</string>

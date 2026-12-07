@@ -32,7 +32,13 @@ class HubRegistryTest {
             // them by group, so this order is the order inside each card.
             // Usage (makeover, later) sits with the work it measures.
             // 3.0: Plugins joins Reach, after the MCP servers (both extend what the agent can do).
-            listOf("Controls", "Update", "Jobs", "Sessions", "Usage", "Skills", "Memory", "Tools", "MCP servers", "Plugins", "Soul", "Status"),
+            // 3.2 places: three cards (what it knows, what it can use, how it runs), read in
+            // that order; Settings → Agent arrives as the last spoke of "how it runs".
+            listOf(
+                "Memory", "Skills", "Soul",
+                "Tools", "MCP servers", "Plugins",
+                "Sessions", "Jobs", "Usage", "Status", "Update", "Controls", "Agent settings",
+            ),
             GATEWAY_SPOKES.map { it.label },
         )
     }

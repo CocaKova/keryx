@@ -29,7 +29,7 @@
     <string name="app_link_ok">Hermes Link OK — %1$s</string>
     <string name="app_link_failed">Hermes Link eșuat: %1$s</string>
     <string name="app_connection_error">eroare de conexiune</string>
-    <string name="app_link_up_api_down">Hermes Link funcționează, dar serverul API Hermes din spatele lui nu rulează, așa că Misiunile și Rulările nu se vor încărca. Setează API_SERVER_ENABLED=true și un API_SERVER_KEY în ~/.hermes/.env, apoi repornește gateway-ul.</string>
+    <string name="app_link_up_api_down">Hermes Link funcționează, dar serverul API Hermes din spatele lui nu rulează, așa că Sarcinile și Programul nu se vor încărca. Setează API_SERVER_ENABLED=true și un API_SERVER_KEY în ~/.hermes/.env, apoi repornește gateway-ul.</string>
 
     <string name="app_pinned">Fixat</string>
     <string name="app_pinned_named">„%1$s” fixat</string>
@@ -131,7 +131,7 @@
     <string name="app_export_unreadable">Exportul a sosit ilizibil.</string>
 
     <string name="app_unsaved">Eliminat din Salvate</string>
-    <string name="app_saved">Păstrat — îl găsești în Arhivă</string>
+    <string name="app_saved">Păstrat — îl găsești în Căutare</string>
     <string name="app_pet_adopt_failed">%1$s nu a putut fi adoptat</string>
 
     <string name="app_channel_messages">Mesaje</string>
@@ -152,8 +152,8 @@
     <string name="app_channel_runs">Agent în lucru</string>
     <string name="app_channel_runs_desc">O linie de stare silențioasă cât timp lucrează un agent: ce face și de cât timp</string>
     <string name="app_notify_stop">Oprește</string>
-    <string name="app_channel_missions">Misiuni</string>
-    <string name="app_channel_missions_desc">Misiuni finalizate, blocate sau abandonate pe panoul agentului</string>
+    <string name="app_channel_missions">Sarcini</string>
+    <string name="app_channel_missions_desc">Sarcini finalizate, blocate sau abandonate pe panoul agentului</string>
 
     <string name="app_push_checking">Se verifică mesajele…</string>
     <string name="app_notify_sending_text">Se trimite: %1$s</string>
@@ -226,18 +226,18 @@
     <string name="app_tour_drawer_text">Sesiunile tale și restul Keryx sunt în spatele acestui buton.</string>
     <string name="app_tour_lenses_title">Ce te așteaptă</string>
     <string name="app_tour_lenses_text">Restrânge lista la sesiunile care te așteaptă, care rulează acum sau necitite.</string>
-    <string name="app_tour_missions_title">Misiuni</string>
+    <string name="app_tour_missions_title">Sarcini</string>
     <string name="app_tour_missions_text">Dă-i agentului sarcini mai lungi, sub formă de carduri pe un panou. Le parcurge și te întreabă când are nevoie de tine.</string>
-    <string name="app_tour_runs_title">Rulări</string>
+    <string name="app_tour_runs_title">Program</string>
     <string name="app_tour_runs_text">Sarcini programate și ce a găsit fiecare rulare.</string>
     <string name="app_tour_bots_title">Boți</string>
     <string name="app_tour_bots_text">Celelalte profiluri ale agentului tău. Fiecare are propria memorie, abilități și chaturi.</string>
-    <string name="app_tour_archive_title">Arhivă</string>
+    <string name="app_tour_archive_title">Căutare</string>
     <string name="app_tour_archive_text">Tot ce s-a spus vreodată, căutabil pe telefon, chiar și când gateway-ul e oprit.</string>
     <string name="app_tour_gateway_title">Gateway-ul tău</string>
     <string name="app_tour_gateway_text_demo">Cu propriul Hermes, aici apar legătura, modelul și versiunea. Tot ce ai văzut funcționează la fel pe un gateway real: conectează-l pe al tău și e live.</string>
-    <string name="app_tour_gateway_text">Legătura, modelul și versiunea Hermes. Atinge pentru Gateway; rotița deschide Setările, unde se află și acest tur.</string>
-    <string name="app_tour_gateway_text_direct">Legătura, modelul și versiunea Hermes. Atinge pentru Gateway; rotița deschide Setările, unde se află și acest tur. Ai mai multe Hermes? Adaugă-le și comută între ele aici.</string>
+    <string name="app_tour_gateway_text">Agentul tău și conexiunea lui. Atinge aici pentru pagina lui; Setările sunt în bara de jos, unde se află și acest tur.</string>
+    <string name="app_tour_gateway_text_direct">Legătura, modelul și versiunea Hermes. Atinge pentru Conexiune; rotița deschide Setările, unde se află și acest tur. Ai mai multe Hermes? Adaugă-le și comută între ele aici.</string>
     <string name="app_tour_cta_connect">Conectează-ți gateway-ul</string>
     <string name="app_tour_cta_add_gateway">Adaugă un gateway</string>
 
@@ -251,26 +251,26 @@
     <string name="app_whatsnew_drawer_text_direct">Fiecare chat are propria culoare și marcă, un inel le arată pe cele în lucru, iar aceste filtre restrâng lista la ce te așteaptă.</string>
     <string name="app_whatsnew_drawer_text">Fiecare chat are propria culoare și marcă, iar un inel le arată pe cele în lucru.</string>
     <string name="app_whatsnew_cards_title">Carduri pe înțeles</string>
-    <string name="app_whatsnew_cards_text">Un card de misiune se deschide acum cu ce se întâmplă și următorul lucru de făcut. Detaliile tehnice sunt tot acolo, la Detalii.</string>
+    <string name="app_whatsnew_cards_text">Un card de sarcină se deschide acum cu ce se întâmplă și următorul lucru de făcut. Detaliile tehnice sunt tot acolo, la Detalii.</string>
     <string name="app_whatsnew_look_title">Aspect și actualizări</string>
     <string name="app_whatsnew_look_text_direct">Setări › Aspect are stiluri noi de gândire și cinci moduri de a trece între chaturi. Cu un keryx-stream recent, panoul Actualizare al Gateway-ului îți permite să alegi versiunile Stable sau Edge. Ca să adaugi alt Hermes, rulează hermes keryx pair pe el și scanează codul.</string>
     <string name="app_whatsnew_look_text">Setări › Aspect are stiluri noi de gândire și cinci moduri de a trece între chaturi. Turul și sugestiile locurilor se află în Setări › Despre.</string>
     <string name="app_whatsnew_more_text">Locurile își amintesc unde ai rămas, iar după un ocol un cip te duce înapoi. Blochează o abilitate ca agentul să n-o poată schimba. Modul luminos și cel întunecat își păstrează propriile culori.</string>
     <string name="app_whatsnew_more_title">Lucruri mărunte</string>
     <string name="app_whatsnew_board_text">Cardurile stau acum pe coloane între care glisezi și poți avea mai multe table.</string>
-    <string name="app_whatsnew_board_title">Misiuni pe o tablă</string>
+    <string name="app_whatsnew_board_title">Sarcini pe o tablă</string>
     <string name="app_tour_bot_lights_text">Atinge un bot ca să-i deschizi chatul sau ține apăsat ca să-l gestionezi. Un inel care pulsează înseamnă că lucrează.</string>
     <string name="app_tour_bot_lights_title">Boții tăi</string>
 
-    <string name="app_hint_missions_title">Misiuni</string>
+    <string name="app_hint_missions_title">Sarcini</string>
     <string name="app_hint_missions_text">Sarcinile mai lungi stau aici sub formă de carduri. Agenții tăi le preiau și le parcurg, iar un card care are nevoie de tine urcă sus. Atinge + ca să dai una.</string>
-    <string name="app_hint_runs_title">Rulări</string>
+    <string name="app_hint_runs_title">Program</string>
     <string name="app_hint_runs_text">Sarcini programate, cum ar fi un rezumat de dimineață sau o verificare nocturnă. Rezultatul fiecărei rulări ajunge aici. Cere-i agentului și ți-o poate configura.</string>
     <string name="app_hint_bots_title">Boți</string>
     <string name="app_hint_bots_text">Fiecare bot e un profil al Hermes-ului tău, cu propria memorie, abilități și chaturi. Deschide unul ca să vorbești cu el sau pune câțiva într-un chat de grup.</string>
     <string name="app_hint_gateway_title">Gateway-ul tău</string>
-    <string name="app_hint_gateway_text">Cum se descurcă Hermes-ul la care ești conectat și ce e în spatele lui: modelul și setările, sarcinile, abilitățile, memoria și uneltele.</string>
-    <string name="app_hint_tapin_title">Tap-In</string>
+    <string name="app_hint_gateway_text">Cum se descurcă Hermes-ul la care ești conectat și ce e în spatele lui: modelul și setările, programul, abilitățile, memoria și uneltele.</string>
+    <string name="app_hint_tapin_title">Urmărește-l lucrând</string>
     <string name="app_hint_tapin_text">Agentul tău la lucru, pe tot ecranul: ce gândește, uneltele pe care le rulează și ajutoarele pe care le trimite. Îl poți direcționa și de aici.</string>
     <string name="app_hint_artifact_title">O pagină făcută de agent</string>
     <string name="app_hint_artifact_text">Rapoartele, machetele și paginile scrise de agent se deschid aici, pe telefon. Salvează sau partajează una cu butoanele de sus.</string>

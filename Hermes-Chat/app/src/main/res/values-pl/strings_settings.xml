@@ -3,11 +3,11 @@
     <string name="settings_row_account_identity">Konto</string>
     <string name="settings_row_account_transport">Transport</string>
     <string name="settings_row_agent_telemetry">Pokazuj telemetrię</string>
-    <string name="settings_row_agent_alerts">Alerty misji</string>
+    <string name="settings_row_agent_alerts">Alerty zadań</string>
     <string name="settings_row_agent_resume">Otwieraj ostatni czat przy starcie</string>
     <string name="settings_row_agent_starters">Podpowiedzi w pustych czatach</string>
     <string name="settings_row_agent_sticky_model">Nowe sesje używają ostatnio wybranego modelu</string>
-    <string name="settings_row_companion_pick">Towarzysz</string>
+    <string name="settings_row_companion_pick">Maskotka</string>
     <string name="settings_row_connection_gateway">Bramki</string>
     <string name="settings_row_connection_fleet_resume">Przy starcie wracaj do ostatniej bramki</string>
     <string name="settings_row_connection_insecure">Zezwalaj na certyfikaty samopodpisane</string>
@@ -28,7 +28,7 @@
     <string name="settings_row_appearance_transition">Przejście między pokojami</string>
     <string name="settings_row_privacy_lock">Blokada biometryczna</string>
     <string name="settings_row_privacy_e2ee">Szyfrowanie end-to-end</string>
-    <string name="settings_row_privacy_senses">Zmysły</string>
+    <string name="settings_row_privacy_senses">Kontekst telefonu</string>
     <string name="settings_row_sessions_archived">Zarchiwizowane sesje</string>
     <string name="settings_row_sessions_prune">Wyczyść sesje</string>
     <string name="settings_row_about_tour">Uruchom przewodnik</string>
@@ -36,10 +36,10 @@
     <string name="settings_row_about_version">Wersja</string>
     <string name="settings_section_account">Konto</string>
     <string name="settings_section_agent">Agent</string>
-    <string name="settings_section_companion">Towarzysz</string>
-    <string name="settings_section_gateway">Bramka</string>
+    <string name="settings_section_companion">Maskotka</string>
+    <string name="settings_section_gateway">Połączenie</string>
     <string name="settings_section_connection">Połączenie</string>
-    <string name="settings_section_hermes_link">Hermes Link</string>
+    <string name="settings_section_hermes_link">Połączenie</string>
     <string name="settings_section_voice">Głos</string>
     <string name="settings_section_appearance">Wygląd</string>
     <string name="settings_section_privacy">Prywatność i bezpieczeństwo</string>
@@ -68,7 +68,7 @@
     <string name="settings_hub_connection_blank">Serwer domowy i agent</string>
     <string name="settings_link_streaming">Strumieniowanie tokenów na żywo</string>
     <string name="settings_hub_agent_blank">Mózg, telemetria i alerty</string>
-    <string name="settings_hub_companion_blank">Maskotka w szufladzie</string>
+    <string name="settings_hub_companion_blank">Twarz w twojej szufladzie</string>
     <string name="settings_hub_voice_dictation">Dyktowanie</string>
     <string name="settings_hub_voice_autospeak">Auto-czytanie</string>
     <string name="settings_hub_voice_default">Odpowiedzi głosowe po stuknięciu</string>
@@ -108,22 +108,22 @@
     <string name="settings_brain_reasoning">Rozumowanie</string>
     <string name="settings_brain_state">Stan</string>
     <string name="settings_brain_probing">Sprawdzanie bramki…</string>
-    <string name="settings_brain_console">Konsola na żywo — sterowanie, zadania, sesje, umiejętności i narzędzia są w Bramce.</string>
+    <string name="settings_brain_console">Konsola na żywo — sterowanie, harmonogram, sesje, umiejętności i narzędzia są w Połączeniu.</string>
     <string name="settings_card_presence">Obecność</string>
     <string name="settings_telemetry_sub">Automatyczne meldunki i stopka środowiska jako ciche bloki. Przegląd samodoskonalenia jest zawsze widoczny</string>
-    <string name="settings_alerts_sub">Powiadamiaj, gdy misja na dowolnej z twoich bramek się kończy, blokuje lub jest porzucana — sprawdzane w tle co 15 minut</string>
+    <string name="settings_alerts_sub">Powiadamiaj, gdy zadanie na dowolnej z twoich bramek się kończy, blokuje lub jest porzucane — sprawdzane w tle co 15 minut</string>
     <string name="settings_resume_sub">Wył.: każdy zimny start zaczyna się od szuflady</string>
     <string name="settings_starters_sub">Nowy czat proponuje przypomnienia i pytania zamiast pustej strony</string>
     <string name="settings_starters_ai">Napisane na podstawie twoich czatów</string>
     <string name="settings_starters_ai_sub">Model tytułów bramki tworzy je z twoich ostatnich tematów i notatek profilu — jedno małe wywołanie modelu na agenta co kilka godzin, płatne, jeśli to płatny model w chmurze. Wył.: ogólny zestaw, bez wywołań modelu</string>
     <string name="settings_starters_reminders">Przypomnienia</string>
-    <string name="settings_starters_reminders_sub">Misje czekające na ciebie, nieprzeczytane odpowiedzi i rutyna, która wkrótce się uruchomi</string>
+    <string name="settings_starters_reminders_sub">Zadania czekające na ciebie, nieprzeczytane odpowiedzi i rutyna, która wkrótce się uruchomi</string>
     <string name="settings_sticky_sub">Wył.: każda nowa sesja startuje na domyślnym modelu bramki</string>
 
     <string name="settings_companion_lives">Mieszka w nagłówku szuflady — biega, gdy agent pracuje</string>
-    <string name="settings_companion_none">Nie adoptowano jeszcze towarzysza — wybierz go z petdexu bramki.</string>
-    <string name="settings_companion_change">Wybierz innego towarzysza</string>
-    <string name="settings_companion_choose">Wybierz towarzysza</string>
+    <string name="settings_companion_none">Nie adoptowano jeszcze maskotki — wybierz ją z petdexu bramki.</string>
+    <string name="settings_companion_change">Wybierz inną maskotkę</string>
+    <string name="settings_companion_choose">Wybierz maskotkę</string>
 
     <string name="settings_fleet_resume_on">Zimny start otwiera się tam, gdzie skończyłeś</string>
     <string name="settings_fleet_resume_off">Zimny start otwiera się na Głównej — domyślnej dla Desktopu</string>
@@ -145,7 +145,7 @@
     <string name="settings_login_ok">Gotowe!</string>
     <string name="settings_reauth_failed">Niepowodzenie.</string>
     <string name="settings_login">Zaloguj</string>
-    <string name="settings_link_direct_sub">Serwer API za Misjami, Uruchomieniami, Stocznią i Bramką — sam czat płynie przez bezpośrednie połączenie</string>
+    <string name="settings_link_direct_sub">Serwer API za Zadaniami, Harmonogramem, Kodem i Połączeniem — sam czat płynie przez bezpośrednie połączenie</string>
     <string name="settings_link_matrix_sub">Strumieniuj odpowiedzi kanałem bocznym bramki (SSE); gdy niedostępny, wraca do synchronizacji Matrix</string>
     <string name="settings_gateway_api_key">Klucz API bramki</string>
     <string name="settings_test_link">Testuj połączenie</string>
@@ -353,7 +353,7 @@
     <string name="settings_login_matrix_title">Połącz się z serwerem domowym</string>
     <string name="settings_login_pitch_watch">Daj agentowi zadanie i obserwuj każdy jego krok.</string>
     <string name="settings_login_pitch_notify">Dowiedz się od razu, gdy skończy — prosto z ekranu blokady.</string>
-    <string name="settings_login_pitch_missions">Zlecaj długie zadania jako misje i wracaj po wyniki.</string>
+    <string name="settings_login_pitch_missions">Zlecaj długą pracę jako zadania i wracaj po wyniki.</string>
     <string name="settings_login_look_around">Najpierw się rozejrzyj</string>
     <string name="settings_login_demo_blurb">Demo z krótkim przewodnikiem. Nic nie opuszcza twojego telefonu.</string>
     <string name="settings_login_name">Nazwa</string>
@@ -430,7 +430,7 @@
     <string name="settings_senses_send_next">Wyślij z moją następną wiadomością</string>
     <string name="settings_senses_note">Jedzie w twoich wiadomościach, szyfrowane end-to-end. Nic nie opuszcza telefonu, dopóki nie wyślesz.</string>
 
-    <string name="settings_tapin_title">Tap-In</string>
+    <string name="settings_tapin_title">Obserwuj pracę</string>
     <string name="settings_tapin_just_started">właśnie ruszyła</string>
     <string name="settings_tapin_nothing_yet">jeszcze nic do pokazania</string>
     <string name="settings_tapin_rail">Tor</string>

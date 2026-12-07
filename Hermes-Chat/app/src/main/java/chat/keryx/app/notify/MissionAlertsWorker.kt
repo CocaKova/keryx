@@ -223,12 +223,12 @@ class MissionAlertsWorker(
             }.trim().replace(Regex("\\s+"), " ")
             val selfClearing = task?.blockKind in setOf("dependency", "transient")
             val head = when (event.kind) {
-                "completed" -> "Mission complete"
-                "blocked" -> if (selfClearing) "Mission paused" else "Mission blocked — needs you"
-                else -> "Mission gave up"
+                "completed" -> "Task complete"
+                "blocked" -> if (selfClearing) "Task paused" else "Task blocked — needs you"
+                else -> "Task gave up"
             }
             if (words.isEmpty()) {
-                return if (event.kind == "blocked" && !selfClearing) "Mission blocked — it needs something from you" else head
+                return if (event.kind == "blocked" && !selfClearing) "Task blocked — it needs something from you" else head
             }
             return "$head: ${words.take(ALERT_WORDS)}${if (words.length > ALERT_WORDS) "…" else ""}"
         }

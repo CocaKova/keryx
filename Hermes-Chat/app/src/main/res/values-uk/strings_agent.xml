@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="agent_gateway_title">Шлюз</string>
+    <string name="agent_gateway_title">Під’єднання</string>
     <string name="agent_spoke_controls">Керування</string>
     <string name="agent_spoke_update">Оновлення</string>
-    <string name="agent_spoke_jobs">Завдання</string>
+    <string name="agent_spoke_jobs">Розклад</string>
     <string name="agent_spoke_sessions">Сесії</string>
     <string name="agent_spoke_skills">Навички</string>
     <string name="agent_spoke_memory">Пам’ять</string>
@@ -324,7 +324,7 @@
     <string name="agent_bot_routines_title">%1$s · рутини</string>
     <string name="agent_routines_empty">Рутин ще немає. Попросіть бота %1$s у його чаті запланувати рутину — завдання з назвою «%2$s …» з’явиться тут і працюватиме у власній історії чату.</string>
     <string name="agent_next_at">далі: %1$s</string>
-    <string name="agent_open_runs">Відкрити Запуски</string>
+    <string name="agent_open_runs">Відкрити Розклад</string>
     <string name="agent_room_stop">Зупинити кімнату</string>
     <string name="agent_room_options">Параметри кімнати</string>
     <string name="agent_room_disband">Розпустити</string>

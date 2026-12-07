@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="agent_gateway_title">ゲートウェイ</string>
+    <string name="agent_gateway_title">接続</string>
     <string name="agent_spoke_controls">操作</string>
     <string name="agent_spoke_update">アップデート</string>
-    <string name="agent_spoke_jobs">ジョブ</string>
+    <string name="agent_spoke_jobs">スケジュール</string>
     <string name="agent_spoke_sessions">セッション</string>
     <string name="agent_spoke_skills">スキル</string>
     <string name="agent_spoke_memory">メモリ</string>
@@ -287,7 +287,7 @@
     <string name="agent_bot_routines_title">%1$s · ルーティン</string>
     <string name="agent_routines_empty">ルーティンはまだありません。%1$s のチャットでスケジュールを頼んでください — 「%2$s …」という名前のジョブがここに表示され、専用のチャット履歴で実行されます。</string>
     <string name="agent_next_at">次回 %1$s</string>
-    <string name="agent_open_runs">実行を開く</string>
+    <string name="agent_open_runs">スケジュールを開く</string>
 
     <string name="agent_room_stop">ルームを停止</string>
     <string name="agent_room_options">ルームのオプション</string>

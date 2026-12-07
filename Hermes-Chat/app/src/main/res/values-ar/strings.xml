@@ -5,7 +5,7 @@
     <string name="shortcut_new_chat_long">ابدأ محادثة جديدة</string>
     <string name="shortcut_missions">المهام</string>
     <string name="shortcut_missions_long">افتح لوحة المهام</string>
-    <string name="shortcut_runs">التشغيلات</string>
+    <string name="shortcut_runs">الجدولة</string>
     <string name="shortcut_runs_long">التشغيلات المجدولة وتقاريرها</string>
 
     <string name="widget_description">الوكيل في لمحة: الاتصال، وأحدث جلسة، وآخر ما قاله، والدور الجاري.</string>

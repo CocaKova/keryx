@@ -49,7 +49,7 @@
     <string name="work_artifact_err_no_answer">Brána neodpověděla.</string>
     <string name="work_artifact_err_download">Stažení se nezdařilo.</string>
 
-    <string name="work_shipyard">Loděnice</string>
+    <string name="work_shipyard">Kód</string>
     <string name="work_dismiss_error">Zavřít tuto chybu</string>
     <string name="work_ship_stage">Připravit</string>
     <string name="work_ship_unstage">Odebrat</string>
@@ -228,7 +228,7 @@
     <string name="work_runs_script_no_transcript">skript, bez přepisu</string>
     <string name="work_runs_since_last">od posledního běhu · %1$s</string>
     <string name="work_runs_delta_more">%1$s dalších %2$d</string>
-    <string name="work_runs_older">Starší běhy (%1$d) v Brána ▸ Relace</string>
+    <string name="work_runs_older">Starší běhy (%1$d) v Připojení ▸ Relace</string>
     <string name="work_runs_failed_streak">SELHÁNÍ ZA SEBOU: %1$d</string>
     <string name="work_runs_last_failed">POSLEDNÍ BĚH SELHAL</string>
     <string name="work_runs_copy_error">Kopírovat chybu</string>
@@ -281,8 +281,8 @@
     <string name="work_dismiss">Zavřít</string>
     <string name="work_turn_on">Zapnout</string>
 
-    <string name="work_missions">Mise</string>
-    <string name="work_mission_new">Nová mise</string>
+    <string name="work_missions">Úkoly</string>
+    <string name="work_mission_new">Nový úkol</string>
     <string name="work_lane_needs_you">Čeká na tebe</string>
     <string name="work_lane_running">Běží</string>
     <string name="work_lane_ready">Připraveno</string>
@@ -319,28 +319,28 @@
     <string name="work_missions_n_running">běží: %1$d</string>
     <string name="work_missions_board_named">nástěnka: %1$s</string>
     <string name="work_missions_board_default">nástěnka agenta</string>
-    <string name="work_missions_search">Najít misi</string>
+    <string name="work_missions_search">Najít úkol</string>
     <string name="work_missions_nobody">Nikdo</string>
     <string name="work_missions_unreachable">Nástěnka nedostupná</string>
     <string name="work_missions_no_match">Nic neodpovídá</string>
     <string name="work_missions_no_match_body">Žádná karta to neobsahuje. Vymaž hledání a uvidíš celou nástěnku.</string>
     <string name="work_missions_no_match_owner_body">Žádná karta tohoto vlastníka to neobsahuje. Vymaž hledání a uvidíš celou nástěnku.</string>
-    <string name="work_missions_empty">Na nástěnce nejsou žádné mise</string>
-    <string name="work_missions_empty_body">Dej agentovi misi. Třídění ji nejdřív odloží kvůli specifikaci; jinak ji převezme dispečer.</string>
+    <string name="work_missions_empty">Na nástěnce nejsou žádné úkoly</string>
+    <string name="work_missions_empty_body">Dej agentovi úkol. Třídění ho nejdřív odloží kvůli specifikaci; jinak ho převezme dispečer.</string>
     <string name="work_missions_unselect_lane">Zrušit výběr sloupce</string>
     <string name="work_missions_select_all">Vybrat vše</string>
     <string name="work_missions_clear_done">Vyčistit hotové</string>
     <plurals name="work_missions_clear_title">
-        <item quantity="one">Vyčistit %d hotovou misi?</item>
-        <item quantity="few">Vyčistit %d hotové mise?</item>
-        <item quantity="many">Vyčistit %d hotové mise?</item>
-        <item quantity="other">Vyčistit %d hotových misí?</item>
+        <item quantity="one">Vyčistit %d hotový úkol?</item>
+        <item quantity="few">Vyčistit %d hotové úkoly?</item>
+        <item quantity="many">Vyčistit %d hotového úkolu?</item>
+        <item quantity="other">Vyčistit %d hotových úkolů?</item>
     </plurals>
     <plurals name="work_missions_archive_title">
-        <item quantity="one">Archivovat %d misi?</item>
-        <item quantity="few">Archivovat %d mise?</item>
-        <item quantity="many">Archivovat %d mise?</item>
-        <item quantity="other">Archivovat %d misí?</item>
+        <item quantity="one">Archivovat %d úkol?</item>
+        <item quantity="few">Archivovat %d úkoly?</item>
+        <item quantity="many">Archivovat %d úkolu?</item>
+        <item quantity="other">Archivovat %d úkolů?</item>
     </plurals>
     <string name="work_missions_clear_body">Každá karta ze sloupce Hotovo zmizí z nástěnky.</string>
     <string name="work_missions_archive_body">Zmizí z nástěnky.</string>
@@ -355,9 +355,9 @@
     <string name="work_missions_archiving">Archivuji %1$d z %2$d…</string>
     <string name="work_missions_archiving_failed">Archivuji %1$d z %2$d… · selhalo: %3$d</string>
     <string name="work_missions_selected">Vybráno: %1$d</string>
-    <string name="work_alerts_hint">Dej mi vědět, až mise skončí</string>
-    <string name="work_alerts_hint_body">Oznámení, když mise skončí, zablokuje se nebo to vzdá</string>
-    <string name="work_missions_give_mission">Dej mu misi</string>
+    <string name="work_alerts_hint">Dej mi vědět, až úkoly skončí</string>
+    <string name="work_alerts_hint_body">Oznámení, když úkol skončí, zablokuje se nebo to vzdá</string>
+    <string name="work_missions_give_mission">Dej mu úkol</string>
 
     <string name="work_edit">Upravit</string>
     <string name="work_less">Méně</string>
@@ -376,7 +376,7 @@
         <item quantity="other">%d selhání</item>
     </plurals>
     <string name="work_mission_selected">Vybráno</string>
-    <string name="work_mission_load_failed">Tuto misi nelze načíst: %1$s</string>
+    <string name="work_mission_load_failed">Tento úkol nelze načíst: %1$s</string>
     <string name="work_mission_run_title">%1$s · běh č. %2$d</string>
     <string name="work_mission_note_approve">Poznámka (pro: %1$s) — u schválení volitelná, u žádosti o změny povinná</string>
     <string name="work_mission_note_answer">Tvoje odpověď. Přečte si ji: %1$s</string>
@@ -448,17 +448,17 @@
     <string name="work_mission_notify_on">Po dokončení přijde do tvé místnosti skutečná zpráva</string>
     <string name="work_mission_priority">Priorita — vyšší běží dřív</string>
     <string name="work_mission_priority_normal">Normální</string>
-    <string name="work_mission_edit">Upravit misi</string>
+    <string name="work_mission_edit">Upravit úkol</string>
     <string name="work_mission_owner">Vlastník</string>
 
     <string name="work_link_off">Hermes Link je vypnutý — zapni ho v Nastavení</string>
     <string name="work_board_unavailable">nástěnka nedostupná</string>
     <string name="work_gateway_no_answer">Brána neodpověděla.</string>
-    <string name="work_alerts_armed">Upozornění na mise zapnuta — telefon zazvoní, až mise skončí (Nastavení ▸ Upozornění na mise)</string>
+    <string name="work_alerts_armed">Upozornění na úkoly zapnuta — telefon zazvoní, až úkol skončí (Nastavení ▸ Upozornění na úkoly)</string>
     <string name="work_alert_need_session">Nejdřív otevři relaci — upozornění chodí do naposledy otevřeného chatu</string>
     <string name="work_alert_failed">Upozornění se nezdařilo: %1$s</string>
-    <string name="work_mission_created">Mise vytvořena</string>
-    <string name="work_mission_created_triage">Mise vytvořena (třídění)</string>
+    <string name="work_mission_created">Úkol vytvořen</string>
+    <string name="work_mission_created_triage">Úkol vytvořen (třídění)</string>
     <string name="work_create_failed">Vytvoření se nezdařilo: %1$s</string>
     <string name="work_comment_failed">Komentář se nezdařil: %1$s</string>
     <string name="work_answered_status">Odpovězeno — zpět do: %1$s</string>
@@ -466,7 +466,7 @@
     <string name="work_answered_stays">Odpovězeno — karta zůstává na místě (brána zatím neumí odblokovat)</string>
     <string name="work_answered">Odpovězeno</string>
     <string name="work_reply_failed">Odpověď se nezdařila: %1$s</string>
-    <string name="work_approved">Schváleno — mise hotová</string>
+    <string name="work_approved">Schváleno — úkol hotový</string>
     <string name="work_changes_requested_status">Vyžádány změny — zpět do: %1$s</string>
     <string name="work_changes_requested">Vyžádány změny — zpět k řešiteli</string>
     <string name="work_verdict_needs_plugin">%1$s vyžaduje plugin brány 2.14</string>
@@ -474,11 +474,11 @@
     <string name="work_model_pin_failed">Připnutí modelu se nezdařilo: %1$s</string>
     <string name="work_depth_pin_failed">Připnutí hloubky se nezdařilo: %1$s</string>
     <string name="work_mission_edit_refused">Úprava odmítnuta: %1$s</string>
-    <string name="work_mission_updated">Mise aktualizována</string>
+    <string name="work_mission_updated">Úkol aktualizován</string>
     <string name="work_ship_committed">Commitnuto %1$s</string>
     <string name="work_ship_committed_pushed">Commitnuto %1$s a pushnuto</string>
     <string name="work_ship_pushed">Pushnuto %1$s</string>
-    <string name="work_ship_off">Loděnice je na bráně vypnutá (keryx.git.enabled).</string>
+    <string name="work_ship_off">Kód je na bráně vypnutý (keryx.git.enabled).</string>
     <string name="work_job_scheduled">Úloha naplánována</string>
     <string name="work_job_updated">Úloha aktualizována</string>
     <string name="work_job_save_failed">Nelze uložit: %1$s</string>

@@ -10,13 +10,13 @@
     <string name="chat_lens_unread">Ungelesen</string>
     <string name="chat_lens_archived">Archiviert</string>
     <string name="chat_drawer_invites">Einladungen</string>
-    <string name="chat_place_missions">Missionen</string>
-    <string name="chat_place_runs">Läufe</string>
+    <string name="chat_place_missions">Aufgaben</string>
+    <string name="chat_place_runs">Zeitplan</string>
     <string name="chat_place_bots">Bots</string>
     <string name="chat_place_projects">Projekte</string>
-    <string name="chat_place_shipyard">Werft</string>
-    <string name="chat_place_archive">Archiv</string>
-    <string name="chat_place_gateway">Gateway</string>
+    <string name="chat_place_shipyard">Code</string>
+    <string name="chat_place_archive">Suche</string>
+    <string name="chat_place_gateway">Verbindung</string>
     <string name="chat_place_settings">Einstellungen</string>
     <string name="chat_return_to">Zurück zu %1$s</string>
     <string name="chat_bot_light_manage">%1$s verwalten</string>
@@ -35,7 +35,7 @@
     <string name="chat_demo_gateway">Demo-Gateway</string>
     <string name="chat_demo_gateway_page">Hier steht die Seite deines Gateways, sobald du eins verbindest.</string>
     <string name="chat_connect">Verbinden</string>
-    <string name="chat_open_gateway">Gateway öffnen</string>
+    <string name="chat_open_gateway">Verbindung öffnen</string>
     <string name="chat_settings">Einstellungen</string>
     <string name="chat_shelf_fold">%1$s einklappen</string>
     <string name="chat_shelf_open">%1$s ausklappen</string>
@@ -172,7 +172,7 @@
     <string name="chat_action_saved">Gespeichert</string>
     <string name="chat_action_save">Speichern</string>
     <string name="chat_action_unsave">Aus Gespeichert entfernen</string>
-    <string name="chat_action_keep_archive">Im Archiv behalten</string>
+    <string name="chat_action_keep_archive">In Gespeichert behalten</string>
     <string name="chat_action_stop">Stopp</string>
     <string name="chat_action_read_aloud">Vorlesen</string>
     <string name="chat_action_select">Auswählen</string>
@@ -188,7 +188,7 @@
     <string name="chat_reply_attachment">Anhang</string>
     <string name="chat_reply_message">Nachricht</string>
 
-    <string name="chat_archive_title">Archiv</string>
+    <string name="chat_archive_title">Suche</string>
     <string name="chat_archive_waking">Index wird geweckt…</string>
     <plurals name="chat_archive_reaching">
         <item quantity="one">%1$s gemerkt · lade ältere…</item>
@@ -214,7 +214,7 @@
     <string name="chat_archive_empty_body">Der Index füllt sich, während Sitzungen durchgegangen werden. Dann ist jede Nachricht, die die App gesehen hat, nur eine Suche entfernt.</string>
     <string name="chat_archive_search_idle">Jede Nachricht, die die App je gesehen hat, nur eine Suche entfernt.</string>
     <string name="chat_archive_no_hits">Noch nichts für „%1$s“</string>
-    <string name="chat_archive_opening">Archiv wird geöffnet…</string>
+    <string name="chat_archive_opening">Suche wird geöffnet…</string>
     <string name="chat_archive_saved_empty_title">Noch nichts behalten</string>
     <string name="chat_archive_saved_empty_body">Halte eine Nachricht gedrückt und tippe auf das Lesezeichen, um sie hier zu behalten.</string>
     <string name="chat_archive_looking">Durchsuche den Index…</string>
@@ -299,7 +299,7 @@
     </plurals>
     <string name="chat_steps_fold">Schritte einklappen</string>
     <string name="chat_steps_show">Schritte anzeigen</string>
-    <string name="chat_tap_in_run">Diesen Lauf im Vollbild öffnen</string>
+    <string name="chat_tap_in_run">Diesen Lauf ansehen</string>
     <string name="chat_state_open">Offen</string>
     <string name="chat_state_folded">Eingeklappt</string>
 
@@ -497,7 +497,7 @@
     <string name="chat_skill_distilled">Skill destilliert</string>
     <string name="chat_open_skill_forge">In Skill Forge öffnen →</string>
 
-    <string name="chat_tap_in_turn">Runde im Vollbild öffnen</string>
+    <string name="chat_tap_in_turn">Die Runde ansehen</string>
     <string name="chat_stream_dropped">Stream abgebrochen – Wiederherstellung über Matrix-Sync…</string>
 
     <string name="chat_context_direct_only">Nur der direkte Zugang kann das Kontextfenster aufschlüsseln.</string>
@@ -534,7 +534,7 @@
 
     <string name="chat_done">Fertig</string>
 
-    <string name="chat_art_mission_board">Ein leeres Missionsboard, an dem der Heroldsstab lehnt</string>
+    <string name="chat_art_mission_board">Ein leeres Aufgabenboard, an dem der Heroldsstab lehnt</string>
     <string name="chat_art_winged_clock">Eine geflügelte Uhr mit einem Pfeil, der sich um sie biegt</string>
     <string name="chat_art_robot">Ein Roboterkopf mit der geflügelten Kugel des Herolds, links und rechts ein leerer Platz</string>
     <string name="chat_art_folder">Ein Ordner mit einer Seite, auf die ein Zweig gezeichnet ist</string>

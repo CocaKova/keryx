@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav32_chats">Chaty</string>
+    <string name="nav32_open_agent">Otevřít stránku agenta</string>
+    <string name="nav32_new_chat">Nový chat</string>
+    <string name="nav32_search_hint">Hledat v chatech a zprávách</string>
+    <string name="nav32_filter_everything">Vše</string>
+    <string name="nav32_filter_saved">Uložené</string>
+    <string name="nav32_filter_media">Média</string>
+    <string name="nav32_this_chat">Tento chat</string>
+    <string name="nav32_section_messages">Zprávy</string>
+    <string name="nav32_section_files">Soubory</string>
+    <string name="nav32_projects_all">Vše</string>
+    <string name="nav32_code">Kód</string>
+    <string name="nav32_code_sub">Zkontrolovat a vydat změny v %1$s</string>
+    <string name="nav32_door_bots">Boti</string>
+    <string name="nav32_door_tasks">Úkoly</string>
+    <string name="nav32_door_schedule">Plán</string>
+    <string name="nav32_door_settings">Nastavení</string>
+    <string name="nav32_watch_it_work">Sledovat práci</string>
+    <string name="nav32_files_in_chat">Soubory v tomto chatu</string>
+    <string name="nav32_delete_chat">Smazat chat</string>
+    <string name="nav32_archive_row">Mřížka médií a kalendář</string>
+    <string name="nav32_archive_row_sub">Každá fotka a soubor, nebo kterýkoli den</string>
+</resources>

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="agent_gateway_title">Gateway</string>
+    <string name="agent_gateway_title">Conexiune</string>
     <string name="agent_spoke_controls">Comenzi</string>
     <string name="agent_spoke_update">Actualizare</string>
-    <string name="agent_spoke_jobs">Sarcini</string>
+    <string name="agent_spoke_jobs">Program</string>
     <string name="agent_spoke_sessions">Sesiuni</string>
     <string name="agent_spoke_skills">Abilități</string>
     <string name="agent_spoke_memory">Memorie</string>
@@ -317,7 +317,7 @@
     <string name="agent_bot_routines_title">%1$s · rutine</string>
     <string name="agent_routines_empty">Nicio rutină încă. Cere-i lui %1$s în chatul lui să programeze una — o sarcină numită „%2$s …” apare aici și rulează în propriul istoric de chat.</string>
     <string name="agent_next_at">următoarea %1$s</string>
-    <string name="agent_open_runs">Deschide Rulări</string>
+    <string name="agent_open_runs">Deschide Program</string>
 
     <string name="agent_room_stop">Oprește camera</string>
     <string name="agent_room_options">Opțiunile camerei</string>

@@ -10,13 +10,13 @@
     <string name="chat_lens_unread">ยังไม่อ่าน</string>
     <string name="chat_lens_archived">เก็บถาวร</string>
     <string name="chat_drawer_invites">คำเชิญ</string>
-    <string name="chat_place_missions">ภารกิจ</string>
-    <string name="chat_place_runs">การรัน</string>
+    <string name="chat_place_missions">งาน</string>
+    <string name="chat_place_runs">ตารางเวลา</string>
     <string name="chat_place_bots">บอท</string>
     <string name="chat_place_projects">โปรเจกต์</string>
-    <string name="chat_place_shipyard">อู่เรือ</string>
-    <string name="chat_place_archive">คลังเก็บ</string>
-    <string name="chat_place_gateway">เกตเวย์</string>
+    <string name="chat_place_shipyard">โค้ด</string>
+    <string name="chat_place_archive">ค้นหา</string>
+    <string name="chat_place_gateway">การเชื่อมต่อ</string>
     <string name="chat_place_settings">การตั้งค่า</string>
     <string name="chat_return_to">กลับไปที่ %1$s</string>
     <string name="chat_bot_light_manage">จัดการ %1$s</string>
@@ -35,7 +35,7 @@
     <string name="chat_demo_gateway">เกตเวย์เดโม</string>
     <string name="chat_demo_gateway_page">หน้าเกตเวย์ของคุณจะอยู่ที่นี่เมื่อเชื่อมต่อแล้ว</string>
     <string name="chat_connect">เชื่อมต่อ</string>
-    <string name="chat_open_gateway">เปิดเกตเวย์</string>
+    <string name="chat_open_gateway">เปิดการเชื่อมต่อ</string>
     <string name="chat_settings">การตั้งค่า</string>
     <string name="chat_shelf_fold">ยุบ %1$s</string>
     <string name="chat_shelf_open">เปิด %1$s</string>
@@ -168,7 +168,7 @@
     <string name="chat_action_saved">บันทึกแล้ว</string>
     <string name="chat_action_save">บันทึก</string>
     <string name="chat_action_unsave">นำออกจากที่บันทึกไว้</string>
-    <string name="chat_action_keep_archive">เก็บในคลังเก็บ</string>
+    <string name="chat_action_keep_archive">เก็บไว้ในที่บันทึกไว้</string>
     <string name="chat_action_stop">หยุด</string>
     <string name="chat_action_read_aloud">อ่านออกเสียง</string>
     <string name="chat_action_select">เลือก</string>
@@ -184,7 +184,7 @@
     <string name="chat_reply_attachment">ไฟล์แนบ</string>
     <string name="chat_reply_message">ข้อความ</string>
 
-    <string name="chat_archive_title">คลังเก็บ</string>
+    <string name="chat_archive_title">ค้นหา</string>
     <string name="chat_archive_waking">กำลังปลุกดัชนี…</string>
     <plurals name="chat_archive_reaching">
         <item quantity="other">จดจำแล้ว %1$s · กำลังโหลดเพิ่ม…</item>
@@ -207,7 +207,7 @@
     <string name="chat_archive_empty_body">ดัชนีจะค่อยๆ เต็มเมื่อเซสชันถูกกวาด จากนั้นทุกข้อความที่แอปเคยเห็นจะค้นหาได้ในครั้งเดียว</string>
     <string name="chat_archive_search_idle">ทุกข้อความที่แอปเคยเห็น ค้นหาได้ในครั้งเดียว</string>
     <string name="chat_archive_no_hits">ยังไม่พบ “%1$s”</string>
-    <string name="chat_archive_opening">กำลังเปิดคลังเก็บ…</string>
+    <string name="chat_archive_opening">กำลังเปิดค้นหา…</string>
     <string name="chat_archive_saved_empty_title">ยังไม่ได้เก็บอะไร</string>
     <string name="chat_archive_saved_empty_body">กดค้างที่ข้อความแล้วแตะบุ๊กมาร์กเพื่อเก็บไว้ที่นี่</string>
     <string name="chat_archive_looking">กำลังค้นในดัชนี…</string>
@@ -286,7 +286,7 @@
     </plurals>
     <string name="chat_steps_fold">ยุบขั้นตอน</string>
     <string name="chat_steps_show">แสดงขั้นตอน</string>
-    <string name="chat_tap_in_run">ดูการรันนี้แบบเต็มจอ</string>
+    <string name="chat_tap_in_run">ดูการรันนี้</string>
     <string name="chat_state_open">เปิดอยู่</string>
     <string name="chat_state_folded">ยุบอยู่</string>
 
@@ -479,7 +479,7 @@
     <string name="chat_skill_distilled">กลั่นทักษะแล้ว</string>
     <string name="chat_open_skill_forge">เปิดในโรงตีทักษะ →</string>
 
-    <string name="chat_tap_in_turn">ดูรอบนี้แบบเต็มจอ</string>
+    <string name="chat_tap_in_turn">ดูรอบนี้</string>
     <string name="chat_stream_dropped">สตรีมหลุด — กำลังกู้คืนผ่านการซิงก์ Matrix…</string>
 
     <string name="chat_context_direct_only">เฉพาะช่องทางตรงเท่านั้นที่แจกแจงหน้าต่างบริบทได้</string>
@@ -515,7 +515,7 @@
 
     <string name="chat_done">เสร็จ</string>
 
-    <string name="chat_art_mission_board">บอร์ดภารกิจว่างเปล่า มีคทาของผู้ประกาศพิงอยู่</string>
+    <string name="chat_art_mission_board">บอร์ดงานว่างเปล่า มีคทาของผู้ประกาศพิงอยู่</string>
     <string name="chat_art_winged_clock">นาฬิกามีปีก มีลูกศรโค้งวนรอบ</string>
     <string name="chat_art_robot">หัวหุ่นยนต์สวมลูกแก้วมีปีกของผู้ประกาศ มีที่ว่างทั้งสองข้าง</string>
     <string name="chat_art_folder">แฟ้มที่มีกระดาษหนึ่งแผ่น มีรูปกิ่งวาดอยู่</string>

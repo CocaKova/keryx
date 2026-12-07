@@ -3,11 +3,11 @@
     <string name="settings_row_account_identity">Conta</string>
     <string name="settings_row_account_transport">Transporte</string>
     <string name="settings_row_agent_telemetry">Mostrar telemetria</string>
-    <string name="settings_row_agent_alerts">Alertas de missões</string>
+    <string name="settings_row_agent_alerts">Alertas de tarefas</string>
     <string name="settings_row_agent_resume">Reabrir a última conversa ao iniciar</string>
     <string name="settings_row_agent_starters">Sugestões em conversas vazias</string>
     <string name="settings_row_agent_sticky_model">Novas sessões usam o último modelo escolhido</string>
-    <string name="settings_row_companion_pick">Companheiro</string>
+    <string name="settings_row_companion_pick">Mascote</string>
     <string name="settings_row_connection_gateway">Gateways</string>
     <string name="settings_row_connection_fleet_resume">Ao iniciar, voltar ao último gateway usado</string>
     <string name="settings_row_connection_insecure">Permitir certificados autoassinados</string>
@@ -28,7 +28,7 @@
     <string name="settings_row_appearance_transition">Transição de sala</string>
     <string name="settings_row_privacy_lock">Bloqueio biométrico da app</string>
     <string name="settings_row_privacy_e2ee">Encriptação ponto a ponto</string>
-    <string name="settings_row_privacy_senses">Sentidos</string>
+    <string name="settings_row_privacy_senses">Contexto do telemóvel</string>
     <string name="settings_row_sessions_archived">Sessões arquivadas</string>
     <string name="settings_row_sessions_prune">Limpar sessões</string>
     <string name="settings_row_about_tour">Fazer a visita</string>
@@ -36,10 +36,10 @@
     <string name="settings_row_about_version">Versão</string>
     <string name="settings_section_account">Conta</string>
     <string name="settings_section_agent">Agente</string>
-    <string name="settings_section_companion">Companheiro</string>
-    <string name="settings_section_gateway">Gateway</string>
+    <string name="settings_section_companion">Mascote</string>
+    <string name="settings_section_gateway">Ligação</string>
     <string name="settings_section_connection">Ligação</string>
-    <string name="settings_section_hermes_link">Hermes Link</string>
+    <string name="settings_section_hermes_link">Ligação</string>
     <string name="settings_section_voice">Voz</string>
     <string name="settings_section_appearance">Aspeto</string>
     <string name="settings_section_privacy">Privacidade e segurança</string>
@@ -68,7 +68,7 @@
     <string name="settings_hub_connection_blank">Homeserver e agente</string>
     <string name="settings_link_streaming">Streaming de tokens em direto</string>
     <string name="settings_hub_agent_blank">Cérebro, telemetria e alertas</string>
-    <string name="settings_hub_companion_blank">A mascote da gaveta</string>
+    <string name="settings_hub_companion_blank">O rosto da tua gaveta</string>
     <string name="settings_hub_voice_dictation">Ditado</string>
     <string name="settings_hub_voice_autospeak">Leitura automática</string>
     <string name="settings_hub_voice_default">Respostas faladas ao tocar</string>
@@ -106,22 +106,22 @@
     <string name="settings_brain_reasoning">Raciocínio</string>
     <string name="settings_brain_state">Estado</string>
     <string name="settings_brain_probing">A sondar o gateway…</string>
-    <string name="settings_brain_console">Consola em direto — controlos, tarefas, sessões, competências e ferramentas estão no Gateway.</string>
+    <string name="settings_brain_console">Consola em direto — controlos, agenda, sessões, competências e ferramentas estão em Ligação.</string>
     <string name="settings_card_presence">Presença</string>
     <string name="settings_telemetry_sub">Verificações automáticas e o rodapé de execução como blocos discretos. A revisão de autoaperfeiçoamento aparece sempre</string>
-    <string name="settings_alerts_sub">Notificar quando uma missão em qualquer dos teus gateways é concluída, bloqueia ou desiste — verificado em segundo plano a cada 15 minutos</string>
+    <string name="settings_alerts_sub">Notificar quando uma tarefa em qualquer dos teus gateways é concluída, bloqueia ou desiste — verificado em segundo plano a cada 15 minutos</string>
     <string name="settings_resume_sub">Desativado: cada arranque a frio começa na gaveta</string>
     <string name="settings_starters_sub">Uma nova conversa oferece lembretes e ideias de perguntas em vez de uma página em branco</string>
     <string name="settings_starters_ai">Escritas a partir das tuas conversas</string>
     <string name="settings_starters_ai_sub">O modelo de títulos do gateway redige-as a partir dos teus temas recentes e notas de perfil — uma pequena chamada ao modelo por agente a cada poucas horas, cobrada se esse modelo for um modelo na nuvem pago. Desativado: um conjunto genérico, sem chamadas ao modelo</string>
     <string name="settings_starters_reminders">Lembretes</string>
-    <string name="settings_starters_reminders_sub">Missões à tua espera, respostas não lidas e uma rotina prestes a correr</string>
+    <string name="settings_starters_reminders_sub">Tarefas à tua espera, respostas não lidas e uma rotina prestes a correr</string>
     <string name="settings_sticky_sub">Desativado: cada nova sessão começa no modelo predefinido do gateway</string>
 
     <string name="settings_companion_lives">Vive no cabeçalho da gaveta — corre enquanto o agente trabalha</string>
-    <string name="settings_companion_none">Ainda nenhum companheiro adotado — escolhe um no petdex do gateway.</string>
-    <string name="settings_companion_change">Escolher outro companheiro</string>
-    <string name="settings_companion_choose">Escolher um companheiro</string>
+    <string name="settings_companion_none">Ainda nenhuma mascote adotada — escolhe um no petdex do gateway.</string>
+    <string name="settings_companion_change">Escolher outra mascote</string>
+    <string name="settings_companion_choose">Escolher uma mascote</string>
 
     <string name="settings_fleet_resume_on">Um arranque a frio abre onde ficaste</string>
     <string name="settings_fleet_resume_off">Um arranque a frio abre no Principal — o predefinido do Desktop</string>
@@ -143,7 +143,7 @@
     <string name="settings_login_ok">Sucesso!</string>
     <string name="settings_reauth_failed">Falhou.</string>
     <string name="settings_login">Iniciar sessão</string>
-    <string name="settings_link_direct_sub">O servidor API por trás de Missões, Execuções, Shipyard e do espaço Gateway — a conversa em si é transmitida pela ligação direta</string>
+    <string name="settings_link_direct_sub">O servidor API por trás de Tarefas, Agenda, Código e Ligação — a conversa em si é transmitida pela ligação direta</string>
     <string name="settings_link_matrix_sub">Transmite respostas pelo canal lateral do gateway (SSE); recorre à sincronização Matrix quando inacessível</string>
     <string name="settings_gateway_api_key">Chave API do gateway</string>
     <string name="settings_test_link">Testar ligação</string>
@@ -343,7 +343,7 @@
     <string name="settings_login_matrix_title">Liga ao teu homeserver</string>
     <string name="settings_login_pitch_watch">Dá uma tarefa ao teu agente e acompanha cada passo.</string>
     <string name="settings_login_pitch_notify">Sabe no momento em que termina, logo no ecrã de bloqueio.</string>
-    <string name="settings_login_pitch_missions">Entrega tarefas longas como missões e volta para ver os resultados.</string>
+    <string name="settings_login_pitch_missions">Entrega trabalhos longos como tarefas e volta para ver os resultados.</string>
     <string name="settings_login_look_around">Explorar primeiro</string>
     <string name="settings_login_demo_blurb">Uma demonstração com uma visita curta. Nada sai do teu telemóvel.</string>
     <string name="settings_login_name">Nome</string>
@@ -418,7 +418,7 @@
     <string name="settings_senses_send_next">Enviar com a minha próxima mensagem</string>
     <string name="settings_senses_note">Segue dentro das tuas próprias mensagens, com encriptação ponto a ponto. Nada sai do telemóvel até enviares.</string>
 
-    <string name="settings_tapin_title">Tap-In</string>
+    <string name="settings_tapin_title">Ver a trabalhar</string>
     <string name="settings_tapin_just_started">acabou de começar</string>
     <string name="settings_tapin_nothing_yet">ainda nada para mostrar</string>
     <string name="settings_tapin_rail">Trilho</string>

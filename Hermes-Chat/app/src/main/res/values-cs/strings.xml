@@ -2,9 +2,9 @@
     <string name="app_name">Keryx</string>
     <string name="shortcut_new_chat">Nový chat</string>
     <string name="shortcut_new_chat_long">Začít nový chat</string>
-    <string name="shortcut_missions">Mise</string>
-    <string name="shortcut_missions_long">Otevřít nástěnku misí</string>
-    <string name="shortcut_runs">Běhy</string>
+    <string name="shortcut_missions">Úkoly</string>
+    <string name="shortcut_missions_long">Otevřít nástěnku úkolů</string>
+    <string name="shortcut_runs">Plán</string>
     <string name="shortcut_runs_long">Naplánované běhy a jejich zprávy</string>
 
     <!-- The home-screen widget (2.13). -->

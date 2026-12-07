@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="agent_gateway_title">Gateway</string>
+    <string name="agent_gateway_title">Connessione</string>
     <string name="agent_spoke_controls">Controlli</string>
     <string name="agent_spoke_update">Aggiornamento</string>
-    <string name="agent_spoke_jobs">Attività</string>
+    <string name="agent_spoke_jobs">Pianificazione</string>
     <string name="agent_spoke_sessions">Sessioni</string>
     <string name="agent_spoke_skills">Competenze</string>
     <string name="agent_spoke_memory">Memoria</string>
@@ -302,7 +302,7 @@
     <string name="agent_bot_routines_title">%1$s · routine</string>
     <string name="agent_routines_empty">Ancora nessuna routine. Chiedi a %1$s nella sua chat di pianificarne una — un\'attività chiamata \"%2$s …\" compare qui e viene eseguita nella sua cronologia di chat.</string>
     <string name="agent_next_at">prossima %1$s</string>
-    <string name="agent_open_runs">Apri Esecuzioni</string>
+    <string name="agent_open_runs">Apri Pianificazione</string>
 
     <string name="agent_room_stop">Ferma la stanza</string>
     <string name="agent_room_options">Opzioni della stanza</string>

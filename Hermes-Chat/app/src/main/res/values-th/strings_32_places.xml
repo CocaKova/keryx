@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="places32_projects_more">ตัวเลือกโปรเจกต์เพิ่มเติม</string>
-    <string name="places32_archive_more">ตัวเลือกคลังเพิ่มเติม</string>
+    <string name="places32_archive_more">ตัวเลือกการค้นหาเพิ่มเติม</string>
     <string name="places32_message_actions">การทำงานกับข้อความ</string>
 </resources>

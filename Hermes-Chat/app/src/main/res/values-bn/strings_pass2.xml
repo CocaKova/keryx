@@ -23,7 +23,7 @@
     <string name="p2_story_stopped">%1$s একটি সমস্যায় পড়ে থেমে গেছে</string>
     <string name="p2_story_working">%1$s এটির উপর কাজ করছে</string>
     <string name="p2_story_last_sign">শেষ সাড়া %1$s</string>
-    <string name="p2_story_waiting_dependency">আগে অন্য একটি মিশন শেষ হওয়ার অপেক্ষায়</string>
+    <string name="p2_story_waiting_dependency">আগে অন্য একটি টাস্ক শেষ হওয়ার অপেক্ষায়</string>
     <string name="p2_story_paused_moment">কিছুক্ষণের জন্য থেমে আছে। নিজে থেকেই আবার চলবে</string>
     <string name="p2_story_paused">বিরতিতে</string>
     <string name="p2_story_ready">প্রস্তুত। এরপর %1$s এটি তুলে নেবে</string>
@@ -51,7 +51,7 @@
     <string name="p2_story_ev_timed_out">সময় ফুরিয়ে গেছে</string>
     <string name="p2_story_ev_gave_up">কয়েকবার চেষ্টার পর হাল ছেড়েছে</string>
     <string name="p2_story_ev_reclaimed">থামিয়ে আবার সারিতে রাখা হয়েছে</string>
-    <string name="p2_story_ev_dependency">অন্য মিশনের অপেক্ষায়</string>
+    <string name="p2_story_ev_dependency">অন্য টাস্কের অপেক্ষায়</string>
     <string name="p2_story_ev_assigned">হস্তান্তর করা হয়েছে</string>
     <string name="p2_story_ev_commented">নোট যোগ হয়েছে</string>
     <string name="p2_story_ev_edited">সম্পাদিত</string>

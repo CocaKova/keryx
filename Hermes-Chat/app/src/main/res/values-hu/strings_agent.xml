@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="agent_gateway_title">Átjáró</string>
+    <string name="agent_gateway_title">Kapcsolat</string>
     <string name="agent_spoke_controls">Vezérlők</string>
     <string name="agent_spoke_update">Frissítés</string>
-    <string name="agent_spoke_jobs">Feladatok</string>
+    <string name="agent_spoke_jobs">Ütemezés</string>
     <string name="agent_spoke_sessions">Munkamenetek</string>
     <string name="agent_spoke_skills">Képességek</string>
     <string name="agent_spoke_memory">Memória</string>
@@ -302,7 +302,7 @@
     <string name="agent_bot_routines_title">%1$s · rutinok</string>
     <string name="agent_routines_empty">Még nincsenek rutinok. Kérd meg a csevegésében (%1$s), hogy ütemezzen egyet – egy \"%2$s …\" nevű feladat itt jelenik meg, és a saját csevegési előzményeiben fut.</string>
     <string name="agent_next_at">következő: %1$s</string>
-    <string name="agent_open_runs">Futások megnyitása</string>
+    <string name="agent_open_runs">Ütemezés megnyitása</string>
 
     <string name="agent_room_stop">Szoba leállítása</string>
     <string name="agent_room_options">Szoba beállításai</string>

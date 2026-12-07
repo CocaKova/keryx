@@ -49,7 +49,7 @@
     <string name="work_artifact_err_no_answer">Η πύλη δεν απάντησε.</string>
     <string name="work_artifact_err_download">Η λήψη απέτυχε.</string>
 
-    <string name="work_shipyard">Ναυπηγείο</string>
+    <string name="work_shipyard">Κώδικας</string>
     <string name="work_dismiss_error">Παράβλεψη αυτού του σφάλματος</string>
     <string name="work_ship_stage">Stage</string>
     <string name="work_ship_unstage">Unstage</string>
@@ -216,7 +216,7 @@
     <string name="work_runs_script_no_transcript">script, χωρίς καταγραφή</string>
     <string name="work_runs_since_last">από την τελευταία εκτέλεση · %1$s</string>
     <string name="work_runs_delta_more">%1$s %2$d ακόμη</string>
-    <string name="work_runs_older">%1$d παλαιότερες εκτελέσεις στο Πύλη ▸ Συνεδρίες</string>
+    <string name="work_runs_older">%1$d παλαιότερες εκτελέσεις στο Σύνδεση ▸ Συνεδρίες</string>
     <string name="work_runs_failed_streak">ΑΠΕΤΥΧΕ %1$d ΦΟΡΕΣ ΣΤΗ ΣΕΙΡΑ</string>
     <string name="work_runs_last_failed">Η ΤΕΛΕΥΤΑΙΑ ΕΚΤΕΛΕΣΗ ΑΠΕΤΥΧΕ</string>
     <string name="work_runs_copy_error">Αντιγραφή σφάλματος</string>
@@ -265,8 +265,8 @@
     <string name="work_dismiss">Παράβλεψη</string>
     <string name="work_turn_on">Ενεργοποίηση</string>
 
-    <string name="work_missions">Αποστολές</string>
-    <string name="work_mission_new">Νέα αποστολή</string>
+    <string name="work_missions">Εργασίες</string>
+    <string name="work_mission_new">Νέα εργασία</string>
     <string name="work_lane_needs_you">Σας χρειάζονται</string>
     <string name="work_lane_running">Σε εξέλιξη</string>
     <string name="work_lane_ready">Έτοιμες</string>
@@ -301,24 +301,24 @@
     <string name="work_missions_n_running">%1$d σε εξέλιξη</string>
     <string name="work_missions_board_named">πίνακας: %1$s</string>
     <string name="work_missions_board_default">ο πίνακας του πράκτορα</string>
-    <string name="work_missions_search">Εύρεση αποστολής</string>
+    <string name="work_missions_search">Εύρεση εργασίας</string>
     <string name="work_missions_nobody">Κανείς</string>
     <string name="work_missions_unreachable">Ο πίνακας δεν είναι προσβάσιμος</string>
     <string name="work_missions_no_match">Κανένα αποτέλεσμα</string>
     <string name="work_missions_no_match_body">Καμία κάρτα δεν το αναφέρει. Καθαρίστε την αναζήτηση για να δείτε όλο τον πίνακα.</string>
     <string name="work_missions_no_match_owner_body">Καμία κάρτα αυτού του υπευθύνου δεν το αναφέρει. Καθαρίστε την αναζήτηση για να δείτε όλο τον πίνακα.</string>
-    <string name="work_missions_empty">Καμία αποστολή στον πίνακα</string>
-    <string name="work_missions_empty_body">Δώστε στον πράκτορά σας μια αποστολή. Η Διαλογή την κρατά πρώτα για προδιαγραφή· αλλιώς την παίρνει ο διεκπεραιωτής.</string>
+    <string name="work_missions_empty">Καμία εργασία στον πίνακα</string>
+    <string name="work_missions_empty_body">Δώστε στον πράκτορά σας μια εργασία. Η Διαλογή την κρατά πρώτα για προδιαγραφή· αλλιώς την παίρνει ο διεκπεραιωτής.</string>
     <string name="work_missions_unselect_lane">Αποεπιλογή στήλης</string>
     <string name="work_missions_select_all">Επιλογή όλων</string>
     <string name="work_missions_clear_done">Εκκαθάριση ολοκληρωμένων</string>
     <plurals name="work_missions_clear_title">
-        <item quantity="one">Εκκαθάριση %d ολοκληρωμένης αποστολής;</item>
-        <item quantity="other">Εκκαθάριση %d ολοκληρωμένων αποστολών;</item>
+        <item quantity="one">Εκκαθάριση %d ολοκληρωμένης εργασίας;</item>
+        <item quantity="other">Εκκαθάριση %d ολοκληρωμένων εργασιών;</item>
     </plurals>
     <plurals name="work_missions_archive_title">
-        <item quantity="one">Αρχειοθέτηση %d αποστολής;</item>
-        <item quantity="other">Αρχειοθέτηση %d αποστολών;</item>
+        <item quantity="one">Αρχειοθέτηση %d εργασίας;</item>
+        <item quantity="other">Αρχειοθέτηση %d εργασιών;</item>
     </plurals>
     <string name="work_missions_clear_body">Κάθε κάρτα στις Ολοκληρωμένες βγαίνει από τον πίνακα.</string>
     <string name="work_missions_archive_body">Βγαίνουν από τον πίνακα.</string>
@@ -331,9 +331,9 @@
     <string name="work_missions_archiving">Αρχειοθέτηση %1$d από %2$d…</string>
     <string name="work_missions_archiving_failed">Αρχειοθέτηση %1$d από %2$d… · %3$d απέτυχαν</string>
     <string name="work_missions_selected">%1$d επιλεγμένες</string>
-    <string name="work_alerts_hint">Ειδοποίησέ με όταν τελειώνουν αποστολές</string>
-    <string name="work_alerts_hint_body">Ειδοποίηση όταν μια αποστολή ολοκληρώνεται, μπλοκάρει ή εγκαταλείπεται</string>
-    <string name="work_missions_give_mission">Δώστε του μια αποστολή</string>
+    <string name="work_alerts_hint">Ειδοποίησέ με όταν τελειώνουν εργασίες</string>
+    <string name="work_alerts_hint_body">Ειδοποίηση όταν μια εργασία ολοκληρώνεται, μπλοκάρει ή εγκαταλείπεται</string>
+    <string name="work_missions_give_mission">Δώστε του μια εργασία</string>
 
     <string name="work_edit">Επεξεργασία</string>
     <string name="work_less">Λιγότερα</string>
@@ -350,7 +350,7 @@
         <item quantity="other">%d αποτυχίες</item>
     </plurals>
     <string name="work_mission_selected">Επιλεγμένη</string>
-    <string name="work_mission_load_failed">Δεν ήταν δυνατή η φόρτωση της αποστολής: %1$s</string>
+    <string name="work_mission_load_failed">Δεν ήταν δυνατή η φόρτωση της εργασίας: %1$s</string>
     <string name="work_mission_run_title">%1$s · εκτέλεση #%2$d</string>
     <string name="work_mission_note_approve">Σημείωση για: %1$s (προαιρετική για έγκριση, απαραίτητη για αίτημα αλλαγών)</string>
     <string name="work_mission_note_answer">Η απάντησή σας. Θα τη διαβάσει στη συνέχεια: %1$s</string>
@@ -418,17 +418,17 @@
     <string name="work_mission_notify_on">Ένα πραγματικό μήνυμα φτάνει στο δωμάτιό σας με την ολοκλήρωση</string>
     <string name="work_mission_priority">Προτεραιότητα — οι υψηλότερες τρέχουν πρώτες</string>
     <string name="work_mission_priority_normal">Κανονική</string>
-    <string name="work_mission_edit">Επεξεργασία αποστολής</string>
+    <string name="work_mission_edit">Επεξεργασία εργασίας</string>
     <string name="work_mission_owner">Υπεύθυνος</string>
 
     <string name="work_link_off">Το Hermes Link είναι ανενεργό — ενεργοποιήστε το στις Ρυθμίσεις</string>
     <string name="work_board_unavailable">ο πίνακας δεν είναι διαθέσιμος</string>
     <string name="work_gateway_no_answer">Η πύλη δεν απάντησε.</string>
-    <string name="work_alerts_armed">Ειδοποιήσεις αποστολών ενεργές — το τηλέφωνο χτυπά όταν τελειώνει μια αποστολή (Ρυθμίσεις ▸ Ειδοποιήσεις αποστολών)</string>
+    <string name="work_alerts_armed">Ειδοποιήσεις εργασιών ενεργές — το τηλέφωνο χτυπά όταν τελειώνει μια εργασία (Ρυθμίσεις ▸ Ειδοποιήσεις εργασιών)</string>
     <string name="work_alert_need_session">Ανοίξτε πρώτα μια συνεδρία — οι ειδοποιήσεις φτάνουν στη συνομιλία που είχατε ανοιχτή τελευταία</string>
     <string name="work_alert_failed">Η ειδοποίηση απέτυχε: %1$s</string>
-    <string name="work_mission_created">Η αποστολή δημιουργήθηκε</string>
-    <string name="work_mission_created_triage">Η αποστολή δημιουργήθηκε (διαλογή)</string>
+    <string name="work_mission_created">Η εργασία δημιουργήθηκε</string>
+    <string name="work_mission_created_triage">Η εργασία δημιουργήθηκε (διαλογή)</string>
     <string name="work_create_failed">Η δημιουργία απέτυχε: %1$s</string>
     <string name="work_comment_failed">Το σχόλιο απέτυχε: %1$s</string>
     <string name="work_answered_status">Απαντήθηκε — πίσω σε %1$s</string>
@@ -436,7 +436,7 @@
     <string name="work_answered_stays">Απαντήθηκε — η κάρτα μένει στη θέση της (η πύλη δεν μπορεί ακόμη να ξεμπλοκάρει)</string>
     <string name="work_answered">Απαντήθηκε</string>
     <string name="work_reply_failed">Η απάντηση απέτυχε: %1$s</string>
-    <string name="work_approved">Εγκρίθηκε — η αποστολή ολοκληρώθηκε</string>
+    <string name="work_approved">Εγκρίθηκε — η εργασία ολοκληρώθηκε</string>
     <string name="work_changes_requested_status">Ζητήθηκαν αλλαγές — πίσω σε %1$s</string>
     <string name="work_changes_requested">Ζητήθηκαν αλλαγές — πίσω στον εκτελεστή</string>
     <string name="work_verdict_needs_plugin">%1$s: χρειάζεται το πρόσθετο πύλης 2.14</string>
@@ -444,11 +444,11 @@
     <string name="work_model_pin_failed">Το καρφίτσωμα μοντέλου απέτυχε: %1$s</string>
     <string name="work_depth_pin_failed">Το καρφίτσωμα βάθους απέτυχε: %1$s</string>
     <string name="work_mission_edit_refused">Η επεξεργασία απορρίφθηκε: %1$s</string>
-    <string name="work_mission_updated">Η αποστολή ενημερώθηκε</string>
+    <string name="work_mission_updated">Η εργασία ενημερώθηκε</string>
     <string name="work_ship_committed">Έγινε commit %1$s</string>
     <string name="work_ship_committed_pushed">Έγινε commit %1$s και push</string>
     <string name="work_ship_pushed">Έγινε push %1$s</string>
-    <string name="work_ship_off">Το Ναυπηγείο είναι απενεργοποιημένο στην πύλη (keryx.git.enabled).</string>
+    <string name="work_ship_off">Ο Κώδικας είναι απενεργοποιημένος στην πύλη (keryx.git.enabled).</string>
     <string name="work_job_scheduled">Η εργασία προγραμματίστηκε</string>
     <string name="work_job_updated">Η εργασία ενημερώθηκε</string>
     <string name="work_job_save_failed">Δεν ήταν δυνατή η αποθήκευση: %1$s</string>

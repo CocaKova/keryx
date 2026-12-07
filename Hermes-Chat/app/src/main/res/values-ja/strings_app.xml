@@ -29,7 +29,7 @@
     <string name="app_link_ok">Hermes Link OK — %1$s</string>
     <string name="app_link_failed">Hermes Link が失敗しました：%1$s</string>
     <string name="app_connection_error">接続エラー</string>
-    <string name="app_link_up_api_down">Hermes Link は動いていますが、その裏の Hermes の API サーバーが起動していないため、ミッションと実行を読み込めません。~/.hermes/.env に API_SERVER_ENABLED=true と API_SERVER_KEY を設定して、ゲートウェイを再起動してください。</string>
+    <string name="app_link_up_api_down">Hermes Link は動いていますが、その裏の Hermes の API サーバーが起動していないため、タスクとスケジュールを読み込めません。~/.hermes/.env に API_SERVER_ENABLED=true と API_SERVER_KEY を設定して、ゲートウェイを再起動してください。</string>
 
     <string name="app_pinned">固定しました</string>
     <string name="app_pinned_named">「%1$s」を固定しました</string>
@@ -131,7 +131,7 @@
     <string name="app_export_unreadable">エクスポート結果を読み取れませんでした。</string>
 
     <string name="app_unsaved">保存済みから削除しました</string>
-    <string name="app_saved">保存しました — アーカイブで見られます</string>
+    <string name="app_saved">保存しました — 検索で見られます</string>
     <string name="app_pet_adopt_failed">%1$s を迎えられませんでした</string>
 
     <string name="app_channel_messages">メッセージ</string>
@@ -150,8 +150,8 @@
     <string name="app_channel_runs">エージェント実行中</string>
     <string name="app_channel_runs_desc">エージェントの作業中に表示される通知音なしのステータス：何をしていて、どれくらい経ったか</string>
     <string name="app_notify_stop">停止</string>
-    <string name="app_channel_missions">ミッション</string>
-    <string name="app_channel_missions_desc">エージェントのボード上のミッションの完了、ブロック、断念</string>
+    <string name="app_channel_missions">タスク</string>
+    <string name="app_channel_missions_desc">エージェントのボード上のタスクの完了、ブロック、断念</string>
 
     <string name="app_push_checking">メッセージを確認中…</string>
     <string name="app_notify_sending_text">送信中：%1$s</string>
@@ -222,18 +222,18 @@
     <string name="app_tour_drawer_text">セッションや Keryx のその他の機能は、このボタンの奥にあります。</string>
     <string name="app_tour_lenses_title">対応が必要なもの</string>
     <string name="app_tour_lenses_text">あなたを待っているセッション、実行中のセッション、未読のセッションに絞り込めます。</string>
-    <string name="app_tour_missions_title">ミッション</string>
+    <string name="app_tour_missions_title">タスク</string>
     <string name="app_tour_missions_text">長めの仕事はボード上のカードとしてエージェントに渡せます。順に片づけ、あなたが必要なときは確認してきます。</string>
-    <string name="app_tour_runs_title">実行</string>
+    <string name="app_tour_runs_title">スケジュール</string>
     <string name="app_tour_runs_text">スケジュールされた仕事と、各実行の結果。</string>
     <string name="app_tour_bots_title">ボット</string>
     <string name="app_tour_bots_text">エージェントの別プロフィールです。それぞれが独自のメモリ、スキル、チャットを持っています。</string>
-    <string name="app_tour_archive_title">アーカイブ</string>
+    <string name="app_tour_archive_title">検索</string>
     <string name="app_tour_archive_text">これまでのすべての会話を、ゲートウェイが停止中でもスマートフォン上で検索できます。</string>
     <string name="app_tour_gateway_title">あなたのゲートウェイ</string>
     <string name="app_tour_gateway_text_demo">自分の Hermes なら、ここに接続、モデル、バージョンが表示されます。今見たものはすべて実際のゲートウェイでも同じように動きます。接続すればすぐに使えます。</string>
-    <string name="app_tour_gateway_text">接続、モデル、Hermes のバージョン。タップするとゲートウェイ画面へ。歯車で設定が開き、このツアーもそこにあります。</string>
-    <string name="app_tour_gateway_text_direct">接続、モデル、Hermes のバージョン。タップするとゲートウェイ画面へ。歯車で設定が開き、このツアーもそこにあります。Hermes を複数動かしていますか？追加すればここで切り替えられます。</string>
+    <string name="app_tour_gateway_text">エージェントとその接続。タップでエージェントのページへ。設定は下のドックにあり、このツアーもそこにあります。</string>
+    <string name="app_tour_gateway_text_direct">接続、モデル、Hermes のバージョン。タップすると接続画面へ。歯車で設定が開き、このツアーもそこにあります。Hermes を複数動かしていますか？追加すればここで切り替えられます。</string>
     <string name="app_tour_cta_connect">ゲートウェイを接続</string>
     <string name="app_tour_cta_add_gateway">ゲートウェイを追加</string>
 
@@ -247,26 +247,26 @@
     <string name="app_whatsnew_drawer_text_direct">チャットごとに色とマークが付き、作業中のものにはリングが表示されます。フィルターで対応が必要なものに絞り込めます。</string>
     <string name="app_whatsnew_drawer_text">チャットごとに色とマークが付き、作業中のものにはリングが表示されます。</string>
     <string name="app_whatsnew_cards_title">わかりやすいカード</string>
-    <string name="app_whatsnew_cards_text">ミッションカードを開くと、今の状況と次にやるべきことがまず表示されます。技術的な情報は「詳細」に残っています。</string>
+    <string name="app_whatsnew_cards_text">タスクカードを開くと、今の状況と次にやるべきことがまず表示されます。技術的な情報は「詳細」に残っています。</string>
     <string name="app_whatsnew_look_title">見た目とアップデート</string>
     <string name="app_whatsnew_look_text_direct">設定 › 外観 に新しい思考表示スタイルと、チャット間を移動する 5 つの切り替え方が加わりました。最近の keryx-stream なら、ゲートウェイの「アップデート」パネルで Stable と Edge を選べます。別の Hermes を追加するには、そこで hermes keryx pair を実行してコードをスキャンします。</string>
     <string name="app_whatsnew_look_text">設定 › 外観 に新しい思考表示スタイルと、チャット間を移動する 5 つの切り替え方が加わりました。ツアーと画面ごとのヒントは 設定 › アプリについて にあります。</string>
     <string name="app_whatsnew_more_text">各画面は見ていた位置を覚え、寄り道したあとはチップで戻れます。スキルをロックするとエージェントは変更できません。ライトモードとダークモードはそれぞれの色を保ちます。</string>
     <string name="app_whatsnew_more_title">細かな変更</string>
     <string name="app_whatsnew_board_text">カードはスワイプで移動できるレーンに並ぶようになり、ボードを複数持てるようになりました。</string>
-    <string name="app_whatsnew_board_title">ボードでミッション</string>
+    <string name="app_whatsnew_board_title">ボードでタスク</string>
     <string name="app_tour_bot_lights_text">ボットをタップするとチャットが開き、長押しで管理できます。リングが呼吸するように光っていれば作業中です。</string>
     <string name="app_tour_bot_lights_title">あなたのボット</string>
 
-    <string name="app_hint_missions_title">ミッション</string>
+    <string name="app_hint_missions_title">タスク</string>
     <string name="app_hint_missions_text">長めの仕事はここにカードとして置かれます。エージェントが引き受けて進め、あなたが必要なカードは一番上に移動します。+ をタップして仕事を渡しましょう。</string>
-    <string name="app_hint_runs_title">実行</string>
+    <string name="app_hint_runs_title">スケジュール</string>
     <string name="app_hint_runs_text">朝のブリーフィングや夜間チェックなど、スケジュールされた仕事です。各実行の結果がここに届きます。エージェントに頼めば設定してくれます。</string>
     <string name="app_hint_bots_title">ボット</string>
     <string name="app_hint_bots_text">各ボットは Hermes のプロフィールで、独自のメモリ、スキル、チャットを持っています。開いて話しかけるか、いくつかをグループチャットに入れましょう。</string>
     <string name="app_hint_gateway_title">あなたのゲートウェイ</string>
-    <string name="app_hint_gateway_text">接続中の Hermes の状態と、その裏にあるもの：モデルと設定、仕事、スキル、メモリ、ツール。</string>
-    <string name="app_hint_tapin_title">Tap-In</string>
+    <string name="app_hint_gateway_text">接続中の Hermes の状態と、その裏にあるもの：モデルと設定、スケジュール、スキル、メモリ、ツール。</string>
+    <string name="app_hint_tapin_title">作業を見る</string>
     <string name="app_hint_tapin_text">作業中のエージェントを全画面で：考えていること、実行中のツール、送り出したヘルパー。ここから軌道修正もできます。</string>
     <string name="app_hint_artifact_title">エージェントが作ったページ</string>
     <string name="app_hint_artifact_text">エージェントが書いたレポート、モックアップ、ページはここでスマートフォン上に開きます。上のボタンで保存や共有ができます。</string>

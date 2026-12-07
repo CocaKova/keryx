@@ -3,11 +3,11 @@
     <string name="settings_row_account_identity">Fiók</string>
     <string name="settings_row_account_transport">Kapcsolat típusa</string>
     <string name="settings_row_agent_telemetry">Telemetria megjelenítése</string>
-    <string name="settings_row_agent_alerts">Küldetésriasztások</string>
+    <string name="settings_row_agent_alerts">Feladatriasztások</string>
     <string name="settings_row_agent_resume">Utolsó csevegés megnyitása indításkor</string>
     <string name="settings_row_agent_starters">Javaslatok üres csevegésekben</string>
     <string name="settings_row_agent_sticky_model">Az új munkamenetek a legutóbb választott modellt használják</string>
-    <string name="settings_row_companion_pick">Társ</string>
+    <string name="settings_row_companion_pick">Kabala</string>
     <string name="settings_row_connection_gateway">Átjárók</string>
     <string name="settings_row_connection_fleet_resume">Indításkor vissza a legutóbb használt átjáróhoz</string>
     <string name="settings_row_connection_insecure">Önaláírt tanúsítványok engedélyezése</string>
@@ -28,7 +28,7 @@
     <string name="settings_row_appearance_transition">Szobaváltás</string>
     <string name="settings_row_privacy_lock">Biometrikus alkalmazászár</string>
     <string name="settings_row_privacy_e2ee">Végpontok közötti titkosítás</string>
-    <string name="settings_row_privacy_senses">Érzékek</string>
+    <string name="settings_row_privacy_senses">Telefonos környezet</string>
     <string name="settings_row_sessions_archived">Archivált munkamenetek</string>
     <string name="settings_row_sessions_prune">Munkamenetek ritkítása</string>
     <string name="settings_row_about_tour">Bemutató indítása</string>
@@ -36,10 +36,10 @@
     <string name="settings_row_about_version">Verzió</string>
     <string name="settings_section_account">Fiók</string>
     <string name="settings_section_agent">Ügynök</string>
-    <string name="settings_section_companion">Társ</string>
-    <string name="settings_section_gateway">Átjáró</string>
+    <string name="settings_section_companion">Kabala</string>
+    <string name="settings_section_gateway">Kapcsolat</string>
     <string name="settings_section_connection">Kapcsolat</string>
-    <string name="settings_section_hermes_link">Hermes Link</string>
+    <string name="settings_section_hermes_link">Kapcsolat</string>
     <string name="settings_section_voice">Hang</string>
     <string name="settings_section_appearance">Megjelenés</string>
     <string name="settings_section_privacy">Adatvédelem és biztonság</string>
@@ -68,7 +68,7 @@
     <string name="settings_hub_connection_blank">Saját szerver és ügynök</string>
     <string name="settings_link_streaming">Élő tokenstreamelés</string>
     <string name="settings_hub_agent_blank">Agy, telemetria és riasztások</string>
-    <string name="settings_hub_companion_blank">Az oldalsáv kabalája</string>
+    <string name="settings_hub_companion_blank">Az arc az oldalsávodban</string>
     <string name="settings_hub_voice_dictation">Diktálás</string>
     <string name="settings_hub_voice_autospeak">Automatikus felolvasás</string>
     <string name="settings_hub_voice_default">Hangos válaszok koppintásra</string>
@@ -106,22 +106,22 @@
     <string name="settings_brain_reasoning">Gondolkodás</string>
     <string name="settings_brain_state">Állapot</string>
     <string name="settings_brain_probing">Az átjáró vizsgálata…</string>
-    <string name="settings_brain_console">Élő konzol – a vezérlők, feladatok, munkamenetek, képességek és eszközök az Átjáróban vannak.</string>
+    <string name="settings_brain_console">Élő konzol – a vezérlők, az ütemezés, a munkamenetek, képességek és eszközök a Kapcsolatban vannak.</string>
     <string name="settings_card_presence">Jelenlét</string>
     <string name="settings_telemetry_sub">Automatikus állapotjelentések és a futásidejű lábléc csendes blokkokként. Az önfejlesztési áttekintés mindig látszik</string>
-    <string name="settings_alerts_sub">Értesítés, ha bármelyik átjáródon egy küldetés elkészül, elakad vagy feladja – a háttérben 15 percenként ellenőrizve</string>
+    <string name="settings_alerts_sub">Értesítés, ha bármelyik átjáródon egy feladat elkészül, elakad vagy feladja – a háttérben 15 percenként ellenőrizve</string>
     <string name="settings_resume_sub">Ki: minden hidegindítás az oldalsávval kezdődik</string>
     <string name="settings_starters_sub">Egy új csevegés emlékeztetőket és kérdésötleteket kínál üres lap helyett</string>
     <string name="settings_starters_ai">A csevegéseidből írva</string>
     <string name="settings_starters_ai_sub">Az átjáró címadó modellje a legutóbbi témáidból és profiljegyzeteidből fogalmazza meg őket – ügynökönként egy kis modellhívás néhány óránként, fizetős, ha az a modell fizetős felhőmodell. Ki: általános készlet, modellhívás nélkül</string>
     <string name="settings_starters_reminders">Emlékeztetők</string>
-    <string name="settings_starters_reminders_sub">Rád váró küldetések, olvasatlan válaszok és egy hamarosan esedékes rutin</string>
+    <string name="settings_starters_reminders_sub">Rád váró feladatok, olvasatlan válaszok és egy hamarosan esedékes rutin</string>
     <string name="settings_sticky_sub">Ki: minden új munkamenet az átjáró alapértelmezettjével indul</string>
 
     <string name="settings_companion_lives">Az oldalsáv fejlécében lakik – fut, amíg az ügynök dolgozik</string>
-    <string name="settings_companion_none">Még nincs örökbe fogadott társ – válassz egyet az átjáró petdexéből.</string>
-    <string name="settings_companion_change">Másik társ választása</string>
-    <string name="settings_companion_choose">Társ választása</string>
+    <string name="settings_companion_none">Még nincs örökbe fogadott kabala – válassz egyet az átjáró petdexéből.</string>
+    <string name="settings_companion_change">Másik kabala választása</string>
+    <string name="settings_companion_choose">Kabala választása</string>
 
     <string name="settings_fleet_resume_on">A hidegindítás ott nyílik meg, ahol abbahagytad</string>
     <string name="settings_fleet_resume_off">A hidegindítás az Elsődlegesen nyílik meg – az asztali alapértelmezés</string>
@@ -143,7 +143,7 @@
     <string name="settings_login_ok">Sikerült!</string>
     <string name="settings_reauth_failed">Nem sikerült.</string>
     <string name="settings_login">Bejelentkezés</string>
-    <string name="settings_link_direct_sub">Az API-szerver a Küldetések, a Futások, a Hajógyár és az Átjáró mögött – maga a csevegés a közvetlen kapcsolaton streamel</string>
+    <string name="settings_link_direct_sub">Az API-szerver a Feladatok, az Ütemezés, a Kód és a Kapcsolat mögött – maga a csevegés a közvetlen kapcsolaton streamel</string>
     <string name="settings_link_matrix_sub">Válaszok streamelése az átjáró mellékcsatornáján (SSE); ha nem érhető el, visszaáll Matrix-szinkronra</string>
     <string name="settings_gateway_api_key">Átjáró API-kulcsa</string>
     <string name="settings_test_link">Kapcsolat tesztelése</string>
@@ -343,7 +343,7 @@
     <string name="settings_login_matrix_title">Kapcsolódj a saját szerveredhez</string>
     <string name="settings_login_pitch_watch">Adj az ügynöködnek feladatot, és kövesd minden lépését.</string>
     <string name="settings_login_pitch_notify">Tudd meg azonnal, ha kész, egyenesen a lezárási képernyőn.</string>
-    <string name="settings_login_pitch_missions">Add ki a hosszú feladatokat küldetésként, és térj vissza az eredményekhez.</string>
+    <string name="settings_login_pitch_missions">Add ki a hosszú munkákat feladatként, és térj vissza az eredményekhez.</string>
     <string name="settings_login_look_around">Előbb körülnézek</string>
     <string name="settings_login_demo_blurb">Bemutató egy rövid túrával. Semmi sem hagyja el a telefonodat.</string>
     <string name="settings_login_name">Név</string>
@@ -418,7 +418,7 @@
     <string name="settings_senses_send_next">Küldés a következő üzenetemmel</string>
     <string name="settings_senses_note">A saját üzeneteidben utazik, végpontok között titkosítva. Semmi sem hagyja el a telefont, amíg el nem küldöd.</string>
 
-    <string name="settings_tapin_title">Tap-In</string>
+    <string name="settings_tapin_title">Nézd, ahogy dolgozik</string>
     <string name="settings_tapin_just_started">épp elindult</string>
     <string name="settings_tapin_nothing_yet">még nincs mit mutatni</string>
     <string name="settings_tapin_rail">Sín</string>

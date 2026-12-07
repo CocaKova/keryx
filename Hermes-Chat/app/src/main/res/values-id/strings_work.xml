@@ -49,7 +49,7 @@
     <string name="work_artifact_err_no_answer">Gateway tidak menjawab.</string>
     <string name="work_artifact_err_download">Unduhan gagal.</string>
 
-    <string name="work_shipyard">Galangan</string>
+    <string name="work_shipyard">Kode</string>
     <string name="work_dismiss_error">Tutup kesalahan ini</string>
     <string name="work_ship_stage">Stage</string>
     <string name="work_ship_unstage">Unstage</string>
@@ -210,7 +210,7 @@
     <string name="work_runs_script_no_transcript">skrip, tanpa transkrip</string>
     <string name="work_runs_since_last">sejak eksekusi terakhir · %1$s</string>
     <string name="work_runs_delta_more">%1$s %2$d lagi</string>
-    <string name="work_runs_older">%1$d eksekusi lama di Gateway ▸ Sesi</string>
+    <string name="work_runs_older">%1$d eksekusi lama di Koneksi ▸ Sesi</string>
     <string name="work_runs_failed_streak">GAGAL %1$d EKSEKUSI BERTURUT-TURUT</string>
     <string name="work_runs_last_failed">EKSEKUSI TERAKHIR GAGAL</string>
     <string name="work_runs_copy_error">Salin kesalahan</string>
@@ -257,8 +257,8 @@
     <string name="work_dismiss">Tutup</string>
     <string name="work_turn_on">Aktifkan</string>
 
-    <string name="work_missions">Misi</string>
-    <string name="work_mission_new">Misi baru</string>
+    <string name="work_missions">Tugas</string>
+    <string name="work_mission_new">Tugas baru</string>
     <string name="work_lane_needs_you">Menunggumu</string>
     <string name="work_lane_running">Berjalan</string>
     <string name="work_lane_ready">Siap</string>
@@ -292,22 +292,22 @@
     <string name="work_missions_n_running">%1$d berjalan</string>
     <string name="work_missions_board_named">papan: %1$s</string>
     <string name="work_missions_board_default">papan agen</string>
-    <string name="work_missions_search">Cari misi</string>
+    <string name="work_missions_search">Cari tugas</string>
     <string name="work_missions_nobody">Tidak ada</string>
     <string name="work_missions_unreachable">Papan tidak terjangkau</string>
     <string name="work_missions_no_match">Tidak ada yang cocok</string>
     <string name="work_missions_no_match_body">Tidak ada kartu yang menyebut itu. Hapus pencarian untuk melihat seluruh papan.</string>
     <string name="work_missions_no_match_owner_body">Tidak ada kartu pemilik ini yang menyebut itu. Hapus pencarian untuk melihat seluruh papan.</string>
-    <string name="work_missions_empty">Tidak ada misi di papan</string>
-    <string name="work_missions_empty_body">Beri agenmu sebuah misi. Triase memarkirnya untuk spesifikasi dulu; jika tidak, dispatcher yang mengambilnya.</string>
+    <string name="work_missions_empty">Tidak ada tugas di papan</string>
+    <string name="work_missions_empty_body">Beri agenmu sebuah tugas. Triase memarkirnya untuk spesifikasi dulu; jika tidak, dispatcher yang mengambilnya.</string>
     <string name="work_missions_unselect_lane">Batalkan pilihan lajur</string>
     <string name="work_missions_select_all">Pilih semua</string>
     <string name="work_missions_clear_done">Bersihkan yang selesai</string>
     <plurals name="work_missions_clear_title">
-        <item quantity="other">Bersihkan %d misi yang selesai?</item>
+        <item quantity="other">Bersihkan %d tugas yang selesai?</item>
     </plurals>
     <plurals name="work_missions_archive_title">
-        <item quantity="other">Arsipkan %d misi?</item>
+        <item quantity="other">Arsipkan %d tugas?</item>
     </plurals>
     <string name="work_missions_clear_body">Semua kartu di Selesai dikeluarkan dari papan.</string>
     <string name="work_missions_archive_body">Kartu-kartu itu dikeluarkan dari papan.</string>
@@ -319,9 +319,9 @@
     <string name="work_missions_archiving">Mengarsipkan %1$d dari %2$d…</string>
     <string name="work_missions_archiving_failed">Mengarsipkan %1$d dari %2$d… · %3$d gagal</string>
     <string name="work_missions_selected">%1$d dipilih</string>
-    <string name="work_alerts_hint">Beri tahu aku saat misi selesai</string>
-    <string name="work_alerts_hint_body">Notifikasi saat misi selesai, terhambat, atau menyerah</string>
-    <string name="work_missions_give_mission">Beri ia misi</string>
+    <string name="work_alerts_hint">Beri tahu aku saat tugas selesai</string>
+    <string name="work_alerts_hint_body">Notifikasi saat tugas selesai, terhambat, atau menyerah</string>
+    <string name="work_missions_give_mission">Beri ia tugas</string>
 
     <string name="work_edit">Edit</string>
     <string name="work_less">Lebih sedikit</string>
@@ -337,7 +337,7 @@
         <item quantity="other">%d gagal</item>
     </plurals>
     <string name="work_mission_selected">Dipilih</string>
-    <string name="work_mission_load_failed">Tidak bisa memuat misi ini: %1$s</string>
+    <string name="work_mission_load_failed">Tidak bisa memuat tugas ini: %1$s</string>
     <string name="work_mission_run_title">%1$s · eksekusi #%2$d</string>
     <string name="work_mission_note_approve">Catatan untuk %1$s (opsional untuk menyetujui, wajib untuk meminta perubahan)</string>
     <string name="work_mission_note_answer">Jawabanmu. %1$s membacanya berikutnya</string>
@@ -403,17 +403,17 @@
     <string name="work_mission_notify_on">Pesan sungguhan masuk ke ruangmu saat selesai</string>
     <string name="work_mission_priority">Prioritas — yang lebih tinggi berjalan lebih dulu</string>
     <string name="work_mission_priority_normal">Normal</string>
-    <string name="work_mission_edit">Edit misi</string>
+    <string name="work_mission_edit">Edit tugas</string>
     <string name="work_mission_owner">Pemilik</string>
 
     <string name="work_link_off">Hermes Link mati — aktifkan di Setelan</string>
     <string name="work_board_unavailable">papan tidak tersedia</string>
     <string name="work_gateway_no_answer">Gateway tidak menjawab.</string>
-    <string name="work_alerts_armed">Peringatan misi aktif — ponsel berbunyi saat misi berakhir (Setelan ▸ Peringatan misi)</string>
+    <string name="work_alerts_armed">Peringatan tugas aktif — ponsel berbunyi saat tugas berakhir (Setelan ▸ Peringatan tugas)</string>
     <string name="work_alert_need_session">Buka sesi dulu — peringatan masuk ke obrolan yang terakhir kamu buka</string>
     <string name="work_alert_failed">Peringatan gagal: %1$s</string>
-    <string name="work_mission_created">Misi dibuat</string>
-    <string name="work_mission_created_triage">Misi dibuat (triase)</string>
+    <string name="work_mission_created">Tugas dibuat</string>
+    <string name="work_mission_created_triage">Tugas dibuat (triase)</string>
     <string name="work_create_failed">Gagal membuat: %1$s</string>
     <string name="work_comment_failed">Gagal berkomentar: %1$s</string>
     <string name="work_answered_status">Terjawab — kembali ke %1$s</string>
@@ -421,7 +421,7 @@
     <string name="work_answered_stays">Terjawab — kartu tetap di tempat (gateway belum bisa membuka hambatan)</string>
     <string name="work_answered">Terjawab</string>
     <string name="work_reply_failed">Balasan gagal: %1$s</string>
-    <string name="work_approved">Disetujui — misi selesai</string>
+    <string name="work_approved">Disetujui — tugas selesai</string>
     <string name="work_changes_requested_status">Perubahan diminta — kembali ke %1$s</string>
     <string name="work_changes_requested">Perubahan diminta — kembali ke pelaksana</string>
     <string name="work_verdict_needs_plugin">%1$s butuh plugin gateway 2.14</string>
@@ -429,11 +429,11 @@
     <string name="work_model_pin_failed">Gagal mengunci model: %1$s</string>
     <string name="work_depth_pin_failed">Gagal mengunci kedalaman: %1$s</string>
     <string name="work_mission_edit_refused">Edit ditolak: %1$s</string>
-    <string name="work_mission_updated">Misi diperbarui</string>
+    <string name="work_mission_updated">Tugas diperbarui</string>
     <string name="work_ship_committed">%1$s di-commit</string>
     <string name="work_ship_committed_pushed">%1$s di-commit dan di-push</string>
     <string name="work_ship_pushed">%1$s di-push</string>
-    <string name="work_ship_off">Galangan dimatikan di gateway (keryx.git.enabled).</string>
+    <string name="work_ship_off">Kode dimatikan di gateway (keryx.git.enabled).</string>
     <string name="work_job_scheduled">Tugas dijadwalkan</string>
     <string name="work_job_updated">Tugas diperbarui</string>
     <string name="work_job_save_failed">Tidak bisa menyimpan: %1$s</string>

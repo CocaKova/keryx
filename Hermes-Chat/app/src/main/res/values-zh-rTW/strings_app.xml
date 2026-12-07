@@ -29,7 +29,7 @@
     <string name="app_link_ok">Hermes Link 正常 — %1$s</string>
     <string name="app_link_failed">Hermes Link 失敗：%1$s</string>
     <string name="app_connection_error">連線錯誤</string>
-    <string name="app_link_up_api_down">Hermes Link 已連線，但它背後的 Hermes API 伺服器沒有在執行，所以無法載入任務和執行。請在 ~/.hermes/.env 中設定 API_SERVER_ENABLED=true 和 API_SERVER_KEY，然後重新啟動閘道。</string>
+    <string name="app_link_up_api_down">Hermes Link 已連線，但它背後的 Hermes API 伺服器沒有在執行，所以無法載入任務和排程。請在 ~/.hermes/.env 中設定 API_SERVER_ENABLED=true 和 API_SERVER_KEY，然後重新啟動閘道。</string>
 
     <string name="app_pinned">已釘選</string>
     <string name="app_pinned_named">已釘選「%1$s」</string>
@@ -131,7 +131,7 @@
     <string name="app_export_unreadable">匯出的內容無法讀取。</string>
 
     <string name="app_unsaved">已從收藏中移除</string>
-    <string name="app_saved">已收藏 — 可以在封存中找到</string>
+    <string name="app_saved">已收藏 — 可以在搜尋中找到</string>
     <string name="app_pet_adopt_failed">無法領養 %1$s</string>
 
     <string name="app_channel_messages">訊息</string>
@@ -224,16 +224,16 @@
     <string name="app_tour_lenses_text">把清單篩選成等你處理、正在執行或未讀的工作階段。</string>
     <string name="app_tour_missions_title">任務</string>
     <string name="app_tour_missions_text">把較長的工作以看板卡片的形式交給代理。它會一一處理，需要你的時候會來問你。</string>
-    <string name="app_tour_runs_title">執行</string>
+    <string name="app_tour_runs_title">排程</string>
     <string name="app_tour_runs_text">排程工作，以及每次執行的結果。</string>
     <string name="app_tour_bots_title">機器人</string>
     <string name="app_tour_bots_text">你的代理的其他設定檔。每個都有自己的記憶、技能和聊天。</string>
-    <string name="app_tour_archive_title">封存</string>
+    <string name="app_tour_archive_title">搜尋</string>
     <string name="app_tour_archive_text">說過的一切都在這裡，可以在手機上搜尋，即使閘道離線也沒問題。</string>
     <string name="app_tour_gateway_title">你的閘道</string>
     <string name="app_tour_gateway_text_demo">連上你自己的 Hermes 後，這裡會顯示連線、模型和版本。你剛才看到的一切在真正的閘道上都一樣：連線你的閘道就能開始使用。</string>
-    <string name="app_tour_gateway_text">連線、模型和 Hermes 版本。輕觸即可前往閘道；齒輪會開啟設定，導覽也在那裡。</string>
-    <string name="app_tour_gateway_text_direct">連線、模型和 Hermes 版本。輕觸即可前往閘道；齒輪會開啟設定，導覽也在那裡。有不只一個 Hermes 嗎？新增後就能在這裡切換。</string>
+    <string name="app_tour_gateway_text">你的代理及其連線。點這裡開啟它的頁面；設定在底部欄中，本導覽也在那裡。</string>
+    <string name="app_tour_gateway_text_direct">連線、模型和 Hermes 版本。輕觸即可前往連線；齒輪會開啟設定，導覽也在那裡。有不只一個 Hermes 嗎？新增後就能在這裡切換。</string>
     <string name="app_tour_cta_connect">連線到你的閘道</string>
     <string name="app_tour_cta_add_gateway">新增閘道</string>
 
@@ -260,13 +260,13 @@
 
     <string name="app_hint_missions_title">任務</string>
     <string name="app_hint_missions_text">較長的工作會以卡片的形式放在這裡。代理會接手並一一處理，需要你的卡片會移到最上方。輕觸 + 即可分派一項。</string>
-    <string name="app_hint_runs_title">執行</string>
+    <string name="app_hint_runs_title">排程</string>
     <string name="app_hint_runs_text">按排程進行的工作，例如晨間簡報或夜間檢查。每次執行的結果都會出現在這裡。跟代理說一聲，它就能幫你設定。</string>
     <string name="app_hint_bots_title">機器人</string>
     <string name="app_hint_bots_text">每個機器人都是你的 Hermes 的一個設定檔，有自己的記憶、技能和聊天。開啟一個來跟它對話，或把幾個放進群組聊天。</string>
     <string name="app_hint_gateway_title">你的閘道</string>
-    <string name="app_hint_gateway_text">你連線的 Hermes 運作狀況如何，以及它背後有什麼：模型與設定、工作、技能、記憶和工具。</string>
-    <string name="app_hint_tapin_title">Tap-In</string>
+    <string name="app_hint_gateway_text">你連線的 Hermes 運作狀況如何，以及它背後有什麼：模型與設定、排程、技能、記憶和工具。</string>
+    <string name="app_hint_tapin_title">觀看工作過程</string>
     <string name="app_hint_tapin_text">全螢幕觀看代理工作：它在想什麼、執行了哪些工具、派出了哪些幫手。你也可以在這裡引導它。</string>
     <string name="app_hint_artifact_title">代理製作的頁面</string>
     <string name="app_hint_artifact_text">代理撰寫的報告、草圖和頁面都會在手機上的這裡開啟。用上方的按鈕儲存或分享。</string>

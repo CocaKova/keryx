@@ -61,11 +61,11 @@ object KeryxTour {
         add(TourTarget(DRAWER_BUTTON, "Menu: sessions and places", TourPlace.CHAT))
         if (ctx.direct) add(TourTarget(BOT_LIGHTS, "Bot lights: every bot, one tap from its chat", TourPlace.DRAWER))
         if (ctx.direct) add(TourTarget(LENSES, "Session filters: needs you, running, unread", TourPlace.DRAWER))
-        add(TourTarget(MISSIONS, "Missions board", TourPlace.DRAWER))
+        add(TourTarget(MISSIONS, "Tasks board", TourPlace.DRAWER))
         if (ctx.link) add(TourTarget(RUNS, "Runs: scheduled jobs", TourPlace.DRAWER))
         if (ctx.direct) add(TourTarget(BOTS, "Bots: agent profiles", TourPlace.DRAWER))
-        add(TourTarget(ARCHIVE, "Archive: search everything", TourPlace.DRAWER))
-        add(TourTarget(MACHINE, "Gateway status and Settings", TourPlace.DRAWER))
+        add(TourTarget(ARCHIVE, "Search: chats, messages and files", TourPlace.DRAWER))
+        add(TourTarget(MACHINE, "Agent and link status", TourPlace.DRAWER))
     }
 
     /**

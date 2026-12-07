@@ -49,7 +49,7 @@
     <string name="work_artifact_err_no_answer">השער לא ענה.</string>
     <string name="work_artifact_err_download">ההורדה נכשלה.</string>
 
-    <string name="work_shipyard">מספנה</string>
+    <string name="work_shipyard">קוד</string>
     <string name="work_dismiss_error">סגירת השגיאה</string>
     <string name="work_ship_stage">הוספה ל־stage</string>
     <string name="work_ship_unstage">הוצאה מ־stage</string>
@@ -222,7 +222,7 @@
     <string name="work_runs_script_no_transcript">סקריפט, בלי תמליל</string>
     <string name="work_runs_since_last">מאז ההרצה הקודמת · %1$s</string>
     <string name="work_runs_delta_more">%1$s %2$d נוספות</string>
-    <string name="work_runs_older">%1$d הרצות ישנות יותר בשער ▸ סשנים</string>
+    <string name="work_runs_older">%1$d הרצות ישנות יותר בחיבור ▸ סשנים</string>
     <string name="work_runs_failed_streak">%1$d הרצות נכשלו ברצף</string>
     <string name="work_runs_last_failed">ההרצה האחרונה נכשלה</string>
     <string name="work_runs_copy_error">העתקת השגיאה</string>
@@ -463,7 +463,7 @@
     <string name="work_ship_committed">בוצע קומיט %1$s</string>
     <string name="work_ship_committed_pushed">בוצע קומיט %1$s ו־Push</string>
     <string name="work_ship_pushed">בוצע Push ל־%1$s</string>
-    <string name="work_ship_off">המספנה כבויה בשער (keryx.git.enabled).</string>
+    <string name="work_ship_off">הקוד כבוי בשער (keryx.git.enabled).</string>
     <string name="work_job_scheduled">העבודה תוזמנה</string>
     <string name="work_job_updated">העבודה עודכנה</string>
     <string name="work_job_save_failed">לא ניתן לשמור: %1$s</string>

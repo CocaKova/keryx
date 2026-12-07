@@ -22,7 +22,7 @@
     <string name="p2_story_stopped">%1$s เจอปัญหาและหยุดแล้ว</string>
     <string name="p2_story_working">%1$s กำลังทำงานนี้</string>
     <string name="p2_story_last_sign">ส่งสัญญาณล่าสุด %1$s</string>
-    <string name="p2_story_waiting_dependency">รอภารกิจอื่นเสร็จก่อน</string>
+    <string name="p2_story_waiting_dependency">รองานอื่นเสร็จก่อน</string>
     <string name="p2_story_paused_moment">หยุดสักครู่ จะทำต่อเอง</string>
     <string name="p2_story_paused">หยุดชั่วคราว</string>
     <string name="p2_story_ready">พร้อมแล้ว %1$s จะหยิบไปทำถัดไป</string>
@@ -50,7 +50,7 @@
     <string name="p2_story_ev_timed_out">หมดเวลา</string>
     <string name="p2_story_ev_gave_up">ล้มเลิกหลังลองหลายครั้ง</string>
     <string name="p2_story_ev_reclaimed">หยุดและนำกลับเข้าคิว</string>
-    <string name="p2_story_ev_dependency">รอภารกิจอื่น</string>
+    <string name="p2_story_ev_dependency">รองานอื่น</string>
     <string name="p2_story_ev_assigned">ส่งต่อแล้ว</string>
     <string name="p2_story_ev_commented">เพิ่มโน้ตแล้ว</string>
     <string name="p2_story_ev_edited">แก้ไขแล้ว</string>

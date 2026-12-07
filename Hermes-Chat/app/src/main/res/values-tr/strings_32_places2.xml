@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="place32_group_knows">Neler biliyor</string>
+    <string name="place32_group_uses">Neleri kullanabilir</string>
+    <string name="place32_group_runs">Nasıl çalışıyor</string>
+    <string name="place32_agent_settings">Ajan ayarları</string>
+    <string name="place32_agent_settings_sub">Telemetri, öneriler, son sohbet</string>
+    <string name="place32_new_chat">Yeni sohbet</string>
+    <string name="place32_idle">Boşta</string>
+    <string name="place32_working">Çalışıyor</string>
+    <string name="place32_notifications">Bildirimler</string>
+    <string name="place32_alerts">Uyarılar</string>
+    <string name="place32_alerts_off">Ek uyarı yok</string>
+    <string name="place32_privacy_lock">Gizlilik ve kilit</string>
+    <string name="place32_connection_matrix">%1$s · Matrix</string>
+    <string name="place32_phone_shared">%2$d öğeden %1$d tanesi paylaşılıyor</string>
+    <string name="place32_phone_none">Hiçbir şey paylaşılmıyor</string>
+    <string name="place32_settings_footer">Ajanın kendisiyle ilgili her şey (model, hafıza, beceriler, ruh) onun sayfasında. Ayarlar yalnızca uygulamayla ilgili.</string>
+    <string name="place32_link_title">Hermes Link (canlı akış)</string>
+    <string name="place32_hermes_agent">Hermes ajanı</string>
+</resources>

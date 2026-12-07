@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="place32_group_knows">Vad den vet</string>
+    <string name="place32_group_uses">Vad den kan använda</string>
+    <string name="place32_group_runs">Hur den körs</string>
+    <string name="place32_agent_settings">Agentinställningar</string>
+    <string name="place32_agent_settings_sub">Telemetri, förslag, senaste chatt</string>
+    <string name="place32_new_chat">Ny chatt</string>
+    <string name="place32_idle">Vilar</string>
+    <string name="place32_working">Arbetar</string>
+    <string name="place32_notifications">Aviseringar</string>
+    <string name="place32_alerts">Varningar</string>
+    <string name="place32_alerts_off">Inga extra varningar</string>
+    <string name="place32_privacy_lock">Integritet och lås</string>
+    <string name="place32_connection_matrix">%1$s · Matrix</string>
+    <string name="place32_phone_shared">%1$d av %2$d delas</string>
+    <string name="place32_phone_none">Inget delas</string>
+    <string name="place32_settings_footer">Allt om agenten själv (modell, minne, färdigheter, själ) finns på dess sida. Inställningar gäller bara appen.</string>
+    <string name="place32_link_title">Hermes Link (livestream)</string>
+    <string name="place32_hermes_agent">Hermes-agent</string>
+</resources>

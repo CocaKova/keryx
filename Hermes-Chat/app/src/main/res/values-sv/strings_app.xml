@@ -29,7 +29,7 @@
     <string name="app_link_ok">Hermes Link OK – %1$s</string>
     <string name="app_link_failed">Hermes Link misslyckades: %1$s</string>
     <string name="app_connection_error">anslutningsfel</string>
-    <string name="app_link_up_api_down">Hermes Link är uppe, men Hermes API-server bakom den körs inte, så Uppdrag och Körningar laddas inte. Sätt API_SERVER_ENABLED=true och en API_SERVER_KEY i ~/.hermes/.env och starta sedan om gatewayen.</string>
+    <string name="app_link_up_api_down">Hermes Link är uppe, men Hermes API-server bakom den körs inte, så Uppgifter och Schema laddas inte. Sätt API_SERVER_ENABLED=true och en API_SERVER_KEY i ~/.hermes/.env och starta sedan om gatewayen.</string>
 
     <string name="app_pinned">Fäst</string>
     <string name="app_pinned_named">Fäste ”%1$s”</string>
@@ -131,7 +131,7 @@
     <string name="app_export_unreadable">Exporten gick inte att läsa.</string>
 
     <string name="app_unsaved">Borttagen från Sparade</string>
-    <string name="app_saved">Sparad – du hittar den i Arkivet</string>
+    <string name="app_saved">Sparad – du hittar den i Sök</string>
     <string name="app_pet_adopt_failed">kunde inte adoptera %1$s</string>
 
     <string name="app_channel_messages">Meddelanden</string>
@@ -151,8 +151,8 @@
     <string name="app_channel_runs">Agent arbetar</string>
     <string name="app_channel_runs_desc">En tyst statusrad medan en agent arbetar: vad den gör och hur länge</string>
     <string name="app_notify_stop">Stoppa</string>
-    <string name="app_channel_missions">Uppdrag</string>
-    <string name="app_channel_missions_desc">Uppdrag som blir klara, fastnar eller ger upp på agentens tavla</string>
+    <string name="app_channel_missions">Uppgifter</string>
+    <string name="app_channel_missions_desc">Uppgifter som blir klara, fastnar eller ger upp på agentens tavla</string>
 
     <string name="app_push_checking">Söker efter meddelanden…</string>
     <string name="app_notify_sending_text">Skickar: %1$s</string>
@@ -224,18 +224,18 @@
     <string name="app_tour_drawer_text">Dina sessioner och resten av Keryx finns bakom den här knappen.</string>
     <string name="app_tour_lenses_title">Det som behöver dig</string>
     <string name="app_tour_lenses_text">Begränsa listan till sessioner som väntar på dig, körs just nu eller är olästa.</string>
-    <string name="app_tour_missions_title">Uppdrag</string>
+    <string name="app_tour_missions_title">Uppgifter</string>
     <string name="app_tour_missions_text">Ge din agent längre jobb som kort på en tavla. Den arbetar sig igenom dem och frågar när den behöver dig.</string>
-    <string name="app_tour_runs_title">Körningar</string>
+    <string name="app_tour_runs_title">Schema</string>
     <string name="app_tour_runs_text">Schemalagda jobb, och vad varje körning gav.</string>
     <string name="app_tour_bots_title">Bottar</string>
     <string name="app_tour_bots_text">Din agents andra profiler. Var och en har sitt eget minne, egna färdigheter och chattar.</string>
-    <string name="app_tour_archive_title">Arkiv</string>
+    <string name="app_tour_archive_title">Sök</string>
     <string name="app_tour_archive_text">Allt som någonsin sagts, sökbart på telefonen, även när gatewayen är nere.</string>
     <string name="app_tour_gateway_title">Din gateway</string>
     <string name="app_tour_gateway_text_demo">Med din egen Hermes visar det här anslutningen, modellen och versionen. Allt du just såg fungerar likadant på en riktig gateway: anslut din så är den live.</string>
-    <string name="app_tour_gateway_text">Anslutningen, modellen och Hermes-versionen. Tryck för Gateway; kugghjulet öppnar Inställningar, där den här rundturen också finns.</string>
-    <string name="app_tour_gateway_text_direct">Anslutningen, modellen och Hermes-versionen. Tryck för Gateway; kugghjulet öppnar Inställningar, där den här rundturen också finns. Kör du mer än en Hermes? Lägg till den och växla mellan dem här.</string>
+    <string name="app_tour_gateway_text">Din agent och dess anslutning. Tryck här för dess sida; Inställningar finns i dockan längst ned, där även den här rundturen bor.</string>
+    <string name="app_tour_gateway_text_direct">Anslutningen, modellen och Hermes-versionen. Tryck för Anslutning; kugghjulet öppnar Inställningar, där den här rundturen också finns. Kör du mer än en Hermes? Lägg till den och växla mellan dem här.</string>
     <string name="app_tour_cta_connect">Anslut din gateway</string>
     <string name="app_tour_cta_add_gateway">Lägg till en gateway</string>
 
@@ -249,26 +249,26 @@
     <string name="app_whatsnew_drawer_text_direct">Varje chatt har sin egen färg och symbol, en ring visar de som arbetar, och de här filtren begränsar listan till det som behöver dig.</string>
     <string name="app_whatsnew_drawer_text">Varje chatt har sin egen färg och symbol, och en ring visar de som arbetar.</string>
     <string name="app_whatsnew_cards_title">Kort med vanliga ord</string>
-    <string name="app_whatsnew_cards_text">Ett uppdragskort öppnas nu på vad som pågår och det enda som ska göras härnäst. De tekniska detaljerna finns kvar under Detaljer.</string>
+    <string name="app_whatsnew_cards_text">Ett uppgiftskort öppnas nu på vad som pågår och det enda som ska göras härnäst. De tekniska detaljerna finns kvar under Detaljer.</string>
     <string name="app_whatsnew_look_title">Utseende och uppdateringar</string>
     <string name="app_whatsnew_look_text_direct">Inställningar › Utseende har nya tankestilar och fem sätt att växla mellan chattar. Med en ny keryx-stream låter gatewayens uppdateringspanel dig välja Stable-versioner eller Edge. För att lägga till en till Hermes, kör hermes keryx pair på den och skanna koden.</string>
     <string name="app_whatsnew_look_text">Inställningar › Utseende har nya tankestilar och fem sätt att växla mellan chattar. Rundturen och tipsen finns under Inställningar › Om.</string>
     <string name="app_whatsnew_more_text">Platser minns var du var, och efter en avstickare tar en bricka dig tillbaka. Lås en färdighet så att din agent inte kan ändra den. Ljust och mörkt läge har var sina färger.</string>
     <string name="app_whatsnew_more_title">Små saker</string>
     <string name="app_whatsnew_board_text">Korten ligger nu i kolumner du sveper mellan, och du kan ha mer än en tavla.</string>
-    <string name="app_whatsnew_board_title">Uppdrag på en tavla</string>
+    <string name="app_whatsnew_board_title">Uppgifter på en tavla</string>
     <string name="app_tour_bot_lights_text">Tryck på en bott för att öppna dess chatt, eller håll in för att hantera den. En pulserande ring betyder att den arbetar.</string>
     <string name="app_tour_bot_lights_title">Dina bottar</string>
 
-    <string name="app_hint_missions_title">Uppdrag</string>
+    <string name="app_hint_missions_title">Uppgifter</string>
     <string name="app_hint_missions_text">Längre jobb ligger här som kort. Dina agenter tar dem och arbetar sig igenom dem, och ett kort som behöver dig flyttas överst. Tryck på + för att dela ut ett.</string>
-    <string name="app_hint_runs_title">Körningar</string>
+    <string name="app_hint_runs_title">Schema</string>
     <string name="app_hint_runs_text">Jobb enligt schema, som en morgonbriefing eller en nattlig kontroll. Varje körnings resultat hamnar här. Fråga din agent så kan den ordna ett åt dig.</string>
     <string name="app_hint_bots_title">Bottar</string>
     <string name="app_hint_bots_text">Varje bott är en profil i din Hermes, med eget minne, egna färdigheter och chattar. Öppna en för att prata med den, eller lägg några i en gruppchatt.</string>
     <string name="app_hint_gateway_title">Din gateway</string>
-    <string name="app_hint_gateway_text">Hur den Hermes du är ansluten till mår, och vad som finns bakom: modell och inställningar, jobb, färdigheter, minne och verktyg.</string>
-    <string name="app_hint_tapin_title">Tap-In</string>
+    <string name="app_hint_gateway_text">Hur den Hermes du är ansluten till mår, och vad som finns bakom: modell och inställningar, schema, färdigheter, minne och verktyg.</string>
+    <string name="app_hint_tapin_title">Se den arbeta</string>
     <string name="app_hint_tapin_text">Din agent i arbete, i helskärm: vad den tänker, verktygen den kör och hjälparna den skickar ut. Du kan styra den härifrån också.</string>
     <string name="app_hint_artifact_title">En sida din agent gjort</string>
     <string name="app_hint_artifact_text">Rapporter, skisser och sidor som din agent skriver öppnas här, på telefonen. Spara eller dela med knapparna högst upp.</string>

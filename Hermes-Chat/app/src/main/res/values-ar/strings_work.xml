@@ -49,7 +49,7 @@
     <string name="work_artifact_err_no_answer">لم تستجب البوابة.</string>
     <string name="work_artifact_err_download">فشل التنزيل.</string>
 
-    <string name="work_shipyard">المرفأ</string>
+    <string name="work_shipyard">الكود</string>
     <string name="work_dismiss_error">تجاهل هذا الخطأ</string>
     <string name="work_ship_stage">إدراج</string>
     <string name="work_ship_unstage">إلغاء الإدراج</string>
@@ -240,7 +240,7 @@
     <string name="work_runs_script_no_transcript">نص برمجي، بلا سجل</string>
     <string name="work_runs_since_last">منذ آخر تشغيل · %1$s</string>
     <string name="work_runs_delta_more">%1$s %2$d أخرى</string>
-    <string name="work_runs_older">%1$d تشغيلات أقدم في البوابة ▸ الجلسات</string>
+    <string name="work_runs_older">%1$d تشغيلات أقدم في الاتصال ▸ الجلسات</string>
     <string name="work_runs_failed_streak">فشلت %1$d تشغيلات متتالية</string>
     <string name="work_runs_last_failed">فشل آخر تشغيل</string>
     <string name="work_runs_copy_error">نسخ الخطأ</string>
@@ -508,7 +508,7 @@
     <string name="work_ship_committed">تم إيداع %1$s</string>
     <string name="work_ship_committed_pushed">تم إيداع %1$s ودفعه</string>
     <string name="work_ship_pushed">تم دفع %1$s</string>
-    <string name="work_ship_off">المرفأ معطّل على البوابة (keryx.git.enabled).</string>
+    <string name="work_ship_off">الكود معطّل على البوابة (keryx.git.enabled).</string>
     <string name="work_job_scheduled">جُدولت المهمة</string>
     <string name="work_job_updated">تم تحديث المهمة</string>
     <string name="work_job_save_failed">تعذّر الحفظ: %1$s</string>

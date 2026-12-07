@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="agent_gateway_title">Gateway</string>
+    <string name="agent_gateway_title">Ligação</string>
     <string name="agent_spoke_controls">Controlos</string>
     <string name="agent_spoke_update">Atualização</string>
-    <string name="agent_spoke_jobs">Tarefas</string>
+    <string name="agent_spoke_jobs">Agenda</string>
     <string name="agent_spoke_sessions">Sessões</string>
     <string name="agent_spoke_skills">Competências</string>
     <string name="agent_spoke_memory">Memória</string>
@@ -302,7 +302,7 @@
     <string name="agent_bot_routines_title">%1$s · rotinas</string>
     <string name="agent_routines_empty">Ainda sem rotinas. Pede a %1$s na sua conversa para agendar uma — uma tarefa chamada \"%2$s …\" aparece aqui e corre no seu próprio histórico de conversa.</string>
     <string name="agent_next_at">próxima %1$s</string>
-    <string name="agent_open_runs">Abrir Execuções</string>
+    <string name="agent_open_runs">Abrir Agenda</string>
 
     <string name="agent_room_stop">Parar a sala</string>
     <string name="agent_room_options">Opções da sala</string>

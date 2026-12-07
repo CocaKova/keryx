@@ -10,13 +10,13 @@
     <string name="chat_lens_unread">Непрочитані</string>
     <string name="chat_lens_archived">В архіві</string>
     <string name="chat_drawer_invites">Запрошення</string>
-    <string name="chat_place_missions">Місії</string>
-    <string name="chat_place_runs">Запуски</string>
+    <string name="chat_place_missions">Завдання</string>
+    <string name="chat_place_runs">Розклад</string>
     <string name="chat_place_bots">Боти</string>
     <string name="chat_place_projects">Проєкти</string>
-    <string name="chat_place_shipyard">Верф</string>
-    <string name="chat_place_archive">Архів</string>
-    <string name="chat_place_gateway">Шлюз</string>
+    <string name="chat_place_shipyard">Код</string>
+    <string name="chat_place_archive">Пошук</string>
+    <string name="chat_place_gateway">Під’єднання</string>
     <string name="chat_place_settings">Налаштування</string>
     <string name="chat_return_to">Назад: %1$s</string>
     <string name="chat_bot_light_manage">Керування: %1$s</string>
@@ -35,7 +35,7 @@
     <string name="chat_demo_gateway">демо-шлюз</string>
     <string name="chat_demo_gateway_page">Тут з’явиться сторінка вашого шлюзу, коли ви його під’єднаєте.</string>
     <string name="chat_connect">Під’єднати</string>
-    <string name="chat_open_gateway">Відкрити Шлюз</string>
+    <string name="chat_open_gateway">Відкрити Під’єднання</string>
     <string name="chat_settings">Налаштування</string>
     <string name="chat_shelf_fold">Згорнути: %1$s</string>
     <string name="chat_shelf_open">Розгорнути: %1$s</string>
@@ -177,7 +177,7 @@
     <string name="chat_action_saved">Збережено</string>
     <string name="chat_action_save">Зберегти</string>
     <string name="chat_action_unsave">Прибрати зі збереженого</string>
-    <string name="chat_action_keep_archive">Зберегти в Архів</string>
+    <string name="chat_action_keep_archive">Зберегти в збережене</string>
     <string name="chat_action_stop">Стоп</string>
     <string name="chat_action_read_aloud">Прочитати вголос</string>
     <string name="chat_action_select">Виділити</string>
@@ -192,7 +192,7 @@
     <string name="chat_action_delete_desc">Видалити повідомлення</string>
     <string name="chat_reply_attachment">вкладення</string>
     <string name="chat_reply_message">повідомлення</string>
-    <string name="chat_archive_title">Архів</string>
+    <string name="chat_archive_title">Пошук</string>
     <string name="chat_archive_waking">індекс прокидається…</string>
     <plurals name="chat_archive_reaching">
         <item quantity="one">Запам’ятовано: %1$s · завантаження давніших…</item>
@@ -224,7 +224,7 @@
     <string name="chat_archive_empty_body">Індекс наповнюється в міру обходу сесій. Потім будь-яке повідомлення, яке бачив застосунок, знайдеться одним пошуком.</string>
     <string name="chat_archive_search_idle">Будь-яке повідомлення, яке бачив застосунок, — за один пошук.</string>
     <string name="chat_archive_no_hits">За запитом «%1$s» поки нічого</string>
-    <string name="chat_archive_opening">Відкриваємо архів…</string>
+    <string name="chat_archive_opening">Відкриваємо пошук…</string>
     <string name="chat_archive_saved_empty_title">Ще нічого не збережено</string>
     <string name="chat_archive_saved_empty_body">Утримуйте повідомлення й торкніться закладки, щоб зберегти його тут.</string>
     <string name="chat_archive_looking">Шукаємо в проіндексованому…</string>
@@ -319,7 +319,7 @@
     </plurals>
     <string name="chat_steps_fold">Згорнути кроки</string>
     <string name="chat_steps_show">Показати кроки</string>
-    <string name="chat_tap_in_run">Відкрити цей запуск на весь екран</string>
+    <string name="chat_tap_in_run">Дивитися цей запуск</string>
     <string name="chat_state_open">Розгорнуто</string>
     <string name="chat_state_folded">Згорнуто</string>
     <string name="chat_approval_needed">Потрібне схвалення</string>
@@ -511,7 +511,7 @@
     <string name="chat_hand_opens">ВІДКРИВАЄ</string>
     <string name="chat_skill_distilled">Навичку виокремлено</string>
     <string name="chat_open_skill_forge">Відкрити в Кузні навичок →</string>
-    <string name="chat_tap_in_turn">Відкрити хід на весь екран</string>
+    <string name="chat_tap_in_turn">Дивитися хід</string>
     <string name="chat_stream_dropped">Потік обірвався — відновлюємося через синхронізацію Matrix…</string>
     <string name="chat_context_direct_only">Розібрати вікно на частини можна лише з прямим під’єднанням.</string>
     <string name="chat_context_read_failed">Не вдалося прочитати вікно</string>
@@ -544,7 +544,7 @@
     <string name="chat_show_drawing">показати малюнок</string>
     <string name="chat_drawing">Малюнок</string>
     <string name="chat_done">Готово</string>
-    <string name="chat_art_mission_board">Порожня дошка місій, до якої прихилено жезл вісника</string>
+    <string name="chat_art_mission_board">Порожня дошка завдань, до якої прихилено жезл вісника</string>
     <string name="chat_art_winged_clock">Крилатий годинник, довкола якого вигинається стрілка</string>
     <string name="chat_art_robot">Голова робота з крилатою сферою вісника, обабіч порожні місця</string>
     <string name="chat_art_folder">Тека зі сторінкою, на якій намальовано гілку</string>

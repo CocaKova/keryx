@@ -29,7 +29,7 @@
     <string name="app_link_ok">Hermes Link OK — %1$s</string>
     <string name="app_link_failed">Hermes Link lỗi: %1$s</string>
     <string name="app_connection_error">lỗi kết nối</string>
-    <string name="app_link_up_api_down">Hermes Link đang chạy, nhưng máy chủ API của Hermes phía sau thì không, nên Nhiệm vụ và Lượt chạy sẽ không tải được. Đặt API_SERVER_ENABLED=true và một API_SERVER_KEY trong ~/.hermes/.env, rồi khởi động lại cổng.</string>
+    <string name="app_link_up_api_down">Hermes Link đang chạy, nhưng máy chủ API của Hermes phía sau thì không, nên Nhiệm vụ và Lịch trình sẽ không tải được. Đặt API_SERVER_ENABLED=true và một API_SERVER_KEY trong ~/.hermes/.env, rồi khởi động lại cổng.</string>
 
     <string name="app_pinned">Đã ghim</string>
     <string name="app_pinned_named">Đã ghim “%1$s”</string>
@@ -131,7 +131,7 @@
     <string name="app_export_unreadable">Bản xuất trả về không đọc được.</string>
 
     <string name="app_unsaved">Đã xóa khỏi mục Đã lưu</string>
-    <string name="app_saved">Đã giữ — tìm trong Kho lưu trữ</string>
+    <string name="app_saved">Đã giữ — tìm trong Tìm kiếm</string>
     <string name="app_pet_adopt_failed">không nhận nuôi được %1$s</string>
 
     <string name="app_channel_messages">Tin nhắn</string>
@@ -224,16 +224,16 @@
     <string name="app_tour_lenses_text">Thu hẹp danh sách còn các phiên đang chờ bạn, đang chạy, hoặc chưa đọc.</string>
     <string name="app_tour_missions_title">Nhiệm vụ</string>
     <string name="app_tour_missions_text">Giao cho tác tử những việc dài hơn dưới dạng thẻ trên bảng. Nó làm lần lượt và hỏi khi cần bạn.</string>
-    <string name="app_tour_runs_title">Lượt chạy</string>
+    <string name="app_tour_runs_title">Lịch trình</string>
     <string name="app_tour_runs_text">Tác vụ theo lịch, và kết quả của từng lượt chạy.</string>
     <string name="app_tour_bots_title">Bot</string>
     <string name="app_tour_bots_text">Các hồ sơ khác của tác tử. Mỗi hồ sơ có bộ nhớ, kỹ năng và cuộc trò chuyện riêng.</string>
-    <string name="app_tour_archive_title">Kho lưu trữ</string>
+    <string name="app_tour_archive_title">Tìm kiếm</string>
     <string name="app_tour_archive_text">Mọi điều từng nói, tìm được ngay trên điện thoại, kể cả khi cổng ngừng hoạt động.</string>
     <string name="app_tour_gateway_title">Cổng của bạn</string>
     <string name="app_tour_gateway_text_demo">Với Hermes của riêng bạn, phần này hiện kết nối, mô hình và phiên bản. Mọi thứ bạn vừa thấy đều hoạt động y hệt trên cổng thật: kết nối cổng của bạn là dùng được ngay.</string>
-    <string name="app_tour_gateway_text">Kết nối, mô hình và phiên bản Hermes. Chạm để mở Cổng; biểu tượng bánh răng mở Cài đặt, nơi cũng có phần hướng dẫn này.</string>
-    <string name="app_tour_gateway_text_direct">Kết nối, mô hình và phiên bản Hermes. Chạm để mở Cổng; biểu tượng bánh răng mở Cài đặt, nơi cũng có phần hướng dẫn này. Chạy nhiều Hermes? Thêm vào và chuyển qua lại ở đây.</string>
+    <string name="app_tour_gateway_text">Tác tử của bạn và kết nối của nó. Chạm vào đây để mở trang của nó; Cài đặt nằm ở thanh dưới, nơi có cả chuyến tham quan này.</string>
+    <string name="app_tour_gateway_text_direct">Kết nối, mô hình và phiên bản Hermes. Chạm để mở Kết nối; biểu tượng bánh răng mở Cài đặt, nơi cũng có phần hướng dẫn này. Chạy nhiều Hermes? Thêm vào và chuyển qua lại ở đây.</string>
     <string name="app_tour_cta_connect">Kết nối cổng của bạn</string>
     <string name="app_tour_cta_add_gateway">Thêm cổng</string>
 
@@ -260,13 +260,13 @@
 
     <string name="app_hint_missions_title">Nhiệm vụ</string>
     <string name="app_hint_missions_text">Các việc dài hơn nằm ở đây dưới dạng thẻ. Tác tử nhận và làm lần lượt, và thẻ nào cần bạn sẽ lên đầu. Chạm + để giao việc.</string>
-    <string name="app_hint_runs_title">Lượt chạy</string>
+    <string name="app_hint_runs_title">Lịch trình</string>
     <string name="app_hint_runs_text">Các việc theo lịch, như bản tin buổi sáng hay kiểm tra hằng đêm. Kết quả mỗi lượt chạy sẽ về đây. Nhờ tác tử và nó có thể thiết lập giúp bạn.</string>
     <string name="app_hint_bots_title">Bot</string>
     <string name="app_hint_bots_text">Mỗi bot là một hồ sơ của Hermes, có bộ nhớ, kỹ năng và cuộc trò chuyện riêng. Mở một bot để trò chuyện, hoặc cho vài bot vào nhóm trò chuyện.</string>
     <string name="app_hint_gateway_title">Cổng của bạn</string>
-    <string name="app_hint_gateway_text">Tình trạng của Hermes bạn đang kết nối và những gì phía sau: mô hình và cài đặt, tác vụ, kỹ năng, bộ nhớ và công cụ.</string>
-    <string name="app_hint_tapin_title">Tap-In</string>
+    <string name="app_hint_gateway_text">Tình trạng của Hermes bạn đang kết nối và những gì phía sau: mô hình và cài đặt, lịch trình, kỹ năng, bộ nhớ và công cụ.</string>
+    <string name="app_hint_tapin_title">Xem nó làm việc</string>
     <string name="app_hint_tapin_text">Tác tử làm việc, toàn màn hình: nó đang nghĩ gì, các công cụ nó chạy và các trợ lý phụ nó cử đi. Bạn cũng có thể định hướng nó từ đây.</string>
     <string name="app_hint_artifact_title">Trang do tác tử tạo</string>
     <string name="app_hint_artifact_text">Báo cáo, bản phác và các trang tác tử viết sẽ mở ở đây, trên điện thoại. Lưu hoặc chia sẻ bằng các nút phía trên.</string>

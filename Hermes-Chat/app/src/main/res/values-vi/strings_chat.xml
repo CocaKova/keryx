@@ -11,12 +11,12 @@
     <string name="chat_lens_archived">Đã lưu trữ</string>
     <string name="chat_drawer_invites">Lời mời</string>
     <string name="chat_place_missions">Nhiệm vụ</string>
-    <string name="chat_place_runs">Lượt chạy</string>
+    <string name="chat_place_runs">Lịch trình</string>
     <string name="chat_place_bots">Bot</string>
     <string name="chat_place_projects">Dự án</string>
-    <string name="chat_place_shipyard">Xưởng tàu</string>
-    <string name="chat_place_archive">Kho lưu trữ</string>
-    <string name="chat_place_gateway">Cổng</string>
+    <string name="chat_place_shipyard">Mã nguồn</string>
+    <string name="chat_place_archive">Tìm kiếm</string>
+    <string name="chat_place_gateway">Kết nối</string>
     <string name="chat_place_settings">Cài đặt</string>
     <string name="chat_return_to">Quay lại %1$s</string>
     <string name="chat_bot_light_manage">Quản lý %1$s</string>
@@ -35,7 +35,7 @@
     <string name="chat_demo_gateway">cổng demo</string>
     <string name="chat_demo_gateway_page">Trang cổng của bạn sẽ ở đây khi bạn kết nối.</string>
     <string name="chat_connect">Kết nối</string>
-    <string name="chat_open_gateway">Mở Cổng</string>
+    <string name="chat_open_gateway">Mở Kết nối</string>
     <string name="chat_settings">Cài đặt</string>
     <string name="chat_shelf_fold">Thu gọn %1$s</string>
     <string name="chat_shelf_open">Mở %1$s</string>
@@ -168,7 +168,7 @@
     <string name="chat_action_saved">Đã lưu</string>
     <string name="chat_action_save">Lưu</string>
     <string name="chat_action_unsave">Xóa khỏi Đã lưu</string>
-    <string name="chat_action_keep_archive">Giữ trong Kho lưu trữ</string>
+    <string name="chat_action_keep_archive">Giữ trong Đã lưu</string>
     <string name="chat_action_stop">Dừng</string>
     <string name="chat_action_read_aloud">Đọc to</string>
     <string name="chat_action_select">Chọn</string>
@@ -184,7 +184,7 @@
     <string name="chat_reply_attachment">tệp đính kèm</string>
     <string name="chat_reply_message">tin nhắn</string>
 
-    <string name="chat_archive_title">Kho lưu trữ</string>
+    <string name="chat_archive_title">Tìm kiếm</string>
     <string name="chat_archive_waking">đang khởi động chỉ mục…</string>
     <plurals name="chat_archive_reaching">
         <item quantity="other">Đã ghi nhớ %1$s · đang tải thêm…</item>
@@ -207,7 +207,7 @@
     <string name="chat_archive_empty_body">Chỉ mục sẽ đầy dần khi các phiên được quét. Sau đó mọi tin nhắn ứng dụng từng thấy chỉ cách một lần tìm kiếm.</string>
     <string name="chat_archive_search_idle">Mọi tin nhắn ứng dụng từng thấy, chỉ cách một lần tìm kiếm.</string>
     <string name="chat_archive_no_hits">Chưa có gì cho “%1$s”</string>
-    <string name="chat_archive_opening">Đang mở kho lưu trữ…</string>
+    <string name="chat_archive_opening">Đang mở tìm kiếm…</string>
     <string name="chat_archive_saved_empty_title">Chưa giữ gì</string>
     <string name="chat_archive_saved_empty_body">Nhấn giữ một tin nhắn và chạm dấu trang để giữ nó ở đây.</string>
     <string name="chat_archive_looking">Đang tìm trong chỉ mục…</string>
@@ -286,7 +286,7 @@
     </plurals>
     <string name="chat_steps_fold">Thu gọn các bước</string>
     <string name="chat_steps_show">Hiện các bước</string>
-    <string name="chat_tap_in_run">Xem lượt chạy này toàn màn hình</string>
+    <string name="chat_tap_in_run">Xem lượt chạy này</string>
     <string name="chat_state_open">Đang mở</string>
     <string name="chat_state_folded">Đã thu gọn</string>
 
@@ -479,7 +479,7 @@
     <string name="chat_skill_distilled">Đã đúc kết kỹ năng</string>
     <string name="chat_open_skill_forge">Mở trong Xưởng kỹ năng →</string>
 
-    <string name="chat_tap_in_turn">Xem lượt này toàn màn hình</string>
+    <string name="chat_tap_in_turn">Xem lượt này</string>
     <string name="chat_stream_dropped">Mất luồng — đang khôi phục qua đồng bộ Matrix…</string>
 
     <string name="chat_context_direct_only">Chỉ kết nối trực tiếp mới liệt kê chi tiết được cửa sổ ngữ cảnh.</string>

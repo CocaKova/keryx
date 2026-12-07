@@ -49,7 +49,7 @@
     <string name="work_artifact_err_no_answer">Gatewayen svarade inte.</string>
     <string name="work_artifact_err_download">Nedladdningen misslyckades.</string>
 
-    <string name="work_shipyard">Varvet</string>
+    <string name="work_shipyard">Kod</string>
     <string name="work_dismiss_error">Stäng felet</string>
     <string name="work_ship_stage">Stagea</string>
     <string name="work_ship_unstage">Avstagea</string>
@@ -216,7 +216,7 @@
     <string name="work_runs_script_no_transcript">skript, inget transkript</string>
     <string name="work_runs_since_last">sedan förra körningen · %1$s</string>
     <string name="work_runs_delta_more">%1$s %2$d till</string>
-    <string name="work_runs_older">%1$d äldre körningar i Gateway ▸ Sessioner</string>
+    <string name="work_runs_older">%1$d äldre körningar i Anslutning ▸ Sessioner</string>
     <string name="work_runs_failed_streak">MISSLYCKADES %1$d KÖRNINGAR I RAD</string>
     <string name="work_runs_last_failed">SENASTE KÖRNINGEN MISSLYCKADES</string>
     <string name="work_runs_copy_error">Kopiera fel</string>
@@ -265,8 +265,8 @@
     <string name="work_dismiss">Stäng</string>
     <string name="work_turn_on">Slå på</string>
 
-    <string name="work_missions">Uppdrag</string>
-    <string name="work_mission_new">Nytt uppdrag</string>
+    <string name="work_missions">Uppgifter</string>
+    <string name="work_mission_new">Ny uppgift</string>
     <string name="work_lane_needs_you">Behöver dig</string>
     <string name="work_lane_running">Körs</string>
     <string name="work_lane_ready">Redo</string>
@@ -301,24 +301,24 @@
     <string name="work_missions_n_running">%1$d körs</string>
     <string name="work_missions_board_named">tavla: %1$s</string>
     <string name="work_missions_board_default">agentens tavla</string>
-    <string name="work_missions_search">Hitta ett uppdrag</string>
+    <string name="work_missions_search">Hitta en uppgift</string>
     <string name="work_missions_nobody">Ingen</string>
     <string name="work_missions_unreachable">Tavlan går inte att nå</string>
     <string name="work_missions_no_match">Inget matchar</string>
     <string name="work_missions_no_match_body">Inget kort säger det. Rensa sökningen för att se hela tavlan.</string>
     <string name="work_missions_no_match_owner_body">Inget kort säger det för den här ägaren. Rensa sökningen för att se hela tavlan.</string>
-    <string name="work_missions_empty">Inga uppdrag på tavlan</string>
-    <string name="work_missions_empty_body">Ge din agent ett uppdrag. Triage parkerar det för en specifikation först; annars plockar dispatchern upp det.</string>
+    <string name="work_missions_empty">Inga uppgifter på tavlan</string>
+    <string name="work_missions_empty_body">Ge din agent en uppgift. Triage parkerar den för en specifikation först; annars plockar dispatchern upp den.</string>
     <string name="work_missions_unselect_lane">Avmarkera kolumn</string>
     <string name="work_missions_select_all">Markera alla</string>
     <string name="work_missions_clear_done">Rensa klara</string>
     <plurals name="work_missions_clear_title">
-        <item quantity="one">Rensa %d klart uppdrag?</item>
-        <item quantity="other">Rensa %d klara uppdrag?</item>
+        <item quantity="one">Rensa %d klar uppgift?</item>
+        <item quantity="other">Rensa %d klara uppgifter?</item>
     </plurals>
     <plurals name="work_missions_archive_title">
-        <item quantity="one">Arkivera %d uppdrag?</item>
-        <item quantity="other">Arkivera %d uppdrag?</item>
+        <item quantity="one">Arkivera %d uppgift?</item>
+        <item quantity="other">Arkivera %d uppgifter?</item>
     </plurals>
     <string name="work_missions_clear_body">Varje kort i Klara tas bort från tavlan.</string>
     <string name="work_missions_archive_body">De tas bort från tavlan.</string>
@@ -331,9 +331,9 @@
     <string name="work_missions_archiving">Arkiverar %1$d av %2$d…</string>
     <string name="work_missions_archiving_failed">Arkiverar %1$d av %2$d… · %3$d misslyckades</string>
     <string name="work_missions_selected">%1$d markerade</string>
-    <string name="work_alerts_hint">Säg till när uppdrag är klara</string>
-    <string name="work_alerts_hint_body">En avisering när ett uppdrag blir klart, fastnar eller ger upp</string>
-    <string name="work_missions_give_mission">Ge den ett uppdrag</string>
+    <string name="work_alerts_hint">Säg till när uppgifter är klara</string>
+    <string name="work_alerts_hint_body">En avisering när en uppgift blir klar, fastnar eller ger upp</string>
+    <string name="work_missions_give_mission">Ge den en uppgift</string>
 
     <string name="work_edit">Redigera</string>
     <string name="work_less">Mindre</string>
@@ -350,7 +350,7 @@
         <item quantity="other">%d misslyckanden</item>
     </plurals>
     <string name="work_mission_selected">Markerad</string>
-    <string name="work_mission_load_failed">Kunde inte ladda uppdraget: %1$s</string>
+    <string name="work_mission_load_failed">Kunde inte ladda uppgiften: %1$s</string>
     <string name="work_mission_run_title">%1$s · körning #%2$d</string>
     <string name="work_mission_note_approve">En anteckning till %1$s (valfritt för att godkänna, krävs för att be om ändringar)</string>
     <string name="work_mission_note_answer">Ditt svar. %1$s läser det härnäst</string>
@@ -418,17 +418,17 @@
     <string name="work_mission_notify_on">Ett riktigt meddelande hamnar i ditt rum när den är klar</string>
     <string name="work_mission_priority">Prioritet – högre körs först</string>
     <string name="work_mission_priority_normal">Normal</string>
-    <string name="work_mission_edit">Redigera uppdrag</string>
+    <string name="work_mission_edit">Redigera uppgift</string>
     <string name="work_mission_owner">Ägare</string>
 
     <string name="work_link_off">Hermes Link är av – slå på den i Inställningar</string>
     <string name="work_board_unavailable">tavlan är inte tillgänglig</string>
     <string name="work_gateway_no_answer">Gatewayen svarade inte.</string>
-    <string name="work_alerts_armed">Uppdragsaviseringar på – telefonen ringer när ett uppdrag slutar (Inställningar ▸ Uppdragsaviseringar)</string>
+    <string name="work_alerts_armed">Uppgiftsaviseringar på – telefonen ringer när en uppgift slutar (Inställningar ▸ Uppgiftsaviseringar)</string>
     <string name="work_alert_need_session">Öppna en session först – aviseringar hamnar i chatten du senast hade öppen</string>
     <string name="work_alert_failed">Aviseringen misslyckades: %1$s</string>
-    <string name="work_mission_created">Uppdrag skapat</string>
-    <string name="work_mission_created_triage">Uppdrag skapat (triage)</string>
+    <string name="work_mission_created">Uppgift skapad</string>
+    <string name="work_mission_created_triage">Uppgift skapad (triage)</string>
     <string name="work_create_failed">Kunde inte skapa: %1$s</string>
     <string name="work_comment_failed">Kunde inte kommentera: %1$s</string>
     <string name="work_answered_status">Besvarat – tillbaka till %1$s</string>
@@ -436,7 +436,7 @@
     <string name="work_answered_stays">Besvarat – kortet stannar kvar (gatewayen kan inte låsa upp än)</string>
     <string name="work_answered">Besvarat</string>
     <string name="work_reply_failed">Svaret misslyckades: %1$s</string>
-    <string name="work_approved">Godkänt – uppdraget klart</string>
+    <string name="work_approved">Godkänt – uppgiften klar</string>
     <string name="work_changes_requested_status">Ändringar begärda – tillbaka till %1$s</string>
     <string name="work_changes_requested">Ändringar begärda – tillbaka till den som genomför</string>
     <string name="work_verdict_needs_plugin">%1$s kräver gateway-pluginet 2.14</string>
@@ -444,11 +444,11 @@
     <string name="work_model_pin_failed">Kunde inte låsa modell: %1$s</string>
     <string name="work_depth_pin_failed">Kunde inte låsa tankedjup: %1$s</string>
     <string name="work_mission_edit_refused">Redigeringen nekades: %1$s</string>
-    <string name="work_mission_updated">Uppdrag uppdaterat</string>
+    <string name="work_mission_updated">Uppgift uppdaterad</string>
     <string name="work_ship_committed">Committade %1$s</string>
     <string name="work_ship_committed_pushed">Committade %1$s och pushade</string>
     <string name="work_ship_pushed">Pushade %1$s</string>
-    <string name="work_ship_off">Varvet är avstängt på gatewayen (keryx.git.enabled).</string>
+    <string name="work_ship_off">Kod är avstängt på gatewayen (keryx.git.enabled).</string>
     <string name="work_job_scheduled">Jobb schemalagt</string>
     <string name="work_job_updated">Jobb uppdaterat</string>
     <string name="work_job_save_failed">Kunde inte spara: %1$s</string>

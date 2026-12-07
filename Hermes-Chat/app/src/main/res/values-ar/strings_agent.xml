@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="agent_gateway_title">البوابة</string>
+    <string name="agent_gateway_title">الاتصال</string>
     <string name="agent_spoke_controls">عناصر التحكم</string>
     <string name="agent_spoke_update">التحديث</string>
-    <string name="agent_spoke_jobs">المهام المجدولة</string>
+    <string name="agent_spoke_jobs">الجدولة</string>
     <string name="agent_spoke_sessions">الجلسات</string>
     <string name="agent_spoke_skills">المهارات</string>
     <string name="agent_spoke_memory">الذاكرة</string>
@@ -362,7 +362,7 @@
     <string name="agent_bot_routines_title">%1$s · الروتينات</string>
     <string name="agent_routines_empty">لا روتينات بعد. اطلب من %1$s في محادثته جدولة واحد — ستظهر هنا مهمة باسم \"%2$s …\" وتعمل في سجل محادثتها الخاص.</string>
     <string name="agent_next_at">التالي %1$s</string>
-    <string name="agent_open_runs">فتح التشغيلات</string>
+    <string name="agent_open_runs">فتح الجدولة</string>
 
     <string name="agent_room_stop">إيقاف الغرفة</string>
     <string name="agent_room_options">خيارات الغرفة</string>

@@ -2,9 +2,9 @@
     <string name="app_name">Keryx</string>
     <string name="shortcut_new_chat">Ny chatt</string>
     <string name="shortcut_new_chat_long">Starta en ny chatt</string>
-    <string name="shortcut_missions">Uppdrag</string>
-    <string name="shortcut_missions_long">Öppna uppdragstavlan</string>
-    <string name="shortcut_runs">Körningar</string>
+    <string name="shortcut_missions">Uppgifter</string>
+    <string name="shortcut_missions_long">Öppna uppgiftstavlan</string>
+    <string name="shortcut_runs">Schema</string>
     <string name="shortcut_runs_long">Schemalagda körningar och deras rapporter</string>
 
     <string name="widget_description">Agenten i korthet: anslutning, senaste session, vad den sa sist och turen som pågår.</string>

@@ -90,7 +90,7 @@ fun TextsSettingsCard(modifier: Modifier = Modifier) {
         sendOn = ok; settings.textsSend = ok; refused = !ok
     }
 
-    // 3.2: Settings' own group, so Texts reads as one more group on the Privacy page.
+    // 3.2: Settings' own group, so Texts reads as one more group on the Phone context page.
     Column(modifier = modifier.fillMaxWidth()) {
         run {
             chat.keryx.app.presentation.ui.components.SettingsCard(stringResource(R.string.texts_settings_title)) {
@@ -150,7 +150,7 @@ fun TextsSettingsCard(modifier: Modifier = Modifier) {
                 // The server's Google Messages bridge, when the gateway has one.
                 RcsBridgeSection(readOn = readOn)
                 if (refused) {
-                    Spacer(Modifier.height(6.dp))
+                    Spacer(Modifier.height(8.dp))
                     Text(stringResource(R.string.texts_settings_refused), fontSize = KeryxType.caption, color = KeryxStatus.warn)
                     TextButton(
                         contentPadding = PaddingValues(horizontal = 4.dp, vertical = 0.dp),
@@ -228,7 +228,7 @@ private fun ColumnScope.ActivityLog(texts: TextsCoordinator, open: Boolean, onTo
             TextActivity.Kind.FAILED -> stringResource(R.string.texts_log_failed, a.who)
             TextActivity.Kind.HANDED_OFF -> stringResource(R.string.texts_log_handoff, a.who)
         }
-        Column(Modifier.padding(vertical = 3.dp)) {
+        Column(Modifier.padding(vertical = 4.dp)) {
             Text(what, fontSize = KeryxType.caption, fontWeight = FontWeight.Medium)
             Text(fmt.format(Date(a.at)), fontSize = KeryxType.micro, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }

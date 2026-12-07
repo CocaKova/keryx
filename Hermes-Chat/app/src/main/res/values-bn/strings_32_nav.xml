@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav32_chats">চ্যাট</string>
+    <string name="nav32_open_agent">এজেন্ট পেজ খুলুন</string>
+    <string name="nav32_new_chat">নতুন চ্যাট</string>
+    <string name="nav32_search_hint">চ্যাট ও মেসেজে খুঁজুন</string>
+    <string name="nav32_filter_everything">সবকিছু</string>
+    <string name="nav32_filter_saved">সেভ করা</string>
+    <string name="nav32_filter_media">মিডিয়া</string>
+    <string name="nav32_this_chat">এই চ্যাট</string>
+    <string name="nav32_section_messages">মেসেজ</string>
+    <string name="nav32_section_files">ফাইল</string>
+    <string name="nav32_projects_all">সব</string>
+    <string name="nav32_code">কোড</string>
+    <string name="nav32_code_sub">%1$s-এর পরিবর্তন রিভিউ করে শিপ করুন</string>
+    <string name="nav32_door_bots">বট</string>
+    <string name="nav32_door_tasks">কাজ</string>
+    <string name="nav32_door_schedule">সময়সূচি</string>
+    <string name="nav32_door_settings">সেটিংস</string>
+    <string name="nav32_watch_it_work">কাজ করতে দেখুন</string>
+    <string name="nav32_files_in_chat">এই চ্যাটের ফাইল</string>
+    <string name="nav32_delete_chat">চ্যাট মুছুন</string>
+    <string name="nav32_archive_row">মিডিয়া গ্রিড ও ক্যালেন্ডার</string>
+    <string name="nav32_archive_row_sub">প্রতিটি ছবি ও ফাইল, বা যেকোনো দিন</string>
+</resources>

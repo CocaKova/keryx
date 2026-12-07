@@ -21,7 +21,7 @@
     <string name="p2_story_stopped">%1$s이(가) 문제를 만나 멈췄어요</string>
     <string name="p2_story_working">%1$s이(가) 작업 중이에요</string>
     <string name="p2_story_last_sign">마지막 응답 %1$s</string>
-    <string name="p2_story_waiting_dependency">다른 미션이 먼저 끝나기를 기다리는 중</string>
+    <string name="p2_story_waiting_dependency">다른 작업이 먼저 끝나기를 기다리는 중</string>
     <string name="p2_story_paused_moment">잠시 멈춤. 알아서 다시 진행해요</string>
     <string name="p2_story_paused">일시 중지됨</string>
     <string name="p2_story_ready">준비됨. 다음에 %1$s이(가) 가져가요</string>
@@ -49,7 +49,7 @@
     <string name="p2_story_ev_timed_out">시간 초과</string>
     <string name="p2_story_ev_gave_up">여러 번 시도 후 포기</string>
     <string name="p2_story_ev_reclaimed">멈추고 대기열로 되돌림</string>
-    <string name="p2_story_ev_dependency">다른 미션 대기 중</string>
+    <string name="p2_story_ev_dependency">다른 작업 대기 중</string>
     <string name="p2_story_ev_assigned">넘겨짐</string>
     <string name="p2_story_ev_commented">메모 추가됨</string>
     <string name="p2_story_ev_edited">편집됨</string>

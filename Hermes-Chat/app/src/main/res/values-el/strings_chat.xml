@@ -10,13 +10,13 @@
     <string name="chat_lens_unread">Μη αναγνωσμένα</string>
     <string name="chat_lens_archived">Αρχειοθετημένα</string>
     <string name="chat_drawer_invites">Προσκλήσεις</string>
-    <string name="chat_place_missions">Αποστολές</string>
-    <string name="chat_place_runs">Εκτελέσεις</string>
+    <string name="chat_place_missions">Εργασίες</string>
+    <string name="chat_place_runs">Πρόγραμμα</string>
     <string name="chat_place_bots">Bots</string>
     <string name="chat_place_projects">Έργα</string>
-    <string name="chat_place_shipyard">Ναυπηγείο</string>
-    <string name="chat_place_archive">Αρχείο</string>
-    <string name="chat_place_gateway">Πύλη</string>
+    <string name="chat_place_shipyard">Κώδικας</string>
+    <string name="chat_place_archive">Αναζήτηση</string>
+    <string name="chat_place_gateway">Σύνδεση</string>
     <string name="chat_place_settings">Ρυθμίσεις</string>
     <string name="chat_return_to">Επιστροφή σε %1$s</string>
     <string name="chat_bot_light_manage">Διαχείριση: %1$s</string>
@@ -35,7 +35,7 @@
     <string name="chat_demo_gateway">πύλη επίδειξης</string>
     <string name="chat_demo_gateway_page">Η σελίδα της πύλης σας εμφανίζεται εδώ μόλις συνδέσετε μία.</string>
     <string name="chat_connect">Σύνδεση</string>
-    <string name="chat_open_gateway">Άνοιγμα Πύλης</string>
+    <string name="chat_open_gateway">Άνοιγμα Σύνδεσης</string>
     <string name="chat_settings">Ρυθμίσεις</string>
     <string name="chat_shelf_fold">Σύμπτυξη %1$s</string>
     <string name="chat_shelf_open">Άνοιγμα %1$s</string>
@@ -172,7 +172,7 @@
     <string name="chat_action_saved">Αποθηκευμένο</string>
     <string name="chat_action_save">Αποθήκευση</string>
     <string name="chat_action_unsave">Αφαίρεση από τα Αποθηκευμένα</string>
-    <string name="chat_action_keep_archive">Διατήρηση στο Αρχείο</string>
+    <string name="chat_action_keep_archive">Διατήρηση στα Αποθηκευμένα</string>
     <string name="chat_action_stop">Διακοπή</string>
     <string name="chat_action_read_aloud">Ανάγνωση φωναχτά</string>
     <string name="chat_action_select">Επιλογή</string>
@@ -188,7 +188,7 @@
     <string name="chat_reply_attachment">συνημμένο</string>
     <string name="chat_reply_message">μήνυμα</string>
 
-    <string name="chat_archive_title">Αρχείο</string>
+    <string name="chat_archive_title">Αναζήτηση</string>
     <string name="chat_archive_waking">το ευρετήριο ξυπνά…</string>
     <plurals name="chat_archive_reaching">
         <item quantity="one">%1$s στη μνήμη · αναζήτηση πιο πίσω…</item>
@@ -214,7 +214,7 @@
     <string name="chat_archive_empty_body">Το ευρετήριο γεμίζει καθώς σαρώνονται οι συνεδρίες. Μετά, κάθε μήνυμα που έχει δει η εφαρμογή απέχει μία αναζήτηση.</string>
     <string name="chat_archive_search_idle">Κάθε μήνυμα που έχει δει ποτέ η εφαρμογή, μία αναζήτηση μακριά.</string>
     <string name="chat_archive_no_hits">Τίποτα ακόμη για «%1$s»</string>
-    <string name="chat_archive_opening">Άνοιγμα αρχείου…</string>
+    <string name="chat_archive_opening">Άνοιγμα αναζήτησης…</string>
     <string name="chat_archive_saved_empty_title">Τίποτα κρατημένο ακόμη</string>
     <string name="chat_archive_saved_empty_body">Πατήστε παρατεταμένα ένα μήνυμα και μετά τον σελιδοδείκτη για να το κρατήσετε εδώ.</string>
     <string name="chat_archive_looking">Αναζήτηση στα ευρετηριασμένα…</string>
@@ -299,7 +299,7 @@
     </plurals>
     <string name="chat_steps_fold">Σύμπτυξη βημάτων</string>
     <string name="chat_steps_show">Εμφάνιση βημάτων</string>
-    <string name="chat_tap_in_run">Είσοδος σε αυτή την εκτέλεση</string>
+    <string name="chat_tap_in_run">Παρακολούθηση αυτής της εκτέλεσης</string>
     <string name="chat_state_open">Ανοιχτό</string>
     <string name="chat_state_folded">Συμπτυγμένο</string>
 
@@ -497,7 +497,7 @@
     <string name="chat_skill_distilled">Νέα δεξιότητα</string>
     <string name="chat_open_skill_forge">Άνοιγμα στο Skill Forge →</string>
 
-    <string name="chat_tap_in_turn">Είσοδος στον γύρο</string>
+    <string name="chat_tap_in_turn">Παρακολούθηση του γύρου</string>
     <string name="chat_stream_dropped">Η ροή διακόπηκε — ανάκτηση μέσω συγχρονισμού Matrix…</string>
 
     <string name="chat_context_direct_only">Μόνο η άμεση πόρτα μπορεί να αναλύσει το παράθυρο.</string>
@@ -534,7 +534,7 @@
 
     <string name="chat_done">Τέλος</string>
 
-    <string name="chat_art_mission_board">Ένας άδειος πίνακας αποστολών με το ραβδί του κήρυκα ακουμπισμένο πάνω του</string>
+    <string name="chat_art_mission_board">Ένας άδειος πίνακας εργασιών με το ραβδί του κήρυκα ακουμπισμένο πάνω του</string>
     <string name="chat_art_winged_clock">Ένα φτερωτό ρολόι με ένα βέλος να κάνει καμπύλη γύρω του</string>
     <string name="chat_art_robot">Ένα κεφάλι ρομπότ με τη φτερωτή σφαίρα του κήρυκα από πάνω, με μια άδεια θέση σε κάθε πλευρά</string>
     <string name="chat_art_folder">Ένας φάκελος με μια σελίδα, πάνω στην οποία είναι σχεδιασμένη μια διακλάδωση</string>

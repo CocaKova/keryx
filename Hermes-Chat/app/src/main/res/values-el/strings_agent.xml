@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="agent_gateway_title">Πύλη</string>
+    <string name="agent_gateway_title">Σύνδεση</string>
     <string name="agent_spoke_controls">Χειριστήρια</string>
     <string name="agent_spoke_update">Ενημέρωση</string>
-    <string name="agent_spoke_jobs">Εργασίες</string>
+    <string name="agent_spoke_jobs">Πρόγραμμα</string>
     <string name="agent_spoke_sessions">Συνεδρίες</string>
     <string name="agent_spoke_skills">Δεξιότητες</string>
     <string name="agent_spoke_memory">Μνήμη</string>
@@ -302,7 +302,7 @@
     <string name="agent_bot_routines_title">%1$s · ρουτίνες</string>
     <string name="agent_routines_empty">Καμία ρουτίνα ακόμη. Ζητήστε από το %1$s στη συνομιλία του να προγραμματίσει μία — μια εργασία με όνομα «%2$s …» εμφανίζεται εδώ και εκτελείται στο δικό της ιστορικό συνομιλίας.</string>
     <string name="agent_next_at">επόμενη %1$s</string>
-    <string name="agent_open_runs">Άνοιγμα Εκτελέσεων</string>
+    <string name="agent_open_runs">Άνοιγμα Προγράμματος</string>
 
     <string name="agent_room_stop">Διακοπή δωματίου</string>
     <string name="agent_room_options">Επιλογές δωματίου</string>

@@ -49,7 +49,7 @@
     <string name="work_artifact_err_no_answer">閘道沒有回應。</string>
     <string name="work_artifact_err_download">下載失敗。</string>
 
-    <string name="work_shipyard">船塢</string>
+    <string name="work_shipyard">程式碼</string>
     <string name="work_dismiss_error">關閉這個錯誤</string>
     <string name="work_ship_stage">暫存</string>
     <string name="work_ship_unstage">取消暫存</string>
@@ -210,7 +210,7 @@
     <string name="work_runs_script_no_transcript">指令碼，沒有對話紀錄</string>
     <string name="work_runs_since_last">自上次執行以來 · %1$s</string>
     <string name="work_runs_delta_more">%1$s 另有 %2$d 行</string>
-    <string name="work_runs_older">還有 %1$d 次較早的執行在 閘道 ▸ 工作階段 中</string>
+    <string name="work_runs_older">還有 %1$d 次較早的執行在 連線 ▸ 工作階段 中</string>
     <string name="work_runs_failed_streak">連續 %1$d 次執行失敗</string>
     <string name="work_runs_last_failed">上次執行失敗</string>
     <string name="work_runs_copy_error">複製錯誤</string>
@@ -433,7 +433,7 @@
     <string name="work_ship_committed">已提交 %1$s</string>
     <string name="work_ship_committed_pushed">已提交 %1$s 並推送</string>
     <string name="work_ship_pushed">已推送 %1$s</string>
-    <string name="work_ship_off">閘道上的船塢已關閉（keryx.git.enabled）。</string>
+    <string name="work_ship_off">閘道上的程式碼功能已關閉（keryx.git.enabled）。</string>
     <string name="work_job_scheduled">已排程工作</string>
     <string name="work_job_updated">已更新工作</string>
     <string name="work_job_save_failed">無法儲存：%1$s</string>

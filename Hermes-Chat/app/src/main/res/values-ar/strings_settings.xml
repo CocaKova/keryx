@@ -7,7 +7,7 @@
     <string name="settings_row_agent_resume">إعادة فتح آخر محادثة عند التشغيل</string>
     <string name="settings_row_agent_starters">اقتراحات في المحادثات الفارغة</string>
     <string name="settings_row_agent_sticky_model">الجلسات الجديدة تستخدم آخر نموذج اختير</string>
-    <string name="settings_row_companion_pick">الرفيق</string>
+    <string name="settings_row_companion_pick">التميمة</string>
     <string name="settings_row_connection_gateway">البوابات</string>
     <string name="settings_row_connection_fleet_resume">عند البدء، العودة إلى آخر بوابة مستخدمة</string>
     <string name="settings_row_connection_insecure">السماح بالشهادات الموقّعة ذاتيًا</string>
@@ -28,7 +28,7 @@
     <string name="settings_row_appearance_transition">انتقال الغرف</string>
     <string name="settings_row_privacy_lock">قفل التطبيق بالقياسات الحيوية</string>
     <string name="settings_row_privacy_e2ee">التشفير التام بين الطرفين</string>
-    <string name="settings_row_privacy_senses">الحواس</string>
+    <string name="settings_row_privacy_senses">سياق الهاتف</string>
     <string name="settings_row_sessions_archived">الجلسات المؤرشفة</string>
     <string name="settings_row_sessions_prune">تنظيف الجلسات</string>
     <string name="settings_row_about_tour">القيام بالجولة</string>
@@ -36,10 +36,10 @@
     <string name="settings_row_about_version">الإصدار</string>
     <string name="settings_section_account">الحساب</string>
     <string name="settings_section_agent">الوكيل</string>
-    <string name="settings_section_companion">الرفيق</string>
-    <string name="settings_section_gateway">البوابة</string>
+    <string name="settings_section_companion">التميمة</string>
+    <string name="settings_section_gateway">الاتصال</string>
     <string name="settings_section_connection">الاتصال</string>
-    <string name="settings_section_hermes_link">Hermes Link</string>
+    <string name="settings_section_hermes_link">الاتصال</string>
     <string name="settings_section_voice">الصوت</string>
     <string name="settings_section_appearance">المظهر</string>
     <string name="settings_section_privacy">الخصوصية والأمان</string>
@@ -68,7 +68,7 @@
     <string name="settings_hub_connection_blank">الخادم المنزلي والوكيل</string>
     <string name="settings_link_streaming">بث الرموز مباشرة</string>
     <string name="settings_hub_agent_blank">الدماغ والقياسات والتنبيهات</string>
-    <string name="settings_hub_companion_blank">تميمة الدرج</string>
+    <string name="settings_hub_companion_blank">الوجه في درجك</string>
     <string name="settings_hub_voice_dictation">الإملاء</string>
     <string name="settings_hub_voice_autospeak">النطق التلقائي</string>
     <string name="settings_hub_voice_default">ردود منطوقة عند النقر</string>
@@ -110,7 +110,7 @@
     <string name="settings_brain_reasoning">الاستدلال</string>
     <string name="settings_brain_state">الحالة</string>
     <string name="settings_brain_probing">جارٍ فحص البوابة…</string>
-    <string name="settings_brain_console">وحدة تحكم مباشرة — عناصر التحكم والمهام المجدولة والجلسات والمهارات والأدوات موجودة في البوابة.</string>
+    <string name="settings_brain_console">وحدة تحكم مباشرة — عناصر التحكم والجدولة والجلسات والمهارات والأدوات موجودة في الاتصال.</string>
     <string name="settings_card_presence">الحضور</string>
     <string name="settings_telemetry_sub">عمليات التحقق التلقائية وتذييل التشغيل ككتل هادئة. مراجعة التحسين الذاتي تظهر دائمًا</string>
     <string name="settings_alerts_sub">إشعار عندما تكتمل مهمة على أي من بواباتك أو تتعثر أو يُتخلى عنها — يُفحص في الخلفية كل 15 دقيقة</string>
@@ -123,9 +123,9 @@
     <string name="settings_sticky_sub">معطّل: كل جلسة جديدة تبدأ على النموذج الافتراضي للبوابة</string>
 
     <string name="settings_companion_lives">يعيش في رأس الدرج — يركض أثناء عمل الوكيل</string>
-    <string name="settings_companion_none">لم يُتبنَّ رفيق بعد — اختر واحدًا من petdex البوابة.</string>
-    <string name="settings_companion_change">اختر رفيقًا آخر</string>
-    <string name="settings_companion_choose">اختر رفيقًا</string>
+    <string name="settings_companion_none">لم تُتبنَّ تميمة بعد — اختر واحدًا من petdex البوابة.</string>
+    <string name="settings_companion_change">اختر تميمة أخرى</string>
+    <string name="settings_companion_choose">اختر تميمة</string>
 
     <string name="settings_fleet_resume_on">التشغيل البارد يفتح حيث توقفت</string>
     <string name="settings_fleet_resume_off">التشغيل البارد يفتح على الأساسية — الافتراضي في سطح المكتب</string>
@@ -147,7 +147,7 @@
     <string name="settings_login_ok">تم بنجاح!</string>
     <string name="settings_reauth_failed">فشل.</string>
     <string name="settings_login">تسجيل الدخول</string>
-    <string name="settings_link_direct_sub">خادم API وراء المهام والتشغيلات والمرفأ ومساحة البوابة — المحادثة نفسها تُبث عبر الاتصال المباشر</string>
+    <string name="settings_link_direct_sub">خادم API وراء المهام والجدولة والكود وصفحة الاتصال — المحادثة نفسها تُبث عبر الاتصال المباشر</string>
     <string name="settings_link_matrix_sub">بث الردود عبر القناة الجانبية للبوابة (SSE)؛ والرجوع إلى مزامنة Matrix عند تعذّر الوصول</string>
     <string name="settings_gateway_api_key">مفتاح API للبوابة</string>
     <string name="settings_test_link">اختبار الرابط</string>
@@ -442,7 +442,7 @@
     <string name="settings_senses_send_next">الإرسال مع رسالتي التالية</string>
     <string name="settings_senses_note">يُرسل داخل رسائلك نفسها، مشفّرًا تمامًا بين الطرفين. لا شيء يغادر الهاتف حتى ترسل.</string>
 
-    <string name="settings_tapin_title">Tap-In</string>
+    <string name="settings_tapin_title">شاهده يعمل</string>
     <string name="settings_tapin_just_started">بدأ للتو</string>
     <string name="settings_tapin_nothing_yet">لا شيء لعرضه بعد</string>
     <string name="settings_tapin_rail">المسار</string>

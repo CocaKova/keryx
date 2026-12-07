@@ -27,6 +27,9 @@ import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Pets
 import androidx.compose.material.icons.filled.Tune
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material.icons.filled.PhoneAndroid
 import androidx.compose.material.icons.filled.Translate
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.material3.*
@@ -118,7 +121,10 @@ fun SettingsScreen(
     onResetAppearance: () -> Unit,
     onLoginRequested: (String, String, (Boolean, String?) -> Unit) -> Unit,
     onLogout: () -> Unit,
-    onDismissRequest: () -> Unit
+    onDismissRequest: () -> Unit,
+    /** Opens the agent's place (3.2 places): a search hit for one of the agent's own settings
+     *  lands there. Null keeps such a hit inside Settings, on a page of the same cards. */
+    onOpenAgentPage: (() -> Unit)? = null,
 ) {
     // 2.0 Phase 4: Settings is a place on the nav stack, not a Dialog window — the host owns
     // its window, transition, and back gesture. The internal spoke BackHandler composes later
@@ -132,12 +138,23 @@ fun SettingsScreen(
             // The row to land on (2.10): from the hub's own search, or from the drawer palette
             // by way of the ViewModel. Consumed once the row has been scrolled to and lit.
             var focusId by remember { mutableStateOf<String?>(null) }
+            // Where a row is opened (3.2 places): its section here, or, for one of the agent's
+            // own settings, the agent's page when the host can open it.
+            val openEntry: (SettingsRow, String) -> Unit = { entry, target ->
+                if (target == AGENT_SECTION && onOpenAgentPage != null) {
+                    AgentPageJump.target.value = entry.id
+                    onOpenAgentPage()
+                } else {
+                    section = target
+                    focusId = entry.id
+                }
+            }
             val jump by viewModel.settingsJump.collectAsState()
             LaunchedEffect(jump) {
                 val id = jump ?: return@LaunchedEffect
                 val entry = SettingsCatalog.byId(id)
                 val target = entry?.section(direct)
-                if (target != null) { section = target; focusId = entry.id }
+                if (entry != null && target != null) openEntry(entry, target)
                 viewModel.consumeSettingsJump()
             }
             var query by remember { mutableStateOf("") }
@@ -145,8 +162,10 @@ fun SettingsScreen(
             // 3.0: the same header as every other place, so the way back sits in the same seat
             // and does the same thing: the arrow is up one level (a section → the list), the X
             // leaves Settings.
+            // A page saved by an earlier release under a key that has since moved opens at its home.
+            val page = settingsSectionHome(section)
             KeryxSpace(
-                title = settingsSectionLabel(section)?.let { stringResource(it) } ?: section ?: stringResource(R.string.settings_title),
+                title = settingsSectionLabel(page)?.let { stringResource(it) } ?: page ?: stringResource(R.string.settings_title),
                 onClose = onDismissRequest,
                 standalone = false,
                 onBack = if (section != null) ({ section = null }) else null,
@@ -159,7 +178,7 @@ fun SettingsScreen(
                 val reduced by rememberReducedMotion()
                 val pages = rememberGrowPages()
                 androidx.compose.animation.AnimatedContent(
-                    targetState = section,
+                    targetState = page,
                     transitionSpec = { pages.transition(deeper = targetState != null) },
                     label = "settingsPage",
                     modifier = pages.track(Modifier),
@@ -225,45 +244,42 @@ fun SettingsScreen(
                                         settingsSectionIcon(where),
                                         stringResource(e.label),
                                         settingsSectionLabel(where)?.let { stringResource(it) } ?: where.orEmpty(),
-                                    ) { section = where; focusId = e.id; query = "" }
+                                    ) { query = ""; if (where != null) openEntry(e, where) }
                                 }
                             }
                         } else {
-                        // Makeover: the rows sit in labelled groups, the Hermes Mobile way — a
-                        // map of the app, not nine equal tiles. Each subtitle says what is SET
-                        // ("Gilded bubbles · Constellation"), not what the page is about.
-                        KeryxHubGroup(stringResource(R.string.settings_group_connection)) {
-                            KeryxHubRow(Icons.Default.Person, stringResource(R.string.settings_section_account),
-                                currentUserId ?: stringResource(R.string.settings_not_signed_in)) { section = "Account" }
-                            KeryxHubDivider()
-                            // One wire, one row (2.10): on the direct door the gateway IS the
-                            // connection and Hermes Link is its API server, so they share a page.
-                            // Matrix keeps two — the homeserver is one thing, the link another.
-                            if (direct) {
-                                val fleet by viewModel.doors.fleet.collectAsState()
-                                val active = fleet.active
-                                val where = active?.name
+                        // 3.2 places: Settings is only the app. One row to the wire, whichever door
+                        // is in use; then how the app looks, sounds and speaks up; then the rows for
+                        // a bad day. Each subtitle says what is SET, not what the page is about. The
+                        // agent's own settings live on its page, and the footer says so.
+                        val health by viewModel.linkHealth.collectAsState()
+                        KeryxHubGroup {
+                            val fleet by viewModel.doors.fleet.collectAsState()
+                            val where = if (direct) {
+                                fleet.active?.name
                                     ?: viewModel.directGatewayUrl.ifBlank { stringResource(R.string.settings_hub_gateway_blank) }
                                         .removePrefix("https://").removePrefix("http://")
-                                KeryxHubRow(Icons.Default.Dns, stringResource(R.string.settings_row_connection_gateway),
-                                    if (sideChannelEnabled) stringResource(R.string.settings_hub_gateway_linked, where) else where,
-                                    trailing = if (fleet.hasChoice) fleet.size.toString() else null) { section = "Gateway" }
-                            }
-                            else {
-                                KeryxHubRow(Icons.Default.Dns, stringResource(R.string.settings_section_connection),
-                                    matrixUrl.ifBlank { stringResource(R.string.settings_hub_connection_blank) }) { section = "Connection" }
-                                KeryxHubDivider()
-                                KeryxHubRow(Icons.Default.Bolt, stringResource(R.string.settings_section_hermes_link),
-                                    if (sideChannelEnabled) stringResource(R.string.settings_link_streaming) else stringResource(R.string.settings_off),
-                                    trailing = if (sideChannelEnabled) stringResource(R.string.settings_on) else null) { section = "Hermes Link" }
-                            }
+                            } else matrixUrl.removePrefix("https://").removePrefix("http://")
+                            SettingsConnectionRow(
+                                title = stringResource(R.string.settings_section_connection),
+                                subtitle = when {
+                                    !direct && where.isBlank() -> stringResource(R.string.settings_hub_connection_blank)
+                                    !direct -> stringResource(R.string.place32_connection_matrix, where)
+                                    sideChannelEnabled -> stringResource(R.string.settings_hub_gateway_linked, where)
+                                    else -> where
+                                },
+                                health = health,
+                                trailing = if (direct && fleet.hasChoice) fleet.size.toString() else null,
+                            ) { section = "Connection" }
                         }
-                        KeryxHubGroup(stringResource(R.string.settings_group_agent)) {
-                            KeryxHubRow(Icons.Default.Memory, stringResource(R.string.settings_section_agent),
-                                caps?.model?.takeIf { it.isNotBlank() } ?: stringResource(R.string.settings_hub_agent_blank)) { section = "Agent" }
-                            KeryxHubDivider()
-                            KeryxHubRow(Icons.Default.Pets, stringResource(R.string.settings_section_companion),
-                                petInfo?.displayName?.takeIf { it.isNotBlank() } ?: stringResource(R.string.settings_hub_companion_blank)) { section = "Companion" }
+                        // Unlabelled groups stand a full group-gap apart (an unlabelled group pads m).
+                        Spacer(Modifier.height(KeryxSpacing.m))
+                        KeryxHubGroup {
+                            KeryxHubRow(Icons.Default.Palette, stringResource(R.string.settings_section_appearance),
+                                listOfNotNull(
+                                    stringResource(R.string.settings_hub_appearance, bubbleStyle, animationStyle.removeSuffix(" Drift")),
+                                    petInfo?.displayName?.takeIf { it.isNotBlank() },
+                                ).joinToString(" · ")) { section = "Appearance" }
                             KeryxHubDivider()
                             KeryxHubRow(Icons.Default.Mic, stringResource(R.string.settings_section_voice),
                                 listOfNotNull(
@@ -272,288 +288,47 @@ fun SettingsScreen(
                                 // No STT server = no mic, but spoken replies still work on this
                                 // phone's own voice — so never just "Off".
                                 ).ifEmpty { listOf(stringResource(R.string.settings_hub_voice_default)) }.joinToString(" · ")) { section = "Voice" }
+                            KeryxHubDivider()
+                            KeryxHubRow(Icons.Default.Notifications, stringResource(R.string.place32_notifications),
+                                listOfNotNull(
+                                    if (missionAlertsEnabled) stringResource(R.string.settings_row_agent_alerts) else null,
+                                    if (pushEnabled && !direct) stringResource(R.string.settings_row_connection_push) else null,
+                                ).ifEmpty { listOf(stringResource(R.string.place32_alerts_off)) }.joinToString(" · ")) { section = "Notifications" }
+                            KeryxHubDivider()
+                            KeryxHubRow(Icons.Default.PhoneAndroid, stringResource(R.string.settings_row_privacy_senses),
+                                phoneContextSummary()) { section = "Phone context" }
                         }
-                        KeryxHubGroup(stringResource(R.string.settings_group_app)) {
-                            KeryxHubRow(Icons.Default.Palette, stringResource(R.string.settings_section_appearance),
-                                stringResource(R.string.settings_hub_appearance, bubbleStyle, animationStyle.removeSuffix(" Drift"))) { section = "Appearance" }
-                            KeryxHubDivider()
-                            // 3.0: the app's own language, apart from the phone's.
-                            KeryxHubRow(Icons.Default.Translate, stringResource(R.string.p2_settings_language),
-                                languageChoiceName(currentLanguageTag())) { section = "Language" }
-                            KeryxHubDivider()
-                            KeryxHubRow(Icons.Default.Lock, stringResource(R.string.settings_section_privacy),
+                        Spacer(Modifier.height(KeryxSpacing.m))
+                        KeryxHubGroup {
+                            KeryxHubRow(Icons.Default.Lock, stringResource(R.string.place32_privacy_lock),
                                 listOfNotNull(
                                     if (biometricLockEnabled) stringResource(R.string.settings_hub_lock_on) else stringResource(R.string.settings_hub_lock_off),
                                     if (e2eeEnabled && !direct) "E2EE" else null,
                                 ).joinToString(" · ")) { section = "Privacy & Security" }
-                            if (direct) {
-                                val archived by viewModel.sessions.archivedRooms.collectAsState()
-                                KeryxHubDivider()
-                                // Pruning moved to Advanced (3.2); what is left here is the archive.
-                                KeryxHubRow(KeryxGlyphs.Stack, stringResource(R.string.settings_section_sessions),
-                                    stringResource(R.string.settings_row_sessions_archived),
-                                    trailing = archived.size.takeIf { it > 0 }?.let { pluralStringResource(R.plurals.settings_hub_archived, it, it) }) { section = "Sessions" }
-                            }
-                        }
-                        KeryxHubGroup {
-                            KeryxHubRow(Icons.Default.BugReport, stringResource(R.string.settings_section_about),
-                                "Keryx v${chat.keryx.app.BuildConfig.VERSION_NAME}" +
-                                    (hubHealth.data?.version?.takeIf { it.isNotBlank() }?.let { " · hermes $it" } ?: "")) { section = "About" }
                             KeryxHubDivider()
-                            // 3.2 "The common case first": the crash log and the session sweep
-                            // are for a bad day, not every day, so they wait one row away at
-                            // the bottom instead of sitting among the switches people flip.
+                            // "The common case first": the crash log, the session sweep and the
+                            // archive are for a bad day, so they wait one row away.
+                            val archivedCount = if (direct) viewModel.sessions.archivedRooms.collectAsState().value.size else 0
                             KeryxHubRow(Icons.Default.Tune, stringResource(R.string.settings_login_advanced),
                                 listOfNotNull(
                                     stringResource(R.string.settings_card_diagnostics),
                                     if (direct) stringResource(R.string.settings_card_pruning) else null,
-                                ).joinToString(" · ")) { section = "Advanced" }
+                                    if (direct) stringResource(R.string.settings_card_archived) else null,
+                                ).joinToString(" · "),
+                                trailing = archivedCount.takeIf { it > 0 }?.let { pluralStringResource(R.plurals.settings_hub_archived, it, it) }) { section = "Advanced" }
+                            KeryxHubDivider()
+                            KeryxHubRow(Icons.Default.Info, stringResource(R.string.settings_section_about),
+                                "Keryx v${chat.keryx.app.BuildConfig.VERSION_NAME}" +
+                                    (hubHealth.data?.version?.takeIf { it.isNotBlank() }?.let { " · hermes $it" } ?: "")) { section = "About" }
                         }
-                        }
-                    }
-
-                    // --- Account ---
-                    // The demo (3.0 first run) has no account and no door to switch: just the way out.
-                    if (shown == "Account" && viewModel.isDemo) SettingsCard(stringResource(R.string.settings_section_account), anchor = SettingsRow.ACCOUNT_IDENTITY) {
-                        val demoContext = androidx.compose.ui.platform.LocalContext.current
-                        Text(
-                            text = stringResource(R.string.settings_demo),
-                            color = MaterialTheme.colorScheme.onSurface,
-                            fontWeight = FontWeight.SemiBold,
-                            fontSize = KeryxType.title,
-                        )
-                        Text(
-                            text = stringResource(R.string.settings_demo_blurb),
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            fontSize = KeryxType.caption,
-                        )
-                        Spacer(Modifier.height(KeryxSpacing.m))
-                        Button(onClick = {
-                            viewModel.doors.leaveDemo()
-                            relaunchApp(demoContext)
-                        }) { Text(stringResource(R.string.settings_demo_connect)) }
-                    }
-                    if (shown == "Account" && !viewModel.isDemo) SettingsCard(stringResource(R.string.settings_section_account), anchor = SettingsRow.ACCOUNT_IDENTITY) {
-                        Text(
-                            text = currentUserId ?: stringResource(R.string.settings_not_signed_in),
-                            color = MaterialTheme.colorScheme.onSurface,
-                            fontWeight = FontWeight.SemiBold,
-                            fontSize = KeryxType.title,
-                        )
-                        Text(
-                            text = if (viewModel.transportIsDirect) viewModel.directGatewayUrl.ifBlank { stringResource(R.string.settings_no_gateway_set) }
-                            else matrixUrl.ifBlank { stringResource(R.string.settings_no_homeserver_set) },
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            fontSize = KeryxType.caption,
-                        )
-                        Spacer(Modifier.height(KeryxSpacing.m))
-                        OutlinedButton(
-                            onClick = onLogout,
-                            colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
-                        ) {
-                            Icon(Icons.AutoMirrored.Filled.Logout, contentDescription = null, modifier = Modifier.size(18.dp))
-                            Spacer(Modifier.width(KeryxSpacing.s))
-                            Text(stringResource(R.string.settings_sign_out))
+                        SettingsHomeFooter()
                         }
                     }
 
-                    // --- Transport: the two doors, toggleable without touching either session ---
-                    // (Phase 4's second door, made a switch: the Matrix session stays in
-                    // Trixnity's store, the sealed direct token stays in prefs — flipping the
-                    // door just decides which spine the next process life boots.)
-                    if (shown == "Account" && !viewModel.isDemo) SettingsCard(stringResource(R.string.settings_row_account_transport), anchor = SettingsRow.ACCOUNT_TRANSPORT) {
-                        val direct = viewModel.transportIsDirect
-                        val otherReady =
-                            if (direct) viewModel.doors.matrixSessionOnFile else viewModel.doors.directCredentialsOnFile
-                        var confirmSwitch by remember { mutableStateOf(false) }
-                        val settingsContext = androidx.compose.ui.platform.LocalContext.current
-                        Text(
-                            text = if (direct) stringResource(R.string.settings_door_direct) else "Matrix",
-                            color = MaterialTheme.colorScheme.onSurface,
-                            fontWeight = FontWeight.SemiBold,
-                            fontSize = KeryxType.title,
-                        )
-                        Text(
-                            text = if (direct) stringResource(R.string.settings_door_direct_blurb) else stringResource(R.string.settings_door_matrix_blurb),
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            fontSize = KeryxType.caption,
-                        )
-                        Spacer(Modifier.height(KeryxSpacing.s))
-                        Text(
-                            text = when {
-                                direct && otherReady -> stringResource(R.string.settings_switch_matrix_ready)
-                                direct -> stringResource(R.string.settings_switch_matrix_fresh)
-                                otherReady -> stringResource(R.string.settings_switch_direct_ready)
-                                else -> stringResource(R.string.settings_switch_direct_fresh)
-                            },
-                            color = chat.keryx.app.theme.quietInk(alpha = 0.8f),
-                            fontSize = KeryxType.caption,
-                        )
-                        Spacer(Modifier.height(KeryxSpacing.m))
-                        OutlinedButton(onClick = { confirmSwitch = true }) {
-                            Text(if (direct) stringResource(R.string.settings_switch_to_matrix) else stringResource(R.string.settings_switch_to_direct))
-                        }
-                        if (confirmSwitch) {
-                            AlertDialog(
-                                onDismissRequest = { confirmSwitch = false },
-                                title = { Text(if (direct) stringResource(R.string.settings_switch_to_matrix_q) else stringResource(R.string.settings_switch_to_direct_q)) },
-                                text = {
-                                    Text(stringResource(R.string.settings_switch_body))
-                                },
-                                confirmButton = {
-                                    TextButton(onClick = {
-                                        viewModel.doors.switchTransport(if (direct) "matrix" else "direct")
-                                        relaunchApp(settingsContext)
-                                    }) { Text(stringResource(R.string.settings_switch_restart)) }
-                                },
-                                dismissButton = {
-                                    TextButton(onClick = { confirmSwitch = false }) { Text(stringResource(R.string.mk_cancel)) }
-                                },
-                            )
-                        }
-                    }
-
-                    // --- Agent (gateway-backed: what's running, and how it speaks up) ---
-                    if (shown == "Agent") {
-                        LaunchedEffect(Unit) {
-                            viewModel.hub.refreshReasoningCaps()
-                            viewModel.hub.refreshHealth()
-                        }
-                        SettingsCard(stringResource(R.string.settings_card_brain)) {
-                            val rows = listOfNotNull(
-                                caps?.model?.takeIf { it.isNotBlank() }?.let { stringResource(R.string.settings_brain_model) to it },
-                                caps?.let {
-                                    stringResource(R.string.settings_brain_reasoning) to chat.keryx.core.model.ReasoningEffort.label(it.current, it.labels).ifBlank { "—" }
-                                },
-                                hubHealth.data?.version?.takeIf { it.isNotBlank() }?.let { stringResource(R.string.settings_section_gateway) to "hermes-agent $it" },
-                                hubHealth.data?.gatewayState?.takeIf { it.isNotBlank() }?.let { stringResource(R.string.settings_brain_state) to it },
-                            )
-                            if (rows.isEmpty()) {
-                                Text(
-                                    hubHealth.error ?: stringResource(R.string.settings_brain_probing),
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    fontSize = KeryxType.caption,
-                                )
-                            } else rows.forEach { (k, v) ->
-                                Row(modifier = Modifier.padding(vertical = KeryxSpacing.xs)) {
-                                    Text(k, fontSize = KeryxType.body, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        modifier = Modifier.width(88.dp))
-                                    Text(v, fontSize = KeryxType.body, fontWeight = FontWeight.Medium,
-                                        color = MaterialTheme.colorScheme.onSurface)
-                                }
-                            }
-                            Spacer(Modifier.height(KeryxSpacing.s))
-                            Text(
-                                stringResource(R.string.settings_brain_console),
-                                color = chat.keryx.app.theme.quietInk(alpha = 0.7f),
-                                fontSize = KeryxType.micro,
-                            )
-                        }
-                        SettingsCard(stringResource(R.string.settings_card_presence)) {
-                            SettingsSwitchRow(
-                                anchor = SettingsRow.AGENT_TELEMETRY,
-                                title = stringResource(R.string.settings_row_agent_telemetry),
-                                subtitle = stringResource(R.string.settings_telemetry_sub),
-                                checked = showTelemetry,
-                                onCheckedChange = onShowTelemetryChanged,
-                            )
-                            SettingsDivider()
-                            SettingsSwitchRow(
-                                anchor = SettingsRow.AGENT_ALERTS,
-                                title = stringResource(R.string.settings_row_agent_alerts),
-                                subtitle = stringResource(R.string.settings_alerts_sub),
-                                checked = missionAlertsEnabled,
-                                onCheckedChange = onMissionAlertsChanged,
-                            )
-                            SettingsDivider()
-                            val resume by viewModel.resumeLastRoom.collectAsState()
-                            SettingsSwitchRow(
-                                anchor = SettingsRow.AGENT_RESUME,
-                                title = stringResource(R.string.settings_row_agent_resume),
-                                subtitle = stringResource(R.string.settings_resume_sub),
-                                checked = resume,
-                                onCheckedChange = { viewModel.setResumeLastRoom(it) },
-                            )
-                            SettingsDivider()
-                            val starters by viewModel.starters.starterSuggestions.collectAsState()
-                            SettingsSwitchRow(
-                                anchor = SettingsRow.AGENT_STARTERS,
-                                title = stringResource(R.string.settings_row_agent_starters),
-                                subtitle = stringResource(R.string.settings_starters_sub),
-                                checked = starters,
-                                onCheckedChange = { viewModel.starters.setStarterSuggestions(it) },
-                            )
-                            if (starters) {
-                                val aiStarters by viewModel.starters.starterAiPrompts.collectAsState()
-                                SettingsDivider()
-                                SettingsSwitchRow(
-                                    title = stringResource(R.string.settings_starters_ai),
-                                    subtitle = stringResource(R.string.settings_starters_ai_sub),
-                                    checked = aiStarters,
-                                    onCheckedChange = { viewModel.starters.setStarterAiPrompts(it) },
-                                )
-                                val reminders by viewModel.starters.starterReminders.collectAsState()
-                                SettingsDivider()
-                                SettingsSwitchRow(
-                                    title = stringResource(R.string.settings_starters_reminders),
-                                    subtitle = stringResource(R.string.settings_starters_reminders_sub),
-                                    checked = reminders,
-                                    onCheckedChange = { viewModel.starters.setStarterReminders(it) },
-                                )
-                            }
-                            if (direct) {
-                                val sticky by viewModel.sessions.stickyModel.collectAsState()
-                                SettingsDivider()
-                                SettingsSwitchRow(
-                                    anchor = SettingsRow.AGENT_STICKY_MODEL,
-                                    title = stringResource(R.string.settings_row_agent_sticky_model),
-                                    subtitle = stringResource(R.string.settings_sticky_sub),
-                                    checked = sticky,
-                                    onCheckedChange = { viewModel.sessions.setStickyModel(it) },
-                                )
-                            }
-                        }
-                    }
-
-                    // --- Companion (the petdex mascot) ---
-                    if (shown == "Companion") SettingsCard(stringResource(R.string.settings_section_companion), anchor = SettingsRow.COMPANION_PICK) {
-                        LaunchedEffect(Unit) { viewModel.pet.refreshPet() }
-                        var showPetPicker by remember { mutableStateOf(false) }
-                        if (showPetPicker) {
-                            PetPickerSheet(viewModel = viewModel, onDismiss = { showPetPicker = false })
-                        }
-                        val pet = petInfo
-                        if (pet != null) {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                PetSprite(
-                                    info = pet,
-                                    pose = PetPose.IDLE,
-                                    running = true,
-                                    modifier = Modifier.height(52.dp).width(48.dp),
-                                )
-                                Spacer(Modifier.width(KeryxSpacing.m))
-                                Column {
-                                    Text(pet.displayName.ifBlank { pet.slug },
-                                        fontWeight = FontWeight.SemiBold, fontSize = KeryxType.title,
-                                        color = MaterialTheme.colorScheme.onSurface)
-                                    Text(stringResource(R.string.settings_companion_lives),
-                                        fontSize = KeryxType.micro, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                }
-                            }
-                        } else {
-                            Text(
-                                stringResource(R.string.settings_companion_none),
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                fontSize = KeryxType.caption,
-                            )
-                        }
-                        Spacer(Modifier.height(KeryxSpacing.m))
-                        OutlinedButton(onClick = { showPetPicker = true }) {
-                            Text(if (petInfo != null) stringResource(R.string.settings_companion_change) else stringResource(R.string.settings_companion_choose))
-                        }
-                    }
-
-                    // --- Connection ---
+                    // --- Connection (3.2 places: Gateway, Connection and Hermes Link, one page) ---
+                    // The page shows the controls of whichever door is in use: on the direct door
+                    // the gateway registry and its switches, on Matrix the homeserver and agents;
+                    // Hermes Link and the account follow on both.
                     // Direct door: no homeserver, no agent ids, no push gateway — the gateway IS
                     // the connection. What remains is where it lives (set at sign-in; changed by
                     // signing out) and the one switch that applies to it.
@@ -563,13 +338,13 @@ fun SettingsScreen(
                     // 3.2: each gateway is already a tinted tile of its own, so the registry stands on
                     // the page rather than in a group (no card in a card), and the switches that
                     // govern it sit in an unlabelled group just under it.
-                    if (shown == "Gateway") SettingsShowcase(anchor = SettingsRow.CONNECTION_GATEWAY) {
+                    if (shown == "Connection" && direct) SettingsShowcase(anchor = SettingsRow.CONNECTION_GATEWAY) {
                         KeryxSectionHeader(stringResource(R.string.settings_row_connection_gateway),
                             modifier = Modifier.padding(start = KeryxSpacing.l, bottom = KeryxSpacing.s))
                         val settingsContext = androidx.compose.ui.platform.LocalContext.current
                         GatewayRegistry(viewModel, onRelaunch = { relaunchApp(settingsContext) })
                     }
-                    if (shown == "Gateway") SettingsCard(null) {
+                    if (shown == "Connection" && direct) SettingsCard(null) {
                         val fleet by viewModel.doors.fleet.collectAsState()
                         if (fleet.hasChoice) {
                             SettingsSwitchRow(
@@ -590,7 +365,7 @@ fun SettingsScreen(
                             onCheckedChange = onAllowInsecureChanged,
                         )
                     }
-                    if (shown == "Connection") SettingsCard(stringResource(R.string.settings_section_connection), anchor = SettingsRow.CONNECTION_HOMESERVER) {
+                    if (shown == "Connection" && !direct) SettingsCard(stringResource(R.string.settings_section_connection), anchor = SettingsRow.CONNECTION_HOMESERVER) {
                         OutlinedTextField(
                             value = matrixUrl,
                             onValueChange = onMatrixUrlChanged,
@@ -626,36 +401,6 @@ fun SettingsScreen(
                             checked = allowInsecure,
                             onCheckedChange = onAllowInsecureChanged,
                         )
-                        SettingsDivider()
-                        SettingsSwitchRow(
-                            anchor = SettingsRow.CONNECTION_PUSH,
-                            title = stringResource(R.string.settings_row_connection_push),
-                            subtitle = when {
-                                !pushEnabled -> stringResource(R.string.settings_push_off)
-                                org.unifiedpush.android.connector.UnifiedPush
-                                    .getDistributors(androidx.compose.ui.platform.LocalContext.current)
-                                    .isNotEmpty() -> stringResource(R.string.settings_push_distributor)
-                                else -> stringResource(R.string.settings_push_builtin)
-                            },
-                            checked = pushEnabled,
-                            onCheckedChange = onPushEnabledChanged,
-                        )
-                        // Progressive disclosure: the gateway URL only matters while push is on.
-                        if (pushEnabled) {
-                            Spacer(Modifier.height(KeryxSpacing.xs))
-                            OutlinedTextField(
-                                value = pushGatewayUrl,
-                                onValueChange = onPushGatewayUrlChanged,
-                                label = { Text(stringResource(R.string.settings_push_url)) },
-                                placeholder = { Text("https://ntfy.example.com") },
-                                supportingText = {
-                                    Text(stringResource(R.string.settings_push_url_help), fontSize = KeryxType.micro)
-                                },
-                                modifier = Modifier.fillMaxWidth(),
-                                singleLine = true,
-                            )
-                        }
-
                         var reauth by remember { mutableStateOf(false) }
                         SettingsDivider()
                         SettingsAnchor(SettingsRow.CONNECTION_REAUTH) {
@@ -714,14 +459,14 @@ fun SettingsScreen(
                     }
 
                     // --- Hermes Link (side-channel streaming) ---
-                    if (shown == "Hermes Link" || shown == "Gateway") SettingsCard(stringResource(R.string.settings_section_hermes_link), anchor = SettingsRow.LINK_URL) {
+                    if (shown == "Connection") SettingsCard(stringResource(R.string.place32_link_title), anchor = SettingsRow.LINK_URL) {
                         // The same link serves two jobs by door. On Matrix it is the SSE
                         // side-channel that streams tokens ahead of sync. On the direct door the
                         // websocket already streams; the link is the API server the spaces ride
                         // (Missions, Runs, Shipyard, the Gateway space, the pet).
                         SettingsSwitchRow(
                             anchor = SettingsRow.LINK_TOGGLE,
-                            title = if (viewModel.transportIsDirect) stringResource(R.string.settings_section_hermes_link) else stringResource(R.string.settings_link_streaming),
+                            title = if (viewModel.transportIsDirect) stringResource(R.string.place32_link_title) else stringResource(R.string.settings_link_streaming),
                             subtitle = if (viewModel.transportIsDirect)
                                 stringResource(R.string.settings_link_direct_sub)
                             else stringResource(R.string.settings_link_matrix_sub),
@@ -765,6 +510,155 @@ fun SettingsScreen(
                             Text(stringResource(R.string.settings_test_link), fontSize = KeryxType.body)
                         }
                     }
+
+                    // --- Account: who is signed in, and which door (3.2: on the Connection page) ---
+                    // The demo (3.0 first run) has no account and no door to switch: just the way out.
+                    if (shown == "Connection" && viewModel.isDemo) SettingsCard(stringResource(R.string.settings_section_account), anchor = SettingsRow.ACCOUNT_IDENTITY) {
+                        val demoContext = androidx.compose.ui.platform.LocalContext.current
+                        Text(
+                            text = stringResource(R.string.settings_demo),
+                            color = MaterialTheme.colorScheme.onSurface,
+                            fontWeight = FontWeight.SemiBold,
+                            fontSize = KeryxType.title,
+                        )
+                        Text(
+                            text = stringResource(R.string.settings_demo_blurb),
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            fontSize = KeryxType.caption,
+                        )
+                        Spacer(Modifier.height(KeryxSpacing.m))
+                        Button(onClick = {
+                            viewModel.doors.leaveDemo()
+                            relaunchApp(demoContext)
+                        }) { Text(stringResource(R.string.settings_demo_connect)) }
+                    }
+                    if (shown == "Connection" && !viewModel.isDemo) SettingsCard(stringResource(R.string.settings_section_account), anchor = SettingsRow.ACCOUNT_IDENTITY) {
+                        Text(
+                            text = currentUserId ?: stringResource(R.string.settings_not_signed_in),
+                            color = MaterialTheme.colorScheme.onSurface,
+                            fontWeight = FontWeight.SemiBold,
+                            fontSize = KeryxType.title,
+                        )
+                        Text(
+                            text = if (viewModel.transportIsDirect) viewModel.directGatewayUrl.ifBlank { stringResource(R.string.settings_no_gateway_set) }
+                            else matrixUrl.ifBlank { stringResource(R.string.settings_no_homeserver_set) },
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            fontSize = KeryxType.caption,
+                        )
+                        Spacer(Modifier.height(KeryxSpacing.m))
+                        OutlinedButton(
+                            onClick = onLogout,
+                            colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
+                        ) {
+                            Icon(Icons.AutoMirrored.Filled.Logout, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Spacer(Modifier.width(KeryxSpacing.s))
+                            Text(stringResource(R.string.settings_sign_out))
+                        }
+                    }
+
+                    // --- Transport: the two doors, toggleable without touching either session ---
+                    // (Phase 4's second door, made a switch: the Matrix session stays in
+                    // Trixnity's store, the sealed direct token stays in prefs — flipping the
+                    // door just decides which spine the next process life boots.)
+                    if (shown == "Connection" && !viewModel.isDemo) SettingsCard(stringResource(R.string.settings_row_account_transport), anchor = SettingsRow.ACCOUNT_TRANSPORT) {
+                        val direct = viewModel.transportIsDirect
+                        val otherReady =
+                            if (direct) viewModel.doors.matrixSessionOnFile else viewModel.doors.directCredentialsOnFile
+                        var confirmSwitch by remember { mutableStateOf(false) }
+                        val settingsContext = androidx.compose.ui.platform.LocalContext.current
+                        Text(
+                            text = if (direct) stringResource(R.string.settings_door_direct) else "Matrix",
+                            color = MaterialTheme.colorScheme.onSurface,
+                            fontWeight = FontWeight.SemiBold,
+                            fontSize = KeryxType.title,
+                        )
+                        Text(
+                            text = if (direct) stringResource(R.string.settings_door_direct_blurb) else stringResource(R.string.settings_door_matrix_blurb),
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            fontSize = KeryxType.caption,
+                        )
+                        Spacer(Modifier.height(KeryxSpacing.s))
+                        Text(
+                            text = when {
+                                direct && otherReady -> stringResource(R.string.settings_switch_matrix_ready)
+                                direct -> stringResource(R.string.settings_switch_matrix_fresh)
+                                otherReady -> stringResource(R.string.settings_switch_direct_ready)
+                                else -> stringResource(R.string.settings_switch_direct_fresh)
+                            },
+                            color = chat.keryx.app.theme.quietInk(alpha = 0.8f),
+                            fontSize = KeryxType.caption,
+                        )
+                        Spacer(Modifier.height(KeryxSpacing.m))
+                        OutlinedButton(onClick = { confirmSwitch = true }) {
+                            Text(if (direct) stringResource(R.string.settings_switch_to_matrix) else stringResource(R.string.settings_switch_to_direct))
+                        }
+                        if (confirmSwitch) {
+                            AlertDialog(
+                                onDismissRequest = { confirmSwitch = false },
+                                title = { Text(if (direct) stringResource(R.string.settings_switch_to_matrix_q) else stringResource(R.string.settings_switch_to_direct_q)) },
+                                text = {
+                                    Text(stringResource(R.string.settings_switch_body))
+                                },
+                                confirmButton = {
+                                    TextButton(onClick = {
+                                        viewModel.doors.switchTransport(if (direct) "matrix" else "direct")
+                                        relaunchApp(settingsContext)
+                                    }) { Text(stringResource(R.string.settings_switch_restart)) }
+                                },
+                                dismissButton = {
+                                    TextButton(onClick = { confirmSwitch = false }) { Text(stringResource(R.string.mk_cancel)) }
+                                },
+                            )
+                        }
+                    }
+
+                    // --- Notifications (3.2 places): every alert the app raises, in one place ---
+                    // Mission alerts came from Agent, push (Matrix) from the Connection page.
+                    if (shown == "Notifications") SettingsCard(stringResource(R.string.place32_alerts)) {
+                        SettingsSwitchRow(
+                            anchor = SettingsRow.AGENT_ALERTS,
+                            title = stringResource(R.string.settings_row_agent_alerts),
+                            subtitle = stringResource(R.string.settings_alerts_sub),
+                            checked = missionAlertsEnabled,
+                            onCheckedChange = onMissionAlertsChanged,
+                        )
+                        if (!direct) {
+                            SettingsDivider()
+                            SettingsSwitchRow(
+                                anchor = SettingsRow.CONNECTION_PUSH,
+                                title = stringResource(R.string.settings_row_connection_push),
+                                subtitle = when {
+                                    !pushEnabled -> stringResource(R.string.settings_push_off)
+                                    org.unifiedpush.android.connector.UnifiedPush
+                                        .getDistributors(androidx.compose.ui.platform.LocalContext.current)
+                                        .isNotEmpty() -> stringResource(R.string.settings_push_distributor)
+                                    else -> stringResource(R.string.settings_push_builtin)
+                                },
+                                checked = pushEnabled,
+                                onCheckedChange = onPushEnabledChanged,
+                            )
+                            // Progressive disclosure: the gateway URL only matters while push is on.
+                            if (pushEnabled) {
+                                Spacer(Modifier.height(KeryxSpacing.xs))
+                                OutlinedTextField(
+                                    value = pushGatewayUrl,
+                                    onValueChange = onPushGatewayUrlChanged,
+                                    label = { Text(stringResource(R.string.settings_push_url)) },
+                                    placeholder = { Text("https://ntfy.example.com") },
+                                    supportingText = {
+                                        Text(stringResource(R.string.settings_push_url_help), fontSize = KeryxType.micro)
+                                    },
+                                    modifier = Modifier.fillMaxWidth(),
+                                    singleLine = true,
+                                )
+                            }
+                        }
+                    }
+
+                    // --- Agent: its own page now (3.2 places) ---
+                    // These cards live on the agent's page. Settings keeps a page of them only for
+                    // a search hit when its host cannot open the agent's place.
+                    if (shown == AGENT_SECTION) AgentSettingsCards(viewModel)
 
                     // --- Voice dictation ---
                     if (shown == "Voice") SettingsCard(stringResource(R.string.settings_card_dictation), anchor = SettingsRow.VOICE_STT) {
@@ -953,7 +847,7 @@ fun SettingsScreen(
                     }
 
                     // --- Privacy & Security ---
-                    if (shown == "Privacy & Security") SettingsCard(stringResource(R.string.settings_section_privacy), anchor = SettingsRow.PRIVACY_LOCK) {
+                    if (shown == "Privacy & Security") SettingsCard(stringResource(R.string.place32_privacy_lock), anchor = SettingsRow.PRIVACY_LOCK) {
                         SettingsSwitchRow(
                             anchor = SettingsRow.PRIVACY_LOCK,
                             title = stringResource(R.string.settings_row_privacy_lock),
@@ -974,11 +868,12 @@ fun SettingsScreen(
                         }
                     }
 
+                    // --- Phone context (3.2 places: was Senses, under Privacy) ---
                     // Senses owns its own preferences file and needs nothing from this screen, so
-                    // it sits next to Privacy rather than taking thirty parameters of plumbing.
-                    if (shown == "Privacy & Security") SettingsAnchor(SettingsRow.PRIVACY_SENSES) { chat.keryx.app.senses.SensesSettingsCard() }
+                    // it takes no plumbing. Texts rides with it: both are this phone, shared.
+                    if (shown == "Phone context") SettingsAnchor(SettingsRow.PRIVACY_SENSES) { chat.keryx.app.senses.SensesSettingsCard() }
                     // Texts (3.1): the agent reading and sending this phone's text messages, opt-in twice.
-                    if (shown == "Privacy & Security") SettingsAnchor(SettingsRow.PRIVACY_TEXTS) { chat.keryx.app.texts.TextsSettingsCard() }
+                    if (shown == "Phone context") SettingsAnchor(SettingsRow.PRIVACY_TEXTS) { chat.keryx.app.texts.TextsSettingsCard() }
 
                     // --- Interface ---
                     // 3.2: the switch and the two transition choices are one group; the
@@ -1042,8 +937,46 @@ fun SettingsScreen(
                         )
                     }
 
-                    // --- Sessions (direct door): what left the list, and the sweep ---
-                    if (shown == "Sessions") SettingsCard(stringResource(R.string.settings_card_archived), anchor = SettingsRow.SESSIONS_ARCHIVED) {
+                    // --- Mascot (the petdex companion; 3.2: a group of Appearance) ---
+                    if (shown == "Appearance") SettingsCard(stringResource(R.string.settings_section_companion), anchor = SettingsRow.COMPANION_PICK) {
+                        LaunchedEffect(Unit) { viewModel.pet.refreshPet() }
+                        var showPetPicker by remember { mutableStateOf(false) }
+                        if (showPetPicker) {
+                            PetPickerSheet(viewModel = viewModel, onDismiss = { showPetPicker = false })
+                        }
+                        val pet = petInfo
+                        if (pet != null) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                PetSprite(
+                                    info = pet,
+                                    pose = PetPose.IDLE,
+                                    running = true,
+                                    modifier = Modifier.height(52.dp).width(48.dp),
+                                )
+                                Spacer(Modifier.width(KeryxSpacing.m))
+                                Column {
+                                    Text(pet.displayName.ifBlank { pet.slug },
+                                        fontWeight = FontWeight.SemiBold, fontSize = KeryxType.title,
+                                        color = MaterialTheme.colorScheme.onSurface)
+                                    Text(stringResource(R.string.settings_companion_lives),
+                                        fontSize = KeryxType.micro, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                }
+                            }
+                        } else {
+                            Text(
+                                stringResource(R.string.settings_companion_none),
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                fontSize = KeryxType.caption,
+                            )
+                        }
+                        Spacer(Modifier.height(KeryxSpacing.m))
+                        OutlinedButton(onClick = { showPetPicker = true }) {
+                            Text(if (petInfo != null) stringResource(R.string.settings_companion_change) else stringResource(R.string.settings_companion_choose))
+                        }
+                    }
+
+                    // --- Archived sessions (direct door; 3.2: under Advanced, with the sweep) ---
+                    if (shown == "Advanced" && direct) SettingsCard(stringResource(R.string.settings_card_archived), anchor = SettingsRow.SESSIONS_ARCHIVED) {
                         val archived by viewModel.sessions.archivedRooms.collectAsState()
                         LaunchedEffect(Unit) { viewModel.sessions.loadArchivedSessions() }
                         if (archived.isEmpty()) Text(
@@ -1096,7 +1029,7 @@ fun SettingsScreen(
                         if (pruneOpen) SessionPruneDialog(viewModel = viewModel, onDismiss = { pruneOpen = false })
                     }
 
-                    if (shown == "Language") SettingsCard(stringResource(R.string.p2_settings_language), anchor = SettingsRow.APP_LANGUAGE) {
+                    if (shown == "Appearance") SettingsCard(stringResource(R.string.p2_settings_language), anchor = SettingsRow.APP_LANGUAGE) {
                         LanguageChoices()
                     }
 
@@ -1165,7 +1098,7 @@ fun SettingsScreen(
                         val lines = listOfNotNull(
                             stringResource(R.string.settings_about_app) to "Keryx v${chat.keryx.app.BuildConfig.VERSION_NAME} (${chat.keryx.app.BuildConfig.VERSION_CODE})",
                             stringResource(R.string.settings_about_door) to (if (viewModel.transportIsDirect) stringResource(R.string.settings_door_direct) else "Matrix"),
-                            hubHealth.data?.version?.takeIf { it.isNotBlank() }?.let { stringResource(R.string.settings_section_gateway) to "hermes-agent $it" },
+                            hubHealth.data?.version?.takeIf { it.isNotBlank() }?.let { stringResource(R.string.place32_hermes_agent) to "hermes-agent $it" },
                             caps?.model?.takeIf { it.isNotBlank() }?.let { stringResource(R.string.settings_card_brain) to it },
                             "Android" to "${android.os.Build.VERSION.RELEASE} (API ${android.os.Build.VERSION.SDK_INT})",
                         )
@@ -1206,19 +1139,122 @@ fun SettingsScreen(
  * it lives under. Kept beside the hub so the two cannot drift far apart.
  */
 private fun settingsSectionIcon(section: String?): ImageVector = when (section) {
-    "Account" -> Icons.Default.Person
-    "Agent" -> Icons.Default.Memory
-    "Companion" -> Icons.Default.Pets
-    "Gateway", "Connection" -> Icons.Default.Dns
-    "Hermes Link" -> Icons.Default.Bolt
-    "Voice" -> Icons.Default.Mic
+    "Connection" -> Icons.Default.Dns
+    AGENT_SECTION -> KeryxGlyphs.Person
     "Appearance" -> Icons.Default.Palette
-    "Language" -> Icons.Default.Translate
+    "Voice" -> Icons.Default.Mic
+    "Notifications" -> Icons.Default.Notifications
+    "Phone context" -> Icons.Default.PhoneAndroid
     "Privacy & Security" -> Icons.Default.Lock
-    "Sessions" -> KeryxGlyphs.Stack
-    "About" -> Icons.Default.BugReport
     "Advanced" -> Icons.Default.Tune
+    "About" -> Icons.Default.Info
     else -> Icons.Default.Tune
+}
+
+/** The page key the agent's own settings answer to in [SettingsRow] (3.2 places). */
+internal const val AGENT_SECTION = "Agent"
+
+/**
+ * The agent's own settings (3.2 places): what it shows, and how a chat with it starts. They
+ * left Settings for the agent's page ([AgentSettingsTab]); they are written here, beside the
+ * screen whose search anchors them, so a catalog entry and its anchor stay in one file.
+ */
+@Composable
+internal fun AgentSettingsCards(viewModel: ChatViewModel) {
+    val caps by viewModel.hub.reasoningCaps.collectAsState()
+    val hubHealth by viewModel.hub.health.collectAsState()
+    val showTelemetry by viewModel.prefs.showTelemetry.collectAsState()
+    val direct = viewModel.transportIsDirect
+    LaunchedEffect(Unit) {
+        viewModel.hub.refreshReasoningCaps()
+        viewModel.hub.refreshHealth()
+    }
+    SettingsCard(stringResource(R.string.settings_card_brain)) {
+        val rows = listOfNotNull(
+            caps?.model?.takeIf { it.isNotBlank() }?.let { stringResource(R.string.settings_brain_model) to it },
+            caps?.let {
+                stringResource(R.string.settings_brain_reasoning) to chat.keryx.core.model.ReasoningEffort.label(it.current, it.labels).ifBlank { "—" }
+            },
+            hubHealth.data?.version?.takeIf { it.isNotBlank() }?.let { stringResource(R.string.place32_hermes_agent) to "hermes-agent $it" },
+            hubHealth.data?.gatewayState?.takeIf { it.isNotBlank() }?.let { stringResource(R.string.settings_brain_state) to it },
+        )
+        if (rows.isEmpty()) {
+            Text(
+                hubHealth.error ?: stringResource(R.string.settings_brain_probing),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontSize = KeryxType.caption,
+            )
+        } else rows.forEach { (k, v) ->
+            Row(modifier = Modifier.padding(vertical = KeryxSpacing.xs)) {
+                Text(k, fontSize = KeryxType.body, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.width(88.dp))
+                Text(v, fontSize = KeryxType.body, fontWeight = FontWeight.Medium,
+                    color = MaterialTheme.colorScheme.onSurface)
+            }
+        }
+        Spacer(Modifier.height(KeryxSpacing.s))
+        Text(
+            stringResource(R.string.settings_brain_console),
+            color = chat.keryx.app.theme.quietInk(alpha = 0.7f),
+            fontSize = KeryxType.micro,
+        )
+    }
+    SettingsCard(stringResource(R.string.settings_card_presence)) {
+        SettingsSwitchRow(
+            anchor = SettingsRow.AGENT_TELEMETRY,
+            title = stringResource(R.string.settings_row_agent_telemetry),
+            subtitle = stringResource(R.string.settings_telemetry_sub),
+            checked = showTelemetry,
+            onCheckedChange = { viewModel.prefs.setShowTelemetry(it) },
+        )
+        SettingsDivider()
+        val resume by viewModel.resumeLastRoom.collectAsState()
+        SettingsSwitchRow(
+            anchor = SettingsRow.AGENT_RESUME,
+            title = stringResource(R.string.settings_row_agent_resume),
+            subtitle = stringResource(R.string.settings_resume_sub),
+            checked = resume,
+            onCheckedChange = { viewModel.setResumeLastRoom(it) },
+        )
+        SettingsDivider()
+        val starters by viewModel.starters.starterSuggestions.collectAsState()
+        SettingsSwitchRow(
+            anchor = SettingsRow.AGENT_STARTERS,
+            title = stringResource(R.string.settings_row_agent_starters),
+            subtitle = stringResource(R.string.settings_starters_sub),
+            checked = starters,
+            onCheckedChange = { viewModel.starters.setStarterSuggestions(it) },
+        )
+        if (starters) {
+            val aiStarters by viewModel.starters.starterAiPrompts.collectAsState()
+            SettingsDivider()
+            SettingsSwitchRow(
+                title = stringResource(R.string.settings_starters_ai),
+                subtitle = stringResource(R.string.settings_starters_ai_sub),
+                checked = aiStarters,
+                onCheckedChange = { viewModel.starters.setStarterAiPrompts(it) },
+            )
+            val reminders by viewModel.starters.starterReminders.collectAsState()
+            SettingsDivider()
+            SettingsSwitchRow(
+                title = stringResource(R.string.settings_starters_reminders),
+                subtitle = stringResource(R.string.settings_starters_reminders_sub),
+                checked = reminders,
+                onCheckedChange = { viewModel.starters.setStarterReminders(it) },
+            )
+        }
+        if (direct) {
+            val sticky by viewModel.sessions.stickyModel.collectAsState()
+            SettingsDivider()
+            SettingsSwitchRow(
+                anchor = SettingsRow.AGENT_STICKY_MODEL,
+                title = stringResource(R.string.settings_row_agent_sticky_model),
+                subtitle = stringResource(R.string.settings_sticky_sub),
+                checked = sticky,
+                onCheckedChange = { viewModel.sessions.setStickyModel(it) },
+            )
+        }
+    }
 }
 
 /**
@@ -1227,7 +1263,12 @@ private fun settingsSectionIcon(section: String?): ImageVector = when (section) 
  * drawer stops hauling thirty parameters of plumbing it never looked at.
  */
 @Composable
-fun SettingsPlace(viewModel: ChatViewModel, onClose: () -> Unit) {
+fun SettingsPlace(
+    viewModel: ChatViewModel,
+    onClose: () -> Unit,
+    /** Opens the agent's place, for a search hit on one of its own settings (3.2 places). */
+    onOpenAgentPage: (() -> Unit)? = null,
+) {
     val context = androidx.compose.ui.platform.LocalContext.current
     val currentUserId by viewModel.currentUserId.collectAsState()
     // The colours being edited are the ones on screen (3.0): light mode's in light, dark's in dark.
@@ -1356,5 +1397,6 @@ fun SettingsPlace(viewModel: ChatViewModel, onClose: () -> Unit) {
             viewModel.logout()
         },
         onDismissRequest = onClose,
+        onOpenAgentPage = onOpenAgentPage,
     )
 }

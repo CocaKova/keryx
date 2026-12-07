@@ -49,7 +49,7 @@
     <string name="work_artifact_err_no_answer">Ağ geçidi yanıt vermedi.</string>
     <string name="work_artifact_err_download">İndirme başarısız oldu.</string>
 
-    <string name="work_shipyard">Tersane</string>
+    <string name="work_shipyard">Kod</string>
     <string name="work_dismiss_error">Bu hatayı kapat</string>
     <string name="work_ship_stage">Hazırla</string>
     <string name="work_ship_unstage">Hazırlıktan çıkar</string>
@@ -216,7 +216,7 @@
     <string name="work_runs_script_no_transcript">betik, döküm yok</string>
     <string name="work_runs_since_last">son çalıştırmadan beri · %1$s</string>
     <string name="work_runs_delta_more">%1$s %2$d satır daha</string>
-    <string name="work_runs_older">%1$d eski çalıştırma Ağ Geçidi ▸ Oturumlar\'da</string>
+    <string name="work_runs_older">%1$d eski çalıştırma Bağlantı ▸ Oturumlar\'da</string>
     <string name="work_runs_failed_streak">ART ARDA %1$d ÇALIŞTIRMA BAŞARISIZ</string>
     <string name="work_runs_last_failed">SON ÇALIŞTIRMA BAŞARISIZ</string>
     <string name="work_runs_copy_error">Hatayı kopyala</string>
@@ -448,7 +448,7 @@
     <string name="work_ship_committed">Commit edildi: %1$s</string>
     <string name="work_ship_committed_pushed">Commit edildi ve push edildi: %1$s</string>
     <string name="work_ship_pushed">Push edildi: %1$s</string>
-    <string name="work_ship_off">Tersane ağ geçidinde kapalı (keryx.git.enabled).</string>
+    <string name="work_ship_off">Kod ağ geçidinde kapalı (keryx.git.enabled).</string>
     <string name="work_job_scheduled">İş zamanlandı</string>
     <string name="work_job_updated">İş güncellendi</string>
     <string name="work_job_save_failed">Kaydedilemedi: %1$s</string>

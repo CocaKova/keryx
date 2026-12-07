@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav32_chats">चैट</string>
+    <string name="nav32_open_agent">एजेंट पेज खोलें</string>
+    <string name="nav32_new_chat">नई चैट</string>
+    <string name="nav32_search_hint">चैट और मैसेज में खोजें</string>
+    <string name="nav32_filter_everything">सब कुछ</string>
+    <string name="nav32_filter_saved">सेव किए गए</string>
+    <string name="nav32_filter_media">मीडिया</string>
+    <string name="nav32_this_chat">यह चैट</string>
+    <string name="nav32_section_messages">मैसेज</string>
+    <string name="nav32_section_files">फ़ाइलें</string>
+    <string name="nav32_projects_all">सभी</string>
+    <string name="nav32_code">कोड</string>
+    <string name="nav32_code_sub">%1$s के बदलाव देखें और शिप करें</string>
+    <string name="nav32_door_bots">बॉट</string>
+    <string name="nav32_door_tasks">काम</string>
+    <string name="nav32_door_schedule">शेड्यूल</string>
+    <string name="nav32_door_settings">सेटिंग्स</string>
+    <string name="nav32_watch_it_work">काम करते देखें</string>
+    <string name="nav32_files_in_chat">इस चैट की फ़ाइलें</string>
+    <string name="nav32_delete_chat">चैट मिटाएँ</string>
+    <string name="nav32_archive_row">मीडिया ग्रिड और कैलेंडर</string>
+    <string name="nav32_archive_row_sub">हर फ़ोटो और फ़ाइल, या कोई भी दिन</string>
+</resources>

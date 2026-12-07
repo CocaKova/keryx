@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="agent_gateway_title">Ağ Geçidi</string>
+    <string name="agent_gateway_title">Bağlantı</string>
     <string name="agent_spoke_controls">Kontroller</string>
     <string name="agent_spoke_update">Güncelleme</string>
-    <string name="agent_spoke_jobs">İşler</string>
+    <string name="agent_spoke_jobs">Zamanlama</string>
     <string name="agent_spoke_sessions">Oturumlar</string>
     <string name="agent_spoke_skills">Beceriler</string>
     <string name="agent_spoke_memory">Bellek</string>
@@ -302,7 +302,7 @@
     <string name="agent_bot_routines_title">%1$s · rutinler</string>
     <string name="agent_routines_empty">Henüz rutin yok. %1$s sohbetinde bir tane zamanlamasını iste — \"%2$s …\" adlı bir iş burada görünür ve kendi sohbet geçmişinde çalışır.</string>
     <string name="agent_next_at">sonraki: %1$s</string>
-    <string name="agent_open_runs">Çalıştırmalar\'ı aç</string>
+    <string name="agent_open_runs">Zamanlama\'yı aç</string>
 
     <string name="agent_room_stop">Odayı durdur</string>
     <string name="agent_room_options">Oda seçenekleri</string>

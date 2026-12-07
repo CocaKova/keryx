@@ -21,7 +21,7 @@
     <string name="p2_story_stopped">%1$s は問題にぶつかり、停止しました</string>
     <string name="p2_story_working">%1$s が作業中です</string>
     <string name="p2_story_last_sign">最後の応答 %1$s</string>
-    <string name="p2_story_waiting_dependency">別のミッションが終わるのを待っています</string>
+    <string name="p2_story_waiting_dependency">別のタスクが終わるのを待っています</string>
     <string name="p2_story_paused_moment">一時停止中。自動で再開します</string>
     <string name="p2_story_paused">一時停止中</string>
     <string name="p2_story_ready">準備完了。次に %1$s が引き受けます</string>
@@ -49,7 +49,7 @@
     <string name="p2_story_ev_timed_out">時間切れ</string>
     <string name="p2_story_ev_gave_up">何度か試して断念</string>
     <string name="p2_story_ev_reclaimed">停止して順番待ちに戻す</string>
-    <string name="p2_story_ev_dependency">別のミッション待ち</string>
+    <string name="p2_story_ev_dependency">別のタスク待ち</string>
     <string name="p2_story_ev_assigned">引き渡し</string>
     <string name="p2_story_ev_commented">メモを追加</string>
     <string name="p2_story_ev_edited">編集</string>

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="agent_gateway_title">Gateway</string>
+    <string name="agent_gateway_title">Verbinding</string>
     <string name="agent_spoke_controls">Bediening</string>
     <string name="agent_spoke_update">Update</string>
-    <string name="agent_spoke_jobs">Taken</string>
+    <string name="agent_spoke_jobs">Planning</string>
     <string name="agent_spoke_sessions">Sessies</string>
     <string name="agent_spoke_skills">Vaardigheden</string>
     <string name="agent_spoke_memory">Geheugen</string>
@@ -294,7 +294,7 @@
     <string name="agent_bot_routines_title">%1$s · routines</string>
     <string name="agent_routines_empty">Nog geen routines. Vraag %1$s in de chat er een in te plannen — een taak met de naam “%2$s …” verschijnt hier en draait in zijn eigen chatgeschiedenis.</string>
     <string name="agent_next_at">volgende %1$s</string>
-    <string name="agent_open_runs">Uitvoeringen openen</string>
+    <string name="agent_open_runs">Planning openen</string>
     <string name="agent_room_stop">De kamer stoppen</string>
     <string name="agent_room_options">Kameropties</string>
     <string name="agent_room_disband">Opheffen</string>

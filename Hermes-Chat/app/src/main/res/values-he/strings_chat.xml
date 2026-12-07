@@ -11,12 +11,12 @@
     <string name="chat_lens_archived">בארכיון</string>
     <string name="chat_drawer_invites">הזמנות</string>
     <string name="chat_place_missions">משימות</string>
-    <string name="chat_place_runs">הרצות</string>
+    <string name="chat_place_runs">תזמון</string>
     <string name="chat_place_bots">בוטים</string>
     <string name="chat_place_projects">פרויקטים</string>
-    <string name="chat_place_shipyard">מספנה</string>
-    <string name="chat_place_archive">ארכיון</string>
-    <string name="chat_place_gateway">שער</string>
+    <string name="chat_place_shipyard">קוד</string>
+    <string name="chat_place_archive">חיפוש</string>
+    <string name="chat_place_gateway">חיבור</string>
     <string name="chat_place_settings">הגדרות</string>
     <string name="chat_return_to">חזרה אל %1$s</string>
     <string name="chat_bot_light_manage">ניהול %1$s</string>
@@ -35,7 +35,7 @@
     <string name="chat_demo_gateway">שער הדגמה</string>
     <string name="chat_demo_gateway_page">הדף של השער שלך יופיע כאן אחרי שמחברים אחד.</string>
     <string name="chat_connect">חיבור</string>
-    <string name="chat_open_gateway">פתיחת השער</string>
+    <string name="chat_open_gateway">פתיחת החיבור</string>
     <string name="chat_settings">הגדרות</string>
     <string name="chat_shelf_fold">כיווץ %1$s</string>
     <string name="chat_shelf_open">פתיחת %1$s</string>
@@ -176,7 +176,7 @@
     <string name="chat_action_saved">נשמר</string>
     <string name="chat_action_save">שמירה</string>
     <string name="chat_action_unsave">הסרה מהשמורים</string>
-    <string name="chat_action_keep_archive">שמירה בארכיון</string>
+    <string name="chat_action_keep_archive">שמירה בשמורים</string>
     <string name="chat_action_stop">עצירה</string>
     <string name="chat_action_read_aloud">הקראה</string>
     <string name="chat_action_select">בחירה</string>
@@ -192,7 +192,7 @@
     <string name="chat_reply_attachment">קובץ מצורף</string>
     <string name="chat_reply_message">הודעה</string>
 
-    <string name="chat_archive_title">ארכיון</string>
+    <string name="chat_archive_title">חיפוש</string>
     <string name="chat_archive_waking">מעיר את האינדקס…</string>
     <plurals name="chat_archive_reaching">
         <item quantity="one">%1$s נשמרה · טוען ישנות יותר…</item>
@@ -221,7 +221,7 @@
     <string name="chat_archive_empty_body">האינדקס מתמלא ככל שסשנים נסרקים. אחר כך כל הודעה שהאפליקציה ראתה נמצאת במרחק חיפוש אחד.</string>
     <string name="chat_archive_search_idle">כל הודעה שהאפליקציה ראתה אי פעם, במרחק חיפוש אחד.</string>
     <string name="chat_archive_no_hits">עדיין אין תוצאות ל־„%1$s”</string>
-    <string name="chat_archive_opening">פותח את הארכיון…</string>
+    <string name="chat_archive_opening">פותח את החיפוש…</string>
     <string name="chat_archive_saved_empty_title">עדיין לא נשמר כלום</string>
     <string name="chat_archive_saved_empty_body">לחיצה ארוכה על הודעה והקשה על הסימנייה שומרות אותה כאן.</string>
     <string name="chat_archive_looking">מחפש במה שנוסף לאינדקס…</string>
@@ -312,7 +312,7 @@
     </plurals>
     <string name="chat_steps_fold">כיווץ השלבים</string>
     <string name="chat_steps_show">הצגת השלבים</string>
-    <string name="chat_tap_in_run">כניסה להרצה הזו</string>
+    <string name="chat_tap_in_run">צפייה בהרצה הזו</string>
     <string name="chat_state_open">פתוח</string>
     <string name="chat_state_folded">מכווץ</string>
 
@@ -515,7 +515,7 @@
     <string name="chat_skill_distilled">מיומנות זוקקה</string>
     <string name="chat_open_skill_forge">פתיחה בסדנת המיומנויות ←</string>
 
-    <string name="chat_tap_in_turn">כניסה לתור</string>
+    <string name="chat_tap_in_turn">צפייה בתור</string>
     <string name="chat_stream_dropped">ההזרמה נפלה — משחזר דרך סנכרון Matrix…</string>
 
     <string name="chat_context_direct_only">רק הדלת הישירה יכולה לפרט את החלון.</string>

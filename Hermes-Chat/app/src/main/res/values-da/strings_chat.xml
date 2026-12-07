@@ -10,13 +10,13 @@
     <string name="chat_lens_unread">Ulæste</string>
     <string name="chat_lens_archived">Arkiveret</string>
     <string name="chat_drawer_invites">Invitationer</string>
-    <string name="chat_place_missions">Missioner</string>
-    <string name="chat_place_runs">Kørsler</string>
+    <string name="chat_place_missions">Opgaver</string>
+    <string name="chat_place_runs">Tidsplan</string>
     <string name="chat_place_bots">Bots</string>
     <string name="chat_place_projects">Projekter</string>
-    <string name="chat_place_shipyard">Shipyard</string>
-    <string name="chat_place_archive">Arkiv</string>
-    <string name="chat_place_gateway">Gateway</string>
+    <string name="chat_place_shipyard">Kode</string>
+    <string name="chat_place_archive">Søgning</string>
+    <string name="chat_place_gateway">Forbindelse</string>
     <string name="chat_place_settings">Indstillinger</string>
     <string name="chat_return_to">Tilbage til %1$s</string>
     <string name="chat_bot_light_manage">Administrer %1$s</string>
@@ -35,7 +35,7 @@
     <string name="chat_demo_gateway">demo-gateway</string>
     <string name="chat_demo_gateway_page">Din gateways side ligger her, når du har forbundet en.</string>
     <string name="chat_connect">Forbind</string>
-    <string name="chat_open_gateway">Åbn Gateway</string>
+    <string name="chat_open_gateway">Åbn Forbindelse</string>
     <string name="chat_settings">Indstillinger</string>
     <string name="chat_shelf_fold">Fold %1$s sammen</string>
     <string name="chat_shelf_open">Fold %1$s ud</string>
@@ -172,7 +172,7 @@
     <string name="chat_action_saved">Gemt</string>
     <string name="chat_action_save">Gem</string>
     <string name="chat_action_unsave">Fjern fra Gemte</string>
-    <string name="chat_action_keep_archive">Gem i Arkiv</string>
+    <string name="chat_action_keep_archive">Gem i Gemte</string>
     <string name="chat_action_stop">Stop</string>
     <string name="chat_action_read_aloud">Læs højt</string>
     <string name="chat_action_select">Markér</string>
@@ -188,7 +188,7 @@
     <string name="chat_reply_attachment">vedhæftning</string>
     <string name="chat_reply_message">besked</string>
 
-    <string name="chat_archive_title">Arkiv</string>
+    <string name="chat_archive_title">Søgning</string>
     <string name="chat_archive_waking">vækker indekset…</string>
     <plurals name="chat_archive_reaching">
         <item quantity="one">%1$s husket · henter ældre…</item>
@@ -214,7 +214,7 @@
     <string name="chat_archive_empty_body">Indekset fyldes, efterhånden som sessioner gennemgås. Derefter er hver besked, appen har set, kun én søgning væk.</string>
     <string name="chat_archive_search_idle">Hver besked, appen nogensinde har set, kun én søgning væk.</string>
     <string name="chat_archive_no_hits">Intet endnu for »%1$s«</string>
-    <string name="chat_archive_opening">Åbner arkivet…</string>
+    <string name="chat_archive_opening">Åbner søgning…</string>
     <string name="chat_archive_saved_empty_title">Intet gemt endnu</string>
     <string name="chat_archive_saved_empty_body">Hold fingeren på en besked, og tryk på bogmærket for at gemme den her.</string>
     <string name="chat_archive_looking">Kigger i det, der er indekseret…</string>
@@ -299,7 +299,7 @@
     </plurals>
     <string name="chat_steps_fold">Fold skridtene sammen</string>
     <string name="chat_steps_show">Vis skridtene</string>
-    <string name="chat_tap_in_run">Tap-In til denne kørsel</string>
+    <string name="chat_tap_in_run">Se denne kørsel</string>
     <string name="chat_state_open">Åben</string>
     <string name="chat_state_folded">Foldet sammen</string>
 
@@ -497,7 +497,7 @@
     <string name="chat_skill_distilled">Færdighed destilleret</string>
     <string name="chat_open_skill_forge">Åbn i Skill Forge →</string>
 
-    <string name="chat_tap_in_turn">Tap-In til turen</string>
+    <string name="chat_tap_in_turn">Se turen</string>
     <string name="chat_stream_dropped">Streamen faldt ud — genopretter via Matrix-synk…</string>
 
     <string name="chat_context_direct_only">Kun den direkte dør kan specificere vinduet.</string>
@@ -534,7 +534,7 @@
 
     <string name="chat_done">Færdig</string>
 
-    <string name="chat_art_mission_board">En tom missionstavle med heroldens stav lænet op ad den</string>
+    <string name="chat_art_mission_board">En tom opgavetavle med heroldens stav lænet op ad den</string>
     <string name="chat_art_winged_clock">Et ur med vinger og en pil, der buer rundt om det</string>
     <string name="chat_art_robot">Et robothoved med heroldens bevingede kugle på toppen og en tom plads på hver side</string>
     <string name="chat_art_folder">En mappe med en side, hvorpå der er tegnet en forgrening</string>

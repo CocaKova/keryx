@@ -3,9 +3,9 @@
     <string name="app_name">Keryx</string>
     <string name="shortcut_new_chat">Új csevegés</string>
     <string name="shortcut_new_chat_long">Új csevegés indítása</string>
-    <string name="shortcut_missions">Küldetések</string>
-    <string name="shortcut_missions_long">A küldetéstábla megnyitása</string>
-    <string name="shortcut_runs">Futások</string>
+    <string name="shortcut_missions">Feladatok</string>
+    <string name="shortcut_missions_long">A feladattábla megnyitása</string>
+    <string name="shortcut_runs">Ütemezés</string>
     <string name="shortcut_runs_long">Ütemezett futások és jelentéseik</string>
 
     <string name="widget_description">Az ügynök egy pillantással: kapcsolat, legújabb munkamenet, amit utoljára mondott, és a folyamatban lévő kör.</string>

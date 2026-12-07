@@ -29,7 +29,7 @@
     <string name="app_link_ok">Hermes Link çalışıyor — %1$s</string>
     <string name="app_link_failed">Hermes Link başarısız: %1$s</string>
     <string name="app_connection_error">bağlantı hatası</string>
-    <string name="app_link_up_api_down">Hermes Link çalışıyor ama arkasındaki Hermes API sunucusu çalışmıyor; bu yüzden Görevler ve Çalıştırmalar yüklenmez. ~/.hermes/.env dosyasında API_SERVER_ENABLED=true ve bir API_SERVER_KEY ayarla, sonra ağ geçidini yeniden başlat.</string>
+    <string name="app_link_up_api_down">Hermes Link çalışıyor ama arkasındaki Hermes API sunucusu çalışmıyor; bu yüzden Görevler ve Zamanlama yüklenmez. ~/.hermes/.env dosyasında API_SERVER_ENABLED=true ve bir API_SERVER_KEY ayarla, sonra ağ geçidini yeniden başlat.</string>
 
     <string name="app_pinned">Sabitlendi</string>
     <string name="app_pinned_named">Sabitlendi: “%1$s”</string>
@@ -131,7 +131,7 @@
     <string name="app_export_unreadable">Dışa aktarılan veri okunamadı.</string>
 
     <string name="app_unsaved">Kaydedilenlerden kaldırıldı</string>
-    <string name="app_saved">Saklandı — Arşiv\'de bulabilirsin</string>
+    <string name="app_saved">Saklandı — Arama\'da bulabilirsin</string>
     <string name="app_pet_adopt_failed">sahiplenilemedi: %1$s</string>
 
     <string name="app_channel_messages">Mesajlar</string>
@@ -226,16 +226,16 @@
     <string name="app_tour_lenses_text">Listeyi seni bekleyen, şu an çalışan ya da okunmamış oturumlarla sınırla.</string>
     <string name="app_tour_missions_title">Görevler</string>
     <string name="app_tour_missions_text">Ajanına uzun işleri bir panoda kart olarak ver. Onları sırayla işler ve sana ihtiyaç duyduğunda sorar.</string>
-    <string name="app_tour_runs_title">Çalıştırmalar</string>
+    <string name="app_tour_runs_title">Zamanlama</string>
     <string name="app_tour_runs_text">Zamanlanmış işler ve her çalıştırmanın ortaya çıkardıkları.</string>
     <string name="app_tour_bots_title">Botlar</string>
     <string name="app_tour_bots_text">Ajanının diğer profilleri. Her birinin kendi belleği, becerileri ve sohbetleri var.</string>
-    <string name="app_tour_archive_title">Arşiv</string>
+    <string name="app_tour_archive_title">Arama</string>
     <string name="app_tour_archive_text">Söylenmiş her şey, ağ geçidi kapalıyken bile telefonda aranabilir.</string>
     <string name="app_tour_gateway_title">Ağ geçidin</string>
     <string name="app_tour_gateway_text_demo">Kendi Hermes\'inle burada bağlantı, model ve sürüm görünür. Az önce gördüğün her şey gerçek bir ağ geçidinde de aynı çalışır: kendininkini bağla, hemen canlıya geçsin.</string>
-    <string name="app_tour_gateway_text">Bağlantı, model ve Hermes sürümü. Ağ Geçidi için dokun; dişli Ayarlar\'ı açar, bu tur da orada.</string>
-    <string name="app_tour_gateway_text_direct">Bağlantı, model ve Hermes sürümü. Ağ Geçidi için dokun; dişli Ayarlar\'ı açar, bu tur da orada. Birden fazla Hermes mi çalıştırıyorsun? Ekle ve buradan aralarında geçiş yap.</string>
+    <string name="app_tour_gateway_text">Ajanın ve bağlantısı. Sayfası için buraya dokun; Ayarlar alttaki çubukta, bu tur da orada.</string>
+    <string name="app_tour_gateway_text_direct">Bağlantı, model ve Hermes sürümü. Bağlantı için dokun; dişli Ayarlar\'ı açar, bu tur da orada. Birden fazla Hermes mi çalıştırıyorsun? Ekle ve buradan aralarında geçiş yap.</string>
     <string name="app_tour_cta_connect">Ağ geçidini bağla</string>
     <string name="app_tour_cta_add_gateway">Ağ geçidi ekle</string>
 
@@ -262,13 +262,13 @@
 
     <string name="app_hint_missions_title">Görevler</string>
     <string name="app_hint_missions_text">Uzun işler burada kart olarak durur. Ajanların onları alıp işler; sana ihtiyaç duyan kart en üste çıkar. Yeni bir tane vermek için + simgesine dokun.</string>
-    <string name="app_hint_runs_title">Çalıştırmalar</string>
+    <string name="app_hint_runs_title">Zamanlama</string>
     <string name="app_hint_runs_text">Sabah özeti ya da gece kontrolü gibi zamanlanmış işler. Her çalıştırmanın sonucu buraya düşer. Ajanına sor, senin için bir tane kurabilir.</string>
     <string name="app_hint_bots_title">Botlar</string>
     <string name="app_hint_bots_text">Her bot, Hermes\'inin kendi belleği, becerileri ve sohbetleri olan bir profilidir. Konuşmak için birini aç ya da birkaçını bir grup sohbetine koy.</string>
     <string name="app_hint_gateway_title">Ağ geçidin</string>
-    <string name="app_hint_gateway_text">Bağlı olduğun Hermes nasıl, arkasında ne var: modeli ve ayarları, işleri, becerileri, belleği ve araçları.</string>
-    <string name="app_hint_tapin_title">Tap-In</string>
+    <string name="app_hint_gateway_text">Bağlı olduğun Hermes nasıl, arkasında ne var: modeli ve ayarları, zamanlaması, becerileri, belleği ve araçları.</string>
+    <string name="app_hint_tapin_title">Çalışırken izle</string>
     <string name="app_hint_tapin_text">Ajanın iş başında, tam ekran: ne düşündüğü, çalıştırdığı araçlar ve gönderdiği yardımcılar. Buradan yönlendirebilirsin de.</string>
     <string name="app_hint_artifact_title">Ajanının yaptığı bir sayfa</string>
     <string name="app_hint_artifact_text">Ajanının yazdığı raporlar, taslaklar ve sayfalar burada, telefonda açılır. Üstteki düğmelerle kaydet ya da paylaş.</string>

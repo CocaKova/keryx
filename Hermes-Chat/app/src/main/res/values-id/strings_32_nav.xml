@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav32_chats">Chat</string>
+    <string name="nav32_open_agent">Buka halaman agen</string>
+    <string name="nav32_new_chat">Chat baru</string>
+    <string name="nav32_search_hint">Cari chat dan pesan</string>
+    <string name="nav32_filter_everything">Semua</string>
+    <string name="nav32_filter_saved">Tersimpan</string>
+    <string name="nav32_filter_media">Media</string>
+    <string name="nav32_this_chat">Chat ini</string>
+    <string name="nav32_section_messages">Pesan</string>
+    <string name="nav32_section_files">File</string>
+    <string name="nav32_projects_all">Semua</string>
+    <string name="nav32_code">Kode</string>
+    <string name="nav32_code_sub">Tinjau dan kirim perubahan di %1$s</string>
+    <string name="nav32_door_bots">Bot</string>
+    <string name="nav32_door_tasks">Tugas</string>
+    <string name="nav32_door_schedule">Jadwal</string>
+    <string name="nav32_door_settings">Setelan</string>
+    <string name="nav32_watch_it_work">Lihat cara kerjanya</string>
+    <string name="nav32_files_in_chat">File di chat ini</string>
+    <string name="nav32_delete_chat">Hapus chat</string>
+    <string name="nav32_archive_row">Kisi media dan kalender</string>
+    <string name="nav32_archive_row_sub">Setiap foto dan file, atau hari apa pun</string>
+</resources>

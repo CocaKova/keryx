@@ -7,7 +7,7 @@
     <string name="settings_row_agent_resume">Avaa viimeisin keskustelu käynnistettäessä</string>
     <string name="settings_row_agent_starters">Ehdotukset tyhjissä keskusteluissa</string>
     <string name="settings_row_agent_sticky_model">Uudet istunnot käyttävät viimeksi valittua mallia</string>
-    <string name="settings_row_companion_pick">Kumppani</string>
+    <string name="settings_row_companion_pick">Maskotti</string>
     <string name="settings_row_connection_gateway">Yhdyskäytävät</string>
     <string name="settings_row_connection_fleet_resume">Palaa käynnistettäessä viimeksi käytettyyn yhdyskäytävään</string>
     <string name="settings_row_connection_insecure">Salli itse allekirjoitetut varmenteet</string>
@@ -28,7 +28,7 @@
     <string name="settings_row_appearance_transition">Huonesiirtymä</string>
     <string name="settings_row_privacy_lock">Biometrinen sovelluslukko</string>
     <string name="settings_row_privacy_e2ee">Päästä päähän -salaus</string>
-    <string name="settings_row_privacy_senses">Aistit</string>
+    <string name="settings_row_privacy_senses">Puhelimen konteksti</string>
     <string name="settings_row_sessions_archived">Arkistoidut istunnot</string>
     <string name="settings_row_sessions_prune">Karsi istuntoja</string>
     <string name="settings_row_about_tour">Katso esittelykierros</string>
@@ -36,10 +36,10 @@
     <string name="settings_row_about_version">Versio</string>
     <string name="settings_section_account">Tili</string>
     <string name="settings_section_agent">Agentti</string>
-    <string name="settings_section_companion">Kumppani</string>
-    <string name="settings_section_gateway">Yhdyskäytävä</string>
+    <string name="settings_section_companion">Maskotti</string>
+    <string name="settings_section_gateway">Yhteys</string>
     <string name="settings_section_connection">Yhteys</string>
-    <string name="settings_section_hermes_link">Hermes Link</string>
+    <string name="settings_section_hermes_link">Yhteys</string>
     <string name="settings_section_voice">Ääni</string>
     <string name="settings_section_appearance">Ulkoasu</string>
     <string name="settings_section_privacy">Yksityisyys ja turvallisuus</string>
@@ -68,7 +68,7 @@
     <string name="settings_hub_connection_blank">Kotipalvelin ja agentti</string>
     <string name="settings_link_streaming">Tokenien suoratoisto</string>
     <string name="settings_hub_agent_blank">Aivot, telemetria ja hälytykset</string>
-    <string name="settings_hub_companion_blank">Sivuvalikon maskotti</string>
+    <string name="settings_hub_companion_blank">Kasvot sivuvalikossasi</string>
     <string name="settings_hub_voice_dictation">Sanelu</string>
     <string name="settings_hub_voice_autospeak">Automaattinen puhe</string>
     <string name="settings_hub_voice_default">Puhutut vastaukset napautuksella</string>
@@ -106,7 +106,7 @@
     <string name="settings_brain_reasoning">Päättely</string>
     <string name="settings_brain_state">Tila</string>
     <string name="settings_brain_probing">Tutkitaan yhdyskäytävää…</string>
-    <string name="settings_brain_console">Reaaliaikainen konsoli – ohjaimet, työt, istunnot, taidot ja työkalut löytyvät Yhdyskäytävästä.</string>
+    <string name="settings_brain_console">Reaaliaikainen konsoli – ohjaimet, aikataulu, istunnot, taidot ja työkalut löytyvät Yhteydestä.</string>
     <string name="settings_card_presence">Läsnäolo</string>
     <string name="settings_telemetry_sub">Automaattiset tilannekatsaukset ja ajonaikainen alatunniste hiljaisina lohkoina. Itsensä kehittämisen katsaus näkyy aina</string>
     <string name="settings_alerts_sub">Ilmoita, kun tehtävä millä tahansa yhdyskäytävälläsi valmistuu, jumittuu tai luovuttaa – tarkistetaan taustalla 15 minuutin välein</string>
@@ -119,9 +119,9 @@
     <string name="settings_sticky_sub">Pois: jokainen uusi istunto alkaa yhdyskäytävän oletusmallilla</string>
 
     <string name="settings_companion_lives">Asuu sivuvalikon ylätunnisteessa – juoksee, kun agentti työskentelee</string>
-    <string name="settings_companion_none">Kumppania ei ole vielä adoptoitu – valitse yksi yhdyskäytävän petdexistä.</string>
-    <string name="settings_companion_change">Valitse toinen kumppani</string>
-    <string name="settings_companion_choose">Valitse kumppani</string>
+    <string name="settings_companion_none">Maskottia ei ole vielä adoptoitu – valitse yksi yhdyskäytävän petdexistä.</string>
+    <string name="settings_companion_change">Valitse toinen maskotti</string>
+    <string name="settings_companion_choose">Valitse maskotti</string>
 
     <string name="settings_fleet_resume_on">Kylmäkäynnistys avautuu siihen, mihin jäit</string>
     <string name="settings_fleet_resume_off">Kylmäkäynnistys avautuu ensisijaiseen – työpöydän oletus</string>
@@ -143,7 +143,7 @@
     <string name="settings_login_ok">Onnistui!</string>
     <string name="settings_reauth_failed">Epäonnistui.</string>
     <string name="settings_login">Kirjaudu</string>
-    <string name="settings_link_direct_sub">API-palvelin Tehtävien, Ajojen, Telakan ja Yhdyskäytävä-näkymän takana – itse keskustelu virtaa suoran yhteyden kautta</string>
+    <string name="settings_link_direct_sub">API-palvelin Tehtävien, Aikataulun, Koodin ja Yhteys-näkymän takana – itse keskustelu virtaa suoran yhteyden kautta</string>
     <string name="settings_link_matrix_sub">Suoratoista vastaukset yhdyskäytävän sivukanavan (SSE) kautta; palaa Matrix-synkronointiin, jos se ei vastaa</string>
     <string name="settings_gateway_api_key">Yhdyskäytävän API-avain</string>
     <string name="settings_test_link">Testaa yhteys</string>
@@ -418,7 +418,7 @@
     <string name="settings_senses_send_next">Lähetä seuraavan viestini mukana</string>
     <string name="settings_senses_note">Kulkee omien viestiesi sisällä päästä päähän salattuna. Mikään ei lähde puhelimesta ennen kuin lähetät.</string>
 
-    <string name="settings_tapin_title">Tap-In</string>
+    <string name="settings_tapin_title">Katso työskentelyä</string>
     <string name="settings_tapin_just_started">juuri alkanut</string>
     <string name="settings_tapin_nothing_yet">ei vielä näytettävää</string>
     <string name="settings_tapin_rail">Kisko</string>

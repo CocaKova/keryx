@@ -10,13 +10,13 @@
     <string name="chat_lens_unread">अपठित</string>
     <string name="chat_lens_archived">आर्काइव</string>
     <string name="chat_drawer_invites">निमंत्रण</string>
-    <string name="chat_place_missions">मिशन</string>
-    <string name="chat_place_runs">रन</string>
+    <string name="chat_place_missions">टास्क</string>
+    <string name="chat_place_runs">शेड्यूल</string>
     <string name="chat_place_bots">बॉट</string>
     <string name="chat_place_projects">प्रोजेक्ट</string>
-    <string name="chat_place_shipyard">शिपयार्ड</string>
-    <string name="chat_place_archive">आर्काइव</string>
-    <string name="chat_place_gateway">गेटवे</string>
+    <string name="chat_place_shipyard">कोड</string>
+    <string name="chat_place_archive">खोज</string>
+    <string name="chat_place_gateway">कनेक्शन</string>
     <string name="chat_place_settings">सेटिंग्स</string>
     <string name="chat_return_to">%1$s पर वापस जाएँ</string>
     <string name="chat_bot_light_manage">%1$s प्रबंधित करें</string>
@@ -35,7 +35,7 @@
     <string name="chat_demo_gateway">डेमो गेटवे</string>
     <string name="chat_demo_gateway_page">गेटवे कनेक्ट करते ही उसका पेज यहाँ दिखेगा।</string>
     <string name="chat_connect">कनेक्ट करें</string>
-    <string name="chat_open_gateway">गेटवे खोलें</string>
+    <string name="chat_open_gateway">कनेक्शन खोलें</string>
     <string name="chat_settings">सेटिंग्स</string>
     <string name="chat_shelf_fold">%1$s समेटें</string>
     <string name="chat_shelf_open">%1$s खोलें</string>
@@ -169,7 +169,7 @@
     <string name="chat_action_saved">सेव है</string>
     <string name="chat_action_save">सेव करें</string>
     <string name="chat_action_unsave">सेव से हटाएँ</string>
-    <string name="chat_action_keep_archive">आर्काइव में रखें</string>
+    <string name="chat_action_keep_archive">सेव में रखें</string>
     <string name="chat_action_stop">रोकें</string>
     <string name="chat_action_read_aloud">पढ़कर सुनाएँ</string>
     <string name="chat_action_select">चुनें</string>
@@ -184,7 +184,7 @@
     <string name="chat_action_delete_desc">मैसेज हटाएँ</string>
     <string name="chat_reply_attachment">अटैचमेंट</string>
     <string name="chat_reply_message">मैसेज</string>
-    <string name="chat_archive_title">आर्काइव</string>
+    <string name="chat_archive_title">खोज</string>
     <string name="chat_archive_waking">इंडेक्स जगाया जा रहा है…</string>
     <plurals name="chat_archive_reaching">
         <item quantity="one">%1$s याद है · पुराने लाए जा रहे हैं…</item>
@@ -210,7 +210,7 @@
     <string name="chat_archive_empty_body">सेशन स्कैन होते ही इंडेक्स भरता है। फिर ऐप का देखा हर मैसेज बस एक खोज दूर होगा।</string>
     <string name="chat_archive_search_idle">ऐप का देखा हर मैसेज, बस एक खोज दूर।</string>
     <string name="chat_archive_no_hits">“%1$s” के लिए अभी कुछ नहीं</string>
-    <string name="chat_archive_opening">आर्काइव खुल रहा है…</string>
+    <string name="chat_archive_opening">खोज खुल रही है…</string>
     <string name="chat_archive_saved_empty_title">अभी कुछ सेव नहीं</string>
     <string name="chat_archive_saved_empty_body">किसी मैसेज को दबाकर रखें और उसे यहाँ रखने के लिए बुकमार्क पर टैप करें।</string>
     <string name="chat_archive_looking">इंडेक्स में देखा जा रहा है…</string>
@@ -293,7 +293,7 @@
     </plurals>
     <string name="chat_steps_fold">स्टेप समेटें</string>
     <string name="chat_steps_show">स्टेप दिखाएँ</string>
-    <string name="chat_tap_in_run">इस रन में Tap-In करें</string>
+    <string name="chat_tap_in_run">यह रन देखें</string>
     <string name="chat_state_open">खुला</string>
     <string name="chat_state_folded">समेटा हुआ</string>
     <string name="chat_approval_needed">मंज़ूरी चाहिए</string>
@@ -475,7 +475,7 @@
     <string name="chat_hand_opens">खोलता है</string>
     <string name="chat_skill_distilled">स्किल तैयार हुई</string>
     <string name="chat_open_skill_forge">Skill Forge में खोलें →</string>
-    <string name="chat_tap_in_turn">इस टर्न में Tap-In करें</string>
+    <string name="chat_tap_in_turn">टर्न देखें</string>
     <string name="chat_stream_dropped">स्ट्रीम टूट गई — Matrix सिंक से वापस लाया जा रहा है…</string>
     <string name="chat_context_direct_only">सिर्फ़ सीधा कनेक्शन ही विंडो का ब्योरा दे सकता है।</string>
     <string name="chat_context_read_failed">विंडो पढ़ी नहीं जा सकी</string>
@@ -506,7 +506,7 @@
     <string name="chat_show_drawing">चित्र दिखाएँ</string>
     <string name="chat_drawing">चित्र</string>
     <string name="chat_done">हो गया</string>
-    <string name="chat_art_mission_board">एक खाली मिशन बोर्ड, जिस पर दूत की छड़ी टिकी है</string>
+    <string name="chat_art_mission_board">एक खाली टास्क बोर्ड, जिस पर दूत की छड़ी टिकी है</string>
     <string name="chat_art_winged_clock">पंखों वाली घड़ी, जिसके चारों ओर एक तीर घूमता है</string>
     <string name="chat_art_robot">एक रोबोट का सिर, ऊपर दूत का पंखों वाला गोला, दोनों तरफ़ खाली जगह</string>
     <string name="chat_art_folder">एक फ़ोल्डर जिसमें एक पन्ना है, उस पर एक ब्रांच बनी है</string>

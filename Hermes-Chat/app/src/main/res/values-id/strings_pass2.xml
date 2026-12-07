@@ -21,7 +21,7 @@
     <string name="p2_story_stopped">%1$s mengalami masalah dan berhenti</string>
     <string name="p2_story_working">%1$s sedang mengerjakan ini</string>
     <string name="p2_story_last_sign">tanda aktivitas terakhir %1$s</string>
-    <string name="p2_story_waiting_dependency">Menunggu misi lain selesai dulu</string>
+    <string name="p2_story_waiting_dependency">Menunggu tugas lain selesai dulu</string>
     <string name="p2_story_paused_moment">Dijeda sebentar. Akan lanjut sendiri</string>
     <string name="p2_story_paused">Dijeda</string>
     <string name="p2_story_ready">Siap. %1$s mengambilnya berikutnya</string>
@@ -49,7 +49,7 @@
     <string name="p2_story_ev_timed_out">Kehabisan waktu</string>
     <string name="p2_story_ev_gave_up">Menyerah setelah beberapa percobaan</string>
     <string name="p2_story_ev_reclaimed">Dihentikan dan dikembalikan ke antrean</string>
-    <string name="p2_story_ev_dependency">Menunggu misi lain</string>
+    <string name="p2_story_ev_dependency">Menunggu tugas lain</string>
     <string name="p2_story_ev_assigned">Diserahkan</string>
     <string name="p2_story_ev_commented">Catatan ditambahkan</string>
     <string name="p2_story_ev_edited">Diedit</string>

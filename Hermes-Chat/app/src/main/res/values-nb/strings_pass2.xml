@@ -23,7 +23,7 @@
     <string name="p2_story_stopped">%1$s støtte på et problem og stoppet</string>
     <string name="p2_story_working">%1$s jobber med dette</string>
     <string name="p2_story_last_sign">siste livstegn %1$s</string>
-    <string name="p2_story_waiting_dependency">Venter på at et annet oppdrag blir ferdig først</string>
+    <string name="p2_story_waiting_dependency">Venter på at en annen oppgave blir ferdig først</string>
     <string name="p2_story_paused_moment">Satt på pause en liten stund. Det fortsetter av seg selv</string>
     <string name="p2_story_paused">Satt på pause</string>
     <string name="p2_story_ready">Klar. %1$s plukker det opp som neste</string>
@@ -51,7 +51,7 @@
     <string name="p2_story_ev_timed_out">Gikk tom for tid</string>
     <string name="p2_story_ev_gave_up">Ga opp etter flere forsøk</string>
     <string name="p2_story_ev_reclaimed">Stoppet og satt tilbake i køen</string>
-    <string name="p2_story_ev_dependency">Venter på et annet oppdrag</string>
+    <string name="p2_story_ev_dependency">Venter på en annen oppgave</string>
     <string name="p2_story_ev_assigned">Overlevert</string>
     <string name="p2_story_ev_commented">Notat lagt til</string>
     <string name="p2_story_ev_edited">Redigert</string>

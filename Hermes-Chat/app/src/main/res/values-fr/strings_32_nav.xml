@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav32_chats">Discussions</string>
+    <string name="nav32_open_agent">Ouvrir la page de l\'agent</string>
+    <string name="nav32_new_chat">Nouvelle discussion</string>
+    <string name="nav32_search_hint">Rechercher dans les discussions et les messages</string>
+    <string name="nav32_filter_everything">Tout</string>
+    <string name="nav32_filter_saved">Enregistrés</string>
+    <string name="nav32_filter_media">Médias</string>
+    <string name="nav32_this_chat">Cette discussion</string>
+    <string name="nav32_section_messages">Messages</string>
+    <string name="nav32_section_files">Fichiers</string>
+    <string name="nav32_projects_all">Tous</string>
+    <string name="nav32_code">Code</string>
+    <string name="nav32_code_sub">Relire et livrer les changements de %1$s</string>
+    <string name="nav32_door_bots">Bots</string>
+    <string name="nav32_door_tasks">Tâches</string>
+    <string name="nav32_door_schedule">Planning</string>
+    <string name="nav32_door_settings">Paramètres</string>
+    <string name="nav32_watch_it_work">Le regarder travailler</string>
+    <string name="nav32_files_in_chat">Fichiers de cette discussion</string>
+    <string name="nav32_delete_chat">Supprimer la discussion</string>
+    <string name="nav32_archive_row">Grille des médias et calendrier</string>
+    <string name="nav32_archive_row_sub">Chaque photo et fichier, ou n\'importe quel jour</string>
+</resources>

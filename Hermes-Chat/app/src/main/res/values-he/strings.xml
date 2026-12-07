@@ -5,7 +5,7 @@
     <string name="shortcut_new_chat_long">התחלת שיחה חדשה</string>
     <string name="shortcut_missions">משימות</string>
     <string name="shortcut_missions_long">פתיחת לוח המשימות</string>
-    <string name="shortcut_runs">הרצות</string>
+    <string name="shortcut_runs">תזמון</string>
     <string name="shortcut_runs_long">הרצות מתוזמנות והדוחות שלהן</string>
 
     <string name="widget_description">הסוכן במבט אחד: החיבור, הסשן האחרון, מה שאמר לאחרונה והתור שבעבודה.</string>

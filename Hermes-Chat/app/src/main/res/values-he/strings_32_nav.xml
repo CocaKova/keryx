@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav32_chats">צ׳אטים</string>
+    <string name="nav32_open_agent">פתיחת דף הסוכן</string>
+    <string name="nav32_new_chat">צ׳אט חדש</string>
+    <string name="nav32_search_hint">חיפוש בצ׳אטים ובהודעות</string>
+    <string name="nav32_filter_everything">הכול</string>
+    <string name="nav32_filter_saved">שמורים</string>
+    <string name="nav32_filter_media">מדיה</string>
+    <string name="nav32_this_chat">הצ׳אט הזה</string>
+    <string name="nav32_section_messages">הודעות</string>
+    <string name="nav32_section_files">קבצים</string>
+    <string name="nav32_projects_all">הכול</string>
+    <string name="nav32_code">קוד</string>
+    <string name="nav32_code_sub">סקירה ושילוח של השינויים ב־%1$s</string>
+    <string name="nav32_door_bots">בוטים</string>
+    <string name="nav32_door_tasks">משימות</string>
+    <string name="nav32_door_schedule">תזמון</string>
+    <string name="nav32_door_settings">הגדרות</string>
+    <string name="nav32_watch_it_work">לצפות בו עובד</string>
+    <string name="nav32_files_in_chat">קבצים בצ׳אט הזה</string>
+    <string name="nav32_delete_chat">מחיקת הצ׳אט</string>
+    <string name="nav32_archive_row">רשת מדיה ולוח שנה</string>
+    <string name="nav32_archive_row_sub">כל תמונה וקובץ, או כל יום</string>
+</resources>

@@ -7,7 +7,7 @@
     <string name="settings_row_agent_resume">פתיחה מחדש של השיחה האחרונה בהפעלה</string>
     <string name="settings_row_agent_starters">הצעות בשיחות ריקות</string>
     <string name="settings_row_agent_sticky_model">סשנים חדשים משתמשים במודל האחרון שנבחר</string>
-    <string name="settings_row_companion_pick">בן לוויה</string>
+    <string name="settings_row_companion_pick">קמע</string>
     <string name="settings_row_connection_gateway">שערים</string>
     <string name="settings_row_connection_fleet_resume">בהפעלה, חזרה לשער האחרון שהיה בשימוש</string>
     <string name="settings_row_connection_insecure">אישור תעודות בחתימה עצמית</string>
@@ -28,7 +28,7 @@
     <string name="settings_row_appearance_transition">מעבר בין חדרים</string>
     <string name="settings_row_privacy_lock">נעילה ביומטרית של האפליקציה</string>
     <string name="settings_row_privacy_e2ee">הצפנה מקצה לקצה</string>
-    <string name="settings_row_privacy_senses">חושים</string>
+    <string name="settings_row_privacy_senses">הקשר הטלפון</string>
     <string name="settings_row_sessions_archived">סשנים בארכיון</string>
     <string name="settings_row_sessions_prune">ניקוי סשנים</string>
     <string name="settings_row_about_tour">יציאה לסיור</string>
@@ -36,10 +36,10 @@
     <string name="settings_row_about_version">גרסה</string>
     <string name="settings_section_account">חשבון</string>
     <string name="settings_section_agent">סוכן</string>
-    <string name="settings_section_companion">בן לוויה</string>
-    <string name="settings_section_gateway">שער</string>
+    <string name="settings_section_companion">קמע</string>
+    <string name="settings_section_gateway">חיבור</string>
     <string name="settings_section_connection">חיבור</string>
-    <string name="settings_section_hermes_link">Hermes Link</string>
+    <string name="settings_section_hermes_link">חיבור</string>
     <string name="settings_section_voice">קול</string>
     <string name="settings_section_appearance">מראה</string>
     <string name="settings_section_privacy">פרטיות ואבטחה</string>
@@ -68,7 +68,7 @@
     <string name="settings_hub_connection_blank">שרת בית וסוכן</string>
     <string name="settings_link_streaming">הזרמת טוקנים חיה</string>
     <string name="settings_hub_agent_blank">מוח, טלמטריה והתראות</string>
-    <string name="settings_hub_companion_blank">הקמע של המגירה</string>
+    <string name="settings_hub_companion_blank">הפנים במגירה שלך</string>
     <string name="settings_hub_voice_dictation">הכתבה</string>
     <string name="settings_hub_voice_autospeak">הקראה אוטומטית</string>
     <string name="settings_hub_voice_default">תשובות מוקראות בהקשה</string>
@@ -107,7 +107,7 @@
     <string name="settings_brain_reasoning">חשיבה</string>
     <string name="settings_brain_state">מצב</string>
     <string name="settings_brain_probing">בודק את השער…</string>
-    <string name="settings_brain_console">קונסולה חיה — בקרות, עבודות, סשנים, מיומנויות וכלים נמצאים בשער.</string>
+    <string name="settings_brain_console">קונסולה חיה — בקרות, תזמון, סשנים, מיומנויות וכלים נמצאים בחיבור.</string>
     <string name="settings_card_presence">נוכחות</string>
     <string name="settings_telemetry_sub">בדיקות אוטומטיות וכותרת התחתונה של זמן הריצה כבלוקים שקטים. סקירת השיפור העצמי מוצגת תמיד</string>
     <string name="settings_alerts_sub">התראה כשמשימה באחד השערים שלך מסתיימת, נחסמת או ננטשת — נבדק ברקע כל 15 דקות</string>
@@ -120,9 +120,9 @@
     <string name="settings_sticky_sub">כבוי: כל סשן חדש מתחיל במודל ברירת המחדל של השער</string>
 
     <string name="settings_companion_lives">גר בראש המגירה — רץ בזמן שהסוכן עובד</string>
-    <string name="settings_companion_none">עדיין לא אומץ בן לוויה — אפשר לבחור אחד מה־petdex של השער.</string>
-    <string name="settings_companion_change">בחירת בן לוויה אחר</string>
-    <string name="settings_companion_choose">בחירת בן לוויה</string>
+    <string name="settings_companion_none">עדיין לא אומץ קמע — אפשר לבחור אחד מה־petdex של השער.</string>
+    <string name="settings_companion_change">בחירת קמע אחר</string>
+    <string name="settings_companion_choose">בחירת קמע</string>
 
     <string name="settings_fleet_resume_on">הפעלה קרה נפתחת במקום שבו הפסקת</string>
     <string name="settings_fleet_resume_off">הפעלה קרה נפתחת בשער הראשי — ברירת המחדל של שולחן העבודה</string>
@@ -144,7 +144,7 @@
     <string name="settings_login_ok">הצליח!</string>
     <string name="settings_reauth_failed">נכשל.</string>
     <string name="settings_login">התחברות</string>
-    <string name="settings_link_direct_sub">שרת ה־API שמאחורי משימות, הרצות, המספנה ואזור השער — השיחה עצמה מוזרמת בחיבור הישיר</string>
+    <string name="settings_link_direct_sub">שרת ה־API שמאחורי משימות, תזמון, קוד וחיבור — השיחה עצמה מוזרמת בחיבור הישיר</string>
     <string name="settings_link_matrix_sub">הזרמת תשובות בערוץ הצדדי של השער (SSE); חזרה לסנכרון Matrix כשאין גישה</string>
     <string name="settings_gateway_api_key">מפתח API של השער</string>
     <string name="settings_test_link">בדיקת הקישור</string>
@@ -424,7 +424,7 @@
     <string name="settings_senses_send_next">שליחה עם ההודעה הבאה שלי</string>
     <string name="settings_senses_note">נשלח בתוך ההודעות שלך, מוצפן מקצה לקצה. שום דבר לא יוצא מהטלפון עד ששולחים.</string>
 
-    <string name="settings_tapin_title">Tap-In</string>
+    <string name="settings_tapin_title">לצפות בעבודה</string>
     <string name="settings_tapin_just_started">רק התחיל</string>
     <string name="settings_tapin_nothing_yet">עדיין אין מה להציג</string>
     <string name="settings_tapin_rail">מסלול</string>

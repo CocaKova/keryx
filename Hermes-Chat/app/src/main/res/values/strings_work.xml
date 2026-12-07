@@ -60,7 +60,7 @@
     <string name="work_artifact_err_download">The download failed.</string>
 
     <!-- The Shipyard: reviewing and committing git changes on the gateway. "Shipyard" is a feature name. -->
-    <string name="work_shipyard">Shipyard</string>
+    <string name="work_shipyard">Code</string>
     <string name="work_dismiss_error">Dismiss this error</string>
     <!-- git: add the file to / remove it from the next commit. -->
     <string name="work_ship_stage">Stage</string>
@@ -257,7 +257,7 @@
     <string name="work_runs_since_last">since last run · %1$s</string>
     <!-- %1$s = a + or − sign, %2$d = how many more lines. -->
     <string name="work_runs_delta_more">%1$s %2$d more</string>
-    <string name="work_runs_older">%1$d older runs in Gateway ▸ Sessions</string>
+    <string name="work_runs_older">%1$d older runs in Connection ▸ Sessions</string>
     <string name="work_runs_failed_streak">FAILED %1$d RUNS IN A ROW</string>
     <string name="work_runs_last_failed">LAST RUN FAILED</string>
     <string name="work_runs_copy_error">Copy error</string>
@@ -312,8 +312,8 @@
     <string name="work_turn_on">Turn on</string>
 
     <!-- Missions: the agent's kanban board. A "mission" is one task card an agent works on. -->
-    <string name="work_missions">Missions</string>
-    <string name="work_mission_new">New mission</string>
+    <string name="work_missions">Tasks</string>
+    <string name="work_mission_new">New task</string>
     <!-- Board lanes (card statuses). -->
     <string name="work_lane_needs_you">Needs you</string>
     <string name="work_lane_running">Running</string>
@@ -353,25 +353,25 @@
     <!-- %1$s = the kanban board\'s name. -->
     <string name="work_missions_board_named">board: %1$s</string>
     <string name="work_missions_board_default">the agent\'s board</string>
-    <string name="work_missions_search">Find a mission</string>
+    <string name="work_missions_search">Find a task</string>
     <!-- Owner filter chip for cards nobody is assigned to. -->
     <string name="work_missions_nobody">Nobody</string>
     <string name="work_missions_unreachable">Board unreachable</string>
     <string name="work_missions_no_match">Nothing matches</string>
     <string name="work_missions_no_match_body">No card says that. Clear the search to see the whole board.</string>
     <string name="work_missions_no_match_owner_body">No card says that for this owner. Clear the search to see the whole board.</string>
-    <string name="work_missions_empty">No missions on the board</string>
-    <string name="work_missions_empty_body">Give your agent a mission. Triage parks it for a spec first; otherwise the dispatcher picks it up.</string>
+    <string name="work_missions_empty">No tasks on the board</string>
+    <string name="work_missions_empty_body">Give your agent a task. Triage parks it for a spec first; otherwise the dispatcher picks it up.</string>
     <string name="work_missions_unselect_lane">Unselect lane</string>
     <string name="work_missions_select_all">Select all</string>
     <string name="work_missions_clear_done">Clear done</string>
     <plurals name="work_missions_clear_title">
-        <item quantity="one">Clear %d done mission?</item>
-        <item quantity="other">Clear %d done missions?</item>
+        <item quantity="one">Clear %d done task?</item>
+        <item quantity="other">Clear %d done tasks?</item>
     </plurals>
     <plurals name="work_missions_archive_title">
-        <item quantity="one">Archive %d mission?</item>
-        <item quantity="other">Archive %d missions?</item>
+        <item quantity="one">Archive %d task?</item>
+        <item quantity="other">Archive %d tasks?</item>
     </plurals>
     <string name="work_missions_clear_body">Every card in Done comes off the board.</string>
     <string name="work_missions_archive_body">They come off the board.</string>
@@ -384,9 +384,9 @@
     <string name="work_missions_archiving">Archiving %1$d of %2$d…</string>
     <string name="work_missions_archiving_failed">Archiving %1$d of %2$d… · %3$d failed</string>
     <string name="work_missions_selected">%1$d selected</string>
-    <string name="work_alerts_hint">Ring me when missions finish</string>
-    <string name="work_alerts_hint_body">A notification when a mission completes, blocks, or gives up</string>
-    <string name="work_missions_give_mission">Give it a mission</string>
+    <string name="work_alerts_hint">Ring me when tasks finish</string>
+    <string name="work_alerts_hint_body">A notification when a task completes, blocks, or gives up</string>
+    <string name="work_missions_give_mission">Give it a task</string>
 
     <string name="work_edit">Edit</string>
     <string name="work_less">Less</string>
@@ -406,7 +406,7 @@
         <item quantity="other">%d fails</item>
     </plurals>
     <string name="work_mission_selected">Selected</string>
-    <string name="work_mission_load_failed">Couldn\'t load this mission: %1$s</string>
+    <string name="work_mission_load_failed">Couldn\'t load this task: %1$s</string>
     <!-- Title of a worker session: %1$s = mission title, %2$d = run number. -->
     <string name="work_mission_run_title">%1$s · run #%2$d</string>
     <!-- %1$s = the agent\'s name, or "your agent". -->
@@ -486,18 +486,18 @@
     <string name="work_mission_priority">Priority — higher runs first</string>
     <!-- Priority 0; higher ones show as P1, P2… -->
     <string name="work_mission_priority_normal">Normal</string>
-    <string name="work_mission_edit">Edit mission</string>
+    <string name="work_mission_edit">Edit task</string>
     <string name="work_mission_owner">Owner</string>
 
     <!-- Toasts and errors from the work screens. %1$s after a colon = the gateway\'s own error text. -->
     <string name="work_link_off">Hermes Link is off — enable it in Settings</string>
     <string name="work_board_unavailable">board unavailable</string>
     <string name="work_gateway_no_answer">The gateway did not answer.</string>
-    <string name="work_alerts_armed">Mission alerts on — the phone rings when a mission ends (Settings ▸ Mission alerts)</string>
+    <string name="work_alerts_armed">Task alerts on — the phone rings when a task ends (Settings ▸ Task alerts)</string>
     <string name="work_alert_need_session">Open a session first — alerts land in the chat you last had open</string>
     <string name="work_alert_failed">Alert failed: %1$s</string>
-    <string name="work_mission_created">Mission created</string>
-    <string name="work_mission_created_triage">Mission created (triage)</string>
+    <string name="work_mission_created">Task created</string>
+    <string name="work_mission_created_triage">Task created (triage)</string>
     <string name="work_create_failed">Create failed: %1$s</string>
     <string name="work_comment_failed">Comment failed: %1$s</string>
     <!-- %1$s = the card\'s new status from the gateway (e.g. ready). -->
@@ -506,7 +506,7 @@
     <string name="work_answered_stays">Answered — the card stays put (gateway can\'t unblock yet)</string>
     <string name="work_answered">Answered</string>
     <string name="work_reply_failed">Reply failed: %1$s</string>
-    <string name="work_approved">Approved — mission done</string>
+    <string name="work_approved">Approved — task done</string>
     <string name="work_changes_requested_status">Changes requested — back to %1$s</string>
     <string name="work_changes_requested">Changes requested — back to the implementer</string>
     <!-- %1$s = an action name such as Approve. -->
@@ -515,14 +515,14 @@
     <string name="work_model_pin_failed">Model pin failed: %1$s</string>
     <string name="work_depth_pin_failed">Depth pin failed: %1$s</string>
     <string name="work_mission_edit_refused">Edit refused: %1$s</string>
-    <string name="work_mission_updated">Mission updated</string>
+    <string name="work_mission_updated">Task updated</string>
     <!-- %1$s = a short git commit id. -->
     <string name="work_ship_committed">Committed %1$s</string>
     <string name="work_ship_committed_pushed">Committed %1$s and pushed</string>
     <!-- %1$s = git branch name. -->
     <string name="work_ship_pushed">Pushed %1$s</string>
     <!-- Keep keryx.git.enabled as is: it is a config key. -->
-    <string name="work_ship_off">The Shipyard is switched off on the gateway (keryx.git.enabled).</string>
+    <string name="work_ship_off">Code is switched off on the gateway (keryx.git.enabled).</string>
     <string name="work_job_scheduled">Job scheduled</string>
     <string name="work_job_updated">Job updated</string>
     <string name="work_job_save_failed">Couldn\'t save: %1$s</string>

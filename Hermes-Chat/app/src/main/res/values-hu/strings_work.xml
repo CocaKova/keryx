@@ -49,7 +49,7 @@
     <string name="work_artifact_err_no_answer">Az átjáró nem válaszolt.</string>
     <string name="work_artifact_err_download">A letöltés nem sikerült.</string>
 
-    <string name="work_shipyard">Hajógyár</string>
+    <string name="work_shipyard">Kód</string>
     <string name="work_dismiss_error">Hiba elvetése</string>
     <string name="work_ship_stage">Előkészítés</string>
     <string name="work_ship_unstage">Előkészítés visszavonása</string>
@@ -216,7 +216,7 @@
     <string name="work_runs_script_no_transcript">szkript, nincs átirat</string>
     <string name="work_runs_since_last">az előző futás óta · %1$s</string>
     <string name="work_runs_delta_more">%1$s még %2$d</string>
-    <string name="work_runs_older">%1$d régebbi futás itt: Átjáró ▸ Munkamenetek</string>
+    <string name="work_runs_older">%1$d régebbi futás itt: Kapcsolat ▸ Munkamenetek</string>
     <string name="work_runs_failed_streak">%1$d FUTÁS SIKERTELEN EGYMÁS UTÁN</string>
     <string name="work_runs_last_failed">AZ UTOLSÓ FUTÁS SIKERTELEN</string>
     <string name="work_runs_copy_error">Hiba másolása</string>
@@ -265,8 +265,8 @@
     <string name="work_dismiss">Elvetés</string>
     <string name="work_turn_on">Bekapcsolás</string>
 
-    <string name="work_missions">Küldetések</string>
-    <string name="work_mission_new">Új küldetés</string>
+    <string name="work_missions">Feladatok</string>
+    <string name="work_mission_new">Új feladat</string>
     <string name="work_lane_needs_you">Rád vár</string>
     <string name="work_lane_running">Fut</string>
     <string name="work_lane_ready">Indításra kész</string>
@@ -301,24 +301,24 @@
     <string name="work_missions_n_running">%1$d fut</string>
     <string name="work_missions_board_named">tábla: %1$s</string>
     <string name="work_missions_board_default">az ügynök táblája</string>
-    <string name="work_missions_search">Küldetés keresése</string>
+    <string name="work_missions_search">Feladat keresése</string>
     <string name="work_missions_nobody">Senki</string>
     <string name="work_missions_unreachable">A tábla nem érhető el</string>
     <string name="work_missions_no_match">Nincs találat</string>
     <string name="work_missions_no_match_body">Egy kártyán sem szerepel ez. Töröld a keresést, hogy lásd a teljes táblát.</string>
     <string name="work_missions_no_match_owner_body">Ennek a tulajdonosnak egyik kártyáján sem szerepel ez. Töröld a keresést, hogy lásd a teljes táblát.</string>
-    <string name="work_missions_empty">Nincs küldetés a táblán</string>
-    <string name="work_missions_empty_body">Adj az ügynöködnek egy küldetést. Az előszűrés előbb félreteszi egy specifikációhoz; különben az ütemező felveszi.</string>
+    <string name="work_missions_empty">Nincs feladat a táblán</string>
+    <string name="work_missions_empty_body">Adj az ügynöködnek egy feladatot. Az előszűrés előbb félreteszi egy specifikációhoz; különben az ütemező felveszi.</string>
     <string name="work_missions_unselect_lane">Sáv kijelölésének törlése</string>
     <string name="work_missions_select_all">Összes kijelölése</string>
     <string name="work_missions_clear_done">Készek törlése</string>
     <plurals name="work_missions_clear_title">
-        <item quantity="one">Törölsz %d kész küldetést?</item>
-        <item quantity="other">Törölsz %d kész küldetést?</item>
+        <item quantity="one">Törölsz %d kész feladatot?</item>
+        <item quantity="other">Törölsz %d kész feladatot?</item>
     </plurals>
     <plurals name="work_missions_archive_title">
-        <item quantity="one">Archiválsz %d küldetést?</item>
-        <item quantity="other">Archiválsz %d küldetést?</item>
+        <item quantity="one">Archiválsz %d feladatot?</item>
+        <item quantity="other">Archiválsz %d feladatot?</item>
     </plurals>
     <string name="work_missions_clear_body">A Kész sáv minden kártyája lekerül a tábláról.</string>
     <string name="work_missions_archive_body">Lekerülnek a tábláról.</string>
@@ -331,9 +331,9 @@
     <string name="work_missions_archiving">Archiválás: %1$d / %2$d…</string>
     <string name="work_missions_archiving_failed">Archiválás: %1$d / %2$d… · %3$d sikertelen</string>
     <string name="work_missions_selected">%1$d kijelölve</string>
-    <string name="work_alerts_hint">Szólj, ha a küldetések befejeződnek</string>
-    <string name="work_alerts_hint_body">Értesítés, ha egy küldetés elkészül, elakad vagy feladja</string>
-    <string name="work_missions_give_mission">Adj neki küldetést</string>
+    <string name="work_alerts_hint">Szólj, ha a feladatok befejeződnek</string>
+    <string name="work_alerts_hint_body">Értesítés, ha egy feladat elkészül, elakad vagy feladja</string>
+    <string name="work_missions_give_mission">Adj neki feladatot</string>
 
     <string name="work_edit">Szerkesztés</string>
     <string name="work_less">Kevesebb</string>
@@ -350,7 +350,7 @@
         <item quantity="other">%d hiba</item>
     </plurals>
     <string name="work_mission_selected">Kijelölve</string>
-    <string name="work_mission_load_failed">Nem sikerült betölteni a küldetést: %1$s</string>
+    <string name="work_mission_load_failed">Nem sikerült betölteni a feladatot: %1$s</string>
     <string name="work_mission_run_title">%1$s · futás #%2$d</string>
     <string name="work_mission_note_approve">Megjegyzés neki: %1$s (jóváhagyáshoz nem kötelező, módosítás kéréséhez kell)</string>
     <string name="work_mission_note_answer">A válaszod. Következőként olvassa: %1$s</string>
@@ -418,17 +418,17 @@
     <string name="work_mission_notify_on">Befejezéskor valódi üzenet érkezik a szobádba</string>
     <string name="work_mission_priority">Prioritás – a magasabb fut előbb</string>
     <string name="work_mission_priority_normal">Normál</string>
-    <string name="work_mission_edit">Küldetés szerkesztése</string>
+    <string name="work_mission_edit">Feladat szerkesztése</string>
     <string name="work_mission_owner">Tulajdonos</string>
 
     <string name="work_link_off">A Hermes Link ki van kapcsolva – kapcsold be a Beállításokban</string>
     <string name="work_board_unavailable">a tábla nem érhető el</string>
     <string name="work_gateway_no_answer">Az átjáró nem válaszolt.</string>
-    <string name="work_alerts_armed">Küldetésriasztások bekapcsolva – a telefon jelez, ha egy küldetés véget ér (Beállítások ▸ Küldetésriasztások)</string>
+    <string name="work_alerts_armed">Feladatriasztások bekapcsolva – a telefon jelez, ha egy feladat véget ér (Beállítások ▸ Feladatriasztások)</string>
     <string name="work_alert_need_session">Előbb nyiss meg egy munkamenetet – a riasztások a legutóbb megnyitott csevegésbe érkeznek</string>
     <string name="work_alert_failed">A riasztás nem sikerült: %1$s</string>
-    <string name="work_mission_created">Küldetés létrehozva</string>
-    <string name="work_mission_created_triage">Küldetés létrehozva (előszűrés)</string>
+    <string name="work_mission_created">Feladat létrehozva</string>
+    <string name="work_mission_created_triage">Feladat létrehozva (előszűrés)</string>
     <string name="work_create_failed">A létrehozás nem sikerült: %1$s</string>
     <string name="work_comment_failed">A megjegyzés nem sikerült: %1$s</string>
     <string name="work_answered_status">Megválaszolva – vissza ide: %1$s</string>
@@ -436,7 +436,7 @@
     <string name="work_answered_stays">Megválaszolva – a kártya a helyén marad (az átjáró még nem tudja feloldani)</string>
     <string name="work_answered">Megválaszolva</string>
     <string name="work_reply_failed">A válasz nem sikerült: %1$s</string>
-    <string name="work_approved">Jóváhagyva – a küldetés kész</string>
+    <string name="work_approved">Jóváhagyva – a feladat kész</string>
     <string name="work_changes_requested_status">Módosítás kérve – vissza ide: %1$s</string>
     <string name="work_changes_requested">Módosítás kérve – vissza a megvalósítóhoz</string>
     <string name="work_verdict_needs_plugin">%1$s: a 2.14-es átjáróbővítmény kell hozzá</string>
@@ -444,11 +444,11 @@
     <string name="work_model_pin_failed">A modell rögzítése nem sikerült: %1$s</string>
     <string name="work_depth_pin_failed">A mélység rögzítése nem sikerült: %1$s</string>
     <string name="work_mission_edit_refused">Szerkesztés elutasítva: %1$s</string>
-    <string name="work_mission_updated">Küldetés frissítve</string>
+    <string name="work_mission_updated">Feladat frissítve</string>
     <string name="work_ship_committed">Commit kész: %1$s</string>
     <string name="work_ship_committed_pushed">Commit és push kész: %1$s</string>
     <string name="work_ship_pushed">Push kész: %1$s</string>
-    <string name="work_ship_off">A Hajógyár ki van kapcsolva az átjárón (keryx.git.enabled).</string>
+    <string name="work_ship_off">A Kód ki van kapcsolva az átjárón (keryx.git.enabled).</string>
     <string name="work_job_scheduled">Feladat ütemezve</string>
     <string name="work_job_updated">Feladat frissítve</string>
     <string name="work_job_save_failed">Nem sikerült menteni: %1$s</string>

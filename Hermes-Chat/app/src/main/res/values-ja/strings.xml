@@ -2,9 +2,9 @@
     <string name="app_name">Keryx</string>
     <string name="shortcut_new_chat">新しいチャット</string>
     <string name="shortcut_new_chat_long">新しいチャットを始める</string>
-    <string name="shortcut_missions">ミッション</string>
-    <string name="shortcut_missions_long">ミッションボードを開く</string>
-    <string name="shortcut_runs">実行</string>
+    <string name="shortcut_missions">タスク</string>
+    <string name="shortcut_missions_long">タスクボードを開く</string>
+    <string name="shortcut_runs">スケジュール</string>
     <string name="shortcut_runs_long">スケジュール実行とそのレポート</string>
 
     <string name="widget_description">エージェントの様子をひと目で：接続、最新のセッション、最後の発言、進行中のターン。</string>

@@ -49,7 +49,7 @@
     <string name="work_artifact_err_no_answer">Das Gateway hat nicht geantwortet.</string>
     <string name="work_artifact_err_download">Der Download ist fehlgeschlagen.</string>
 
-    <string name="work_shipyard">Werft</string>
+    <string name="work_shipyard">Code</string>
     <string name="work_dismiss_error">Diesen Fehler schließen</string>
     <string name="work_ship_stage">Stagen</string>
     <string name="work_ship_unstage">Unstagen</string>
@@ -216,7 +216,7 @@
     <string name="work_runs_script_no_transcript">Skript, kein Verlauf</string>
     <string name="work_runs_since_last">seit dem letzten Lauf · %1$s</string>
     <string name="work_runs_delta_more">%1$s %2$d weitere</string>
-    <string name="work_runs_older">%1$d ältere Läufe unter Gateway ▸ Sitzungen</string>
+    <string name="work_runs_older">%1$d ältere Läufe unter Verbindung ▸ Sitzungen</string>
     <string name="work_runs_failed_streak">%1$d LÄUFE IN FOLGE FEHLGESCHLAGEN</string>
     <string name="work_runs_last_failed">LETZTER LAUF FEHLGESCHLAGEN</string>
     <string name="work_runs_copy_error">Fehler kopieren</string>
@@ -265,8 +265,8 @@
     <string name="work_dismiss">Schließen</string>
     <string name="work_turn_on">Einschalten</string>
 
-    <string name="work_missions">Missionen</string>
-    <string name="work_mission_new">Neue Mission</string>
+    <string name="work_missions">Aufgaben</string>
+    <string name="work_mission_new">Neue Aufgabe</string>
     <string name="work_lane_needs_you">Braucht dich</string>
     <string name="work_lane_running">Läuft</string>
     <string name="work_lane_ready">Bereit</string>
@@ -301,24 +301,24 @@
     <string name="work_missions_n_running">%1$d laufen</string>
     <string name="work_missions_board_named">Board: %1$s</string>
     <string name="work_missions_board_default">das Board des Agenten</string>
-    <string name="work_missions_search">Mission suchen</string>
+    <string name="work_missions_search">Aufgabe suchen</string>
     <string name="work_missions_nobody">Niemand</string>
     <string name="work_missions_unreachable">Board nicht erreichbar</string>
     <string name="work_missions_no_match">Keine Treffer</string>
     <string name="work_missions_no_match_body">Keine Karte enthält das. Leere die Suche, um das ganze Board zu sehen.</string>
     <string name="work_missions_no_match_owner_body">Keine Karte dieses Besitzers enthält das. Leere die Suche, um das ganze Board zu sehen.</string>
-    <string name="work_missions_empty">Keine Missionen auf dem Board</string>
-    <string name="work_missions_empty_body">Gib deinem Agenten eine Mission. Triage parkt sie zuerst für eine Spezifikation; sonst nimmt der Dispatcher sie auf.</string>
+    <string name="work_missions_empty">Keine Aufgaben auf dem Board</string>
+    <string name="work_missions_empty_body">Gib deinem Agenten eine Aufgabe. Triage parkt sie zuerst für eine Spezifikation; sonst nimmt der Dispatcher sie auf.</string>
     <string name="work_missions_unselect_lane">Spalte abwählen</string>
     <string name="work_missions_select_all">Alle auswählen</string>
     <string name="work_missions_clear_done">Erledigte leeren</string>
     <plurals name="work_missions_clear_title">
-        <item quantity="one">%d erledigte Mission entfernen?</item>
-        <item quantity="other">%d erledigte Missionen entfernen?</item>
+        <item quantity="one">%d erledigte Aufgabe entfernen?</item>
+        <item quantity="other">%d erledigte Aufgaben entfernen?</item>
     </plurals>
     <plurals name="work_missions_archive_title">
-        <item quantity="one">%d Mission archivieren?</item>
-        <item quantity="other">%d Missionen archivieren?</item>
+        <item quantity="one">%d Aufgabe archivieren?</item>
+        <item quantity="other">%d Aufgaben archivieren?</item>
     </plurals>
     <string name="work_missions_clear_body">Jede Karte in Erledigt verschwindet vom Board.</string>
     <string name="work_missions_archive_body">Sie verschwinden vom Board.</string>
@@ -331,9 +331,9 @@
     <string name="work_missions_archiving">Archiviere %1$d von %2$d…</string>
     <string name="work_missions_archiving_failed">Archiviere %1$d von %2$d… · %3$d fehlgeschlagen</string>
     <string name="work_missions_selected">%1$d ausgewählt</string>
-    <string name="work_alerts_hint">Benachrichtige mich, wenn Missionen enden</string>
-    <string name="work_alerts_hint_body">Eine Benachrichtigung, wenn eine Mission fertig wird, hängt oder aufgibt</string>
-    <string name="work_missions_give_mission">Gib ihm eine Mission</string>
+    <string name="work_alerts_hint">Benachrichtige mich, wenn Aufgaben enden</string>
+    <string name="work_alerts_hint_body">Eine Benachrichtigung, wenn eine Aufgabe fertig wird, hängt oder aufgibt</string>
+    <string name="work_missions_give_mission">Gib ihm eine Aufgabe</string>
 
     <string name="work_edit">Bearbeiten</string>
     <string name="work_less">Weniger</string>
@@ -350,7 +350,7 @@
         <item quantity="other">%d Fehlschläge</item>
     </plurals>
     <string name="work_mission_selected">Ausgewählt</string>
-    <string name="work_mission_load_failed">Mission konnte nicht geladen werden: %1$s</string>
+    <string name="work_mission_load_failed">Aufgabe konnte nicht geladen werden: %1$s</string>
     <string name="work_mission_run_title">%1$s · Lauf #%2$d</string>
     <string name="work_mission_note_approve">Eine Notiz für %1$s (optional zum Genehmigen, nötig für Änderungswünsche)</string>
     <string name="work_mission_note_answer">Deine Antwort. %1$s liest sie als Nächstes</string>
@@ -418,17 +418,17 @@
     <string name="work_mission_notify_on">Eine echte Nachricht landet beim Abschluss in deinem Raum</string>
     <string name="work_mission_priority">Priorität – höhere laufen zuerst</string>
     <string name="work_mission_priority_normal">Normal</string>
-    <string name="work_mission_edit">Mission bearbeiten</string>
+    <string name="work_mission_edit">Aufgabe bearbeiten</string>
     <string name="work_mission_owner">Besitzer</string>
 
     <string name="work_link_off">Hermes Link ist aus – aktivier ihn in den Einstellungen</string>
     <string name="work_board_unavailable">Board nicht verfügbar</string>
     <string name="work_gateway_no_answer">Das Gateway hat nicht geantwortet.</string>
-    <string name="work_alerts_armed">Missionsalarme an – das Handy klingelt, wenn eine Mission endet (Einstellungen ▸ Missionsalarme)</string>
+    <string name="work_alerts_armed">Aufgabenalarme an – das Handy klingelt, wenn eine Aufgabe endet (Einstellungen ▸ Aufgabenalarme)</string>
     <string name="work_alert_need_session">Öffne zuerst eine Sitzung – Alarme landen im zuletzt geöffneten Chat</string>
     <string name="work_alert_failed">Alarm fehlgeschlagen: %1$s</string>
-    <string name="work_mission_created">Mission erstellt</string>
-    <string name="work_mission_created_triage">Mission erstellt (Triage)</string>
+    <string name="work_mission_created">Aufgabe erstellt</string>
+    <string name="work_mission_created_triage">Aufgabe erstellt (Triage)</string>
     <string name="work_create_failed">Erstellen fehlgeschlagen: %1$s</string>
     <string name="work_comment_failed">Kommentar fehlgeschlagen: %1$s</string>
     <string name="work_answered_status">Beantwortet – zurück auf %1$s</string>
@@ -436,7 +436,7 @@
     <string name="work_answered_stays">Beantwortet – die Karte bleibt, wo sie ist (das Gateway kann noch nicht freigeben)</string>
     <string name="work_answered">Beantwortet</string>
     <string name="work_reply_failed">Antwort fehlgeschlagen: %1$s</string>
-    <string name="work_approved">Genehmigt – Mission erledigt</string>
+    <string name="work_approved">Genehmigt – Aufgabe erledigt</string>
     <string name="work_changes_requested_status">Änderungen angefordert – zurück auf %1$s</string>
     <string name="work_changes_requested">Änderungen angefordert – zurück an den Umsetzer</string>
     <string name="work_verdict_needs_plugin">%1$s braucht das Gateway-Plugin 2.14</string>
@@ -444,11 +444,11 @@
     <string name="work_model_pin_failed">Modell fixieren fehlgeschlagen: %1$s</string>
     <string name="work_depth_pin_failed">Denktiefe fixieren fehlgeschlagen: %1$s</string>
     <string name="work_mission_edit_refused">Bearbeiten abgelehnt: %1$s</string>
-    <string name="work_mission_updated">Mission aktualisiert</string>
+    <string name="work_mission_updated">Aufgabe aktualisiert</string>
     <string name="work_ship_committed">%1$s committet</string>
     <string name="work_ship_committed_pushed">%1$s committet und gepusht</string>
     <string name="work_ship_pushed">%1$s gepusht</string>
-    <string name="work_ship_off">Die Werft ist auf dem Gateway ausgeschaltet (keryx.git.enabled).</string>
+    <string name="work_ship_off">Code ist auf dem Gateway ausgeschaltet (keryx.git.enabled).</string>
     <string name="work_job_scheduled">Aufgabe geplant</string>
     <string name="work_job_updated">Aufgabe aktualisiert</string>
     <string name="work_job_save_failed">Speichern nicht möglich: %1$s</string>

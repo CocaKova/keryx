@@ -7,7 +7,7 @@
     <string name="settings_row_agent_resume">启动时重新打开上次的聊天</string>
     <string name="settings_row_agent_starters">空聊天中的建议</string>
     <string name="settings_row_agent_sticky_model">新会话使用上次选择的模型</string>
-    <string name="settings_row_companion_pick">伙伴</string>
+    <string name="settings_row_companion_pick">吉祥物</string>
     <string name="settings_row_connection_gateway">网关</string>
     <string name="settings_row_connection_fleet_resume">启动时回到上次使用的网关</string>
     <string name="settings_row_connection_insecure">允许自签名证书</string>
@@ -28,7 +28,7 @@
     <string name="settings_row_appearance_transition">房间切换效果</string>
     <string name="settings_row_privacy_lock">生物识别应用锁</string>
     <string name="settings_row_privacy_e2ee">端到端加密</string>
-    <string name="settings_row_privacy_senses">感知</string>
+    <string name="settings_row_privacy_senses">手机情境</string>
     <string name="settings_row_sessions_archived">已归档的会话</string>
     <string name="settings_row_sessions_prune">清理会话</string>
     <string name="settings_row_about_tour">开始导览</string>
@@ -36,10 +36,10 @@
     <string name="settings_row_about_version">版本</string>
     <string name="settings_section_account">账户</string>
     <string name="settings_section_agent">智能体</string>
-    <string name="settings_section_companion">伙伴</string>
-    <string name="settings_section_gateway">网关</string>
+    <string name="settings_section_companion">吉祥物</string>
+    <string name="settings_section_gateway">连接</string>
     <string name="settings_section_connection">连接</string>
-    <string name="settings_section_hermes_link">Hermes Link</string>
+    <string name="settings_section_hermes_link">连接</string>
     <string name="settings_section_voice">语音</string>
     <string name="settings_section_appearance">外观</string>
     <string name="settings_section_privacy">隐私与安全</string>
@@ -68,7 +68,7 @@
     <string name="settings_hub_connection_blank">主服务器和智能体</string>
     <string name="settings_link_streaming">实时 token 流式传输</string>
     <string name="settings_hub_agent_blank">模型、遥测和提醒</string>
-    <string name="settings_hub_companion_blank">侧边栏吉祥物</string>
+    <string name="settings_hub_companion_blank">侧边栏里的那张脸</string>
     <string name="settings_hub_voice_dictation">听写</string>
     <string name="settings_hub_voice_autospeak">自动朗读</string>
     <string name="settings_hub_voice_default">点按朗读回复</string>
@@ -105,7 +105,7 @@
     <string name="settings_brain_reasoning">推理</string>
     <string name="settings_brain_state">状态</string>
     <string name="settings_brain_probing">正在探测网关…</string>
-    <string name="settings_brain_console">实时控制台 — 控制、作业、会话、技能和工具都在“网关”中。</string>
+    <string name="settings_brain_console">实时控制台 — 控制、定时、会话、技能和工具都在“连接”中。</string>
     <string name="settings_card_presence">呈现</string>
     <string name="settings_telemetry_sub">将自动签到和运行时页脚显示为低调的区块。自我改进回顾始终显示</string>
     <string name="settings_alerts_sub">当你任一网关上的任务完成、受阻或放弃时通知你 — 每 15 分钟在后台检查一次</string>
@@ -118,9 +118,9 @@
     <string name="settings_sticky_sub">关闭：每个新会话都使用网关的默认模型</string>
 
     <string name="settings_companion_lives">住在侧边栏顶部 — 智能体工作时会跑动</string>
-    <string name="settings_companion_none">还没有领养伙伴 — 从网关的 petdex 中挑一个吧。</string>
-    <string name="settings_companion_change">选择其他伙伴</string>
-    <string name="settings_companion_choose">选择伙伴</string>
+    <string name="settings_companion_none">还没有领养吉祥物 — 从网关的 petdex 中挑一个吧。</string>
+    <string name="settings_companion_change">选择其他吉祥物</string>
+    <string name="settings_companion_choose">选择吉祥物</string>
 
     <string name="settings_fleet_resume_on">冷启动时回到上次离开的地方</string>
     <string name="settings_fleet_resume_off">冷启动时打开主网关 — 桌面版的默认行为</string>
@@ -142,7 +142,7 @@
     <string name="settings_login_ok">成功！</string>
     <string name="settings_reauth_failed">失败。</string>
     <string name="settings_login">登录</string>
-    <string name="settings_link_direct_sub">为任务、运行、船坞和网关页面提供支持的 API 服务器 — 聊天本身通过直连流式传输</string>
+    <string name="settings_link_direct_sub">为任务、定时、代码和连接页面提供支持的 API 服务器 — 聊天本身通过直连流式传输</string>
     <string name="settings_link_matrix_sub">通过网关旁路通道（SSE）流式传输回复；无法连接时回退到 Matrix 同步</string>
     <string name="settings_gateway_api_key">网关 API 密钥</string>
     <string name="settings_test_link">测试连接</string>
@@ -412,7 +412,7 @@
     <string name="settings_senses_send_next">随我的下一条消息发送</string>
     <string name="settings_senses_note">随你自己的消息一起发送，端到端加密。在你发送之前，任何内容都不会离开手机。</string>
 
-    <string name="settings_tapin_title">Tap-In</string>
+    <string name="settings_tapin_title">观看工作过程</string>
     <string name="settings_tapin_just_started">刚刚开始</string>
     <string name="settings_tapin_nothing_yet">暂无内容</string>
     <string name="settings_tapin_rail">轨迹</string>

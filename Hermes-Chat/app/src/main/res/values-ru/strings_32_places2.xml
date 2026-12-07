@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="place32_group_knows">Что он знает</string>
+    <string name="place32_group_uses">Чем он может пользоваться</string>
+    <string name="place32_group_runs">Как он работает</string>
+    <string name="place32_agent_settings">Настройки агента</string>
+    <string name="place32_agent_settings_sub">Телеметрия, подсказки, последний чат</string>
+    <string name="place32_new_chat">Новый чат</string>
+    <string name="place32_idle">Простой</string>
+    <string name="place32_working">Работает</string>
+    <string name="place32_notifications">Уведомления</string>
+    <string name="place32_alerts">Оповещения</string>
+    <string name="place32_alerts_off">Без дополнительных оповещений</string>
+    <string name="place32_privacy_lock">Конфиденциальность и блокировка</string>
+    <string name="place32_connection_matrix">%1$s · Matrix</string>
+    <string name="place32_phone_shared">Передаётся %1$d из %2$d</string>
+    <string name="place32_phone_none">Ничего не передаётся</string>
+    <string name="place32_settings_footer">Всё о самом агенте (модель, память, навыки, душа) — на его странице. Настройки касаются только приложения.</string>
+    <string name="place32_link_title">Hermes Link (прямой поток)</string>
+    <string name="place32_hermes_agent">Агент Hermes</string>
+</resources>

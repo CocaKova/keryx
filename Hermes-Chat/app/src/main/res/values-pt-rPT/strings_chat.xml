@@ -10,13 +10,13 @@
     <string name="chat_lens_unread">Não lidas</string>
     <string name="chat_lens_archived">Arquivadas</string>
     <string name="chat_drawer_invites">Convites</string>
-    <string name="chat_place_missions">Missões</string>
-    <string name="chat_place_runs">Execuções</string>
+    <string name="chat_place_missions">Tarefas</string>
+    <string name="chat_place_runs">Agenda</string>
     <string name="chat_place_bots">Bots</string>
     <string name="chat_place_projects">Projetos</string>
-    <string name="chat_place_shipyard">Shipyard</string>
-    <string name="chat_place_archive">Arquivo</string>
-    <string name="chat_place_gateway">Gateway</string>
+    <string name="chat_place_shipyard">Código</string>
+    <string name="chat_place_archive">Pesquisa</string>
+    <string name="chat_place_gateway">Ligação</string>
     <string name="chat_place_settings">Definições</string>
     <string name="chat_return_to">Voltar a %1$s</string>
     <string name="chat_bot_light_manage">Gerir %1$s</string>
@@ -35,7 +35,7 @@
     <string name="chat_demo_gateway">gateway de demonstração</string>
     <string name="chat_demo_gateway_page">A página do teu gateway aparece aqui quando ligares um.</string>
     <string name="chat_connect">Ligar</string>
-    <string name="chat_open_gateway">Abrir o Gateway</string>
+    <string name="chat_open_gateway">Abrir Ligação</string>
     <string name="chat_settings">Definições</string>
     <string name="chat_shelf_fold">Fechar %1$s</string>
     <string name="chat_shelf_open">Abrir %1$s</string>
@@ -172,7 +172,7 @@
     <string name="chat_action_saved">Guardada</string>
     <string name="chat_action_save">Guardar</string>
     <string name="chat_action_unsave">Remover dos Guardados</string>
-    <string name="chat_action_keep_archive">Guardar no Arquivo</string>
+    <string name="chat_action_keep_archive">Guardar nos Guardados</string>
     <string name="chat_action_stop">Parar</string>
     <string name="chat_action_read_aloud">Ler em voz alta</string>
     <string name="chat_action_select">Selecionar</string>
@@ -188,7 +188,7 @@
     <string name="chat_reply_attachment">anexo</string>
     <string name="chat_reply_message">mensagem</string>
 
-    <string name="chat_archive_title">Arquivo</string>
+    <string name="chat_archive_title">Pesquisa</string>
     <string name="chat_archive_waking">a despertar o índice…</string>
     <plurals name="chat_archive_reaching">
         <item quantity="one">%1$s memorizada · a recuar no tempo…</item>
@@ -214,7 +214,7 @@
     <string name="chat_archive_empty_body">O índice vai-se enchendo à medida que as sessões são percorridas. Depois, cada mensagem que a app viu fica à distância de uma pesquisa.</string>
     <string name="chat_archive_search_idle">Todas as mensagens que a app já viu, à distância de uma pesquisa.</string>
     <string name="chat_archive_no_hits">Ainda nada para “%1$s”</string>
-    <string name="chat_archive_opening">A abrir o arquivo…</string>
+    <string name="chat_archive_opening">A abrir a pesquisa…</string>
     <string name="chat_archive_saved_empty_title">Ainda nada guardado</string>
     <string name="chat_archive_saved_empty_body">Mantém premida uma mensagem e toca no marcador para a guardar aqui.</string>
     <string name="chat_archive_looking">A procurar no que está indexado…</string>
@@ -299,7 +299,7 @@
     </plurals>
     <string name="chat_steps_fold">Recolher os passos</string>
     <string name="chat_steps_show">Mostrar os passos</string>
-    <string name="chat_tap_in_run">Entrar nesta execução</string>
+    <string name="chat_tap_in_run">Ver esta execução</string>
     <string name="chat_state_open">Aberto</string>
     <string name="chat_state_folded">Recolhido</string>
 
@@ -497,7 +497,7 @@
     <string name="chat_skill_distilled">Competência destilada</string>
     <string name="chat_open_skill_forge">Abrir na Forja de competências →</string>
 
-    <string name="chat_tap_in_turn">Entrar no turno</string>
+    <string name="chat_tap_in_turn">Ver o turno</string>
     <string name="chat_stream_dropped">Transmissão perdida — a recuperar pela sincronização Matrix…</string>
 
     <string name="chat_context_direct_only">Só a porta direta consegue detalhar a janela.</string>
@@ -534,7 +534,7 @@
 
     <string name="chat_done">Concluído</string>
 
-    <string name="chat_art_mission_board">Um quadro de missões vazio com o bastão do arauto encostado</string>
+    <string name="chat_art_mission_board">Um quadro de tarefas vazio com o bastão do arauto encostado</string>
     <string name="chat_art_winged_clock">Um relógio com asas e uma seta curva à sua volta</string>
     <string name="chat_art_robot">Uma cabeça de robô com a esfera alada do arauto por cima, um lugar vazio de cada lado</string>
     <string name="chat_art_folder">Uma pasta com uma página, com um ramo desenhado</string>

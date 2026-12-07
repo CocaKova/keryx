@@ -29,7 +29,7 @@
     <string name="app_link_ok">Hermes Link OK — %1$s</string>
     <string name="app_link_failed">Το Hermes Link απέτυχε: %1$s</string>
     <string name="app_connection_error">σφάλμα σύνδεσης</string>
-    <string name="app_link_up_api_down">Το Hermes Link λειτουργεί, αλλά ο διακομιστής API του Hermes πίσω του δεν τρέχει, οπότε οι Αποστολές και οι Εκτελέσεις δεν θα φορτώσουν. Ορίστε API_SERVER_ENABLED=true και ένα API_SERVER_KEY στο ~/.hermes/.env και μετά επανεκκινήστε την πύλη.</string>
+    <string name="app_link_up_api_down">Το Hermes Link λειτουργεί, αλλά ο διακομιστής API του Hermes πίσω του δεν τρέχει, οπότε οι Εργασίες και το Πρόγραμμα δεν θα φορτώσουν. Ορίστε API_SERVER_ENABLED=true και ένα API_SERVER_KEY στο ~/.hermes/.env και μετά επανεκκινήστε την πύλη.</string>
 
     <string name="app_pinned">Καρφιτσώθηκε</string>
     <string name="app_pinned_named">Καρφιτσώθηκε «%1$s»</string>
@@ -131,7 +131,7 @@
     <string name="app_export_unreadable">Η εξαγωγή επέστρεψε μη αναγνώσιμη.</string>
 
     <string name="app_unsaved">Αφαιρέθηκε από τα Αποθηκευμένα</string>
-    <string name="app_saved">Κρατήθηκε — θα το βρείτε στο Αρχείο</string>
+    <string name="app_saved">Κρατήθηκε — θα το βρείτε στην Αναζήτηση</string>
     <string name="app_pet_adopt_failed">δεν ήταν δυνατή η υιοθεσία του %1$s</string>
 
     <string name="app_channel_messages">Μηνύματα</string>
@@ -151,8 +151,8 @@
     <string name="app_channel_runs">Πράκτορας σε λειτουργία</string>
     <string name="app_channel_runs_desc">Μια αθόρυβη γραμμή κατάστασης όσο δουλεύει ένας πράκτορας: τι κάνει και για πόση ώρα</string>
     <string name="app_notify_stop">Διακοπή</string>
-    <string name="app_channel_missions">Αποστολές</string>
-    <string name="app_channel_missions_desc">Αποστολές που ολοκληρώνονται, μπλοκάρουν ή εγκαταλείπονται στον πίνακα του πράκτορα</string>
+    <string name="app_channel_missions">Εργασίες</string>
+    <string name="app_channel_missions_desc">Εργασίες που ολοκληρώνονται, μπλοκάρουν ή εγκαταλείπονται στον πίνακα του πράκτορα</string>
 
     <string name="app_push_checking">Έλεγχος για μηνύματα…</string>
     <string name="app_notify_sending_text">Αποστολή: %1$s</string>
@@ -224,18 +224,18 @@
     <string name="app_tour_drawer_text">Οι συνεδρίες σας και το υπόλοιπο Keryx βρίσκονται πίσω από αυτό το κουμπί.</string>
     <string name="app_tour_lenses_title">Τι σας χρειάζεται</string>
     <string name="app_tour_lenses_text">Περιορίστε τη λίστα σε συνεδρίες που σας περιμένουν, που τρέχουν τώρα ή μη αναγνωσμένες.</string>
-    <string name="app_tour_missions_title">Αποστολές</string>
+    <string name="app_tour_missions_title">Εργασίες</string>
     <string name="app_tour_missions_text">Αναθέστε στον πράκτορά σας μεγαλύτερες δουλειές ως κάρτες σε έναν πίνακα. Τις διεκπεραιώνει και ρωτά όταν σας χρειάζεται.</string>
-    <string name="app_tour_runs_title">Εκτελέσεις</string>
+    <string name="app_tour_runs_title">Πρόγραμμα</string>
     <string name="app_tour_runs_text">Προγραμματισμένες δουλειές και τι βρήκε κάθε εκτέλεση.</string>
     <string name="app_tour_bots_title">Bots</string>
     <string name="app_tour_bots_text">Τα άλλα προφίλ του πράκτορά σας. Το καθένα έχει τη δική του μνήμη, δεξιότητες και συνομιλίες.</string>
-    <string name="app_tour_archive_title">Αρχείο</string>
+    <string name="app_tour_archive_title">Αναζήτηση</string>
     <string name="app_tour_archive_text">Ό,τι ειπώθηκε ποτέ, με αναζήτηση στο τηλέφωνο, ακόμη και όταν η πύλη είναι εκτός λειτουργίας.</string>
     <string name="app_tour_gateway_title">Η πύλη σας</string>
     <string name="app_tour_gateway_text_demo">Με το δικό σας Hermes, εδώ φαίνονται η σύνδεση, το μοντέλο και η έκδοση. Ό,τι μόλις είδατε λειτουργεί το ίδιο σε μια πραγματική πύλη: συνδέστε τη δική σας και είναι ζωντανή.</string>
-    <string name="app_tour_gateway_text">Η σύνδεση, το μοντέλο και η έκδοση του Hermes. Πατήστε το για την Πύλη· το γρανάζι ανοίγει τις Ρυθμίσεις, όπου βρίσκεται και αυτή η περιήγηση.</string>
-    <string name="app_tour_gateway_text_direct">Η σύνδεση, το μοντέλο και η έκδοση του Hermes. Πατήστε το για την Πύλη· το γρανάζι ανοίγει τις Ρυθμίσεις, όπου βρίσκεται και αυτή η περιήγηση. Έχετε περισσότερα από ένα Hermes; Προσθέστε τα και αλλάξτε μεταξύ τους εδώ.</string>
+    <string name="app_tour_gateway_text">Ο πράκτοράς σου και η σύνδεσή του. Πάτησε εδώ για τη σελίδα του· οι Ρυθμίσεις είναι στη γραμμή κάτω, όπου βρίσκεται και αυτή η περιήγηση.</string>
+    <string name="app_tour_gateway_text_direct">Η σύνδεση, το μοντέλο και η έκδοση του Hermes. Πατήστε το για τη Σύνδεση· το γρανάζι ανοίγει τις Ρυθμίσεις, όπου βρίσκεται και αυτή η περιήγηση. Έχετε περισσότερα από ένα Hermes; Προσθέστε τα και αλλάξτε μεταξύ τους εδώ.</string>
     <string name="app_tour_cta_connect">Συνδέστε την πύλη σας</string>
     <string name="app_tour_cta_add_gateway">Προσθήκη πύλης</string>
 
@@ -249,26 +249,26 @@
     <string name="app_whatsnew_drawer_text_direct">Κάθε συνομιλία έχει το δικό της χρώμα και σήμα, ένας δακτύλιος δείχνει όσες δουλεύουν, και αυτά τα φίλτρα περιορίζουν τη λίστα σε ό,τι σας χρειάζεται.</string>
     <string name="app_whatsnew_drawer_text">Κάθε συνομιλία έχει το δικό της χρώμα και σήμα, και ένας δακτύλιος δείχνει όσες δουλεύουν.</string>
     <string name="app_whatsnew_cards_title">Κάρτες σε απλά λόγια</string>
-    <string name="app_whatsnew_cards_text">Μια κάρτα αποστολής ανοίγει τώρα με το τι συμβαίνει και το ένα πράγμα που πρέπει να γίνει μετά. Οι τεχνικές λεπτομέρειες είναι ακόμη εκεί, κάτω από τις Λεπτομέρειες.</string>
+    <string name="app_whatsnew_cards_text">Μια κάρτα εργασίας ανοίγει τώρα με το τι συμβαίνει και το ένα πράγμα που πρέπει να γίνει μετά. Οι τεχνικές λεπτομέρειες είναι ακόμη εκεί, κάτω από τις Λεπτομέρειες.</string>
     <string name="app_whatsnew_look_title">Εμφάνιση και ενημερώσεις</string>
     <string name="app_whatsnew_look_text_direct">Οι Ρυθμίσεις › Εμφάνιση έχουν νέα στυλ σκέψης και πέντε τρόπους μετάβασης ανάμεσα στις συνομιλίες. Με ένα πρόσφατο keryx-stream, ο πίνακας Ενημέρωσης της Πύλης σάς αφήνει να επιλέξετε εκδόσεις Stable ή Edge. Για να προσθέσετε άλλο Hermes, εκτελέστε hermes keryx pair σε αυτό και σαρώστε τον κωδικό.</string>
     <string name="app_whatsnew_look_text">Οι Ρυθμίσεις › Εμφάνιση έχουν νέα στυλ σκέψης και πέντε τρόπους μετάβασης ανάμεσα στις συνομιλίες. Η περιήγηση και οι υποδείξεις χώρων βρίσκονται στις Ρυθμίσεις › Σχετικά.</string>
     <string name="app_whatsnew_more_text">Οι χώροι θυμούνται πού ήσασταν και ένα chip σας επιστρέφει μετά από μια παράκαμψη. Κλειδώστε μια δεξιότητα ώστε ο πράκτοράς σας να μην μπορεί να την αλλάξει. Η φωτεινή και η σκοτεινή λειτουργία κρατούν τα δικά τους χρώματα.</string>
     <string name="app_whatsnew_more_title">Μικρά πράγματα</string>
     <string name="app_whatsnew_board_text">Οι κάρτες βρίσκονται πλέον σε στήλες που αλλάζετε με σύρσιμο, και μπορείτε να έχετε περισσότερους από έναν πίνακες.</string>
-    <string name="app_whatsnew_board_title">Αποστολές σε πίνακα</string>
+    <string name="app_whatsnew_board_title">Εργασίες σε πίνακα</string>
     <string name="app_tour_bot_lights_text">Πατήστε ένα bot για να ανοίξει η συνομιλία του ή κρατήστε το για να το διαχειριστείτε. Ένας δακτύλιος που πάλλεται σημαίνει ότι δουλεύει.</string>
     <string name="app_tour_bot_lights_title">Τα bot σας</string>
 
-    <string name="app_hint_missions_title">Αποστολές</string>
+    <string name="app_hint_missions_title">Εργασίες</string>
     <string name="app_hint_missions_text">Οι μεγαλύτερες δουλειές ζουν εδώ ως κάρτες. Οι πράκτορές σας τις αναλαμβάνουν και τις διεκπεραιώνουν, και μια κάρτα που σας χρειάζεται ανεβαίνει στην κορυφή. Πατήστε + για να αναθέσετε μία.</string>
-    <string name="app_hint_runs_title">Εκτελέσεις</string>
+    <string name="app_hint_runs_title">Πρόγραμμα</string>
     <string name="app_hint_runs_text">Δουλειές με πρόγραμμα, όπως μια πρωινή ενημέρωση ή ένας νυχτερινός έλεγχος. Το αποτέλεσμα κάθε εκτέλεσης καταλήγει εδώ. Ζητήστε το από τον πράκτορά σας και μπορεί να τη ρυθμίσει.</string>
     <string name="app_hint_bots_title">Bots</string>
     <string name="app_hint_bots_text">Κάθε bot είναι ένα προφίλ του Hermes σας, με δική του μνήμη, δεξιότητες και συνομιλίες. Ανοίξτε ένα για να του μιλήσετε ή βάλτε μερικά σε ομαδική συνομιλία.</string>
     <string name="app_hint_gateway_title">Η πύλη σας</string>
-    <string name="app_hint_gateway_text">Πώς τα πάει το Hermes με το οποίο είστε συνδεδεμένοι και τι υπάρχει πίσω του: το μοντέλο και οι ρυθμίσεις του, δουλειές, δεξιότητες, μνήμη και εργαλεία.</string>
-    <string name="app_hint_tapin_title">Tap-In</string>
+    <string name="app_hint_gateway_text">Πώς τα πάει το Hermes με το οποίο είστε συνδεδεμένοι και τι υπάρχει πίσω του: το μοντέλο και οι ρυθμίσεις του, πρόγραμμα, δεξιότητες, μνήμη και εργαλεία.</string>
+    <string name="app_hint_tapin_title">Παρακολούθηση εργασίας</string>
     <string name="app_hint_tapin_text">Ο πράκτοράς σας στη δουλειά, σε πλήρη οθόνη: τι σκέφτεται, τα εργαλεία που τρέχει και τους βοηθούς που στέλνει. Μπορείτε να τον καθοδηγήσετε και από εδώ.</string>
     <string name="app_hint_artifact_title">Μια σελίδα από τον πράκτορά σας</string>
     <string name="app_hint_artifact_text">Αναφορές, μακέτες και σελίδες που γράφει ο πράκτοράς σας ανοίγουν εδώ, στο τηλέφωνο. Αποθηκεύστε ή κοινοποιήστε μία με τα κουμπιά επάνω.</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Runs place, 3.2 layout pass: the header ⋯, a job row's long-press label, the Active tab's group labels. -->
-    <string name="runs32_more">Meer opties voor runs</string>
+    <string name="runs32_more">Meer opties voor planning</string>
     <string name="runs32_actions_for">Acties voor %1$s</string>
     <string name="runs32_group_running">Bezig</string>
     <string name="runs32_group_upcoming">Hierna</string>

@@ -29,7 +29,7 @@
     <string name="app_link_ok">Hermes Link ใช้ได้ — %1$s</string>
     <string name="app_link_failed">Hermes Link ล้มเหลว: %1$s</string>
     <string name="app_connection_error">การเชื่อมต่อผิดพลาด</string>
-    <string name="app_link_up_api_down">Hermes Link ทำงานอยู่ แต่เซิร์ฟเวอร์ API ของ Hermes ที่อยู่เบื้องหลังไม่ได้ทำงาน ภารกิจและการรันจึงโหลดไม่ได้ ตั้งค่า API_SERVER_ENABLED=true และ API_SERVER_KEY ใน ~/.hermes/.env แล้วรีสตาร์ตเกตเวย์</string>
+    <string name="app_link_up_api_down">Hermes Link ทำงานอยู่ แต่เซิร์ฟเวอร์ API ของ Hermes ที่อยู่เบื้องหลังไม่ได้ทำงาน งานและตารางเวลาจึงโหลดไม่ได้ ตั้งค่า API_SERVER_ENABLED=true และ API_SERVER_KEY ใน ~/.hermes/.env แล้วรีสตาร์ตเกตเวย์</string>
 
     <string name="app_pinned">ปักหมุดแล้ว</string>
     <string name="app_pinned_named">ปักหมุด “%1$s” แล้ว</string>
@@ -131,7 +131,7 @@
     <string name="app_export_unreadable">ไฟล์ที่ส่งออกอ่านไม่ได้</string>
 
     <string name="app_unsaved">นำออกจากที่บันทึกไว้แล้ว</string>
-    <string name="app_saved">เก็บไว้แล้ว — ดูได้ในคลังเก็บ</string>
+    <string name="app_saved">เก็บไว้แล้ว — ดูได้ในค้นหา</string>
     <string name="app_pet_adopt_failed">รับเลี้ยง %1$s ไม่ได้</string>
 
     <string name="app_channel_messages">ข้อความ</string>
@@ -150,8 +150,8 @@
     <string name="app_channel_runs">เอเจนต์กำลังทำงาน</string>
     <string name="app_channel_runs_desc">บรรทัดสถานะแบบเงียบขณะเอเจนต์ทำงาน: กำลังทำอะไรและนานเท่าไร</string>
     <string name="app_notify_stop">หยุด</string>
-    <string name="app_channel_missions">ภารกิจ</string>
-    <string name="app_channel_missions_desc">ภารกิจที่เสร็จ ติดขัด หรือล้มเลิกบนบอร์ดของเอเจนต์</string>
+    <string name="app_channel_missions">งาน</string>
+    <string name="app_channel_missions_desc">งานที่เสร็จ ติดขัด หรือล้มเลิกบนบอร์ดของเอเจนต์</string>
 
     <string name="app_push_checking">กำลังตรวจหาข้อความ…</string>
     <string name="app_notify_sending_text">กำลังส่ง: %1$s</string>
@@ -222,18 +222,18 @@
     <string name="app_tour_drawer_text">เซสชันของคุณและส่วนอื่นๆ ของ Keryx อยู่หลังปุ่มนี้</string>
     <string name="app_tour_lenses_title">สิ่งที่รอคุณ</string>
     <string name="app_tour_lenses_text">กรองรายการให้เหลือเซสชันที่รอคุณ กำลังทำงาน หรือยังไม่อ่าน</string>
-    <string name="app_tour_missions_title">ภารกิจ</string>
+    <string name="app_tour_missions_title">งาน</string>
     <string name="app_tour_missions_text">มอบงานที่ยาวกว่าให้เอเจนต์เป็นการ์ดบนบอร์ด มันจะทำไปทีละใบและถามเมื่อต้องการคุณ</string>
-    <string name="app_tour_runs_title">การรัน</string>
+    <string name="app_tour_runs_title">ตารางเวลา</string>
     <string name="app_tour_runs_text">งานตามกำหนดเวลา และผลของการรันแต่ละครั้ง</string>
     <string name="app_tour_bots_title">บอท</string>
     <string name="app_tour_bots_text">โปรไฟล์อื่นๆ ของเอเจนต์ แต่ละตัวมีความจำ ทักษะ และแชทเป็นของตัวเอง</string>
-    <string name="app_tour_archive_title">คลังเก็บ</string>
+    <string name="app_tour_archive_title">ค้นหา</string>
     <string name="app_tour_archive_text">ทุกอย่างที่เคยพูด ค้นหาได้บนโทรศัพท์ แม้เกตเวย์จะล่ม</string>
     <string name="app_tour_gateway_title">เกตเวย์ของคุณ</string>
     <string name="app_tour_gateway_text_demo">เมื่อใช้ Hermes ของคุณเอง ส่วนนี้จะแสดงการเชื่อมต่อ โมเดล และเวอร์ชัน ทุกอย่างที่เพิ่งเห็นทำงานเหมือนกันบนเกตเวย์จริง: เชื่อมต่อของคุณแล้วใช้ได้ทันที</string>
-    <string name="app_tour_gateway_text">การเชื่อมต่อ โมเดล และเวอร์ชันของ Hermes แตะเพื่อเปิดเกตเวย์ ส่วนรูปเฟืองเปิดการตั้งค่า ซึ่งมีทัวร์นี้อยู่ด้วย</string>
-    <string name="app_tour_gateway_text_direct">การเชื่อมต่อ โมเดล และเวอร์ชันของ Hermes แตะเพื่อเปิดเกตเวย์ ส่วนรูปเฟืองเปิดการตั้งค่า ซึ่งมีทัวร์นี้อยู่ด้วย มี Hermes มากกว่าหนึ่งตัวไหม เพิ่มแล้วสลับไปมาได้ที่นี่</string>
+    <string name="app_tour_gateway_text">เอเจนต์ของคุณและการเชื่อมต่อ แตะที่นี่เพื่อเปิดหน้าของเอเจนต์ ส่วนการตั้งค่าอยู่ในแถบด้านล่าง ซึ่งมีทัวร์นี้ด้วย</string>
+    <string name="app_tour_gateway_text_direct">การเชื่อมต่อ โมเดล และเวอร์ชันของ Hermes แตะเพื่อเปิดการเชื่อมต่อ ส่วนรูปเฟืองเปิดการตั้งค่า ซึ่งมีทัวร์นี้อยู่ด้วย มี Hermes มากกว่าหนึ่งตัวไหม เพิ่มแล้วสลับไปมาได้ที่นี่</string>
     <string name="app_tour_cta_connect">เชื่อมต่อเกตเวย์ของคุณ</string>
     <string name="app_tour_cta_add_gateway">เพิ่มเกตเวย์</string>
 
@@ -247,26 +247,26 @@
     <string name="app_whatsnew_drawer_text_direct">แต่ละแชทมีสีและสัญลักษณ์ของตัวเอง วงแหวนบอกว่าแชทไหนกำลังทำงาน และตัวกรองเหล่านี้ช่วยกรองรายการให้เหลือสิ่งที่รอคุณ</string>
     <string name="app_whatsnew_drawer_text">แต่ละแชทมีสีและสัญลักษณ์ของตัวเอง และวงแหวนบอกว่าแชทไหนกำลังทำงาน</string>
     <string name="app_whatsnew_cards_title">การ์ดด้วยภาษาง่ายๆ</string>
-    <string name="app_whatsnew_cards_text">การ์ดภารกิจตอนนี้เปิดมาพร้อมสถานการณ์ปัจจุบันและสิ่งเดียวที่ต้องทำต่อ รายละเอียดทางเทคนิคยังอยู่ในส่วนรายละเอียด</string>
+    <string name="app_whatsnew_cards_text">การ์ดงานตอนนี้เปิดมาพร้อมสถานการณ์ปัจจุบันและสิ่งเดียวที่ต้องทำต่อ รายละเอียดทางเทคนิคยังอยู่ในส่วนรายละเอียด</string>
     <string name="app_whatsnew_look_title">หน้าตาและการอัปเดต</string>
     <string name="app_whatsnew_look_text_direct">การตั้งค่า › รูปลักษณ์ มีสไตล์การคิดแบบใหม่และห้าวิธีในการเปลี่ยนแชท ถ้าใช้ keryx-stream รุ่นล่าสุด แผงอัปเดตของเกตเวย์ให้คุณเลือกรุ่น Stable หรือ Edge หากต้องการเพิ่ม Hermes อีกตัว ให้รัน hermes keryx pair บนเครื่องนั้นแล้วสแกนโค้ด</string>
     <string name="app_whatsnew_look_text">การตั้งค่า › รูปลักษณ์ มีสไตล์การคิดแบบใหม่และห้าวิธีในการเปลี่ยนแชท ทัวร์และคำแนะนำต่างๆ อยู่ใน การตั้งค่า › เกี่ยวกับ</string>
     <string name="app_whatsnew_more_text">แต่ละพื้นที่จำได้ว่าคุณอยู่ตรงไหน และชิปจะพาคุณกลับหลังแวะไปที่อื่น ล็อกสกิลเพื่อไม่ให้เอเจนต์เปลี่ยนแปลงได้ โหมดสว่างและโหมดมืดเก็บสีของตัวเองแยกกัน</string>
     <string name="app_whatsnew_more_title">เรื่องเล็ก ๆ</string>
     <string name="app_whatsnew_board_text">การ์ดอยู่ในเลนที่ปัดสลับไปมาได้แล้ว และคุณมีบอร์ดได้มากกว่าหนึ่งบอร์ด</string>
-    <string name="app_whatsnew_board_title">มิชชันบนบอร์ด</string>
+    <string name="app_whatsnew_board_title">งานบนบอร์ด</string>
     <string name="app_tour_bot_lights_text">แตะบอตเพื่อเปิดแชตของมัน หรือกดค้างเพื่อจัดการ วงแหวนที่กะพริบเหมือนหายใจแปลว่ากำลังทำงาน</string>
     <string name="app_tour_bot_lights_title">บอตของคุณ</string>
 
-    <string name="app_hint_missions_title">ภารกิจ</string>
+    <string name="app_hint_missions_title">งาน</string>
     <string name="app_hint_missions_text">งานที่ยาวกว่าอยู่ที่นี่ในรูปแบบการ์ด เอเจนต์จะรับไปทำทีละใบ และการ์ดที่ต้องการคุณจะขึ้นไปอยู่บนสุด แตะ + เพื่อมอบงาน</string>
-    <string name="app_hint_runs_title">การรัน</string>
+    <string name="app_hint_runs_title">ตารางเวลา</string>
     <string name="app_hint_runs_text">งานตามกำหนดเวลา เช่น สรุปข่าวตอนเช้าหรือการตรวจทุกคืน ผลของการรันแต่ละครั้งจะมาที่นี่ ขอเอเจนต์ให้ตั้งให้ได้</string>
     <string name="app_hint_bots_title">บอท</string>
     <string name="app_hint_bots_text">บอทแต่ละตัวคือโปรไฟล์ของ Hermes มีความจำ ทักษะ และแชทของตัวเอง เปิดตัวหนึ่งเพื่อคุย หรือรวมหลายตัวไว้ในแชทกลุ่ม</string>
     <string name="app_hint_gateway_title">เกตเวย์ของคุณ</string>
-    <string name="app_hint_gateway_text">สถานะของ Hermes ที่คุณเชื่อมต่ออยู่ และสิ่งที่อยู่เบื้องหลัง: โมเดลและการตั้งค่า งาน ทักษะ ความจำ และเครื่องมือ</string>
-    <string name="app_hint_tapin_title">Tap-In</string>
+    <string name="app_hint_gateway_text">สถานะของ Hermes ที่คุณเชื่อมต่ออยู่ และสิ่งที่อยู่เบื้องหลัง: โมเดลและการตั้งค่า ตารางเวลา ทักษะ ความจำ และเครื่องมือ</string>
+    <string name="app_hint_tapin_title">ดูมันทำงาน</string>
     <string name="app_hint_tapin_text">เอเจนต์ขณะทำงาน แบบเต็มจอ: กำลังคิดอะไร เครื่องมือที่ใช้ และผู้ช่วยที่ส่งออกไป คุณกำกับมันจากที่นี่ได้ด้วย</string>
     <string name="app_hint_artifact_title">หน้าที่เอเจนต์สร้าง</string>
     <string name="app_hint_artifact_text">รายงาน ม็อกอัป และหน้าที่เอเจนต์เขียนจะเปิดที่นี่บนโทรศัพท์ บันทึกหรือแชร์ได้ด้วยปุ่มด้านบน</string>

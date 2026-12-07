@@ -49,7 +49,7 @@
     <string name="work_artifact_err_no_answer">Gatewayen svarte ikke.</string>
     <string name="work_artifact_err_download">Nedlastingen mislyktes.</string>
 
-    <string name="work_shipyard">Shipyard</string>
+    <string name="work_shipyard">Kode</string>
     <string name="work_dismiss_error">Lukk denne feilen</string>
     <string name="work_ship_stage">Stage</string>
     <string name="work_ship_unstage">Unstage</string>
@@ -216,7 +216,7 @@
     <string name="work_runs_script_no_transcript">skript, ingen transkripsjon</string>
     <string name="work_runs_since_last">siden forrige kjøring · %1$s</string>
     <string name="work_runs_delta_more">%1$s %2$d til</string>
-    <string name="work_runs_older">%1$d eldre kjøringer i Gateway ▸ Økter</string>
+    <string name="work_runs_older">%1$d eldre kjøringer i Tilkobling ▸ Økter</string>
     <string name="work_runs_failed_streak">MISLYKTES %1$d KJØRINGER PÅ RAD</string>
     <string name="work_runs_last_failed">SISTE KJØRING MISLYKTES</string>
     <string name="work_runs_copy_error">Kopier feil</string>
@@ -265,8 +265,8 @@
     <string name="work_dismiss">Lukk</string>
     <string name="work_turn_on">Slå på</string>
 
-    <string name="work_missions">Oppdrag</string>
-    <string name="work_mission_new">Nytt oppdrag</string>
+    <string name="work_missions">Oppgaver</string>
+    <string name="work_mission_new">Ny oppgave</string>
     <string name="work_lane_needs_you">Venter på deg</string>
     <string name="work_lane_running">Kjører</string>
     <string name="work_lane_ready">Klar</string>
@@ -301,24 +301,24 @@
     <string name="work_missions_n_running">%1$d kjører</string>
     <string name="work_missions_board_named">tavle: %1$s</string>
     <string name="work_missions_board_default">agentens tavle</string>
-    <string name="work_missions_search">Finn et oppdrag</string>
+    <string name="work_missions_search">Finn en oppgave</string>
     <string name="work_missions_nobody">Ingen</string>
     <string name="work_missions_unreachable">Tavlen kan ikke nås</string>
     <string name="work_missions_no_match">Ingen treff</string>
     <string name="work_missions_no_match_body">Ingen kort sier det. Tøm søket for å se hele tavlen.</string>
     <string name="work_missions_no_match_owner_body">Ingen kort sier det for denne eieren. Tøm søket for å se hele tavlen.</string>
-    <string name="work_missions_empty">Ingen oppdrag på tavlen</string>
-    <string name="work_missions_empty_body">Gi agenten et oppdrag. Triage parkerer det for en spesifikasjon først; ellers plukker dispatcheren det opp.</string>
+    <string name="work_missions_empty">Ingen oppgaver på tavlen</string>
+    <string name="work_missions_empty_body">Gi agenten en oppgave. Triage parkerer den for en spesifikasjon først; ellers plukker dispatcheren den opp.</string>
     <string name="work_missions_unselect_lane">Fjern valg av kolonne</string>
     <string name="work_missions_select_all">Velg alle</string>
     <string name="work_missions_clear_done">Fjern ferdige</string>
     <plurals name="work_missions_clear_title">
-        <item quantity="one">Fjerne %d ferdig oppdrag?</item>
-        <item quantity="other">Fjerne %d ferdige oppdrag?</item>
+        <item quantity="one">Fjerne %d ferdig oppgave?</item>
+        <item quantity="other">Fjerne %d ferdige oppgaver?</item>
     </plurals>
     <plurals name="work_missions_archive_title">
-        <item quantity="one">Arkivere %d oppdrag?</item>
-        <item quantity="other">Arkivere %d oppdrag?</item>
+        <item quantity="one">Arkivere %d oppgave?</item>
+        <item quantity="other">Arkivere %d oppgaver?</item>
     </plurals>
     <string name="work_missions_clear_body">Alle kort i Ferdig tas av tavlen.</string>
     <string name="work_missions_archive_body">De tas av tavlen.</string>
@@ -331,9 +331,9 @@
     <string name="work_missions_archiving">Arkiverer %1$d av %2$d…</string>
     <string name="work_missions_archiving_failed">Arkiverer %1$d av %2$d… · %3$d mislyktes</string>
     <string name="work_missions_selected">%1$d valgt</string>
-    <string name="work_alerts_hint">Gi meg beskjed når oppdrag er ferdige</string>
-    <string name="work_alerts_hint_body">Et varsel når et oppdrag fullføres, blokkeres eller gis opp</string>
-    <string name="work_missions_give_mission">Gi den et oppdrag</string>
+    <string name="work_alerts_hint">Gi meg beskjed når oppgaver er ferdige</string>
+    <string name="work_alerts_hint_body">Et varsel når en oppgave fullføres, blokkeres eller gis opp</string>
+    <string name="work_missions_give_mission">Gi den en oppgave</string>
 
     <string name="work_edit">Rediger</string>
     <string name="work_less">Mindre</string>
@@ -350,7 +350,7 @@
         <item quantity="other">%d feil</item>
     </plurals>
     <string name="work_mission_selected">Valgt</string>
-    <string name="work_mission_load_failed">Kunne ikke laste inn dette oppdraget: %1$s</string>
+    <string name="work_mission_load_failed">Kunne ikke laste inn denne oppgaven: %1$s</string>
     <string name="work_mission_run_title">%1$s · kjøring nr. %2$d</string>
     <string name="work_mission_note_approve">Et notat til %1$s (valgfritt for å godkjenne, påkrevd for å be om endringer)</string>
     <string name="work_mission_note_answer">Svaret ditt. %1$s leser det neste gang</string>
@@ -418,17 +418,17 @@
     <string name="work_mission_notify_on">En ekte melding havner i rommet ditt når det er fullført</string>
     <string name="work_mission_priority">Prioritet — høyere kjører først</string>
     <string name="work_mission_priority_normal">Normal</string>
-    <string name="work_mission_edit">Rediger oppdrag</string>
+    <string name="work_mission_edit">Rediger oppgave</string>
     <string name="work_mission_owner">Eier</string>
 
     <string name="work_link_off">Hermes Link er av — slå det på i Innstillinger</string>
     <string name="work_board_unavailable">tavlen er ikke tilgjengelig</string>
     <string name="work_gateway_no_answer">Gatewayen svarte ikke.</string>
-    <string name="work_alerts_armed">Oppdragsvarsler på — telefonen ringer når et oppdrag avsluttes (Innstillinger ▸ Oppdragsvarsler)</string>
+    <string name="work_alerts_armed">Oppgavevarsler på — telefonen ringer når en oppgave avsluttes (Innstillinger ▸ Oppgavevarsler)</string>
     <string name="work_alert_need_session">Åpne en økt først — varsler havner i chatten du sist hadde åpen</string>
     <string name="work_alert_failed">Varsel mislyktes: %1$s</string>
-    <string name="work_mission_created">Oppdrag opprettet</string>
-    <string name="work_mission_created_triage">Oppdrag opprettet (triage)</string>
+    <string name="work_mission_created">Oppgave opprettet</string>
+    <string name="work_mission_created_triage">Oppgave opprettet (triage)</string>
     <string name="work_create_failed">Oppretting mislyktes: %1$s</string>
     <string name="work_comment_failed">Kommentar mislyktes: %1$s</string>
     <string name="work_answered_status">Besvart — tilbake til %1$s</string>
@@ -436,7 +436,7 @@
     <string name="work_answered_stays">Besvart — kortet blir der det er (gatewayen kan ikke fjerne blokkeringen ennå)</string>
     <string name="work_answered">Besvart</string>
     <string name="work_reply_failed">Svar mislyktes: %1$s</string>
-    <string name="work_approved">Godkjent — oppdraget er ferdig</string>
+    <string name="work_approved">Godkjent — oppgaven er ferdig</string>
     <string name="work_changes_requested_status">Endringer bedt om — tilbake til %1$s</string>
     <string name="work_changes_requested">Endringer bedt om — tilbake til den som utfører det</string>
     <string name="work_verdict_needs_plugin">%1$s krever gateway-plugin 2.14</string>
@@ -444,11 +444,11 @@
     <string name="work_model_pin_failed">Festing av modell mislyktes: %1$s</string>
     <string name="work_depth_pin_failed">Festing av dybde mislyktes: %1$s</string>
     <string name="work_mission_edit_refused">Redigering avvist: %1$s</string>
-    <string name="work_mission_updated">Oppdrag oppdatert</string>
+    <string name="work_mission_updated">Oppgave oppdatert</string>
     <string name="work_ship_committed">%1$s committet</string>
     <string name="work_ship_committed_pushed">%1$s committet og pushet</string>
     <string name="work_ship_pushed">%1$s pushet</string>
-    <string name="work_ship_off">Shipyard er slått av på gatewayen (keryx.git.enabled).</string>
+    <string name="work_ship_off">Kode er slått av på gatewayen (keryx.git.enabled).</string>
     <string name="work_job_scheduled">Jobb planlagt</string>
     <string name="work_job_updated">Jobb oppdatert</string>
     <string name="work_job_save_failed">Kunne ikke lagre: %1$s</string>

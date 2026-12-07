@@ -4,7 +4,7 @@
     <string name="shortcut_new_chat_long">開始新的聊天</string>
     <string name="shortcut_missions">任務</string>
     <string name="shortcut_missions_long">開啟任務看板</string>
-    <string name="shortcut_runs">執行</string>
+    <string name="shortcut_runs">排程</string>
     <string name="shortcut_runs_long">排程執行與報告</string>
 
     <string name="widget_description">代理一覽：連線、最新的工作階段、它最後說的話，以及進行中的回合。</string>

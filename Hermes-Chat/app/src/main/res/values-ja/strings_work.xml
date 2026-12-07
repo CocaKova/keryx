@@ -49,7 +49,7 @@
     <string name="work_artifact_err_no_answer">ゲートウェイが応答しませんでした。</string>
     <string name="work_artifact_err_download">ダウンロードに失敗しました。</string>
 
-    <string name="work_shipyard">造船所</string>
+    <string name="work_shipyard">コード</string>
     <string name="work_dismiss_error">このエラーを閉じる</string>
     <string name="work_ship_stage">ステージ</string>
     <string name="work_ship_unstage">ステージ解除</string>
@@ -210,7 +210,7 @@
     <string name="work_runs_script_no_transcript">スクリプト、会話ログなし</string>
     <string name="work_runs_since_last">前回の実行から · %1$s</string>
     <string name="work_runs_delta_more">%1$s ほか %2$d 行</string>
-    <string name="work_runs_older">ゲートウェイ ▸ セッション に以前の実行が %1$d 件</string>
+    <string name="work_runs_older">接続 ▸ セッション に以前の実行が %1$d 件</string>
     <string name="work_runs_failed_streak">%1$d 回連続で失敗</string>
     <string name="work_runs_last_failed">前回の実行は失敗</string>
     <string name="work_runs_copy_error">エラーをコピー</string>
@@ -257,8 +257,8 @@
     <string name="work_dismiss">閉じる</string>
     <string name="work_turn_on">オンにする</string>
 
-    <string name="work_missions">ミッション</string>
-    <string name="work_mission_new">新しいミッション</string>
+    <string name="work_missions">タスク</string>
+    <string name="work_mission_new">新しいタスク</string>
     <string name="work_lane_needs_you">要対応</string>
     <string name="work_lane_running">実行中</string>
     <string name="work_lane_ready">準備完了</string>
@@ -292,22 +292,22 @@
     <string name="work_missions_n_running">%1$d 件実行中</string>
     <string name="work_missions_board_named">ボード：%1$s</string>
     <string name="work_missions_board_default">エージェントのボード</string>
-    <string name="work_missions_search">ミッションを検索</string>
+    <string name="work_missions_search">タスクを検索</string>
     <string name="work_missions_nobody">担当なし</string>
     <string name="work_missions_unreachable">ボードに接続できません</string>
     <string name="work_missions_no_match">一致するものはありません</string>
     <string name="work_missions_no_match_body">そのような内容のカードはありません。検索をクリアするとボード全体が表示されます。</string>
     <string name="work_missions_no_match_owner_body">この担当者にそのような内容のカードはありません。検索をクリアするとボード全体が表示されます。</string>
-    <string name="work_missions_empty">ボードにミッションはありません</string>
-    <string name="work_missions_empty_body">エージェントにミッションを渡しましょう。トリアージに入れると先に仕様待ちになり、そうでなければディスパッチャーが引き受けます。</string>
+    <string name="work_missions_empty">ボードにタスクはありません</string>
+    <string name="work_missions_empty_body">エージェントにタスクを渡しましょう。トリアージに入れると先に仕様待ちになり、そうでなければディスパッチャーが引き受けます。</string>
     <string name="work_missions_unselect_lane">レーンの選択を解除</string>
     <string name="work_missions_select_all">すべて選択</string>
     <string name="work_missions_clear_done">完了をクリア</string>
     <plurals name="work_missions_clear_title">
-        <item quantity="other">完了した %d 件のミッションをクリアしますか？</item>
+        <item quantity="other">完了した %d 件のタスクをクリアしますか？</item>
     </plurals>
     <plurals name="work_missions_archive_title">
-        <item quantity="other">%d 件のミッションをアーカイブしますか？</item>
+        <item quantity="other">%d 件のタスクをアーカイブしますか？</item>
     </plurals>
     <string name="work_missions_clear_body">「完了」のカードがすべてボードから外れます。</string>
     <string name="work_missions_archive_body">ボードから外れます。</string>
@@ -319,9 +319,9 @@
     <string name="work_missions_archiving">%2$d 件中 %1$d 件をアーカイブ中…</string>
     <string name="work_missions_archiving_failed">%2$d 件中 %1$d 件をアーカイブ中… · %3$d 件失敗</string>
     <string name="work_missions_selected">%1$d 件選択中</string>
-    <string name="work_alerts_hint">ミッションが終わったら知らせる</string>
-    <string name="work_alerts_hint_body">ミッションが完了・ブロック・断念したときに通知します</string>
-    <string name="work_missions_give_mission">ミッションを渡す</string>
+    <string name="work_alerts_hint">タスクが終わったら知らせる</string>
+    <string name="work_alerts_hint_body">タスクが完了・ブロック・断念したときに通知します</string>
+    <string name="work_missions_give_mission">タスクを渡す</string>
 
     <string name="work_edit">編集</string>
     <string name="work_less">閉じる</string>
@@ -337,7 +337,7 @@
         <item quantity="other">%d 回失敗</item>
     </plurals>
     <string name="work_mission_selected">選択中</string>
-    <string name="work_mission_load_failed">このミッションを読み込めませんでした：%1$s</string>
+    <string name="work_mission_load_failed">このタスクを読み込めませんでした：%1$s</string>
     <string name="work_mission_run_title">%1$s · 実行 #%2$d</string>
     <string name="work_mission_note_approve">%1$s へのメモ（承認なら任意、変更依頼なら必須）</string>
     <string name="work_mission_note_answer">あなたの回答。次に %1$s が読みます</string>
@@ -403,17 +403,17 @@
     <string name="work_mission_notify_on">完了時にルームへ実際のメッセージが届きます</string>
     <string name="work_mission_priority">優先度 — 高いものから実行</string>
     <string name="work_mission_priority_normal">標準</string>
-    <string name="work_mission_edit">ミッションを編集</string>
+    <string name="work_mission_edit">タスクを編集</string>
     <string name="work_mission_owner">担当者</string>
 
     <string name="work_link_off">Hermes Link がオフです — 設定で有効にしてください</string>
     <string name="work_board_unavailable">ボードを取得できません</string>
     <string name="work_gateway_no_answer">ゲートウェイが応答しませんでした。</string>
-    <string name="work_alerts_armed">ミッション通知オン — ミッションが終わるとスマートフォンが鳴ります（設定 ▸ ミッション通知）</string>
+    <string name="work_alerts_armed">タスク通知オン — タスクが終わるとスマートフォンが鳴ります（設定 ▸ タスク通知）</string>
     <string name="work_alert_need_session">先にセッションを開いてください — 通知は最後に開いていたチャットに届きます</string>
     <string name="work_alert_failed">通知の設定に失敗しました：%1$s</string>
-    <string name="work_mission_created">ミッションを作成しました</string>
-    <string name="work_mission_created_triage">ミッションを作成しました（トリアージ）</string>
+    <string name="work_mission_created">タスクを作成しました</string>
+    <string name="work_mission_created_triage">タスクを作成しました（トリアージ）</string>
     <string name="work_create_failed">作成に失敗しました：%1$s</string>
     <string name="work_comment_failed">コメントに失敗しました：%1$s</string>
     <string name="work_answered_status">回答しました — %1$s に戻りました</string>
@@ -421,7 +421,7 @@
     <string name="work_answered_stays">回答しました — カードはそのままです（ゲートウェイはまだブロック解除できません）</string>
     <string name="work_answered">回答しました</string>
     <string name="work_reply_failed">返信に失敗しました：%1$s</string>
-    <string name="work_approved">承認しました — ミッション完了</string>
+    <string name="work_approved">承認しました — タスク完了</string>
     <string name="work_changes_requested_status">変更を依頼しました — %1$s に戻りました</string>
     <string name="work_changes_requested">変更を依頼しました — 実装担当に戻りました</string>
     <string name="work_verdict_needs_plugin">%1$s には 2.14 のゲートウェイプラグインが必要です</string>
@@ -429,11 +429,11 @@
     <string name="work_model_pin_failed">モデルの固定に失敗しました：%1$s</string>
     <string name="work_depth_pin_failed">思考の深さの固定に失敗しました：%1$s</string>
     <string name="work_mission_edit_refused">編集が拒否されました：%1$s</string>
-    <string name="work_mission_updated">ミッションを更新しました</string>
+    <string name="work_mission_updated">タスクを更新しました</string>
     <string name="work_ship_committed">%1$s をコミットしました</string>
     <string name="work_ship_committed_pushed">%1$s をコミットしてプッシュしました</string>
     <string name="work_ship_pushed">%1$s をプッシュしました</string>
-    <string name="work_ship_off">ゲートウェイで造船所がオフになっています（keryx.git.enabled）。</string>
+    <string name="work_ship_off">ゲートウェイでコードがオフになっています（keryx.git.enabled）。</string>
     <string name="work_job_scheduled">ジョブをスケジュールしました</string>
     <string name="work_job_updated">ジョブを更新しました</string>
     <string name="work_job_save_failed">保存できませんでした：%1$s</string>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav32_chats">Συνομιλίες</string>
+    <string name="nav32_open_agent">Άνοιγμα σελίδας πράκτορα</string>
+    <string name="nav32_new_chat">Νέα συνομιλία</string>
+    <string name="nav32_search_hint">Αναζήτηση σε συνομιλίες και μηνύματα</string>
+    <string name="nav32_filter_everything">Όλα</string>
+    <string name="nav32_filter_saved">Αποθηκευμένα</string>
+    <string name="nav32_filter_media">Πολυμέσα</string>
+    <string name="nav32_this_chat">Αυτή η συνομιλία</string>
+    <string name="nav32_section_messages">Μηνύματα</string>
+    <string name="nav32_section_files">Αρχεία</string>
+    <string name="nav32_projects_all">Όλα</string>
+    <string name="nav32_code">Κώδικας</string>
+    <string name="nav32_code_sub">Έλεγχος και αποστολή αλλαγών στο %1$s</string>
+    <string name="nav32_door_bots">Bots</string>
+    <string name="nav32_door_tasks">Εργασίες</string>
+    <string name="nav32_door_schedule">Πρόγραμμα</string>
+    <string name="nav32_door_settings">Ρυθμίσεις</string>
+    <string name="nav32_watch_it_work">Δες το να δουλεύει</string>
+    <string name="nav32_files_in_chat">Αρχεία σε αυτή τη συνομιλία</string>
+    <string name="nav32_delete_chat">Διαγραφή συνομιλίας</string>
+    <string name="nav32_archive_row">Πλέγμα πολυμέσων και ημερολόγιο</string>
+    <string name="nav32_archive_row_sub">Κάθε φωτογραφία και αρχείο, ή οποιαδήποτε μέρα</string>
+</resources>

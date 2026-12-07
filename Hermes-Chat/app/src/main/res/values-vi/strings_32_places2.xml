@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="place32_group_knows">Những gì nó biết</string>
+    <string name="place32_group_uses">Những gì nó có thể dùng</string>
+    <string name="place32_group_runs">Cách nó chạy</string>
+    <string name="place32_agent_settings">Cài đặt tác tử</string>
+    <string name="place32_agent_settings_sub">Đo lường từ xa, gợi ý, cuộc trò chuyện gần nhất</string>
+    <string name="place32_new_chat">Trò chuyện mới</string>
+    <string name="place32_idle">Rảnh</string>
+    <string name="place32_working">Đang làm việc</string>
+    <string name="place32_notifications">Thông báo</string>
+    <string name="place32_alerts">Cảnh báo</string>
+    <string name="place32_alerts_off">Không có cảnh báo thêm</string>
+    <string name="place32_privacy_lock">Quyền riêng tư và khóa</string>
+    <string name="place32_connection_matrix">%1$s · Matrix</string>
+    <string name="place32_phone_shared">Đã chia sẻ %1$d/%2$d</string>
+    <string name="place32_phone_none">Không chia sẻ gì</string>
+    <string name="place32_settings_footer">Mọi thứ về chính tác tử (mô hình, bộ nhớ, kỹ năng, linh hồn) nằm trên trang của nó. Cài đặt chỉ dành cho ứng dụng.</string>
+    <string name="place32_link_title">Hermes Link (phát trực tiếp)</string>
+    <string name="place32_hermes_agent">Tác tử Hermes</string>
+</resources>

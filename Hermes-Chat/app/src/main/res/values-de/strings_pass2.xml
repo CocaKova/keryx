@@ -24,7 +24,7 @@
     <string name="p2_story_stopped">%1$s hatte ein Problem und hat aufgehört</string>
     <string name="p2_story_working">%1$s arbeitet daran</string>
     <string name="p2_story_last_sign">letztes Lebenszeichen %1$s</string>
-    <string name="p2_story_waiting_dependency">Wartet, bis eine andere Mission fertig ist</string>
+    <string name="p2_story_waiting_dependency">Wartet, bis eine andere Aufgabe fertig ist</string>
     <string name="p2_story_paused_moment">Kurz pausiert. Geht von selbst weiter</string>
     <string name="p2_story_paused">Pausiert</string>
     <string name="p2_story_ready">Bereit. %1$s übernimmt sie als Nächstes</string>
@@ -52,7 +52,7 @@
     <string name="p2_story_ev_timed_out">Zeit abgelaufen</string>
     <string name="p2_story_ev_gave_up">Nach mehreren Versuchen aufgegeben</string>
     <string name="p2_story_ev_reclaimed">Gestoppt und wieder eingereiht</string>
-    <string name="p2_story_ev_dependency">Wartet auf eine andere Mission</string>
+    <string name="p2_story_ev_dependency">Wartet auf eine andere Aufgabe</string>
     <string name="p2_story_ev_assigned">Übergeben</string>
     <string name="p2_story_ev_commented">Notiz hinzugefügt</string>
     <string name="p2_story_ev_edited">Bearbeitet</string>

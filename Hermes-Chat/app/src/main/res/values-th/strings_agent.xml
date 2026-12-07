@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="agent_gateway_title">เกตเวย์</string>
+    <string name="agent_gateway_title">การเชื่อมต่อ</string>
     <string name="agent_spoke_controls">การควบคุม</string>
     <string name="agent_spoke_update">อัปเดต</string>
-    <string name="agent_spoke_jobs">งาน</string>
+    <string name="agent_spoke_jobs">ตารางเวลา</string>
     <string name="agent_spoke_sessions">เซสชัน</string>
     <string name="agent_spoke_skills">ทักษะ</string>
     <string name="agent_spoke_memory">ความจำ</string>
@@ -287,7 +287,7 @@
     <string name="agent_bot_routines_title">%1$s · รูทีน</string>
     <string name="agent_routines_empty">ยังไม่มีรูทีน ขอให้ %1$s ตั้งเวลาในแชทของมัน — งานที่ชื่อ \"%2$s …\" จะแสดงที่นี่และรันในประวัติแชทของตัวเอง</string>
     <string name="agent_next_at">ถัดไป %1$s</string>
-    <string name="agent_open_runs">เปิดการรัน</string>
+    <string name="agent_open_runs">เปิดตารางเวลา</string>
 
     <string name="agent_room_stop">หยุดห้อง</string>
     <string name="agent_room_options">ตัวเลือกห้อง</string>

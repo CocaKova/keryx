@@ -7,7 +7,7 @@
     <string name="settings_row_agent_resume">Mở lại cuộc trò chuyện cuối khi khởi động</string>
     <string name="settings_row_agent_starters">Gợi ý trong cuộc trò chuyện trống</string>
     <string name="settings_row_agent_sticky_model">Phiên mới dùng mô hình được chọn gần nhất</string>
-    <string name="settings_row_companion_pick">Bạn đồng hành</string>
+    <string name="settings_row_companion_pick">Linh vật</string>
     <string name="settings_row_connection_gateway">Cổng</string>
     <string name="settings_row_connection_fleet_resume">Khi khởi động, quay lại cổng dùng gần nhất</string>
     <string name="settings_row_connection_insecure">Cho phép chứng chỉ tự ký</string>
@@ -28,7 +28,7 @@
     <string name="settings_row_appearance_transition">Hiệu ứng chuyển phòng</string>
     <string name="settings_row_privacy_lock">Khóa ứng dụng bằng sinh trắc học</string>
     <string name="settings_row_privacy_e2ee">Mã hóa đầu cuối</string>
-    <string name="settings_row_privacy_senses">Giác quan</string>
+    <string name="settings_row_privacy_senses">Ngữ cảnh điện thoại</string>
     <string name="settings_row_sessions_archived">Phiên đã lưu trữ</string>
     <string name="settings_row_sessions_prune">Dọn phiên</string>
     <string name="settings_row_about_tour">Xem hướng dẫn</string>
@@ -36,10 +36,10 @@
     <string name="settings_row_about_version">Phiên bản</string>
     <string name="settings_section_account">Tài khoản</string>
     <string name="settings_section_agent">Tác tử</string>
-    <string name="settings_section_companion">Bạn đồng hành</string>
-    <string name="settings_section_gateway">Cổng</string>
+    <string name="settings_section_companion">Linh vật</string>
+    <string name="settings_section_gateway">Kết nối</string>
     <string name="settings_section_connection">Kết nối</string>
-    <string name="settings_section_hermes_link">Hermes Link</string>
+    <string name="settings_section_hermes_link">Kết nối</string>
     <string name="settings_section_voice">Giọng nói</string>
     <string name="settings_section_appearance">Giao diện</string>
     <string name="settings_section_privacy">Quyền riêng tư &amp; Bảo mật</string>
@@ -68,7 +68,7 @@
     <string name="settings_hub_connection_blank">Homeserver &amp; tác tử</string>
     <string name="settings_link_streaming">Truyền token trực tiếp</string>
     <string name="settings_hub_agent_blank">Bộ não, dữ liệu đo &amp; cảnh báo</string>
-    <string name="settings_hub_companion_blank">Linh vật trong ngăn kéo</string>
+    <string name="settings_hub_companion_blank">Gương mặt trong ngăn kéo của bạn</string>
     <string name="settings_hub_voice_dictation">Đọc chính tả</string>
     <string name="settings_hub_voice_autospeak">Tự đọc</string>
     <string name="settings_hub_voice_default">Đọc câu trả lời khi chạm</string>
@@ -105,7 +105,7 @@
     <string name="settings_brain_reasoning">Suy luận</string>
     <string name="settings_brain_state">Trạng thái</string>
     <string name="settings_brain_probing">Đang dò cổng…</string>
-    <string name="settings_brain_console">Bảng điều khiển trực tiếp — điều khiển, tác vụ, phiên, kỹ năng và công cụ nằm trong Cổng.</string>
+    <string name="settings_brain_console">Bảng điều khiển trực tiếp — điều khiển, lịch trình, phiên, kỹ năng và công cụ nằm trong Kết nối.</string>
     <string name="settings_card_presence">Hiện diện</string>
     <string name="settings_telemetry_sub">Các lần tự kiểm tra và chân trang runtime dưới dạng khối thu gọn. Phần tự đánh giá cải thiện luôn hiển thị</string>
     <string name="settings_alerts_sub">Thông báo khi một nhiệm vụ trên bất kỳ cổng nào hoàn thành, bị chặn hoặc bỏ dở — kiểm tra ngầm mỗi 15 phút</string>
@@ -118,9 +118,9 @@
     <string name="settings_sticky_sub">Tắt: mỗi phiên mới bắt đầu với mặc định của cổng</string>
 
     <string name="settings_companion_lives">Sống ở đầu ngăn kéo — chạy khi tác tử làm việc</string>
-    <string name="settings_companion_none">Chưa nhận nuôi bạn đồng hành nào — chọn một con từ petdex của cổng.</string>
-    <string name="settings_companion_change">Chọn bạn đồng hành khác</string>
-    <string name="settings_companion_choose">Chọn bạn đồng hành</string>
+    <string name="settings_companion_none">Chưa nhận nuôi linh vật nào — chọn một con từ petdex của cổng.</string>
+    <string name="settings_companion_change">Chọn linh vật khác</string>
+    <string name="settings_companion_choose">Chọn linh vật</string>
 
     <string name="settings_fleet_resume_on">Khởi động lại mở đúng chỗ bạn dừng</string>
     <string name="settings_fleet_resume_off">Khởi động lại mở ở cổng Chính — mặc định của Desktop</string>
@@ -142,7 +142,7 @@
     <string name="settings_login_ok">Thành công!</string>
     <string name="settings_reauth_failed">Thất bại.</string>
     <string name="settings_login">Đăng nhập</string>
-    <string name="settings_link_direct_sub">Máy chủ API phía sau Nhiệm vụ, Lượt chạy, Xưởng tàu và Cổng — bản thân cuộc trò chuyện truyền qua kết nối trực tiếp</string>
+    <string name="settings_link_direct_sub">Máy chủ API phía sau Nhiệm vụ, Lịch trình, Mã nguồn và Kết nối — bản thân cuộc trò chuyện truyền qua kết nối trực tiếp</string>
     <string name="settings_link_matrix_sub">Truyền câu trả lời qua kênh phụ của cổng (SSE); chuyển về đồng bộ Matrix khi không kết nối được</string>
     <string name="settings_gateway_api_key">Khóa API của cổng</string>
     <string name="settings_test_link">Kiểm tra kết nối</string>
@@ -412,7 +412,7 @@
     <string name="settings_senses_send_next">Gửi kèm tin nhắn tiếp theo</string>
     <string name="settings_senses_note">Đi kèm trong tin nhắn của chính bạn, mã hóa đầu cuối. Không có gì rời khỏi điện thoại cho đến khi bạn gửi.</string>
 
-    <string name="settings_tapin_title">Tap-In</string>
+    <string name="settings_tapin_title">Xem nó làm việc</string>
     <string name="settings_tapin_just_started">vừa bắt đầu</string>
     <string name="settings_tapin_nothing_yet">chưa có gì để hiện</string>
     <string name="settings_tapin_rail">Dòng công cụ</string>

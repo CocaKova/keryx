@@ -29,7 +29,7 @@
     <string name="app_link_ok">Hermes Link يعمل — %1$s</string>
     <string name="app_link_failed">فشل Hermes Link: %1$s</string>
     <string name="app_connection_error">خطأ في الاتصال</string>
-    <string name="app_link_up_api_down">Hermes Link يعمل، لكن خادم API الخاص بـ Hermes خلفه لا يعمل، لذا لن تُحمَّل المهام والتشغيلات. عيّن API_SERVER_ENABLED=true ومفتاح API_SERVER_KEY في ~/.hermes/.env، ثم أعد تشغيل البوابة.</string>
+    <string name="app_link_up_api_down">Hermes Link يعمل، لكن خادم API الخاص بـ Hermes خلفه لا يعمل، لذا لن تُحمَّل المهام والجدولة. عيّن API_SERVER_ENABLED=true ومفتاح API_SERVER_KEY في ~/.hermes/.env، ثم أعد تشغيل البوابة.</string>
 
     <string name="app_pinned">مثبّتة</string>
     <string name="app_pinned_named">تم تثبيت “%1$s”</string>
@@ -131,7 +131,7 @@
     <string name="app_export_unreadable">وصل التصدير بصيغة غير مقروءة.</string>
 
     <string name="app_unsaved">أُزيلت من المحفوظات</string>
-    <string name="app_saved">تم الحفظ — تجدها في الأرشيف</string>
+    <string name="app_saved">تم الحفظ — تجدها في البحث</string>
     <string name="app_pet_adopt_failed">تعذّر تبنّي %1$s</string>
 
     <string name="app_channel_messages">الرسائل</string>
@@ -234,16 +234,16 @@
     <string name="app_tour_lenses_text">ضيّق القائمة إلى الجلسات التي تنتظرك، أو الجارية الآن، أو غير المقروءة.</string>
     <string name="app_tour_missions_title">المهام</string>
     <string name="app_tour_missions_text">سلّم وكيلك مهامًا أطول كبطاقات على لوحة. يعمل عليها ويسألك عندما يحتاج إليك.</string>
-    <string name="app_tour_runs_title">التشغيلات</string>
+    <string name="app_tour_runs_title">الجدولة</string>
     <string name="app_tour_runs_text">مهام مجدولة، وما أسفر عنه كل تشغيل.</string>
     <string name="app_tour_bots_title">البوتات</string>
     <string name="app_tour_bots_text">ملفات وكيلك الشخصية الأخرى. لكل منها ذاكرته ومهاراته ومحادثاته.</string>
-    <string name="app_tour_archive_title">الأرشيف</string>
+    <string name="app_tour_archive_title">البحث</string>
     <string name="app_tour_archive_text">كل ما قيل على الإطلاق، قابل للبحث على الهاتف، حتى عندما تكون البوابة متوقفة.</string>
     <string name="app_tour_gateway_title">بوابتك</string>
     <string name="app_tour_gateway_text_demo">مع Hermes الخاص بك، يعرض هذا الاتصال والنموذج والإصدار. كل ما رأيته للتو يعمل بالطريقة نفسها على بوابة حقيقية: اربط بوابتك وستعمل فورًا.</string>
-    <string name="app_tour_gateway_text">الاتصال والنموذج وإصدار Hermes. انقر عليه لفتح البوابة؛ والترس يفتح الإعدادات، حيث توجد هذه الجولة أيضًا.</string>
-    <string name="app_tour_gateway_text_direct">الاتصال والنموذج وإصدار Hermes. انقر عليه لفتح البوابة؛ والترس يفتح الإعدادات، حيث توجد هذه الجولة أيضًا. تشغّل أكثر من Hermes؟ أضفه وبدّل بينها من هنا.</string>
+    <string name="app_tour_gateway_text">وكيلك واتصاله. اضغط هنا لفتح صفحته؛ الإعدادات في الشريط بالأسفل، وفيها هذه الجولة أيضًا.</string>
+    <string name="app_tour_gateway_text_direct">الاتصال والنموذج وإصدار Hermes. انقر عليه لفتح الاتصال؛ والترس يفتح الإعدادات، حيث توجد هذه الجولة أيضًا. تشغّل أكثر من Hermes؟ أضفه وبدّل بينها من هنا.</string>
     <string name="app_tour_cta_connect">اربط بوابتك</string>
     <string name="app_tour_cta_add_gateway">إضافة بوابة</string>
 
@@ -270,13 +270,13 @@
 
     <string name="app_hint_missions_title">المهام</string>
     <string name="app_hint_missions_text">المهام الأطول توجد هنا كبطاقات. يلتقطها وكلاؤك ويعملون عليها، والبطاقة التي تحتاج إليك تنتقل إلى الأعلى. انقر + لتسليم واحدة.</string>
-    <string name="app_hint_runs_title">التشغيلات</string>
+    <string name="app_hint_runs_title">الجدولة</string>
     <string name="app_hint_runs_text">مهام مجدولة، مثل موجز صباحي أو فحص ليلي. تصل نتيجة كل تشغيل إلى هنا. اطلب من وكيلك ويمكنه إعداد واحدة لك.</string>
     <string name="app_hint_bots_title">البوتات</string>
     <string name="app_hint_bots_text">كل بوت هو ملف شخصي لـ Hermes الخاص بك، بذاكرته ومهاراته ومحادثاته. افتح واحدًا لتتحدث إليه، أو ضع بضعة منها في محادثة جماعية.</string>
     <string name="app_hint_gateway_title">بوابتك</string>
-    <string name="app_hint_gateway_text">حال Hermes الذي تتصل به، وما وراءه: نموذجه وإعداداته، ومهامه، ومهاراته، وذاكرته، وأدواته.</string>
-    <string name="app_hint_tapin_title">Tap-In</string>
+    <string name="app_hint_gateway_text">حال Hermes الذي تتصل به، وما وراءه: نموذجه وإعداداته، وجدولته، ومهاراته، وذاكرته، وأدواته.</string>
+    <string name="app_hint_tapin_title">شاهده يعمل</string>
     <string name="app_hint_tapin_text">وكيلك أثناء العمل، بملء الشاشة: بماذا يفكر، والأدوات التي يشغّلها، والمساعدون الذين يرسلهم. يمكنك توجيهه من هنا أيضًا.</string>
     <string name="app_hint_artifact_title">صفحة صنعها وكيلك</string>
     <string name="app_hint_artifact_text">التقارير والنماذج الأولية والصفحات التي يكتبها وكيلك تُفتح هنا، على الهاتف. احفظ واحدة أو شاركها بالأزرار في الأعلى.</string>

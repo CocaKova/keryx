@@ -5,7 +5,7 @@
     <string name="shortcut_new_chat_long">Yeni bir sohbet başlat</string>
     <string name="shortcut_missions">Görevler</string>
     <string name="shortcut_missions_long">Görev panosunu aç</string>
-    <string name="shortcut_runs">Çalıştırmalar</string>
+    <string name="shortcut_runs">Zamanlama</string>
     <string name="shortcut_runs_long">Zamanlanmış çalıştırmalar ve raporları</string>
 
     <string name="widget_description">Ajan bir bakışta: bağlantı, en yeni oturum, son söylediği ve sürmekte olan tur.</string>

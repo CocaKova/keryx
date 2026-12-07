@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="agent_gateway_title">Gateway</string>
+    <string name="agent_gateway_title">Verbindung</string>
     <string name="agent_spoke_controls">Steuerung</string>
     <string name="agent_spoke_update">Update</string>
-    <string name="agent_spoke_jobs">Aufgaben</string>
+    <string name="agent_spoke_jobs">Zeitplan</string>
     <string name="agent_spoke_sessions">Sitzungen</string>
     <string name="agent_spoke_skills">Skills</string>
     <string name="agent_spoke_memory">Gedächtnis</string>
@@ -302,7 +302,7 @@
     <string name="agent_bot_routines_title">%1$s · Routinen</string>
     <string name="agent_routines_empty">Noch keine Routinen. Bitte %1$s im Chat, eine zu planen – eine Aufgabe namens „%2$s …“ erscheint hier und läuft in ihrem eigenen Chatverlauf.</string>
     <string name="agent_next_at">nächster %1$s</string>
-    <string name="agent_open_runs">Läufe öffnen</string>
+    <string name="agent_open_runs">Zeitplan öffnen</string>
 
     <string name="agent_room_stop">Raum stoppen</string>
     <string name="agent_room_options">Raumoptionen</string>

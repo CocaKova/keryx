@@ -3,11 +3,11 @@
     <string name="settings_row_account_identity">Cont</string>
     <string name="settings_row_account_transport">Transport</string>
     <string name="settings_row_agent_telemetry">Arată telemetria</string>
-    <string name="settings_row_agent_alerts">Alerte de misiuni</string>
+    <string name="settings_row_agent_alerts">Alerte de sarcini</string>
     <string name="settings_row_agent_resume">Redeschide ultimul chat la pornire</string>
     <string name="settings_row_agent_starters">Sugestii în chaturile goale</string>
     <string name="settings_row_agent_sticky_model">Sesiunile noi folosesc ultimul model ales</string>
-    <string name="settings_row_companion_pick">Însoțitor</string>
+    <string name="settings_row_companion_pick">Mascotă</string>
     <string name="settings_row_connection_gateway">Gateway-uri</string>
     <string name="settings_row_connection_fleet_resume">La pornire, revino la ultimul gateway folosit</string>
     <string name="settings_row_connection_insecure">Permite certificate autosemnate</string>
@@ -28,7 +28,7 @@
     <string name="settings_row_appearance_transition">Tranziție între camere</string>
     <string name="settings_row_privacy_lock">Blocare biometrică</string>
     <string name="settings_row_privacy_e2ee">Criptare integrală</string>
-    <string name="settings_row_privacy_senses">Simțuri</string>
+    <string name="settings_row_privacy_senses">Contextul telefonului</string>
     <string name="settings_row_sessions_archived">Sesiuni arhivate</string>
     <string name="settings_row_sessions_prune">Curăță sesiunile</string>
     <string name="settings_row_about_tour">Fă turul</string>
@@ -36,10 +36,10 @@
     <string name="settings_row_about_version">Versiune</string>
     <string name="settings_section_account">Cont</string>
     <string name="settings_section_agent">Agent</string>
-    <string name="settings_section_companion">Însoțitor</string>
-    <string name="settings_section_gateway">Gateway</string>
+    <string name="settings_section_companion">Mascotă</string>
+    <string name="settings_section_gateway">Conexiune</string>
     <string name="settings_section_connection">Conexiune</string>
-    <string name="settings_section_hermes_link">Hermes Link</string>
+    <string name="settings_section_hermes_link">Conexiune</string>
     <string name="settings_section_voice">Voce</string>
     <string name="settings_section_appearance">Aspect</string>
     <string name="settings_section_privacy">Confidențialitate și securitate</string>
@@ -68,7 +68,7 @@
     <string name="settings_hub_connection_blank">Homeserver și agent</string>
     <string name="settings_link_streaming">Flux live de tokeni</string>
     <string name="settings_hub_agent_blank">Creier, telemetrie și alerte</string>
-    <string name="settings_hub_companion_blank">Mascota din meniul lateral</string>
+    <string name="settings_hub_companion_blank">Fața din meniul tău lateral</string>
     <string name="settings_hub_voice_dictation">Dictare</string>
     <string name="settings_hub_voice_autospeak">Citire automată</string>
     <string name="settings_hub_voice_default">Răspunsuri vorbite la atingere</string>
@@ -107,22 +107,22 @@
     <string name="settings_brain_reasoning">Raționament</string>
     <string name="settings_brain_state">Stare</string>
     <string name="settings_brain_probing">Se sondează gateway-ul…</string>
-    <string name="settings_brain_console">Consolă live — comenzile, sarcinile, sesiunile, abilitățile și uneltele se află în Gateway.</string>
+    <string name="settings_brain_console">Consolă live — comenzile, programul, sesiunile, abilitățile și uneltele se află în Conexiune.</string>
     <string name="settings_card_presence">Prezență</string>
     <string name="settings_telemetry_sub">Verificările automate și subsolul de execuție ca blocuri discrete. Revizuirea de autoperfecționare apare mereu</string>
-    <string name="settings_alerts_sub">Anunță când o misiune de pe oricare gateway se finalizează, se blochează sau e abandonată — verificat în fundal la fiecare 15 minute</string>
+    <string name="settings_alerts_sub">Anunță când o sarcină de pe oricare gateway se finalizează, se blochează sau e abandonată — verificat în fundal la fiecare 15 minute</string>
     <string name="settings_resume_sub">Oprit: fiecare pornire începe în meniul lateral</string>
     <string name="settings_starters_sub">Un chat nou oferă mementouri și idei de întrebări în loc de o pagină goală</string>
     <string name="settings_starters_ai">Scrise din chaturile tale</string>
     <string name="settings_starters_ai_sub">Modelul de titluri al gateway-ului le schițează din subiectele recente și notițele de profil — un mic apel de model per agent la câteva ore, taxat dacă modelul e unul plătit în cloud. Oprit: un set generic, fără apeluri de model</string>
     <string name="settings_starters_reminders">Mementouri</string>
-    <string name="settings_starters_reminders_sub">Misiuni care te așteaptă, răspunsuri necitite și o rutină care urmează curând</string>
+    <string name="settings_starters_reminders_sub">Sarcini care te așteaptă, răspunsuri necitite și o rutină care urmează curând</string>
     <string name="settings_sticky_sub">Oprit: fiecare sesiune nouă pornește pe modelul implicit al gateway-ului</string>
 
     <string name="settings_companion_lives">Stă în antetul meniului lateral — aleargă cât lucrează agentul</string>
-    <string name="settings_companion_none">Niciun însoțitor adoptat încă — alege unul din petdex-ul gateway-ului.</string>
-    <string name="settings_companion_change">Alege alt însoțitor</string>
-    <string name="settings_companion_choose">Alege un însoțitor</string>
+    <string name="settings_companion_none">Nicio mascotă adoptată încă — alege unul din petdex-ul gateway-ului.</string>
+    <string name="settings_companion_change">Alege altă mascotă</string>
+    <string name="settings_companion_choose">Alege o mascotă</string>
 
     <string name="settings_fleet_resume_on">O pornire la rece se deschide unde ai rămas</string>
     <string name="settings_fleet_resume_off">O pornire la rece se deschide pe Principal — implicitul Desktopului</string>
@@ -144,7 +144,7 @@
     <string name="settings_login_ok">Reușit!</string>
     <string name="settings_reauth_failed">Eșuat.</string>
     <string name="settings_login">Autentificare</string>
-    <string name="settings_link_direct_sub">Serverul API din spatele Misiunilor, Rulărilor, Șantierului și spațiului Gateway — chatul însuși vine prin conexiunea directă</string>
+    <string name="settings_link_direct_sub">Serverul API din spatele Sarcinilor, Programului, Codului și Conexiunii — chatul însuși vine prin conexiunea directă</string>
     <string name="settings_link_matrix_sub">Primește răspunsurile prin canalul secundar al gateway-ului (SSE); revine la sincronizarea Matrix când e inaccesibil</string>
     <string name="settings_gateway_api_key">Cheie API gateway</string>
     <string name="settings_test_link">Testează legătura</string>
@@ -348,7 +348,7 @@
     <string name="settings_login_matrix_title">Conectează-te la homeserver</string>
     <string name="settings_login_pitch_watch">Dă-i agentului o sarcină și urmărește fiecare pas.</string>
     <string name="settings_login_pitch_notify">Află imediat când a terminat, direct pe ecranul de blocare.</string>
-    <string name="settings_login_pitch_missions">Predă sarcini lungi ca misiuni și revino la rezultate.</string>
+    <string name="settings_login_pitch_missions">Predă lucrări lungi ca sarcini și revino la rezultate.</string>
     <string name="settings_login_look_around">Uită-te mai întâi</string>
     <string name="settings_login_demo_blurb">Un demo cu un tur scurt. Nimic nu pleacă de pe telefon.</string>
     <string name="settings_login_name">Nume</string>
@@ -424,7 +424,7 @@
     <string name="settings_senses_send_next">Trimite cu următorul meu mesaj</string>
     <string name="settings_senses_note">Merge în interiorul mesajelor tale, criptat integral. Nimic nu pleacă de pe telefon până nu trimiți.</string>
 
-    <string name="settings_tapin_title">Tap-In</string>
+    <string name="settings_tapin_title">Urmărește-l lucrând</string>
     <string name="settings_tapin_just_started">abia a început</string>
     <string name="settings_tapin_nothing_yet">nimic de arătat încă</string>
     <string name="settings_tapin_rail">Traseu</string>

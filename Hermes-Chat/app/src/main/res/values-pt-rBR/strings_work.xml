@@ -60,7 +60,7 @@
     <string name="work_artifact_err_download">O download falhou.</string>
 
     <!-- The Shipyard: reviewing and committing git changes on the gateway. "Shipyard" is a feature name. -->
-    <string name="work_shipyard">Estaleiro</string>
+    <string name="work_shipyard">Código</string>
     <string name="work_dismiss_error">Dispensar este erro</string>
     <!-- git: add the file to / remove it from the next commit. -->
     <string name="work_ship_stage">Preparar</string>
@@ -257,7 +257,7 @@
     <string name="work_runs_since_last">desde a última execução · %1$s</string>
     <!-- %1$s = a + or − sign, %2$d = how many more lines. -->
     <string name="work_runs_delta_more">%1$s mais %2$d</string>
-    <string name="work_runs_older">%1$d execuções anteriores em Gateway ▸ Sessões</string>
+    <string name="work_runs_older">%1$d execuções anteriores em Conexão ▸ Sessões</string>
     <string name="work_runs_failed_streak">FALHOU %1$d EXECUÇÕES SEGUIDAS</string>
     <string name="work_runs_last_failed">A ÚLTIMA EXECUÇÃO FALHOU</string>
     <string name="work_runs_copy_error">Copiar erro</string>
@@ -312,8 +312,8 @@
     <string name="work_turn_on">Ativar</string>
 
     <!-- Missions: the agent's kanban board. A "mission" is one task card an agent works on. -->
-    <string name="work_missions">Missões</string>
-    <string name="work_mission_new">Nova missão</string>
+    <string name="work_missions">Tarefas</string>
+    <string name="work_mission_new">Nova tarefa</string>
     <!-- Board lanes (card statuses). -->
     <string name="work_lane_needs_you">Precisa de você</string>
     <string name="work_lane_running">Rodando</string>
@@ -353,25 +353,25 @@
     <!-- %1$s = the kanban board\'s name. -->
     <string name="work_missions_board_named">quadro: %1$s</string>
     <string name="work_missions_board_default">o quadro do agente</string>
-    <string name="work_missions_search">Buscar uma missão</string>
+    <string name="work_missions_search">Buscar uma tarefa</string>
     <!-- Owner filter chip for cards nobody is assigned to. -->
     <string name="work_missions_nobody">Ninguém</string>
     <string name="work_missions_unreachable">Quadro inacessível</string>
     <string name="work_missions_no_match">Nenhum resultado</string>
     <string name="work_missions_no_match_body">Nenhum cartão diz isso. Limpe a pesquisa para ver o quadro inteiro.</string>
     <string name="work_missions_no_match_owner_body">Nenhum cartão deste responsável diz isso. Limpe a pesquisa para ver o quadro inteiro.</string>
-    <string name="work_missions_empty">Nenhuma missão no quadro</string>
-    <string name="work_missions_empty_body">Dê uma missão ao seu agente. A triagem a segura primeiro para uma especificação; senão, o despachante a pega.</string>
+    <string name="work_missions_empty">Nenhuma tarefa no quadro</string>
+    <string name="work_missions_empty_body">Dê uma tarefa ao seu agente. A triagem a segura primeiro para uma especificação; senão, o despachante a pega.</string>
     <string name="work_missions_unselect_lane">Desmarcar coluna</string>
     <string name="work_missions_select_all">Selecionar tudo</string>
     <string name="work_missions_clear_done">Limpar concluídas</string>
     <plurals name="work_missions_clear_title">
-        <item quantity="one">Limpar %d missão concluída?</item>
-        <item quantity="other">Limpar %d missões concluídas?</item>
+        <item quantity="one">Limpar %d tarefa concluída?</item>
+        <item quantity="other">Limpar %d tarefas concluídas?</item>
     </plurals>
     <plurals name="work_missions_archive_title">
-        <item quantity="one">Arquivar %d missão?</item>
-        <item quantity="other">Arquivar %d missões?</item>
+        <item quantity="one">Arquivar %d tarefa?</item>
+        <item quantity="other">Arquivar %d tarefas?</item>
     </plurals>
     <string name="work_missions_clear_body">Todos os cartões de Concluída saem do quadro.</string>
     <string name="work_missions_archive_body">Elas saem do quadro.</string>
@@ -384,9 +384,9 @@
     <string name="work_missions_archiving">Arquivando %1$d de %2$d…</string>
     <string name="work_missions_archiving_failed">Arquivando %1$d de %2$d… · %3$d falharam</string>
     <string name="work_missions_selected">%1$d selecionadas</string>
-    <string name="work_alerts_hint">Me avise quando as missões terminarem</string>
-    <string name="work_alerts_hint_body">Uma notificação quando uma missão é concluída, bloqueia ou é abandonada</string>
-    <string name="work_missions_give_mission">Dar uma missão</string>
+    <string name="work_alerts_hint">Me avise quando as tarefas terminarem</string>
+    <string name="work_alerts_hint_body">Uma notificação quando uma tarefa é concluída, bloqueia ou é abandonada</string>
+    <string name="work_missions_give_mission">Dar uma tarefa</string>
 
     <string name="work_edit">Editar</string>
     <string name="work_less">Menos</string>
@@ -406,7 +406,7 @@
         <item quantity="other">%d falhas</item>
     </plurals>
     <string name="work_mission_selected">Selecionada</string>
-    <string name="work_mission_load_failed">Não foi possível carregar esta missão: %1$s</string>
+    <string name="work_mission_load_failed">Não foi possível carregar esta tarefa: %1$s</string>
     <!-- Title of a worker session: %1$s = mission title, %2$d = run number. -->
     <string name="work_mission_run_title">%1$s · execução nº %2$d</string>
     <!-- %1$s = the agent\'s name, or "your agent". -->
@@ -486,18 +486,18 @@
     <string name="work_mission_priority">Prioridade — as mais altas rodam primeiro</string>
     <!-- Priority 0; higher ones show as P1, P2… -->
     <string name="work_mission_priority_normal">Normal</string>
-    <string name="work_mission_edit">Editar missão</string>
+    <string name="work_mission_edit">Editar tarefa</string>
     <string name="work_mission_owner">Responsável</string>
 
     <!-- Toasts and errors from the work screens. %1$s after a colon = the gateway\'s own error text. -->
     <string name="work_link_off">O Hermes Link está desativado — ative em Configurações</string>
     <string name="work_board_unavailable">quadro indisponível</string>
     <string name="work_gateway_no_answer">O gateway não respondeu.</string>
-    <string name="work_alerts_armed">Alertas de missões ativados — o celular avisa quando uma missão termina (Configurações ▸ Alertas de missões)</string>
+    <string name="work_alerts_armed">Alertas de tarefas ativados — o celular avisa quando uma tarefa termina (Configurações ▸ Alertas de tarefas)</string>
     <string name="work_alert_need_session">Abra uma sessão primeiro — os alertas chegam no último chat que você abriu</string>
     <string name="work_alert_failed">Falha no alerta: %1$s</string>
-    <string name="work_mission_created">Missão criada</string>
-    <string name="work_mission_created_triage">Missão criada (triagem)</string>
+    <string name="work_mission_created">Tarefa criada</string>
+    <string name="work_mission_created_triage">Tarefa criada (triagem)</string>
     <string name="work_create_failed">Falha ao criar: %1$s</string>
     <string name="work_comment_failed">Falha ao comentar: %1$s</string>
     <!-- %1$s = the card\'s new status from the gateway (e.g. ready). -->
@@ -506,7 +506,7 @@
     <string name="work_answered_stays">Respondido — o cartão fica onde está (o gateway ainda não consegue desbloquear)</string>
     <string name="work_answered">Respondido</string>
     <string name="work_reply_failed">Falha na resposta: %1$s</string>
-    <string name="work_approved">Aprovada — missão concluída</string>
+    <string name="work_approved">Aprovada — tarefa concluída</string>
     <string name="work_changes_requested_status">Mudanças pedidas — de volta para %1$s</string>
     <string name="work_changes_requested">Mudanças pedidas — de volta para quem implementa</string>
     <!-- %1$s = an action name such as Approve. -->
@@ -515,14 +515,14 @@
     <string name="work_model_pin_failed">Falha ao fixar o modelo: %1$s</string>
     <string name="work_depth_pin_failed">Falha ao fixar a profundidade: %1$s</string>
     <string name="work_mission_edit_refused">Edição recusada: %1$s</string>
-    <string name="work_mission_updated">Missão atualizada</string>
+    <string name="work_mission_updated">Tarefa atualizada</string>
     <!-- %1$s = a short git commit id. -->
     <string name="work_ship_committed">Commit %1$s feito</string>
     <string name="work_ship_committed_pushed">Commit %1$s feito e enviado</string>
     <!-- %1$s = git branch name. -->
     <string name="work_ship_pushed">Push de %1$s feito</string>
     <!-- Keep keryx.git.enabled as is: it is a config key. -->
-    <string name="work_ship_off">O Estaleiro está desativado no gateway (keryx.git.enabled).</string>
+    <string name="work_ship_off">Código está desativado no gateway (keryx.git.enabled).</string>
     <string name="work_job_scheduled">Trabalho agendado</string>
     <string name="work_job_updated">Trabalho atualizado</string>
     <string name="work_job_save_failed">Não foi possível salvar: %1$s</string>

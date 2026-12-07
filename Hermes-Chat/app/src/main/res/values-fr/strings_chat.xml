@@ -10,13 +10,13 @@
     <string name="chat_lens_unread">Non lues</string>
     <string name="chat_lens_archived">Archivées</string>
     <string name="chat_drawer_invites">Invitations</string>
-    <string name="chat_place_missions">Missions</string>
-    <string name="chat_place_runs">Exécutions</string>
+    <string name="chat_place_missions">Tâches</string>
+    <string name="chat_place_runs">Planification</string>
     <string name="chat_place_bots">Bots</string>
     <string name="chat_place_projects">Projets</string>
-    <string name="chat_place_shipyard">Chantier</string>
-    <string name="chat_place_archive">Archives</string>
-    <string name="chat_place_gateway">Passerelle</string>
+    <string name="chat_place_shipyard">Code</string>
+    <string name="chat_place_archive">Recherche</string>
+    <string name="chat_place_gateway">Connexion</string>
     <string name="chat_place_settings">Paramètres</string>
     <string name="chat_return_to">Retour à %1$s</string>
     <string name="chat_bot_light_manage">Gérer %1$s</string>
@@ -35,7 +35,7 @@
     <string name="chat_demo_gateway">passerelle de démo</string>
     <string name="chat_demo_gateway_page">La page de votre passerelle apparaîtra ici une fois connectée.</string>
     <string name="chat_connect">Connecter</string>
-    <string name="chat_open_gateway">Ouvrir la Passerelle</string>
+    <string name="chat_open_gateway">Ouvrir Connexion</string>
     <string name="chat_settings">Paramètres</string>
     <string name="chat_shelf_fold">Replier %1$s</string>
     <string name="chat_shelf_open">Déplier %1$s</string>
@@ -173,7 +173,7 @@
     <string name="chat_action_saved">Enregistré</string>
     <string name="chat_action_save">Enregistrer</string>
     <string name="chat_action_unsave">Retirer des enregistrements</string>
-    <string name="chat_action_keep_archive">Garder dans les Archives</string>
+    <string name="chat_action_keep_archive">Garder dans les enregistrements</string>
     <string name="chat_action_stop">Arrêter</string>
     <string name="chat_action_read_aloud">Lire à voix haute</string>
     <string name="chat_action_select">Sélectionner</string>
@@ -188,7 +188,7 @@
     <string name="chat_action_delete_desc">Supprimer le message</string>
     <string name="chat_reply_attachment">pièce jointe</string>
     <string name="chat_reply_message">message</string>
-    <string name="chat_archive_title">Archives</string>
+    <string name="chat_archive_title">Recherche</string>
     <string name="chat_archive_waking">réveil de l\'index…</string>
     <plurals name="chat_archive_reaching">
         <item quantity="one">%1$s mémorisé · chargement de l\'historique…</item>
@@ -217,7 +217,7 @@
     <string name="chat_archive_empty_body">L\'index se remplit au fil du parcours des sessions. Ensuite, chaque message vu par l\'appli est à une recherche près.</string>
     <string name="chat_archive_search_idle">Chaque message que l\'appli a vu, à une recherche près.</string>
     <string name="chat_archive_no_hits">Rien pour l\'instant pour « %1$s »</string>
-    <string name="chat_archive_opening">Ouverture des archives…</string>
+    <string name="chat_archive_opening">Ouverture de la recherche…</string>
     <string name="chat_archive_saved_empty_title">Rien de conservé pour l\'instant</string>
     <string name="chat_archive_saved_empty_body">Appuyez longuement sur un message et touchez le signet pour le garder ici.</string>
     <string name="chat_archive_looking">Recherche dans l\'index…</string>
@@ -306,7 +306,7 @@
     </plurals>
     <string name="chat_steps_fold">Replier les étapes</string>
     <string name="chat_steps_show">Afficher les étapes</string>
-    <string name="chat_tap_in_run">Suivre cette exécution en plein écran</string>
+    <string name="chat_tap_in_run">Regarder cette exécution</string>
     <string name="chat_state_open">Déplié</string>
     <string name="chat_state_folded">Replié</string>
     <string name="chat_approval_needed">Approbation requise</string>
@@ -493,7 +493,7 @@
     <string name="chat_hand_opens">OUVRE</string>
     <string name="chat_skill_distilled">Compétence distillée</string>
     <string name="chat_open_skill_forge">Ouvrir dans Skill Forge →</string>
-    <string name="chat_tap_in_turn">Suivre le tour en plein écran</string>
+    <string name="chat_tap_in_turn">Regarder le tour</string>
     <string name="chat_stream_dropped">Flux interrompu — reprise via la synchro Matrix…</string>
     <string name="chat_context_direct_only">Seule la porte directe peut détailler la fenêtre.</string>
     <string name="chat_context_read_failed">Impossible de lire la fenêtre</string>
@@ -525,7 +525,7 @@
     <string name="chat_show_drawing">afficher le dessin</string>
     <string name="chat_drawing">Dessin</string>
     <string name="chat_done">OK</string>
-    <string name="chat_art_mission_board">Un tableau de missions vide, avec le bâton du héraut appuyé dessus</string>
+    <string name="chat_art_mission_board">Un tableau de tâches vide, avec le bâton du héraut appuyé dessus</string>
     <string name="chat_art_winged_clock">Une horloge ailée entourée d\'une flèche courbe</string>
     <string name="chat_art_robot">Une tête de robot surmontée de l\'orbe ailé du héraut, une place vide de chaque côté</string>
     <string name="chat_art_folder">Un dossier contenant une page, avec une branche dessinée dessus</string>

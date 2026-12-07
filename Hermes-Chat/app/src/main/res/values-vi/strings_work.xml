@@ -49,7 +49,7 @@
     <string name="work_artifact_err_no_answer">Cổng không phản hồi.</string>
     <string name="work_artifact_err_download">Tải xuống thất bại.</string>
 
-    <string name="work_shipyard">Xưởng tàu</string>
+    <string name="work_shipyard">Mã nguồn</string>
     <string name="work_dismiss_error">Đóng lỗi này</string>
     <string name="work_ship_stage">Stage</string>
     <string name="work_ship_unstage">Bỏ stage</string>
@@ -210,7 +210,7 @@
     <string name="work_runs_script_no_transcript">script, không có bản ghi</string>
     <string name="work_runs_since_last">từ lượt chạy trước · %1$s</string>
     <string name="work_runs_delta_more">%1$s %2$d dòng nữa</string>
-    <string name="work_runs_older">%1$d lượt chạy cũ hơn trong Cổng ▸ Phiên</string>
+    <string name="work_runs_older">%1$d lượt chạy cũ hơn trong Kết nối ▸ Phiên</string>
     <string name="work_runs_failed_streak">LỖI %1$d LƯỢT LIÊN TIẾP</string>
     <string name="work_runs_last_failed">LƯỢT CHẠY CUỐI BỊ LỖI</string>
     <string name="work_runs_copy_error">Sao chép lỗi</string>
@@ -433,7 +433,7 @@
     <string name="work_ship_committed">Đã commit %1$s</string>
     <string name="work_ship_committed_pushed">Đã commit %1$s và push</string>
     <string name="work_ship_pushed">Đã push %1$s</string>
-    <string name="work_ship_off">Xưởng tàu đang tắt trên cổng (keryx.git.enabled).</string>
+    <string name="work_ship_off">Mã nguồn đang tắt trên cổng (keryx.git.enabled).</string>
     <string name="work_job_scheduled">Đã lên lịch tác vụ</string>
     <string name="work_job_updated">Đã cập nhật tác vụ</string>
     <string name="work_job_save_failed">Không lưu được: %1$s</string>
