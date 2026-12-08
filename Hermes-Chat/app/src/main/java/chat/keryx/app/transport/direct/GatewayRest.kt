@@ -488,6 +488,92 @@ class GatewayRest(
     }
 
     /**
+     * How big a file on the gateway host is, without moving its bytes (3.2 turn outputs): the
+     * dashboard's `GET /api/fs/stat`. Null when the host says there is no such file (never
+     * written, or removed since). A dashboard that predates the route is asked with a one-byte
+     * ranged `GET /api/files/download` instead, and its `Content-Range` names the size.
+     */
+    suspend fun fileSize(path: String): Result<Long?> = withContext(Dispatchers.IO) {
+        runCatching {
+            val q = java.net.URLEncoder.encode(path, "UTF-8")
+            val (code, body) = exchange("GET", "/api/fs/stat?path=$q", null).getOrThrow()
+            when {
+                code in 200..299 -> (json.parseToJsonElement(body).jsonObject["size"] as? JsonPrimitive)?.longOrNull
+                    ?: error("stat answered without a size")
+                code == 404 && body.contains("No such API endpoint") -> rangeProbe(q)
+                code == 404 -> null
+                else -> error("HTTP $code for /api/fs/stat" + body.take(160).let { if (it.isBlank()) "" else " — $it" })
+            }
+        }
+    }
+
+    private suspend fun rangeProbe(encodedPath: String): Long? {
+        val req = Request.Builder()
+            .url("$base/api/files/download?path=$encodedPath")
+            .header("Range", "bytes=0-0")
+            .apply { authHeader()?.let { header(it.first, it.second) } }
+            .build()
+        return client.newCall(req).execute().use { resp ->
+            when {
+                resp.code == 404 -> null
+                resp.code == 206 -> resp.header("Content-Range")?.substringAfterLast('/')?.toLongOrNull()
+                    ?: error("no Content-Range on a ranged reply")
+                resp.isSuccessful -> resp.body?.contentLength()?.takeIf { it >= 0 } ?: error("no length")
+                else -> error("HTTP ${resp.code} for /api/files/download")
+            }
+        }
+    }
+
+    /**
+     * A file off the gateway host, streamed to [dest] on the phone (3.2 turn outputs): never
+     * held in memory, so a long render or a big print file costs disk, not heap. [media]
+     * (audio, video) reads `GET /api/files/stream`, which has no size cap for media; anything
+     * else reads `/api/files/download` (the server's 100 MB cap). Refused past [maxBytes].
+     * Written beside [dest] and renamed in, so a cut transfer never leaves half a file.
+     */
+    suspend fun downloadToFile(
+        path: String,
+        dest: java.io.File,
+        maxBytes: Long,
+        media: Boolean = false,
+    ): Result<Long> = withContext(Dispatchers.IO) {
+        runCatching {
+            val route = if (media) "/api/files/stream" else "/api/files/download"
+            val req = Request.Builder()
+                .url("$base$route?path=" + java.net.URLEncoder.encode(path, "UTF-8"))
+                .apply { authHeader()?.let { header(it.first, it.second) } }
+                .build()
+            val dl = client.newBuilder().readTimeout(120, TimeUnit.SECONDS).build()
+            dl.newCall(req).execute().use { resp ->
+                if (!resp.isSuccessful) error("HTTP ${resp.code} for $route")
+                val body = resp.body ?: error("empty body for $route")
+                if (body.contentLength() > maxBytes) error("too large (${body.contentLength() / (1024 * 1024)} MB)")
+                dest.parentFile?.mkdirs()
+                val tmp = java.io.File(dest.parentFile, dest.name + ".part")
+                var total = 0L
+                try {
+                    body.byteStream().use { input ->
+                        tmp.outputStream().use { out ->
+                            val buf = ByteArray(64 * 1024)
+                            while (true) {
+                                val n = input.read(buf)
+                                if (n < 0) break
+                                total += n
+                                if (total > maxBytes) error("too large (over ${maxBytes / (1024 * 1024)} MB)")
+                                out.write(buf, 0, n)
+                            }
+                        }
+                    }
+                    if (!tmp.renameTo(dest)) error("could not keep $path")
+                } finally {
+                    tmp.delete()
+                }
+                total
+            }
+        }
+    }
+
+    /**
      * A text file off the gateway host, as the dashboard's spot editor reads it (2.13 artifact
      * viewer). [truncated] means the server stopped at its preview cap (512 KiB) and [text] is
      * the head of the file — fetch the whole thing through [downloadFile] then. [language] is

@@ -1983,6 +1983,49 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
         return captureToolShot(toolId, path).await()
     }
 
+    // ---- Turn outputs (3.2) ----------------------------------------------------------------
+    // What a turn's tools wrote, shown at the end of the turn with nothing asked of the agent
+    // (core TurnOutputs finds them; expandMediaTags attaches the row). Asked about only when a
+    // row is drawn: first its size (cheap, and the file may never have existed), then, for what
+    // the chat draws itself, the bytes, streamed to disk and kept by the call that wrote them.
+    private val outputStore = OutputStore(cacheDir?.let { java.io.File(it, "outputs") })
+    private val outputsInFlight = java.util.concurrent.ConcurrentHashMap<String, kotlinx.coroutines.Deferred<java.io.File?>>()
+    private val outputSizes = java.util.concurrent.ConcurrentHashMap<String, Long>()
+
+    override suspend fun outputSize(toolId: String, path: String): Long? {
+        val key = "$toolId\u0000$path"
+        outputSizes[key]?.let { return it }
+        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { outputStore.existing(toolId, path) }
+            ?.let { return it.length().also { n -> outputSizes[key] = n } }
+        val r = rest ?: return null
+        return r.fileSize(path).getOrElse { e ->
+            android.util.Log.w("KeryxGw", "output stat failed for $path: ${e.message}"); null
+        }?.also { outputSizes[key] = it }
+    }
+
+    override suspend fun outputFile(toolId: String, path: String, maxBytes: Long): String? {
+        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { outputStore.existing(toolId, path) }
+            ?.let { return it.takeIf { f -> f.length() <= maxBytes }?.path }
+        val key = "$toolId\u0000$path"
+        val job = outputsInFlight.getOrPut(key) {
+            scope.async(kotlinx.coroutines.Dispatchers.IO) {
+                val r = rest ?: return@async null
+                val dest = outputStore.fileOf(toolId, path) ?: return@async null
+                val kind = chat.keryx.core.protocol.TurnOutputs.kindOf(path)
+                val media = kind == chat.keryx.core.model.OutputKind.AUDIO || kind == chat.keryx.core.model.OutputKind.VIDEO
+                r.downloadToFile(path, dest, maxBytes, media).fold(
+                    onSuccess = { n ->
+                        outputSizes[key] = n
+                        outputStore.trim(keep = dest)
+                        dest
+                    },
+                    onFailure = { e -> android.util.Log.w("KeryxGw", "output fetch failed for $path: ${e.message}"); null },
+                )
+            }.also { d -> d.invokeOnCompletion { outputsInFlight.remove(key, d) } }
+        }
+        return job.await()?.takeIf { it.length() <= maxBytes }?.path
+    }
+
     override suspend fun mediaBytes(sessionId: String, eventId: String): ByteArray? {
         localMediaBytes.get(eventId)?.let { return it }
         val path = remoteMediaPaths[eventId] ?: recoverRemoteMediaPath(sessionId, eventId) ?: return null
@@ -2035,7 +2078,11 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
      * user's side.
      */
     private fun expandMediaTags(list: List<Message>): List<Message> =
-        MediaTags.expand(list) { id, path -> remoteMediaPaths[id] = path }
+        // Then the files each settled turn's tools wrote (3.2), as one row at the turn's end,
+        // minus what the agent just handed over above: the two passes share the media rows.
+        chat.keryx.core.protocol.TurnOutputs.attach(
+            MediaTags.expand(list) { id, path -> remoteMediaPaths[id] = path },
+        )
 
     /**
      * Image upload, desktop's remote-client path: `image.attach_bytes` queues the image on

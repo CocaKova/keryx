@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="outputs32_more">+%1$d أخرى</string>
+    <string name="outputs32_triangles">%1$s مثلث</string>
+    <string name="outputs32_model_cd">نموذج ثلاثي الأبعاد %1$s</string>
+    <string name="outputs32_model_unreadable">تعذّرت قراءة هذا النموذج</string>
+    <string name="outputs32_tap_to_play">انقر للتشغيل</string>
+    <string name="outputs32_fetching">جارٍ الجلب…</string>
+    <string name="outputs32_too_big">أكبر من أن يُعاين</string>
+</resources>

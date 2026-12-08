@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="outputs32_more">+%1$d נוספים</string>
+    <string name="outputs32_triangles">%1$s משולשים</string>
+    <string name="outputs32_model_cd">מודל תלת־ממדי %1$s</string>
+    <string name="outputs32_model_unreadable">לא ניתן לקרוא את המודל</string>
+    <string name="outputs32_tap_to_play">הקש להפעלה</string>
+    <string name="outputs32_fetching">מביא…</string>
+    <string name="outputs32_too_big">גדול מדי לתצוגה מקדימה</string>
+</resources>

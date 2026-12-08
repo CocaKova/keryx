@@ -302,6 +302,7 @@ fun HermesApp(viewModel: ChatViewModel) {
         }
     }
     val photoViewer = remember { chat.keryx.app.presentation.ui.components.PhotoViewerState() }
+    val modelViewer = remember { chat.keryx.app.presentation.model3d.ModelViewerState() }
     // The demo (3.0 first run): leaving it is the sign-in, on a fresh process spine.
     val appContext = androidx.compose.ui.platform.LocalContext.current
     fun leaveDemo() {
@@ -443,6 +444,7 @@ fun HermesApp(viewModel: ChatViewModel) {
         chat.keryx.app.presentation.ui.components.LocalKeryxHaptics provides keryxHaptics,
         chat.keryx.app.presentation.artifact.LocalArtifactOpener provides artifactOpener,
         chat.keryx.app.presentation.ui.components.LocalPhotoViewer provides photoViewer,
+        chat.keryx.app.presentation.model3d.LocalModelViewer provides modelViewer,
         chat.keryx.app.presentation.ui.components.LocalKeryxSnack provides snack,
         LocalHeraldConfig provides HeraldConfig(
             ids = chat.keryx.core.model.Heralds.parseIds(heraldIds),
@@ -1028,6 +1030,8 @@ fun HermesApp(viewModel: ChatViewModel) {
     // The photo viewer (3.2): one for the whole app, above every place, so a photo grows out
     // of the bubble or stack it sits in and shrinks back into it. Under the tour, which points.
     chat.keryx.app.presentation.ui.components.PhotoViewerLayer(photoViewer)
+    // The 3D viewer (3.2), hosted the same way: a print file grows out of its card.
+    chat.keryx.app.presentation.model3d.ModelViewerLayer(modelViewer)
     chat.keryx.app.presentation.tour.TourOverlay(
         controller = tour,
         registry = tourRegistry,

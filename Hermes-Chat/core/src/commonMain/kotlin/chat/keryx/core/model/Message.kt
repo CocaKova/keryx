@@ -39,6 +39,9 @@ data class Message(
     /** Set when this message IS a failed turn (2.10): the gateway's own account of which layer
      *  broke. Renders as the failure card, never as a reply that happens to say "Error:". */
     val failure: TurnFailure? = null,
+    /** Files the turn's tools wrote that Keryx can show (3.2, [chat.keryx.core.protocol.TurnOutputs]).
+     *  Set only on the one row that row-closes a settled turn; empty everywhere else. */
+    val outputs: List<TurnOutput> = emptyList(),
 )
 
 /**

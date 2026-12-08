@@ -157,6 +157,9 @@ class ChatViewModel(
         fun previewOf(m: Message): String {
             val who = if (m.sender == SenderType.ME) "You: " else ""
             val body = when {
+                // A turn's files (3.2): the first by name, the rest counted.
+                m.outputs.isNotEmpty() -> "📎 " + m.outputs.first().name +
+                    (if (m.outputs.size > 1) " +${m.outputs.size - 1}" else "")
                 m.mediaKind == chat.keryx.core.model.MediaKind.IMAGE ->
                     "🖼 " + (m.content.takeIf { it.isNotBlank() && it != m.fileName } ?: "Photo")
                 m.mediaKind != null -> "📎 ${m.fileName.ifBlank { "Attachment" }}"

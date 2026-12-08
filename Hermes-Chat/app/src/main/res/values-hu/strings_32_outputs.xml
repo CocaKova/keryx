@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="outputs32_more">+%1$d további</string>
+    <string name="outputs32_triangles">%1$s háromszög</string>
+    <string name="outputs32_model_cd">3D modell: %1$s</string>
+    <string name="outputs32_model_unreadable">A modell nem olvasható</string>
+    <string name="outputs32_tap_to_play">Koppints a lejátszáshoz</string>
+    <string name="outputs32_fetching">Letöltés…</string>
+    <string name="outputs32_too_big">Túl nagy az előnézethez</string>
+</resources>

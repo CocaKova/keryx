@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="outputs32_more">আরও +%1$d</string>
+    <string name="outputs32_triangles">%1$s ত্রিভুজ</string>
+    <string name="outputs32_model_cd">3D মডেল %1$s</string>
+    <string name="outputs32_model_unreadable">এই মডেলটি পড়া যায়নি</string>
+    <string name="outputs32_tap_to_play">চালাতে ট্যাপ করুন</string>
+    <string name="outputs32_fetching">আনা হচ্ছে…</string>
+    <string name="outputs32_too_big">প্রিভিউয়ের জন্য খুব বড়</string>
+</resources>

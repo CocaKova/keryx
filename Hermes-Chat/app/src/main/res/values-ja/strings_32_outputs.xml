@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="outputs32_more">他 %1$d 件</string>
+    <string name="outputs32_triangles">%1$s 個の三角形</string>
+    <string name="outputs32_model_cd">3D モデル %1$s</string>
+    <string name="outputs32_model_unreadable">このモデルを読み込めませんでした</string>
+    <string name="outputs32_tap_to_play">タップして再生</string>
+    <string name="outputs32_fetching">取得中…</string>
+    <string name="outputs32_too_big">大きすぎてプレビューできません</string>
+</resources>

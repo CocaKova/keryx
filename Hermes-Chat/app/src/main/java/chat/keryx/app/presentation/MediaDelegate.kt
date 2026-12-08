@@ -92,6 +92,26 @@ class MediaDelegate(
         return deferred.await()
     }
 
+    // What the outputs rows already learned, readable without suspending: a row that is known
+    // to be there draws at once, and one known to be empty takes no room. -1 = not there.
+    private val outputSizes = java.util.concurrent.ConcurrentHashMap<String, Long>()
+    private fun outputKey(o: chat.keryx.core.model.TurnOutput) = o.toolId + "\u0000" + o.path
+
+    /** A file a turn wrote (3.2): its size on the host (or as kept), null when it isn't there. */
+    suspend fun outputSize(output: chat.keryx.core.model.TurnOutput): Long? {
+        peekOutputSize(output)?.let { return it.takeIf { n -> n >= 0 } }
+        val size = transport.outputSize(output.toolId, output.path)
+        outputSizes[outputKey(output)] = size ?: -1L
+        return size
+    }
+
+    /** What [outputSize] answered before: the size, -1 for "not there", null when never asked. */
+    fun peekOutputSize(output: chat.keryx.core.model.TurnOutput): Long? = outputSizes[outputKey(output)]
+
+    /** That file on the phone, fetched once (streamed to disk) and kept by the call that wrote it. */
+    suspend fun outputFile(output: chat.keryx.core.model.TurnOutput, maxBytes: Long): java.io.File? =
+        transport.outputFile(output.toolId, output.path, maxBytes)?.let { java.io.File(it) }
+
     // Drawer previews: the latest meaningful message per room, fetched lazily (only when a drawer
     // row actually composes) and cached against the room's last-event timestamp so re-opening the
     // drawer is free until new activity lands. Deliberately NOT folded into the rooms flow — that

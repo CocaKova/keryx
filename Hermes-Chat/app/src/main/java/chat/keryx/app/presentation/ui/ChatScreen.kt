@@ -849,6 +849,14 @@ fun ChatScreen(
         // reference would recompose every row under it.
         val toolShotLoader: suspend (chat.keryx.core.model.ToolCall) -> ByteArray? =
             remember(viewModel) { { call -> viewModel.media.loadToolShot(call) } }
+        val outputAccess = remember(viewModel) {
+            object : chat.keryx.app.presentation.ui.components.OutputAccess {
+                override suspend fun size(output: chat.keryx.core.model.TurnOutput) = viewModel.media.outputSize(output)
+                override fun peek(output: chat.keryx.core.model.TurnOutput) = viewModel.media.peekOutputSize(output)
+                override suspend fun file(output: chat.keryx.core.model.TurnOutput, maxBytes: Long) =
+                    viewModel.media.outputFile(output, maxBytes)
+            }
+        }
         // Whose face works in this chat (3.2): the session's agent, else the gateway's own bot.
         val botRoster by viewModel.bots.roster.collectAsState()
         val botLocalFaces by viewModel.bots.localFaces.collectAsState()
@@ -900,6 +908,8 @@ fun ChatScreen(
             chat.keryx.app.presentation.ui.components.LocalWorkLabel provides viewModel.workLabel,
             // Screenshots under the calls that took them (3.1).
             chat.keryx.app.presentation.ui.components.LocalToolShotLoader provides toolShotLoader,
+            // Files the turn's tools wrote, at the end of the turn (3.2).
+            chat.keryx.app.presentation.ui.components.LocalOutputAccess provides outputAccess,
             // The Mascot loading style wears this chat's agent (3.2).
             chat.keryx.app.presentation.ui.components.LocalWorkingFace provides workingFace,
         ) {
@@ -1092,6 +1102,10 @@ fun ChatScreen(
                         )
                         is ChatRenderItem.Single -> {
                             val message = item.message
+                            // A turn's files (3.2) take a row only once one of them is known to be there.
+                            if (message.outputs.isNotEmpty() &&
+                                !chat.keryx.app.presentation.ui.components.rememberAnyOutputPresent(message.outputs)
+                            ) return@Box
                             MessageRow(
                                 item = item,
                                 replyTo = message.replyToId?.takeUnless { item.suppressQuote }?.let { byId[it] },

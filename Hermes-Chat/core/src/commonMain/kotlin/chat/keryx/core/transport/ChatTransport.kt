@@ -53,6 +53,14 @@ interface ChatTransport {
      *  when it landed or fetched from the gateway host; null where the door has no way to it. */
     suspend fun toolShotBytes(toolId: String, path: String): ByteArray? = null
 
+    /** A file a turn wrote ([chat.keryx.core.model.TurnOutput]): its size in bytes as kept on the
+     *  phone or as the host has it now; null when it is not there or the door can't say. */
+    suspend fun outputSize(toolId: String, path: String): Long? = null
+
+    /** A copy of that file on the phone (its local path), fetched once and kept under [toolId];
+     *  null when it can't be had or is over [maxBytes]. */
+    suspend fun outputFile(toolId: String, path: String, maxBytes: Long): String? = null
+
     /** Upload and send a media attachment (image -> image, otherwise file). A non-null [caption]
      *  rides with the media so text + media land as one turn. */
     suspend fun sendAttachment(roomId: String, bytes: ByteArray, fileName: String, contentType: String, caption: String? = null)

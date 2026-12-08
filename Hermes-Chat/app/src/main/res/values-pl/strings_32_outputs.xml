@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="outputs32_more">+%1$d więcej</string>
+    <string name="outputs32_triangles">Trójkąty: %1$s</string>
+    <string name="outputs32_model_cd">Model 3D %1$s</string>
+    <string name="outputs32_model_unreadable">Nie udało się odczytać modelu</string>
+    <string name="outputs32_tap_to_play">Dotknij, aby odtworzyć</string>
+    <string name="outputs32_fetching">Pobieranie…</string>
+    <string name="outputs32_too_big">Za duży na podgląd</string>
+</resources>

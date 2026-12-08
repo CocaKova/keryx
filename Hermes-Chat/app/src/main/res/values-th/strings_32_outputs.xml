@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="outputs32_more">อีก +%1$d</string>
+    <string name="outputs32_triangles">%1$s สามเหลี่ยม</string>
+    <string name="outputs32_model_cd">โมเดล 3 มิติ %1$s</string>
+    <string name="outputs32_model_unreadable">อ่านโมเดลนี้ไม่ได้</string>
+    <string name="outputs32_tap_to_play">แตะเพื่อเล่น</string>
+    <string name="outputs32_fetching">กำลังดึงข้อมูล…</string>
+    <string name="outputs32_too_big">ใหญ่เกินกว่าจะแสดงตัวอย่าง</string>
+</resources>

@@ -339,7 +339,10 @@ fun MessageBubble(
                 Column {
                     if (replyTo != null) ReplyQuote(replyTo, appearance.textColor, onClick = onQuoteClick)
                     val mediaKind = message.mediaKind
-                    if (mediaKind != null) {
+                    if (message.outputs.isNotEmpty()) {
+                        // The files the turn's tools wrote (3.2), handed over without being asked.
+                        TurnOutputsRow(message.outputs, appearance.textColor, message.roomId)
+                    } else if (mediaKind != null) {
                         MessageMedia(
                             loadKey = message.id,
                             kind = mediaKind,

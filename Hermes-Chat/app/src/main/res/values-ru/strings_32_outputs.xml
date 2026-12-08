@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="outputs32_more">Ещё %1$d</string>
+    <string name="outputs32_triangles">Треугольников: %1$s</string>
+    <string name="outputs32_model_cd">3D-модель %1$s</string>
+    <string name="outputs32_model_unreadable">Не удалось прочитать модель</string>
+    <string name="outputs32_tap_to_play">Нажмите, чтобы воспроизвести</string>
+    <string name="outputs32_fetching">Загрузка…</string>
+    <string name="outputs32_too_big">Слишком большой для просмотра</string>
+</resources>

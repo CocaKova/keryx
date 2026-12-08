@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="outputs32_more">+%1$d în plus</string>
+    <string name="outputs32_triangles">%1$s triunghiuri</string>
+    <string name="outputs32_model_cd">Model 3D %1$s</string>
+    <string name="outputs32_model_unreadable">Modelul nu a putut fi citit</string>
+    <string name="outputs32_tap_to_play">Atinge pentru redare</string>
+    <string name="outputs32_fetching">Se preia…</string>
+    <string name="outputs32_too_big">Prea mare pentru previzualizare</string>
+</resources>

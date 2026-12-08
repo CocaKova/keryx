@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="outputs32_more">+%1$d tane daha</string>
+    <string name="outputs32_triangles">%1$s üçgen</string>
+    <string name="outputs32_model_cd">3D model %1$s</string>
+    <string name="outputs32_model_unreadable">Bu model okunamadı</string>
+    <string name="outputs32_tap_to_play">Oynatmak için dokunun</string>
+    <string name="outputs32_fetching">Getiriliyor…</string>
+    <string name="outputs32_too_big">Önizleme için çok büyük</string>
+</resources>

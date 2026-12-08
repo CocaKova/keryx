@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="outputs32_more">+%1$d개 더</string>
+    <string name="outputs32_triangles">삼각형 %1$s개</string>
+    <string name="outputs32_model_cd">3D 모델 %1$s</string>
+    <string name="outputs32_model_unreadable">이 모델을 읽을 수 없습니다</string>
+    <string name="outputs32_tap_to_play">탭하여 재생</string>
+    <string name="outputs32_fetching">가져오는 중…</string>
+    <string name="outputs32_too_big">미리 보기에는 너무 큽니다</string>
+</resources>

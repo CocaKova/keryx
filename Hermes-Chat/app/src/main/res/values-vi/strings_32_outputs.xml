@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="outputs32_more">+%1$d nữa</string>
+    <string name="outputs32_triangles">%1$s tam giác</string>
+    <string name="outputs32_model_cd">Mô hình 3D %1$s</string>
+    <string name="outputs32_model_unreadable">Không đọc được mô hình này</string>
+    <string name="outputs32_tap_to_play">Nhấn để phát</string>
+    <string name="outputs32_fetching">Đang tải…</string>
+    <string name="outputs32_too_big">Quá lớn để xem trước</string>
+</resources>
