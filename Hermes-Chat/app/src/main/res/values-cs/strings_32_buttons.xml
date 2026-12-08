@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="btn32_action">Tlačítko</string>
+    <string name="btn32_make">Udělat z toho tlačítko</string>
+    <string name="btn32_runs_alone">Jedno klepnutí to spustí na bráně, bez přemýšlení agenta.</string>
+    <string name="btn32_name">Název</string>
+    <string name="btn32_what_runs">Co spouští</string>
+    <string name="btn32_asks">Ptá se před každým spuštěním</string>
+    <string name="btn32_save">Vytvořit tlačítko</string>
+    <string name="btn32_made">Tlačítko vytvořeno: %1$s</string>
+    <string name="btn32_make_failed">Tlačítko se nepodařilo vytvořit: %1$s</string>
+    <string name="btn32_no_command">V tomto kole neběžel žádný příkaz, takže není co opakovat.</string>
+    <string name="btn32_thinking">Toto kolo potřebovalo přemýšlení agenta (hledání, čtení, rozhodování), ne jeden pevný příkaz, takže z něj tlačítko být nemůže.</string>
+    <string name="btn32_too_many">Na jedno tlačítko to bylo příliš mnoho různých příkazů.</string>
+    <string name="btn32_buttons">Tlačítka</string>
+    <string name="btn32_done">Hotovo</string>
+    <string name="btn32_run_q">Spustit %1$s?</string>
+    <string name="btn32_run">Spustit</string>
+    <string name="btn32_delete_q">Smazat %1$s?</string>
+    <string name="btn32_tile">Spustit tlačítko</string>
+    <string name="btn32_none">Zatím žádná tlačítka. Podržte něco, o co jste agenta požádali, a klepněte na Tlačítko.</string>
+</resources>

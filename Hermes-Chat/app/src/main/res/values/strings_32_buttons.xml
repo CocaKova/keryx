@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 3.2 Action buttons: one tap runs a command the agent ran once, without the agent.
+     A "button" is the user's word; never "job", "cron" or "script" here. -->
+<resources>
+    <!-- The message menu's action (short: it sits under an icon) -->
+    <string name="btn32_action">Button</string>
+    <string name="btn32_make">Make this a button</string>
+    <string name="btn32_runs_alone">One tap runs this on the gateway, without the agent thinking.</string>
+    <string name="btn32_name">Name</string>
+    <string name="btn32_what_runs">What it runs</string>
+    <string name="btn32_asks">Asks before every run</string>
+    <string name="btn32_save">Make button</string>
+    <!-- %1$s = the button's name -->
+    <string name="btn32_made">Button made: %1$s</string>
+    <!-- %1$s = the gateway's reason -->
+    <string name="btn32_make_failed">Couldn\'t make the button: %1$s</string>
+    <string name="btn32_no_command">No command ran in this turn, so there is nothing fixed to repeat.</string>
+    <string name="btn32_thinking">This turn needed the agent\'s thinking (searching, reading, deciding), not one fixed command, so it can\'t be a button.</string>
+    <string name="btn32_too_many">This took too many different commands to be one button.</string>
+    <string name="btn32_buttons">Buttons</string>
+    <string name="btn32_done">Done</string>
+    <!-- %1$s = the button's name -->
+    <string name="btn32_run_q">Run %1$s?</string>
+    <string name="btn32_run">Run</string>
+    <!-- %1$s = the button's name -->
+    <string name="btn32_delete_q">Delete %1$s?</string>
+    <!-- The Quick Settings tile's label -->
+    <string name="btn32_tile">Run a button</string>
+    <string name="btn32_none">No buttons yet. Long-press something you asked the agent to do, then tap Button.</string>
+</resources>

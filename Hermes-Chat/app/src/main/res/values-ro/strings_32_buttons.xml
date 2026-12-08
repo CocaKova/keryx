@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="btn32_action">Buton</string>
+    <string name="btn32_make">Fă din asta un buton</string>
+    <string name="btn32_runs_alone">O atingere rulează asta pe gateway, fără ca agentul să gândească.</string>
+    <string name="btn32_name">Nume</string>
+    <string name="btn32_what_runs">Ce rulează</string>
+    <string name="btn32_asks">Întreabă înainte de fiecare rulare</string>
+    <string name="btn32_save">Creează butonul</string>
+    <string name="btn32_made">Buton creat: %1$s</string>
+    <string name="btn32_make_failed">Butonul nu a putut fi creat: %1$s</string>
+    <string name="btn32_no_command">Nicio comandă nu a rulat în această tură, deci nu e nimic fix de repetat.</string>
+    <string name="btn32_thinking">Această tură a avut nevoie de gândirea agentului (căutare, citire, decizie), nu de o comandă fixă, deci nu poate deveni buton.</string>
+    <string name="btn32_too_many">Au fost prea multe comenzi diferite pentru un singur buton.</string>
+    <string name="btn32_buttons">Butoane</string>
+    <string name="btn32_done">Gata</string>
+    <string name="btn32_run_q">Rulezi %1$s?</string>
+    <string name="btn32_run">Rulează</string>
+    <string name="btn32_delete_q">Ștergi %1$s?</string>
+    <string name="btn32_tile">Rulează un buton</string>
+    <string name="btn32_none">Încă nu ai butoane. Apasă lung pe ceva ce i-ai cerut agentului, apoi atinge Buton.</string>
+</resources>

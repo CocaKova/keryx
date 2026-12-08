@@ -37,7 +37,14 @@ internal class MessageRowActions(
     private val ttsState: State<TtsController.State>,
     private val speak: State<(Message) -> Unit>,
     private val jump: State<(String) -> Unit>,
+    private val buttons: chat.keryx.app.buttons.ButtonBoard? = null,
 ) {
+    /** Buttons run on the direct door's dashboard; elsewhere the action is not offered. */
+    val canMakeButton: Boolean get() = buttons != null && viewModel.transportIsDirect
+
+    /** 3.2: what the agent ran for this message's turn, offered as a one-tap button. */
+    fun makeButton(m: Message) { buttons?.propose(messages.value, m.id) }
+
     fun reply(m: Message) = viewModel.setReplyTarget(m)
     fun react(m: Message, emoji: String) = viewModel.media.sendReaction(m.id, emoji)
     fun jumpTo(id: String) = jump.value(id)
@@ -213,6 +220,12 @@ internal fun MessageRow(
                 (message.sender == SenderType.ME || message.sender == SenderType.HERMES)
             ) {
                 { actions.branch(message) }
+            } else null,
+            // Make a button (3.2): your request, or the agent's reply to it — the turn either way.
+            onMakeButton = if (actions.canMakeButton && message.content.isNotBlank() &&
+                (message.sender == SenderType.ME || message.sender == SenderType.HERMES)
+            ) {
+                { actions.makeButton(message) }
             } else null,
             // Edit & resend (2.16): your own words back in the composer.
             onEdit = if (message.sender == SenderType.ME && message.content.isNotBlank()) {

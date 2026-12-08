@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="btn32_action">Düğme</string>
+    <string name="btn32_make">Bunu düğme yap</string>
+    <string name="btn32_runs_alone">Tek dokunuş bunu ağ geçidinde çalıştırır, ajan düşünmeden.</string>
+    <string name="btn32_name">Ad</string>
+    <string name="btn32_what_runs">Ne çalıştırır</string>
+    <string name="btn32_asks">Her çalıştırmadan önce sorar</string>
+    <string name="btn32_save">Düğme oluştur</string>
+    <string name="btn32_made">Düğme oluşturuldu: %1$s</string>
+    <string name="btn32_make_failed">Düğme oluşturulamadı: %1$s</string>
+    <string name="btn32_no_command">Bu turda hiçbir komut çalışmadı, yani tekrarlanacak sabit bir şey yok.</string>
+    <string name="btn32_thinking">Bu tur ajanın düşünmesini gerektirdi (arama, okuma, karar verme), tek bir sabit komut değil; bu yüzden düğme olamaz.</string>
+    <string name="btn32_too_many">Tek bir düğme için çok fazla farklı komut vardı.</string>
+    <string name="btn32_buttons">Düğmeler</string>
+    <string name="btn32_done">Tamam</string>
+    <string name="btn32_run_q">%1$s çalıştırılsın mı?</string>
+    <string name="btn32_run">Çalıştır</string>
+    <string name="btn32_delete_q">%1$s silinsin mi?</string>
+    <string name="btn32_tile">Bir düğmeyi çalıştır</string>
+    <string name="btn32_none">Henüz düğme yok. Ajandan istediğin bir şeye uzun bas, sonra Düğme\'ye dokun.</string>
+</resources>

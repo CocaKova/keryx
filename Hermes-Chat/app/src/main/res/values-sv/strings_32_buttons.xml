@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="btn32_action">Knapp</string>
+    <string name="btn32_make">Gör det här till en knapp</string>
+    <string name="btn32_runs_alone">Ett tryck kör det här på gatewayen, utan att agenten tänker.</string>
+    <string name="btn32_name">Namn</string>
+    <string name="btn32_what_runs">Vad den kör</string>
+    <string name="btn32_asks">Frågar före varje körning</string>
+    <string name="btn32_save">Skapa knapp</string>
+    <string name="btn32_made">Knapp skapad: %1$s</string>
+    <string name="btn32_make_failed">Kunde inte skapa knappen: %1$s</string>
+    <string name="btn32_no_command">Inget kommando kördes i den här omgången, så det finns inget fast att upprepa.</string>
+    <string name="btn32_thinking">Den här omgången behövde agentens tänkande (söka, läsa, bestämma), inte ett fast kommando, så den kan inte bli en knapp.</string>
+    <string name="btn32_too_many">Det var för många olika kommandon för en knapp.</string>
+    <string name="btn32_buttons">Knappar</string>
+    <string name="btn32_done">Klart</string>
+    <string name="btn32_run_q">Köra %1$s?</string>
+    <string name="btn32_run">Kör</string>
+    <string name="btn32_delete_q">Ta bort %1$s?</string>
+    <string name="btn32_tile">Kör en knapp</string>
+    <string name="btn32_none">Inga knappar än. Tryck länge på något du bad agenten göra och tryck på Knapp.</string>
+</resources>

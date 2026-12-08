@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="btn32_action">ปุ่ม</string>
+    <string name="btn32_make">ทำเป็นปุ่ม</string>
+    <string name="btn32_runs_alone">แตะครั้งเดียวก็รันสิ่งนี้บนเกตเวย์ โดยไม่ต้องให้เอเจนต์คิด</string>
+    <string name="btn32_name">ชื่อ</string>
+    <string name="btn32_what_runs">สิ่งที่รัน</string>
+    <string name="btn32_asks">ถามก่อนรันทุกครั้ง</string>
+    <string name="btn32_save">สร้างปุ่ม</string>
+    <string name="btn32_made">สร้างปุ่มแล้ว: %1$s</string>
+    <string name="btn32_make_failed">สร้างปุ่มไม่ได้: %1$s</string>
+    <string name="btn32_no_command">รอบนี้ไม่มีคำสั่งใดถูกรัน จึงไม่มีอะไรตายตัวให้ทำซ้ำ</string>
+    <string name="btn32_thinking">รอบนี้ต้องใช้การคิดของเอเจนต์ (ค้นหา อ่าน ตัดสินใจ) ไม่ใช่คำสั่งตายตัวคำสั่งเดียว จึงทำเป็นปุ่มไม่ได้</string>
+    <string name="btn32_too_many">มีคำสั่งต่างกันมากเกินไปสำหรับปุ่มเดียว</string>
+    <string name="btn32_buttons">ปุ่ม</string>
+    <string name="btn32_done">เสร็จแล้ว</string>
+    <string name="btn32_run_q">รัน %1$s ไหม</string>
+    <string name="btn32_run">รัน</string>
+    <string name="btn32_delete_q">ลบ %1$s ไหม</string>
+    <string name="btn32_tile">รันปุ่ม</string>
+    <string name="btn32_none">ยังไม่มีปุ่ม กดค้างที่สิ่งที่คุณขอให้เอเจนต์ทำ แล้วแตะ ปุ่ม</string>
+</resources>

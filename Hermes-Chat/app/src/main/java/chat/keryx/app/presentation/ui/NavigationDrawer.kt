@@ -408,8 +408,11 @@ fun NavigationDrawerContent(
         ) {
             // The drawer opening is the moment to know: the doors' probes and the roster.
             val petInfo by viewModel.pet.petInfo.collectAsState()
+            val buttonBoard = chat.keryx.app.presentation.ui.components.rememberButtonBoard()
             LaunchedEffect(drawerVisible) {
                 if (drawerVisible) {
+                    // Action buttons (3.2): renamed or removed on another phone or the Desktop.
+                    if (direct) buttonBoard?.refresh()
                     // The agent page's pet (its hero wears it); fetched lazily, as before.
                     if (petInfo == null) viewModel.pet.refreshPet()
                     // The project chips' probe (no-op on Matrix).
@@ -515,6 +518,12 @@ fun NavigationDrawerContent(
                     )
                 }
             }
+
+            // Action buttons (3.2): one tap runs a command the agent ran once, without the agent.
+            // The row is there only when there are buttons, and steps aside while you search.
+            if (direct && !searchActive) chat.keryx.app.presentation.ui.components.ButtonsStrip(
+                modifier = Modifier.padding(bottom = KeryxSpacing.m),
+            )
 
             // Deep search rides the same field on the direct door: after a typing pause the
             // gateway's server-side FTS answers over message CONTENT, which the local title

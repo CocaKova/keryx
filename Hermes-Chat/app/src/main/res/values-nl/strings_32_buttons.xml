@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="btn32_action">Knop</string>
+    <string name="btn32_make">Maak hier een knop van</string>
+    <string name="btn32_runs_alone">Eén tik voert dit uit op de gateway, zonder dat de agent nadenkt.</string>
+    <string name="btn32_name">Naam</string>
+    <string name="btn32_what_runs">Wat hij uitvoert</string>
+    <string name="btn32_asks">Vraagt het voor elke keer</string>
+    <string name="btn32_save">Knop maken</string>
+    <string name="btn32_made">Knop gemaakt: %1$s</string>
+    <string name="btn32_make_failed">Kon de knop niet maken: %1$s</string>
+    <string name="btn32_no_command">In deze beurt is geen opdracht uitgevoerd, dus er is niets vasts om te herhalen.</string>
+    <string name="btn32_thinking">Deze beurt vroeg het denkwerk van de agent (zoeken, lezen, kiezen), geen vaste opdracht, dus het kan geen knop worden.</string>
+    <string name="btn32_too_many">Dit waren te veel verschillende opdrachten voor één knop.</string>
+    <string name="btn32_buttons">Knoppen</string>
+    <string name="btn32_done">Klaar</string>
+    <string name="btn32_run_q">%1$s uitvoeren?</string>
+    <string name="btn32_run">Uitvoeren</string>
+    <string name="btn32_delete_q">%1$s verwijderen?</string>
+    <string name="btn32_tile">Knop uitvoeren</string>
+    <string name="btn32_none">Nog geen knoppen. Houd iets ingedrukt dat je de agent vroeg en tik op Knop.</string>
+</resources>

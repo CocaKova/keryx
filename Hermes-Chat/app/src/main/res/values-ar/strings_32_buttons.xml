@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="btn32_action">زر</string>
+    <string name="btn32_make">اجعله زرًا</string>
+    <string name="btn32_runs_alone">لمسة واحدة تشغّله على البوابة، دون أن يفكر الوكيل.</string>
+    <string name="btn32_name">الاسم</string>
+    <string name="btn32_what_runs">ما يشغّله</string>
+    <string name="btn32_asks">يسأل قبل كل تشغيل</string>
+    <string name="btn32_save">إنشاء الزر</string>
+    <string name="btn32_made">تم إنشاء الزر: %1$s</string>
+    <string name="btn32_make_failed">تعذّر إنشاء الزر: %1$s</string>
+    <string name="btn32_no_command">لم يُشغَّل أي أمر في هذا الدور، فلا يوجد شيء ثابت لتكراره.</string>
+    <string name="btn32_thinking">احتاج هذا الدور إلى تفكير الوكيل (بحث وقراءة وقرار)، لا إلى أمر ثابت واحد، لذا لا يمكن أن يصبح زرًا.</string>
+    <string name="btn32_too_many">كانت الأوامر المختلفة أكثر من أن تكون زرًا واحدًا.</string>
+    <string name="btn32_buttons">الأزرار</string>
+    <string name="btn32_done">تم</string>
+    <string name="btn32_run_q">تشغيل %1$s؟</string>
+    <string name="btn32_run">تشغيل</string>
+    <string name="btn32_delete_q">حذف %1$s؟</string>
+    <string name="btn32_tile">تشغيل زر</string>
+    <string name="btn32_none">لا أزرار بعد. اضغط مطولًا على شيء طلبته من الوكيل، ثم اضغط زر.</string>
+</resources>

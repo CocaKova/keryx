@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="btn32_action">按鈕</string>
+    <string name="btn32_make">做成按鈕</string>
+    <string name="btn32_runs_alone">輕觸一下就在閘道上執行,不需要代理思考。</string>
+    <string name="btn32_name">名稱</string>
+    <string name="btn32_what_runs">執行內容</string>
+    <string name="btn32_asks">每次執行前都會確認</string>
+    <string name="btn32_save">建立按鈕</string>
+    <string name="btn32_made">已建立按鈕:%1$s</string>
+    <string name="btn32_make_failed">無法建立按鈕:%1$s</string>
+    <string name="btn32_no_command">這一輪沒有執行任何指令,所以沒有可重複的固定動作。</string>
+    <string name="btn32_thinking">這一輪需要代理思考(搜尋、閱讀、判斷),而不是一條固定指令,所以無法做成按鈕。</string>
+    <string name="btn32_too_many">指令種類太多,無法做成一個按鈕。</string>
+    <string name="btn32_buttons">按鈕</string>
+    <string name="btn32_done">完成</string>
+    <string name="btn32_run_q">要執行「%1$s」嗎?</string>
+    <string name="btn32_run">執行</string>
+    <string name="btn32_delete_q">要刪除「%1$s」嗎?</string>
+    <string name="btn32_tile">執行按鈕</string>
+    <string name="btn32_none">還沒有按鈕。長按你請代理做過的事,然後輕觸「按鈕」。</string>
+</resources>

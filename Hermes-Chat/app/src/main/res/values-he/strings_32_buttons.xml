@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="btn32_action">כפתור</string>
+    <string name="btn32_make">הפוך לכפתור</string>
+    <string name="btn32_runs_alone">הקשה אחת מריצה את זה בשער, בלי שהסוכן יחשוב.</string>
+    <string name="btn32_name">שם</string>
+    <string name="btn32_what_runs">מה הוא מריץ</string>
+    <string name="btn32_asks">שואל לפני כל הרצה</string>
+    <string name="btn32_save">צור כפתור</string>
+    <string name="btn32_made">הכפתור נוצר: %1$s</string>
+    <string name="btn32_make_failed">לא ניתן ליצור את הכפתור: %1$s</string>
+    <string name="btn32_no_command">בתור הזה לא רצה אף פקודה, כך שאין משהו קבוע לחזור עליו.</string>
+    <string name="btn32_thinking">התור הזה דרש חשיבה של הסוכן (חיפוש, קריאה, החלטה), לא פקודה קבועה אחת, ולכן הוא לא יכול להיות כפתור.</string>
+    <string name="btn32_too_many">היו יותר מדי פקודות שונות בשביל כפתור אחד.</string>
+    <string name="btn32_buttons">כפתורים</string>
+    <string name="btn32_done">בוצע</string>
+    <string name="btn32_run_q">להריץ את %1$s?</string>
+    <string name="btn32_run">הרץ</string>
+    <string name="btn32_delete_q">למחוק את %1$s?</string>
+    <string name="btn32_tile">הרצת כפתור</string>
+    <string name="btn32_none">אין עדיין כפתורים. לחץ לחיצה ארוכה על משהו שביקשת מהסוכן, ואז הקש על כפתור.</string>
+</resources>

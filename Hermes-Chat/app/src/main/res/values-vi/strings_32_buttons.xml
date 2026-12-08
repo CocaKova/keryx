@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="btn32_action">Nút</string>
+    <string name="btn32_make">Biến thành nút</string>
+    <string name="btn32_runs_alone">Một chạm chạy việc này trên gateway, không cần tác tử suy nghĩ.</string>
+    <string name="btn32_name">Tên</string>
+    <string name="btn32_what_runs">Nút chạy gì</string>
+    <string name="btn32_asks">Hỏi trước mỗi lần chạy</string>
+    <string name="btn32_save">Tạo nút</string>
+    <string name="btn32_made">Đã tạo nút: %1$s</string>
+    <string name="btn32_make_failed">Không tạo được nút: %1$s</string>
+    <string name="btn32_no_command">Lượt này không chạy lệnh nào, nên không có gì cố định để lặp lại.</string>
+    <string name="btn32_thinking">Lượt này cần tác tử suy nghĩ (tìm, đọc, quyết định), không phải một lệnh cố định, nên không thể thành nút.</string>
+    <string name="btn32_too_many">Có quá nhiều lệnh khác nhau cho một nút.</string>
+    <string name="btn32_buttons">Nút</string>
+    <string name="btn32_done">Xong</string>
+    <string name="btn32_run_q">Chạy %1$s?</string>
+    <string name="btn32_run">Chạy</string>
+    <string name="btn32_delete_q">Xoá %1$s?</string>
+    <string name="btn32_tile">Chạy một nút</string>
+    <string name="btn32_none">Chưa có nút nào. Nhấn giữ điều bạn đã nhờ tác tử làm, rồi chạm Nút.</string>
+</resources>

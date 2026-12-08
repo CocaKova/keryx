@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="btn32_action">Bouton</string>
+    <string name="btn32_make">En faire un bouton</string>
+    <string name="btn32_runs_alone">Un appui l\'exécute sur la passerelle, sans que l\'agent réfléchisse.</string>
+    <string name="btn32_name">Nom</string>
+    <string name="btn32_what_runs">Ce qu\'il exécute</string>
+    <string name="btn32_asks">Demande avant chaque exécution</string>
+    <string name="btn32_save">Créer le bouton</string>
+    <string name="btn32_made">Bouton créé : %1$s</string>
+    <string name="btn32_make_failed">Impossible de créer le bouton : %1$s</string>
+    <string name="btn32_no_command">Aucune commande n\'a tourné dans cet échange, il n\'y a donc rien de fixe à répéter.</string>
+    <string name="btn32_thinking">Cet échange a demandé la réflexion de l\'agent (chercher, lire, décider), pas une commande fixe. Il ne peut pas devenir un bouton.</string>
+    <string name="btn32_too_many">Trop de commandes différentes pour un seul bouton.</string>
+    <string name="btn32_buttons">Boutons</string>
+    <string name="btn32_done">Terminé</string>
+    <string name="btn32_run_q">Exécuter %1$s ?</string>
+    <string name="btn32_run">Exécuter</string>
+    <string name="btn32_delete_q">Supprimer %1$s ?</string>
+    <string name="btn32_tile">Lancer un bouton</string>
+    <string name="btn32_none">Pas encore de boutons. Appuyez longuement sur une demande faite à l\'agent, puis touchez Bouton.</string>
+</resources>

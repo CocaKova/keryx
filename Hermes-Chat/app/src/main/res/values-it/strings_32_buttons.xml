@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="btn32_action">Pulsante</string>
+    <string name="btn32_make">Trasformalo in pulsante</string>
+    <string name="btn32_runs_alone">Un tocco lo esegue sul gateway, senza che l\'agente ci pensi.</string>
+    <string name="btn32_name">Nome</string>
+    <string name="btn32_what_runs">Cosa esegue</string>
+    <string name="btn32_asks">Chiede prima di ogni esecuzione</string>
+    <string name="btn32_save">Crea pulsante</string>
+    <string name="btn32_made">Pulsante creato: %1$s</string>
+    <string name="btn32_make_failed">Impossibile creare il pulsante: %1$s</string>
+    <string name="btn32_no_command">In questo turno non è stato eseguito alcun comando, quindi non c\'è niente di fisso da ripetere.</string>
+    <string name="btn32_thinking">Questo turno ha richiesto il ragionamento dell\'agente (cercare, leggere, decidere), non un comando fisso: non può diventare un pulsante.</string>
+    <string name="btn32_too_many">Troppi comandi diversi per un solo pulsante.</string>
+    <string name="btn32_buttons">Pulsanti</string>
+    <string name="btn32_done">Fatto</string>
+    <string name="btn32_run_q">Eseguire %1$s?</string>
+    <string name="btn32_run">Esegui</string>
+    <string name="btn32_delete_q">Eliminare %1$s?</string>
+    <string name="btn32_tile">Esegui un pulsante</string>
+    <string name="btn32_none">Ancora nessun pulsante. Tieni premuto qualcosa che hai chiesto all\'agente, poi tocca Pulsante.</string>
+</resources>

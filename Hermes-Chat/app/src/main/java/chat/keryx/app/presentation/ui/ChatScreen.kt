@@ -824,9 +824,12 @@ fun ChatScreen(
     val latestTts = rememberUpdatedState(ttsState)
     val latestSpeak = rememberUpdatedState<(Message) -> Unit>({ speakMessage(it) })
     val latestJump = rememberUpdatedState<(String) -> Unit>({ jumpToMessage(it) })
-    val rowActions = remember(viewModel, tts) {
-        MessageRowActions(viewModel, tts, messagesState, latestAwaiting, latestTts, latestSpeak, latestJump)
+    val buttonBoard = chat.keryx.app.presentation.ui.components.rememberButtonBoard()
+    val rowActions = remember(viewModel, tts, buttonBoard) {
+        MessageRowActions(viewModel, tts, messagesState, latestAwaiting, latestTts, latestSpeak, latestJump, buttonBoard)
     }
+    // "Make this a button" (3.2): the sheet a message's Button action opens.
+    chat.keryx.app.presentation.ui.components.MakeButtonHost(onMade = { viewModel.toast(it) })
 
     // Background is supplied app-wide (gradient lives in HermesApp); keep this surface transparent.
     Box(modifier = modifier.fillMaxSize().imePadding()) {

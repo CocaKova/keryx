@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="btn32_action">Κουμπί</string>
+    <string name="btn32_make">Κάν\' το κουμπί</string>
+    <string name="btn32_runs_alone">Ένα πάτημα το εκτελεί στην πύλη, χωρίς να σκεφτεί ο πράκτορας.</string>
+    <string name="btn32_name">Όνομα</string>
+    <string name="btn32_what_runs">Τι εκτελεί</string>
+    <string name="btn32_asks">Ρωτά πριν από κάθε εκτέλεση</string>
+    <string name="btn32_save">Δημιουργία κουμπιού</string>
+    <string name="btn32_made">Το κουμπί δημιουργήθηκε: %1$s</string>
+    <string name="btn32_make_failed">Δεν ήταν δυνατή η δημιουργία του κουμπιού: %1$s</string>
+    <string name="btn32_no_command">Σε αυτόν τον γύρο δεν εκτελέστηκε καμία εντολή, οπότε δεν υπάρχει κάτι σταθερό να επαναληφθεί.</string>
+    <string name="btn32_thinking">Αυτός ο γύρος χρειάστηκε τη σκέψη του πράκτορα (αναζήτηση, ανάγνωση, αποφάσεις), όχι μία σταθερή εντολή, οπότε δεν γίνεται κουμπί.</string>
+    <string name="btn32_too_many">Ήταν πάρα πολλές διαφορετικές εντολές για ένα κουμπί.</string>
+    <string name="btn32_buttons">Κουμπιά</string>
+    <string name="btn32_done">Έγινε</string>
+    <string name="btn32_run_q">Εκτέλεση του %1$s;</string>
+    <string name="btn32_run">Εκτέλεση</string>
+    <string name="btn32_delete_q">Διαγραφή του %1$s;</string>
+    <string name="btn32_tile">Εκτέλεση κουμπιού</string>
+    <string name="btn32_none">Δεν υπάρχουν κουμπιά ακόμα. Πατήστε παρατεταμένα κάτι που ζητήσατε από τον πράκτορα και πατήστε Κουμπί.</string>
+</resources>

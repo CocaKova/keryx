@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="btn32_action">ボタン</string>
+    <string name="btn32_make">ボタンにする</string>
+    <string name="btn32_runs_alone">ワンタップでゲートウェイ上で実行します。エージェントは考えません。</string>
+    <string name="btn32_name">名前</string>
+    <string name="btn32_what_runs">実行する内容</string>
+    <string name="btn32_asks">毎回実行前に確認</string>
+    <string name="btn32_save">ボタンを作成</string>
+    <string name="btn32_made">ボタンを作成しました: %1$s</string>
+    <string name="btn32_make_failed">ボタンを作成できませんでした: %1$s</string>
+    <string name="btn32_no_command">このターンではコマンドが実行されていないため、繰り返せる決まった処理がありません。</string>
+    <string name="btn32_thinking">このターンはエージェントの思考(検索、読解、判断)が必要で、決まったコマンドではないため、ボタンにできません。</string>
+    <string name="btn32_too_many">ボタン1つにするにはコマンドの種類が多すぎます。</string>
+    <string name="btn32_buttons">ボタン</string>
+    <string name="btn32_done">完了</string>
+    <string name="btn32_run_q">%1$sを実行しますか?</string>
+    <string name="btn32_run">実行</string>
+    <string name="btn32_delete_q">%1$sを削除しますか?</string>
+    <string name="btn32_tile">ボタンを実行</string>
+    <string name="btn32_none">まだボタンはありません。エージェントに頼んだものを長押しして「ボタン」をタップしてください。</string>
+</resources>

@@ -163,6 +163,15 @@
             android:launchMode="singleTop"
             android:exported="false" />
 
+        <!-- Action buttons (3.2): the Quick Settings tile's sheet of buttons. Not exported: only
+             the tile below opens it, from this process. -->
+        <activity
+            android:name=".buttons.ButtonPickerActivity"
+            android:theme="@style/Theme.HermesChat.Note"
+            android:excludeFromRecents="true"
+            android:launchMode="singleTop"
+            android:exported="false" />
+
         <!-- Texts (3.1): Settings → Texts → Google Messages → Connect. Signs the server's Google
              Messages bridge in through Google's own page in a WebView. Not exported: only the
              Texts settings open it. Rotation keeps the half-typed sign-in page. -->
@@ -192,6 +201,18 @@
         <service
             android:name=".note.NoteTileService"
             android:label="@string/note_tile_label"
+            android:icon="@drawable/ic_stat_keryx"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <!-- The Quick Settings tile (3.2): "Run a button", lit while one runs. -->
+        <service
+            android:name=".buttons.ButtonTileService"
+            android:label="@string/btn32_tile"
             android:icon="@drawable/ic_stat_keryx"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"
             android:exported="true">
