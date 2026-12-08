@@ -132,13 +132,13 @@
 
     <string name="work_job_this_room">Ez a szoba · %1$s</string>
     <string name="work_job_this_room_detail">Minden futás jelentése a megnyitott csevegésbe kerül</string>
-    <string name="work_job_new">Új feladat</string>
-    <string name="work_job_edit">Feladat szerkesztése</string>
+    <string name="work_job_new">Új munka</string>
+    <string name="work_job_edit">Munka szerkesztése</string>
     <string name="work_job_from_blueprint">Kiindulás egy sablonból</string>
     <string name="work_job_write_own">Vagy írd meg a sajátodat</string>
     <string name="work_job_name">Név</string>
     <string name="work_job_rename_note">A korábbi futások megtartják a régi nevet</string>
-    <string name="work_job_prompt_script">Prompt (nem kötelező – ez a feladat szkriptet futtat)</string>
+    <string name="work_job_prompt_script">Prompt (nem kötelező – ez a munka szkriptet futtat)</string>
     <string name="work_job_prompt">Mit csinál az ügynök minden futáskor</string>
     <string name="work_job_when">Mikor</string>
     <string name="work_job_where">Hová menjen a jelentés</string>
@@ -179,16 +179,16 @@
 
     <string name="work_runs">Futások</string>
     <plurals name="work_runs_jobs">
-        <item quantity="one">%d feladat</item>
-        <item quantity="other">%d feladat</item>
+        <item quantity="one">%d munka</item>
+        <item quantity="other">%d munka</item>
     </plurals>
     <string name="work_runs_failing">%1$d hibás</string>
     <string name="work_runs_mark_n_read">%1$d olvasottnak jelölése</string>
     <string name="work_runs_empty">Még nincs semmi ütemezve</string>
-    <string name="work_runs_empty_body">Ütemezz itt egy feladatot, vagy kérd meg rá az ügynöködet. A cronjob eszközével be tud állítani egyet.</string>
-    <string name="work_runs_schedule_job">Feladat ütemezése</string>
-    <string name="work_runs_no_match">Nincs találat a feladatok között: „%1$s”.</string>
-    <string name="work_runs_no_filtered">Egy feladat sem felel meg ennek a szűrőnek: „%1$s”.</string>
+    <string name="work_runs_empty_body">Ütemezz itt egy munkát, vagy kérd meg rá az ügynöködet. A cronjob eszközével be tud állítani egyet.</string>
+    <string name="work_runs_schedule_job">Munka ütemezése</string>
+    <string name="work_runs_no_match">Nincs találat a munkák között: „%1$s”.</string>
+    <string name="work_runs_no_filtered">Egy munka sem felel meg ennek a szűrőnek: „%1$s”.</string>
     <string name="work_runs_pinned">Rögzítve</string>
     <string name="work_runs_pinned_sessions">Rögzítve a munkamenetekhez</string>
     <string name="work_runs_show_fewer">Kevesebb</string>
@@ -211,7 +211,7 @@
     <string name="work_runs_never_run">sosem futott</string>
     <string name="work_runs_failed_ago">sikertelen: %1$s</string>
     <string name="work_runs_last_ago">utoljára: %1$s</string>
-    <string name="work_runs_unscheduled">a feladat már nincs ütemezve</string>
+    <string name="work_runs_unscheduled">a munka már nincs ütemezve</string>
     <string name="work_runs_no_runs">még nincs futás</string>
     <string name="work_runs_script_no_transcript">szkript, nincs átirat</string>
     <string name="work_runs_since_last">az előző futás óta · %1$s</string>
@@ -221,7 +221,7 @@
     <string name="work_runs_last_failed">AZ UTOLSÓ FUTÁS SIKERTELEN</string>
     <string name="work_runs_copy_error">Hiba másolása</string>
     <string name="work_runs_ask_fix">Kérd meg az ügynököt a javításra</string>
-    <string name="work_runs_ask_fix_detail">Új csevegés a feladattal és a hibájával, küldésre készen</string>
+    <string name="work_runs_ask_fix_detail">Új csevegés a munkával és a hibájával, küldésre készen</string>
     <string name="work_runs_run_now">Futtatás most</string>
     <string name="work_runs_run_now_retry">Próbáld újra – ha sikerül, a hiba eltűnik</string>
     <string name="work_runs_run_now_detail">Egyszeri futtatás, ütemezésen kívül</string>
@@ -232,16 +232,16 @@
     <string name="work_runs_unpin_sessions">Rögzítés feloldása a munkameneteknél</string>
     <string name="work_runs_pin_sessions">Rögzítés a munkamenetek tetejére</string>
     <string name="work_runs_open_newest">Legújabb futás megnyitása</string>
-    <string name="work_runs_delete_job">Feladat törlése</string>
+    <string name="work_runs_delete_job">Munka törlése</string>
     <string name="work_runs_delete_job_detail">Eltávolítja az ütemezést; a korábbi futások megmaradnak</string>
     <string name="work_runs_delete_title">Törlöd ezt: „%1$s”?</string>
-    <string name="work_runs_delete_body">A feladat végleg leáll. A korábbi futásai olvashatók maradnak.</string>
+    <string name="work_runs_delete_body">A munka végleg leáll. A korábbi futásai olvashatók maradnak.</string>
     <string name="work_runs_fix_with_agent">Javítás az ügynökkel</string>
-    <string name="work_runs_search_hint">Feladat, címsor, ütemezés keresése…</string>
+    <string name="work_runs_search_hint">Munka, címsor, ütemezés keresése…</string>
     <string name="work_runs_density_cards">Kártyák</string>
     <string name="work_runs_density_list">Lista</string>
     <string name="work_runs_show_folded">▸ mutasd</string>
-    <string name="work_runs_no_transcripts">Az átjárón nincsenek átiratok ehhez a feladathoz.</string>
+    <string name="work_runs_no_transcripts">Az átjárón nincsenek átiratok ehhez a munkához.</string>
     <plurals name="work_runs_strip">
         <item quantity="one">Utolsó %1$d futás</item>
         <item quantity="other">Utolsó %1$d futás</item>
@@ -449,8 +449,8 @@
     <string name="work_ship_committed_pushed">Commit és push kész: %1$s</string>
     <string name="work_ship_pushed">Push kész: %1$s</string>
     <string name="work_ship_off">A Kód ki van kapcsolva az átjárón (keryx.git.enabled).</string>
-    <string name="work_job_scheduled">Feladat ütemezve</string>
-    <string name="work_job_updated">Feladat frissítve</string>
+    <string name="work_job_scheduled">Munka ütemezve</string>
+    <string name="work_job_updated">Munka frissítve</string>
     <string name="work_job_save_failed">Nem sikerült menteni: %1$s</string>
     <string name="work_job_bp_scheduled">Ütemezve: %1$s</string>
     <string name="work_job_schedule_failed">Nem sikerült ütemezni: %1$s</string>

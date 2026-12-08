@@ -65,9 +65,9 @@
     <string name="agent_qa_handoff_title">Παράδοση</string>
     <string name="agent_qa_handoff_desc">Μεταφορά πλαισίου σε νέα συνεδρία</string>
     <string name="agent_test_link">Δοκιμή Hermes Link</string>
-    <string name="agent_jobs_intro">Προγραμματισμένες εργασίες που εκτελεί η πύλη μόνη της</string>
-    <string name="agent_new_job">Νέα εργασία</string>
-    <string name="agent_jobs_empty">Καμία προγραμματισμένη εργασία — δημιουργήστε μία και ο πράκτορας θα την εκτελεί με το cron που ορίσατε.</string>
+    <string name="agent_jobs_intro">Προγραμματισμένες δουλειές που εκτελεί η πύλη μόνη της</string>
+    <string name="agent_new_job">Νέα δουλειά</string>
+    <string name="agent_jobs_empty">Καμία προγραμματισμένη δουλειά — δημιουργήστε μία και ο πράκτορας θα την εκτελεί με το cron που ορίσατε.</string>
     <string name="agent_delete_job_title">Διαγραφή «%1$s»;</string>
     <string name="agent_delete_job_body">Το πρόγραμμα και το ιστορικό εκτελέσεών του φεύγουν μαζί. Δεν μπορεί να αναιρεθεί.</string>
     <string name="agent_delete">Διαγραφή</string>
@@ -300,7 +300,7 @@
     <string name="agent_fresh_profile_desc">Ενσωματωμένες δεξιότητες, καθαρή μνήμη.</string>
     <string name="agent_clone_desc">Αντιγράφει το config, τις δεξιότητες και το SOUL του %1$s.</string>
     <string name="agent_bot_routines_title">%1$s · ρουτίνες</string>
-    <string name="agent_routines_empty">Καμία ρουτίνα ακόμη. Ζητήστε από το %1$s στη συνομιλία του να προγραμματίσει μία — μια εργασία με όνομα «%2$s …» εμφανίζεται εδώ και εκτελείται στο δικό της ιστορικό συνομιλίας.</string>
+    <string name="agent_routines_empty">Καμία ρουτίνα ακόμη. Ζητήστε από το %1$s στη συνομιλία του να προγραμματίσει μία — μια δουλειά με όνομα «%2$s …» εμφανίζεται εδώ και εκτελείται στο δικό της ιστορικό συνομιλίας.</string>
     <string name="agent_next_at">επόμενη %1$s</string>
     <string name="agent_open_runs">Άνοιγμα Προγράμματος</string>
 
@@ -324,7 +324,7 @@
     <string name="agent_room_disband_title">Διάλυση του %1$s;</string>
     <string name="agent_room_disband_body">Το δωμάτιο και η συνομιλία του αφαιρούνται οριστικά, σε κάθε συσκευή. Τα bots και οι δικές τους συνομιλίες δεν επηρεάζονται.</string>
 
-    <string name="agent_fleet_intro">Κάθε πύλη Hermes που μπορεί να φτάσει αυτό το τηλέφωνο. Συνεδρίες, εργασίες, bots και ο Κόμβος ανήκουν στην ενεργή πύλη· η αλλαγή μεταφέρει ολόκληρο τον χώρο εργασίας.</string>
+    <string name="agent_fleet_intro">Κάθε πύλη Hermes που μπορεί να φτάσει αυτό το τηλέφωνο. Συνεδρίες, δουλειές, bots και ο Κόμβος ανήκουν στην ενεργή πύλη· η αλλαγή μεταφέρει ολόκληρο τον χώρο εργασίας.</string>
     <string name="agent_fleet_active">Ενεργή</string>
     <string name="agent_fleet_primary">Κύρια</string>
     <string name="agent_fleet_actions">Ενέργειες πύλης</string>
@@ -484,19 +484,19 @@
     <string name="agent_job_paused">Σε παύση</string>
     <string name="agent_job_resumed">Συνεχίστηκε</string>
     <string name="agent_done">Τέλος</string>
-    <string name="agent_job_run_failed">Δεν ήταν δυνατή η εκτέλεση της εργασίας: %1$s</string>
-    <string name="agent_job_pause_failed">Δεν ήταν δυνατή η παύση της εργασίας: %1$s</string>
-    <string name="agent_job_resume_failed">Δεν ήταν δυνατή η συνέχιση της εργασίας: %1$s</string>
-    <string name="agent_job_action_failed">Η αλλαγή εργασίας απέτυχε: %1$s</string>
-    <string name="agent_job_deleted">Η εργασία διαγράφηκε</string>
+    <string name="agent_job_run_failed">Δεν ήταν δυνατή η εκτέλεση της δουλειάς: %1$s</string>
+    <string name="agent_job_pause_failed">Δεν ήταν δυνατή η παύση της δουλειάς: %1$s</string>
+    <string name="agent_job_resume_failed">Δεν ήταν δυνατή η συνέχιση της δουλειάς: %1$s</string>
+    <string name="agent_job_action_failed">Η αλλαγή της δουλειάς απέτυχε: %1$s</string>
+    <string name="agent_job_deleted">Η δουλειά διαγράφηκε</string>
     <string name="agent_delete_failed">Η διαγραφή απέτυχε: %1$s</string>
-    <string name="agent_job_scheduled">Η εργασία προγραμματίστηκε</string>
+    <string name="agent_job_scheduled">Η δουλειά προγραμματίστηκε</string>
     <string name="agent_schedule_failed">Ο προγραμματισμός απέτυχε: %1$s</string>
     <string name="agent_rename_failed">Η μετονομασία απέτυχε: %1$s</string>
     <string name="agent_session_deleted">Η συνεδρία διαγράφηκε</string>
     <string name="agent_forked">Διακλαδώθηκε — η καταγραφή μεταφέρθηκε</string>
     <string name="agent_fork_failed">Η διακλάδωση απέτυχε: %1$s</string>
-    <string name="agent_job_updated">Η εργασία ενημερώθηκε</string>
+    <string name="agent_job_updated">Η δουλειά ενημερώθηκε</string>
     <string name="agent_update_failed">Η ενημέρωση απέτυχε: %1$s</string>
 
     <string name="agent_fleet_switch_first">Αλλάξτε πρώτα σε άλλη πύλη</string>

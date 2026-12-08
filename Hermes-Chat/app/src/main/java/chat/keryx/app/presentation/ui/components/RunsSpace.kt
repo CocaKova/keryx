@@ -83,6 +83,7 @@ import chat.keryx.core.model.CronRow
 import chat.keryx.core.model.CronTick
 import chat.keryx.core.model.CronTriage
 import chat.keryx.core.model.CronTab
+import chat.keryx.core.model.CronToday
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
@@ -167,8 +168,10 @@ fun RunsSpace(
     // --- The viewer's controls ---------------------------------------------------------------
     // The tab and the search are the visit's: coming back to a page you don't remember
     // narrowing is how a broken job hides.
-    var tabName by rememberSaveable("runs-tab") { mutableStateOf(CronTab.ACTIVE.name) }
-    val tab = CronTab.entries.firstOrNull { it.name == tabName } ?: CronTab.ACTIVE
+    // 3.2: Today (next up, new reports, the day in order) is where Schedule opens; Jobs is the list.
+    var paneName by rememberSaveable("sched-pane") { mutableStateOf(SchedulePane.TODAY.name) }
+    val pane = SchedulePane.entries.firstOrNull { it.name == paneName } ?: SchedulePane.TODAY
+    var showAllFresh by rememberSaveable("sched-all-fresh") { mutableStateOf(false) }
     var searchOpen by rememberSaveable("runs-search-open") { mutableStateOf(false) }
     var query by rememberSaveable("runs-query") { mutableStateOf("") }
 
@@ -218,6 +221,29 @@ fun RunsSpace(
     }
 
     val counts = remember(rows) { CronTriage.tabCounts(rows) }
+    val today = remember(rows, board, showAllFresh) {
+        board?.let { b ->
+            val page = CronToday.page(rows, b.unread, nowMs, chat.keryx.app.presentation.ui.localMidnightMs(nowMs))
+            if (!showAllFresh || page.moreFresh == 0) page
+            else page.copy(
+                fresh = b.unread.runs.map { run ->
+                    val row = rows.firstOrNull { r -> r.card.runs.any { it.id == run.id } }
+                    CronToday.Fresh(row?.name ?: run.title, run, row?.facts?.lastFailed == true && row.card.latest?.id == run.id)
+                },
+                moreFresh = 0,
+            )
+        }
+    }
+    val todayVerbs = TodayVerbs(
+        openRun = ::openRun,
+        openJob = { name -> query = name; searchOpen = true; paneName = SchedulePane.JOBS.name },
+        runNow = { name -> board?.jobsByName?.get(name)?.let { viewModel.hub.jobAction(it.id, "run") } },
+        fix = { name ->
+            val card = board?.cards?.firstOrNull { it.name == name }
+            val job = board?.jobsByName?.get(name)
+            if (card != null && job != null) verbs.askFix(card, job)
+        },
+    )
     val haptics = LocalKeryxHaptics.current
     val hasJobs = board != null && board.cards.isNotEmpty()
     // Only where there is something to clear: a "mark all read" on a quiet screen is a button
@@ -233,7 +259,7 @@ fun RunsSpace(
         actions = {
             // 3.2: the header holds the magnifier and the ⋯, nothing else. The new-job "+" moved
             // to the bar along the bottom edge; "mark all read" waits in the ⋯.
-            if (hasJobs) {
+            if (hasJobs && pane == SchedulePane.JOBS) {
                 IconButton(onClick = {
                     searchOpen = !searchOpen
                     if (!searchOpen) query = ""
@@ -258,10 +284,10 @@ fun RunsSpace(
         bottomBar = if (hasJobs) {
             {
                 KeryxEdgeBar {
-                    RunsTabs(
-                        tab = tab,
-                        counts = counts,
-                        onTab = { haptics.press(); tabName = it.name },
+                    SchedulePanes(
+                        pane = pane,
+                        failing = counts[CronTab.FAILING] ?: 0,
+                        onPane = { haptics.press(); paneName = it.name },
                         modifier = Modifier.weight(1f),
                     )
                     KeryxEdgeGap(KeryxSpacing.m)
@@ -281,9 +307,12 @@ fun RunsSpace(
                 onAction = { openEditor(null) },
             )
             else -> {
-                if (searchOpen) RunsSearchField(query = query, onQuery = { query = it })
-                val visible = CronTriage.tabRows(rows, tab, query, headlines)
-                val groups = jobGroups(visible, tab)
+                if (searchOpen && pane == SchedulePane.JOBS) RunsSearchField(query = query, onQuery = { query = it })
+                // The Jobs pane: what's on (split by what it needs from you), then what's off.
+                val onRows = CronTriage.tabRows(rows, CronTab.ACTIVE, query, headlines)
+                val offRows = CronTriage.tabRows(rows, CronTab.PAUSED, query, headlines)
+                val groups = jobGroups(onRows, CronTab.ACTIVE) +
+                    (if (offRows.isEmpty()) emptyList() else listOf(JobGroup.OFF to offRows))
                 val unreadIds = board.unread.ids
                 LazyColumn(
                     // The list fades as it reaches the edge bar, so rows slide under the edge
@@ -294,33 +323,45 @@ fun RunsSpace(
                         bottom = KeryxSpacing.xl,
                     ),
                 ) {
-                    if (visible.isEmpty()) {
-                        item(key = "runs-none") {
-                            Text(
-                                if (searching) stringResource(R.string.work_runs_no_match, query.trim())
-                                else stringResource(R.string.work_runs_no_filtered, tabLabel(tab)),
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                fontSize = KeryxType.body,
-                                modifier = Modifier.padding(horizontal = KeryxSpacing.l, vertical = KeryxSpacing.xl),
-                            )
+                    if (pane == SchedulePane.TODAY) {
+                        if (today != null) scheduleToday(
+                            page = today,
+                            board = board,
+                            nowMs = nowMs,
+                            viewModel = viewModel,
+                            verbs = todayVerbs,
+                            showAllFresh = showAllFresh,
+                            onShowAllFresh = { showAllFresh = true },
+                        )
+                    } else {
+                        if (groups.isEmpty()) {
+                            item(key = "runs-none") {
+                                Text(
+                                    if (searching) stringResource(R.string.work_runs_no_match, query.trim())
+                                    else stringResource(R.string.work_runs_empty),
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    fontSize = KeryxType.body,
+                                    modifier = Modifier.padding(horizontal = KeryxSpacing.l, vertical = KeryxSpacing.xl),
+                                )
+                            }
                         }
-                    }
-                    // One inset group per kind of job, under its label (only when there is
-                    // another group to tell it apart from).
-                    groups.forEach { (group, groupRows) ->
-                        item(key = "group-${group.name}") {
-                            KeryxHubGroup(label = if (groups.size > 1) groupLabel(group) else null) {
-                                groupRows.forEachIndexed { i, row ->
-                                    key(row.name) {
-                                        if (i > 0) JobDivider()
-                                        JobRow(
-                                            row = row,
-                                            job = board.jobsByName[row.name],
-                                            unreadIds = unreadIds,
-                                            nowMs = nowMs,
-                                            viewModel = viewModel,
-                                            verbs = verbs,
-                                        )
+                        // One inset group per kind of job, under its label (only when there is
+                        // another group to tell it apart from).
+                        groups.forEach { (group, groupRows) ->
+                            item(key = "group-${group.name}") {
+                                KeryxHubGroup(label = if (groups.size > 1) groupLabel(group) else null) {
+                                    groupRows.forEachIndexed { i, row ->
+                                        key(row.name) {
+                                            if (i > 0) JobDivider()
+                                            JobRow(
+                                                row = row,
+                                                job = board.jobsByName[row.name],
+                                                unreadIds = unreadIds,
+                                                nowMs = nowMs,
+                                                viewModel = viewModel,
+                                                verbs = verbs,
+                                            )
+                                        }
                                     }
                                 }
                             }
@@ -335,17 +376,8 @@ fun RunsSpace(
     }
 }
 
-@Composable
-private fun tabLabel(t: CronTab): String = stringResource(
-    when (t) {
-        CronTab.ACTIVE -> R.string.work_runs_tab_active
-        CronTab.PAUSED -> R.string.work_runs_filter_paused
-        CronTab.FAILING -> R.string.work_runs_filter_failing
-    },
-)
-
 /** The inset groups a tab's rows fall into. Paused and Failing are one kind each. */
-private enum class JobGroup { ATTENTION, RUNNING, UPCOMING, ALL }
+private enum class JobGroup { ATTENTION, RUNNING, UPCOMING, ALL, OFF }
 
 /** Active splits by what the job needs from you; the order [CronTriage.tabRows] gave is kept. */
 private fun jobGroups(rows: List<CronRow>, tab: CronTab): List<Pair<JobGroup, List<CronRow>>> {
@@ -370,70 +402,9 @@ private fun groupLabel(g: JobGroup): String = stringResource(
         JobGroup.RUNNING -> R.string.runs32_group_running
         JobGroup.UPCOMING -> R.string.runs32_group_upcoming
         JobGroup.ALL -> R.string.work_runs_filter_all
+        JobGroup.OFF -> R.string.sched32_off
     },
 )
-
-/**
- * Active · Paused · Failing — one segmented control in the bottom bar, a count on each.
- * Failing's count turns red when it's above zero, so a broken job is visible from whichever
- * tab you're on.
- */
-@Composable
-private fun RunsTabs(
-    tab: CronTab,
-    counts: Map<CronTab, Int>,
-    onTab: (CronTab) -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val onSurface = MaterialTheme.colorScheme.onSurface
-    val quiet = MaterialTheme.colorScheme.onSurfaceVariant
-    val lit = MaterialTheme.colorScheme.primary
-    Row(
-        // The track's inset and the segment's corner add up to the track's corner, so the lit
-        // segment nests inside it the way a segmented control's thumb does.
-        horizontalArrangement = Arrangement.spacedBy(KeryxSpacing.xs),
-        modifier = modifier
-            .height(40.dp)
-            .clip(RoundedCornerShape(KeryxRadius.field))
-            .background(onSurface.copy(alpha = 0.06f))
-            .selectableGroup()
-            .padding(KeryxSpacing.xs),
-    ) {
-        CronTab.entries.forEach { t ->
-            val on = t == tab
-            val n = counts[t] ?: 0
-            val alarm = t == CronTab.FAILING && n > 0
-            val fill by animateColorAsState(if (on) lit.copy(alpha = 0.18f) else Color.Transparent, label = "runs-tab")
-            Row(
-                horizontalArrangement = Arrangement.Center,
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxHeight()
-                    .clip(RoundedCornerShape(KeryxRadius.chip))
-                    .background(fill)
-                    .selectable(selected = on, role = Role.Tab, onClick = { onTab(t) })
-                    .padding(horizontal = KeryxSpacing.xs),
-            ) {
-                Text(
-                    tabLabel(t),
-                    fontSize = KeryxType.caption, maxLines = 1, overflow = TextOverflow.Ellipsis,
-                    // The lit tab is set heavier too, so the choice doesn't rest on the tint alone.
-                    fontWeight = if (on) FontWeight.SemiBold else FontWeight.Medium,
-                    color = if (on) onSurface else quiet,
-                    modifier = Modifier.weight(1f, fill = false),
-                )
-                Spacer(Modifier.width(KeryxSpacing.xs))
-                Text(
-                    "$n",
-                    fontSize = KeryxType.micro, maxLines = 1,
-                    fontWeight = if (alarm) FontWeight.SemiBold else FontWeight.Normal,
-                    color = if (alarm) KeryxStatus.bad else quiet,
-                )
-            }
-        }
-    }
-}
 
 /** The one primary action: the sunset thread (the app's two accents) on a round "+". */
 @Composable
@@ -508,7 +479,7 @@ private fun RunMenu(
 /** Identity hues — a human finds "the gold one" faster than a name in a column of names.
  *  Fixed mid-lightness values that read on both themes; assignment is a stable hash of the
  *  job name ([CronHumanize.tintIndex]), so a job keeps its color for life. */
-private val RUN_TINTS = listOf(
+internal val RUN_TINTS = listOf(
     Color(0xFFF0B429), // gold
     Color(0xFF6FA8DC), // sky
     // Two of Talaria's hues are shifted here: its emerald and amber are byte-identical to
@@ -925,14 +896,14 @@ private fun RunsSearchField(query: String, onQuery: (String) -> Unit) {
 }
 
 /** A job's face: its identity hue round its initial, its verdict as a dot on the corner. */
-private val JOB_FACE = 32.dp
+internal val JOB_FACE = 32.dp
 
 /** Where a job row's text column starts: row inset + face + gap. Dividers and the opened
  *  part of a row start here, so everything under a name lines up with it. */
 private val JOB_TEXT_INSET = KeryxSpacing.m + JOB_FACE + KeryxSpacing.m
 
 @Composable
-private fun JobFace(name: String, tint: Color, status: Color, running: Boolean) {
+internal fun JobFace(name: String, tint: Color, status: Color, running: Boolean) {
     // The first character, whole (an emoji is two chars): the face says which job at a glance.
     val initial = remember(name) {
         name.trim().let { if (it.isEmpty()) "·" else it.substring(0, Character.charCount(it.codePointAt(0))).uppercase() }

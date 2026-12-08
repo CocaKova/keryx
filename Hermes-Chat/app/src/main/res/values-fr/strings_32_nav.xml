@@ -10,12 +10,11 @@
     <string name="nav32_this_chat">Cette discussion</string>
     <string name="nav32_section_messages">Messages</string>
     <string name="nav32_section_files">Fichiers</string>
-    <string name="nav32_projects_all">Tous</string>
     <string name="nav32_code">Code</string>
     <string name="nav32_code_sub">Relire et livrer les changements de %1$s</string>
     <string name="nav32_door_bots">Bots</string>
     <string name="nav32_door_tasks">Tâches</string>
-    <string name="nav32_door_schedule">Planning</string>
+    <string name="nav32_door_schedule">Planification</string>
     <string name="nav32_door_settings">Paramètres</string>
     <string name="nav32_watch_it_work">Le regarder travailler</string>
     <string name="nav32_files_in_chat">Fichiers de cette discussion</string>

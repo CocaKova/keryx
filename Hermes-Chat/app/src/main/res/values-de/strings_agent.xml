@@ -65,9 +65,9 @@
     <string name="agent_qa_handoff_title">Übergabe</string>
     <string name="agent_qa_handoff_desc">Kontext in eine neue Sitzung mitnehmen</string>
     <string name="agent_test_link">Hermes Link testen</string>
-    <string name="agent_jobs_intro">Geplante Aufgaben, die das Gateway selbst ausführt</string>
-    <string name="agent_new_job">Neue Aufgabe</string>
-    <string name="agent_jobs_empty">Keine geplanten Aufgaben – erstell eine, und der Agent führt sie nach deinem Cron-Zeitplan aus.</string>
+    <string name="agent_jobs_intro">Geplante Jobs, die das Gateway selbst ausführt</string>
+    <string name="agent_new_job">Neuer Job</string>
+    <string name="agent_jobs_empty">Keine geplanten Jobs – erstell einen, und der Agent führt ihn nach deinem Cron-Zeitplan aus.</string>
     <string name="agent_delete_job_title">„%1$s“ löschen?</string>
     <string name="agent_delete_job_body">Der Zeitplan und sein Laufverlauf werden mitgelöscht. Das lässt sich nicht rückgängig machen.</string>
     <string name="agent_delete">Löschen</string>
@@ -300,7 +300,7 @@
     <string name="agent_fresh_profile_desc">Mitgelieferte Skills, leeres Gedächtnis.</string>
     <string name="agent_clone_desc">Kopiert Konfiguration, Skills und SOUL von %1$s.</string>
     <string name="agent_bot_routines_title">%1$s · Routinen</string>
-    <string name="agent_routines_empty">Noch keine Routinen. Bitte %1$s im Chat, eine zu planen – eine Aufgabe namens „%2$s …“ erscheint hier und läuft in ihrem eigenen Chatverlauf.</string>
+    <string name="agent_routines_empty">Noch keine Routinen. Bitte %1$s im Chat, eine zu planen – ein Job namens „%2$s …“ erscheint hier und läuft in seinem eigenen Chatverlauf.</string>
     <string name="agent_next_at">nächster %1$s</string>
     <string name="agent_open_runs">Zeitplan öffnen</string>
 
@@ -324,7 +324,7 @@
     <string name="agent_room_disband_title">%1$s auflösen?</string>
     <string name="agent_room_disband_body">Der Raum und sein Gespräch werden endgültig entfernt, auf jedem Gerät. Die Bots und ihre eigenen Chats bleiben unberührt.</string>
 
-    <string name="agent_fleet_intro">Jedes Hermes-Gateway, das dieses Handy erreicht. Sitzungen, Aufgaben, Bots und der Hub gehören zum aktiven Gateway; ein Wechsel nimmt den ganzen Arbeitsbereich mit.</string>
+    <string name="agent_fleet_intro">Jedes Hermes-Gateway, das dieses Handy erreicht. Sitzungen, Jobs, Bots und der Hub gehören zum aktiven Gateway; ein Wechsel nimmt den ganzen Arbeitsbereich mit.</string>
     <string name="agent_fleet_active">Aktiv</string>
     <string name="agent_fleet_primary">Primär</string>
     <string name="agent_fleet_actions">Gateway-Aktionen</string>
@@ -484,19 +484,19 @@
     <string name="agent_job_paused">Pausiert</string>
     <string name="agent_job_resumed">Fortgesetzt</string>
     <string name="agent_done">Fertig</string>
-    <string name="agent_job_run_failed">Aufgabe konnte nicht ausgeführt werden: %1$s</string>
-    <string name="agent_job_pause_failed">Aufgabe konnte nicht pausiert werden: %1$s</string>
-    <string name="agent_job_resume_failed">Aufgabe konnte nicht fortgesetzt werden: %1$s</string>
-    <string name="agent_job_action_failed">Änderung der Aufgabe fehlgeschlagen: %1$s</string>
-    <string name="agent_job_deleted">Aufgabe gelöscht</string>
+    <string name="agent_job_run_failed">Job konnte nicht ausgeführt werden: %1$s</string>
+    <string name="agent_job_pause_failed">Job konnte nicht pausiert werden: %1$s</string>
+    <string name="agent_job_resume_failed">Job konnte nicht fortgesetzt werden: %1$s</string>
+    <string name="agent_job_action_failed">Änderung des Jobs fehlgeschlagen: %1$s</string>
+    <string name="agent_job_deleted">Job gelöscht</string>
     <string name="agent_delete_failed">Löschen fehlgeschlagen: %1$s</string>
-    <string name="agent_job_scheduled">Aufgabe geplant</string>
+    <string name="agent_job_scheduled">Job geplant</string>
     <string name="agent_schedule_failed">Planen fehlgeschlagen: %1$s</string>
     <string name="agent_rename_failed">Umbenennen fehlgeschlagen: %1$s</string>
     <string name="agent_session_deleted">Sitzung gelöscht</string>
     <string name="agent_forked">Abgezweigt – Verlauf übernommen</string>
     <string name="agent_fork_failed">Abzweigen fehlgeschlagen: %1$s</string>
-    <string name="agent_job_updated">Aufgabe aktualisiert</string>
+    <string name="agent_job_updated">Job aktualisiert</string>
     <string name="agent_update_failed">Aktualisieren fehlgeschlagen: %1$s</string>
 
     <string name="agent_fleet_switch_first">Wechsle zuerst zu einem anderen Gateway</string>

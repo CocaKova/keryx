@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sched32_pane_today">今天</string>
+    <string name="sched32_pane_jobs">作业</string>
+    <string name="sched32_next_up">即将运行</string>
+    <string name="sched32_run_now">立即运行 %1$s</string>
+    <string name="sched32_new">新</string>
+    <string name="sched32_today">今天</string>
+    <string name="sched32_on">开</string>
+    <string name="sched32_off">关</string>
+    <string name="sched32_unit_min">分</string>
+    <string name="sched32_unit_hour">时</string>
+    <string name="sched32_unit_day">天</string>
+    <string name="sched32_didnt_finish">%1$s 未完成</string>
+    <string name="sched32_didnt_finish_short">未完成</string>
+    <string name="sched32_fix">修复</string>
+    <string name="sched32_ran">已运行</string>
+    <string name="sched32_running">正在运行</string>
+    <string name="sched32_more">再显示 %d 条</string>
+    <string name="sched32_quiet_day">今天还没有运行任何作业，也没有其他待运行的。</string>
+    <string name="sched32_from_jobs">来自你的作业的新内容</string>
+    <string name="sched32_see_all">查看全部</string>
+</resources>

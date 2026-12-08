@@ -128,13 +128,13 @@
 
     <string name="work_job_this_room">ห้องนี้ · %1$s</string>
     <string name="work_job_this_room_detail">รายงานของแต่ละการรันจะโพสต์ลงแชทที่เปิดอยู่</string>
-    <string name="work_job_new">งานใหม่</string>
-    <string name="work_job_edit">แก้ไขงาน</string>
+    <string name="work_job_new">รายการตั้งเวลาใหม่</string>
+    <string name="work_job_edit">แก้ไขรายการตั้งเวลา</string>
     <string name="work_job_from_blueprint">เริ่มจากแม่แบบ</string>
     <string name="work_job_write_own">หรือเขียนเอง</string>
     <string name="work_job_name">ชื่อ</string>
     <string name="work_job_rename_note">การรันที่ผ่านมาใช้ชื่อเดิม</string>
-    <string name="work_job_prompt_script">พรอมต์ (ไม่บังคับ — งานนี้รันสคริปต์)</string>
+    <string name="work_job_prompt_script">พรอมต์ (ไม่บังคับ — รายการนี้รันสคริปต์)</string>
     <string name="work_job_prompt">สิ่งที่เอเจนต์ทำในแต่ละการรัน</string>
     <string name="work_job_when">เมื่อไหร่</string>
     <string name="work_job_where">ส่งรายงานไปที่ไหน</string>
@@ -175,15 +175,15 @@
 
     <string name="work_runs">การรัน</string>
     <plurals name="work_runs_jobs">
-        <item quantity="other">%d งาน</item>
+        <item quantity="other">%d รายการ</item>
     </plurals>
     <string name="work_runs_failing">ล้มเหลว %1$d</string>
     <string name="work_runs_mark_n_read">ทำเครื่องหมาย %1$d รายการว่าอ่านแล้ว</string>
     <string name="work_runs_empty">ยังไม่มีอะไรตั้งเวลาไว้</string>
-    <string name="work_runs_empty_body">ตั้งเวลางานที่นี่ หรือขอให้เอเจนต์ทำ มันตั้งได้ด้วยเครื่องมือ cronjob</string>
-    <string name="work_runs_schedule_job">ตั้งเวลางาน</string>
-    <string name="work_runs_no_match">ไม่มีงานที่ตรงกับ “%1$s”</string>
-    <string name="work_runs_no_filtered">ไม่มีงานที่ตรงกับตัวกรอง “%1$s”</string>
+    <string name="work_runs_empty_body">สร้างรายการตั้งเวลาที่นี่ หรือขอให้เอเจนต์ทำ มันตั้งได้ด้วยเครื่องมือ cronjob</string>
+    <string name="work_runs_schedule_job">เพิ่มรายการตั้งเวลา</string>
+    <string name="work_runs_no_match">ไม่มีรายการที่ตรงกับ “%1$s”</string>
+    <string name="work_runs_no_filtered">ไม่มีรายการที่ตรงกับตัวกรอง “%1$s”</string>
     <string name="work_runs_pinned">ปักหมุดแล้ว</string>
     <string name="work_runs_pinned_sessions">ปักหมุดไว้ในเซสชัน</string>
     <string name="work_runs_show_fewer">แสดงน้อยลง</string>
@@ -205,7 +205,7 @@
     <string name="work_runs_never_run">ยังไม่เคยรัน</string>
     <string name="work_runs_failed_ago">ล้มเหลว %1$s</string>
     <string name="work_runs_last_ago">ล่าสุด %1$s</string>
-    <string name="work_runs_unscheduled">งานไม่ได้ตั้งเวลาไว้แล้ว</string>
+    <string name="work_runs_unscheduled">รายการนี้ไม่ได้ตั้งเวลาไว้แล้ว</string>
     <string name="work_runs_no_runs">ยังไม่มีการรัน</string>
     <string name="work_runs_script_no_transcript">สคริปต์ ไม่มีบันทึกสนทนา</string>
     <string name="work_runs_since_last">ตั้งแต่การรันครั้งก่อน · %1$s</string>
@@ -215,7 +215,7 @@
     <string name="work_runs_last_failed">การรันล่าสุดล้มเหลว</string>
     <string name="work_runs_copy_error">คัดลอกข้อผิดพลาด</string>
     <string name="work_runs_ask_fix">ขอให้เอเจนต์แก้</string>
-    <string name="work_runs_ask_fix_detail">แชทใหม่พร้อมงานและข้อผิดพลาด พร้อมส่ง</string>
+    <string name="work_runs_ask_fix_detail">แชทใหม่พร้อมรายการตั้งเวลาและข้อผิดพลาด พร้อมส่ง</string>
     <string name="work_runs_run_now">รันเลย</string>
     <string name="work_runs_run_now_retry">ลองอีกครั้ง — ข้อผิดพลาดจะหายไปถ้าผ่าน</string>
     <string name="work_runs_run_now_detail">รันหนึ่งครั้ง นอกกำหนดเวลา</string>
@@ -226,16 +226,16 @@
     <string name="work_runs_unpin_sessions">เลิกปักหมุดจากเซสชัน</string>
     <string name="work_runs_pin_sessions">ปักหมุดไว้บนสุดของเซสชัน</string>
     <string name="work_runs_open_newest">เปิดการรันล่าสุด</string>
-    <string name="work_runs_delete_job">ลบงาน</string>
+    <string name="work_runs_delete_job">ลบรายการตั้งเวลา</string>
     <string name="work_runs_delete_job_detail">ลบกำหนดเวลา การรันที่ผ่านมายังอยู่</string>
     <string name="work_runs_delete_title">ลบ “%1$s” ไหม</string>
-    <string name="work_runs_delete_body">งานจะหยุดถาวร การรันที่ผ่านมายังอ่านได้</string>
+    <string name="work_runs_delete_body">รายการตั้งเวลาจะหยุดถาวร การรันที่ผ่านมายังอ่านได้</string>
     <string name="work_runs_fix_with_agent">แก้กับเอเจนต์</string>
-    <string name="work_runs_search_hint">ค้นหางาน หัวข้อ กำหนดเวลา…</string>
+    <string name="work_runs_search_hint">ค้นหารายการ หัวข้อ กำหนดเวลา…</string>
     <string name="work_runs_density_cards">การ์ด</string>
     <string name="work_runs_density_list">รายการ</string>
     <string name="work_runs_show_folded">▸ แสดง</string>
-    <string name="work_runs_no_transcripts">เกตเวย์ไม่มีบันทึกสนทนาของงานนี้</string>
+    <string name="work_runs_no_transcripts">เกตเวย์ไม่มีบันทึกสนทนาของรายการนี้</string>
     <plurals name="work_runs_strip">
         <item quantity="other">การรัน %1$d ครั้งล่าสุด</item>
     </plurals>
@@ -434,8 +434,8 @@
     <string name="work_ship_committed_pushed">คอมมิต %1$s และพุชแล้ว</string>
     <string name="work_ship_pushed">พุช %1$s แล้ว</string>
     <string name="work_ship_off">โค้ดถูกปิดอยู่บนเกตเวย์ (keryx.git.enabled)</string>
-    <string name="work_job_scheduled">ตั้งเวลางานแล้ว</string>
-    <string name="work_job_updated">อัปเดตงานแล้ว</string>
+    <string name="work_job_scheduled">เพิ่มรายการตั้งเวลาแล้ว</string>
+    <string name="work_job_updated">อัปเดตรายการตั้งเวลาแล้ว</string>
     <string name="work_job_save_failed">บันทึกไม่ได้: %1$s</string>
     <string name="work_job_bp_scheduled">ตั้งเวลา %1$s แล้ว</string>
     <string name="work_job_schedule_failed">ตั้งเวลาไม่ได้: %1$s</string>

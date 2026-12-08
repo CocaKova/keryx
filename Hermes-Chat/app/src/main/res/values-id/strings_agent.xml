@@ -64,9 +64,9 @@
     <string name="agent_qa_handoff_title">Serah terima</string>
     <string name="agent_qa_handoff_desc">Bawa konteks ke sesi baru</string>
     <string name="agent_test_link">Uji Hermes Link</string>
-    <string name="agent_jobs_intro">Tugas terjadwal yang dijalankan gateway sendiri</string>
-    <string name="agent_new_job">Tugas baru</string>
-    <string name="agent_jobs_empty">Tidak ada tugas terjadwal — buat satu dan agen menjalankannya sesuai cron yang kamu atur.</string>
+    <string name="agent_jobs_intro">Pekerjaan terjadwal yang dijalankan gateway sendiri</string>
+    <string name="agent_new_job">Pekerjaan baru</string>
+    <string name="agent_jobs_empty">Tidak ada pekerjaan terjadwal — buat satu dan agen menjalankannya sesuai cron yang kamu atur.</string>
     <string name="agent_delete_job_title">Hapus \"%1$s\"?</string>
     <string name="agent_delete_job_body">Jadwal dan riwayat eksekusinya ikut terhapus. Tindakan ini tidak bisa dibatalkan.</string>
     <string name="agent_delete">Hapus</string>
@@ -285,7 +285,7 @@
     <string name="agent_fresh_profile_desc">Keahlian bawaan, memori bersih.</string>
     <string name="agent_clone_desc">Menyalin konfigurasi, keahlian, dan SOUL milik %1$s.</string>
     <string name="agent_bot_routines_title">%1$s · rutinitas</string>
-    <string name="agent_routines_empty">Belum ada rutinitas. Minta %1$s di obrolannya untuk menjadwalkan satu — tugas bernama \"%2$s …\" muncul di sini dan berjalan di riwayat obrolannya sendiri.</string>
+    <string name="agent_routines_empty">Belum ada rutinitas. Minta %1$s di obrolannya untuk menjadwalkan satu — pekerjaan bernama \"%2$s …\" muncul di sini dan berjalan di riwayat obrolannya sendiri.</string>
     <string name="agent_next_at">berikutnya %1$s</string>
     <string name="agent_open_runs">Buka Jadwal</string>
 
@@ -309,7 +309,7 @@
     <string name="agent_room_disband_title">Bubarkan %1$s?</string>
     <string name="agent_room_disband_body">Ruang dan percakapannya dihapus selamanya, di semua perangkat. Bot dan obrolan mereka sendiri tidak tersentuh.</string>
 
-    <string name="agent_fleet_intro">Semua gateway Hermes yang bisa dijangkau ponsel ini. Sesi, tugas, bot, dan Hub milik gateway yang aktif; beralih memindahkan seluruh ruang kerja.</string>
+    <string name="agent_fleet_intro">Semua gateway Hermes yang bisa dijangkau ponsel ini. Sesi, pekerjaan, bot, dan Hub milik gateway yang aktif; beralih memindahkan seluruh ruang kerja.</string>
     <string name="agent_fleet_active">Aktif</string>
     <string name="agent_fleet_primary">Utama</string>
     <string name="agent_fleet_actions">Aksi gateway</string>
@@ -468,19 +468,19 @@
     <string name="agent_job_paused">Dijeda</string>
     <string name="agent_job_resumed">Dilanjutkan</string>
     <string name="agent_done">Selesai</string>
-    <string name="agent_job_run_failed">Tidak bisa menjalankan tugas: %1$s</string>
-    <string name="agent_job_pause_failed">Tidak bisa menjeda tugas: %1$s</string>
-    <string name="agent_job_resume_failed">Tidak bisa melanjutkan tugas: %1$s</string>
-    <string name="agent_job_action_failed">Gagal mengubah tugas: %1$s</string>
-    <string name="agent_job_deleted">Tugas dihapus</string>
+    <string name="agent_job_run_failed">Tidak bisa menjalankan pekerjaan: %1$s</string>
+    <string name="agent_job_pause_failed">Tidak bisa menjeda pekerjaan: %1$s</string>
+    <string name="agent_job_resume_failed">Tidak bisa melanjutkan pekerjaan: %1$s</string>
+    <string name="agent_job_action_failed">Gagal mengubah pekerjaan: %1$s</string>
+    <string name="agent_job_deleted">Pekerjaan dihapus</string>
     <string name="agent_delete_failed">Gagal menghapus: %1$s</string>
-    <string name="agent_job_scheduled">Tugas dijadwalkan</string>
+    <string name="agent_job_scheduled">Pekerjaan dijadwalkan</string>
     <string name="agent_schedule_failed">Gagal menjadwalkan: %1$s</string>
     <string name="agent_rename_failed">Gagal mengganti nama: %1$s</string>
     <string name="agent_session_deleted">Sesi dihapus</string>
     <string name="agent_forked">Dicabangkan — transkrip ikut dibawa</string>
     <string name="agent_fork_failed">Gagal mencabangkan: %1$s</string>
-    <string name="agent_job_updated">Tugas diperbarui</string>
+    <string name="agent_job_updated">Pekerjaan diperbarui</string>
     <string name="agent_update_failed">Gagal memperbarui: %1$s</string>
 
     <string name="agent_fleet_switch_first">Beralih ke gateway lain dulu</string>

@@ -10,12 +10,11 @@
     <string name="nav32_this_chat">此聊天</string>
     <string name="nav32_section_messages">消息</string>
     <string name="nav32_section_files">文件</string>
-    <string name="nav32_projects_all">全部</string>
     <string name="nav32_code">代码</string>
     <string name="nav32_code_sub">审阅并发布 %1$s 中的更改</string>
     <string name="nav32_door_bots">机器人</string>
     <string name="nav32_door_tasks">任务</string>
-    <string name="nav32_door_schedule">日程</string>
+    <string name="nav32_door_schedule">定时</string>
     <string name="nav32_door_settings">设置</string>
     <string name="nav32_watch_it_work">看它工作</string>
     <string name="nav32_files_in_chat">此聊天中的文件</string>

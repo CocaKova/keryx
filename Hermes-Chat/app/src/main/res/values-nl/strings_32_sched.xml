@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sched32_pane_today">Vandaag</string>
+    <string name="sched32_pane_jobs">Jobs</string>
+    <string name="sched32_next_up">Hierna</string>
+    <string name="sched32_run_now">%1$s nu uitvoeren</string>
+    <string name="sched32_new">Nieuw</string>
+    <string name="sched32_today">Vandaag</string>
+    <string name="sched32_on">Aan</string>
+    <string name="sched32_off">Uit</string>
+    <string name="sched32_unit_min">min</string>
+    <string name="sched32_unit_hour">u</string>
+    <string name="sched32_unit_day">d</string>
+    <string name="sched32_didnt_finish">%1$s is niet afgerond</string>
+    <string name="sched32_didnt_finish_short">Niet afgerond</string>
+    <string name="sched32_fix">Oplossen</string>
+    <string name="sched32_ran">Uitgevoerd</string>
+    <string name="sched32_running">Nu bezig</string>
+    <string name="sched32_more">Nog %d tonen</string>
+    <string name="sched32_quiet_day">Vandaag is er nog niets uitgevoerd en er staat niets anders gepland.</string>
+    <string name="sched32_from_jobs">Nieuw van je jobs</string>
+    <string name="sched32_see_all">Alles</string>
+</resources>

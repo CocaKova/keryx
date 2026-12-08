@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sched32_pane_today">Ma</string>
+    <string name="sched32_pane_jobs">Munkák</string>
+    <string name="sched32_next_up">Következik</string>
+    <string name="sched32_run_now">%1$s futtatása most</string>
+    <string name="sched32_new">Új</string>
+    <string name="sched32_today">Ma</string>
+    <string name="sched32_on">Be</string>
+    <string name="sched32_off">Ki</string>
+    <string name="sched32_unit_min">perc</string>
+    <string name="sched32_unit_hour">óra</string>
+    <string name="sched32_unit_day">nap</string>
+    <string name="sched32_didnt_finish">%1$s nem fejeződött be</string>
+    <string name="sched32_didnt_finish_short">Nem fejeződött be</string>
+    <string name="sched32_fix">Javítás</string>
+    <string name="sched32_ran">Lefutott</string>
+    <string name="sched32_running">Most fut</string>
+    <string name="sched32_more">Még %d megjelenítése</string>
+    <string name="sched32_quiet_day">Ma még semmi sem futott, és más sem esedékes.</string>
+    <string name="sched32_from_jobs">Újdonságok a munkáidból</string>
+    <string name="sched32_see_all">Összes</string>
+</resources>

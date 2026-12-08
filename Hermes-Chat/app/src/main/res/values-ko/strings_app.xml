@@ -225,7 +225,7 @@
     <string name="app_tour_missions_title">작업</string>
     <string name="app_tour_missions_text">긴 일은 보드 위 카드로 에이전트에게 맡기세요. 차례로 처리하고, 내가 필요하면 물어봐요.</string>
     <string name="app_tour_runs_title">일정</string>
-    <string name="app_tour_runs_text">예약된 작업과 각 실행의 결과.</string>
+    <string name="app_tour_runs_text">예약과 각 실행의 결과.</string>
     <string name="app_tour_bots_title">봇</string>
     <string name="app_tour_bots_text">에이전트의 다른 프로필이에요. 각자 고유한 메모리, 스킬, 채팅을 가지고 있어요.</string>
     <string name="app_tour_archive_title">검색</string>
@@ -240,7 +240,7 @@
     <string name="app_whatsnew_title">Keryx 3.0의 새로운 기능</string>
     <string name="app_whatsnew_text">무엇이 바뀌었는지 간단히 살펴봐요. 건너뛰어도 설정 › 정보에서 언제든 볼 수 있어요.</string>
     <string name="app_whatsnew_point_title">위치를 물어보세요</string>
-    <string name="app_whatsnew_point_text">에이전트에게 \"예약 작업은 어디 있어?\"라고 물으면 휴대폰에서 바로 그 위치를 가리켜 줘요. 게이트웨이에 keryx-stream 0.6 이상이 필요해요.</string>
+    <string name="app_whatsnew_point_text">에이전트에게 \"내 예약은 어디 있어?\"라고 물으면 휴대폰에서 바로 그 위치를 가리켜 줘요. 게이트웨이에 keryx-stream 0.6 이상이 필요해요.</string>
     <string name="app_whatsnew_memory_title">채팅 메모리</string>
     <string name="app_whatsnew_memory_text">모델 옆의 링이 이 채팅에 답변을 몇 번 더 할 여유가 있는지 알려 줘요. 필요할 때만 표시돼요. 탭하면 무엇이 공간을 쓰고 있는지 볼 수 있어요.</string>
     <string name="app_whatsnew_drawer_title">새로 그린 서랍</string>
@@ -261,7 +261,7 @@
     <string name="app_hint_missions_title">작업</string>
     <string name="app_hint_missions_text">긴 일은 여기에 카드로 놓여요. 에이전트가 맡아서 처리하고, 내가 필요한 카드는 맨 위로 올라와요. +를 탭해서 일을 맡기세요.</string>
     <string name="app_hint_runs_title">일정</string>
-    <string name="app_hint_runs_text">아침 브리핑이나 야간 점검처럼 예약된 작업이에요. 각 실행의 결과가 여기에 도착해요. 에이전트에게 부탁하면 설정해 줘요.</string>
+    <string name="app_hint_runs_text">아침 브리핑이나 야간 점검처럼 정해진 일정에 실행되는 예약이에요. 각 실행의 결과가 여기에 도착해요. 에이전트에게 부탁하면 설정해 줘요.</string>
     <string name="app_hint_bots_title">봇</string>
     <string name="app_hint_bots_text">각 봇은 Hermes의 프로필로, 고유한 메모리, 스킬, 채팅을 가지고 있어요. 하나를 열어 대화하거나, 여러 봇을 그룹 채팅에 넣어 보세요.</string>
     <string name="app_hint_gateway_title">내 게이트웨이</string>

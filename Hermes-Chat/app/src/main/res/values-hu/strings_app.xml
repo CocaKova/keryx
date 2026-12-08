@@ -227,7 +227,7 @@
     <string name="app_tour_missions_title">Feladatok</string>
     <string name="app_tour_missions_text">Adj az ügynöködnek hosszabb feladatokat kártyákként egy táblán. Végigdolgozza őket, és szól, ha szüksége van rád.</string>
     <string name="app_tour_runs_title">Ütemezés</string>
-    <string name="app_tour_runs_text">Ütemezett feladatok, és amit az egyes futások találtak.</string>
+    <string name="app_tour_runs_text">Ütemezett munkák, és amit az egyes futások találtak.</string>
     <string name="app_tour_bots_title">Botok</string>
     <string name="app_tour_bots_text">Az ügynököd további profiljai. Mindegyiknek saját memóriája, képességei és csevegései vannak.</string>
     <string name="app_tour_archive_title">Keresés</string>
@@ -242,7 +242,7 @@
     <string name="app_whatsnew_title">Újdonságok a Keryx 3.0-ban</string>
     <string name="app_whatsnew_text">Gyors áttekintés a változásokról. Nyugodtan hagyd ki: megtalálod a Beállítások › Névjegy alatt.</string>
     <string name="app_whatsnew_point_title">Kérdezd meg, hol van valami</string>
-    <string name="app_whatsnew_point_text">Kérdezd meg az ügynöködtől: \"hol vannak az ütemezett feladataim?\", és meg tudja mutatni a helyet, itt a telefonon. Az átjáródnak keryx-stream 0.6 vagy újabb kell.</string>
+    <string name="app_whatsnew_point_text">Kérdezd meg az ügynöködtől: \"hol vannak az ütemezett munkáim?\", és meg tudja mutatni a helyet, itt a telefonon. Az átjáródnak keryx-stream 0.6 vagy újabb kell.</string>
     <string name="app_whatsnew_memory_title">Csevegésmemória</string>
     <string name="app_whatsnew_memory_text">A modell melletti gyűrű most megmutatja, hány válasznak van még hely ebben a csevegésben, de csak amikor számít. Koppints rá, hogy lásd, mi foglalja a helyet.</string>
     <string name="app_whatsnew_drawer_title">Megújult oldalsáv</string>
@@ -263,7 +263,7 @@
     <string name="app_hint_missions_title">Feladatok</string>
     <string name="app_hint_missions_text">A hosszabb feladatok itt élnek, kártyákként. Az ügynökeid felveszik és végigdolgozzák őket, a rád váró kártya pedig felülre kerül. Koppints a + gombra egy új kiadásához.</string>
     <string name="app_hint_runs_title">Ütemezés</string>
-    <string name="app_hint_runs_text">Ütemezett feladatok, például reggeli összefoglaló vagy éjszakai ellenőrzés. Minden futás eredménye ide érkezik. Kérd meg az ügynöködet, és beállít neked egyet.</string>
+    <string name="app_hint_runs_text">Ütemezett munkák, például reggeli összefoglaló vagy éjszakai ellenőrzés. Minden futás eredménye ide érkezik. Kérd meg az ügynöködet, és beállít neked egyet.</string>
     <string name="app_hint_bots_title">Botok</string>
     <string name="app_hint_bots_text">Minden bot a Hermesed egy profilja, saját memóriával, képességekkel és csevegésekkel. Nyiss meg egyet, hogy beszélgess vele, vagy tegyél néhányat egy csoportos csevegésbe.</string>
     <string name="app_hint_gateway_title">Az átjáród</string>

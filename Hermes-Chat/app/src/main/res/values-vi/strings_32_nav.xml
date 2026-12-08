@@ -10,12 +10,11 @@
     <string name="nav32_this_chat">Cuộc trò chuyện này</string>
     <string name="nav32_section_messages">Tin nhắn</string>
     <string name="nav32_section_files">Tệp</string>
-    <string name="nav32_projects_all">Tất cả</string>
     <string name="nav32_code">Mã</string>
     <string name="nav32_code_sub">Xem lại và phát hành thay đổi trong %1$s</string>
     <string name="nav32_door_bots">Bot</string>
     <string name="nav32_door_tasks">Nhiệm vụ</string>
-    <string name="nav32_door_schedule">Lịch</string>
+    <string name="nav32_door_schedule">Lịch trình</string>
     <string name="nav32_door_settings">Cài đặt</string>
     <string name="nav32_watch_it_work">Xem nó làm việc</string>
     <string name="nav32_files_in_chat">Tệp trong cuộc trò chuyện này</string>

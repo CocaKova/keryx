@@ -107,7 +107,7 @@ internal fun rememberDrawerFinds(
                 }
                 delay(250)
                 val hits = viewModel.archive.search(q).filter { inScope(it.entry) }
-                val byName = viewModel.archive.media()
+                val byName = viewModel.archive.media(roomScope)
                     .filter { inScope(it) && it.fileName.contains(q, ignoreCase = true) }
                     .map { ArchiveStore.Hit(it, "") }
                 finds.value = DrawerFinds(
@@ -120,12 +120,12 @@ internal fun rememberDrawerFinds(
             }
             DrawerSearchFilter.SAVED -> {
                 if (q.isNotEmpty()) delay(200)
-                val kept = viewModel.archive.saved().filter { inScope(it) && matches(it) }
+                val kept = viewModel.archive.saved(roomScope).filter { inScope(it) && matches(it) }
                 finds.value = DrawerFinds(messages = kept.map { ArchiveStore.Hit(it, "") }, loaded = true)
             }
             DrawerSearchFilter.MEDIA -> {
                 if (q.isNotEmpty()) delay(200)
-                val media = viewModel.archive.media().filter { inScope(it) && matches(it) }.take(MEDIA_ROWS)
+                val media = viewModel.archive.media(roomScope).filter { inScope(it) && matches(it) }.take(MEDIA_ROWS)
                 finds.value = DrawerFinds(files = media.map { ArchiveStore.Hit(it, "") }, loaded = true)
             }
         }

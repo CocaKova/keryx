@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sched32_pane_today">आज</string>
+    <string name="sched32_pane_jobs">जॉब</string>
+    <string name="sched32_next_up">आगे</string>
+    <string name="sched32_run_now">%1$s अभी चलाएँ</string>
+    <string name="sched32_new">नया</string>
+    <string name="sched32_today">आज</string>
+    <string name="sched32_on">चालू</string>
+    <string name="sched32_off">बंद</string>
+    <string name="sched32_unit_min">मि</string>
+    <string name="sched32_unit_hour">घं</string>
+    <string name="sched32_unit_day">दिन</string>
+    <string name="sched32_didnt_finish">%1$s पूरा नहीं हुआ</string>
+    <string name="sched32_didnt_finish_short">पूरा नहीं हुआ</string>
+    <string name="sched32_fix">ठीक करें</string>
+    <string name="sched32_ran">चला</string>
+    <string name="sched32_running">अभी चल रहा है</string>
+    <string name="sched32_more">%d और दिखाएँ</string>
+    <string name="sched32_quiet_day">आज अभी तक कुछ नहीं चला, और कुछ बाकी भी नहीं है।</string>
+    <string name="sched32_from_jobs">आपके जॉब से नया</string>
+    <string name="sched32_see_all">सभी देखें</string>
+</resources>

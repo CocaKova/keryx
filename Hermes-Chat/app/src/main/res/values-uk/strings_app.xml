@@ -213,7 +213,7 @@
     <string name="app_tour_missions_title">Завдання</string>
     <string name="app_tour_missions_text">Давайте агентові довгі завдання картками на дошці. Він опрацює їх і запитає, коли знадобитеся ви.</string>
     <string name="app_tour_runs_title">Розклад</string>
-    <string name="app_tour_runs_text">Завдання за розкладом і те, що знайшов кожен запуск.</string>
+    <string name="app_tour_runs_text">Роботи за розкладом і те, що знайшов кожен запуск.</string>
     <string name="app_tour_bots_title">Боти</string>
     <string name="app_tour_bots_text">Інші профілі вашого агента. Кожен має власну пам’ять, навички та чати.</string>
     <string name="app_tour_archive_title">Пошук</string>
@@ -227,7 +227,7 @@
     <string name="app_whatsnew_title">Що нового в Keryx 3.0</string>
     <string name="app_whatsnew_text">Коротко про те, що змінилося. Можна пропустити: це лишиться в Налаштування › Про застосунок.</string>
     <string name="app_whatsnew_point_title">Запитайте, де що</string>
-    <string name="app_whatsnew_point_text">Запитайте агента: «Де мої завдання за розкладом?» — і він покаже потрібне місце просто тут, на телефоні. На шлюзі потрібен keryx-stream 0.6 або новіший.</string>
+    <string name="app_whatsnew_point_text">Запитайте агента: «Де мої роботи за розкладом?» — і він покаже потрібне місце просто тут, на телефоні. На шлюзі потрібен keryx-stream 0.6 або новіший.</string>
     <string name="app_whatsnew_memory_title">Пам’ять чату</string>
     <string name="app_whatsnew_memory_text">Кільце біля моделі тепер показує, на скільки ще відповідей вистачить місця в чаті, — і лише тоді, коли це важливо. Торкніться його, щоб побачити, що займає місце.</string>
     <string name="app_whatsnew_drawer_title">Нове бічне меню</string>
@@ -247,7 +247,7 @@
     <string name="app_hint_missions_title">Завдання</string>
     <string name="app_hint_missions_text">Тут живуть довгі завдання у вигляді карток. Агенти беруть їх і опрацьовують, а картка, якій потрібні ви, піднімається нагору. Торкніться +, щоб видати завдання.</string>
     <string name="app_hint_runs_title">Розклад</string>
-    <string name="app_hint_runs_text">Завдання за розкладом — наприклад, ранкове зведення чи нічна перевірка. Результат кожного запуску з’являється тут. Попросіть агента — і він налаштує таке завдання.</string>
+    <string name="app_hint_runs_text">Роботи за розкладом — наприклад, ранкове зведення чи нічна перевірка. Результат кожного запуску з’являється тут. Попросіть агента — і він налаштує таку роботу.</string>
     <string name="app_hint_bots_title">Боти</string>
     <string name="app_hint_bots_text">Кожен бот — це профіль вашого Hermes із власною пам’яттю, навичками й чатами. Відкрийте бота, щоб поговорити з ним, або зберіть кількох у груповий чат.</string>
     <string name="app_hint_gateway_title">Ваш шлюз</string>

@@ -65,9 +65,9 @@
     <string name="agent_qa_handoff_title">Passaggio</string>
     <string name="agent_qa_handoff_desc">Porta il contesto in una nuova sessione</string>
     <string name="agent_test_link">Prova Hermes Link</string>
-    <string name="agent_jobs_intro">Attività pianificate che il gateway esegue da solo</string>
-    <string name="agent_new_job">Nuova attività</string>
-    <string name="agent_jobs_empty">Nessuna attività pianificata — creane una e l\'agente la esegue secondo il cron che imposti.</string>
+    <string name="agent_jobs_intro">Job pianificati che il gateway esegue da solo</string>
+    <string name="agent_new_job">Nuovo job</string>
+    <string name="agent_jobs_empty">Nessun job pianificato — creane uno e l\'agente lo esegue secondo il cron che imposti.</string>
     <string name="agent_delete_job_title">Eliminare \"%1$s\"?</string>
     <string name="agent_delete_job_body">La pianificazione e la cronologia delle esecuzioni se ne vanno con lei. Non si può annullare.</string>
     <string name="agent_delete">Elimina</string>
@@ -153,7 +153,7 @@
         <item quantity="other">turni in corso</item>
     </plurals>
     <string name="agent_stat_right_now">adesso</string>
-    <string name="agent_stat_scheduled">pianificate</string>
+    <string name="agent_stat_scheduled">pianificati</string>
     <string name="agent_in_this_chat">In questa chat</string>
     <string name="agent_mcp_empty">Ancora nessun server MCP. Aggiungine uno sul gateway con `hermes mcp add` e comparirà qui.</string>
     <string name="agent_mcp_servers_on">Server · %1$d di %2$d attivi</string>
@@ -300,7 +300,7 @@
     <string name="agent_fresh_profile_desc">Competenze incluse, memoria pulita.</string>
     <string name="agent_clone_desc">Copia configurazione, competenze e SOUL di %1$s.</string>
     <string name="agent_bot_routines_title">%1$s · routine</string>
-    <string name="agent_routines_empty">Ancora nessuna routine. Chiedi a %1$s nella sua chat di pianificarne una — un\'attività chiamata \"%2$s …\" compare qui e viene eseguita nella sua cronologia di chat.</string>
+    <string name="agent_routines_empty">Ancora nessuna routine. Chiedi a %1$s nella sua chat di pianificarne una — un job chiamato \"%2$s …\" compare qui e viene eseguito nella sua cronologia di chat.</string>
     <string name="agent_next_at">prossima %1$s</string>
     <string name="agent_open_runs">Apri Pianificazione</string>
 
@@ -324,7 +324,7 @@
     <string name="agent_room_disband_title">Sciogliere %1$s?</string>
     <string name="agent_room_disband_body">La stanza e la sua conversazione vengono rimosse per sempre, su ogni dispositivo. I bot e le loro chat non vengono toccati.</string>
 
-    <string name="agent_fleet_intro">Ogni gateway Hermes che questo telefono può raggiungere. Sessioni, attività, bot e l\'Hub appartengono al gateway attivo; cambiarlo sposta l\'intero spazio di lavoro.</string>
+    <string name="agent_fleet_intro">Ogni gateway Hermes che questo telefono può raggiungere. Sessioni, job, bot e l\'Hub appartengono al gateway attivo; cambiarlo sposta l\'intero spazio di lavoro.</string>
     <string name="agent_fleet_active">Attivo</string>
     <string name="agent_fleet_primary">Principale</string>
     <string name="agent_fleet_actions">Azioni del gateway</string>
@@ -390,8 +390,8 @@
     <string name="agent_link_off">Hermes Link è disattivato — attivalo nelle Impostazioni</string>
     <string name="agent_link_off_short">Hermes Link è disattivato</string>
     <string name="agent_unavailable">non disponibile</string>
-    <string name="agent_job_pinned">%1$s fissata in cima alle tue sessioni</string>
-    <string name="agent_job_unpinned">%1$s rimossa dai fissati</string>
+    <string name="agent_job_pinned">%1$s fissato in cima alle tue sessioni</string>
+    <string name="agent_job_unpinned">%1$s rimosso dai fissati</string>
     <string name="agent_run_pinned">Fissata — conservata sul gateway</string>
     <string name="agent_run_unpinned">Rimossa dai fissati</string>
     <string name="agent_pin_refused">Fissaggio rifiutato: %1$s</string>
@@ -484,19 +484,19 @@
     <string name="agent_job_paused">In pausa</string>
     <string name="agent_job_resumed">Ripresa</string>
     <string name="agent_done">Fatto</string>
-    <string name="agent_job_run_failed">Impossibile eseguire l\'attività: %1$s</string>
-    <string name="agent_job_pause_failed">Impossibile mettere in pausa l\'attività: %1$s</string>
-    <string name="agent_job_resume_failed">Impossibile riprendere l\'attività: %1$s</string>
-    <string name="agent_job_action_failed">Modifica dell\'attività non riuscita: %1$s</string>
-    <string name="agent_job_deleted">Attività eliminata</string>
+    <string name="agent_job_run_failed">Impossibile eseguire il job: %1$s</string>
+    <string name="agent_job_pause_failed">Impossibile mettere in pausa il job: %1$s</string>
+    <string name="agent_job_resume_failed">Impossibile riprendere il job: %1$s</string>
+    <string name="agent_job_action_failed">Modifica del job non riuscita: %1$s</string>
+    <string name="agent_job_deleted">Job eliminato</string>
     <string name="agent_delete_failed">Eliminazione non riuscita: %1$s</string>
-    <string name="agent_job_scheduled">Attività pianificata</string>
+    <string name="agent_job_scheduled">Job pianificato</string>
     <string name="agent_schedule_failed">Pianificazione non riuscita: %1$s</string>
     <string name="agent_rename_failed">Impossibile rinominare: %1$s</string>
     <string name="agent_session_deleted">Sessione eliminata</string>
     <string name="agent_forked">Duplicata — trascrizione portata avanti</string>
     <string name="agent_fork_failed">Duplicazione non riuscita: %1$s</string>
-    <string name="agent_job_updated">Attività aggiornata</string>
+    <string name="agent_job_updated">Job aggiornato</string>
     <string name="agent_update_failed">Aggiornamento non riuscito: %1$s</string>
 
     <string name="agent_fleet_switch_first">Passa prima a un altro gateway</string>

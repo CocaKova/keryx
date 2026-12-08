@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sched32_pane_today">Σήμερα</string>
+    <string name="sched32_pane_jobs">Δουλειές</string>
+    <string name="sched32_next_up">Επόμενο</string>
+    <string name="sched32_run_now">Εκτέλεση %1$s τώρα</string>
+    <string name="sched32_new">Νέο</string>
+    <string name="sched32_today">Σήμερα</string>
+    <string name="sched32_on">Ενεργό</string>
+    <string name="sched32_off">Ανενεργό</string>
+    <string name="sched32_unit_min">λεπ</string>
+    <string name="sched32_unit_hour">ώρ</string>
+    <string name="sched32_unit_day">ημ</string>
+    <string name="sched32_didnt_finish">Το %1$s δεν ολοκληρώθηκε</string>
+    <string name="sched32_didnt_finish_short">Δεν ολοκληρώθηκε</string>
+    <string name="sched32_fix">Διόρθωση</string>
+    <string name="sched32_ran">Εκτελέστηκε</string>
+    <string name="sched32_running">Εκτελείται τώρα</string>
+    <string name="sched32_more">Εμφάνιση %d ακόμη</string>
+    <string name="sched32_quiet_day">Τίποτα δεν έχει εκτελεστεί σήμερα, και τίποτα άλλο δεν εκκρεμεί.</string>
+    <string name="sched32_from_jobs">Νέα από τις δουλειές σας</string>
+    <string name="sched32_see_all">Όλα</string>
+</resources>

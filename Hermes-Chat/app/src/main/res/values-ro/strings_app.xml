@@ -229,7 +229,7 @@
     <string name="app_tour_missions_title">Sarcini</string>
     <string name="app_tour_missions_text">Dă-i agentului sarcini mai lungi, sub formă de carduri pe un panou. Le parcurge și te întreabă când are nevoie de tine.</string>
     <string name="app_tour_runs_title">Program</string>
-    <string name="app_tour_runs_text">Sarcini programate și ce a găsit fiecare rulare.</string>
+    <string name="app_tour_runs_text">Joburi programate și ce a găsit fiecare rulare.</string>
     <string name="app_tour_bots_title">Boți</string>
     <string name="app_tour_bots_text">Celelalte profiluri ale agentului tău. Fiecare are propria memorie, abilități și chaturi.</string>
     <string name="app_tour_archive_title">Căutare</string>
@@ -244,7 +244,7 @@
     <string name="app_whatsnew_title">Ce e nou în Keryx 3.0</string>
     <string name="app_whatsnew_text">O privire rapidă asupra schimbărilor. Poți sări peste: rămâne în Setări › Despre.</string>
     <string name="app_whatsnew_point_title">Întreabă unde e ceva</string>
-    <string name="app_whatsnew_point_text">Întreabă-ți agentul „unde sunt sarcinile mele programate?” și îți poate arăta locul, direct aici pe telefon. Gateway-ul tău are nevoie de keryx-stream 0.6 sau mai nou.</string>
+    <string name="app_whatsnew_point_text">Întreabă-ți agentul „unde sunt joburile mele programate?” și îți poate arăta locul, direct aici pe telefon. Gateway-ul tău are nevoie de keryx-stream 0.6 sau mai nou.</string>
     <string name="app_whatsnew_memory_title">Memoria chatului</string>
     <string name="app_whatsnew_memory_text">Inelul de lângă model arată acum pentru câte răspunsuri mai are loc acest chat, și doar când contează. Atinge-l ca să vezi ce ocupă spațiul.</string>
     <string name="app_whatsnew_drawer_title">Un meniu lateral redesenat</string>
@@ -265,7 +265,7 @@
     <string name="app_hint_missions_title">Sarcini</string>
     <string name="app_hint_missions_text">Sarcinile mai lungi stau aici sub formă de carduri. Agenții tăi le preiau și le parcurg, iar un card care are nevoie de tine urcă sus. Atinge + ca să dai una.</string>
     <string name="app_hint_runs_title">Program</string>
-    <string name="app_hint_runs_text">Sarcini programate, cum ar fi un rezumat de dimineață sau o verificare nocturnă. Rezultatul fiecărei rulări ajunge aici. Cere-i agentului și ți-o poate configura.</string>
+    <string name="app_hint_runs_text">Joburi programate, cum ar fi un rezumat de dimineață sau o verificare nocturnă. Rezultatul fiecărei rulări ajunge aici. Cere-i agentului și ți-l poate configura.</string>
     <string name="app_hint_bots_title">Boți</string>
     <string name="app_hint_bots_text">Fiecare bot e un profil al Hermes-ului tău, cu propria memorie, abilități și chaturi. Deschide unul ca să vorbești cu el sau pune câțiva într-un chat de grup.</string>
     <string name="app_hint_gateway_title">Gateway-ul tău</string>

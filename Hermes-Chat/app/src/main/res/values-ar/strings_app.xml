@@ -235,7 +235,7 @@
     <string name="app_tour_missions_title">المهام</string>
     <string name="app_tour_missions_text">سلّم وكيلك مهامًا أطول كبطاقات على لوحة. يعمل عليها ويسألك عندما يحتاج إليك.</string>
     <string name="app_tour_runs_title">الجدولة</string>
-    <string name="app_tour_runs_text">مهام مجدولة، وما أسفر عنه كل تشغيل.</string>
+    <string name="app_tour_runs_text">وظائف مجدولة، وما أسفر عنه كل تشغيل.</string>
     <string name="app_tour_bots_title">البوتات</string>
     <string name="app_tour_bots_text">ملفات وكيلك الشخصية الأخرى. لكل منها ذاكرته ومهاراته ومحادثاته.</string>
     <string name="app_tour_archive_title">البحث</string>
@@ -250,7 +250,7 @@
     <string name="app_whatsnew_title">ما الجديد في Keryx 3.0</string>
     <string name="app_whatsnew_text">نظرة سريعة على ما تغيّر. تخطَّها إن شئت: ستبقى في الإعدادات › حول.</string>
     <string name="app_whatsnew_point_title">اسأل أين يوجد شيء ما</string>
-    <string name="app_whatsnew_point_text">اسأل وكيلك \"أين مهامي المجدولة؟\" ويمكنه أن يشير إلى المكان، هنا على الهاتف. تحتاج بوابتك إلى keryx-stream 0.6 أو أحدث.</string>
+    <string name="app_whatsnew_point_text">اسأل وكيلك \"أين وظائفي المجدولة؟\" ويمكنه أن يشير إلى المكان، هنا على الهاتف. تحتاج بوابتك إلى keryx-stream 0.6 أو أحدث.</string>
     <string name="app_whatsnew_memory_title">ذاكرة المحادثة</string>
     <string name="app_whatsnew_memory_text">الحلقة بجانب النموذج تخبرك الآن كم ردًا تتسع له هذه المحادثة، وفقط عندما يهم ذلك. انقر عليها لترى ما يشغل المساحة.</string>
     <string name="app_whatsnew_drawer_title">درج مُعاد تصميمه</string>
@@ -271,7 +271,7 @@
     <string name="app_hint_missions_title">المهام</string>
     <string name="app_hint_missions_text">المهام الأطول توجد هنا كبطاقات. يلتقطها وكلاؤك ويعملون عليها، والبطاقة التي تحتاج إليك تنتقل إلى الأعلى. انقر + لتسليم واحدة.</string>
     <string name="app_hint_runs_title">الجدولة</string>
-    <string name="app_hint_runs_text">مهام مجدولة، مثل موجز صباحي أو فحص ليلي. تصل نتيجة كل تشغيل إلى هنا. اطلب من وكيلك ويمكنه إعداد واحدة لك.</string>
+    <string name="app_hint_runs_text">وظائف مجدولة، مثل موجز صباحي أو فحص ليلي. تصل نتيجة كل تشغيل إلى هنا. اطلب من وكيلك ويمكنه إعداد واحدة لك.</string>
     <string name="app_hint_bots_title">البوتات</string>
     <string name="app_hint_bots_text">كل بوت هو ملف شخصي لـ Hermes الخاص بك، بذاكرته ومهاراته ومحادثاته. افتح واحدًا لتتحدث إليه، أو ضع بضعة منها في محادثة جماعية.</string>
     <string name="app_hint_gateway_title">بوابتك</string>

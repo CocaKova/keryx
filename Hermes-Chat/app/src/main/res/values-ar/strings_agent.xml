@@ -69,9 +69,9 @@
     <string name="agent_qa_handoff_title">تسليم</string>
     <string name="agent_qa_handoff_desc">انقل السياق إلى جلسة جديدة</string>
     <string name="agent_test_link">اختبار Hermes Link</string>
-    <string name="agent_jobs_intro">مهام مجدولة تشغّلها البوابة بنفسها</string>
-    <string name="agent_new_job">مهمة مجدولة جديدة</string>
-    <string name="agent_jobs_empty">لا توجد مهام مجدولة — أنشئ واحدة وسيشغّلها الوكيل وفق جدول cron الذي تحدده.</string>
+    <string name="agent_jobs_intro">وظائف مجدولة تشغّلها البوابة بنفسها</string>
+    <string name="agent_new_job">وظيفة مجدولة جديدة</string>
+    <string name="agent_jobs_empty">لا توجد وظائف مجدولة — أنشئ واحدة وسيشغّلها الوكيل وفق جدول cron الذي تحدده.</string>
     <string name="agent_delete_job_title">حذف \"%1$s\"؟</string>
     <string name="agent_delete_job_body">سيُحذف الجدول وسجل تشغيلاته معه. لا يمكن التراجع عن ذلك.</string>
     <string name="agent_delete">حذف</string>
@@ -360,7 +360,7 @@
     <string name="agent_fresh_profile_desc">مهارات مضمّنة، وذاكرة نظيفة.</string>
     <string name="agent_clone_desc">ينسخ إعدادات %1$s ومهاراته وSOUL.</string>
     <string name="agent_bot_routines_title">%1$s · الروتينات</string>
-    <string name="agent_routines_empty">لا روتينات بعد. اطلب من %1$s في محادثته جدولة واحد — ستظهر هنا مهمة باسم \"%2$s …\" وتعمل في سجل محادثتها الخاص.</string>
+    <string name="agent_routines_empty">لا روتينات بعد. اطلب من %1$s في محادثته جدولة واحد — ستظهر هنا وظيفة باسم \"%2$s …\" وتعمل في سجل محادثتها الخاص.</string>
     <string name="agent_next_at">التالي %1$s</string>
     <string name="agent_open_runs">فتح الجدولة</string>
 
@@ -384,7 +384,7 @@
     <string name="agent_room_disband_title">حل %1$s؟</string>
     <string name="agent_room_disband_body">ستُزال الغرفة ومحادثتها نهائيًا، على كل الأجهزة. البوتات ومحادثاتها الخاصة لا تتأثر.</string>
 
-    <string name="agent_fleet_intro">كل بوابة Hermes يستطيع هذا الهاتف الوصول إليها. الجلسات والمهام المجدولة والبوتات والمركز تخص البوابة النشطة؛ والتبديل ينقل مساحة العمل كلها.</string>
+    <string name="agent_fleet_intro">كل بوابة Hermes يستطيع هذا الهاتف الوصول إليها. الجلسات والوظائف المجدولة والبوتات والمركز تخص البوابة النشطة؛ والتبديل ينقل مساحة العمل كلها.</string>
     <string name="agent_fleet_active">نشطة</string>
     <string name="agent_fleet_primary">أساسية</string>
     <string name="agent_fleet_actions">إجراءات البوابة</string>
@@ -548,19 +548,19 @@
     <string name="agent_job_paused">متوقفة مؤقتًا</string>
     <string name="agent_job_resumed">استؤنفت</string>
     <string name="agent_done">تم</string>
-    <string name="agent_job_run_failed">تعذّر تشغيل المهمة: %1$s</string>
-    <string name="agent_job_pause_failed">تعذّر إيقاف المهمة مؤقتًا: %1$s</string>
-    <string name="agent_job_resume_failed">تعذّر استئناف المهمة: %1$s</string>
-    <string name="agent_job_action_failed">فشل تغيير المهمة: %1$s</string>
-    <string name="agent_job_deleted">حُذفت المهمة</string>
+    <string name="agent_job_run_failed">تعذّر تشغيل الوظيفة: %1$s</string>
+    <string name="agent_job_pause_failed">تعذّر إيقاف الوظيفة مؤقتًا: %1$s</string>
+    <string name="agent_job_resume_failed">تعذّر استئناف الوظيفة: %1$s</string>
+    <string name="agent_job_action_failed">فشل تغيير الوظيفة: %1$s</string>
+    <string name="agent_job_deleted">حُذفت الوظيفة</string>
     <string name="agent_delete_failed">فشل الحذف: %1$s</string>
-    <string name="agent_job_scheduled">جُدولت المهمة</string>
+    <string name="agent_job_scheduled">جُدولت الوظيفة</string>
     <string name="agent_schedule_failed">فشلت الجدولة: %1$s</string>
     <string name="agent_rename_failed">فشلت إعادة التسمية: %1$s</string>
     <string name="agent_session_deleted">حُذفت الجلسة</string>
     <string name="agent_forked">تم التفريع — نُقل السجل إلى الأمام</string>
     <string name="agent_fork_failed">فشل التفريع: %1$s</string>
-    <string name="agent_job_updated">تم تحديث المهمة</string>
+    <string name="agent_job_updated">تم تحديث الوظيفة</string>
     <string name="agent_update_failed">فشل التحديث: %1$s</string>
 
     <string name="agent_fleet_switch_first">بدّل إلى بوابة أخرى أولًا</string>

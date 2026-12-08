@@ -10,7 +10,6 @@
     <string name="nav32_this_chat">Ez a csevegés</string>
     <string name="nav32_section_messages">Üzenetek</string>
     <string name="nav32_section_files">Fájlok</string>
-    <string name="nav32_projects_all">Mind</string>
     <string name="nav32_code">Kód</string>
     <string name="nav32_code_sub">A(z) %1$s változásainak átnézése és kiadása</string>
     <string name="nav32_door_bots">Botok</string>

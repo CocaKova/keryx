@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sched32_pane_today">วันนี้</string>
+    <string name="sched32_pane_jobs">รายการตั้งเวลา</string>
+    <string name="sched32_next_up">ถัดไป</string>
+    <string name="sched32_run_now">รัน %1$s เลย</string>
+    <string name="sched32_new">ใหม่</string>
+    <string name="sched32_today">วันนี้</string>
+    <string name="sched32_on">เปิด</string>
+    <string name="sched32_off">ปิด</string>
+    <string name="sched32_unit_min">นาที</string>
+    <string name="sched32_unit_hour">ชม.</string>
+    <string name="sched32_unit_day">วัน</string>
+    <string name="sched32_didnt_finish">%1$s ทำงานไม่เสร็จ</string>
+    <string name="sched32_didnt_finish_short">ไม่เสร็จ</string>
+    <string name="sched32_fix">แก้ไข</string>
+    <string name="sched32_ran">รันแล้ว</string>
+    <string name="sched32_running">กำลังรัน</string>
+    <string name="sched32_more">แสดงอีก %d รายการ</string>
+    <string name="sched32_quiet_day">วันนี้ยังไม่มีอะไรรัน และไม่มีรายการอื่นที่ถึงเวลา</string>
+    <string name="sched32_from_jobs">ใหม่จากรายการตั้งเวลาของคุณ</string>
+    <string name="sched32_see_all">ดูทั้งหมด</string>
+</resources>

@@ -10,7 +10,6 @@
     <string name="nav32_this_chat">แชทนี้</string>
     <string name="nav32_section_messages">ข้อความ</string>
     <string name="nav32_section_files">ไฟล์</string>
-    <string name="nav32_projects_all">ทั้งหมด</string>
     <string name="nav32_code">โค้ด</string>
     <string name="nav32_code_sub">ตรวจและส่งการเปลี่ยนแปลงใน %1$s</string>
     <string name="nav32_door_bots">บอท</string>

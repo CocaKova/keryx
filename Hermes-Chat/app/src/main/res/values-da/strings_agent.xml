@@ -65,9 +65,9 @@
     <string name="agent_qa_handoff_title">Overdragelse</string>
     <string name="agent_qa_handoff_desc">Tag konteksten med til en ny session</string>
     <string name="agent_test_link">Test Hermes Link</string>
-    <string name="agent_jobs_intro">Planlagte opgaver, gatewayen kører på egen hånd</string>
-    <string name="agent_new_job">Ny opgave</string>
-    <string name="agent_jobs_empty">Ingen planlagte opgaver — opret en, så kører agenten den efter den cron, du angiver.</string>
+    <string name="agent_jobs_intro">Planlagte jobs, gatewayen kører på egen hånd</string>
+    <string name="agent_new_job">Nyt job</string>
+    <string name="agent_jobs_empty">Ingen planlagte jobs — opret et, så kører agenten det efter den cron, du angiver.</string>
     <string name="agent_delete_job_title">Slet »%1$s«?</string>
     <string name="agent_delete_job_body">Tidsplanen og dens kørselshistorik forsvinder med. Det kan ikke fortrydes.</string>
     <string name="agent_delete">Slet</string>
@@ -300,7 +300,7 @@
     <string name="agent_fresh_profile_desc">Medfølgende færdigheder, ren hukommelse.</string>
     <string name="agent_clone_desc">Kopierer config, færdigheder og SOUL fra %1$s.</string>
     <string name="agent_bot_routines_title">%1$s · rutiner</string>
-    <string name="agent_routines_empty">Ingen rutiner endnu. Bed %1$s i dens chat om at planlægge en — en opgave med navnet »%2$s …« dukker op her og kører i sin egen chathistorik.</string>
+    <string name="agent_routines_empty">Ingen rutiner endnu. Bed %1$s i dens chat om at planlægge en — et job med navnet »%2$s …« dukker op her og kører i sin egen chathistorik.</string>
     <string name="agent_next_at">næste %1$s</string>
     <string name="agent_open_runs">Åbn Tidsplan</string>
 
@@ -324,7 +324,7 @@
     <string name="agent_room_disband_title">Opløs %1$s?</string>
     <string name="agent_room_disband_body">Rummet og dets samtale fjernes for altid på alle enheder. Bottene og deres egne chats berøres ikke.</string>
 
-    <string name="agent_fleet_intro">Alle Hermes-gateways, denne telefon kan nå. Sessioner, opgaver, bots og Hub hører til den aktive gateway; et skift flytter hele arbejdsområdet.</string>
+    <string name="agent_fleet_intro">Alle Hermes-gateways, denne telefon kan nå. Sessioner, jobs, bots og Hub hører til den aktive gateway; et skift flytter hele arbejdsområdet.</string>
     <string name="agent_fleet_active">Aktiv</string>
     <string name="agent_fleet_primary">Primær</string>
     <string name="agent_fleet_actions">Gateway-handlinger</string>
@@ -484,19 +484,19 @@
     <string name="agent_job_paused">Sat på pause</string>
     <string name="agent_job_resumed">Genoptaget</string>
     <string name="agent_done">Færdig</string>
-    <string name="agent_job_run_failed">Kunne ikke køre opgaven: %1$s</string>
-    <string name="agent_job_pause_failed">Kunne ikke sætte opgaven på pause: %1$s</string>
-    <string name="agent_job_resume_failed">Kunne ikke genoptage opgaven: %1$s</string>
-    <string name="agent_job_action_failed">Ændring af opgave mislykkedes: %1$s</string>
-    <string name="agent_job_deleted">Opgave slettet</string>
+    <string name="agent_job_run_failed">Kunne ikke køre jobbet: %1$s</string>
+    <string name="agent_job_pause_failed">Kunne ikke sætte jobbet på pause: %1$s</string>
+    <string name="agent_job_resume_failed">Kunne ikke genoptage jobbet: %1$s</string>
+    <string name="agent_job_action_failed">Ændring af job mislykkedes: %1$s</string>
+    <string name="agent_job_deleted">Job slettet</string>
     <string name="agent_delete_failed">Sletning mislykkedes: %1$s</string>
-    <string name="agent_job_scheduled">Opgave planlagt</string>
+    <string name="agent_job_scheduled">Job planlagt</string>
     <string name="agent_schedule_failed">Planlægning mislykkedes: %1$s</string>
     <string name="agent_rename_failed">Omdøbning mislykkedes: %1$s</string>
     <string name="agent_session_deleted">Session slettet</string>
     <string name="agent_forked">Forgrenet — transskriptionen er taget med</string>
     <string name="agent_fork_failed">Forgrening mislykkedes: %1$s</string>
-    <string name="agent_job_updated">Opgave opdateret</string>
+    <string name="agent_job_updated">Job opdateret</string>
     <string name="agent_update_failed">Opdatering mislykkedes: %1$s</string>
 
     <string name="agent_fleet_switch_first">Skift til en anden gateway først</string>

@@ -132,13 +132,13 @@
 
     <string name="work_job_this_room">Dieser Raum · %1$s</string>
     <string name="work_job_this_room_detail">Der Bericht jedes Laufs erscheint im offenen Chat</string>
-    <string name="work_job_new">Neue Aufgabe</string>
-    <string name="work_job_edit">Aufgabe bearbeiten</string>
+    <string name="work_job_new">Neuer Job</string>
+    <string name="work_job_edit">Job bearbeiten</string>
     <string name="work_job_from_blueprint">Mit einer Vorlage starten</string>
     <string name="work_job_write_own">Oder schreib deine eigene</string>
     <string name="work_job_name">Name</string>
     <string name="work_job_rename_note">Frühere Läufe behalten den alten Namen</string>
-    <string name="work_job_prompt_script">Prompt (optional – diese Aufgabe führt ein Skript aus)</string>
+    <string name="work_job_prompt_script">Prompt (optional – dieser Job führt ein Skript aus)</string>
     <string name="work_job_prompt">Was der Agent bei jedem Lauf tut</string>
     <string name="work_job_when">Wann</string>
     <string name="work_job_where">Wohin der Bericht geht</string>
@@ -179,16 +179,16 @@
 
     <string name="work_runs">Läufe</string>
     <plurals name="work_runs_jobs">
-        <item quantity="one">%d Aufgabe</item>
-        <item quantity="other">%d Aufgaben</item>
+        <item quantity="one">%d Job</item>
+        <item quantity="other">%d Jobs</item>
     </plurals>
     <string name="work_runs_failing">%1$d mit Fehlern</string>
     <string name="work_runs_mark_n_read">%1$d als gelesen markieren</string>
     <string name="work_runs_empty">Noch nichts geplant</string>
-    <string name="work_runs_empty_body">Plane hier eine Aufgabe oder bitte deinen Agenten darum. Er kann eine mit seinem cronjob-Tool einrichten.</string>
-    <string name="work_runs_schedule_job">Aufgabe planen</string>
-    <string name="work_runs_no_match">Keine Aufgabe passt zu „%1$s“.</string>
-    <string name="work_runs_no_filtered">Keine Aufgaben passen zum Filter „%1$s“.</string>
+    <string name="work_runs_empty_body">Plane hier einen Job oder bitte deinen Agenten darum. Er kann einen mit seinem cronjob-Tool einrichten.</string>
+    <string name="work_runs_schedule_job">Job planen</string>
+    <string name="work_runs_no_match">Kein Job passt zu „%1$s“.</string>
+    <string name="work_runs_no_filtered">Keine Jobs passen zum Filter „%1$s“.</string>
     <string name="work_runs_pinned">Angeheftet</string>
     <string name="work_runs_pinned_sessions">An Sitzungen angeheftet</string>
     <string name="work_runs_show_fewer">Weniger zeigen</string>
@@ -211,7 +211,7 @@
     <string name="work_runs_never_run">nie gelaufen</string>
     <string name="work_runs_failed_ago">fehlgeschlagen %1$s</string>
     <string name="work_runs_last_ago">zuletzt %1$s</string>
-    <string name="work_runs_unscheduled">Aufgabe nicht mehr geplant</string>
+    <string name="work_runs_unscheduled">Job nicht mehr geplant</string>
     <string name="work_runs_no_runs">noch keine Läufe</string>
     <string name="work_runs_script_no_transcript">Skript, kein Verlauf</string>
     <string name="work_runs_since_last">seit dem letzten Lauf · %1$s</string>
@@ -221,7 +221,7 @@
     <string name="work_runs_last_failed">LETZTER LAUF FEHLGESCHLAGEN</string>
     <string name="work_runs_copy_error">Fehler kopieren</string>
     <string name="work_runs_ask_fix">Agenten um Behebung bitten</string>
-    <string name="work_runs_ask_fix_detail">Ein neuer Chat mit der Aufgabe und ihrem Fehler, bereit zum Senden</string>
+    <string name="work_runs_ask_fix_detail">Ein neuer Chat mit dem Job und seinem Fehler, bereit zum Senden</string>
     <string name="work_runs_run_now">Jetzt ausführen</string>
     <string name="work_runs_run_now_retry">Noch mal versuchen – der Fehler verschwindet, wenn es klappt</string>
     <string name="work_runs_run_now_detail">Einmal auslösen, außerhalb des Zeitplans</string>
@@ -232,16 +232,16 @@
     <string name="work_runs_unpin_sessions">Von Sitzungen loslösen</string>
     <string name="work_runs_pin_sessions">Oben in Sitzungen anheften</string>
     <string name="work_runs_open_newest">Neuesten Lauf öffnen</string>
-    <string name="work_runs_delete_job">Aufgabe löschen</string>
+    <string name="work_runs_delete_job">Job löschen</string>
     <string name="work_runs_delete_job_detail">Entfernt den Zeitplan; frühere Läufe bleiben</string>
     <string name="work_runs_delete_title">„%1$s“ löschen?</string>
-    <string name="work_runs_delete_body">Die Aufgabe endet für immer. Ihre früheren Läufe bleiben lesbar.</string>
+    <string name="work_runs_delete_body">Der Job endet für immer. Seine früheren Läufe bleiben lesbar.</string>
     <string name="work_runs_fix_with_agent">Mit Agent beheben</string>
-    <string name="work_runs_search_hint">Aufgabe, Überschrift, Zeitplan suchen…</string>
+    <string name="work_runs_search_hint">Job, Überschrift, Zeitplan suchen…</string>
     <string name="work_runs_density_cards">Karten</string>
     <string name="work_runs_density_list">Liste</string>
     <string name="work_runs_show_folded">▸ zeigen</string>
-    <string name="work_runs_no_transcripts">Keine Verläufe auf dem Gateway für diese Aufgabe.</string>
+    <string name="work_runs_no_transcripts">Keine Verläufe auf dem Gateway für diesen Job.</string>
     <plurals name="work_runs_strip">
         <item quantity="one">Letzter Lauf (%1$d)</item>
         <item quantity="other">Letzte %1$d Läufe</item>
@@ -449,8 +449,8 @@
     <string name="work_ship_committed_pushed">%1$s committet und gepusht</string>
     <string name="work_ship_pushed">%1$s gepusht</string>
     <string name="work_ship_off">Code ist auf dem Gateway ausgeschaltet (keryx.git.enabled).</string>
-    <string name="work_job_scheduled">Aufgabe geplant</string>
-    <string name="work_job_updated">Aufgabe aktualisiert</string>
+    <string name="work_job_scheduled">Job geplant</string>
+    <string name="work_job_updated">Job aktualisiert</string>
     <string name="work_job_save_failed">Speichern nicht möglich: %1$s</string>
     <string name="work_job_bp_scheduled">%1$s geplant</string>
     <string name="work_job_schedule_failed">Planen nicht möglich: %1$s</string>

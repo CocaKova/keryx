@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sched32_pane_today">Hari ini</string>
+    <string name="sched32_pane_jobs">Pekerjaan</string>
+    <string name="sched32_next_up">Berikutnya</string>
+    <string name="sched32_run_now">Jalankan %1$s sekarang</string>
+    <string name="sched32_new">Baru</string>
+    <string name="sched32_today">Hari ini</string>
+    <string name="sched32_on">Aktif</string>
+    <string name="sched32_off">Mati</string>
+    <string name="sched32_unit_min">mnt</string>
+    <string name="sched32_unit_hour">jam</string>
+    <string name="sched32_unit_day">hr</string>
+    <string name="sched32_didnt_finish">%1$s tidak selesai</string>
+    <string name="sched32_didnt_finish_short">Tidak selesai</string>
+    <string name="sched32_fix">Perbaiki</string>
+    <string name="sched32_ran">Berjalan</string>
+    <string name="sched32_running">Berjalan sekarang</string>
+    <string name="sched32_more">Tampilkan %d lagi</string>
+    <string name="sched32_quiet_day">Belum ada yang berjalan hari ini, dan tidak ada lagi yang dijadwalkan.</string>
+    <string name="sched32_from_jobs">Baru dari pekerjaan Anda</string>
+    <string name="sched32_see_all">Lihat semua</string>
+</resources>

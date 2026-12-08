@@ -209,7 +209,7 @@
     <string name="app_tour_missions_title">Taken</string>
     <string name="app_tour_missions_text">Geef je agent langere klussen als kaarten op een bord. Hij werkt ze af en vraagt het als hij je nodig heeft.</string>
     <string name="app_tour_runs_title">Planning</string>
-    <string name="app_tour_runs_text">Geplande taken, en wat elke uitvoering opleverde.</string>
+    <string name="app_tour_runs_text">Geplande jobs, en wat elke uitvoering opleverde.</string>
     <string name="app_tour_bots_title">Bots</string>
     <string name="app_tour_bots_text">De andere profielen van je agent. Elk heeft een eigen geheugen, vaardigheden en chats.</string>
     <string name="app_tour_archive_title">Zoeken</string>
@@ -223,7 +223,7 @@
     <string name="app_whatsnew_title">Nieuw in Keryx 3.0</string>
     <string name="app_whatsnew_text">Een snelle blik op wat er veranderd is. Sla het gerust over: je vindt het terug in Instellingen › Over.</string>
     <string name="app_whatsnew_point_title">Vraag waar iets staat</string>
-    <string name="app_whatsnew_point_text">Vraag je agent “waar zijn mijn geplande taken?” en hij kan de plek aanwijzen, hier op je telefoon. Je gateway heeft keryx-stream 0.6 of nieuwer nodig.</string>
+    <string name="app_whatsnew_point_text">Vraag je agent “waar zijn mijn geplande jobs?” en hij kan de plek aanwijzen, hier op je telefoon. Je gateway heeft keryx-stream 0.6 of nieuwer nodig.</string>
     <string name="app_whatsnew_memory_title">Chatgeheugen</string>
     <string name="app_whatsnew_memory_text">De ring naast het model laat nu zien voor hoeveel antwoorden deze chat nog ruimte heeft, en alleen als het ertoe doet. Tik erop om te zien wat de ruimte gebruikt.</string>
     <string name="app_whatsnew_drawer_title">Een vernieuwd menu</string>
@@ -243,7 +243,7 @@
     <string name="app_hint_missions_title">Taken</string>
     <string name="app_hint_missions_text">Langere klussen staan hier als kaarten. Je agents pakken ze op en werken ze af, en een kaart die jou nodig heeft gaat naar boven. Tik op + om er een uit te delen.</string>
     <string name="app_hint_runs_title">Planning</string>
-    <string name="app_hint_runs_text">Taken op een schema, zoals een ochtendbriefing of een nachtelijke controle. Het resultaat van elke uitvoering komt hier. Vraag het je agent en hij zet er een voor je op.</string>
+    <string name="app_hint_runs_text">Jobs op een schema, zoals een ochtendbriefing of een nachtelijke controle. Het resultaat van elke uitvoering komt hier. Vraag het je agent en hij zet er een voor je op.</string>
     <string name="app_hint_bots_title">Bots</string>
     <string name="app_hint_bots_text">Elke bot is een profiel van je Hermes, met een eigen geheugen, vaardigheden en chats. Open er een om ermee te praten, of zet er een paar in een groepschat.</string>
     <string name="app_hint_gateway_title">Je gateway</string>

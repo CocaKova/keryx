@@ -10,7 +10,6 @@
     <string name="nav32_this_chat">Chat ini</string>
     <string name="nav32_section_messages">Pesan</string>
     <string name="nav32_section_files">File</string>
-    <string name="nav32_projects_all">Semua</string>
     <string name="nav32_code">Kode</string>
     <string name="nav32_code_sub">Tinjau dan kirim perubahan di %1$s</string>
     <string name="nav32_door_bots">Bot</string>

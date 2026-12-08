@@ -140,13 +140,13 @@
 
     <string name="work_job_this_room">Ten pokój · %1$s</string>
     <string name="work_job_this_room_detail">Raport z każdego uruchomienia trafia do otwartego czatu</string>
-    <string name="work_job_new">Nowe zadanie</string>
-    <string name="work_job_edit">Edytuj zadanie</string>
+    <string name="work_job_new">Nowe zlecenie</string>
+    <string name="work_job_edit">Edytuj zlecenie</string>
     <string name="work_job_from_blueprint">Zacznij od szablonu</string>
     <string name="work_job_write_own">Albo napisz własne</string>
     <string name="work_job_name">Nazwa</string>
     <string name="work_job_rename_note">Dawne uruchomienia zachowują starą nazwę</string>
-    <string name="work_job_prompt_script">Prompt (opcjonalnie — to zadanie uruchamia skrypt)</string>
+    <string name="work_job_prompt_script">Prompt (opcjonalnie — to zlecenie uruchamia skrypt)</string>
     <string name="work_job_prompt">Co agent robi przy każdym uruchomieniu</string>
     <string name="work_job_when">Kiedy</string>
     <string name="work_job_where">Dokąd trafia raport</string>
@@ -187,18 +187,18 @@
 
     <string name="work_runs">Uruchomienia</string>
     <plurals name="work_runs_jobs">
-        <item quantity="one">%d zadanie</item>
-        <item quantity="few">%d zadania</item>
-        <item quantity="many">%d zadań</item>
-        <item quantity="other">%d zadania</item>
+        <item quantity="one">%d zlecenie</item>
+        <item quantity="few">%d zlecenia</item>
+        <item quantity="many">%d zleceń</item>
+        <item quantity="other">%d zlecenia</item>
     </plurals>
     <string name="work_runs_failing">błędne: %1$d</string>
     <string name="work_runs_mark_n_read">Oznacz jako przeczytane (%1$d)</string>
     <string name="work_runs_empty">Nic jeszcze nie zaplanowano</string>
-    <string name="work_runs_empty_body">Zaplanuj zadanie tutaj albo poproś o to agenta. Może je ustawić swoim narzędziem cronjob.</string>
-    <string name="work_runs_schedule_job">Zaplanuj zadanie</string>
-    <string name="work_runs_no_match">Żadne zadanie nie pasuje do „%1$s”.</string>
-    <string name="work_runs_no_filtered">Żadne zadanie nie pasuje do filtra „%1$s”.</string>
+    <string name="work_runs_empty_body">Zaplanuj zlecenie tutaj albo poproś o to agenta. Może je ustawić swoim narzędziem cronjob.</string>
+    <string name="work_runs_schedule_job">Zaplanuj zlecenie</string>
+    <string name="work_runs_no_match">Żadne zlecenie nie pasuje do „%1$s”.</string>
+    <string name="work_runs_no_filtered">Żadne zlecenie nie pasuje do filtra „%1$s”.</string>
     <string name="work_runs_pinned">Przypięte</string>
     <string name="work_runs_pinned_sessions">Przypięte do sesji</string>
     <string name="work_runs_show_fewer">Pokaż mniej</string>
@@ -223,7 +223,7 @@
     <string name="work_runs_never_run">nigdy nie uruchomione</string>
     <string name="work_runs_failed_ago">błąd %1$s</string>
     <string name="work_runs_last_ago">ostatnio %1$s</string>
-    <string name="work_runs_unscheduled">zadanie już nie jest zaplanowane</string>
+    <string name="work_runs_unscheduled">zlecenie już nie jest zaplanowane</string>
     <string name="work_runs_no_runs">jeszcze brak uruchomień</string>
     <string name="work_runs_script_no_transcript">skrypt, bez transkryptu</string>
     <string name="work_runs_since_last">od ostatniego uruchomienia · %1$s</string>
@@ -233,7 +233,7 @@
     <string name="work_runs_last_failed">OSTATNIE URUCHOMIENIE NIEUDANE</string>
     <string name="work_runs_copy_error">Kopiuj błąd</string>
     <string name="work_runs_ask_fix">Poproś agenta o naprawę</string>
-    <string name="work_runs_ask_fix_detail">Nowy czat z zadaniem i jego błędem, gotowy do wysłania</string>
+    <string name="work_runs_ask_fix_detail">Nowy czat ze zleceniem i jego błędem, gotowy do wysłania</string>
     <string name="work_runs_run_now">Uruchom teraz</string>
     <string name="work_runs_run_now_retry">Spróbuj jeszcze raz — błąd zniknie, jeśli się uda</string>
     <string name="work_runs_run_now_detail">Uruchom raz, poza harmonogramem</string>
@@ -244,16 +244,16 @@
     <string name="work_runs_unpin_sessions">Odepnij od sesji</string>
     <string name="work_runs_pin_sessions">Przypnij na górze sesji</string>
     <string name="work_runs_open_newest">Otwórz najnowsze uruchomienie</string>
-    <string name="work_runs_delete_job">Usuń zadanie</string>
+    <string name="work_runs_delete_job">Usuń zlecenie</string>
     <string name="work_runs_delete_job_detail">Usuwa harmonogram; dawne uruchomienia zostają</string>
     <string name="work_runs_delete_title">Usunąć „%1$s”?</string>
-    <string name="work_runs_delete_body">Zadanie zatrzymuje się na dobre. Jego dawne uruchomienia pozostają do przeczytania.</string>
+    <string name="work_runs_delete_body">Zlecenie zatrzymuje się na dobre. Jego dawne uruchomienia pozostają do przeczytania.</string>
     <string name="work_runs_fix_with_agent">Napraw z agentem</string>
-    <string name="work_runs_search_hint">Znajdź zadanie, nagłówek, harmonogram…</string>
+    <string name="work_runs_search_hint">Znajdź zlecenie, nagłówek, harmonogram…</string>
     <string name="work_runs_density_cards">Karty</string>
     <string name="work_runs_density_list">Lista</string>
     <string name="work_runs_show_folded">▸ pokaż</string>
-    <string name="work_runs_no_transcripts">Brak transkryptów tego zadania na bramce.</string>
+    <string name="work_runs_no_transcripts">Brak transkryptów tego zlecenia na bramce.</string>
     <plurals name="work_runs_strip">
         <item quantity="one">Ostatnie %1$d uruchomienie</item>
         <item quantity="few">Ostatnie %1$d uruchomienia</item>
@@ -479,8 +479,8 @@
     <string name="work_ship_committed_pushed">Zatwierdzono %1$s i wypchnięto</string>
     <string name="work_ship_pushed">Wypchnięto %1$s</string>
     <string name="work_ship_off">Kod jest wyłączony na bramce (keryx.git.enabled).</string>
-    <string name="work_job_scheduled">Zadanie zaplanowane</string>
-    <string name="work_job_updated">Zadanie zaktualizowane</string>
+    <string name="work_job_scheduled">Zlecenie zaplanowane</string>
+    <string name="work_job_updated">Zlecenie zaktualizowane</string>
     <string name="work_job_save_failed">Nie udało się zapisać: %1$s</string>
     <string name="work_job_bp_scheduled">Zaplanowano: %1$s</string>
     <string name="work_job_schedule_failed">Nie udało się zaplanować: %1$s</string>

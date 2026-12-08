@@ -227,7 +227,7 @@
     <string name="app_tour_missions_title">Aufgaben</string>
     <string name="app_tour_missions_text">Gib deinem Agenten längere Aufgaben als Karten auf einem Board. Er arbeitet sie ab und fragt, wenn er dich braucht.</string>
     <string name="app_tour_runs_title">Zeitplan</string>
-    <string name="app_tour_runs_text">Geplante Aufgaben und was jeder Lauf ergeben hat.</string>
+    <string name="app_tour_runs_text">Geplante Jobs und was jeder Lauf ergeben hat.</string>
     <string name="app_tour_bots_title">Bots</string>
     <string name="app_tour_bots_text">Die anderen Profile deines Agenten. Jedes hat sein eigenes Gedächtnis, eigene Skills und Chats.</string>
     <string name="app_tour_archive_title">Suche</string>
@@ -242,7 +242,7 @@
     <string name="app_whatsnew_title">Neu in Keryx 3.0</string>
     <string name="app_whatsnew_text">Ein kurzer Blick auf die Änderungen. Überspring es ruhig: Es bleibt unter Einstellungen › Info.</string>
     <string name="app_whatsnew_point_title">Frag, wo etwas ist</string>
-    <string name="app_whatsnew_point_text">Frag deinen Agenten „Wo sind meine geplanten Aufgaben?“, und er kann auf die Stelle zeigen, direkt hier auf dem Handy. Dein Gateway braucht keryx-stream 0.6 oder neuer.</string>
+    <string name="app_whatsnew_point_text">Frag deinen Agenten „Wo sind meine geplanten Jobs?“, und er kann auf die Stelle zeigen, direkt hier auf dem Handy. Dein Gateway braucht keryx-stream 0.6 oder neuer.</string>
     <string name="app_whatsnew_memory_title">Chat-Gedächtnis</string>
     <string name="app_whatsnew_memory_text">Der Ring neben dem Modell zeigt jetzt, für wie viele Antworten dieser Chat noch Platz hat, und zwar erst, wenn es darauf ankommt. Tipp darauf, um zu sehen, was den Platz belegt.</string>
     <string name="app_whatsnew_drawer_title">Neues Seitenmenü</string>
@@ -263,7 +263,7 @@
     <string name="app_hint_missions_title">Aufgaben</string>
     <string name="app_hint_missions_text">Längere Aufgaben liegen hier als Karten. Deine Agenten nehmen sie auf und arbeiten sie ab, und eine Karte, die dich braucht, rückt nach oben. Tipp auf +, um eine zu vergeben.</string>
     <string name="app_hint_runs_title">Zeitplan</string>
-    <string name="app_hint_runs_text">Aufgaben nach Zeitplan, etwa ein Morgenbriefing oder ein nächtlicher Check. Das Ergebnis jedes Laufs landet hier. Frag deinen Agenten, er kann einen für dich einrichten.</string>
+    <string name="app_hint_runs_text">Jobs nach Zeitplan, etwa ein Morgenbriefing oder ein nächtlicher Check. Das Ergebnis jedes Laufs landet hier. Frag deinen Agenten, er kann einen für dich einrichten.</string>
     <string name="app_hint_bots_title">Bots</string>
     <string name="app_hint_bots_text">Jeder Bot ist ein Profil deines Hermes, mit eigenem Gedächtnis, eigenen Skills und Chats. Öffne einen, um mit ihm zu reden, oder steck mehrere in einen Gruppenchat.</string>
     <string name="app_hint_gateway_title">Dein Gateway</string>

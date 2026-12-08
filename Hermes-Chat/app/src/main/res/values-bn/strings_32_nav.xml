@@ -10,11 +10,10 @@
     <string name="nav32_this_chat">এই চ্যাট</string>
     <string name="nav32_section_messages">মেসেজ</string>
     <string name="nav32_section_files">ফাইল</string>
-    <string name="nav32_projects_all">সব</string>
     <string name="nav32_code">কোড</string>
     <string name="nav32_code_sub">%1$s-এর পরিবর্তন রিভিউ করে শিপ করুন</string>
     <string name="nav32_door_bots">বট</string>
-    <string name="nav32_door_tasks">কাজ</string>
+    <string name="nav32_door_tasks">টাস্ক</string>
     <string name="nav32_door_schedule">সময়সূচি</string>
     <string name="nav32_door_settings">সেটিংস</string>
     <string name="nav32_watch_it_work">কাজ করতে দেখুন</string>

@@ -10,7 +10,6 @@
     <string name="nav32_this_chat">Tämä keskustelu</string>
     <string name="nav32_section_messages">Viestit</string>
     <string name="nav32_section_files">Tiedostot</string>
-    <string name="nav32_projects_all">Kaikki</string>
     <string name="nav32_code">Koodi</string>
     <string name="nav32_code_sub">Tarkista ja julkaise muutokset kohteessa %1$s</string>
     <string name="nav32_door_bots">Botit</string>

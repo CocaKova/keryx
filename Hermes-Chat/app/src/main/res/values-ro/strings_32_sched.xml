@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sched32_pane_today">Azi</string>
+    <string name="sched32_pane_jobs">Joburi</string>
+    <string name="sched32_next_up">Urmează</string>
+    <string name="sched32_run_now">Rulează %1$s acum</string>
+    <string name="sched32_new">Nou</string>
+    <string name="sched32_today">Azi</string>
+    <string name="sched32_on">Pornit</string>
+    <string name="sched32_off">Oprit</string>
+    <string name="sched32_unit_min">min</string>
+    <string name="sched32_unit_hour">h</string>
+    <string name="sched32_unit_day">z</string>
+    <string name="sched32_didnt_finish">%1$s nu s-a terminat</string>
+    <string name="sched32_didnt_finish_short">Nu s-a terminat</string>
+    <string name="sched32_fix">Repară</string>
+    <string name="sched32_ran">A rulat</string>
+    <string name="sched32_running">Rulează acum</string>
+    <string name="sched32_more">Arată încă %d</string>
+    <string name="sched32_quiet_day">Nimic n-a rulat încă azi și nu mai e nimic programat.</string>
+    <string name="sched32_from_jobs">Noutăți din joburile tale</string>
+    <string name="sched32_see_all">Vezi tot</string>
+</resources>

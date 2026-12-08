@@ -231,7 +231,7 @@
     <string name="app_tour_missions_title">Zadania</string>
     <string name="app_tour_missions_text">Zlecaj agentowi dłuższe zadania jako karty na tablicy. Przerabia je po kolei i pyta, gdy cię potrzebuje.</string>
     <string name="app_tour_runs_title">Harmonogram</string>
-    <string name="app_tour_runs_text">Zaplanowane zadania i to, co przyniosło każde uruchomienie.</string>
+    <string name="app_tour_runs_text">Zaplanowane zlecenia i to, co przyniosło każde uruchomienie.</string>
     <string name="app_tour_bots_title">Boty</string>
     <string name="app_tour_bots_text">Inne profile twojego agenta. Każdy ma własną pamięć, umiejętności i czaty.</string>
     <string name="app_tour_archive_title">Wyszukiwanie</string>
@@ -246,7 +246,7 @@
     <string name="app_whatsnew_title">Co nowego w Keryx 3.0</string>
     <string name="app_whatsnew_text">Krótki przegląd zmian. Możesz pominąć: zostaje w Ustawienia › O aplikacji.</string>
     <string name="app_whatsnew_point_title">Zapytaj, gdzie coś jest</string>
-    <string name="app_whatsnew_point_text">Zapytaj agenta „gdzie są moje zaplanowane zadania?”, a wskaże to miejsce, tutaj na telefonie. Twoja bramka potrzebuje keryx-stream 0.6 lub nowszego.</string>
+    <string name="app_whatsnew_point_text">Zapytaj agenta „gdzie są moje zaplanowane zlecenia?”, a wskaże to miejsce, tutaj na telefonie. Twoja bramka potrzebuje keryx-stream 0.6 lub nowszego.</string>
     <string name="app_whatsnew_memory_title">Pamięć czatu</string>
     <string name="app_whatsnew_memory_text">Pierścień przy modelu pokazuje teraz, na ile jeszcze odpowiedzi starczy miejsca w tym czacie, i to tylko wtedy, gdy ma to znaczenie. Stuknij, aby zobaczyć, co zajmuje miejsce.</string>
     <string name="app_whatsnew_drawer_title">Odnowiona szuflada</string>
@@ -267,7 +267,7 @@
     <string name="app_hint_missions_title">Zadania</string>
     <string name="app_hint_missions_text">Tu mieszkają dłuższe zadania jako karty. Agenci je podejmują i przerabiają, a karta, która cię potrzebuje, wędruje na górę. Stuknij +, aby jakąś zlecić.</string>
     <string name="app_hint_runs_title">Harmonogram</string>
-    <string name="app_hint_runs_text">Zadania według harmonogramu, np. poranne podsumowanie albo nocna kontrola. Wynik każdego uruchomienia trafia tutaj. Poproś agenta, a sam je ustawi.</string>
+    <string name="app_hint_runs_text">Zlecenia według harmonogramu, np. poranne podsumowanie albo nocna kontrola. Wynik każdego uruchomienia trafia tutaj. Poproś agenta, a sam je ustawi.</string>
     <string name="app_hint_bots_title">Boty</string>
     <string name="app_hint_bots_text">Każdy bot to profil twojego Hermesa z własną pamięcią, umiejętnościami i czatami. Otwórz jednego, aby z nim porozmawiać, albo zbierz kilka w czacie grupowym.</string>
     <string name="app_hint_gateway_title">Twoja bramka</string>

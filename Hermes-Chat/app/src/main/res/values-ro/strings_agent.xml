@@ -66,9 +66,9 @@
     <string name="agent_qa_handoff_title">Predare</string>
     <string name="agent_qa_handoff_desc">Duce contextul într-o sesiune nouă</string>
     <string name="agent_test_link">Testează Hermes Link</string>
-    <string name="agent_jobs_intro">Sarcini programate pe care gateway-ul le rulează singur</string>
-    <string name="agent_new_job">Sarcină nouă</string>
-    <string name="agent_jobs_empty">Nicio sarcină programată — creează una și agentul o rulează după cron-ul setat.</string>
+    <string name="agent_jobs_intro">Joburi programate pe care gateway-ul le rulează singur</string>
+    <string name="agent_new_job">Job nou</string>
+    <string name="agent_jobs_empty">Niciun job programat — creează unul și agentul îl rulează după cron-ul setat.</string>
     <string name="agent_delete_job_title">Ștergi „%1$s”?</string>
     <string name="agent_delete_job_body">Programarea și istoricul rulărilor dispar odată cu ea. Acțiunea nu poate fi anulată.</string>
     <string name="agent_delete">Șterge</string>
@@ -315,7 +315,7 @@
     <string name="agent_fresh_profile_desc">Abilități incluse, memorie curată.</string>
     <string name="agent_clone_desc">Copiază config-ul, abilitățile și SOUL ale lui %1$s.</string>
     <string name="agent_bot_routines_title">%1$s · rutine</string>
-    <string name="agent_routines_empty">Nicio rutină încă. Cere-i lui %1$s în chatul lui să programeze una — o sarcină numită „%2$s …” apare aici și rulează în propriul istoric de chat.</string>
+    <string name="agent_routines_empty">Nicio rutină încă. Cere-i lui %1$s în chatul lui să programeze una — un job numit „%2$s …” apare aici și rulează în propriul istoric de chat.</string>
     <string name="agent_next_at">următoarea %1$s</string>
     <string name="agent_open_runs">Deschide Program</string>
 
@@ -339,7 +339,7 @@
     <string name="agent_room_disband_title">Desființezi %1$s?</string>
     <string name="agent_room_disband_body">Camera și conversația ei sunt eliminate definitiv, pe toate dispozitivele. Boții și chaturile lor nu sunt atinse.</string>
 
-    <string name="agent_fleet_intro">Toate gateway-urile Hermes la care ajunge acest telefon. Sesiunile, sarcinile, boții și Hub-ul aparțin gateway-ului activ; comutarea mută tot spațiul de lucru.</string>
+    <string name="agent_fleet_intro">Toate gateway-urile Hermes la care ajunge acest telefon. Sesiunile, joburile, boții și Hub-ul aparțin gateway-ului activ; comutarea mută tot spațiul de lucru.</string>
     <string name="agent_fleet_active">Activ</string>
     <string name="agent_fleet_primary">Principal</string>
     <string name="agent_fleet_actions">Acțiuni gateway</string>
@@ -498,21 +498,21 @@
     <string name="agent_toolset_failed">Modificarea setului de unelte a eșuat: %1$s</string>
     <string name="agent_job_running_now">Rulează acum</string>
     <string name="agent_job_paused">În pauză</string>
-    <string name="agent_job_resumed">Reluată</string>
+    <string name="agent_job_resumed">Reluat</string>
     <string name="agent_done">Gata</string>
-    <string name="agent_job_run_failed">Sarcina nu a putut fi rulată: %1$s</string>
-    <string name="agent_job_pause_failed">Sarcina nu a putut fi pusă pe pauză: %1$s</string>
-    <string name="agent_job_resume_failed">Sarcina nu a putut fi reluată: %1$s</string>
-    <string name="agent_job_action_failed">Modificarea sarcinii a eșuat: %1$s</string>
-    <string name="agent_job_deleted">Sarcină ștearsă</string>
+    <string name="agent_job_run_failed">Jobul nu a putut fi rulat: %1$s</string>
+    <string name="agent_job_pause_failed">Jobul nu a putut fi pus pe pauză: %1$s</string>
+    <string name="agent_job_resume_failed">Jobul nu a putut fi reluat: %1$s</string>
+    <string name="agent_job_action_failed">Modificarea jobului a eșuat: %1$s</string>
+    <string name="agent_job_deleted">Job șters</string>
     <string name="agent_delete_failed">Ștergere eșuată: %1$s</string>
-    <string name="agent_job_scheduled">Sarcină programată</string>
+    <string name="agent_job_scheduled">Job programat</string>
     <string name="agent_schedule_failed">Programare eșuată: %1$s</string>
     <string name="agent_rename_failed">Redenumire eșuată: %1$s</string>
     <string name="agent_session_deleted">Sesiune ștearsă</string>
     <string name="agent_forked">Ramificat — transcrierea a fost preluată</string>
     <string name="agent_fork_failed">Ramificare eșuată: %1$s</string>
-    <string name="agent_job_updated">Sarcină actualizată</string>
+    <string name="agent_job_updated">Job actualizat</string>
     <string name="agent_update_failed">Actualizare eșuată: %1$s</string>
 
     <string name="agent_fleet_switch_first">Comută mai întâi la alt gateway</string>

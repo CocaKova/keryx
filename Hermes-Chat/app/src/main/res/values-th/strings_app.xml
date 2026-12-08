@@ -225,7 +225,7 @@
     <string name="app_tour_missions_title">งาน</string>
     <string name="app_tour_missions_text">มอบงานที่ยาวกว่าให้เอเจนต์เป็นการ์ดบนบอร์ด มันจะทำไปทีละใบและถามเมื่อต้องการคุณ</string>
     <string name="app_tour_runs_title">ตารางเวลา</string>
-    <string name="app_tour_runs_text">งานตามกำหนดเวลา และผลของการรันแต่ละครั้ง</string>
+    <string name="app_tour_runs_text">รายการตั้งเวลา และผลของการรันแต่ละครั้ง</string>
     <string name="app_tour_bots_title">บอท</string>
     <string name="app_tour_bots_text">โปรไฟล์อื่นๆ ของเอเจนต์ แต่ละตัวมีความจำ ทักษะ และแชทเป็นของตัวเอง</string>
     <string name="app_tour_archive_title">ค้นหา</string>
@@ -240,7 +240,7 @@
     <string name="app_whatsnew_title">มีอะไรใหม่ใน Keryx 3.0</string>
     <string name="app_whatsnew_text">ดูสั้นๆ ว่ามีอะไรเปลี่ยน ข้ามได้ถ้าต้องการ: ยังดูได้ใน การตั้งค่า › เกี่ยวกับ</string>
     <string name="app_whatsnew_point_title">ถามว่าอะไรอยู่ตรงไหน</string>
-    <string name="app_whatsnew_point_text">ถามเอเจนต์ว่า \"งานตามกำหนดเวลาของฉันอยู่ที่ไหน\" แล้วมันจะชี้ไปที่ตำแหน่งนั้นได้บนโทรศัพท์เลย เกตเวย์ของคุณต้องมี keryx-stream 0.6 ขึ้นไป</string>
+    <string name="app_whatsnew_point_text">ถามเอเจนต์ว่า \"รายการตั้งเวลาของฉันอยู่ที่ไหน\" แล้วมันจะชี้ไปที่ตำแหน่งนั้นได้บนโทรศัพท์เลย เกตเวย์ของคุณต้องมี keryx-stream 0.6 ขึ้นไป</string>
     <string name="app_whatsnew_memory_title">ความจำของแชท</string>
     <string name="app_whatsnew_memory_text">วงแหวนข้างโมเดลตอนนี้บอกว่าแชทนี้ยังรับคำตอบได้อีกกี่ครั้ง และจะแสดงเฉพาะเมื่อจำเป็น แตะเพื่อดูว่าอะไรใช้พื้นที่อยู่</string>
     <string name="app_whatsnew_drawer_title">ลิ้นชักแบบใหม่</string>
@@ -261,7 +261,7 @@
     <string name="app_hint_missions_title">งาน</string>
     <string name="app_hint_missions_text">งานที่ยาวกว่าอยู่ที่นี่ในรูปแบบการ์ด เอเจนต์จะรับไปทำทีละใบ และการ์ดที่ต้องการคุณจะขึ้นไปอยู่บนสุด แตะ + เพื่อมอบงาน</string>
     <string name="app_hint_runs_title">ตารางเวลา</string>
-    <string name="app_hint_runs_text">งานตามกำหนดเวลา เช่น สรุปข่าวตอนเช้าหรือการตรวจทุกคืน ผลของการรันแต่ละครั้งจะมาที่นี่ ขอเอเจนต์ให้ตั้งให้ได้</string>
+    <string name="app_hint_runs_text">รายการที่ตั้งเวลาไว้ เช่น สรุปข่าวตอนเช้าหรือการตรวจทุกคืน ผลของการรันแต่ละครั้งจะมาที่นี่ ขอเอเจนต์ให้ตั้งให้ได้</string>
     <string name="app_hint_bots_title">บอท</string>
     <string name="app_hint_bots_text">บอทแต่ละตัวคือโปรไฟล์ของ Hermes มีความจำ ทักษะ และแชทของตัวเอง เปิดตัวหนึ่งเพื่อคุย หรือรวมหลายตัวไว้ในแชทกลุ่ม</string>
     <string name="app_hint_gateway_title">เกตเวย์ของคุณ</string>

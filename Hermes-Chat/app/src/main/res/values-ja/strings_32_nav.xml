@@ -10,7 +10,6 @@
     <string name="nav32_this_chat">このチャット</string>
     <string name="nav32_section_messages">メッセージ</string>
     <string name="nav32_section_files">ファイル</string>
-    <string name="nav32_projects_all">すべて</string>
     <string name="nav32_code">コード</string>
     <string name="nav32_code_sub">%1$s の変更を確認して出荷</string>
     <string name="nav32_door_bots">ボット</string>

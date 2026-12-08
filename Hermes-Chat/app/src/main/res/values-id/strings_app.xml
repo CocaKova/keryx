@@ -225,7 +225,7 @@
     <string name="app_tour_missions_title">Tugas</string>
     <string name="app_tour_missions_text">Serahkan pekerjaan panjang ke agenmu sebagai kartu di papan. Ia mengerjakannya dan bertanya saat membutuhkanmu.</string>
     <string name="app_tour_runs_title">Jadwal</string>
-    <string name="app_tour_runs_text">Tugas terjadwal, dan hasil setiap eksekusinya.</string>
+    <string name="app_tour_runs_text">Pekerjaan terjadwal, dan hasil setiap eksekusinya.</string>
     <string name="app_tour_bots_title">Bot</string>
     <string name="app_tour_bots_text">Profil lain dari agenmu. Masing-masing punya memori, keahlian, dan obrolan sendiri.</string>
     <string name="app_tour_archive_title">Pencarian</string>
@@ -240,7 +240,7 @@
     <string name="app_whatsnew_title">Yang baru di Keryx 3.0</string>
     <string name="app_whatsnew_text">Sekilas tentang yang berubah. Lewati saja kalau mau: tetap ada di Setelan › Tentang.</string>
     <string name="app_whatsnew_point_title">Tanya letak sesuatu</string>
-    <string name="app_whatsnew_point_text">Tanya agenmu \"di mana tugas terjadwalku?\" dan ia bisa menunjukkan tempatnya, langsung di ponsel. Gateway-mu butuh keryx-stream 0.6 atau yang lebih baru.</string>
+    <string name="app_whatsnew_point_text">Tanya agenmu \"di mana pekerjaan terjadwalku?\" dan ia bisa menunjukkan tempatnya, langsung di ponsel. Gateway-mu butuh keryx-stream 0.6 atau yang lebih baru.</string>
     <string name="app_whatsnew_memory_title">Memori obrolan</string>
     <string name="app_whatsnew_memory_text">Cincin di samping model kini menunjukkan berapa balasan lagi yang muat di obrolan ini, dan hanya saat itu penting. Ketuk untuk melihat apa yang memakai ruangnya.</string>
     <string name="app_whatsnew_drawer_title">Menu samping yang digambar ulang</string>
@@ -261,7 +261,7 @@
     <string name="app_hint_missions_title">Tugas</string>
     <string name="app_hint_missions_text">Pekerjaan panjang ada di sini sebagai kartu. Agenmu mengambil dan mengerjakannya, dan kartu yang membutuhkanmu naik ke atas. Ketuk + untuk memberikan satu.</string>
     <string name="app_hint_runs_title">Jadwal</string>
-    <string name="app_hint_runs_text">Tugas terjadwal, seperti ringkasan pagi atau pemeriksaan malam. Hasil setiap eksekusi masuk ke sini. Tanya agenmu dan ia bisa membuatkannya.</string>
+    <string name="app_hint_runs_text">Pekerjaan terjadwal, seperti ringkasan pagi atau pemeriksaan malam. Hasil setiap eksekusi masuk ke sini. Tanya agenmu dan ia bisa membuatkannya.</string>
     <string name="app_hint_bots_title">Bot</string>
     <string name="app_hint_bots_text">Setiap bot adalah profil Hermes-mu, dengan memori, keahlian, dan obrolan sendiri. Buka satu untuk bicara dengannya, atau masukkan beberapa ke obrolan grup.</string>
     <string name="app_hint_gateway_title">Gateway-mu</string>

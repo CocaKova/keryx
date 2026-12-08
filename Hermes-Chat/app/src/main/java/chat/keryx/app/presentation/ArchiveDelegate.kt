@@ -86,16 +86,20 @@ class ArchiveDelegate(
         return withContext(Dispatchers.IO) { store.recent(roomId) }
     }
 
-    suspend fun media(): List<chat.keryx.app.data.archive.ArchiveStore.Entry> {
+    /** [room] asks one chat's list straight from the store ("Files in this chat"), so a busy
+     *  index's newest-first cap never hides an older chat's files. */
+    suspend fun media(room: String? = null): List<chat.keryx.app.data.archive.ArchiveStore.Entry> {
         val store = archiveStore ?: return emptyList()
-        val roomId = scopeRoom()
+        val roomId = room ?: scopeRoom()
         if (roomId == null && !crossSession) return emptyList()
         return withContext(Dispatchers.IO) { store.media(roomId) }
     }
 
-    suspend fun saved(): List<chat.keryx.app.data.archive.ArchiveStore.Entry> {
+    /** [room] asks one chat's list straight from the store ("Files in this chat"), so a busy
+     *  index's newest-first cap never hides an older chat's files. */
+    suspend fun saved(room: String? = null): List<chat.keryx.app.data.archive.ArchiveStore.Entry> {
         val store = archiveStore ?: return emptyList()
-        val roomId = scopeRoom()
+        val roomId = room ?: scopeRoom()
         if (roomId == null && !crossSession) return emptyList()
         return withContext(Dispatchers.IO) { store.saved(roomId) }
     }
@@ -126,7 +130,9 @@ class ArchiveDelegate(
     fun toggleSaved(message: Message, undoable: Boolean = true) {
         val store = archiveStore ?: return
         scope.launch(Dispatchers.IO) {
-            val kept = message.id in _savedIds.value
+            // Asked of the store, not the open chat's set: Saved lists every chat's keeps, and a
+            // keep from another chat is never in [_savedIds] (it only ever re-saved).
+            val kept = message.id in store.savedIds(message.roomId)
             if (kept) {
                 store.removeSaved(message.id)
             } else {
@@ -147,7 +153,7 @@ class ArchiveDelegate(
                     )
                 )
             }
-            _savedIds.value = store.savedIds(message.roomId)
+            if (message.roomId == currentRoomId()) _savedIds.value = store.savedIds(message.roomId)
             val said = KeryxText.get(if (kept) R.string.app_unsaved else R.string.app_saved)
             // Un-keeping is the one that loses something; both directions get the same Undo.
             if (undoable) notice(KeryxNotice.undo(said) { toggleSaved(message, undoable = false) })

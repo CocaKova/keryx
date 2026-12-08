@@ -227,7 +227,7 @@
     <string name="app_tour_missions_title">Tarefas</string>
     <string name="app_tour_missions_text">Entrega ao teu agente tarefas mais longas como cartões num quadro. Ele trata delas e pergunta quando precisa de ti.</string>
     <string name="app_tour_runs_title">Agenda</string>
-    <string name="app_tour_runs_text">Tarefas agendadas e o que cada execução encontrou.</string>
+    <string name="app_tour_runs_text">Trabalhos agendados e o que cada execução encontrou.</string>
     <string name="app_tour_bots_title">Bots</string>
     <string name="app_tour_bots_text">Os outros perfis do teu agente. Cada um tem a sua memória, competências e conversas.</string>
     <string name="app_tour_archive_title">Pesquisa</string>
@@ -242,7 +242,7 @@
     <string name="app_whatsnew_title">Novidades no Keryx 3.0</string>
     <string name="app_whatsnew_text">Uma vista rápida do que mudou. Podes saltar: fica em Definições › Acerca.</string>
     <string name="app_whatsnew_point_title">Pergunta onde está algo</string>
-    <string name="app_whatsnew_point_text">Pergunta ao teu agente \"onde estão as minhas tarefas agendadas?\" e ele pode apontar o sítio, aqui mesmo no telemóvel. O teu gateway precisa do keryx-stream 0.6 ou mais recente.</string>
+    <string name="app_whatsnew_point_text">Pergunta ao teu agente \"onde estão os meus trabalhos agendados?\" e ele pode apontar o sítio, aqui mesmo no telemóvel. O teu gateway precisa do keryx-stream 0.6 ou mais recente.</string>
     <string name="app_whatsnew_memory_title">Memória da conversa</string>
     <string name="app_whatsnew_memory_text">O anel ao lado do modelo diz agora para quantas respostas esta conversa ainda tem espaço, e só quando isso importa. Toca nele para ver o que está a ocupar o espaço.</string>
     <string name="app_whatsnew_drawer_title">Uma gaveta redesenhada</string>
@@ -263,7 +263,7 @@
     <string name="app_hint_missions_title">Tarefas</string>
     <string name="app_hint_missions_text">As tarefas mais longas ficam aqui como cartões. Os teus agentes pegam nelas e tratam delas, e um cartão que precisa de ti sobe para o topo. Toca em + para atribuir uma.</string>
     <string name="app_hint_runs_title">Agenda</string>
-    <string name="app_hint_runs_text">Tarefas agendadas, como um resumo matinal ou uma verificação noturna. O resultado de cada execução aparece aqui. Pede ao teu agente e ele configura uma por ti.</string>
+    <string name="app_hint_runs_text">Trabalhos agendados, como um resumo matinal ou uma verificação noturna. O resultado de cada execução aparece aqui. Pede ao teu agente e ele configura um por ti.</string>
     <string name="app_hint_bots_title">Bots</string>
     <string name="app_hint_bots_text">Cada bot é um perfil do teu Hermes, com a sua memória, competências e conversas. Abre um para falar com ele, ou junta vários numa conversa de grupo.</string>
     <string name="app_hint_gateway_title">O teu gateway</string>

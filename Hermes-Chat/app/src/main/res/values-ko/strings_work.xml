@@ -128,13 +128,13 @@
 
     <string name="work_job_this_room">이 방 · %1$s</string>
     <string name="work_job_this_room_detail">각 실행의 보고서가 열린 채팅에 올라와요</string>
-    <string name="work_job_new">새 작업</string>
-    <string name="work_job_edit">작업 편집</string>
+    <string name="work_job_new">새 예약</string>
+    <string name="work_job_edit">예약 편집</string>
     <string name="work_job_from_blueprint">템플릿에서 시작</string>
     <string name="work_job_write_own">또는 직접 작성</string>
     <string name="work_job_name">이름</string>
     <string name="work_job_rename_note">지난 실행은 예전 이름을 유지해요</string>
-    <string name="work_job_prompt_script">프롬프트(선택 — 이 작업은 스크립트를 실행해요)</string>
+    <string name="work_job_prompt_script">프롬프트(선택 — 이 예약은 스크립트를 실행해요)</string>
     <string name="work_job_prompt">매 실행마다 에이전트가 할 일</string>
     <string name="work_job_when">언제</string>
     <string name="work_job_where">보고서를 보낼 곳</string>
@@ -175,15 +175,15 @@
 
     <string name="work_runs">실행</string>
     <plurals name="work_runs_jobs">
-        <item quantity="other">작업 %d개</item>
+        <item quantity="other">예약 %d개</item>
     </plurals>
     <string name="work_runs_failing">%1$d개 실패 중</string>
     <string name="work_runs_mark_n_read">%1$d개 읽음으로 표시</string>
     <string name="work_runs_empty">아직 예약된 것이 없어요</string>
-    <string name="work_runs_empty_body">여기서 작업을 예약하거나 에이전트에게 부탁하세요. cronjob 도구로 설정할 수 있어요.</string>
-    <string name="work_runs_schedule_job">작업 예약</string>
-    <string name="work_runs_no_match">“%1$s”와(과) 일치하는 작업이 없어요.</string>
-    <string name="work_runs_no_filtered">“%1$s” 필터와 일치하는 작업이 없어요.</string>
+    <string name="work_runs_empty_body">여기서 예약을 만들거나 에이전트에게 부탁하세요. cronjob 도구로 설정할 수 있어요.</string>
+    <string name="work_runs_schedule_job">예약 만들기</string>
+    <string name="work_runs_no_match">“%1$s”와(과) 일치하는 예약이 없어요.</string>
+    <string name="work_runs_no_filtered">“%1$s” 필터와 일치하는 예약이 없어요.</string>
     <string name="work_runs_pinned">고정됨</string>
     <string name="work_runs_pinned_sessions">세션에 고정됨</string>
     <string name="work_runs_show_fewer">적게 보기</string>
@@ -205,7 +205,7 @@
     <string name="work_runs_never_run">실행된 적 없음</string>
     <string name="work_runs_failed_ago">%1$s 실패</string>
     <string name="work_runs_last_ago">마지막 %1$s</string>
-    <string name="work_runs_unscheduled">작업 예약이 해제됨</string>
+    <string name="work_runs_unscheduled">예약이 해제됨</string>
     <string name="work_runs_no_runs">아직 실행 없음</string>
     <string name="work_runs_script_no_transcript">스크립트, 대화 기록 없음</string>
     <string name="work_runs_since_last">지난 실행 이후 · %1$s</string>
@@ -215,7 +215,7 @@
     <string name="work_runs_last_failed">마지막 실행 실패</string>
     <string name="work_runs_copy_error">오류 복사</string>
     <string name="work_runs_ask_fix">에이전트에게 고쳐 달라고 하기</string>
-    <string name="work_runs_ask_fix_detail">작업과 오류를 담은 새 채팅을 바로 보낼 수 있게 준비해요</string>
+    <string name="work_runs_ask_fix_detail">예약과 오류를 담은 새 채팅을 바로 보낼 수 있게 준비해요</string>
     <string name="work_runs_run_now">지금 실행</string>
     <string name="work_runs_run_now_retry">다시 해 보기 — 성공하면 오류가 사라져요</string>
     <string name="work_runs_run_now_detail">일정과 상관없이 한 번 실행</string>
@@ -226,16 +226,16 @@
     <string name="work_runs_unpin_sessions">세션에서 고정 해제</string>
     <string name="work_runs_pin_sessions">세션 맨 위에 고정</string>
     <string name="work_runs_open_newest">최신 실행 열기</string>
-    <string name="work_runs_delete_job">작업 삭제</string>
+    <string name="work_runs_delete_job">예약 삭제</string>
     <string name="work_runs_delete_job_detail">일정을 삭제해요. 지난 실행은 남아요</string>
     <string name="work_runs_delete_title">“%1$s”을(를) 삭제할까요?</string>
-    <string name="work_runs_delete_body">작업이 영구히 멈춰요. 지난 실행은 계속 읽을 수 있어요.</string>
+    <string name="work_runs_delete_body">예약이 영구히 멈춰요. 지난 실행은 계속 읽을 수 있어요.</string>
     <string name="work_runs_fix_with_agent">에이전트로 고치기</string>
-    <string name="work_runs_search_hint">작업, 제목, 일정 찾기…</string>
+    <string name="work_runs_search_hint">예약, 제목, 일정 찾기…</string>
     <string name="work_runs_density_cards">카드</string>
     <string name="work_runs_density_list">목록</string>
     <string name="work_runs_show_folded">▸ 보기</string>
-    <string name="work_runs_no_transcripts">게이트웨이에 이 작업의 대화 기록이 없어요.</string>
+    <string name="work_runs_no_transcripts">게이트웨이에 이 예약의 대화 기록이 없어요.</string>
     <plurals name="work_runs_strip">
         <item quantity="other">최근 실행 %1$d회</item>
     </plurals>
@@ -434,8 +434,8 @@
     <string name="work_ship_committed_pushed">%1$s 커밋하고 푸시했어요</string>
     <string name="work_ship_pushed">%1$s 푸시했어요</string>
     <string name="work_ship_off">게이트웨이에서 코드가 꺼져 있어요(keryx.git.enabled).</string>
-    <string name="work_job_scheduled">작업을 예약했어요</string>
-    <string name="work_job_updated">작업을 업데이트했어요</string>
+    <string name="work_job_scheduled">예약을 추가했어요</string>
+    <string name="work_job_updated">예약을 업데이트했어요</string>
     <string name="work_job_save_failed">저장하지 못했어요: %1$s</string>
     <string name="work_job_bp_scheduled">%1$s 예약했어요</string>
     <string name="work_job_schedule_failed">예약하지 못했어요: %1$s</string>

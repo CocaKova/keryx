@@ -209,7 +209,7 @@
     <string name="app_tour_missions_title">टास्क</string>
     <string name="app_tour_missions_text">अपने एजेंट को लंबे काम बोर्ड पर कार्ड के रूप में दें। वह उन्हें पूरा करता है और ज़रूरत पड़ने पर आपसे पूछता है।</string>
     <string name="app_tour_runs_title">शेड्यूल</string>
-    <string name="app_tour_runs_text">शेड्यूल किए गए काम, और हर रन में क्या मिला।</string>
+    <string name="app_tour_runs_text">शेड्यूल किए गए जॉब, और हर रन में क्या मिला।</string>
     <string name="app_tour_bots_title">बॉट</string>
     <string name="app_tour_bots_text">आपके एजेंट की दूसरी प्रोफ़ाइल। हर एक की अपनी मेमोरी, स्किल और चैट होती हैं।</string>
     <string name="app_tour_archive_title">खोज</string>
@@ -243,7 +243,7 @@
     <string name="app_hint_missions_title">टास्क</string>
     <string name="app_hint_missions_text">लंबे काम यहाँ कार्ड के रूप में रहते हैं। आपके एजेंट उन्हें उठाकर पूरा करते हैं, और जिस कार्ड को आपकी ज़रूरत हो वह ऊपर आ जाता है। नया देने के लिए + पर टैप करें।</string>
     <string name="app_hint_runs_title">शेड्यूल</string>
-    <string name="app_hint_runs_text">शेड्यूल पर चलने वाले काम, जैसे सुबह की ब्रीफ़ या रात की जाँच। हर रन का नतीजा यहाँ आता है। अपने एजेंट से कहें, वह आपके लिए एक सेट कर सकता है।</string>
+    <string name="app_hint_runs_text">शेड्यूल पर चलने वाले जॉब, जैसे सुबह की ब्रीफ़ या रात की जाँच। हर रन का नतीजा यहाँ आता है। अपने एजेंट से कहें, वह आपके लिए एक सेट कर सकता है।</string>
     <string name="app_hint_bots_title">बॉट</string>
     <string name="app_hint_bots_text">हर बॉट आपके Hermes की एक प्रोफ़ाइल है, जिसकी अपनी मेमोरी, स्किल और चैट हैं। बात करने के लिए एक खोलें, या कुछ को ग्रुप चैट में डालें।</string>
     <string name="app_hint_gateway_title">आपका गेटवे</string>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sched32_pane_today">I dag</string>
+    <string name="sched32_pane_jobs">Jobber</string>
+    <string name="sched32_next_up">Neste</string>
+    <string name="sched32_run_now">Kjør %1$s nå</string>
+    <string name="sched32_new">Ny</string>
+    <string name="sched32_today">I dag</string>
+    <string name="sched32_on">På</string>
+    <string name="sched32_off">Av</string>
+    <string name="sched32_unit_min">min</string>
+    <string name="sched32_unit_hour">t</string>
+    <string name="sched32_unit_day">d</string>
+    <string name="sched32_didnt_finish">%1$s ble ikke ferdig</string>
+    <string name="sched32_didnt_finish_short">Ikke ferdig</string>
+    <string name="sched32_fix">Fiks</string>
+    <string name="sched32_ran">Kjørt</string>
+    <string name="sched32_running">Kjører nå</string>
+    <string name="sched32_more">Vis %d til</string>
+    <string name="sched32_quiet_day">Ingenting har kjørt i dag ennå, og ingenting annet venter.</string>
+    <string name="sched32_from_jobs">Nytt fra jobbene dine</string>
+    <string name="sched32_see_all">Se alle</string>
+</resources>

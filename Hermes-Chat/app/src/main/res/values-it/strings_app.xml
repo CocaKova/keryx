@@ -227,7 +227,7 @@
     <string name="app_tour_missions_title">Attività</string>
     <string name="app_tour_missions_text">Affida al tuo agente lavori più lunghi come schede su una bacheca. Li porta avanti e chiede quando ha bisogno di te.</string>
     <string name="app_tour_runs_title">Pianificazione</string>
-    <string name="app_tour_runs_text">Attività pianificate, e cosa ha trovato ogni esecuzione.</string>
+    <string name="app_tour_runs_text">Job pianificati, e cosa ha trovato ogni esecuzione.</string>
     <string name="app_tour_bots_title">Bot</string>
     <string name="app_tour_bots_text">Gli altri profili del tuo agente. Ognuno ha la sua memoria, le sue competenze e le sue chat.</string>
     <string name="app_tour_archive_title">Ricerca</string>
@@ -242,7 +242,7 @@
     <string name="app_whatsnew_title">Novità di Keryx 3.0</string>
     <string name="app_whatsnew_text">Uno sguardo veloce a cosa è cambiato. Puoi saltarlo: resta in Impostazioni › Info.</string>
     <string name="app_whatsnew_point_title">Chiedi dov\'è qualcosa</string>
-    <string name="app_whatsnew_point_text">Chiedi al tuo agente \"dove sono le mie attività pianificate?\" e può indicarti il posto, qui sul telefono. Il tuo gateway richiede keryx-stream 0.6 o successivo.</string>
+    <string name="app_whatsnew_point_text">Chiedi al tuo agente \"dove sono i miei job pianificati?\" e può indicarti il posto, qui sul telefono. Il tuo gateway richiede keryx-stream 0.6 o successivo.</string>
     <string name="app_whatsnew_memory_title">Memoria della chat</string>
     <string name="app_whatsnew_memory_text">L\'anello accanto al modello ora dice per quante risposte questa chat ha ancora spazio, e solo quando conta. Toccalo per vedere cosa occupa lo spazio.</string>
     <string name="app_whatsnew_drawer_title">Un menu ridisegnato</string>
@@ -263,7 +263,7 @@
     <string name="app_hint_missions_title">Attività</string>
     <string name="app_hint_missions_text">Qui i lavori più lunghi vivono come schede. I tuoi agenti le prendono e le portano avanti, e una scheda che ha bisogno di te sale in cima. Tocca + per assegnarne una.</string>
     <string name="app_hint_runs_title">Pianificazione</string>
-    <string name="app_hint_runs_text">Attività pianificate, come un riepilogo mattutino o un controllo notturno. Il risultato di ogni esecuzione arriva qui. Chiedi al tuo agente e può impostarne una per te.</string>
+    <string name="app_hint_runs_text">Job pianificati, come un riepilogo mattutino o un controllo notturno. Il risultato di ogni esecuzione arriva qui. Chiedi al tuo agente e può impostarne uno per te.</string>
     <string name="app_hint_bots_title">Bot</string>
     <string name="app_hint_bots_text">Ogni bot è un profilo del tuo Hermes, con la sua memoria, le sue competenze e le sue chat. Aprine uno per parlarci, o mettine alcuni in una chat di gruppo.</string>
     <string name="app_hint_gateway_title">Il tuo gateway</string>

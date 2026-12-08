@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sched32_pane_today">اليوم</string>
+    <string name="sched32_pane_jobs">الوظائف</string>
+    <string name="sched32_next_up">التالي</string>
+    <string name="sched32_run_now">تشغيل %1$s الآن</string>
+    <string name="sched32_new">جديد</string>
+    <string name="sched32_today">اليوم</string>
+    <string name="sched32_on">مفعّل</string>
+    <string name="sched32_off">متوقف</string>
+    <string name="sched32_unit_min">د</string>
+    <string name="sched32_unit_hour">س</string>
+    <string name="sched32_unit_day">ي</string>
+    <string name="sched32_didnt_finish">لم تكتمل %1$s</string>
+    <string name="sched32_didnt_finish_short">لم تكتمل</string>
+    <string name="sched32_fix">إصلاح</string>
+    <string name="sched32_ran">تم التشغيل</string>
+    <string name="sched32_running">قيد التشغيل الآن</string>
+    <string name="sched32_more">عرض %d أخرى</string>
+    <string name="sched32_quiet_day">لم يُشغَّل شيء اليوم بعد، ولا شيء آخر مستحق.</string>
+    <string name="sched32_from_jobs">جديد من وظائفك</string>
+    <string name="sched32_see_all">عرض الكل</string>
+</resources>

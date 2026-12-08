@@ -10,7 +10,6 @@
     <string name="nav32_this_chat">이 채팅</string>
     <string name="nav32_section_messages">메시지</string>
     <string name="nav32_section_files">파일</string>
-    <string name="nav32_projects_all">전체</string>
     <string name="nav32_code">코드</string>
     <string name="nav32_code_sub">%1$s의 변경 사항 검토 및 배포</string>
     <string name="nav32_door_bots">봇</string>

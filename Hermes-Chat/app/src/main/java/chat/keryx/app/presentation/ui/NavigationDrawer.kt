@@ -759,6 +759,28 @@ fun NavigationDrawerContent(
                                 }
                             }
                         }
+                        // New from your jobs (3.2): unread scheduled reports at the top of your
+                        // chats, one line each, so a report reaches you without a trip to Schedule.
+                        // Gone once they're read; a lens in force means you asked for something else.
+                        val cronData = cronBoard.data
+                        if (direct && lens == null && cronData != null && cronData.unread.any) {
+                            val reportRuns = remember(cronData) {
+                                val jobOf = HashMap<String, String>()
+                                cronData.cards.forEach { c -> c.runs.forEach { jobOf[it.id] = c.name } }
+                                cronData.unread.runs.take(3).map { (jobOf[it.id] ?: it.title) to it }
+                            }
+                            chat.keryx.app.presentation.ui.components.DrawerReports(
+                                viewModel = viewModel,
+                                runs = reportRuns,
+                                total = cronData.unread.total,
+                                onOpenRun = { run ->
+                                    viewModel.hub.cronMarkSeen(run.id)
+                                    viewModel.openSessionById(run.id, run.title)
+                                    onConversationCreated()
+                                },
+                                onSeeAll = { onOpenSpace(chat.keryx.app.presentation.ui.nav.KeryxDest.Runs) },
+                            )
+                        }
                         // Which gateway (2.11, several on the fleet): everything under it is
                         // that gateway's. Scrolls away with the rest (3.0).
                         if (viewModel.transportIsDirect) chat.keryx.app.presentation.ui.components.FleetSelector(

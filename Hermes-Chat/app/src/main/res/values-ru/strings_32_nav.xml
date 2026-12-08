@@ -10,7 +10,6 @@
     <string name="nav32_this_chat">Этот чат</string>
     <string name="nav32_section_messages">Сообщения</string>
     <string name="nav32_section_files">Файлы</string>
-    <string name="nav32_projects_all">Все</string>
     <string name="nav32_code">Код</string>
     <string name="nav32_code_sub">Проверить и выпустить изменения в %1$s</string>
     <string name="nav32_door_bots">Боты</string>

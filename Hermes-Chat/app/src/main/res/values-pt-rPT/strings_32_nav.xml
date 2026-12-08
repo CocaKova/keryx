@@ -10,7 +10,6 @@
     <string name="nav32_this_chat">Esta conversa</string>
     <string name="nav32_section_messages">Mensagens</string>
     <string name="nav32_section_files">Ficheiros</string>
-    <string name="nav32_projects_all">Todos</string>
     <string name="nav32_code">Código</string>
     <string name="nav32_code_sub">Rever e publicar as alterações em %1$s</string>
     <string name="nav32_door_bots">Bots</string>

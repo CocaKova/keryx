@@ -65,9 +65,9 @@
     <string name="agent_qa_handoff_title">Passation</string>
     <string name="agent_qa_handoff_desc">Reporter le contexte dans une nouvelle session</string>
     <string name="agent_test_link">Tester Hermes Link</string>
-    <string name="agent_jobs_intro">Tâches planifiées que la passerelle exécute seule</string>
-    <string name="agent_new_job">Nouvelle tâche</string>
-    <string name="agent_jobs_empty">Aucune tâche planifiée — créez-en une et l\'agent l\'exécutera selon le cron défini.</string>
+    <string name="agent_jobs_intro">Jobs planifiés que la passerelle exécute seule</string>
+    <string name="agent_new_job">Nouveau job</string>
+    <string name="agent_jobs_empty">Aucun job planifié — créez-en un et l\'agent l\'exécutera selon le cron défini.</string>
     <string name="agent_delete_job_title">Supprimer « %1$s » ?</string>
     <string name="agent_delete_job_body">Le planning et son historique d\'exécutions disparaissent avec. Action irréversible.</string>
     <string name="agent_delete">Supprimer</string>
@@ -161,7 +161,7 @@
         <item quantity="other">tours en cours</item>
     </plurals>
     <string name="agent_stat_right_now">en ce moment</string>
-    <string name="agent_stat_scheduled">planifiées</string>
+    <string name="agent_stat_scheduled">planifiés</string>
     <string name="agent_in_this_chat">Dans cette discussion</string>
     <string name="agent_mcp_empty">Aucun serveur MCP pour l\'instant. Ajoutez-en un sur la passerelle avec `hermes mcp add`, et il apparaîtra ici.</string>
     <string name="agent_mcp_servers_on">Serveurs · %1$d sur %2$d actifs</string>
@@ -307,7 +307,7 @@
     <string name="agent_fresh_profile_desc">Compétences incluses, mémoire vierge.</string>
     <string name="agent_clone_desc">Copie la config, les compétences et le SOUL de %1$s.</string>
     <string name="agent_bot_routines_title">%1$s · routines</string>
-    <string name="agent_routines_empty">Aucune routine pour l\'instant. Demandez à %1$s dans sa discussion d\'en planifier une — une tâche nommée « %2$s … » apparaîtra ici et s\'exécutera dans son propre historique.</string>
+    <string name="agent_routines_empty">Aucune routine pour l\'instant. Demandez à %1$s dans sa discussion d\'en planifier une — un job nommé « %2$s … » apparaîtra ici et s\'exécutera dans son propre historique.</string>
     <string name="agent_next_at">prochaine %1$s</string>
     <string name="agent_open_runs">Ouvrir Planification</string>
     <string name="agent_room_stop">Arrêter le salon</string>
@@ -329,7 +329,7 @@
     <string name="agent_room_rename_title">Renommer le salon</string>
     <string name="agent_room_disband_title">Dissoudre %1$s ?</string>
     <string name="agent_room_disband_body">Le salon et sa conversation sont supprimés définitivement, sur tous les appareils. Les bots et leurs propres discussions ne sont pas touchés.</string>
-    <string name="agent_fleet_intro">Toutes les passerelles Hermes que ce téléphone peut joindre. Sessions, tâches, bots et le Hub sont ceux de la passerelle active ; changer déplace tout l\'espace de travail.</string>
+    <string name="agent_fleet_intro">Toutes les passerelles Hermes que ce téléphone peut joindre. Sessions, jobs, bots et le Hub sont ceux de la passerelle active ; changer déplace tout l\'espace de travail.</string>
     <string name="agent_fleet_active">Active</string>
     <string name="agent_fleet_primary">Principale</string>
     <string name="agent_fleet_actions">Actions de la passerelle</string>
@@ -393,8 +393,8 @@
     <string name="agent_link_off">Hermes Link est désactivé — activez-le dans Paramètres</string>
     <string name="agent_link_off_short">Hermes Link est désactivé</string>
     <string name="agent_unavailable">indisponible</string>
-    <string name="agent_job_pinned">%1$s épinglée en haut de vos sessions</string>
-    <string name="agent_job_unpinned">%1$s désépinglée</string>
+    <string name="agent_job_pinned">%1$s épinglé en haut de vos sessions</string>
+    <string name="agent_job_unpinned">%1$s désépinglé</string>
     <string name="agent_run_pinned">Épinglée — conservée sur la passerelle</string>
     <string name="agent_run_unpinned">Désépinglée</string>
     <string name="agent_pin_refused">Épinglage refusé : %1$s</string>
@@ -488,19 +488,19 @@
     <string name="agent_job_paused">En pause</string>
     <string name="agent_job_resumed">Reprise</string>
     <string name="agent_done">Terminé</string>
-    <string name="agent_job_run_failed">Impossible d\'exécuter la tâche : %1$s</string>
-    <string name="agent_job_pause_failed">Impossible de mettre la tâche en pause : %1$s</string>
-    <string name="agent_job_resume_failed">Impossible de reprendre la tâche : %1$s</string>
-    <string name="agent_job_action_failed">Échec de la modification de la tâche : %1$s</string>
-    <string name="agent_job_deleted">Tâche supprimée</string>
+    <string name="agent_job_run_failed">Impossible d\'exécuter le job : %1$s</string>
+    <string name="agent_job_pause_failed">Impossible de mettre le job en pause : %1$s</string>
+    <string name="agent_job_resume_failed">Impossible de reprendre le job : %1$s</string>
+    <string name="agent_job_action_failed">Échec de la modification du job : %1$s</string>
+    <string name="agent_job_deleted">Job supprimé</string>
     <string name="agent_delete_failed">Échec de la suppression : %1$s</string>
-    <string name="agent_job_scheduled">Tâche planifiée</string>
+    <string name="agent_job_scheduled">Job planifié</string>
     <string name="agent_schedule_failed">Échec de la planification : %1$s</string>
     <string name="agent_rename_failed">Échec du renommage : %1$s</string>
     <string name="agent_session_deleted">Session supprimée</string>
     <string name="agent_forked">Dupliquée — transcription reprise</string>
     <string name="agent_fork_failed">Échec de la duplication : %1$s</string>
-    <string name="agent_job_updated">Tâche mise à jour</string>
+    <string name="agent_job_updated">Job mis à jour</string>
     <string name="agent_update_failed">Échec de la mise à jour : %1$s</string>
     <string name="agent_fleet_switch_first">Basculez d\'abord sur une autre passerelle</string>
     <string name="agent_fleet_not_on_fleet">Hors de la flotte</string>

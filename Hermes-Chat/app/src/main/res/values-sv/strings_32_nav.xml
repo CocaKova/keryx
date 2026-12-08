@@ -10,7 +10,6 @@
     <string name="nav32_this_chat">Den här chatten</string>
     <string name="nav32_section_messages">Meddelanden</string>
     <string name="nav32_section_files">Filer</string>
-    <string name="nav32_projects_all">Alla</string>
     <string name="nav32_code">Kod</string>
     <string name="nav32_code_sub">Granska och skeppa ändringar i %1$s</string>
     <string name="nav32_door_bots">Bottar</string>

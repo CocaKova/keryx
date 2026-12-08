@@ -227,7 +227,7 @@
     <string name="app_tour_missions_title">Opgaver</string>
     <string name="app_tour_missions_text">Giv din agent længere opgaver som kort på en tavle. Den arbejder sig igennem dem og spørger, når den har brug for dig.</string>
     <string name="app_tour_runs_title">Tidsplan</string>
-    <string name="app_tour_runs_text">Planlagte opgaver, og hvad hver kørsel fandt.</string>
+    <string name="app_tour_runs_text">Planlagte jobs, og hvad hver kørsel fandt.</string>
     <string name="app_tour_bots_title">Bots</string>
     <string name="app_tour_bots_text">Din agents andre profiler. Hver har sin egen hukommelse, færdigheder og chats.</string>
     <string name="app_tour_archive_title">Søgning</string>
@@ -242,7 +242,7 @@
     <string name="app_whatsnew_title">Nyt i Keryx 3.0</string>
     <string name="app_whatsnew_text">Et hurtigt kig på, hvad der er ændret. Spring over, hvis du vil: det ligger også i Indstillinger › Om.</string>
     <string name="app_whatsnew_point_title">Spørg, hvor noget er</string>
-    <string name="app_whatsnew_point_text">Spørg din agent »hvor er mine planlagte opgaver?«, så kan den pege på stedet, lige her på telefonen. Din gateway skal have keryx-stream 0.6 eller nyere.</string>
+    <string name="app_whatsnew_point_text">Spørg din agent »hvor er mine planlagte jobs?«, så kan den pege på stedet, lige her på telefonen. Din gateway skal have keryx-stream 0.6 eller nyere.</string>
     <string name="app_whatsnew_memory_title">Chathukommelse</string>
     <string name="app_whatsnew_memory_text">Ringen ved siden af modellen viser nu, hvor mange svar der er plads til i denne chat, og kun når det betyder noget. Tryk på den for at se, hvad der bruger pladsen.</string>
     <string name="app_whatsnew_drawer_title">En ny sidemenu</string>
@@ -263,7 +263,7 @@
     <string name="app_hint_missions_title">Opgaver</string>
     <string name="app_hint_missions_text">Længere opgaver ligger her som kort. Dine agenter tager dem og arbejder sig igennem dem, og et kort, der har brug for dig, ryger øverst. Tryk på + for at uddele et.</string>
     <string name="app_hint_runs_title">Tidsplan</string>
-    <string name="app_hint_runs_text">Opgaver efter en tidsplan, som en morgenbriefing eller et natligt tjek. Resultatet af hver kørsel lander her. Spørg din agent, så kan den sætte en op for dig.</string>
+    <string name="app_hint_runs_text">Jobs efter en tidsplan, som en morgenbriefing eller et natligt tjek. Resultatet af hver kørsel lander her. Spørg din agent, så kan den sætte et op for dig.</string>
     <string name="app_hint_bots_title">Bots</string>
     <string name="app_hint_bots_text">Hver bot er en profil i din Hermes med sin egen hukommelse, færdigheder og chats. Åbn en for at tale med den, eller saml et par stykker i en gruppechat.</string>
     <string name="app_hint_gateway_title">Din gateway</string>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sched32_pane_today">Сьогодні</string>
+    <string name="sched32_pane_jobs">Роботи</string>
+    <string name="sched32_next_up">Далі</string>
+    <string name="sched32_run_now">Запустити %1$s зараз</string>
+    <string name="sched32_new">Нове</string>
+    <string name="sched32_today">Сьогодні</string>
+    <string name="sched32_on">Увімк.</string>
+    <string name="sched32_off">Вимк.</string>
+    <string name="sched32_unit_min">хв</string>
+    <string name="sched32_unit_hour">год</string>
+    <string name="sched32_unit_day">д</string>
+    <string name="sched32_didnt_finish">%1$s не завершилася</string>
+    <string name="sched32_didnt_finish_short">Не завершилася</string>
+    <string name="sched32_fix">Виправити</string>
+    <string name="sched32_ran">Виконано</string>
+    <string name="sched32_running">Виконується</string>
+    <string name="sched32_more">Показати ще %d</string>
+    <string name="sched32_quiet_day">Сьогодні ще нічого не виконувалося, і більше нічого не заплановано.</string>
+    <string name="sched32_from_jobs">Нове від ваших робіт</string>
+    <string name="sched32_see_all">Усі</string>
+</resources>

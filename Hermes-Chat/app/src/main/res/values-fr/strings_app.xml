@@ -211,7 +211,7 @@
     <string name="app_tour_missions_title">Tâches</string>
     <string name="app_tour_missions_text">Confiez à votre agent des tâches plus longues, sous forme de cartes sur un tableau. Il les traite et vous sollicite quand il a besoin de vous.</string>
     <string name="app_tour_runs_title">Planification</string>
-    <string name="app_tour_runs_text">Les tâches planifiées, et ce que chaque exécution a donné.</string>
+    <string name="app_tour_runs_text">Les jobs planifiés, et ce que chaque exécution a donné.</string>
     <string name="app_tour_bots_title">Bots</string>
     <string name="app_tour_bots_text">Les autres profils de votre agent. Chacun a sa propre mémoire, ses compétences et ses discussions.</string>
     <string name="app_tour_archive_title">Recherche</string>
@@ -225,7 +225,7 @@
     <string name="app_whatsnew_title">Nouveautés de Keryx 3.0</string>
     <string name="app_whatsnew_text">Un aperçu rapide des changements. Passez si vous voulez : il reste dans Paramètres › À propos.</string>
     <string name="app_whatsnew_point_title">Demandez où se trouve quelque chose</string>
-    <string name="app_whatsnew_point_text">Demandez à votre agent « où sont mes tâches planifiées ? » et il peut vous montrer l\'endroit, ici même sur le téléphone. Votre passerelle doit avoir keryx-stream 0.6 ou plus récent.</string>
+    <string name="app_whatsnew_point_text">Demandez à votre agent « où sont mes jobs planifiés ? » et il peut vous montrer l\'endroit, ici même sur le téléphone. Votre passerelle doit avoir keryx-stream 0.6 ou plus récent.</string>
     <string name="app_whatsnew_memory_title">Mémoire de discussion</string>
     <string name="app_whatsnew_memory_text">L\'anneau à côté du modèle indique désormais combien de réponses cette discussion peut encore contenir, et seulement quand ça compte. Touchez-le pour voir ce qui occupe la place.</string>
     <string name="app_whatsnew_drawer_title">Un menu redessiné</string>
@@ -245,7 +245,7 @@
     <string name="app_hint_missions_title">Tâches</string>
     <string name="app_hint_missions_text">Les tâches plus longues vivent ici sous forme de cartes. Vos agents les prennent et les traitent, et une carte qui a besoin de vous remonte en haut. Touchez + pour en confier une.</string>
     <string name="app_hint_runs_title">Planification</string>
-    <string name="app_hint_runs_text">Des tâches planifiées, comme un brief du matin ou une vérification nocturne. Le résultat de chaque exécution arrive ici. Demandez à votre agent : il peut en créer une pour vous.</string>
+    <string name="app_hint_runs_text">Des jobs planifiés, comme un brief du matin ou une vérification nocturne. Le résultat de chaque exécution arrive ici. Demandez à votre agent : il peut en créer un pour vous.</string>
     <string name="app_hint_bots_title">Bots</string>
     <string name="app_hint_bots_text">Chaque bot est un profil de votre Hermes, avec sa propre mémoire, ses compétences et ses discussions. Ouvrez-en un pour lui parler, ou réunissez-en plusieurs dans une discussion de groupe.</string>
     <string name="app_hint_gateway_title">Votre passerelle</string>

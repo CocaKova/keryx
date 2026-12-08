@@ -64,9 +64,9 @@
     <string name="agent_qa_handoff_title">넘기기</string>
     <string name="agent_qa_handoff_desc">컨텍스트를 새 세션으로 가져가기</string>
     <string name="agent_test_link">Hermes Link 테스트</string>
-    <string name="agent_jobs_intro">게이트웨이가 스스로 실행하는 예약 작업</string>
-    <string name="agent_new_job">새 작업</string>
-    <string name="agent_jobs_empty">예약 작업이 없어요 — 하나 만들면 설정한 cron에 맞춰 에이전트가 실행해요.</string>
+    <string name="agent_jobs_intro">게이트웨이가 스스로 실행하는 예약</string>
+    <string name="agent_new_job">새 예약</string>
+    <string name="agent_jobs_empty">예약이 없어요 — 하나 만들면 설정한 cron에 맞춰 에이전트가 실행해요.</string>
     <string name="agent_delete_job_title">“%1$s”을(를) 삭제할까요?</string>
     <string name="agent_delete_job_body">일정과 실행 기록도 함께 사라져요. 되돌릴 수 없어요.</string>
     <string name="agent_delete">삭제</string>
@@ -285,7 +285,7 @@
     <string name="agent_fresh_profile_desc">기본 스킬과 깨끗한 메모리.</string>
     <string name="agent_clone_desc">%1$s의 설정, 스킬, SOUL을 복사해요.</string>
     <string name="agent_bot_routines_title">%1$s · 루틴</string>
-    <string name="agent_routines_empty">아직 루틴이 없어요. %1$s의 채팅에서 일정을 잡아 달라고 하세요 — “%2$s …”(이)라는 이름의 작업이 여기에 나타나고 자체 채팅 기록에서 실행돼요.</string>
+    <string name="agent_routines_empty">아직 루틴이 없어요. %1$s의 채팅에서 일정을 잡아 달라고 하세요 — “%2$s …”(이)라는 이름의 예약이 여기에 나타나고 자체 채팅 기록에서 실행돼요.</string>
     <string name="agent_next_at">다음 %1$s</string>
     <string name="agent_open_runs">일정 열기</string>
 
@@ -309,7 +309,7 @@
     <string name="agent_room_disband_title">%1$s을(를) 해산할까요?</string>
     <string name="agent_room_disband_body">방과 그 대화가 모든 기기에서 영구 삭제돼요. 봇과 각자의 채팅은 영향을 받지 않아요.</string>
 
-    <string name="agent_fleet_intro">이 휴대폰이 연결할 수 있는 모든 Hermes 게이트웨이. 세션, 작업, 봇, 허브는 활성 게이트웨이의 것이고, 전환하면 작업 공간 전체가 옮겨 가요.</string>
+    <string name="agent_fleet_intro">이 휴대폰이 연결할 수 있는 모든 Hermes 게이트웨이. 세션, 예약, 봇, 허브는 활성 게이트웨이의 것이고, 전환하면 워크스페이스 전체가 옮겨 가요.</string>
     <string name="agent_fleet_active">활성</string>
     <string name="agent_fleet_primary">기본</string>
     <string name="agent_fleet_actions">게이트웨이 작업</string>
@@ -468,19 +468,19 @@
     <string name="agent_job_paused">일시 중지했어요</string>
     <string name="agent_job_resumed">다시 시작했어요</string>
     <string name="agent_done">완료</string>
-    <string name="agent_job_run_failed">작업을 실행하지 못했어요: %1$s</string>
-    <string name="agent_job_pause_failed">작업을 일시 중지하지 못했어요: %1$s</string>
-    <string name="agent_job_resume_failed">작업을 다시 시작하지 못했어요: %1$s</string>
-    <string name="agent_job_action_failed">작업 변경 실패: %1$s</string>
-    <string name="agent_job_deleted">작업을 삭제했어요</string>
+    <string name="agent_job_run_failed">예약을 실행하지 못했어요: %1$s</string>
+    <string name="agent_job_pause_failed">예약을 일시 중지하지 못했어요: %1$s</string>
+    <string name="agent_job_resume_failed">예약을 다시 시작하지 못했어요: %1$s</string>
+    <string name="agent_job_action_failed">예약 변경 실패: %1$s</string>
+    <string name="agent_job_deleted">예약을 삭제했어요</string>
     <string name="agent_delete_failed">삭제 실패: %1$s</string>
-    <string name="agent_job_scheduled">작업을 예약했어요</string>
+    <string name="agent_job_scheduled">예약을 추가했어요</string>
     <string name="agent_schedule_failed">예약 실패: %1$s</string>
     <string name="agent_rename_failed">이름 바꾸기 실패: %1$s</string>
     <string name="agent_session_deleted">세션을 삭제했어요</string>
     <string name="agent_forked">포크했어요 — 대화 기록을 이어받았어요</string>
     <string name="agent_fork_failed">포크 실패: %1$s</string>
-    <string name="agent_job_updated">작업을 업데이트했어요</string>
+    <string name="agent_job_updated">예약을 업데이트했어요</string>
     <string name="agent_update_failed">업데이트 실패: %1$s</string>
 
     <string name="agent_fleet_switch_first">먼저 다른 게이트웨이로 전환하세요</string>

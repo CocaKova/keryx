@@ -65,9 +65,9 @@
     <string name="agent_qa_handoff_title">Átadás</string>
     <string name="agent_qa_handoff_desc">A kontextus átvitele egy új munkamenetbe</string>
     <string name="agent_test_link">Hermes Link tesztelése</string>
-    <string name="agent_jobs_intro">Ütemezett feladatok, amelyeket az átjáró magától futtat</string>
-    <string name="agent_new_job">Új feladat</string>
-    <string name="agent_jobs_empty">Nincsenek ütemezett feladatok – hozz létre egyet, és az ügynök az általad megadott cron szerint futtatja.</string>
+    <string name="agent_jobs_intro">Ütemezett munkák, amelyeket az átjáró magától futtat</string>
+    <string name="agent_new_job">Új munka</string>
+    <string name="agent_jobs_empty">Nincsenek ütemezett munkák – hozz létre egyet, és az ügynök az általad megadott cron szerint futtatja.</string>
     <string name="agent_delete_job_title">Törlöd ezt: \"%1$s\"?</string>
     <string name="agent_delete_job_body">Az ütemezés és a futási előzményei is törlődnek. Ez nem vonható vissza.</string>
     <string name="agent_delete">Törlés</string>
@@ -300,7 +300,7 @@
     <string name="agent_fresh_profile_desc">Beépített képességek, tiszta memória.</string>
     <string name="agent_clone_desc">Átmásolja a konfigurációt, a képességeket és a SOUL-t innen: %1$s.</string>
     <string name="agent_bot_routines_title">%1$s · rutinok</string>
-    <string name="agent_routines_empty">Még nincsenek rutinok. Kérd meg a csevegésében (%1$s), hogy ütemezzen egyet – egy \"%2$s …\" nevű feladat itt jelenik meg, és a saját csevegési előzményeiben fut.</string>
+    <string name="agent_routines_empty">Még nincsenek rutinok. Kérd meg a csevegésében (%1$s), hogy ütemezzen egyet – egy \"%2$s …\" nevű munka itt jelenik meg, és a saját csevegési előzményeiben fut.</string>
     <string name="agent_next_at">következő: %1$s</string>
     <string name="agent_open_runs">Ütemezés megnyitása</string>
 
@@ -324,7 +324,7 @@
     <string name="agent_room_disband_title">Feloszlatod ezt: %1$s?</string>
     <string name="agent_room_disband_body">A szoba és a beszélgetése végleg törlődik minden eszközön. A botok és a saját csevegéseik érintetlenek maradnak.</string>
 
-    <string name="agent_fleet_intro">Minden Hermes-átjáró, amelyet ez a telefon elér. A munkamenetek, feladatok, botok és a Hub az aktív átjáróé; a váltás az egész munkaterületet átviszi.</string>
+    <string name="agent_fleet_intro">Minden Hermes-átjáró, amelyet ez a telefon elér. A munkamenetek, ütemezett munkák, botok és a Hub az aktív átjáróé; a váltás az egész munkaterületet átviszi.</string>
     <string name="agent_fleet_active">Aktív</string>
     <string name="agent_fleet_primary">Elsődleges</string>
     <string name="agent_fleet_actions">Átjáróműveletek</string>
@@ -484,19 +484,19 @@
     <string name="agent_job_paused">Szüneteltetve</string>
     <string name="agent_job_resumed">Folytatva</string>
     <string name="agent_done">Kész</string>
-    <string name="agent_job_run_failed">Nem sikerült futtatni a feladatot: %1$s</string>
-    <string name="agent_job_pause_failed">Nem sikerült szüneteltetni a feladatot: %1$s</string>
-    <string name="agent_job_resume_failed">Nem sikerült folytatni a feladatot: %1$s</string>
-    <string name="agent_job_action_failed">A feladat módosítása nem sikerült: %1$s</string>
-    <string name="agent_job_deleted">Feladat törölve</string>
+    <string name="agent_job_run_failed">Nem sikerült futtatni a munkát: %1$s</string>
+    <string name="agent_job_pause_failed">Nem sikerült szüneteltetni a munkát: %1$s</string>
+    <string name="agent_job_resume_failed">Nem sikerült folytatni a munkát: %1$s</string>
+    <string name="agent_job_action_failed">A munka módosítása nem sikerült: %1$s</string>
+    <string name="agent_job_deleted">Munka törölve</string>
     <string name="agent_delete_failed">A törlés nem sikerült: %1$s</string>
-    <string name="agent_job_scheduled">Feladat ütemezve</string>
+    <string name="agent_job_scheduled">Munka ütemezve</string>
     <string name="agent_schedule_failed">Az ütemezés nem sikerült: %1$s</string>
     <string name="agent_rename_failed">Az átnevezés nem sikerült: %1$s</string>
     <string name="agent_session_deleted">Munkamenet törölve</string>
     <string name="agent_forked">Elágaztatva – az átirat átvive</string>
     <string name="agent_fork_failed">Az elágaztatás nem sikerült: %1$s</string>
-    <string name="agent_job_updated">Feladat frissítve</string>
+    <string name="agent_job_updated">Munka frissítve</string>
     <string name="agent_update_failed">A frissítés nem sikerült: %1$s</string>
 
     <string name="agent_fleet_switch_first">Előbb válts egy másik átjáróra</string>

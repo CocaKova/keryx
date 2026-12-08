@@ -10,12 +10,11 @@
     <string name="nav32_this_chat">هذه المحادثة</string>
     <string name="nav32_section_messages">الرسائل</string>
     <string name="nav32_section_files">الملفات</string>
-    <string name="nav32_projects_all">الكل</string>
     <string name="nav32_code">الكود</string>
     <string name="nav32_code_sub">راجع التغييرات في %1$s وانشرها</string>
     <string name="nav32_door_bots">البوتات</string>
     <string name="nav32_door_tasks">المهام</string>
-    <string name="nav32_door_schedule">الجدول</string>
+    <string name="nav32_door_schedule">الجدولة</string>
     <string name="nav32_door_settings">الإعدادات</string>
     <string name="nav32_watch_it_work">شاهده وهو يعمل</string>
     <string name="nav32_files_in_chat">الملفات في هذه المحادثة</string>

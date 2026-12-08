@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sched32_pane_today">Bugün</string>
+    <string name="sched32_pane_jobs">İşler</string>
+    <string name="sched32_next_up">Sıradaki</string>
+    <string name="sched32_run_now">%1$s işini şimdi çalıştır</string>
+    <string name="sched32_new">Yeni</string>
+    <string name="sched32_today">Bugün</string>
+    <string name="sched32_on">Açık</string>
+    <string name="sched32_off">Kapalı</string>
+    <string name="sched32_unit_min">dk</string>
+    <string name="sched32_unit_hour">sa</string>
+    <string name="sched32_unit_day">g</string>
+    <string name="sched32_didnt_finish">%1$s tamamlanmadı</string>
+    <string name="sched32_didnt_finish_short">Tamamlanmadı</string>
+    <string name="sched32_fix">Düzelt</string>
+    <string name="sched32_ran">Çalıştı</string>
+    <string name="sched32_running">Şu an çalışıyor</string>
+    <string name="sched32_more">%d tane daha göster</string>
+    <string name="sched32_quiet_day">Bugün henüz hiçbir şey çalışmadı ve başka bekleyen de yok.</string>
+    <string name="sched32_from_jobs">İşlerinden yeni</string>
+    <string name="sched32_see_all">Tümü</string>
+</resources>

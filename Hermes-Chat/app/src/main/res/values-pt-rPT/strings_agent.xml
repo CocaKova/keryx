@@ -65,11 +65,11 @@
     <string name="agent_qa_handoff_title">Passagem</string>
     <string name="agent_qa_handoff_desc">Levar o contexto para uma nova sessão</string>
     <string name="agent_test_link">Testar Hermes Link</string>
-    <string name="agent_jobs_intro">Tarefas agendadas que o gateway executa sozinho</string>
-    <string name="agent_new_job">Nova tarefa</string>
-    <string name="agent_jobs_empty">Sem tarefas agendadas — cria uma e o agente executa-a segundo o cron que definires.</string>
+    <string name="agent_jobs_intro">Trabalhos agendados que o gateway executa sozinho</string>
+    <string name="agent_new_job">Novo trabalho</string>
+    <string name="agent_jobs_empty">Sem trabalhos agendados — cria um e o agente executa-o segundo o cron que definires.</string>
     <string name="agent_delete_job_title">Eliminar \"%1$s\"?</string>
-    <string name="agent_delete_job_body">O agendamento e o histórico de execuções vão com ela. Não é possível anular.</string>
+    <string name="agent_delete_job_body">O agendamento e o histórico de execuções vão com ele. Não é possível anular.</string>
     <string name="agent_delete">Eliminar</string>
     <string name="agent_keep">Manter</string>
     <string name="agent_run_now">Executar agora</string>
@@ -153,7 +153,7 @@
         <item quantity="other">turnos em curso</item>
     </plurals>
     <string name="agent_stat_right_now">neste momento</string>
-    <string name="agent_stat_scheduled">agendadas</string>
+    <string name="agent_stat_scheduled">agendados</string>
     <string name="agent_in_this_chat">Nesta conversa</string>
     <string name="agent_mcp_empty">Ainda sem servidores MCP. Adiciona um no gateway com `hermes mcp add` e aparece aqui.</string>
     <string name="agent_mcp_servers_on">Servidores · %1$d de %2$d ativos</string>
@@ -300,7 +300,7 @@
     <string name="agent_fresh_profile_desc">Competências incluídas, memória limpa.</string>
     <string name="agent_clone_desc">Copia a configuração, as competências e o SOUL de %1$s.</string>
     <string name="agent_bot_routines_title">%1$s · rotinas</string>
-    <string name="agent_routines_empty">Ainda sem rotinas. Pede a %1$s na sua conversa para agendar uma — uma tarefa chamada \"%2$s …\" aparece aqui e corre no seu próprio histórico de conversa.</string>
+    <string name="agent_routines_empty">Ainda sem rotinas. Pede a %1$s na sua conversa para agendar uma — um trabalho chamado \"%2$s …\" aparece aqui e corre no seu próprio histórico de conversa.</string>
     <string name="agent_next_at">próxima %1$s</string>
     <string name="agent_open_runs">Abrir Agenda</string>
 
@@ -324,7 +324,7 @@
     <string name="agent_room_disband_title">Dissolver %1$s?</string>
     <string name="agent_room_disband_body">A sala e a sua conversa são removidas para sempre, em todos os dispositivos. Os bots e as suas próprias conversas não são afetados.</string>
 
-    <string name="agent_fleet_intro">Todos os gateways Hermes que este telemóvel consegue alcançar. Sessões, tarefas, bots e o Hub são do gateway ativo; mudar move todo o espaço de trabalho.</string>
+    <string name="agent_fleet_intro">Todos os gateways Hermes que este telemóvel consegue alcançar. Sessões, trabalhos, bots e o Hub são do gateway ativo; mudar move todo o espaço de trabalho.</string>
     <string name="agent_fleet_active">Ativo</string>
     <string name="agent_fleet_primary">Principal</string>
     <string name="agent_fleet_actions">Ações do gateway</string>
@@ -390,8 +390,8 @@
     <string name="agent_link_off">O Hermes Link está desligado — ativa-o nas Definições</string>
     <string name="agent_link_off_short">O Hermes Link está desligado</string>
     <string name="agent_unavailable">indisponível</string>
-    <string name="agent_job_pinned">%1$s fixada no topo das tuas sessões</string>
-    <string name="agent_job_unpinned">%1$s desafixada</string>
+    <string name="agent_job_pinned">%1$s fixado no topo das tuas sessões</string>
+    <string name="agent_job_unpinned">%1$s desafixado</string>
     <string name="agent_run_pinned">Fixada — mantida no gateway</string>
     <string name="agent_run_unpinned">Desafixada</string>
     <string name="agent_pin_refused">Fixação recusada: %1$s</string>
@@ -482,21 +482,21 @@
     <string name="agent_toolset_failed">Falha ao alterar o conjunto de ferramentas: %1$s</string>
     <string name="agent_job_running_now">A executar agora</string>
     <string name="agent_job_paused">Em pausa</string>
-    <string name="agent_job_resumed">Retomada</string>
+    <string name="agent_job_resumed">Retomado</string>
     <string name="agent_done">Concluído</string>
-    <string name="agent_job_run_failed">Não foi possível executar a tarefa: %1$s</string>
-    <string name="agent_job_pause_failed">Não foi possível pausar a tarefa: %1$s</string>
-    <string name="agent_job_resume_failed">Não foi possível retomar a tarefa: %1$s</string>
-    <string name="agent_job_action_failed">Falha ao alterar a tarefa: %1$s</string>
-    <string name="agent_job_deleted">Tarefa eliminada</string>
+    <string name="agent_job_run_failed">Não foi possível executar o trabalho: %1$s</string>
+    <string name="agent_job_pause_failed">Não foi possível pausar o trabalho: %1$s</string>
+    <string name="agent_job_resume_failed">Não foi possível retomar o trabalho: %1$s</string>
+    <string name="agent_job_action_failed">Falha ao alterar o trabalho: %1$s</string>
+    <string name="agent_job_deleted">Trabalho eliminado</string>
     <string name="agent_delete_failed">Falha ao eliminar: %1$s</string>
-    <string name="agent_job_scheduled">Tarefa agendada</string>
+    <string name="agent_job_scheduled">Trabalho agendado</string>
     <string name="agent_schedule_failed">Falha ao agendar: %1$s</string>
     <string name="agent_rename_failed">Falha ao mudar o nome: %1$s</string>
     <string name="agent_session_deleted">Sessão eliminada</string>
     <string name="agent_forked">Bifurcada — transcrição levada adiante</string>
     <string name="agent_fork_failed">Falha ao bifurcar: %1$s</string>
-    <string name="agent_job_updated">Tarefa atualizada</string>
+    <string name="agent_job_updated">Trabalho atualizado</string>
     <string name="agent_update_failed">Falha na atualização: %1$s</string>
 
     <string name="agent_fleet_switch_first">Muda primeiro para outro gateway</string>

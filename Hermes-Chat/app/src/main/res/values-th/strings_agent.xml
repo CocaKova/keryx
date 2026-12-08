@@ -64,9 +64,9 @@
     <string name="agent_qa_handoff_title">ส่งต่อ</string>
     <string name="agent_qa_handoff_desc">นำบริบทไปยังเซสชันใหม่</string>
     <string name="agent_test_link">ทดสอบ Hermes Link</string>
-    <string name="agent_jobs_intro">งานตามกำหนดเวลาที่เกตเวย์รันเอง</string>
-    <string name="agent_new_job">งานใหม่</string>
-    <string name="agent_jobs_empty">ยังไม่มีงานตามกำหนดเวลา — สร้างขึ้นมาแล้วเอเจนต์จะรันตาม cron ที่คุณตั้ง</string>
+    <string name="agent_jobs_intro">รายการตั้งเวลาที่เกตเวย์รันเอง</string>
+    <string name="agent_new_job">รายการตั้งเวลาใหม่</string>
+    <string name="agent_jobs_empty">ยังไม่มีรายการตั้งเวลา — สร้างขึ้นมาแล้วเอเจนต์จะรันตาม cron ที่คุณตั้ง</string>
     <string name="agent_delete_job_title">ลบ \"%1$s\" ไหม</string>
     <string name="agent_delete_job_body">กำหนดเวลาและประวัติการรันจะถูกลบไปด้วย ย้อนกลับไม่ได้</string>
     <string name="agent_delete">ลบ</string>
@@ -285,7 +285,7 @@
     <string name="agent_fresh_profile_desc">ทักษะที่มากับระบบ ความจำว่างเปล่า</string>
     <string name="agent_clone_desc">คัดลอกคอนฟิก ทักษะ และ SOUL ของ %1$s</string>
     <string name="agent_bot_routines_title">%1$s · รูทีน</string>
-    <string name="agent_routines_empty">ยังไม่มีรูทีน ขอให้ %1$s ตั้งเวลาในแชทของมัน — งานที่ชื่อ \"%2$s …\" จะแสดงที่นี่และรันในประวัติแชทของตัวเอง</string>
+    <string name="agent_routines_empty">ยังไม่มีรูทีน ขอให้ %1$s ตั้งเวลาในแชทของมัน — รายการตั้งเวลาที่ชื่อ \"%2$s …\" จะแสดงที่นี่และรันในประวัติแชทของตัวเอง</string>
     <string name="agent_next_at">ถัดไป %1$s</string>
     <string name="agent_open_runs">เปิดตารางเวลา</string>
 
@@ -309,7 +309,7 @@
     <string name="agent_room_disband_title">ยุบ %1$s ไหม</string>
     <string name="agent_room_disband_body">ห้องและบทสนทนาจะถูกลบถาวรในทุกอุปกรณ์ บอทและแชทของพวกมันเองไม่ได้รับผลกระทบ</string>
 
-    <string name="agent_fleet_intro">เกตเวย์ Hermes ทั้งหมดที่โทรศัพท์นี้เข้าถึงได้ เซสชัน งาน บอท และ Hub เป็นของเกตเวย์ที่ใช้งานอยู่ การสลับจะย้ายพื้นที่ทำงานทั้งหมด</string>
+    <string name="agent_fleet_intro">เกตเวย์ Hermes ทั้งหมดที่โทรศัพท์นี้เข้าถึงได้ เซสชัน รายการตั้งเวลา บอท และ Hub เป็นของเกตเวย์ที่ใช้งานอยู่ การสลับจะย้ายพื้นที่ทำงานทั้งหมด</string>
     <string name="agent_fleet_active">ใช้งานอยู่</string>
     <string name="agent_fleet_primary">หลัก</string>
     <string name="agent_fleet_actions">การดำเนินการกับเกตเวย์</string>
@@ -468,19 +468,19 @@
     <string name="agent_job_paused">หยุดชั่วคราวแล้ว</string>
     <string name="agent_job_resumed">ทำต่อแล้ว</string>
     <string name="agent_done">เสร็จ</string>
-    <string name="agent_job_run_failed">รันงานไม่ได้: %1$s</string>
-    <string name="agent_job_pause_failed">หยุดงานชั่วคราวไม่ได้: %1$s</string>
-    <string name="agent_job_resume_failed">ทำงานต่อไม่ได้: %1$s</string>
-    <string name="agent_job_action_failed">เปลี่ยนงานไม่สำเร็จ: %1$s</string>
-    <string name="agent_job_deleted">ลบงานแล้ว</string>
+    <string name="agent_job_run_failed">รันรายการตั้งเวลาไม่ได้: %1$s</string>
+    <string name="agent_job_pause_failed">หยุดรายการตั้งเวลาชั่วคราวไม่ได้: %1$s</string>
+    <string name="agent_job_resume_failed">ทำต่อรายการตั้งเวลาไม่ได้: %1$s</string>
+    <string name="agent_job_action_failed">เปลี่ยนรายการตั้งเวลาไม่สำเร็จ: %1$s</string>
+    <string name="agent_job_deleted">ลบรายการตั้งเวลาแล้ว</string>
     <string name="agent_delete_failed">ลบไม่สำเร็จ: %1$s</string>
-    <string name="agent_job_scheduled">ตั้งเวลางานแล้ว</string>
+    <string name="agent_job_scheduled">เพิ่มรายการตั้งเวลาแล้ว</string>
     <string name="agent_schedule_failed">ตั้งเวลาไม่สำเร็จ: %1$s</string>
     <string name="agent_rename_failed">เปลี่ยนชื่อไม่สำเร็จ: %1$s</string>
     <string name="agent_session_deleted">ลบเซสชันแล้ว</string>
     <string name="agent_forked">แยกสาขาแล้ว — นำบันทึกสนทนาไปด้วย</string>
     <string name="agent_fork_failed">แยกสาขาไม่สำเร็จ: %1$s</string>
-    <string name="agent_job_updated">อัปเดตงานแล้ว</string>
+    <string name="agent_job_updated">อัปเดตรายการตั้งเวลาแล้ว</string>
     <string name="agent_update_failed">อัปเดตไม่สำเร็จ: %1$s</string>
 
     <string name="agent_fleet_switch_first">สลับไปเกตเวย์อื่นก่อน</string>
@@ -521,7 +521,7 @@
     <string name="agent_couldnt_save_reason">บันทึกไม่ได้: %1$s</string>
     <string name="agent_soul_edit_unsupported">เกตเวย์นี้แก้ไขจิตวิญญาณจากที่นี่ไม่ได้</string>
 
-    <string name="agent_run_finishing">กำลังจบงาน…</string>
+    <string name="agent_run_finishing">ใกล้เสร็จแล้ว…</string>
     <string name="agent_profile_meta_refused">เกตเวย์ปฏิเสธข้อมูลเมตาของบอท</string>
     <string name="agent_profile_meta_conflict">เกตเวย์ปฏิเสธข้อมูลเมตาของบอท (ถูกแก้ไขจากที่อื่น — ลองอีกครั้ง)</string>
     <string name="look_reset">รีเซ็ต</string>

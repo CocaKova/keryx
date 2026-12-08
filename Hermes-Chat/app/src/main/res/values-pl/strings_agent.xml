@@ -67,9 +67,9 @@
     <string name="agent_qa_handoff_title">Przekazanie</string>
     <string name="agent_qa_handoff_desc">Przenieś kontekst do nowej sesji</string>
     <string name="agent_test_link">Testuj Hermes Link</string>
-    <string name="agent_jobs_intro">Zaplanowane zadania, które bramka uruchamia sama</string>
-    <string name="agent_new_job">Nowe zadanie</string>
-    <string name="agent_jobs_empty">Brak zaplanowanych zadań — utwórz jedno, a agent uruchomi je według ustawionego crona.</string>
+    <string name="agent_jobs_intro">Zaplanowane zlecenia, które bramka uruchamia sama</string>
+    <string name="agent_new_job">Nowe zlecenie</string>
+    <string name="agent_jobs_empty">Brak zaplanowanych zleceń — utwórz jedno, a agent uruchomi je według ustawionego crona.</string>
     <string name="agent_delete_job_title">Usunąć „%1$s”?</string>
     <string name="agent_delete_job_body">Harmonogram i historia uruchomień znikną razem z nim. Tego nie można cofnąć.</string>
     <string name="agent_delete">Usuń</string>
@@ -330,7 +330,7 @@
     <string name="agent_fresh_profile_desc">Wbudowane umiejętności, czysta pamięć.</string>
     <string name="agent_clone_desc">Kopiuje konfigurację, umiejętności i SOUL z: %1$s.</string>
     <string name="agent_bot_routines_title">%1$s · rutyny</string>
-    <string name="agent_routines_empty">Brak rutyn. Poproś bota %1$s w jego czacie, aby jakąś zaplanował — zadanie o nazwie „%2$s …” pojawi się tutaj i będzie działać we własnej historii czatu.</string>
+    <string name="agent_routines_empty">Brak rutyn. Poproś bota %1$s w jego czacie, aby jakąś zaplanował — zlecenie o nazwie „%2$s …” pojawi się tutaj i będzie działać we własnej historii czatu.</string>
     <string name="agent_next_at">następne %1$s</string>
     <string name="agent_open_runs">Otwórz Harmonogram</string>
 
@@ -354,7 +354,7 @@
     <string name="agent_room_disband_title">Rozwiązać %1$s?</string>
     <string name="agent_room_disband_body">Pokój i jego rozmowa zostaną usunięte na zawsze, na każdym urządzeniu. Boty i ich własne czaty pozostają nietknięte.</string>
 
-    <string name="agent_fleet_intro">Każda bramka Hermes, do której ten telefon ma dostęp. Sesje, zadania, boty i Hub należą do aktywnej bramki; przełączenie przenosi całą przestrzeń roboczą.</string>
+    <string name="agent_fleet_intro">Każda bramka Hermes, do której ten telefon ma dostęp. Sesje, zlecenia, boty i Hub należą do aktywnej bramki; przełączenie przenosi całą przestrzeń roboczą.</string>
     <string name="agent_fleet_active">Aktywna</string>
     <string name="agent_fleet_primary">Główna</string>
     <string name="agent_fleet_actions">Akcje bramki</string>
@@ -516,19 +516,19 @@
     <string name="agent_job_paused">Wstrzymano</string>
     <string name="agent_job_resumed">Wznowiono</string>
     <string name="agent_done">Gotowe</string>
-    <string name="agent_job_run_failed">Nie udało się uruchomić zadania: %1$s</string>
-    <string name="agent_job_pause_failed">Nie udało się wstrzymać zadania: %1$s</string>
-    <string name="agent_job_resume_failed">Nie udało się wznowić zadania: %1$s</string>
-    <string name="agent_job_action_failed">Zmiana zadania nie powiodła się: %1$s</string>
-    <string name="agent_job_deleted">Zadanie usunięte</string>
+    <string name="agent_job_run_failed">Nie udało się uruchomić zlecenia: %1$s</string>
+    <string name="agent_job_pause_failed">Nie udało się wstrzymać zlecenia: %1$s</string>
+    <string name="agent_job_resume_failed">Nie udało się wznowić zlecenia: %1$s</string>
+    <string name="agent_job_action_failed">Zmiana zlecenia nie powiodła się: %1$s</string>
+    <string name="agent_job_deleted">Zlecenie usunięte</string>
     <string name="agent_delete_failed">Usuwanie nie powiodło się: %1$s</string>
-    <string name="agent_job_scheduled">Zadanie zaplanowane</string>
+    <string name="agent_job_scheduled">Zlecenie zaplanowane</string>
     <string name="agent_schedule_failed">Planowanie nie powiodło się: %1$s</string>
     <string name="agent_rename_failed">Zmiana nazwy nie powiodła się: %1$s</string>
     <string name="agent_session_deleted">Sesja usunięta</string>
     <string name="agent_forked">Odgałęziono — transkrypt przeniesiony dalej</string>
     <string name="agent_fork_failed">Odgałęzienie nie powiodło się: %1$s</string>
-    <string name="agent_job_updated">Zadanie zaktualizowane</string>
+    <string name="agent_job_updated">Zlecenie zaktualizowane</string>
     <string name="agent_update_failed">Aktualizacja nie powiodła się: %1$s</string>
 
     <string name="agent_fleet_switch_first">Najpierw przełącz na inną bramkę</string>

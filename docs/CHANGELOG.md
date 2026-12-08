@@ -5,6 +5,20 @@ each entry's facts cross-checked against the shipped source. Some versions never
 marked, and their numbers come from the version header in their own plan doc plus the commit that names
 them.
 
+## 3.2.0-beta.8 · versionCode 176 (pre-release)
+
+- **Schedule opens on Today.** A "Next up" card counts down to the job that fires soonest (a ring
+  that fills as the wait passes, and a Run now button). Below it, unread reports are cards you can
+  read without opening: job, time, headline and first line; a failed run says so in red with a Fix
+  button. Then today in order on one rail: what already ran (its headline), what is running, and
+  what is still due. Jobs is the second pane: what's on, then what's off. The Active / Paused /
+  Failing tabs are gone; Jobs carries the failing count.
+- **New reports come to you.** The drawer shows "New from your jobs" above your chats while any
+  report is unread: up to three, one line each, with See all. Opening one marks it read.
+- **Fixes.** Remove from Saved works for a message from any chat. Files in this chat looks through
+  the whole chat, not only the newest 600 files. In several languages a scheduled job and the Tasks
+  board shared a word; each now has its own, and the door and page names agree.
+
 ## 3.2.0-beta.7 · versionCode 175 (pre-release)
 
 - **The filters sit under the search.** Needs you, Running, Unread and Archived are now the first

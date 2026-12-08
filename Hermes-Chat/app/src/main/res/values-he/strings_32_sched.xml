@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sched32_pane_today">היום</string>
+    <string name="sched32_pane_jobs">עבודות</string>
+    <string name="sched32_next_up">הבא בתור</string>
+    <string name="sched32_run_now">הרצת %1$s עכשיו</string>
+    <string name="sched32_new">חדש</string>
+    <string name="sched32_today">היום</string>
+    <string name="sched32_on">פעיל</string>
+    <string name="sched32_off">כבוי</string>
+    <string name="sched32_unit_min">דק׳</string>
+    <string name="sched32_unit_hour">שע׳</string>
+    <string name="sched32_unit_day">ימ׳</string>
+    <string name="sched32_didnt_finish">%1$s לא הסתיימה</string>
+    <string name="sched32_didnt_finish_short">לא הסתיימה</string>
+    <string name="sched32_fix">תיקון</string>
+    <string name="sched32_ran">רצה</string>
+    <string name="sched32_running">רץ עכשיו</string>
+    <string name="sched32_more">הצגת %d נוספים</string>
+    <string name="sched32_quiet_day">שום דבר עוד לא רץ היום, ואין עוד משהו מתוכנן.</string>
+    <string name="sched32_from_jobs">חדש מהעבודות שלך</string>
+    <string name="sched32_see_all">הכול</string>
+</resources>

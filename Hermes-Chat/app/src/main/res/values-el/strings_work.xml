@@ -132,13 +132,13 @@
 
     <string name="work_job_this_room">Αυτό το δωμάτιο · %1$s</string>
     <string name="work_job_this_room_detail">Η αναφορά κάθε εκτέλεσης δημοσιεύεται στην ανοιχτή συνομιλία</string>
-    <string name="work_job_new">Νέα εργασία</string>
-    <string name="work_job_edit">Επεξεργασία εργασίας</string>
+    <string name="work_job_new">Νέα δουλειά</string>
+    <string name="work_job_edit">Επεξεργασία δουλειάς</string>
     <string name="work_job_from_blueprint">Ξεκινήστε από πρότυπο</string>
     <string name="work_job_write_own">Ή γράψτε τη δική σας</string>
     <string name="work_job_name">Όνομα</string>
     <string name="work_job_rename_note">Οι προηγούμενες εκτελέσεις κρατούν το παλιό όνομα</string>
-    <string name="work_job_prompt_script">Prompt (προαιρετικό — αυτή η εργασία εκτελεί script)</string>
+    <string name="work_job_prompt_script">Prompt (προαιρετικό — αυτή η δουλειά εκτελεί script)</string>
     <string name="work_job_prompt">Τι κάνει ο πράκτορας σε κάθε εκτέλεση</string>
     <string name="work_job_when">Πότε</string>
     <string name="work_job_where">Πού πηγαίνει η αναφορά</string>
@@ -179,16 +179,16 @@
 
     <string name="work_runs">Εκτελέσεις</string>
     <plurals name="work_runs_jobs">
-        <item quantity="one">%d εργασία</item>
-        <item quantity="other">%d εργασίες</item>
+        <item quantity="one">%d δουλειά</item>
+        <item quantity="other">%d δουλειές</item>
     </plurals>
     <string name="work_runs_failing">%1$d αποτυγχάνουν</string>
     <string name="work_runs_mark_n_read">Σήμανση %1$d ως αναγνωσμένων</string>
     <string name="work_runs_empty">Τίποτα προγραμματισμένο ακόμη</string>
-    <string name="work_runs_empty_body">Προγραμματίστε μια εργασία εδώ ή ζητήστε το από τον πράκτορά σας. Μπορεί να τη ρυθμίσει με το εργαλείο cronjob.</string>
-    <string name="work_runs_schedule_job">Προγραμματισμός εργασίας</string>
-    <string name="work_runs_no_match">Καμία εργασία δεν ταιριάζει με «%1$s».</string>
-    <string name="work_runs_no_filtered">Καμία εργασία δεν ταιριάζει στο φίλτρο «%1$s».</string>
+    <string name="work_runs_empty_body">Προγραμματίστε μια δουλειά εδώ ή ζητήστε το από τον πράκτορά σας. Μπορεί να τη ρυθμίσει με το εργαλείο cronjob.</string>
+    <string name="work_runs_schedule_job">Προγραμματισμός δουλειάς</string>
+    <string name="work_runs_no_match">Καμία δουλειά δεν ταιριάζει με «%1$s».</string>
+    <string name="work_runs_no_filtered">Καμία δουλειά δεν ταιριάζει στο φίλτρο «%1$s».</string>
     <string name="work_runs_pinned">Καρφιτσωμένες</string>
     <string name="work_runs_pinned_sessions">Καρφιτσωμένες στις συνεδρίες</string>
     <string name="work_runs_show_fewer">Λιγότερες</string>
@@ -211,7 +211,7 @@
     <string name="work_runs_never_run">δεν εκτελέστηκε ποτέ</string>
     <string name="work_runs_failed_ago">απέτυχε %1$s</string>
     <string name="work_runs_last_ago">τελευταία %1$s</string>
-    <string name="work_runs_unscheduled">η εργασία δεν είναι πια προγραμματισμένη</string>
+    <string name="work_runs_unscheduled">η δουλειά δεν είναι πια προγραμματισμένη</string>
     <string name="work_runs_no_runs">καμία εκτέλεση ακόμη</string>
     <string name="work_runs_script_no_transcript">script, χωρίς καταγραφή</string>
     <string name="work_runs_since_last">από την τελευταία εκτέλεση · %1$s</string>
@@ -221,7 +221,7 @@
     <string name="work_runs_last_failed">Η ΤΕΛΕΥΤΑΙΑ ΕΚΤΕΛΕΣΗ ΑΠΕΤΥΧΕ</string>
     <string name="work_runs_copy_error">Αντιγραφή σφάλματος</string>
     <string name="work_runs_ask_fix">Ζητήστε από τον πράκτορα να το διορθώσει</string>
-    <string name="work_runs_ask_fix_detail">Μια νέα συνομιλία με την εργασία και το σφάλμα της, έτοιμη για αποστολή</string>
+    <string name="work_runs_ask_fix_detail">Μια νέα συνομιλία με τη δουλειά και το σφάλμα της, έτοιμη για αποστολή</string>
     <string name="work_runs_run_now">Εκτέλεση τώρα</string>
     <string name="work_runs_run_now_retry">Δοκιμάστε ξανά — το σφάλμα καθαρίζει αν πετύχει</string>
     <string name="work_runs_run_now_detail">Μία εκτέλεση, εκτός προγράμματος</string>
@@ -232,16 +232,16 @@
     <string name="work_runs_unpin_sessions">Ξεκαρφίτσωμα από τις συνεδρίες</string>
     <string name="work_runs_pin_sessions">Καρφίτσωμα στην κορυφή των συνεδριών</string>
     <string name="work_runs_open_newest">Άνοιγμα νεότερης εκτέλεσης</string>
-    <string name="work_runs_delete_job">Διαγραφή εργασίας</string>
+    <string name="work_runs_delete_job">Διαγραφή δουλειάς</string>
     <string name="work_runs_delete_job_detail">Αφαιρεί το πρόγραμμα· οι προηγούμενες εκτελέσεις μένουν</string>
     <string name="work_runs_delete_title">Διαγραφή «%1$s»;</string>
-    <string name="work_runs_delete_body">Η εργασία σταματά οριστικά. Οι προηγούμενες εκτελέσεις της μένουν αναγνώσιμες.</string>
+    <string name="work_runs_delete_body">Η δουλειά σταματά οριστικά. Οι προηγούμενες εκτελέσεις της μένουν αναγνώσιμες.</string>
     <string name="work_runs_fix_with_agent">Διόρθωση με τον πράκτορα</string>
-    <string name="work_runs_search_hint">Βρείτε εργασία, τίτλο, πρόγραμμα…</string>
+    <string name="work_runs_search_hint">Βρείτε δουλειά, τίτλο, πρόγραμμα…</string>
     <string name="work_runs_density_cards">Κάρτες</string>
     <string name="work_runs_density_list">Λίστα</string>
     <string name="work_runs_show_folded">▸ εμφάνιση</string>
-    <string name="work_runs_no_transcripts">Καμία καταγραφή στην πύλη για αυτή την εργασία.</string>
+    <string name="work_runs_no_transcripts">Καμία καταγραφή στην πύλη για αυτή τη δουλειά.</string>
     <plurals name="work_runs_strip">
         <item quantity="one">Τελευταία %1$d εκτέλεση</item>
         <item quantity="other">Τελευταίες %1$d εκτελέσεις</item>
@@ -449,8 +449,8 @@
     <string name="work_ship_committed_pushed">Έγινε commit %1$s και push</string>
     <string name="work_ship_pushed">Έγινε push %1$s</string>
     <string name="work_ship_off">Ο Κώδικας είναι απενεργοποιημένος στην πύλη (keryx.git.enabled).</string>
-    <string name="work_job_scheduled">Η εργασία προγραμματίστηκε</string>
-    <string name="work_job_updated">Η εργασία ενημερώθηκε</string>
+    <string name="work_job_scheduled">Η δουλειά προγραμματίστηκε</string>
+    <string name="work_job_updated">Η δουλειά ενημερώθηκε</string>
     <string name="work_job_save_failed">Δεν ήταν δυνατή η αποθήκευση: %1$s</string>
     <string name="work_job_bp_scheduled">Προγραμματίστηκε: %1$s</string>
     <string name="work_job_schedule_failed">Δεν ήταν δυνατός ο προγραμματισμός: %1$s</string>

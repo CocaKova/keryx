@@ -10,7 +10,6 @@
     <string name="nav32_this_chat">Bu sohbet</string>
     <string name="nav32_section_messages">Mesajlar</string>
     <string name="nav32_section_files">Dosyalar</string>
-    <string name="nav32_projects_all">Tümü</string>
     <string name="nav32_code">Kod</string>
     <string name="nav32_code_sub">%1$s içindeki değişiklikleri incele ve yayınla</string>
     <string name="nav32_door_bots">Botlar</string>
