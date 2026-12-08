@@ -189,6 +189,12 @@ interface SettingsRepository {
 
     /** Run ids the user has actually opened (or swept with mark-all-read). */
     var cronSeenIds: Set<String>
+
+    /** Reads the gateway refused to record, held on the phone ([chat.keryx.core.model.HeldReads]).
+     *  Defaulted so test fakes need not carry it. */
+    var heldReads: Set<String>
+        get() = emptySet()
+        set(_) {}
     /**
      * Scheduled runs the user has SPOKEN IN. A report is machinery and the session list
      * leaves it to the Runs door — but answering one turns it into a conversation, and a

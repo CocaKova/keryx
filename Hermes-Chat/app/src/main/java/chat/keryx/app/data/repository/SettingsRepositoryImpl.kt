@@ -411,6 +411,10 @@ class SettingsRepositoryImpl(
         get() = prefs.getStringSet(ledgerKey("cron_seen_ids"), emptySet()) ?: emptySet()
         set(value) = prefs.edit().putStringSet(ledgerKey("cron_seen_ids"), value).apply()
 
+    override var heldReads: Set<String>
+        get() = prefs.getStringSet(ledgerKey("held_reads"), emptySet()) ?: emptySet()
+        set(value) = prefs.edit().putStringSet(ledgerKey("held_reads"), value).apply()
+
     override var joinedCronSessions: Set<String>
         get() = prefs.getStringSet(ledgerKey("joined_cron_sessions"), emptySet()) ?: emptySet()
         set(value) = prefs.edit().putStringSet(ledgerKey("joined_cron_sessions"), value).apply()

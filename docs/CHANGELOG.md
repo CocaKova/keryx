@@ -5,6 +5,15 @@ each entry's facts cross-checked against the shipped source. Some versions never
 marked, and their numbers come from the version header in their own plan doc plus the commit that names
 them.
 
+## 3.2.0-beta.9 · versionCode 177 (pre-release)
+
+- **A chat that kept coming back unread stays read.** Hermes refuses the read mark on a kanban chat
+  that was compressed into a second part (it answers 409 `admission_conflict`), so the chat turned
+  unread again after every open. When the gateway refuses a read mark, Keryx now keeps it on the
+  phone. The chat stays read until something new happens in it.
+- **The full name on long press.** A chat's menu now opens with its whole title, up to six lines,
+  and you can select and copy it.
+
 ## 3.2.0-beta.8 · versionCode 176 (pre-release)
 
 - **Schedule opens on Today.** A "Next up" card counts down to the job that fires soonest (a ring

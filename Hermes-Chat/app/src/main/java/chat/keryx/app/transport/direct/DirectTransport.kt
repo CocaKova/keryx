@@ -1,5 +1,6 @@
 package chat.keryx.app.transport.direct
 
+import chat.keryx.core.model.HeldReads
 import chat.keryx.core.protocol.MessageRow
 import chat.keryx.core.model.MediaTags
 import chat.keryx.core.model.Message
@@ -1111,7 +1112,7 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
         isActive = r.isActive,
         preview = r.preview,
         pinned = r.pinned,
-        unread = r.unread,
+        unread = r.unread && !HeldReads.covers(heldReads, r.id, r.lastActive),
         forkOf = r.forkOf?.let(::forwarded)?.takeIf { it != r.id },
     )
 
@@ -2153,7 +2154,8 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
         // Unless the gateway still calls the row unread — then the last stamp did not hold
         // (activity landed after it without a new tail id), and opening the session is
         // exactly the moment to write it again.
-        val gatewayUnread = _sessionRows.value.firstOrNull { it.id == sessionId }?.unread == true
+        val gatewayUnread = _sessionRows.value.firstOrNull { it.id == sessionId }
+            ?.let { it.unread && !HeldReads.covers(heldReads, it.id, it.lastActive) } == true
         if (readStamps[sessionId] == eventId && !gatewayUnread) return
         readStamps[sessionId] = eventId
         // A refused stamp is not a stamp: forget it, so the next ask writes again instead of
@@ -2164,15 +2166,36 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
 
     private val readStamps = java.util.concurrent.ConcurrentHashMap<String, String>()
 
+    /** Reads the gateway refused (3.2): id → the activity time the user saw. See [HeldReads]. */
+    private val heldReads = java.util.concurrent.ConcurrentHashMap(HeldReads.decode(settings.heldReads))
+
+    private fun setHeld(sessionId: String, activityMs: Long?) {
+        val changed = if (activityMs == null) heldReads.remove(sessionId) != null
+            else heldReads.put(sessionId, activityMs) != activityMs
+        if (changed) settings.heldReads = HeldReads.encode(heldReads)
+    }
+
     override suspend fun markSessionRead(sessionId: String, read: Boolean): Result<Unit> {
         val rest = rest ?: return Result.failure(IllegalStateException("gateway not connected"))
         val row = _sessionRows.value.firstOrNull { it.id == sessionId }
-        if (!read) readStamps.remove(sessionId) // an explicit unread mark re-arms the next stamp
+        if (!read) {
+            readStamps.remove(sessionId) // an explicit unread mark re-arms the next stamp
+            setHeld(sessionId, null) // and the user's "unread" beats a read the phone was holding
+        }
         if (row != null) {
             _sessionRows.value = _sessionRows.value.map { if (it.id == sessionId) it.copy(unread = !read) else it }
         }
         return rest.patchSession(sessionId, unread = !read, profile = profileFor(sessionId))
-            .onFailure { android.util.Log.w("KeryxGw", "read mark failed for $sessionId: ${it.message}") }
+            .onSuccess { if (read) setHeld(sessionId, null) }
+            .onFailure {
+                android.util.Log.w("KeryxGw", "read mark failed for $sessionId: ${it.message}")
+                // The gateway said no (a compressed kanban chat answers 409 admission_conflict to
+                // every sidebar edit): hold the read here, or the row comes back unread on the
+                // next refresh and every open after. New activity still reads as news.
+                if (read && HeldReads.isRefusal(it.message)) {
+                    setHeld(sessionId, row?.lastActive ?: System.currentTimeMillis())
+                }
+            }
     }
 
     override suspend fun pinSession(sessionId: String, pinned: Boolean): Result<Unit> {

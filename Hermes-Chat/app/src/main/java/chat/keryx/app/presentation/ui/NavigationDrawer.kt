@@ -1838,6 +1838,25 @@ fun RoomRow(
         }
     }
     DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+        // The whole name first (3.2): the row cuts a long title to one line, and the menu is
+        // where a long-press lands anyway. Selectable, so it can be copied out as well.
+        androidx.compose.foundation.text.selection.SelectionContainer {
+            Text(
+                text = shownRoomName(room.name),
+                fontSize = KeryxType.body,
+                fontWeight = FontWeight.Medium,
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 6,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier
+                    .widthIn(max = 280.dp)
+                    .padding(horizontal = KeryxSpacing.l, vertical = KeryxSpacing.m),
+            )
+        }
+        androidx.compose.material3.HorizontalDivider(
+            modifier = Modifier.padding(bottom = KeryxSpacing.xs),
+            color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f),
+        )
         if (onPick != null) {
             DropdownMenuItem(
                 text = { Text(stringResource(R.string.chat_select)) },
