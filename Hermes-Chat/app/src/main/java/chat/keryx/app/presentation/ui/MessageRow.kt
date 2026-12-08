@@ -42,8 +42,8 @@ internal class MessageRowActions(
     /** Buttons run on the direct door's dashboard; elsewhere the action is not offered. */
     val canMakeButton: Boolean get() = buttons != null && viewModel.transportIsDirect
 
-    /** 3.2: what the agent ran for this message's turn, offered as a one-tap button. */
-    fun makeButton(m: Message) { buttons?.propose(messages.value, m.id) }
+    /** 3.2: the agent writes this turn up as a one-tap button. */
+    fun makeButton(m: Message) { buttons?.propose(m.roomId, messages.value, m.id) }
 
     fun reply(m: Message) = viewModel.setReplyTarget(m)
     fun react(m: Message, emoji: String) = viewModel.media.sendReaction(m.id, emoji)

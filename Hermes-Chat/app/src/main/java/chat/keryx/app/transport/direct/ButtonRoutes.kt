@@ -37,7 +37,7 @@ private fun profileQuery(profile: String): String = if (profile.isBlank()) "" el
 internal suspend fun GatewayRest.buttons(): Result<List<ButtonJob>> =
     call("GET", "/api/cron/jobs").mapCatching { ActionButtons.jobs(it) ?: error("no job list here") }
 
-/** The command a button runs, out of its script; null when it can't be read. */
+/** The script a button runs, out of its file; null when it can't be read. */
 internal suspend fun GatewayRest.buttonCommand(job: ButtonJob): String? =
     if (job.home.isBlank()) null else readText(job.scriptPath).getOrNull()?.text?.let(ActionButtons::commandOf)
 
@@ -59,13 +59,13 @@ private suspend fun GatewayRest.activeHome(): Pair<String, String> {
  * Write the script and create its job. The script is written first: a job naming a script
  * that is not there is refused by the gateway, and a script without a job is harmless.
  */
-internal suspend fun GatewayRest.makeButton(label: String, steps: List<ActionButtons.Step>): Result<ButtonJob> = runCatching {
+internal suspend fun GatewayRest.makeButton(label: String, script: String): Result<ButtonJob> = runCatching {
     val (profile, home) = activeHome()
     val file = ActionButtons.scriptName(label, java.lang.Long.toString(System.currentTimeMillis() % 1_679_616L, 36))
     val scripts = "$home/scripts"
     val write = buildJsonObject {
         put("path", JsonPrimitive("$scripts/$file"))
-        put("content", JsonPrimitive(ActionButtons.scriptBody(label, steps)))
+        put("content", JsonPrimitive(ActionButtons.scriptBody(label, script)))
     }.toString()
     val first = call("POST", "/api/fs/write-text", write)
     if (first.isFailure) {

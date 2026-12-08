@@ -10,8 +10,6 @@
     <string name="btn32_made">Gomb létrehozva: %1$s</string>
     <string name="btn32_make_failed">Nem sikerült létrehozni a gombot: %1$s</string>
     <string name="btn32_no_command">Ebben a körben nem futott parancs, így nincs mit ismételni.</string>
-    <string name="btn32_thinking">Ehhez a körhöz az ügynök gondolkodása kellett (keresés, olvasás, döntés), nem egyetlen fix parancs, ezért nem lehet belőle gomb.</string>
-    <string name="btn32_too_many">Ez túl sok különböző parancs egyetlen gombhoz.</string>
     <string name="btn32_buttons">Gombok</string>
     <string name="btn32_done">Kész</string>
     <string name="btn32_run_q">Futtatod: %1$s?</string>
@@ -19,4 +17,13 @@
     <string name="btn32_delete_q">Törlöd: %1$s?</string>
     <string name="btn32_tile">Gomb futtatása</string>
     <string name="btn32_none">Még nincsenek gombok. Nyomd hosszan valamire, amit az ügynöktől kértél, majd koppints a Gomb lehetőségre.</string>
+    <string name="btn32_writing">Készül a gombod…</string>
+    <string name="btn32_writing_sub">Az ügynök egyetlen paranccsá alakítja, amit csinált. Még semmi sem fut.</string>
+    <string name="btn32_show_command">Parancs mutatása</string>
+    <string name="btn32_hide_command">Parancs elrejtése</string>
+    <string name="btn32_not_button">Az ügynök szerint ebből nem lehet gomb.</string>
+    <string name="btn32_fail_offline">Nem érhető el az ügynök.</string>
+    <string name="btn32_fail_timeout">Az ügynök nem válaszolt időben.</string>
+    <string name="btn32_fail_acted">Az ügynök a gomb megírása helyett futtatni kezdett valamit, ezért leállítottuk.</string>
+    <string name="btn32_fail_unreadable">Az ügynök válasza nem olvasható.</string>
 </resources>

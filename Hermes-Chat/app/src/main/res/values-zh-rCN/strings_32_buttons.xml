@@ -10,8 +10,6 @@
     <string name="btn32_made">已创建按钮:%1$s</string>
     <string name="btn32_make_failed">无法创建按钮:%1$s</string>
     <string name="btn32_no_command">这一轮没有运行任何命令,所以没有可重复的固定操作。</string>
-    <string name="btn32_thinking">这一轮需要智能体思考(搜索、阅读、判断),而不是一条固定命令,所以不能做成按钮。</string>
-    <string name="btn32_too_many">命令种类太多,无法做成一个按钮。</string>
     <string name="btn32_buttons">按钮</string>
     <string name="btn32_done">完成</string>
     <string name="btn32_run_q">运行“%1$s”?</string>
@@ -19,4 +17,13 @@
     <string name="btn32_delete_q">删除“%1$s”?</string>
     <string name="btn32_tile">运行按钮</string>
     <string name="btn32_none">还没有按钮。长按你让智能体做过的事,然后点按“按钮”。</string>
+    <string name="btn32_writing">正在写你的按钮…</string>
+    <string name="btn32_writing_sub">智能体正把它做过的事整理成一条命令。现在什么都不会运行。</string>
+    <string name="btn32_show_command">显示命令</string>
+    <string name="btn32_hide_command">隐藏命令</string>
+    <string name="btn32_not_button">智能体说这件事做不成按钮。</string>
+    <string name="btn32_fail_offline">联系不上智能体。</string>
+    <string name="btn32_fail_timeout">智能体没有及时回答。</string>
+    <string name="btn32_fail_acted">智能体没有写按钮，而是开始运行别的东西，所以被停下了。</string>
+    <string name="btn32_fail_unreadable">读不懂智能体的回答。</string>
 </resources>

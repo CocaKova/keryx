@@ -10,8 +10,6 @@
     <string name="btn32_made">버튼을 만들었습니다: %1$s</string>
     <string name="btn32_make_failed">버튼을 만들 수 없습니다: %1$s</string>
     <string name="btn32_no_command">이번 턴에는 실행된 명령이 없어 반복할 고정된 작업이 없습니다.</string>
-    <string name="btn32_thinking">이번 턴은 에이전트의 생각(검색, 읽기, 판단)이 필요했고 고정된 명령 하나가 아니어서 버튼으로 만들 수 없습니다.</string>
-    <string name="btn32_too_many">버튼 하나로 만들기에는 서로 다른 명령이 너무 많습니다.</string>
     <string name="btn32_buttons">버튼</string>
     <string name="btn32_done">완료</string>
     <string name="btn32_run_q">%1$s 실행할까요?</string>
@@ -19,4 +17,13 @@
     <string name="btn32_delete_q">%1$s 삭제할까요?</string>
     <string name="btn32_tile">버튼 실행</string>
     <string name="btn32_none">아직 버튼이 없습니다. 에이전트에게 요청한 내용을 길게 누른 뒤 버튼을 탭하세요.</string>
+    <string name="btn32_writing">버튼을 만드는 중…</string>
+    <string name="btn32_writing_sub">에이전트가 한 일을 하나의 명령으로 정리하고 있어요. 아직 아무것도 실행되지 않아요.</string>
+    <string name="btn32_show_command">명령 보기</string>
+    <string name="btn32_hide_command">명령 숨기기</string>
+    <string name="btn32_not_button">에이전트가 이건 버튼이 될 수 없다고 해요.</string>
+    <string name="btn32_fail_offline">에이전트에 연결할 수 없어요.</string>
+    <string name="btn32_fail_timeout">에이전트가 제때 답하지 않았어요.</string>
+    <string name="btn32_fail_acted">에이전트가 버튼을 쓰는 대신 무언가를 실행하기 시작해서 멈췄어요.</string>
+    <string name="btn32_fail_unreadable">에이전트의 답을 읽을 수 없어요.</string>
 </resources>

@@ -10,8 +10,6 @@
     <string name="btn32_made">বোতাম তৈরি হয়েছে: %1$s</string>
     <string name="btn32_make_failed">বোতাম তৈরি করা যায়নি: %1$s</string>
     <string name="btn32_no_command">এই পালায় কোনো কমান্ড চলেনি, তাই পুনরাবৃত্তি করার মতো নির্দিষ্ট কিছু নেই।</string>
-    <string name="btn32_thinking">এই পালায় এজেন্টের ভাবনা লেগেছে (খোঁজা, পড়া, সিদ্ধান্ত), একটি নির্দিষ্ট কমান্ড নয়, তাই এটি বোতাম হতে পারে না।</string>
-    <string name="btn32_too_many">একটি বোতামের জন্য অনেক বেশি আলাদা কমান্ড ছিল।</string>
     <string name="btn32_buttons">বোতাম</string>
     <string name="btn32_done">হয়ে গেছে</string>
     <string name="btn32_run_q">%1$s চালাবেন?</string>
@@ -19,4 +17,13 @@
     <string name="btn32_delete_q">%1$s মুছবেন?</string>
     <string name="btn32_tile">একটি বোতাম চালান</string>
     <string name="btn32_none">এখনও কোনো বোতাম নেই। এজেন্টকে যা করতে বলেছিলেন তাতে দীর্ঘক্ষণ চাপুন, তারপর বোতাম ট্যাপ করুন।</string>
+    <string name="btn32_writing">আপনার বোতাম লেখা হচ্ছে…</string>
+    <string name="btn32_writing_sub">এজেন্ট যা করেছে তা একটি কমান্ডে পরিণত করছে। এখনও কিছু চলছে না।</string>
+    <string name="btn32_show_command">কমান্ড দেখান</string>
+    <string name="btn32_hide_command">কমান্ড লুকান</string>
+    <string name="btn32_not_button">এজেন্ট বলছে এটা বোতাম হতে পারে না।</string>
+    <string name="btn32_fail_offline">এজেন্টের কাছে পৌঁছানো যায়নি।</string>
+    <string name="btn32_fail_timeout">এজেন্ট সময়মতো উত্তর দেয়নি।</string>
+    <string name="btn32_fail_acted">বোতাম লেখার বদলে এজেন্ট কিছু চালাতে শুরু করেছিল, তাই থামানো হয়েছে।</string>
+    <string name="btn32_fail_unreadable">এজেন্টের উত্তর পড়া যায়নি।</string>
 </resources>

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 3.2 Action buttons: one tap runs a command the agent ran once, without the agent.
+<!-- 3.2 Action buttons: one tap runs what the agent did once, without the agent.
+     The agent writes the button; the sheet shows its name, one sentence and the command.
      A "button" is the user's word; never "job", "cron" or "script" here. -->
 <resources>
     <!-- The message menu's action (short: it sits under an icon) -->
@@ -15,8 +16,6 @@
     <!-- %1$s = the gateway's reason -->
     <string name="btn32_make_failed">Couldn\'t make the button: %1$s</string>
     <string name="btn32_no_command">No command ran in this turn, so there is nothing fixed to repeat.</string>
-    <string name="btn32_thinking">This turn needed the agent\'s thinking (searching, reading, deciding), not one fixed command, so it can\'t be a button.</string>
-    <string name="btn32_too_many">This took too many different commands to be one button.</string>
     <string name="btn32_buttons">Buttons</string>
     <string name="btn32_done">Done</string>
     <!-- %1$s = the button's name -->
@@ -27,4 +26,17 @@
     <!-- The Quick Settings tile's label -->
     <string name="btn32_tile">Run a button</string>
     <string name="btn32_none">No buttons yet. Long-press something you asked the agent to do, then tap Button.</string>
+    <!-- The sheet while the agent writes the button -->
+    <string name="btn32_writing">Writing your button…</string>
+    <string name="btn32_writing_sub">The agent is turning what it did into one command. Nothing runs yet.</string>
+    <!-- Folds the exact command open / shut -->
+    <string name="btn32_show_command">Show command</string>
+    <string name="btn32_hide_command">Hide command</string>
+    <!-- When the agent gave no reason of its own -->
+    <string name="btn32_not_button">The agent says this can\'t be a button.</string>
+    <!-- No usable answer; the sheet offers Retry -->
+    <string name="btn32_fail_offline">Couldn\'t reach the agent.</string>
+    <string name="btn32_fail_timeout">The agent didn\'t answer in time.</string>
+    <string name="btn32_fail_acted">The agent started running something instead of writing the button, so it was stopped.</string>
+    <string name="btn32_fail_unreadable">The agent\'s answer couldn\'t be read.</string>
 </resources>

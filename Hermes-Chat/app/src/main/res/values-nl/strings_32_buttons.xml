@@ -10,8 +10,6 @@
     <string name="btn32_made">Knop gemaakt: %1$s</string>
     <string name="btn32_make_failed">Kon de knop niet maken: %1$s</string>
     <string name="btn32_no_command">In deze beurt is geen opdracht uitgevoerd, dus er is niets vasts om te herhalen.</string>
-    <string name="btn32_thinking">Deze beurt vroeg het denkwerk van de agent (zoeken, lezen, kiezen), geen vaste opdracht, dus het kan geen knop worden.</string>
-    <string name="btn32_too_many">Dit waren te veel verschillende opdrachten voor één knop.</string>
     <string name="btn32_buttons">Knoppen</string>
     <string name="btn32_done">Klaar</string>
     <string name="btn32_run_q">%1$s uitvoeren?</string>
@@ -19,4 +17,13 @@
     <string name="btn32_delete_q">%1$s verwijderen?</string>
     <string name="btn32_tile">Knop uitvoeren</string>
     <string name="btn32_none">Nog geen knoppen. Houd iets ingedrukt dat je de agent vroeg en tik op Knop.</string>
+    <string name="btn32_writing">Je knop wordt geschreven…</string>
+    <string name="btn32_writing_sub">De agent maakt van wat hij deed één opdracht. Er draait nog niets.</string>
+    <string name="btn32_show_command">Opdracht tonen</string>
+    <string name="btn32_hide_command">Opdracht verbergen</string>
+    <string name="btn32_not_button">De agent zegt dat dit geen knop kan worden.</string>
+    <string name="btn32_fail_offline">Kan de agent niet bereiken.</string>
+    <string name="btn32_fail_timeout">De agent antwoordde niet op tijd.</string>
+    <string name="btn32_fail_acted">De agent begon iets uit te voeren in plaats van de knop te schrijven, dus is hij gestopt.</string>
+    <string name="btn32_fail_unreadable">Het antwoord van de agent is niet te lezen.</string>
 </resources>

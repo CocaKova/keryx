@@ -10,8 +10,6 @@
     <string name="btn32_made">Knap oprettet: %1$s</string>
     <string name="btn32_make_failed">Kunne ikke oprette knappen: %1$s</string>
     <string name="btn32_no_command">Der kørte ingen kommando i denne tur, så der er intet fast at gentage.</string>
-    <string name="btn32_thinking">Denne tur krævede agentens tænkning (søge, læse, beslutte), ikke en fast kommando, så den kan ikke blive en knap.</string>
-    <string name="btn32_too_many">Det var for mange forskellige kommandoer til én knap.</string>
     <string name="btn32_buttons">Knapper</string>
     <string name="btn32_done">Færdig</string>
     <string name="btn32_run_q">Kør %1$s?</string>
@@ -19,4 +17,13 @@
     <string name="btn32_delete_q">Slet %1$s?</string>
     <string name="btn32_tile">Kør en knap</string>
     <string name="btn32_none">Ingen knapper endnu. Tryk længe på noget, du bad agenten om, og tryk på Knap.</string>
+    <string name="btn32_writing">Skriver din knap…</string>
+    <string name="btn32_writing_sub">Agenten gør det, den gjorde, til én kommando. Intet kører endnu.</string>
+    <string name="btn32_show_command">Vis kommando</string>
+    <string name="btn32_hide_command">Skjul kommando</string>
+    <string name="btn32_not_button">Agenten siger, at det her ikke kan blive en knap.</string>
+    <string name="btn32_fail_offline">Kunne ikke nå agenten.</string>
+    <string name="btn32_fail_timeout">Agenten svarede ikke i tide.</string>
+    <string name="btn32_fail_acted">Agenten begyndte at køre noget i stedet for at skrive knappen, så den blev stoppet.</string>
+    <string name="btn32_fail_unreadable">Agentens svar kunne ikke læses.</string>
 </resources>

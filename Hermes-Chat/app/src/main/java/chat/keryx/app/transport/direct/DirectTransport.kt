@@ -2892,6 +2892,19 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
         }
     }
 
+    /**
+     * One question to the agent behind [sessionId], in a hidden session of its own that is
+     * closed and deleted once it answers ([OneShotAsk]): the chat's own history, list and
+     * prompt cache are untouched. Returns the agent's reply text.
+     */
+    suspend fun askOnce(sessionId: String, text: String, timeoutMs: Long, readOnly: Set<String>): Result<String> = runCatching {
+        val rpc = rpc ?: error("gateway not connected")
+        OneShotAsk.ask(
+            rpc, rest, profileFor(forwarded(sessionId)), text, timeoutMs, readOnly,
+            title = "Keryx button draft " + java.util.UUID.randomUUID().toString().take(8),
+        )
+    }.onFailure { if (it is kotlinx.coroutines.CancellationException) throw it }
+
     /** An aside's answer: [text] is the side agent's reply (or "error: …"). */
     data class AsideAnswer(val sessionId: String, val taskId: String, val question: String, val text: String)
 

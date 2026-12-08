@@ -1,7 +1,9 @@
 package chat.keryx.app.buttons
 
 import android.content.Context
+import chat.keryx.app.transport.direct.DirectTransport
 import chat.keryx.app.transport.direct.GatewayRest
+import chat.keryx.app.transport.direct.OneShotAsk
 import chat.keryx.app.transport.direct.buttonCommand
 import chat.keryx.app.transport.direct.buttons
 import chat.keryx.app.transport.direct.deleteButton
@@ -11,7 +13,9 @@ import chat.keryx.app.transport.direct.runButton
 import chat.keryx.core.model.ActionButtons
 import chat.keryx.core.model.ActionButtons.ButtonJob
 import chat.keryx.core.model.Message
+import chat.keryx.core.model.ShellRead
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -38,8 +42,11 @@ import kotlinx.serialization.json.put
 class ButtonBoard(
     context: Context,
     private val scope: CoroutineScope,
-    private val rest: () -> GatewayRest?,
+    /** The direct door; null on doors that can't run buttons (Matrix, the Link, the demo). */
+    private val door: () -> DirectTransport?,
 ) {
+    private fun rest(): GatewayRest? = door()?.restClient
+
     data class Button(val job: ButtonJob, val command: String, val destructive: Boolean) {
         val id: String get() = job.id
         val label: String get() = job.label
@@ -60,9 +67,27 @@ class ButtonBoard(
     private val _runs = MutableStateFlow<Map<String, Run>>(emptyMap())
     val runs: StateFlow<Map<String, Run>> = _runs.asStateFlow()
 
-    /** The turn the "Make this a button" sheet is open on; null = no sheet. */
-    private val _proposal = MutableStateFlow<ActionButtons.Proposal?>(null)
-    val proposal: StateFlow<ActionButtons.Proposal?> = _proposal.asStateFlow()
+    /** Where the "Make this a button" sheet is; null = no sheet. */
+    sealed interface Making {
+        /** The agent is writing the button. */
+        data object Writing : Making
+        /** Nothing ran in the turn, so there is nothing to repeat (no need to ask). */
+        data object NothingRan : Making
+        /** The agent's draft, ready to save. */
+        data class Ready(val draft: ActionButtons.Draft.Ready) : Making
+        /** The agent said this can't be a button; [reason] in its words (blank = it gave none). */
+        data class NotAButton(val reason: String) : Making
+        /** No usable answer: [why] says which, and the sheet offers Retry. */
+        data class Failed(val why: Why) : Making
+    }
+
+    enum class Why { OFFLINE, TIMED_OUT, ACTED, UNREADABLE }
+
+    private val _making = MutableStateFlow<Making?>(null)
+    val making: StateFlow<Making?> = _making.asStateFlow()
+    private var asking: Job? = null
+    /** The turn and the chat the open sheet was asked about, for Retry. */
+    private var askedAbout: Pair<String, ActionButtons.Turn>? = null
 
     /** Buttons need the direct door's dashboard client (Matrix and the Link have no Run now). */
     val available: Boolean get() = rest() != null
@@ -92,7 +117,7 @@ class ButtonBoard(
                     val held = known[job.id]?.takeIf { it.job.script == job.script && it.command.isNotBlank() }
                     val command = held?.command ?: r.buttonCommand(job).orEmpty()
                     // Unreadable script: ask anyway — a "yes" too many beats a surprise.
-                    Button(job, command, destructive = command.isBlank() || ActionButtons.destructive(command))
+                    Button(job, command, destructive = command.isBlank() || ShellRead.destructive(command))
                 }
                 _buttons.value = next
                 save(next)
@@ -104,27 +129,70 @@ class ButtonBoard(
 
     // --- Making one ------------------------------------------------------------------------------
 
-    fun propose(messages: List<Message>, messageId: String) {
+    /** Open the sheet on [messageId]'s turn in chat [sessionId] and have the agent write the button. */
+    fun propose(sessionId: String, messages: List<Message>, messageId: String) {
         val turn = ActionButtons.turnOf(messages, messageId)
-        _proposal.value = turn?.let(ActionButtons::propose)
-            ?: ActionButtons.Proposal.NotPossible(ActionButtons.Why.NO_COMMAND)
+        if (turn == null || ActionButtons.ranNothing(turn)) {
+            asking?.cancel()
+            askedAbout = null
+            _making.value = Making.NothingRan
+            return
+        }
+        askedAbout = sessionId to turn
+        ask()
     }
 
-    fun dismissProposal() { _proposal.value = null }
+    /** Ask again after a failure. */
+    fun retry() { if (askedAbout != null) ask() }
 
-    fun create(label: String, steps: List<ActionButtons.Step>, onDone: (Result<Button>) -> Unit) {
+    private fun ask() {
+        val (sessionId, turn) = askedAbout ?: return
+        asking?.cancel()
+        _making.value = Making.Writing
+        asking = scope.launch {
+            val d = door()
+            val next = if (d == null) Making.Failed(Why.OFFLINE) else {
+                d.askOnce(sessionId, ActionButtons.prompt(turn), ActionButtons.ASK_TIMEOUT_MS, ActionButtons.READ_ONLY_TOOLS).fold(
+                    onSuccess = { reply ->
+                        when (val draft = ActionButtons.parseDraft(reply, turn.request)) {
+                            is ActionButtons.Draft.Ready -> Making.Ready(draft)
+                            is ActionButtons.Draft.NotAButton -> Making.NotAButton(draft.reason)
+                            null -> Making.Failed(Why.UNREADABLE)
+                        }
+                    },
+                    onFailure = { e ->
+                        Making.Failed(
+                            when (e) {
+                                is OneShotAsk.TimedOut -> Why.TIMED_OUT
+                                is OneShotAsk.Acted -> Why.ACTED
+                                else -> Why.OFFLINE
+                            },
+                        )
+                    },
+                )
+            }
+            if (_making.value == Making.Writing) _making.value = next
+        }
+    }
+
+    /** Close the sheet; an ask still running is stopped (its session is closed and deleted). */
+    fun dismissMaking() {
+        asking?.cancel()
+        asking = null
+        askedAbout = null
+        _making.value = null
+    }
+
+    fun create(label: String, draft: ActionButtons.Draft.Ready, onDone: (Result<Button>) -> Unit) {
         scope.launch {
             val r = awaitRest(3_000L)
             val made = if (r == null) Result.failure(IllegalStateException("not connected"))
-            else r.makeButton(label, steps).map { job ->
-                val command = ActionButtons.commandOf(ActionButtons.scriptBody(label, steps)).orEmpty()
-                Button(job, command, ActionButtons.destructive(command))
-            }
+            else r.makeButton(label, draft.script).map { job -> Button(job, draft.script, draft.destructive) }
             made.onSuccess { b ->
                 val next = _buttons.value.filterNot { it.id == b.id } + b
                 _buttons.value = next
                 save(next)
-                _proposal.value = null
+                dismissMaking()
             }
             kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) { onDone(made) }
         }

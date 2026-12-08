@@ -10,8 +10,6 @@
     <string name="btn32_made">Кнопка создана: %1$s</string>
     <string name="btn32_make_failed">Не удалось создать кнопку: %1$s</string>
     <string name="btn32_no_command">В этом ходе не выполнялось ни одной команды, повторять нечего.</string>
-    <string name="btn32_thinking">Этот ход потребовал размышлений агента (поиск, чтение, решения), а не одной команды, поэтому кнопкой он стать не может.</string>
-    <string name="btn32_too_many">Слишком много разных команд для одной кнопки.</string>
     <string name="btn32_buttons">Кнопки</string>
     <string name="btn32_done">Готово</string>
     <string name="btn32_run_q">Запустить «%1$s»?</string>
@@ -19,4 +17,13 @@
     <string name="btn32_delete_q">Удалить «%1$s»?</string>
     <string name="btn32_tile">Запустить кнопку</string>
     <string name="btn32_none">Кнопок пока нет. Удерживайте то, о чём вы просили агента, и нажмите «Кнопка».</string>
+    <string name="btn32_writing">Пишу вашу кнопку…</string>
+    <string name="btn32_writing_sub">Агент превращает то, что сделал, в одну команду. Пока ничего не запускается.</string>
+    <string name="btn32_show_command">Показать команду</string>
+    <string name="btn32_hide_command">Скрыть команду</string>
+    <string name="btn32_not_button">Агент говорит, что из этого кнопку не сделать.</string>
+    <string name="btn32_fail_offline">Не удалось связаться с агентом.</string>
+    <string name="btn32_fail_timeout">Агент не ответил вовремя.</string>
+    <string name="btn32_fail_acted">Агент начал что-то запускать вместо того, чтобы написать кнопку, поэтому его остановили.</string>
+    <string name="btn32_fail_unreadable">Не удалось прочитать ответ агента.</string>
 </resources>

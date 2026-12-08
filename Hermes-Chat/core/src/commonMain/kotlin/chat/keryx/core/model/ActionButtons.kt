@@ -12,13 +12,14 @@ import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.put
 
 /**
- * Action buttons (3.2): one tap runs a fixed command on the gateway, without the agent.
+ * Action buttons (3.2): one tap runs a fixed script on the gateway, without the agent.
  *
  * You ask the agent once ("please put blackpearl to sleep"), it does it, and a long-press on
- * that turn offers "Make this a button". The command comes from what the agent actually ran
- * in that turn — the `terminal` calls Keryx already holds, with their arguments and results —
- * never from the agent's words, and never invented. Only work that IS a fixed command
- * qualifies: a turn that searched, browsed or ran nothing gets a plain "not possible".
+ * that turn offers "Make this a button". The agent then writes the button: Keryx hands it the
+ * turn (your request, every tool call it made with its exit code and a clipped, secret-scrubbed
+ * output, and what it told you) and asks for ONE script that does the job and checks it worked
+ * ([prompt]). The answer is a fenced JSON block ([parseDraft]) the sheet shows as a name, one
+ * sentence and the exact script. Nothing runs while a button is being made.
  *
  * The button lives on the gateway as a stock Hermes script job: a `.sh` in the profile's
  * `scripts/` folder, run by a `no_agent` cron job whose schedule never comes round
@@ -40,41 +41,16 @@ object ActionButtons {
      * future runs off-tick (`manual=True`) and its next slot is never touched.
      */
     const val SCHEDULE = "every 36500d"
-    /** The most commands one button runs, in order. */
-    const val MAX_STEPS = 3
-    /** The most commands the sheet offers to pick from; more and the turn was not one job. */
-    const val MAX_CHOICES = 6
     const val MAX_LABEL = 40
+    /** The longest script a button takes; a longer answer is not one fixed job. */
+    const val MAX_SCRIPT = 8_000
+    /** How long the agent gets to write a button before the sheet offers Retry. */
+    const val ASK_TIMEOUT_MS = 180_000L
 
-    // --- What a turn offers -------------------------------------------------------------------
+    // --- The turn a button is made from ---------------------------------------------------------
 
-    /** One command the agent ran, as the sheet offers it. */
-    data class Step(
-        val command: String,
-        /** The terminal call's own `workdir`, when it named one. */
-        val workdir: String = "",
-        /** Changes something (vs. only looks: a ping, a status, a listing). */
-        val action: Boolean,
-        val destructive: Boolean,
-    )
-
-    enum class Why {
-        /** No command ran in the turn (an answer from the agent's own head). */
-        NO_COMMAND,
-        /** The turn searched, browsed or handed work off: the agent's thinking IS the work. */
-        THINKING,
-        /** Too many different commands to call one of them the job. */
-        TOO_MANY,
-    }
-
-    sealed interface Proposal {
-        /** [steps] in the order they ran; [picked] the indices the sheet starts ticked. */
-        data class Offer(val label: String, val steps: List<Step>, val picked: Set<Int>) : Proposal
-        data class NotPossible(val why: Why) : Proposal
-    }
-
-    /** The request and every tool call the agent made answering it. */
-    data class Turn(val request: String, val calls: List<ToolCall>)
+    /** Your request, every tool call the agent made answering it, and what it said at the end. */
+    data class Turn(val request: String, val calls: List<ToolCall>, val reply: String = "")
 
     /**
      * The turn a long-pressed message belongs to: your message and everything after it up to
@@ -88,63 +64,244 @@ object ActionButtons {
         else (at downTo 0).firstOrNull { messages[it].sender == SenderType.ME } ?: return null
         val end = (start + 1 until messages.size).firstOrNull { messages[it].sender == SenderType.ME } ?: messages.size
         val calls = (start + 1 until end).flatMap { messages[it].toolCalls }
-        return Turn(messages[start].content, calls)
+        val reply = (end - 1 downTo start + 1).map { messages[it] }
+            .firstOrNull { it.sender != SenderType.ME && it.content.isNotBlank() }?.content.orEmpty()
+        return Turn(messages[start].content, calls, reply)
     }
 
-    /** Tools that only look something up: they neither make nor change the work. */
-    private val READING_TOOLS = setOf(
-        "skill_view", "skills_list", "read_file", "search_files", "memory", "session_search",
-        "todo", "todo_list", "clarify", "cronjob_manage", "cronjob", "process",
-    )
+    /** Nothing ran in the turn (an answer from the agent's own head): no need to ask. */
+    fun ranNothing(turn: Turn): Boolean = turn.calls.none { !it.running }
 
     /**
-     * What a turn could become. Every successful `terminal` call is a candidate (a failed
-     * attempt the agent then fixed is not the job); the ones that change something are ticked,
-     * the looking-around (the ping before, the check after) is offered unticked. A turn with
-     * only looking-around offers that, since a status button is a real button too.
+     * Tools the agent may reach for while writing a button without anything happening: reading
+     * a skill or a file. Any other tool means it started DOING the job again, and the ask stops.
      */
-    fun propose(turn: Turn): Proposal {
-        val steps = ArrayList<Step>()
-        for (call in turn.calls) {
-            val step = stepOf(call) ?: continue
-            if (steps.none { it.command == step.command && it.workdir == step.workdir }) steps += step
+    val READ_ONLY_TOOLS: Set<String> = setOf("skill_view", "skills_list", "read_file", "search_files", "session_search")
+
+    // --- Asking the agent to write it -------------------------------------------------------------
+
+    /** How much of one call's output the agent sees again: its start and its end. */
+    private const val OUTPUT_HEAD = 900
+    private const val OUTPUT_TAIL = 500
+    /** Arguments and outputs of the tools that aren't the shell: enough to say what they did. */
+    private const val OTHER_ARGS = 200
+    private const val OTHER_OUTPUT = 400
+    /** A command longer than this (a file written inline) is shown by its ends. */
+    private const val COMMAND_CAP = 3_000
+    private const val REPLY_CAP = 800
+    /** The whole record of calls; past it, the middle calls are left out (the start and the end tell the story). */
+    private const val RECORD_CAP = 14_000
+
+    /**
+     * The one message the agent gets: the turn as it happened, the rules a button's script must
+     * keep, and the exact answer shape [parseDraft] reads. Outputs are clipped and scrubbed of
+     * anything that looks like a secret ([redact]); commands are sent as they ran, since the
+     * script is written from them.
+     */
+    fun prompt(turn: Turn): String {
+        val entries = turn.calls.filterNot { it.running }.mapIndexed { i, c -> callEntry(i + 1, c) }
+        val record = fitRecord(entries)
+        val reply = clipMiddle(redact(turn.reply.trim()), REPLY_CAP, REPLY_CAP / 2)
+        return buildString {
+            append("[From Keryx, the phone app: a button request. Do not run anything; answer with the JSON block only.]\n\n")
+            append("Earlier the user asked you:\n> ")
+            append(turn.request.trim().replace("\n", "\n> "))
+            append("\n\nYou did it, and now they want a button for it: one tap on their phone runs a fixed script ")
+            append("on this gateway, with no agent in the loop. Write that script from what you did.\n\n")
+            append("What you ran in that turn, in order:\n\n")
+            append(record)
+            if (reply.isNotEmpty()) {
+                append("\nWhat you told them afterwards:\n")
+                append(reply)
+                append('\n')
+            }
+            append("\nRules for the script:\n")
+            append("- One bash script. It runs on the gateway host as the gateway's user, from cron, in a login shell ")
+            append("(bash -l) with no terminal: no prompts, no sudo password, nothing interactive.\n")
+            append("- Put a timeout on every network step (ssh -o ConnectTimeout=, curl --max-time, ping -W, or timeout).\n")
+            append("- Do the action, then check that it actually worked.\n")
+            append("- The LAST line it prints is one short sentence a person would say about the outcome, ")
+            append("like \"the NAS is asleep\" or \"the NAS is still awake\". Send other output to /dev/null or stderr.\n")
+            append("- Exit 0 when it worked and non-zero when it didn't.\n")
+            append("- Leave out steps that were only there to figure things out (looking around, reading docs, listing jobs).\n")
+            append("- If this can't be one fixed script (it needs judgment, or the right thing to do changes each time), say so instead.\n")
+            append("- Don't run anything now and don't call tools: everything you need is above.\n\n")
+            append("Reply with one ```json block and nothing else:\n")
+            append("```json\n")
+            append("{\"ok\": true, \"label\": \"2 to 5 word button name\", \"summary\": \"One plain sentence: what a tap does.\", ")
+            append("\"script\": \"#!/usr/bin/env bash\\n...\"}\n")
+            append("```\n")
+            append("or, when it can't be a button:\n")
+            append("```json\n")
+            append("{\"ok\": false, \"reason\": \"One plain sentence saying why.\"}\n")
+            append("```")
         }
-        if (steps.isEmpty()) {
-            val thinking = turn.calls.any { it.name !in READING_TOOLS && it.name != "terminal" }
-            return Proposal.NotPossible(if (thinking) Why.THINKING else Why.NO_COMMAND)
-        }
-        val actions = steps.count { it.action }
-        if (actions > MAX_CHOICES) return Proposal.NotPossible(Why.TOO_MANY)
-        val shown = when {
-            steps.size <= MAX_CHOICES -> steps
-            actions > 0 -> steps.filter { it.action }
-            else -> steps.takeLast(MAX_CHOICES)
-        }
-        val actionIdx = shown.indices.filter { shown[it].action }
-        val picked = when {
-            actionIdx.isEmpty() -> setOf(shown.lastIndex)
-            actionIdx.size <= MAX_STEPS -> actionIdx.toSet()
-            else -> setOf(actionIdx.last())
-        }
-        val first = shown[picked.minOrNull() ?: 0].command
-        return Proposal.Offer(suggestLabel(turn.request, first), shown, picked)
     }
 
-    /** A successful, foreground `terminal` call as a [Step]; null for anything else. */
-    fun stepOf(call: ToolCall): Step? {
-        if (call.name != "terminal" || call.failed || call.running) return null
-        val args = runCatching { json.parseToJsonElement(call.argsJson) as? JsonObject }.getOrNull() ?: return null
-        val command = (args["command"] as? JsonPrimitive)?.contentOrNull?.trim().orEmpty()
-        if (command.isEmpty()) return null
-        // A background process is a thing left running, not a thing done.
-        if ((args["background"] as? JsonPrimitive)?.booleanOrNull == true) return null
-        if (call.result.isNotBlank() && ToolOutput.parse(call.result).bad) return null
-        val workdir = (args["workdir"] as? JsonPrimitive)?.contentOrNull?.trim().orEmpty()
-        return Step(command, workdir, action = !ShellRead.looksOnly(command), destructive = ShellRead.destructive(command))
+    private fun callEntry(n: Int, call: ToolCall): String {
+        val args = runCatching { json.parseToJsonElement(call.argsJson) as? JsonObject }.getOrNull()
+        val out = if (call.result.isBlank()) null else ToolOutput.parse(call.result)
+        val exit = out?.exitCode ?: if (call.failed) 1 else null
+        val sb = StringBuilder()
+        sb.append(n).append(". ").append(call.name)
+        if (exit != null) sb.append(" (exit ").append(exit).append(')') else if (call.failed) sb.append(" (failed)")
+        sb.append('\n')
+        val command = (args?.get("command") as? JsonPrimitive)?.contentOrNull?.trim()
+        if (call.name == "terminal" && !command.isNullOrEmpty()) {
+            (args?.get("workdir") as? JsonPrimitive)?.contentOrNull?.trim()?.takeIf { it.isNotEmpty() }
+                ?.let { sb.append("   in ").append(it).append('\n') }
+            if ((args?.get("background") as? JsonPrimitive)?.booleanOrNull == true) sb.append("   (left running in the background)\n")
+            sb.append("   $ ").append(clipMiddle(command, COMMAND_CAP, 600).replace("\n", "\n     ")).append('\n')
+            val body = cleanOutput(out?.body.orEmpty(), OUTPUT_HEAD + OUTPUT_TAIL, OUTPUT_TAIL)
+            out?.error?.let { sb.append("   error: ").append(redact(it).take(300)).append('\n') }
+            sb.append(indentBlock("output:", body))
+        } else {
+            val a = call.argsJson.trim().takeIf { it.isNotEmpty() && it != "{}" }
+            if (a != null) sb.append("   ").append(clipMiddle(a.replace("\n", " "), OTHER_ARGS, 40)).append('\n')
+            sb.append(indentBlock("output:", cleanOutput(out?.body ?: call.result, OTHER_OUTPUT, 80)))
+        }
+        return sb.toString()
     }
 
-    /** Whether any of these commands needs a second "yes" on every tap. */
-    fun destructive(commands: String): Boolean = ShellRead.destructive(commands)
+    private fun indentBlock(head: String, body: String): String =
+        if (body.isBlank()) "   $head (nothing)\n"
+        else "   $head\n" + body.lineSequence().joinToString("\n") { "     $it" } + "\n"
+
+    /** Outputs as the agent needs them back: the safety wrapper off, secrets out, clipped. */
+    internal fun cleanOutput(text: String, cap: Int, tail: Int): String {
+        val unwrapped = text.replace(UNTRUSTED_OPEN, "").replace(UNTRUSTED_NOTE, "").replace(UNTRUSTED_CLOSE, "")
+        return clipMiddle(redact(unwrapped.replace("\r\n", "\n").replace('\r', '\n').trim()), cap, tail)
+    }
+
+    private val UNTRUSTED_OPEN = Regex("""<untrusted_tool_result[^>]*>\n?""")
+    private val UNTRUSTED_CLOSE = Regex("""\n?</untrusted_tool_result>""")
+    private val UNTRUSTED_NOTE = Regex("""The following content was retrieved from an external source\.[^\n]*\n*""")
+
+    /** The start and the end of a long text, with a note where the middle was. */
+    internal fun clipMiddle(text: String, cap: Int, tail: Int): String {
+        if (text.length <= cap) return text
+        val keepTail = tail.coerceIn(0, cap)
+        val head = text.take(cap - keepTail).trimEnd()
+        val end = if (keepTail == 0) "" else text.takeLast(keepTail).trimStart()
+        val cut = text.length - head.length - end.length
+        return "$head\n[… $cut characters left out …]" + if (end.isEmpty()) "" else "\n$end"
+    }
+
+    private fun fitRecord(entries: List<String>): String {
+        if (entries.isEmpty()) return "(no tool calls)\n"
+        if (entries.sumOf { it.length + 1 } <= RECORD_CAP) return entries.joinToString("\n")
+        // Keep the first and the last calls whole, dropping from the middle out. One entry is
+        // already clipped small, so the first and last together always fit.
+        val keep = entries.toMutableList()
+        var dropped = 0
+        while (keep.size > 2 && keep.sumOf { it.length + 1 } > RECORD_CAP - 80) {
+            keep.removeAt(keep.size / 2)
+            dropped++
+        }
+        val mid = keep.size / 2
+        val note = "[… $dropped more calls in the middle left out …]\n"
+        return (keep.take(mid) + note + keep.drop(mid)).joinToString("\n")
+    }
+
+    // --- Secrets -------------------------------------------------------------------------------
+
+    private const val HIDDEN = "[redacted]"
+
+    private val PRIVATE_KEY = Regex("""-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----[\s\S]*?(?:-----END [A-Z0-9 ]*PRIVATE KEY-----|$)""")
+    private val TOKEN_PREFIXES = Regex(
+        """\b(?:sk-[A-Za-z0-9_-]{10,}|sk_(?:live|test)_[A-Za-z0-9]{10,}|rk_live_[A-Za-z0-9]{10,}|""" +
+            """gh[pousr]_[A-Za-z0-9]{10,}|github_pat_[A-Za-z0-9_]{10,}|glpat-[A-Za-z0-9_-]{10,}|""" +
+            """xox[baprs]-[A-Za-z0-9-]{10,}|xapp-\d+-[A-Za-z0-9-]{10,}|AIza[A-Za-z0-9_-]{30,}|ya29\.[A-Za-z0-9_.-]{20,}|""" +
+            """AKIA[A-Z0-9]{16}|hf_[A-Za-z0-9]{10,}|npm_[A-Za-z0-9]{10,}|pypi-[A-Za-z0-9_-]{10,}|""" +
+            """syt_[A-Za-z0-9_-]{10,}|tskey-[A-Za-z0-9-]{10,}|SG\.[A-Za-z0-9_-]{16,}\.[A-Za-z0-9_-]{16,})""",
+    )
+    private val JWT = Regex("""\beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}""")
+    private val BEARER = Regex("""(?i)\b(bearer|basic)\s+[A-Za-z0-9._~+/=-]{12,}""")
+    /** `PASSWORD=…`, `"api_key": "…"`, `token: …` — the value goes, the name stays. */
+    private val NAMED = Regex(
+        """(?i)(["']?[A-Za-z0-9_.-]*(?:password|passwd|passphrase|secret|token|api[_-]?key|access[_-]?key|private[_-]?key|auth)[A-Za-z0-9_.-]*["']?\s*[:=]\s*)("[^"\n]*"|'[^'\n]*'|[^\s,;}"']+)""",
+    )
+    private val URL_PASSWORD = Regex("""(://[^/\s:@]+:)[^@\s/]+@""")
+    /** A long run of key-like characters with letters and digits mixed (not a path, not a word). */
+    private val BLOB = Regex("""(?<![A-Za-z0-9/._-])(?=[A-Za-z0-9+_-]*\d)(?=[A-Za-z0-9+_-]*[A-Za-z])[A-Za-z0-9+_-]{40,}={0,2}(?![A-Za-z0-9/._-])""")
+
+    /** Anything in a tool's output that looks like a secret, replaced by [HIDDEN]. */
+    fun redact(text: String): String {
+        if (text.isEmpty()) return text
+        var t = PRIVATE_KEY.replace(text, HIDDEN)
+        t = TOKEN_PREFIXES.replace(t, HIDDEN)
+        t = JWT.replace(t, HIDDEN)
+        t = BEARER.replace(t) { it.groupValues[1] + " " + HIDDEN }
+        t = NAMED.replace(t) { m ->
+            // A name with nothing secret-shaped after it ("token: none", "auth: ok") stays readable.
+            val v = m.groupValues[2].trim('"', '\'')
+            if (v.length < 6 || v.lowercase() in PLAIN_VALUES) m.value else m.groupValues[1] + HIDDEN
+        }
+        t = URL_PASSWORD.replace(t) { it.groupValues[1] + HIDDEN + "@" }
+        t = BLOB.replace(t, HIDDEN)
+        return t
+    }
+
+    private val PLAIN_VALUES = setOf("none", "null", "false", "true", "missing", "required", "invalid", "expired", "unset", "redacted", "enabled", "disabled")
+
+    // --- Reading the answer ----------------------------------------------------------------------
+
+    /** What the agent answered. */
+    sealed interface Draft {
+        /** A button: the name (editable), one sentence of what a tap does, and the exact script. */
+        data class Ready(val label: String, val summary: String, val script: String, val destructive: Boolean) : Draft
+        /** Not a button, in the agent's own words (blank when it gave none). */
+        data class NotAButton(val reason: String) : Draft
+    }
+
+    private val FENCE = Regex("""```[ \t]*([A-Za-z]*)[ \t]*\n([\s\S]*?)\n?[ \t]*```""")
+
+    /**
+     * The agent's answer read back: the fenced ```json block (prose around it is fine), or a bare
+     * JSON object. Null when no readable answer is in it: no object with a boolean `ok`; an `ok`
+     * button with no script, a script of nothing but comments, a script over [MAX_SCRIPT], or a
+     * NUL in it. [request] names the button when the agent gave no label.
+     */
+    fun parseDraft(reply: String, request: String = ""): Draft? {
+        val o = answerObject(reply) ?: return null
+        val ok = (o["ok"] as? JsonPrimitive)?.takeIf { it !is JsonNull }?.booleanOrNull ?: return null
+        if (!ok) {
+            val reason = oneLine(o.str("reason").orEmpty(), 300)
+            return Draft.NotAButton(reason)
+        }
+        val script = cleanScript(o.str("script") ?: return null) ?: return null
+        val label = clip(o.str("label").orEmpty()).ifBlank { suggestLabel(request) }
+        val summary = oneLine(o.str("summary").orEmpty(), 200)
+        return Draft.Ready(label, summary, script, ShellRead.destructive(script))
+    }
+
+    private fun answerObject(reply: String): JsonObject? {
+        val candidates = FENCE.findAll(reply).filter { it.groupValues[1].isEmpty() || it.groupValues[1].equals("json", true) }
+            .map { it.groupValues[2] }.toList() +
+            listOf(reply.trim()) +
+            listOfNotNull(reply.indexOf('{').takeIf { it >= 0 }?.let { a -> reply.lastIndexOf('}').takeIf { it > a }?.let { reply.substring(a, it + 1) } })
+        for (c in candidates) {
+            val o = runCatching { json.parseToJsonElement(c.trim()) as? JsonObject }.getOrNull() ?: continue
+            if ("ok" in o) return o
+        }
+        return null
+    }
+
+    /** The script as it will be saved: LF line ends, the shebang off (the job's wrapper is the shell). */
+    private fun cleanScript(raw: String): String? {
+        if ('\u0000' in raw) return null
+        var s = raw.replace("\r\n", "\n").replace('\r', '\n').trim()
+        if (s.startsWith("#!")) s = s.substringAfter('\n', "").trimStart('\n')
+        s = s.trimEnd()
+        if (s.length > MAX_SCRIPT) return null
+        val real = s.lineSequence().map { it.trim() }.any { it.isNotEmpty() && !it.startsWith("#") }
+        return if (real) s else null
+    }
+
+    private fun oneLine(s: String, cap: Int): String {
+        val t = s.replace(Regex("""\s+"""), " ").trim()
+        return if (t.length <= cap) t else t.take(cap - 1).trimEnd() + "…"
+    }
 
     // --- The label -----------------------------------------------------------------------------
 
@@ -159,23 +316,16 @@ object ActionButtons {
     )
 
     /**
-     * The button's words, from how you asked: "Well done! Please put blackpearl to sleep now"
-     * → "Put blackpearl to sleep". English pleasantries only; anything else keeps your words
-     * and you edit them. Falls back to the command's own name.
+     * A name from how you asked, for when the agent gave none: "Well done! Please put
+     * blackpearl to sleep now" → "Put blackpearl to sleep". English pleasantries only.
      */
-    fun suggestLabel(request: String, command: String): String {
+    fun suggestLabel(request: String): String {
         val sentence = request.split(Regex("""[.!?\n]+""")).map { it.trim() }
             .lastOrNull { it.split(Regex("""\s+""")).size >= 2 }
             ?: request.trim()
-        var s = sentence.replace(LEAD, "").replace(TAIL, "").trim().trim(',', ':', '-', ' ')
-        if (s.isEmpty()) s = commandName(command)
-        s = s.replaceFirstChar { it.uppercaseChar() }
-        return clip(s)
+        val s = sentence.replace(LEAD, "").replace(TAIL, "").trim().trim(',', ':', '-', ' ')
+        return clip(s.ifEmpty { "Button" }.replaceFirstChar { it.uppercaseChar() })
     }
-
-    /** The first program a command runs, by its file name: `~/.local/bin/bp-sleep` → bp-sleep. */
-    fun commandName(command: String): String =
-        ShellRead.programs(command).firstOrNull()?.substringAfterLast('/')?.takeIf { it.isNotBlank() } ?: "button"
 
     fun clip(label: String): String {
         val one = label.replace(Regex("""\s+"""), " ").trim()
@@ -207,32 +357,25 @@ object ActionButtons {
     private const val EXEC = "exec bash -lc '"
 
     /**
-     * The script the job runs. A login shell, like the agent's own terminal, so PATH and the
-     * tools it found are the same ones; a sequence stops at the first command that fails.
-     * The commands sit in one single-quoted string, read back verbatim by [commandOf].
+     * The file the job runs: the agent's script inside one single-quoted `bash -l` string — a
+     * login shell, like the agent's own terminal, so PATH and the tools it found are the same
+     * ones. The script reads back verbatim through [commandOf], so the gateway stays the only
+     * record of what a button runs.
      */
-    fun scriptBody(label: String, steps: List<Step>): String {
-        val lines = steps.map { s ->
-            if (s.workdir.isBlank()) s.command else "(cd ${quote(s.workdir)} && ${s.command})"
-        }
-        val body = if (lines.size == 1) lines.single() else "set -e\n" + lines.joinToString("\n")
-        return "#!/usr/bin/env bash\n" +
+    fun scriptBody(label: String, script: String): String =
+        "#!/usr/bin/env bash\n" +
             "# Keryx button: ${label.replace(Regex("""\s+"""), " ").trim()}\n" +
             "# Runs on its own when tapped, without the agent.\n" +
-            EXEC + body.replace("'", "'\\''") + "'\n"
-    }
+            EXEC + script.trim().replace("'", "'\\''") + "'\n"
 
-    /** The commands a button runs, read back from its script; null for a script Keryx didn't write. */
-    fun commandOf(script: String): String? {
-        val at = script.indexOf(EXEC)
+    /** The script a button runs, read back from its file; null for a file Keryx didn't write. */
+    fun commandOf(file: String): String? {
+        val at = file.indexOf(EXEC)
         if (at < 0) return null
-        val end = script.lastIndexOf('\'')
+        val end = file.lastIndexOf('\'')
         if (end < at + EXEC.length) return null
-        val text = script.substring(at + EXEC.length, end).replace("'\\''", "'")
-        return text.removePrefix("set -e\n").trim().ifEmpty { null }
+        return file.substring(at + EXEC.length, end).replace("'\\''", "'").trim().ifEmpty { null }
     }
-
-    private fun quote(s: String) = "'" + s.replace("'", "'\\''") + "'"
 
     /** `POST /api/cron/jobs` (dashboard, `CronJobCreate`): a script job that never fires itself. */
     fun createBody(label: String, scriptFile: String): String = buildJsonObject {
@@ -313,13 +456,18 @@ object ActionButtons {
         !job.live && job.lastRunAt != null && job.lastRunAt != before
 
     /**
-     * The finished run, in a line: the error's first line when it failed, else the last thing
-     * the script printed (from the run's output document; `[SILENT]` is nothing printed).
+     * The finished run, in a line. Failed: the last line the script printed — a button's script
+     * ends on its own sentence ("blackpearl is still awake"), which the gateway keeps after
+     * `stdout:` in the error (`cron/scheduler_script.py` `_run_job_script`) — else the error's
+     * first line. Worked: the last thing it printed (from the run's output document; `[SILENT]`
+     * is nothing printed).
      */
     fun outcome(job: ButtonJob, outputPreview: String?): Outcome {
         val ok = job.lastStatus.equals("ok", ignoreCase = true)
         if (!ok) {
-            val err = job.lastError.orEmpty().lineSequence().map { it.trim() }.firstOrNull { it.isNotEmpty() }.orEmpty()
+            val error = job.lastError.orEmpty()
+            val said = error.substringAfter("\nstdout:\n", "").lineSequence().map { it.trim() }.lastOrNull { it.isNotEmpty() }
+            val err = said ?: error.lineSequence().map { it.trim() }.firstOrNull { it.isNotEmpty() }.orEmpty()
             return Outcome(false, shortLine(err))
         }
         return Outcome(true, shortLine(printed(outputPreview.orEmpty())))
@@ -350,151 +498,16 @@ object ActionButtons {
 }
 
 /**
- * A shell command read just far enough to say two things about it: does it only LOOK (a ping,
- * a status, a listing — the agent checking before and after), and would running it again by
- * mistake hurt (rm, shutdown, kill, drop, git push …)? Quote-aware, and it reads through
- * `ssh host '…'`, `bash -c '…'`, `sudo` and PowerShell's `-Command`, because that is where
- * homelab commands keep their real work. It guesses; the sheet shows the command and you
- * choose, so a wrong guess costs a tick, never a run.
+ * A shell script read just far enough to say one thing about it: would running it again by
+ * mistake hurt (rm, shutdown, kill, drop, git push …)? Then the button asks before every run.
+ * Quote-aware, and it reads through `ssh host '…'`, `bash -c '…'`, `sudo` and PowerShell's
+ * `-Command`, because that is where homelab commands keep their real work. It guesses on the
+ * side of asking: a "yes" too many beats a surprise.
  */
 object ShellRead {
-    private enum class Kind { NEUTRAL, LOOK, ACT }
-
-    /** Only looks: every program in it is a reader (or a no-op like echo/sleep). */
-    fun looksOnly(command: String): Boolean = kind(command, 0) != Kind.ACT
-
     fun destructive(command: String): Boolean = harmful(command, 0)
 
-    /** The programs a command runs, in order (wrappers like sudo skipped). */
-    fun programs(command: String): List<String> = simple(command).mapNotNull { words(it).firstOrNull() }
-
     private const val MAX_DEPTH = 3
-
-    private val NEUTRAL = setOf(
-        "echo", "printf", "sleep", "cd", "pushd", "popd", "export", "set", "unset", "source", ".",
-        "true", "false", ":", "local", "wait", "exit", "return", "shopt", "alias", "read",
-        "fi", "done", "esac", "for", "case", "in",
-    )
-    private val LOOK = setOf(
-        "ping", "ping6", "traceroute", "tracepath", "mtr", "dig", "nslookup", "host", "nc", "ls",
-        "ll", "la", "cat", "bat", "head", "tail", "less", "more", "grep", "egrep", "fgrep", "rg",
-        "ag", "wc", "sort", "uniq", "cut", "tr", "awk", "jq", "yq", "stat", "file", "which",
-        "whereis", "type", "readlink", "realpath", "basename", "dirname", "tree", "ps", "pgrep",
-        "pidof", "ss", "netstat", "lsof", "free", "df", "du", "uptime", "w", "who", "whoami", "id",
-        "hostname", "uname", "date", "cal", "sensors", "lscpu", "lsblk", "lsusb", "lspci", "blkid",
-        "findmnt", "vmstat", "iostat", "top", "htop", "btop", "nproc", "env", "printenv", "test",
-        "[", "[[", "md5sum", "sha1sum", "sha256sum", "xxd", "hexdump", "column", "diff", "cmp",
-        "getent", "groups", "last", "dmesg", "journalctl", "nvtop", "upower", "acpi", "smartctl",
-        "systemd-analyze", "command", "fd", "find", "sed", "curl", "nvidia-smi", "tailscale",
-        "systemctl", "docker", "podman", "git", "ip", "zpool", "zfs", "loginctl", "mount", "crontab",
-        "powershell", "powershell.exe", "pwsh", "pwsh.exe",
-    )
-    private val WRAPPERS = setOf("sudo", "doas", "env", "nohup", "time", "nice", "ionice", "exec", "builtin", "stdbuf")
-    private val KEYWORDS = setOf("if", "then", "else", "elif", "do", "while", "until", "!", "{", "}")
-
-    private val SUB_LOOK = mapOf(
-        "tailscale" to setOf("status", "ip", "ping", "whois", "netcheck", "version", "dns", "exit-node"),
-        "systemctl" to setOf(
-            "status", "is-active", "is-enabled", "is-failed", "list-units", "list-timers", "show",
-            "cat", "list-unit-files", "list-dependencies",
-        ),
-        "docker" to setOf("ps", "logs", "inspect", "images", "stats", "top", "version", "info", "port", "events"),
-        "podman" to setOf("ps", "logs", "inspect", "images", "stats", "top", "version", "info", "port"),
-        "git" to setOf("status", "log", "diff", "show", "branch", "remote", "rev-parse", "describe", "fetch", "blame", "ls-files"),
-        "zpool" to setOf("status", "list", "iostat", "get"),
-        "zfs" to setOf("list", "get"),
-        "loginctl" to setOf("list-sessions", "list-users", "show-session", "show-user", "session-status"),
-    )
-
-    private fun kind(command: String, depth: Int): Kind {
-        var seen = Kind.NEUTRAL
-        for (seg in simple(command)) {
-            val k = kindOfSimple(seg, depth)
-            if (k == Kind.ACT) return Kind.ACT
-            if (k == Kind.LOOK) seen = Kind.LOOK
-        }
-        return seen
-    }
-
-    private fun kindOfSimple(seg: List<String>, depth: Int): Kind {
-        if (writesFile(seg)) return Kind.ACT
-        val w = words(seg)
-        val prog = w.firstOrNull()?.substringAfterLast('/')?.lowercase() ?: return Kind.NEUTRAL
-        val args = w.drop(1)
-        val sub = args.firstOrNull { !it.startsWith("-") }?.lowercase()
-        if (prog in NEUTRAL) return Kind.NEUTRAL
-        if (depth < MAX_DEPTH) {
-            inner(prog, args)?.let { return kind(it, depth + 1) }
-            if (prog.startsWith("powershell") || prog.startsWith("pwsh")) return psKind(args.joinToString(" "))
-        }
-        if (prog !in LOOK) return Kind.ACT
-        SUB_LOOK[prog]?.let { return if (sub == null || sub in it) Kind.LOOK else Kind.ACT }
-        val lower = args.map { it.lowercase() }
-        return when (prog) {
-            "curl" -> if (curlWrites(args)) Kind.ACT else Kind.LOOK
-            "sed" -> if (args.any { it == "-i" || (it.startsWith("-i") && !it.startsWith("--")) || it.startsWith("--in-place") }) Kind.ACT else Kind.LOOK
-            "find" -> if (lower.any { it == "-delete" || it == "-exec" || it == "-execdir" || it == "-ok" }) Kind.ACT else Kind.LOOK
-            "fd" -> if (args.any { it == "-x" || it == "-X" || it == "--exec" || it == "--exec-batch" }) Kind.ACT else Kind.LOOK
-            "nvidia-smi" -> if (lower.any { a -> NVSMI_SET.any { a.startsWith(it) } }) Kind.ACT else Kind.LOOK
-            "ip" -> if (lower.any { it in setOf("add", "del", "delete", "set", "flush", "change", "replace") }) Kind.ACT else Kind.LOOK
-            "mount" -> if (args.isEmpty()) Kind.LOOK else Kind.ACT
-            "crontab" -> if (lower == listOf("-l")) Kind.LOOK else Kind.ACT
-            "command" -> if (lower.firstOrNull() == "-v") Kind.LOOK else Kind.ACT
-            else -> Kind.LOOK
-        }
-    }
-
-    private val NVSMI_SET = listOf("-pl", "-lgc", "-rgc", "-lmc", "-rmc", "--gpu-reset", "-pm", "-ac", "-rac", "--lock", "--power-limit", "--persistence-mode", "--reset")
-
-    /** curl that sends something: a body, a form, an upload, or a method other than GET/HEAD. */
-    private fun curlWrites(args: List<String>): Boolean {
-        for ((i, a) in args.withIndex()) {
-            if (a == "-d" || a == "-F" || a == "-T" || a == "--form" || a == "--upload-file" || a.startsWith("--data") || a.startsWith("--json")) return true
-            val method = when {
-                a == "-X" || a == "--request" -> args.getOrNull(i + 1)
-                a.startsWith("-X") -> a.removePrefix("-X")
-                a.startsWith("--request=") -> a.removePrefix("--request=")
-                else -> null
-            }
-            if (method != null && method.uppercase() !in setOf("GET", "HEAD")) return true
-        }
-        return false
-    }
-
-    /** A redirect into a real file (not /dev/null or another stream) writes something. */
-    private fun writesFile(seg: List<String>): Boolean {
-        for ((i, t) in seg.withIndex()) {
-            val m = REDIRECT.matchEntire(t) ?: continue
-            val target = m.groupValues[2].ifEmpty { seg.getOrNull(i + 1).orEmpty() }
-            if (target.isNotEmpty() && target != "/dev/null" && !target.startsWith("&")) return true
-        }
-        return false
-    }
-
-    private val REDIRECT = Regex("""^(\d*>>?|&>>?)(.*)$""")
-
-    private val PS_DANGER = Regex(
-        """\b(remove-item|stop-computer|restart-computer|stop-process|format-volume|clear-disk|""" +
-            """remove-\w+|uninstall-\w+)\b|\bshutdown(\.exe)?\b|\brd\s+/s\b|\bdel\s""",
-        RegexOption.IGNORE_CASE,
-    )
-    private val PS_ACT = Regex(
-        """\b(stop|restart|set|remove|new|start|suspend|add|clear|disable|enable|install|uninstall|update|""" +
-            """move|copy|rename|mount|dismount|lock|unlock|send|register|unregister|import|export)-\w+|\binvoke-command\b|""" +
-            """\brundll32\b|\bshutdown(\.exe)?\b|setsuspendstate|-method\s+(post|put|delete|patch)""",
-        RegexOption.IGNORE_CASE,
-    )
-    private val PS_LOOK = Regex(
-        """\b(get|test|select|measure|where|sort|group|out|write|convertto|convertfrom|format)-\w+|""" +
-            """\b(invoke-webrequest|invoke-restmethod|iwr|irm)\b""",
-        RegexOption.IGNORE_CASE,
-    )
-
-    private fun psKind(text: String): Kind = when {
-        PS_ACT.containsMatchIn(text) -> Kind.ACT
-        PS_LOOK.containsMatchIn(text) -> Kind.LOOK
-        else -> Kind.ACT
-    }
 
     // --- Destructive ----------------------------------------------------------------------------
 
@@ -516,9 +529,16 @@ object ShellRead {
         "pct" to setOf("destroy", "stop", "shutdown", "reboot"),
     )
     private val SQL_DANGER = Regex("""\b(drop|truncate)\s+(table|database|schema|index)\b|\bdelete\s+from\b""", RegexOption.IGNORE_CASE)
+    private val PS_DANGER = Regex(
+        """\b(remove-item|stop-computer|restart-computer|stop-process|format-volume|clear-disk|""" +
+            """remove-\w+|uninstall-\w+)\b|\bshutdown(\.exe)?\b|\brd\s+/s\b|\bdel\s""",
+        RegexOption.IGNORE_CASE,
+    )
 
     private fun harmful(command: String, depth: Int): Boolean {
         if (SQL_DANGER.containsMatchIn(command)) return true
+        // A script keeps work inside `$(…)` and backticks, often within double quotes.
+        if (depth < MAX_DEPTH && substitutions(command).any { harmful(it, depth + 1) }) return true
         for (seg in simple(command)) {
             val w = words(seg)
             val prog = w.firstOrNull()?.substringAfterLast('/')?.lowercase() ?: continue
@@ -541,6 +561,38 @@ object ShellRead {
     }
 
     // --- Reading the shell ---------------------------------------------------------------------
+
+    private val WRAPPERS = setOf("sudo", "doas", "env", "nohup", "time", "nice", "ionice", "exec", "builtin", "stdbuf")
+    private val KEYWORDS = setOf("if", "then", "else", "elif", "do", "while", "until", "!", "{", "}")
+    private val REDIRECT = Regex("""^(\d*>>?|&>>?)(.*)$""")
+
+    /** What `$(…)` and backtick substitutions in [command] run, outermost first. */
+    private fun substitutions(command: String): List<String> {
+        val out = ArrayList<String>()
+        var i = 0
+        while (i < command.length) {
+            if (command[i] == '$' && command.getOrNull(i + 1) == '(' && command.getOrNull(i + 2) != '(') {
+                var depth = 1
+                var j = i + 2
+                while (j < command.length && depth > 0) {
+                    if (command[j] == '(') depth++ else if (command[j] == ')') depth--
+                    j++
+                }
+                out += command.substring(i + 2, if (depth == 0) j - 1 else j)
+                i = j
+                continue
+            }
+            if (command[i] == '`') {
+                val end = command.indexOf('`', i + 1)
+                if (end < 0) break
+                out += command.substring(i + 1, end)
+                i = end + 1
+                continue
+            }
+            i++
+        }
+        return out
+    }
 
     private val SSH_ARG_FLAGS = setOf("-i", "-o", "-p", "-l", "-F", "-J", "-b", "-c", "-D", "-E", "-e", "-L", "-m", "-O", "-Q", "-R", "-S", "-W", "-w", "-B")
 

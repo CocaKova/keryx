@@ -10,8 +10,6 @@
     <string name="btn32_made">สร้างปุ่มแล้ว: %1$s</string>
     <string name="btn32_make_failed">สร้างปุ่มไม่ได้: %1$s</string>
     <string name="btn32_no_command">รอบนี้ไม่มีคำสั่งใดถูกรัน จึงไม่มีอะไรตายตัวให้ทำซ้ำ</string>
-    <string name="btn32_thinking">รอบนี้ต้องใช้การคิดของเอเจนต์ (ค้นหา อ่าน ตัดสินใจ) ไม่ใช่คำสั่งตายตัวคำสั่งเดียว จึงทำเป็นปุ่มไม่ได้</string>
-    <string name="btn32_too_many">มีคำสั่งต่างกันมากเกินไปสำหรับปุ่มเดียว</string>
     <string name="btn32_buttons">ปุ่ม</string>
     <string name="btn32_done">เสร็จแล้ว</string>
     <string name="btn32_run_q">รัน %1$s ไหม</string>
@@ -19,4 +17,13 @@
     <string name="btn32_delete_q">ลบ %1$s ไหม</string>
     <string name="btn32_tile">รันปุ่ม</string>
     <string name="btn32_none">ยังไม่มีปุ่ม กดค้างที่สิ่งที่คุณขอให้เอเจนต์ทำ แล้วแตะ ปุ่ม</string>
+    <string name="btn32_writing">กำลังเขียนปุ่มของคุณ…</string>
+    <string name="btn32_writing_sub">เอเจนต์กำลังรวมสิ่งที่ทำเป็นคำสั่งเดียว ยังไม่มีอะไรทำงาน</string>
+    <string name="btn32_show_command">แสดงคำสั่ง</string>
+    <string name="btn32_hide_command">ซ่อนคำสั่ง</string>
+    <string name="btn32_not_button">เอเจนต์บอกว่าสิ่งนี้ทำเป็นปุ่มไม่ได้</string>
+    <string name="btn32_fail_offline">ติดต่อเอเจนต์ไม่ได้</string>
+    <string name="btn32_fail_timeout">เอเจนต์ไม่ตอบภายในเวลา</string>
+    <string name="btn32_fail_acted">เอเจนต์เริ่มรันบางอย่างแทนการเขียนปุ่ม จึงถูกหยุด</string>
+    <string name="btn32_fail_unreadable">อ่านคำตอบของเอเจนต์ไม่ได้</string>
 </resources>

@@ -5,6 +5,16 @@ each entry's facts cross-checked against the shipped source. Some versions never
 marked, and their numbers come from the version header in their own plan doc plus the commit that names
 them.
 
+## 3.2.0-beta.12 · versionCode 180 (pre-release)
+
+- **The agent writes your button.** Making a button no longer asks you to pick shell commands.
+  Keryx asks the agent once, in a hidden chat that is deleted afterwards, to turn what it did into
+  one script that does the job, checks it worked, and ends with a plain result like "blackpearl is
+  asleep". You see a name, one sentence of what it does, and the script under Show command. If
+  the task can't be a fixed script, the agent says why instead.
+- A failed run now shows the script's own last line ("blackpearl is still awake") instead of an
+  exit code.
+
 ## 3.2.0-beta.11 · versionCode 179 (pre-release)
 
 - **What Sy makes shows up by itself.** When a turn writes a picture, a video, a song, a web page,

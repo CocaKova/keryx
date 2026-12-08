@@ -8,6 +8,7 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -17,11 +18,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -37,6 +38,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
@@ -61,137 +63,199 @@ fun rememberButtonBoard(): ButtonBoard? {
     return remember(ctx) { (ctx as? KeryxApp)?.buttons }
 }
 
-/** Shows the sheet while a message's "Button" action has a turn open. Place once per screen. */
+/** Shows the sheet while a message's "Button" action has one in the making. Place once per screen. */
 @Composable
 fun MakeButtonHost(onMade: (String) -> Unit) {
     val board = rememberButtonBoard() ?: return
-    val proposal by board.proposal.collectAsState()
-    val p = proposal ?: return
-    MakeButtonSheet(p, board, onDismiss = { board.dismissProposal() }, onMade = onMade)
+    val making by board.making.collectAsState()
+    val m = making ?: return
+    MakeButtonSheet(m, board, onDismiss = { board.dismissMaking() }, onMade = onMade)
 }
 
+/**
+ * "Make this a button": the agent writes it (a calm wait you can close), then the sheet shows
+ * its name (yours to edit), one sentence of what a tap does, and — folded away — the exact
+ * script. Nothing runs until the button is tapped.
+ */
 @OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
 private fun MakeButtonSheet(
-    proposal: ActionButtons.Proposal,
+    making: ButtonBoard.Making,
     board: ButtonBoard,
     onDismiss: () -> Unit,
     onMade: (String) -> Unit,
 ) {
-    val haptics = LocalKeryxHaptics.current
     KeryxSheet(onDismiss = onDismiss, title = stringResource(R.string.btn32_make)) {
         Column(
             Modifier.fillMaxWidth().padding(horizontal = KeryxSpacing.gutter).padding(top = KeryxSpacing.s, bottom = KeryxSpacing.xl),
         ) {
-            when (proposal) {
-                is ActionButtons.Proposal.NotPossible -> {
-                    Text(
-                        stringResource(
-                            when (proposal.why) {
-                                ActionButtons.Why.NO_COMMAND -> R.string.btn32_no_command
-                                ActionButtons.Why.THINKING -> R.string.btn32_thinking
-                                ActionButtons.Why.TOO_MANY -> R.string.btn32_too_many
-                            },
-                        ),
-                        fontSize = KeryxType.bodyLarge,
-                        color = MaterialTheme.colorScheme.onSurface,
-                    )
-                    Spacer(Modifier.padding(top = KeryxSpacing.l))
-                    TextButton(onClick = onDismiss, modifier = Modifier.align(Alignment.End)) {
-                        Text(stringResource(R.string.app_tour_got_it))
-                    }
-                }
-                is ActionButtons.Proposal.Offer -> {
-                    var label by remember(proposal) { mutableStateOf(proposal.label) }
-                    var picked by remember(proposal) { mutableStateOf(proposal.picked) }
-                    var saving by remember(proposal) { mutableStateOf(false) }
-                    var error by remember(proposal) { mutableStateOf<String?>(null) }
-                    val failedText = stringResource(R.string.btn32_make_failed, "%s")
-                    val madeText = stringResource(R.string.btn32_made, "%s")
-                    Text(
-                        stringResource(R.string.btn32_runs_alone),
-                        fontSize = KeryxType.body,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    Spacer(Modifier.padding(top = KeryxSpacing.m))
-                    OutlinedTextField(
-                        value = label,
-                        onValueChange = { label = it.take(ActionButtons.MAX_LABEL) },
-                        label = { Text(stringResource(R.string.btn32_name)) },
-                        singleLine = true,
-                        enabled = !saving,
-                        shape = RoundedCornerShape(KeryxRadius.field),
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                    Spacer(Modifier.padding(top = KeryxSpacing.l))
-                    KeryxSectionHeader(stringResource(R.string.btn32_what_runs))
-                    Spacer(Modifier.padding(top = KeryxSpacing.xs))
-                    proposal.steps.forEachIndexed { i, step ->
-                        val on = i in picked
-                        val canTick = on || picked.size < ActionButtons.MAX_STEPS
-                        Row(
-                            verticalAlignment = Alignment.Top,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clip(RoundedCornerShape(KeryxRadius.field))
-                                .keryxPressable(enabled = canTick && !saving) {
-                                    haptics.press()
-                                    picked = if (on) picked - i else picked + i
-                                }
-                                .heightIn(min = KeryxSpacing.rowMin)
-                                .padding(vertical = KeryxSpacing.xs),
-                        ) {
-                            Checkbox(checked = on, onCheckedChange = null, enabled = canTick && !saving)
-                            Column(Modifier.weight(1f).padding(top = KeryxSpacing.m, end = KeryxSpacing.xs)) {
-                                Text(
-                                    step.command,
-                                    fontFamily = FontFamily.Monospace,
-                                    fontSize = KeryxType.caption,
-                                    color = if (on) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
-                                    maxLines = 4,
-                                    overflow = TextOverflow.Ellipsis,
-                                )
-                                if (step.destructive && on) Text(
-                                    stringResource(R.string.btn32_asks),
-                                    fontSize = KeryxType.micro,
-                                    color = MaterialTheme.colorScheme.error,
-                                    modifier = Modifier.padding(top = KeryxSpacing.xs),
-                                )
-                            }
-                        }
-                    }
-                    error?.let {
-                        Text(it, fontSize = KeryxType.caption, color = MaterialTheme.colorScheme.error, modifier = Modifier.padding(top = KeryxSpacing.s))
-                    }
-                    Spacer(Modifier.padding(top = KeryxSpacing.l))
-                    Button(
-                        enabled = !saving && picked.isNotEmpty() && label.isNotBlank(),
-                        onClick = {
-                            haptics.commit()
-                            saving = true
-                            error = null
-                            val steps = proposal.steps.filterIndexed { i, _ -> i in picked }
-                            board.create(label.trim(), steps) { result ->
-                                saving = false
-                                result
-                                    .onSuccess { haptics.completion(); onMade(madeText.replace("%s", it.label)) }
-                                    .onFailure {
-                                        error = failedText.replace(
-                                            "%s",
-                                            chat.keryx.core.protocol.CronRestParser.errorDetail(it.message).take(120),
-                                        )
-                                    }
-                            }
+            when (making) {
+                ButtonBoard.Making.Writing -> WritingView(onCancel = onDismiss)
+                ButtonBoard.Making.NothingRan -> AnswerView(stringResource(R.string.btn32_no_command), onDismiss)
+                is ButtonBoard.Making.NotAButton ->
+                    AnswerView(making.reason.ifBlank { stringResource(R.string.btn32_not_button) }, onDismiss)
+                is ButtonBoard.Making.Failed -> AnswerView(
+                    stringResource(
+                        when (making.why) {
+                            ButtonBoard.Why.OFFLINE -> R.string.btn32_fail_offline
+                            ButtonBoard.Why.TIMED_OUT -> R.string.btn32_fail_timeout
+                            ButtonBoard.Why.ACTED -> R.string.btn32_fail_acted
+                            ButtonBoard.Why.UNREADABLE -> R.string.btn32_fail_unreadable
                         },
-                        shape = RoundedCornerShape(KeryxRadius.field),
-                        modifier = Modifier.fillMaxWidth().heightIn(min = KeryxSpacing.rowMin),
-                    ) {
-                        if (saving) CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp, color = MaterialTheme.colorScheme.onPrimary)
-                        else Text(stringResource(R.string.btn32_save))
-                    }
-                }
+                    ),
+                    onDismiss,
+                    onRetry = { board.retry() },
+                )
+                is ButtonBoard.Making.Ready -> DraftView(making.draft, board, onMade)
             }
         }
+    }
+}
+
+/** The agent at work on the button: its face, one line, and a way out. */
+@Composable
+private fun ColumnScope.WritingView(onCancel: () -> Unit) {
+    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.heightIn(min = KeryxSpacing.rowMin)) {
+        MascotSpinner(MaterialTheme.colorScheme.primary)
+        Spacer(Modifier.width(KeryxSpacing.m))
+        Column(Modifier.weight(1f)) {
+            Text(stringResource(R.string.btn32_writing), fontSize = KeryxType.bodyLarge, color = MaterialTheme.colorScheme.onSurface)
+            Text(
+                stringResource(R.string.btn32_writing_sub),
+                fontSize = KeryxType.caption,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(top = KeryxSpacing.xs),
+            )
+        }
+    }
+    Spacer(Modifier.padding(top = KeryxSpacing.l))
+    TextButton(onClick = onCancel, modifier = Modifier.align(Alignment.End)) { Text(stringResource(R.string.mk_cancel)) }
+}
+
+/** A plain answer with no button in it: why, then Close (and Retry when trying again can help). */
+@Composable
+private fun ColumnScope.AnswerView(text: String, onClose: () -> Unit, onRetry: (() -> Unit)? = null) {
+    val haptics = LocalKeryxHaptics.current
+    Text(text, fontSize = KeryxType.bodyLarge, color = MaterialTheme.colorScheme.onSurface)
+    Spacer(Modifier.padding(top = KeryxSpacing.l))
+    Row(Modifier.align(Alignment.End), verticalAlignment = Alignment.CenterVertically) {
+        TextButton(onClick = onClose) { Text(stringResource(R.string.chat_close)) }
+        if (onRetry != null) {
+            Spacer(Modifier.width(KeryxSpacing.s))
+            Button(onClick = { haptics.commit(); onRetry() }, shape = RoundedCornerShape(KeryxRadius.field)) {
+                Text(stringResource(R.string.chat_action_retry))
+            }
+        }
+    }
+}
+
+/** The agent's draft: name, what a tap does, the exact script on request, and Make button. */
+@Composable
+private fun ColumnScope.DraftView(draft: ActionButtons.Draft.Ready, board: ButtonBoard, onMade: (String) -> Unit) {
+    val haptics = LocalKeryxHaptics.current
+    var label by remember(draft) { mutableStateOf(draft.label) }
+    var showScript by remember(draft) { mutableStateOf(false) }
+    var saving by remember(draft) { mutableStateOf(false) }
+    var error by remember(draft) { mutableStateOf<String?>(null) }
+    val failedText = stringResource(R.string.btn32_make_failed, "%s")
+    val madeText = stringResource(R.string.btn32_made, "%s")
+    OutlinedTextField(
+        value = label,
+        onValueChange = { label = it.take(ActionButtons.MAX_LABEL) },
+        label = { Text(stringResource(R.string.btn32_name)) },
+        singleLine = true,
+        enabled = !saving,
+        shape = RoundedCornerShape(KeryxRadius.field),
+        modifier = Modifier.fillMaxWidth(),
+    )
+    if (draft.summary.isNotBlank()) Text(
+        draft.summary,
+        fontSize = KeryxType.bodyLarge,
+        color = MaterialTheme.colorScheme.onSurface,
+        modifier = Modifier.padding(top = KeryxSpacing.m),
+    )
+    Text(
+        stringResource(R.string.btn32_runs_alone),
+        fontSize = KeryxType.caption,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.padding(top = KeryxSpacing.xs),
+    )
+    if (draft.destructive) Text(
+        stringResource(R.string.btn32_asks),
+        fontSize = KeryxType.caption,
+        color = MaterialTheme.colorScheme.error,
+        modifier = Modifier.padding(top = KeryxSpacing.xs),
+    )
+    Spacer(Modifier.padding(top = KeryxSpacing.s))
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(KeryxRadius.field))
+            .keryxPressable { haptics.press(); showScript = !showScript }
+            .heightIn(min = KeryxSpacing.rowMin),
+    ) {
+        Text(
+            stringResource(if (showScript) R.string.btn32_hide_command else R.string.btn32_show_command),
+            fontSize = KeryxType.body,
+            fontWeight = FontWeight.SemiBold,
+            color = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.weight(1f),
+        )
+        val turn by androidx.compose.animation.core.animateFloatAsState(if (showScript) 180f else 0f, KeryxMotion.settle, label = "btn_script_chevron")
+        Icon(
+            KeryxGlyphs.ChevronDown,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.size(16.dp).rotate(turn),
+        )
+    }
+    AnimatedVisibility(visible = showScript, enter = keryxReveal(), exit = keryxConceal()) {
+        SelectionContainer {
+            Text(
+                draft.script,
+                fontFamily = FontFamily.Monospace,
+                fontSize = KeryxType.caption,
+                color = MaterialTheme.colorScheme.onSurface,
+                softWrap = false,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(max = 280.dp)
+                    .clip(RoundedCornerShape(KeryxRadius.chip))
+                    .keryxSunken(RoundedCornerShape(KeryxRadius.chip))
+                    .verticalScroll(rememberScrollState())
+                    .horizontalScroll(rememberScrollState())
+                    .padding(KeryxSpacing.m),
+            )
+        }
+    }
+    error?.let {
+        Text(it, fontSize = KeryxType.caption, color = MaterialTheme.colorScheme.error, modifier = Modifier.padding(top = KeryxSpacing.s))
+    }
+    Spacer(Modifier.padding(top = KeryxSpacing.l))
+    Button(
+        enabled = !saving && label.isNotBlank(),
+        onClick = {
+            haptics.commit()
+            saving = true
+            error = null
+            board.create(label.trim(), draft) { result ->
+                saving = false
+                result
+                    .onSuccess { haptics.completion(); onMade(madeText.replace("%s", it.label)) }
+                    .onFailure {
+                        error = failedText.replace(
+                            "%s",
+                            chat.keryx.core.protocol.CronRestParser.errorDetail(it.message).take(120),
+                        )
+                    }
+            }
+        },
+        shape = RoundedCornerShape(KeryxRadius.field),
+        modifier = Modifier.fillMaxWidth().heightIn(min = KeryxSpacing.rowMin),
+    ) {
+        if (saving) CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp, color = MaterialTheme.colorScheme.onPrimary)
+        else Text(stringResource(R.string.btn32_save))
     }
 }
 

@@ -10,8 +10,6 @@
     <string name="btn32_made">הכפתור נוצר: %1$s</string>
     <string name="btn32_make_failed">לא ניתן ליצור את הכפתור: %1$s</string>
     <string name="btn32_no_command">בתור הזה לא רצה אף פקודה, כך שאין משהו קבוע לחזור עליו.</string>
-    <string name="btn32_thinking">התור הזה דרש חשיבה של הסוכן (חיפוש, קריאה, החלטה), לא פקודה קבועה אחת, ולכן הוא לא יכול להיות כפתור.</string>
-    <string name="btn32_too_many">היו יותר מדי פקודות שונות בשביל כפתור אחד.</string>
     <string name="btn32_buttons">כפתורים</string>
     <string name="btn32_done">בוצע</string>
     <string name="btn32_run_q">להריץ את %1$s?</string>
@@ -19,4 +17,13 @@
     <string name="btn32_delete_q">למחוק את %1$s?</string>
     <string name="btn32_tile">הרצת כפתור</string>
     <string name="btn32_none">אין עדיין כפתורים. לחץ לחיצה ארוכה על משהו שביקשת מהסוכן, ואז הקש על כפתור.</string>
+    <string name="btn32_writing">כותב את הכפתור שלך…</string>
+    <string name="btn32_writing_sub">הסוכן הופך את מה שעשה לפקודה אחת. עדיין לא רץ כלום.</string>
+    <string name="btn32_show_command">הצג פקודה</string>
+    <string name="btn32_hide_command">הסתר פקודה</string>
+    <string name="btn32_not_button">הסוכן אומר שזה לא יכול להיות כפתור.</string>
+    <string name="btn32_fail_offline">לא ניתן להגיע לסוכן.</string>
+    <string name="btn32_fail_timeout">הסוכן לא ענה בזמן.</string>
+    <string name="btn32_fail_acted">הסוכן התחיל להריץ משהו במקום לכתוב את הכפתור, אז הוא נעצר.</string>
+    <string name="btn32_fail_unreadable">לא ניתן לקרוא את התשובה של הסוכן.</string>
 </resources>
