@@ -97,6 +97,12 @@ class GatewayRest(
         val activity: String? = null,
         /** The gateway stamped an end on the session (`ended_at`). */
         val ended: Boolean = false,
+        /**
+         * The row carried a read watermark (`last_read_at` non-null, Hermes 1.0). NULL means
+         * "never tracked", which [unread] reports as read — right for a chat, wrong for a fresh
+         * cron report nobody stamped, so the Runs surface tells the two apart (3.2).
+         */
+        val readTracked: Boolean = false,
     )
 
     // MessageRow / RestToolCall moved to chat.keryx.core.protocol (:shared) —
@@ -161,6 +167,7 @@ class GatewayRest(
                     pinned = o.bool("pinned"),
                     source = o.str("source") ?: "",
                     unread = o.bool("unread"),
+                    readTracked = (o["last_read_at"] as? JsonPrimitive)?.doubleOrNull != null,
                     profile = o.str("profile") ?: "",
                     lineage = o.lineage(),
                     forkOf = o.str("_branched_from")?.takeIf { it.isNotBlank() },
@@ -197,6 +204,7 @@ class GatewayRest(
                     pinned = o.bool("pinned"),
                     source = o.str("source") ?: "",
                     unread = o.bool("unread"),
+                    readTracked = (o["last_read_at"] as? JsonPrimitive)?.doubleOrNull != null,
                     profile = o.str("profile") ?: return@mapNotNull null,
                     lineage = o.lineage(),
                     forkOf = o.str("_branched_from")?.takeIf { it.isNotBlank() },

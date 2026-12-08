@@ -577,7 +577,7 @@ class ChatViewModel(
 
     /** Theme, accents, bubbles, motion, lock, E2EE, telemetry, Matrix fields (3.0 split). */
     val prefs = PreferencesDelegate(settingsRepository)
-    val hub = HubDelegate(deps) { direct?.restClient }
+    val hub = HubDelegate(deps, rest = { direct?.restClient }, directDoor = { direct })
     /** Create and edit scheduled jobs (2.16) — the Runs page and the Hub's Jobs spoke share it. */
     val runsEditor = RunsEditorDelegate(deps, hub) { direct?.restClient }
     /** The "/" palette, recent commands, drafts, the typing notice (3.0 split). */

@@ -2169,6 +2169,10 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
     /** Reads the gateway refused (3.2): id → the activity time the user saw. See [HeldReads]. */
     private val heldReads = java.util.concurrent.ConcurrentHashMap(HeldReads.decode(settings.heldReads))
 
+    /** Whether the phone holds a read of [sessionId] the gateway refused, still covering [lastActiveMs]. */
+    fun isReadHeld(sessionId: String, lastActiveMs: Long): Boolean =
+        HeldReads.covers(heldReads, sessionId, lastActiveMs)
+
     private fun setHeld(sessionId: String, activityMs: Long?) {
         val changed = if (activityMs == null) heldReads.remove(sessionId) != null
             else heldReads.put(sessionId, activityMs) != activityMs

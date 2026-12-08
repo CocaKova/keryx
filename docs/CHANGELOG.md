@@ -5,6 +5,14 @@ each entry's facts cross-checked against the shipped source. Some versions never
 marked, and their numbers come from the version header in their own plan doc plus the commit that names
 them.
 
+## 3.2.0-beta.10 · versionCode 178 (pre-release)
+
+- **Reports read on one app are read everywhere.** On Hermes 1.0, a scheduled report's read state
+  now comes from the gateway, the same mark the Desktop and Web app use. Open a report on the
+  phone and it is read on the desktop. Read it on the desktop and the phone's badge clears at the
+  next refresh. Reports the gateway doesn't track (older Hermes, the Link connection, runs nobody
+  has opened yet) still use the phone's own record, so new ones keep showing as new.
+
 ## 3.2.0-beta.9 · versionCode 177 (pre-release)
 
 - **A chat that kept coming back unread stays read.** Hermes refuses the read mark on a kanban chat
