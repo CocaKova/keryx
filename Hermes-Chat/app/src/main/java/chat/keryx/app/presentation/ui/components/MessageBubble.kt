@@ -123,6 +123,8 @@ fun MessageBubble(
     onRetry: (() -> Unit)? = null,
     /** 2.16: a new session holding the history up to and including this message. */
     onBranch: (() -> Unit)? = null,
+    /** 3.2: make what the agent ran for this turn a one-tap button. */
+    onMakeButton: (() -> Unit)? = null,
     /** 2.16: put this message of yours back in the composer to edit and send again (the last
      *  exchange is taken back first, where the gateway allows it). */
     onEdit: (() -> Unit)? = null,
@@ -445,6 +447,7 @@ fun MessageBubble(
                 onUndoTurn = onUndoTurn?.let { { showReactionPicker = false; confirmUndo = true } },
                 onRetry = onRetry?.let { r -> { showReactionPicker = false; r() } },
                 onBranch = onBranch?.let { b -> { showReactionPicker = false; b() } },
+                onMakeButton = onMakeButton?.let { m -> { showReactionPicker = false; m() } },
                 onSelect = if (message.content.isNotBlank()) ({ showReactionPicker = false; selectOpen = true }) else null,
                 onEdit = onEdit?.let { e -> { showReactionPicker = false; e() } },
                 onSpeak = onSpeak?.let { speak -> { showReactionPicker = false; speak() } },
@@ -653,6 +656,7 @@ private fun ReactionPickerRow(
     onUndoTurn: (() -> Unit)? = null,
     onRetry: (() -> Unit)? = null,
     onBranch: (() -> Unit)? = null,
+    onMakeButton: (() -> Unit)? = null,
     onEdit: (() -> Unit)? = null,
     onSelect: (() -> Unit)? = null,
     onSpeak: (() -> Unit)? = null,
@@ -773,6 +777,9 @@ private fun ReactionPickerRow(
                     }
                     if (onBranch != null) {
                         PickerAction(KeryxGlyphs.GitBranch, stringResource(R.string.chat_action_branch), stringResource(R.string.chat_action_branch_desc), primary, onBranch)
+                    }
+                    if (onMakeButton != null) {
+                        PickerAction(KeryxGlyphs.Play, stringResource(R.string.btn32_action), stringResource(R.string.btn32_make), primary, onMakeButton)
                     }
                     if (onUndoTurn != null) {
                         PickerAction(androidx.compose.material.icons.Icons.AutoMirrored.Filled.Undo, stringResource(R.string.chat_action_undo), stringResource(R.string.chat_action_undo_desc), danger, onUndoTurn)

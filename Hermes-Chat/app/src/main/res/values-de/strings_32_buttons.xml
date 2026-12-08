@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="btn32_action">Knopf</string>
+    <string name="btn32_make">Daraus einen Knopf machen</string>
+    <string name="btn32_runs_alone">Ein Tipp führt das auf dem Gateway aus, ohne dass der Agent nachdenkt.</string>
+    <string name="btn32_name">Name</string>
+    <string name="btn32_what_runs">Was er ausführt</string>
+    <string name="btn32_asks">Fragt vor jedem Lauf</string>
+    <string name="btn32_save">Knopf erstellen</string>
+    <string name="btn32_made">Knopf erstellt: %1$s</string>
+    <string name="btn32_make_failed">Knopf konnte nicht erstellt werden: %1$s</string>
+    <string name="btn32_no_command">In diesem Zug lief kein Befehl, es gibt also nichts Festes zu wiederholen.</string>
+    <string name="btn32_thinking">Dieser Zug brauchte das Nachdenken des Agenten (suchen, lesen, entscheiden), keinen festen Befehl. Daraus wird kein Knopf.</string>
+    <string name="btn32_too_many">Das waren zu viele verschiedene Befehle für einen Knopf.</string>
+    <string name="btn32_buttons">Knöpfe</string>
+    <string name="btn32_done">Fertig</string>
+    <string name="btn32_run_q">%1$s ausführen?</string>
+    <string name="btn32_run">Ausführen</string>
+    <string name="btn32_delete_q">%1$s löschen?</string>
+    <string name="btn32_tile">Knopf ausführen</string>
+    <string name="btn32_none">Noch keine Knöpfe. Drück lange auf etwas, worum du den Agenten gebeten hast, und tippe auf Knopf.</string>
+</resources>

@@ -220,6 +220,10 @@ fun RunsSpace(
         return
     }
 
+    // Action buttons (3.2) are jobs on the gateway too, but never on a clock: their own group.
+    val buttonBoard = if (viewModel.transportIsDirect) rememberButtonBoard() else null
+    LaunchedEffect(buttonBoard) { buttonBoard?.refresh() }
+
     val counts = remember(rows) { CronTriage.tabCounts(rows) }
     val today = remember(rows, board, showAllFresh) {
         board?.let { b ->
@@ -366,6 +370,7 @@ fun RunsSpace(
                                 }
                             }
                         }
+                        if (!searching && buttonBoard != null) item(key = "buttons") { ButtonsGroup(buttonBoard) }
                     }
                 }
             }

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="btn32_action">Przycisk</string>
+    <string name="btn32_make">Zrób z tego przycisk</string>
+    <string name="btn32_runs_alone">Jedno dotknięcie uruchamia to na bramie, bez myślenia agenta.</string>
+    <string name="btn32_name">Nazwa</string>
+    <string name="btn32_what_runs">Co uruchamia</string>
+    <string name="btn32_asks">Pyta przed każdym uruchomieniem</string>
+    <string name="btn32_save">Utwórz przycisk</string>
+    <string name="btn32_made">Utworzono przycisk: %1$s</string>
+    <string name="btn32_make_failed">Nie udało się utworzyć przycisku: %1$s</string>
+    <string name="btn32_no_command">W tej turze nie uruchomiono żadnego polecenia, więc nie ma czego powtarzać.</string>
+    <string name="btn32_thinking">Ta tura wymagała myślenia agenta (szukanie, czytanie, decydowanie), a nie jednego stałego polecenia, więc nie może być przyciskiem.</string>
+    <string name="btn32_too_many">To było zbyt wiele różnych poleceń na jeden przycisk.</string>
+    <string name="btn32_buttons">Przyciski</string>
+    <string name="btn32_done">Gotowe</string>
+    <string name="btn32_run_q">Uruchomić %1$s?</string>
+    <string name="btn32_run">Uruchom</string>
+    <string name="btn32_delete_q">Usunąć %1$s?</string>
+    <string name="btn32_tile">Uruchom przycisk</string>
+    <string name="btn32_none">Nie ma jeszcze przycisków. Przytrzymaj coś, o co prosiłeś agenta, i dotknij Przycisk.</string>
+</resources>

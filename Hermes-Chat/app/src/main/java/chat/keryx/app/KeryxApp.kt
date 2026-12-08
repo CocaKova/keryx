@@ -85,6 +85,10 @@ class KeryxApp : Application() {
     val rcs: chat.keryx.app.texts.RcsStore by lazy { chat.keryx.app.texts.RcsStore(this, appScope) }
     lateinit var archiveIndexer: chat.keryx.app.data.archive.ArchiveSweeper
         private set
+    /** Action buttons (3.2): the one board the drawer, Schedule, the message menu and the tile share. */
+    val buttons: chat.keryx.app.buttons.ButtonBoard by lazy {
+        chat.keryx.app.buttons.ButtonBoard(this, appScope) { runCatching { (transport as? DirectTransport)?.restClient }.getOrNull() }
+    }
 
     // Supervised, with a handler: one failed background job is logged, not a process crash.
     val appScope = CoroutineScope(

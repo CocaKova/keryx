@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="btn32_action">Кнопка</string>
+    <string name="btn32_make">Сделать кнопкой</string>
+    <string name="btn32_runs_alone">Одно касание запускает это на шлюзе, без раздумий агента.</string>
+    <string name="btn32_name">Название</string>
+    <string name="btn32_what_runs">Что запускает</string>
+    <string name="btn32_asks">Спрашивает перед каждым запуском</string>
+    <string name="btn32_save">Создать кнопку</string>
+    <string name="btn32_made">Кнопка создана: %1$s</string>
+    <string name="btn32_make_failed">Не удалось создать кнопку: %1$s</string>
+    <string name="btn32_no_command">В этом ходе не выполнялось ни одной команды, повторять нечего.</string>
+    <string name="btn32_thinking">Этот ход потребовал размышлений агента (поиск, чтение, решения), а не одной команды, поэтому кнопкой он стать не может.</string>
+    <string name="btn32_too_many">Слишком много разных команд для одной кнопки.</string>
+    <string name="btn32_buttons">Кнопки</string>
+    <string name="btn32_done">Готово</string>
+    <string name="btn32_run_q">Запустить «%1$s»?</string>
+    <string name="btn32_run">Запустить</string>
+    <string name="btn32_delete_q">Удалить «%1$s»?</string>
+    <string name="btn32_tile">Запустить кнопку</string>
+    <string name="btn32_none">Кнопок пока нет. Удерживайте то, о чём вы просили агента, и нажмите «Кнопка».</string>
+</resources>

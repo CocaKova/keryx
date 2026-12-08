@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="btn32_action">Painike</string>
+    <string name="btn32_make">Tee tästä painike</string>
+    <string name="btn32_runs_alone">Yksi napautus ajaa tämän yhdyskäytävällä ilman, että agentti miettii.</string>
+    <string name="btn32_name">Nimi</string>
+    <string name="btn32_what_runs">Mitä se ajaa</string>
+    <string name="btn32_asks">Kysyy ennen jokaista ajoa</string>
+    <string name="btn32_save">Tee painike</string>
+    <string name="btn32_made">Painike tehty: %1$s</string>
+    <string name="btn32_make_failed">Painiketta ei voitu tehdä: %1$s</string>
+    <string name="btn32_no_command">Tällä vuorolla ei ajettu komentoa, joten toistettavaa ei ole.</string>
+    <string name="btn32_thinking">Tämä vuoro vaati agentin ajattelua (etsimistä, lukemista, päättämistä), ei yhtä kiinteää komentoa, joten siitä ei voi tehdä painiketta.</string>
+    <string name="btn32_too_many">Tähän meni liian monta eri komentoa yhdeksi painikkeeksi.</string>
+    <string name="btn32_buttons">Painikkeet</string>
+    <string name="btn32_done">Valmis</string>
+    <string name="btn32_run_q">Ajetaanko %1$s?</string>
+    <string name="btn32_run">Aja</string>
+    <string name="btn32_delete_q">Poistetaanko %1$s?</string>
+    <string name="btn32_tile">Aja painike</string>
+    <string name="btn32_none">Ei vielä painikkeita. Paina pitkään jotain, mitä pyysit agentilta, ja napauta Painike.</string>
+</resources>

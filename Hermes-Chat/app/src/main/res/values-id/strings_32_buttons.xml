@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="btn32_action">Tombol</string>
+    <string name="btn32_make">Jadikan tombol</string>
+    <string name="btn32_runs_alone">Sekali ketuk menjalankan ini di gateway, tanpa agen berpikir.</string>
+    <string name="btn32_name">Nama</string>
+    <string name="btn32_what_runs">Yang dijalankan</string>
+    <string name="btn32_asks">Bertanya sebelum setiap jalan</string>
+    <string name="btn32_save">Buat tombol</string>
+    <string name="btn32_made">Tombol dibuat: %1$s</string>
+    <string name="btn32_make_failed">Tidak bisa membuat tombol: %1$s</string>
+    <string name="btn32_no_command">Tidak ada perintah yang berjalan di giliran ini, jadi tidak ada yang tetap untuk diulang.</string>
+    <string name="btn32_thinking">Giliran ini butuh pemikiran agen (mencari, membaca, memutuskan), bukan satu perintah tetap, jadi tidak bisa jadi tombol.</string>
+    <string name="btn32_too_many">Terlalu banyak perintah berbeda untuk satu tombol.</string>
+    <string name="btn32_buttons">Tombol</string>
+    <string name="btn32_done">Selesai</string>
+    <string name="btn32_run_q">Jalankan %1$s?</string>
+    <string name="btn32_run">Jalankan</string>
+    <string name="btn32_delete_q">Hapus %1$s?</string>
+    <string name="btn32_tile">Jalankan tombol</string>
+    <string name="btn32_none">Belum ada tombol. Tekan lama sesuatu yang kamu minta ke agen, lalu ketuk Tombol.</string>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="btn32_action">बटन</string>
+    <string name="btn32_make">इसे बटन बनाएँ</string>
+    <string name="btn32_runs_alone">एक टैप इसे गेटवे पर चलाता है, एजेंट के सोचे बिना।</string>
+    <string name="btn32_name">नाम</string>
+    <string name="btn32_what_runs">यह क्या चलाता है</string>
+    <string name="btn32_asks">हर बार चलाने से पहले पूछता है</string>
+    <string name="btn32_save">बटन बनाएँ</string>
+    <string name="btn32_made">बटन बन गया: %1$s</string>
+    <string name="btn32_make_failed">बटन नहीं बन सका: %1$s</string>
+    <string name="btn32_no_command">इस बारी में कोई कमांड नहीं चली, इसलिए दोहराने को कुछ तय नहीं है।</string>
+    <string name="btn32_thinking">इस बारी में एजेंट को सोचना पड़ा (खोजना, पढ़ना, तय करना), कोई एक तय कमांड नहीं थी, इसलिए यह बटन नहीं बन सकता।</string>
+    <string name="btn32_too_many">एक बटन के लिए बहुत सारी अलग-अलग कमांड थीं।</string>
+    <string name="btn32_buttons">बटन</string>
+    <string name="btn32_done">हो गया</string>
+    <string name="btn32_run_q">%1$s चलाएँ?</string>
+    <string name="btn32_run">चलाएँ</string>
+    <string name="btn32_delete_q">%1$s हटाएँ?</string>
+    <string name="btn32_tile">कोई बटन चलाएँ</string>
+    <string name="btn32_none">अभी कोई बटन नहीं है। एजेंट से माँगी किसी चीज़ को देर तक दबाएँ, फिर बटन पर टैप करें।</string>
+</resources>

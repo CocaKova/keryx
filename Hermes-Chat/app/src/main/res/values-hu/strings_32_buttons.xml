@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="btn32_action">Gomb</string>
+    <string name="btn32_make">Legyen ebből gomb</string>
+    <string name="btn32_runs_alone">Egy koppintás lefuttatja az átjárón, az ügynök gondolkodása nélkül.</string>
+    <string name="btn32_name">Név</string>
+    <string name="btn32_what_runs">Mit futtat</string>
+    <string name="btn32_asks">Minden futtatás előtt rákérdez</string>
+    <string name="btn32_save">Gomb létrehozása</string>
+    <string name="btn32_made">Gomb létrehozva: %1$s</string>
+    <string name="btn32_make_failed">Nem sikerült létrehozni a gombot: %1$s</string>
+    <string name="btn32_no_command">Ebben a körben nem futott parancs, így nincs mit ismételni.</string>
+    <string name="btn32_thinking">Ehhez a körhöz az ügynök gondolkodása kellett (keresés, olvasás, döntés), nem egyetlen fix parancs, ezért nem lehet belőle gomb.</string>
+    <string name="btn32_too_many">Ez túl sok különböző parancs egyetlen gombhoz.</string>
+    <string name="btn32_buttons">Gombok</string>
+    <string name="btn32_done">Kész</string>
+    <string name="btn32_run_q">Futtatod: %1$s?</string>
+    <string name="btn32_run">Futtatás</string>
+    <string name="btn32_delete_q">Törlöd: %1$s?</string>
+    <string name="btn32_tile">Gomb futtatása</string>
+    <string name="btn32_none">Még nincsenek gombok. Nyomd hosszan valamire, amit az ügynöktől kértél, majd koppints a Gomb lehetőségre.</string>
+</resources>

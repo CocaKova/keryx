@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="btn32_action">버튼</string>
+    <string name="btn32_make">버튼으로 만들기</string>
+    <string name="btn32_runs_alone">한 번 탭하면 에이전트가 생각하지 않고 게이트웨이에서 바로 실행합니다.</string>
+    <string name="btn32_name">이름</string>
+    <string name="btn32_what_runs">실행하는 내용</string>
+    <string name="btn32_asks">실행할 때마다 확인</string>
+    <string name="btn32_save">버튼 만들기</string>
+    <string name="btn32_made">버튼을 만들었습니다: %1$s</string>
+    <string name="btn32_make_failed">버튼을 만들 수 없습니다: %1$s</string>
+    <string name="btn32_no_command">이번 턴에는 실행된 명령이 없어 반복할 고정된 작업이 없습니다.</string>
+    <string name="btn32_thinking">이번 턴은 에이전트의 생각(검색, 읽기, 판단)이 필요했고 고정된 명령 하나가 아니어서 버튼으로 만들 수 없습니다.</string>
+    <string name="btn32_too_many">버튼 하나로 만들기에는 서로 다른 명령이 너무 많습니다.</string>
+    <string name="btn32_buttons">버튼</string>
+    <string name="btn32_done">완료</string>
+    <string name="btn32_run_q">%1$s 실행할까요?</string>
+    <string name="btn32_run">실행</string>
+    <string name="btn32_delete_q">%1$s 삭제할까요?</string>
+    <string name="btn32_tile">버튼 실행</string>
+    <string name="btn32_none">아직 버튼이 없습니다. 에이전트에게 요청한 내용을 길게 누른 뒤 버튼을 탭하세요.</string>
+</resources>

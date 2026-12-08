@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="btn32_action">Botón</string>
+    <string name="btn32_make">Convertir en botón</string>
+    <string name="btn32_runs_alone">Un toque lo ejecuta en el gateway, sin que el agente piense.</string>
+    <string name="btn32_name">Nombre</string>
+    <string name="btn32_what_runs">Qué ejecuta</string>
+    <string name="btn32_asks">Pregunta antes de cada ejecución</string>
+    <string name="btn32_save">Crear botón</string>
+    <string name="btn32_made">Botón creado: %1$s</string>
+    <string name="btn32_make_failed">No se pudo crear el botón: %1$s</string>
+    <string name="btn32_no_command">En este turno no se ejecutó ningún comando, así que no hay nada fijo que repetir.</string>
+    <string name="btn32_thinking">Este turno necesitó que el agente pensara (buscar, leer, decidir), no un comando fijo, así que no puede ser un botón.</string>
+    <string name="btn32_too_many">Fueron demasiados comandos distintos para un solo botón.</string>
+    <string name="btn32_buttons">Botones</string>
+    <string name="btn32_done">Hecho</string>
+    <string name="btn32_run_q">¿Ejecutar %1$s?</string>
+    <string name="btn32_run">Ejecutar</string>
+    <string name="btn32_delete_q">¿Eliminar %1$s?</string>
+    <string name="btn32_tile">Ejecutar un botón</string>
+    <string name="btn32_none">Aún no hay botones. Mantén pulsado algo que le pediste al agente y toca Botón.</string>
+</resources>

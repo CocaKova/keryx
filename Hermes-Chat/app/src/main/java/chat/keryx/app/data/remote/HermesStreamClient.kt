@@ -1110,6 +1110,8 @@ class HermesStreamClient(
          *  can change it. */
         val model: String = "",
         val provider: String = "",
+        /** The script a script job runs (a file in the profile's `scripts/`); blank for agent jobs. */
+        val script: String = "",
     )
 
     /** One persisted Hermes session from `GET /api/sessions` (epoch-seconds timestamps). */
@@ -1833,7 +1835,12 @@ internal object HubJson {
             pid = obj.long("pid"),
         )
 
+    /** Action buttons (3.2) are script jobs that never run on a clock: they are left out here,
+     *  so the Schedule's Today and Jobs never read them as broken scheduled jobs. */
     fun jobs(obj: kotlinx.serialization.json.JsonObject): List<HermesStreamClient.HubJob> =
+        allJobs(obj).filterNot { chat.keryx.core.model.ActionButtons.isButtonJob(it.name, it.script, it.scriptOnly) }
+
+    fun allJobs(obj: kotlinx.serialization.json.JsonObject): List<HermesStreamClient.HubJob> =
         obj.objs("jobs").map { j ->
             HermesStreamClient.HubJob(
                 id = j.str("id"),
@@ -1855,6 +1862,7 @@ internal object HubJson {
                 failureStreak = j.long("failure_streak").toInt(),
                 model = j.str("model"),
                 provider = j.str("provider"),
+                script = j.str("script"),
             )
         }
 
