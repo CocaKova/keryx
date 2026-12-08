@@ -18,7 +18,7 @@ set -uo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 HOST_FILE="${KERYX_BUILD_HOST_FILE:-$HOME/.config/keryx/build-host}"
-REMOTE_ROOT="workspace/keryx"                     # relative to $HOME on the build host
+REMOTE_ROOT="${KERYX_REMOTE_ROOT:-workspace/keryx}"                  # relative to $HOME on the build host
 OUT="$REPO_ROOT/Hermes-Chat/build/ship"
 mkdir -p "$OUT"
 LOG="$OUT/ship.log"
