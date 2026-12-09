@@ -276,8 +276,10 @@ class ButtonSmartsTest {
 
     @Test fun coinsSitAlongTheArcAndMoreAfterAGap() {
         val five = RingGeometry.slots(5)
-        assertEquals(listOf(172f, 146f, 120f, 94f, 68f, 28f), five)
-        assertEquals(listOf(172f, 132f), RingGeometry.slots(1))
+        assertEquals(listOf(162f, 136f, 110f, 84f, 58f, 18f), five)
+        assertEquals(listOf(110f, 70f), RingGeometry.slots(1))
+        // Centred over the face, whatever the count.
+        for (n in 1..5) { val s = RingGeometry.slots(n); assertEquals(180f, s.first() + s.last(), 1e-3f) }
         assertEquals(listOf(90f), RingGeometry.slots(0))
         assertEquals(6, RingGeometry.slots(9).size)
         val (x, y) = RingGeometry.point(90f, 100f)
@@ -294,14 +296,14 @@ class ButtonSmartsTest {
         }
         slots.forEachIndexed { i, a -> assertEquals(i, at(a), "slot $i") }
         // Direction, not distance: far past the arc still aims, the line from the face does.
-        assertEquals(3, at(94f, 400f))
-        assertEquals(2, at(120f + 10f))
+        assertEquals(3, at(84f, 400f))
+        assertEquals(2, at(110f + 10f))
         // Near the face, below it, or between More and the last coin: nothing.
-        assertNull(at(94f, r * 0.3f))
+        assertNull(at(84f, r * 0.3f))
         assertNull(RingGeometry.aim(0f, r * 0.5f, r, slots))
-        assertNull(at(48f))
-        // Just under straight left still reads as the first coin.
-        assertEquals(0, RingGeometry.aim(-r, r * 0.1f, r, slots))
+        assertNull(at(38f))
+        // Out past the first coin, toward straight left, still reads as it.
+        assertEquals(0, at(175f))
         assertNull(RingGeometry.aim(10f, -100f, 0f, slots))
     }
 

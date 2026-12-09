@@ -389,6 +389,9 @@ object KeryxMotion {
     /** Arrivals and gesture releases: soft, with just enough overshoot to feel like mass. */
     val settle = androidx.compose.animation.core.spring<Float>(dampingRatio = 0.85f, stiffness = 380f)
 
+    /** Things rising out of somewhere (the ring's coins out of the face): slower, with a little give. */
+    val float = androidx.compose.animation.core.spring<Float>(dampingRatio = 0.62f, stiffness = 260f)
+
     /** Departures: quick and sure — leaving must never feel slower than arriving. */
     val leave = androidx.compose.animation.core.spring<Float>(dampingRatio = 1f, stiffness = 1200f)
 

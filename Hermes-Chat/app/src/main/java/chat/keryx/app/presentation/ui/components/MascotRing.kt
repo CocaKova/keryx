@@ -2,6 +2,7 @@ package chat.keryx.app.presentation.ui.components
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.foundation.Canvas
@@ -283,9 +284,9 @@ private val COIN = 52.dp
 private val COIN_BOX = 72.dp
 private val FACE = 72.dp
 private val MAX_RADIUS = 150.dp
-/** The inner dotted arc's stars, by angle; every other one a little bigger. */
-private val STAR_ANGLES = listOf(166f, 138f, 112f, 88f, 63f, 39f, 14f)
-private const val TICK_STEP = 6
+/** The inner stars: where along the fan (0 = first slot side) and how deep (in radii). */
+private val STAR_FRACTIONS = listOf(0.04f, 0.2f, 0.33f, 0.5f, 0.64f, 0.8f, 0.96f)
+private val STAR_DEPTHS = listOf(0.9f, 0.7f, 0.98f, 0.78f, 0.95f, 0.68f, 0.88f)
 /** How long a run's good news stays before the ring folds away. */
 private const val RESULT_HOLD_MS = 1_600L
 
@@ -319,14 +320,14 @@ private fun RingLayer(
     val face = ring.face ?: fallbackFace
 
     var origin by remember { mutableStateOf(Offset.Zero) }
-    var size by remember { mutableStateOf(Size.Zero) }
-    val radius = with(density) { minOf(MAX_RADIUS.toPx(), size.width / 2f - (KeryxSpacing.gutter + COIN / 2 + KeryxSpacing.xs).toPx()) }
+    var layer by remember { mutableStateOf(Size.Zero) }
+    val radius = with(density) { minOf(MAX_RADIUS.toPx(), layer.width / 2f - (KeryxSpacing.gutter + COIN / 2 + KeryxSpacing.xs).toPx()) }
         .coerceAtLeast(with(density) { 96.dp.toPx() })
     val anchor = with(density) {
-        val top = if (ring.composerTop.isNaN()) size.height - 96.dp.toPx() else ring.composerTop - origin.y
+        val top = if (ring.composerTop.isNaN()) layer.height - 96.dp.toPx() else ring.composerTop - origin.y
         val y = top - KeryxSpacing.m.toPx() - FACE.toPx() / 2f
         // Room above for the coins and the readout, whatever the keyboard did to the composer.
-        Offset(size.width / 2f, y.coerceAtLeast(radius + 220.dp.toPx()))
+        Offset(layer.width / 2f, y.coerceAtLeast(radius + 220.dp.toPx()))
     }
     val slotPoints = slots.map { a -> RingGeometry.point(a, radius).let { (x, y) -> anchor + Offset(x, y) } }
 
@@ -387,7 +388,7 @@ private fun RingLayer(
                 launch { presence.animateTo(1f, KeryxMotion.glide) }
                 launch { arc.animateTo(1f, KeryxMotion.glide) }
                 // Dealt out of the face one after another, like a hand of cards.
-                deal.forEachIndexed { i, a -> launch { delay(DEAL_STAGGER_MS * i); a.animateTo(1f, KeryxMotion.settle) } }
+                deal.forEachIndexed { i, a -> launch { delay(DEAL_STAGGER_MS * i); a.animateTo(1f, KeryxMotion.float) } }
             }
         } else {
             if (!reduced) coroutineScope {
@@ -399,6 +400,14 @@ private fun RingLayer(
             onGone()
         }
     }
+    // Breathing while it is up: the stars twinkle, the coins float a little. Still for reduced motion.
+    val breath = androidx.compose.animation.core.rememberInfiniteTransition(label = "ringBreath")
+    val twinkleAnim = breath.animateFloat(
+        initialValue = 0f, targetValue = 1f, animationSpec =
+        androidx.compose.animation.core.infiniteRepeatable(androidx.compose.animation.core.tween(BREATH_MS, easing = androidx.compose.animation.core.LinearEasing)),
+        label = "ringTwinkle",
+    )
+    val twinkle = if (reduced) 0f else twinkleAnim.value
     val swell = List(RingRank.MAX + 1) { i ->
         animateFloatAsState(if (shown == i) 1f else 0f, if (reduced) snap() else KeryxMotion.settle, label = "ringSeal$i").value
     }
@@ -425,7 +434,7 @@ private fun RingLayer(
     Box(
         Modifier
             .fillMaxSize()
-            .onGloballyPositioned { origin = it.positionInRoot(); size = Size(it.size.width.toFloat(), it.size.height.toFloat()) }
+            .onGloballyPositioned { origin = it.positionInRoot(); layer = Size(it.size.width.toFloat(), it.size.height.toFloat()) }
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
@@ -435,9 +444,10 @@ private fun RingLayer(
     ) {
         Canvas(Modifier.fillMaxSize()) {
             val p = presence.value.coerceIn(0f, 1f)
-            drawRect(cs.background.copy(alpha = 0.88f * p))
-            drawArcAndTicks(anchor, radius, arc.value.coerceIn(0f, 1f), ink.copy(alpha = p))
-            drawInnerStars(anchor, radius * 0.75f, arc.value.coerceIn(0f, 1f), quiet.copy(alpha = p), shown?.let { slots.getOrNull(it) }, shown?.let { swell.getOrNull(it) } ?: 0f)
+            drawRect(cs.background.copy(alpha = 0.8f * p))
+            val span = slots.first() + ARC_MARGIN to slots.last() - ARC_MARGIN
+            drawSoftArc(anchor, radius, span, arc.value.coerceIn(0f, 1f), ink.copy(alpha = 0.35f * p))
+            drawInnerStars(anchor, radius * 0.72f, span, arc.value.coerceIn(0f, 1f), quiet.copy(alpha = p), twinkle, shown?.let { slots.getOrNull(it) }, shown?.let { swell.getOrNull(it) } ?: 0f)
             shown?.let { i ->
                 val target = slotPoints.getOrNull(i) ?: return@let
                 val dir = (target - anchor).let { it / it.getDistance().coerceAtLeast(1f) }
@@ -445,19 +455,19 @@ private fun RingLayer(
                 val to = target - dir * (COIN.toPx() / 2f * 1.25f)
                 val end = from + (to - from) * pencil.value.coerceIn(0f, 1f)
                 drawLine(
-                    ink.copy(alpha = p), from, end, strokeWidth = 1.5.dp.toPx(), cap = StrokeCap.Round,
-                    pathEffect = PathEffect.dashPathEffect(floatArrayOf(2.dp.toPx(), 4.dp.toPx())),
+                    accent.copy(alpha = 0.8f * p), from, end, strokeWidth = 2.dp.toPx(), cap = StrokeCap.Round,
+                    pathEffect = PathEffect.dashPathEffect(floatArrayOf(0.1f, 6.dp.toPx())),
                 )
                 drawStar(end, 5.dp.toPx(), accent.copy(alpha = p * pencil.value.coerceIn(0f, 1f)))
             }
             val m = motes.value
             val at = fired?.let { slotPoints.getOrNull(it) }
             if (at != null && m > 0f && m < 1f) {
-                repeat(5) { k ->
-                    val a = (k * 72f + 18f) * PI.toFloat() / 180f
+                repeat(7) { k ->
+                    val a = (k * 51f + 18f) * PI.toFloat() / 180f
                     val start = at + Offset(cos(a), sin(a)) * (COIN.toPx() * 0.45f)
-                    val drift = Offset((k - 2) * 3.dp.toPx() * m, -36.dp.toPx() * m)
-                    drawCircle(ink.copy(alpha = (1f - m).coerceIn(0f, 1f) * 0.8f), radius = (1.2f + (k % 2) * 0.6f).dp.toPx(), center = start + drift)
+                    val drift = Offset((k - 3) * 4.dp.toPx() * m, -(30 + 6 * (k % 3)).dp.toPx() * m)
+                    drawCircle(lerp(accent, ink, (k % 2) * 0.5f).copy(alpha = (1f - m).coerceIn(0f, 1f) * 0.85f), radius = (1.2f + (k % 2) * 0.6f).dp.toPx(), center = start + drift)
                 }
             }
         }
@@ -476,7 +486,7 @@ private fun RingLayer(
                 }
                 .clip(CircleShape)
                 .background(paper)
-                .border(2.dp, ink, CircleShape),
+                .border(1.25.dp, ink.copy(alpha = 0.45f), CircleShape),
         ) {
             DotMascot(face.face, face.accent, FACE - KeryxSpacing.s, backdrop = false)
         }
@@ -490,12 +500,14 @@ private fun RingLayer(
             val known = b?.let { states[it.id] }
             val faceLabel = b?.face(known) ?: stringResource(R.string.ring32_more)
             val d = deal[i].value
-            val center = anchor + (slotPoints[i] - anchor) * d
+            val bob = if (reduced || ring.held || fired != null) 0f
+                else sin((twinkle + i * 0.17f) * 2f * PI.toFloat()) * with(density) { 2.5.dp.toPx() }
+            val center = anchor + (slotPoints[i] - anchor) * d + Offset(0f, bob)
             val description = if (b == null) stringResource(R.string.ring32_more_all)
             else listOfNotNull(faceLabel, stateLine(known, b.id in checking, now)).joinToString(", ")
             RingCoin(
                 center = center,
-                scale = 0.35f + 0.65f * d.coerceIn(0f, 1.2f),
+                scale = 0.3f + 0.7f * d.coerceIn(0f, 1.15f),
                 alpha = (d * presence.value).coerceIn(0f, 1f),
                 swell = swell[i],
                 stamp = if (fired == i) stamp.value else 0f,
@@ -558,7 +570,7 @@ private fun RingLayer(
                 .semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },
         ) {
             if (readTitle != null) Row(verticalAlignment = Alignment.CenterVertically) {
-                Canvas(Modifier.size(KeryxSpacing.m)) { drawStar(center, size.minDimension / 2f, accent) }
+                ReadoutStar(accent)
                 Spacer(Modifier.width(KeryxSpacing.m))
                 Text(
                     readTitle,
@@ -572,7 +584,7 @@ private fun RingLayer(
                     modifier = Modifier.weight(1f, fill = false),
                 )
                 Spacer(Modifier.width(KeryxSpacing.m))
-                Canvas(Modifier.size(KeryxSpacing.m)) { drawStar(center, size.minDimension / 2f, accent) }
+                ReadoutStar(accent)
             }
             if (readLine != null) Text(
                 readLine,
@@ -585,7 +597,17 @@ private fun RingLayer(
     }
 }
 
-private const val DEAL_STAGGER_MS = 40L
+private const val DEAL_STAGGER_MS = 45L
+/** One slow breath of the open ring: the stars' twinkle and the coins' float. */
+private const val BREATH_MS = 3_600
+/** How far the arc runs past the first and last slot, in degrees. */
+private const val ARC_MARGIN = 14f
+
+/** The readout's small star, beside the title. */
+@Composable
+private fun ReadoutStar(color: Color) {
+    Canvas(Modifier.size(KeryxSpacing.m)) { drawStar(center, size.minDimension / 2f, color) }
+}
 
 /** One coin on the ring; aimed, it swells into a wax seal. */
 @Composable
@@ -631,9 +653,9 @@ private fun RingCoin(
             if (swell < 1f) {
                 drawCircle(paper, r, c)
                 drawCircle(
-                    if (more) cs.onSurfaceVariant else ink, r - 0.75.dp.toPx(), c,
+                    (if (more) cs.onSurfaceVariant else ink).copy(alpha = 0.55f), r - 0.5.dp.toPx(), c,
                     style = Stroke(
-                        width = 1.5.dp.toPx(),
+                        width = 1.dp.toPx(),
                         pathEffect = if (more) PathEffect.dashPathEffect(floatArrayOf(4.dp.toPx(), 3.dp.toPx())) else null,
                     ),
                 )
@@ -641,7 +663,7 @@ private fun RingCoin(
             if (swell > 0f) {
                 val seal = sealPath(c, r, edge)
                 drawPath(seal, accent.copy(alpha = swell))
-                drawPath(seal, ink.copy(alpha = swell), style = Stroke(1.5.dp.toPx(), join = StrokeJoin.Round))
+                drawPath(seal, ink.copy(alpha = 0.4f * swell), style = Stroke(1.dp.toPx(), join = StrokeJoin.Round))
                 drawCircle(paper.copy(alpha = 0.75f * swell), r * 0.8f, c, style = Stroke(1.dp.toPx()))
             }
         }
@@ -704,47 +726,43 @@ private fun DrawScope.drawStar(c: Offset, r: Float, color: Color) {
     drawPath(path, color)
 }
 
-/** The thin ink arc above the face, drawn in from the left, with a tick every 6° (longer every 5th). */
-private fun DrawScope.drawArcAndTicks(c: Offset, r: Float, progress: Float, ink: Color) {
+/** A faint dotted arc over the fan, [span] = (from, to) in ring degrees, drawn in from the left. */
+private fun DrawScope.drawSoftArc(c: Offset, r: Float, span: Pair<Float, Float>, progress: Float, ink: Color) {
     if (progress <= 0f) return
+    val (from, to) = span
     drawArc(
-        ink, startAngle = 180f, sweepAngle = 180f * progress, useCenter = false,
-        topLeft = c - Offset(r, r), size = Size(2 * r, 2 * r), style = Stroke(1.dp.toPx()),
+        ink, startAngle = -from, sweepAngle = (from - to) * progress, useCenter = false,
+        topLeft = c - Offset(r, r), size = Size(2 * r, 2 * r),
+        style = Stroke(1.5.dp.toPx(), cap = StrokeCap.Round, pathEffect = PathEffect.dashPathEffect(floatArrayOf(0.1f, 7.dp.toPx()))),
     )
-    var k = 0
-    while (k * TICK_STEP <= 180f * progress + 0.01f) {
-        val a = (180f - k * TICK_STEP) * PI.toFloat() / 180f
-        val len = (if (k % 5 == 0) 9.dp else 4.dp).toPx()
-        val dir = Offset(cos(a), -sin(a))
-        drawLine(ink, c + dir * r, c + dir * (r + len), strokeWidth = 1.dp.toPx(), cap = StrokeCap.Round)
-        k++
-    }
 }
 
 /**
- * The inner dotted arc and its stars. For the aimed slot ([aimAngle]) the three stars nearest
- * it join into a small constellation, as strong as the seal is swollen ([join]).
+ * Small stars scattered inside the fan, each twinkling on its own beat ([twinkle] is the ring's
+ * breath, 0..1). For the aimed slot ([aimAngle]) the three stars nearest it join into a small
+ * constellation, as strong as the seal is swollen ([join]).
  */
-private fun DrawScope.drawInnerStars(c: Offset, r: Float, progress: Float, quiet: Color, aimAngle: Float?, join: Float) {
+private fun DrawScope.drawInnerStars(
+    c: Offset, r: Float, span: Pair<Float, Float>, progress: Float, quiet: Color, twinkle: Float, aimAngle: Float?, join: Float,
+) {
     if (progress <= 0f) return
-    drawArc(
-        quiet.copy(alpha = quiet.alpha * progress), startAngle = 180f, sweepAngle = 180f, useCenter = false,
-        topLeft = c - Offset(r, r), size = Size(2 * r, 2 * r),
-        style = Stroke(0.75.dp.toPx(), cap = StrokeCap.Round, pathEffect = PathEffect.dashPathEffect(floatArrayOf(1.dp.toPx(), 5.dp.toPx()))),
-    )
-    fun at(angle: Float): Offset {
-        val a = angle * PI.toFloat() / 180f
-        return c + Offset(cos(a), -sin(a)) * r
+    val (from, to) = span
+    val angles = STAR_FRACTIONS.map { f -> from + (to - from) * f }
+    fun at(i: Int): Offset {
+        val a = angles[i] * PI.toFloat() / 180f
+        val rr = r * STAR_DEPTHS[i]
+        return c + Offset(cos(a), -sin(a)) * rr
     }
-    STAR_ANGLES.forEachIndexed { i, a ->
-        drawStar(at(a), (if (i % 2 == 0) 2.2.dp else 3.2.dp).toPx(), quiet.copy(alpha = quiet.alpha * progress))
+    angles.indices.forEach { i ->
+        val beat = 0.55f + 0.45f * sin((twinkle * 2f + i * 0.37f) * 2f * PI.toFloat())
+        drawStar(at(i), (if (i % 2 == 0) 2.4.dp else 3.4.dp).toPx(), quiet.copy(alpha = quiet.alpha * progress * beat))
     }
     if (aimAngle != null && join > 0f) {
-        val near = STAR_ANGLES.sortedBy { abs(it - aimAngle) }.take(3).sortedDescending()
+        val near = angles.indices.sortedBy { abs(angles[it] - aimAngle) }.take(3).sortedBy { angles[it] }
         val path = Path().apply {
-            near.forEachIndexed { i, a -> val p = at(a); if (i == 0) moveTo(p.x, p.y) else lineTo(p.x, p.y) }
+            near.forEachIndexed { k, i -> val p = at(i); if (k == 0) moveTo(p.x, p.y) else lineTo(p.x, p.y) }
         }
-        drawPath(path, quiet.copy(alpha = quiet.alpha * 0.7f * join), style = Stroke(0.6.dp.toPx()))
+        drawPath(path, quiet.copy(alpha = quiet.alpha * 0.6f * join), style = Stroke(0.75.dp.toPx(), cap = StrokeCap.Round))
     }
 }
 

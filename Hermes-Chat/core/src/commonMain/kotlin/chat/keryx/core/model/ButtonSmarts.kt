@@ -210,12 +210,11 @@ object ButtonGroups {
 
 /**
  * Where things sit on the mascot's ring: coins along a half circle above the face, left to
- * right, and "More" after a small gap. Angles are in degrees, counter-clockwise from 3 o'clock
+ * right, centred over the face, and "More" after a small gap. Angles are in degrees, counter-clockwise from 3 o'clock
  * (180 = straight left, 90 = straight up), so y grows UP here; the screen flips it.
  */
 object RingGeometry {
-    /** The first coin, just above straight left; then one every [STEP]. */
-    const val FIRST = 172f
+    /** One coin every [STEP]; the whole fan, More included, is centred straight up. */
     const val STEP = 26f
     /** The gap before More reads as a gap, not as one more coin. */
     const val MORE_GAP = 40f
@@ -229,9 +228,10 @@ object RingGeometry {
     /** The angles of [coins] coins and then More (the last one). */
     fun slots(coins: Int): List<Float> {
         val n = coins.coerceIn(0, RingRank.MAX)
-        val coinAngles = (0 until n).map { FIRST - STEP * it }
-        val more = (coinAngles.lastOrNull()?.minus(MORE_GAP)) ?: 90f
-        return coinAngles + more
+        if (n == 0) return listOf(90f)
+        val first = 90f + (STEP * (n - 1) + MORE_GAP) / 2f
+        val coinAngles = (0 until n).map { first - STEP * it }
+        return coinAngles + (coinAngles.last() - MORE_GAP)
     }
 
     /** A slot's centre as (x, y) from the face's centre, screen axes (y down), for [radius]. */

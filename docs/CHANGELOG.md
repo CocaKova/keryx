@@ -5,6 +5,14 @@ each entry's facts cross-checked against the shipped source. Some versions never
 marked, and their numbers come from the version header in their own plan doc plus the commit that names
 them.
 
+## 3.2.0-beta.15 · versionCode 183 (pre-release)
+
+- **A softer ring.** The ring's readout no longer draws two screen-sized stars over the button's
+  name. The buttons now fan out centred over the agent's face instead of bunching on the left.
+  The ruler ticks are gone: a faint dotted arc and a few twinkling stars take their place, the
+  buttons float up out of the face and drift gently while the ring is open, the line to the one
+  you aim at is a trail of dots in your accent, and the outlines are lighter.
+
 ## 3.2.0-beta.14 · versionCode 182 (pre-release)
 
 - **Thinking shows again on Hermes 1.0.** Hermes 1.0 only streams a chat's thinking when the chat
