@@ -5,6 +5,14 @@ each entry's facts cross-checked against the shipped source. Some versions never
 marked, and their numbers come from the version header in their own plan doc plus the commit that names
 them.
 
+## 3.2.0-beta.16 · versionCode 184 (pre-release)
+
+- **Silky streaming.** Text used to appear the moment it arrived, so whenever the connection
+  delivered a burst (often near the end of an answer) a whole block popped in at once. Keryx now
+  reveals the answer at the pace it has been arriving and eases any backlog in over about half a
+  second, and the finished message carries on from where the live one was instead of dropping
+  the rest in at the swap. Live thinking is paced the same way.
+
 ## 3.2.0-beta.15 · versionCode 183 (pre-release)
 
 - **A softer ring.** The ring's readout no longer draws two screen-sized stars over the button's

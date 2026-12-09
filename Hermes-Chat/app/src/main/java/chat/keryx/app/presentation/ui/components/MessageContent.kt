@@ -107,6 +107,30 @@ fun MessageContent(
      */
     inlineReasoning: Boolean = false,
 ) {
+    // Live text comes up at a steady pace instead of in network-sized bursts; a bubble that
+    // takes over from the live one keeps revealing from where it was ([PacedStream]).
+    val paced = rememberPacedStream(content, isStreaming, enabled = isAgent)
+    MessageContentBody(
+        content = paced.text,
+        textColor = textColor,
+        modifier = modifier,
+        isStreaming = isStreaming || paced.revealing,
+        isAgent = isAgent,
+        inlineTools = inlineTools,
+        inlineReasoning = inlineReasoning,
+    )
+}
+
+@Composable
+private fun MessageContentBody(
+    content: String,
+    textColor: Color,
+    modifier: Modifier,
+    isStreaming: Boolean,
+    isAgent: Boolean,
+    inlineTools: Boolean,
+    inlineReasoning: Boolean,
+) {
     // The gateway splits turns at tool-call boundaries and can leave several blank lines at the
     // edges of each piece (e.g. a step header stranded after 3 empty lines) — trim so bubbles
     // never open with dead space.
@@ -330,6 +354,70 @@ internal fun fenceLanguage(raw: String): String? {
 /** The code inside an indented (4-space) code block node: strip the indent prefix per line. */
 internal fun indentedCodeText(raw: String): String =
     raw.trim('\n').lines().joinToString("\n") { it.removePrefix("    ").removePrefix("\t") }
+
+/**
+ * The live answer's last reveal, process-wide, so the committed bubble that replaces the live one
+ * (a different composable, often a different list row) carries on from where the reveal was
+ * instead of popping the rest in at the handoff. Only fresh, matching text continues.
+ */
+private object PaceLedger {
+    @Volatile var text: String = ""
+    @Volatile var shown: Int = 0
+    @Volatile var atMs: Long = 0L
+    const val FRESH_MS = 4_000L
+    const val MIN_SHOWN = 20
+
+    fun record(text: String, shown: Int, nowMs: Long) { this.text = text; this.shown = shown; atMs = nowMs }
+
+    /** Where to start revealing [content] that isn't live itself, or null to show it whole. */
+    fun continueFrom(content: String, nowMs: Long): Int? {
+        val n = shown
+        val t = text
+        if (nowMs - atMs > FRESH_MS || n < MIN_SHOWN || n >= content.length || n > t.length) return null
+        return if (content.regionMatches(0, t, 0, n)) n else null
+    }
+}
+
+internal class PacedStream(val text: String, val revealing: Boolean)
+
+/**
+ * [content] as far as the reveal has got, re-read every frame while it is behind. Off ([enabled]
+ * false, a human's message) it is the content as is.
+ */
+@Composable
+internal fun rememberPacedStream(content: String, live: Boolean, enabled: Boolean = true): PacedStream {
+    if (!enabled) return PacedStream(content, false)
+    var pace by remember {
+        val now = System.currentTimeMillis()
+        val from = if (live) 0 else PaceLedger.continueFrom(content, now) ?: content.length
+        mutableStateOf(chat.keryx.core.model.StreamPace.start(content.length, now, from))
+    }
+    val latest by androidx.compose.runtime.rememberUpdatedState(content)
+    val liveNow by androidx.compose.runtime.rememberUpdatedState(live)
+    if (pace.lastLen != content.length) {
+        pace = chat.keryx.core.model.StreamPace.arrived(pace, content.length, System.currentTimeMillis())
+    }
+    val behind = pace.shown < content.length
+    LaunchedEffect(behind) {
+        if (!behind) return@LaunchedEffect
+        var last = -1L
+        while (true) {
+            val frame = withFrameMillis { it }
+            val dt = if (last < 0) 1f / 60f else (frame - last) / 1000f
+            last = frame
+            val text = latest
+            val next = chat.keryx.core.model.StreamPace.step(pace, text.length, dt, liveNow)
+            pace = next
+            PaceLedger.record(text, chat.keryx.core.model.StreamPace.cut(text, next.shown), System.currentTimeMillis())
+            if (next.shown >= text.length) break
+        }
+    }
+    if (!behind) {
+        if (live) PaceLedger.record(content, content.length, System.currentTimeMillis())
+        return PacedStream(content, false)
+    }
+    return PacedStream(content.substring(0, chat.keryx.core.model.StreamPace.cut(content, pace.shown)), true)
+}
 
 /** How long a freshly-arrived run of streamed characters takes to fade to full opacity. */
 private const val STREAM_FADE_MS = 320f
@@ -631,7 +719,7 @@ internal fun ReasoningCanvas(text: String, baseColor: Color, active: Boolean) {
             if (active) {
                 // Live reasoning settles in like ink, same as the answer stream.
                 FadingStreamText(
-                    text = text,
+                    text = rememberPacedStream(text, live = true).text,
                     textColor = muted,
                     style = reasonStyle,
                     modifier = Modifier.padding(start = 12.dp, end = 12.dp, bottom = 11.dp),
