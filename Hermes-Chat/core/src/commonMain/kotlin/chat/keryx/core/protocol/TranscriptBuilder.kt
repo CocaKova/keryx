@@ -105,6 +105,13 @@ object TranscriptBuilder {
                             markedNote(roomId, row)
                         else -> text(roomId, row, SenderType.ME)
                     }
+                    // A task still running when compaction struck is restated after the summary,
+                    // and the gateway's display read then drops the original request row, so the
+                    // chat opened on a tool call with no question above it. Show the restated
+                    // request as yours, unless your own row for it is still in the history.
+                    if (isCompactionCarryOver(row.content)) CompactionCarryOver.restatedRequest(row.content)
+                        ?.takeIf { ask -> rows.none { it.role == "user" && it.id != row.id && it.content.trim() == ask } }
+                        ?.let { ask -> out += text(roomId, row, SenderType.ME).copy(id = "${row.id}-ask", content = ask) }
                 }
                 "system" -> if (row.content.isNotBlank() && !DisplayKind.hidesText(row.displayKind)) {
                     out += if (isCompactionCarryOver(row.content)) text(roomId, row, SenderType.SYSTEM)
@@ -443,6 +450,22 @@ object CompactionCarryOver {
         val marker = t.indexOf("\n\n")
         val body = if (marker > 0 && t.startsWith("[CONTEXT COMPACTION")) t.substring(marker).trim() else t
         return body.ifBlank { t }
+    }
+
+    private const val END = "--- END OF CONTEXT SUMMARY"
+    private const val IN_PROGRESS = "[STILL IN PROGRESS"
+
+    /**
+     * The unfinished request the gateway restated after the summary, verified on the wire:
+     * "--- END OF CONTEXT SUMMARY … ---", a blank line, "[STILL IN PROGRESS — …]", then the
+     * request as it was sent. Null when the carry-over restates nothing.
+     */
+    fun restatedRequest(content: String): String? {
+        val end = content.lastIndexOf(END)
+        if (end < 0) return null
+        val after = content.substring(end).substringAfter('\n', "").trim()
+        if (!after.startsWith(IN_PROGRESS)) return null
+        return after.substringAfter(']', "").trim().ifBlank { null }
     }
 }
 

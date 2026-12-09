@@ -5,6 +5,13 @@ each entry's facts cross-checked against the shipped source. Some versions never
 marked, and their numbers come from the version header in their own plan doc plus the commit that names
 them.
 
+## 3.2.0-beta.18 · versionCode 186 (pre-release)
+
+- **Long tasks keep their question.** When a long-running task got compacted partway through, the
+  chat could open on a tool step with nothing above it, because the original request was no longer
+  in the history the gateway sends. Keryx now shows that request at the top again, as your message,
+  under the compaction divider. It never shows the same request twice.
+
 ## 3.2.0-beta.17 · versionCode 185 (pre-release)
 
 - **See what the agent is looking at.** When the agent checks a picture it made itself, such as a
