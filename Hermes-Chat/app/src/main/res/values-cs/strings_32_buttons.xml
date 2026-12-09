@@ -26,4 +26,8 @@
     <string name="btn32_fail_timeout">Agent neodpověděl včas.</string>
     <string name="btn32_fail_acted">Agent místo psaní tlačítka začal něco spouštět, tak byl zastaven.</string>
     <string name="btn32_fail_unreadable">Odpověď agenta nejde přečíst.</string>
+    <string name="btn32_keeps_going">Tohle můžete zavřít. Práce pokračuje a tlačítko na vás počká, až ho uložíte.</string>
+    <string name="btn32_ready">Tlačítko je připravené</string>
+    <string name="btn32_review">Zkontrolovat</string>
+    <string name="btn32_needs_look">Tlačítko se nepodařilo vytvořit</string>
 </resources>

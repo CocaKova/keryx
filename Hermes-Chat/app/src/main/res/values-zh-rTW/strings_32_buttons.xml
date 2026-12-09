@@ -26,4 +26,8 @@
     <string name="btn32_fail_timeout">代理沒有及時回答。</string>
     <string name="btn32_fail_acted">代理沒有寫按鈕，而是開始執行別的東西，所以被停下了。</string>
     <string name="btn32_fail_unreadable">讀不懂代理的回答。</string>
+    <string name="btn32_keeps_going">可以關閉這裡。它會繼續進行，按鈕會等你儲存。</string>
+    <string name="btn32_ready">你的按鈕已準備好</string>
+    <string name="btn32_review">查看</string>
+    <string name="btn32_needs_look">無法建立你的按鈕</string>
 </resources>

@@ -26,4 +26,8 @@
     <string name="btn32_fail_timeout">एजेंट ने समय पर जवाब नहीं दिया।</string>
     <string name="btn32_fail_acted">बटन लिखने के बजाय एजेंट कुछ चलाने लगा, इसलिए उसे रोक दिया गया।</string>
     <string name="btn32_fail_unreadable">एजेंट का जवाब पढ़ा नहीं जा सका।</string>
+    <string name="btn32_keeps_going">आप इसे बंद कर सकते हैं। काम चलता रहेगा, और बटन सहेजने के लिए आपका इंतज़ार करेगा।</string>
+    <string name="btn32_ready">आपका बटन तैयार है</string>
+    <string name="btn32_review">देखें</string>
+    <string name="btn32_needs_look">आपका बटन नहीं बन सका</string>
 </resources>

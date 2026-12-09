@@ -85,6 +85,15 @@ class ButtonBoard(
 
     private val _making = MutableStateFlow<Making?>(null)
     val making: StateFlow<Making?> = _making.asStateFlow()
+
+    /** Whether the sheet is on screen. A closed sheet does not stop the agent: the draft keeps
+     *  being written and waits (the drawer shows it) until it is saved or discarded. */
+    private val _sheetShown = MutableStateFlow(false)
+    val sheetShown: StateFlow<Boolean> = _sheetShown.asStateFlow()
+
+    /** An answer that landed while the sheet was closed: the screen offers to open it. */
+    private val _finishedAway = kotlinx.coroutines.flow.MutableSharedFlow<Making>(extraBufferCapacity = 1)
+    val finishedAway: kotlinx.coroutines.flow.SharedFlow<Making> = _finishedAway
     private var asking: Job? = null
     /** The turn and the chat the open sheet was asked about, for Retry. */
     private var askedAbout: Pair<String, ActionButtons.Turn>? = null
@@ -136,14 +145,33 @@ class ButtonBoard(
             asking?.cancel()
             askedAbout = null
             _making.value = Making.NothingRan
+            _sheetShown.value = true
             return
         }
         askedAbout = sessionId to turn
+        _sheetShown.value = true
         ask()
     }
 
     /** Ask again after a failure. */
-    fun retry() { if (askedAbout != null) ask() }
+    fun retry() { if (askedAbout != null) { _sheetShown.value = true; ask() } }
+
+    /**
+     * Put the sheet away without giving anything up: an agent still writing keeps writing, and a
+     * finished draft stays until it is saved or discarded. An answer with nothing to keep (no
+     * command, not a button, a failure) is simply closed.
+     */
+    fun hideMaking() {
+        when (_making.value) {
+            Making.Writing, is Making.Ready -> _sheetShown.value = false
+            else -> dismissMaking()
+        }
+    }
+
+    /** Bring the sheet back to whatever is being made. */
+    fun showMaking() {
+        if (_making.value != null) _sheetShown.value = true
+    }
 
     private fun ask() {
         val (sessionId, turn) = askedAbout ?: return
@@ -171,16 +199,20 @@ class ButtonBoard(
                     },
                 )
             }
-            if (_making.value == Making.Writing) _making.value = next
+            if (_making.value == Making.Writing) {
+                _making.value = next
+                if (!_sheetShown.value) _finishedAway.tryEmit(next)
+            }
         }
     }
 
-    /** Close the sheet; an ask still running is stopped (its session is closed and deleted). */
+    /** Give it up: an ask still running is stopped (its session is closed and deleted). */
     fun dismissMaking() {
         asking?.cancel()
         asking = null
         askedAbout = null
         _making.value = null
+        _sheetShown.value = false
     }
 
     fun create(label: String, draft: ActionButtons.Draft.Ready, onDone: (Result<Button>) -> Unit) {

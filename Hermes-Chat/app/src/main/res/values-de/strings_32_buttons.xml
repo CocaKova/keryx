@@ -26,4 +26,8 @@
     <string name="btn32_fail_timeout">Der Agent hat nicht rechtzeitig geantwortet.</string>
     <string name="btn32_fail_acted">Der Agent hat etwas ausgeführt, statt den Knopf zu schreiben, und wurde gestoppt.</string>
     <string name="btn32_fail_unreadable">Die Antwort des Agenten ließ sich nicht lesen.</string>
+    <string name="btn32_keeps_going">Du kannst das schließen. Es läuft weiter, und der Button wartet darauf, dass du ihn speicherst.</string>
+    <string name="btn32_ready">Dein Button ist fertig</string>
+    <string name="btn32_review">Ansehen</string>
+    <string name="btn32_needs_look">Dein Button konnte nicht erstellt werden</string>
 </resources>

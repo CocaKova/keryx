@@ -26,4 +26,8 @@
     <string name="btn32_fail_timeout">এজেন্ট সময়মতো উত্তর দেয়নি।</string>
     <string name="btn32_fail_acted">বোতাম লেখার বদলে এজেন্ট কিছু চালাতে শুরু করেছিল, তাই থামানো হয়েছে।</string>
     <string name="btn32_fail_unreadable">এজেন্টের উত্তর পড়া যায়নি।</string>
+    <string name="btn32_keeps_going">আপনি এটি বন্ধ করতে পারেন। কাজ চলতে থাকবে, আর বোতামটি সংরক্ষণের জন্য আপনার অপেক্ষায় থাকবে।</string>
+    <string name="btn32_ready">আপনার বোতাম তৈরি</string>
+    <string name="btn32_review">দেখুন</string>
+    <string name="btn32_needs_look">আপনার বোতাম তৈরি করা যায়নি</string>
 </resources>

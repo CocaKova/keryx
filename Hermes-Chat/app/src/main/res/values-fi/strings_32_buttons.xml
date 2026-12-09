@@ -26,4 +26,8 @@
     <string name="btn32_fail_timeout">Agentti ei vastannut ajoissa.</string>
     <string name="btn32_fail_acted">Agentti alkoi ajaa jotain painikkeen kirjoittamisen sijaan, joten se pysäytettiin.</string>
     <string name="btn32_fail_unreadable">Agentin vastausta ei voitu lukea.</string>
+    <string name="btn32_keeps_going">Voit sulkea tämän. Työ jatkuu, ja painike odottaa, että tallennat sen.</string>
+    <string name="btn32_ready">Painikkeesi on valmis</string>
+    <string name="btn32_review">Tarkista</string>
+    <string name="btn32_needs_look">Painiketta ei voitu tehdä</string>
 </resources>

@@ -26,4 +26,8 @@
     <string name="btn32_fail_timeout">Ajan zamanında yanıt vermedi.</string>
     <string name="btn32_fail_acted">Ajan düğmeyi yazmak yerine bir şey çalıştırmaya başladı, bu yüzden durduruldu.</string>
     <string name="btn32_fail_unreadable">Ajanın yanıtı okunamadı.</string>
+    <string name="btn32_keeps_going">Bunu kapatabilirsin. İşlem sürüyor ve düğme kaydetmen için seni bekliyor.</string>
+    <string name="btn32_ready">Düğmen hazır</string>
+    <string name="btn32_review">İncele</string>
+    <string name="btn32_needs_look">Düğmen oluşturulamadı</string>
 </resources>

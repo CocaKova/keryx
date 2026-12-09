@@ -26,4 +26,8 @@
     <string name="btn32_fail_timeout">Agen tidak menjawab tepat waktu.</string>
     <string name="btn32_fail_acted">Agen mulai menjalankan sesuatu alih-alih menulis tombol, jadi dihentikan.</string>
     <string name="btn32_fail_unreadable">Jawaban agen tidak bisa dibaca.</string>
+    <string name="btn32_keeps_going">Anda bisa menutup ini. Prosesnya tetap berjalan, dan tombol menunggu untuk Anda simpan.</string>
+    <string name="btn32_ready">Tombol Anda siap</string>
+    <string name="btn32_review">Tinjau</string>
+    <string name="btn32_needs_look">Tombol Anda tidak dapat dibuat</string>
 </resources>

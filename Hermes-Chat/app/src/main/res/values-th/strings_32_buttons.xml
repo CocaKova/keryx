@@ -26,4 +26,8 @@
     <string name="btn32_fail_timeout">เอเจนต์ไม่ตอบภายในเวลา</string>
     <string name="btn32_fail_acted">เอเจนต์เริ่มรันบางอย่างแทนการเขียนปุ่ม จึงถูกหยุด</string>
     <string name="btn32_fail_unreadable">อ่านคำตอบของเอเจนต์ไม่ได้</string>
+    <string name="btn32_keeps_going">ปิดหน้านี้ได้เลย งานยังดำเนินต่อ และปุ่มจะรอให้คุณบันทึก</string>
+    <string name="btn32_ready">ปุ่มของคุณพร้อมแล้ว</string>
+    <string name="btn32_review">ตรวจดู</string>
+    <string name="btn32_needs_look">สร้างปุ่มของคุณไม่ได้</string>
 </resources>

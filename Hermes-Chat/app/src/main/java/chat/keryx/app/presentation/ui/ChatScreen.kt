@@ -829,7 +829,7 @@ fun ChatScreen(
         MessageRowActions(viewModel, tts, messagesState, latestAwaiting, latestTts, latestSpeak, latestJump, buttonBoard)
     }
     // "Make this a button" (3.2): the sheet a message's Button action opens.
-    chat.keryx.app.presentation.ui.components.MakeButtonHost(onMade = { viewModel.toast(it) })
+    chat.keryx.app.presentation.ui.components.MakeButtonHost(onMade = { viewModel.toast(it) }, onNotice = { viewModel.notice(it) })
 
     // Background is supplied app-wide (gradient lives in HermesApp); keep this surface transparent.
     Box(modifier = modifier.fillMaxSize().imePadding()) {

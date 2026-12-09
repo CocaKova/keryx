@@ -26,4 +26,8 @@
     <string name="btn32_fail_timeout">لم يُجب الوكيل في الوقت المحدد.</string>
     <string name="btn32_fail_acted">بدأ الوكيل بتشغيل شيء بدل كتابة الزر، فأُوقف.</string>
     <string name="btn32_fail_unreadable">تعذّرت قراءة ردّ الوكيل.</string>
+    <string name="btn32_keeps_going">يمكنك إغلاق هذا. سيستمر العمل، وسينتظرك الزر لتحفظه.</string>
+    <string name="btn32_ready">زرّك جاهز</string>
+    <string name="btn32_review">مراجعة</string>
+    <string name="btn32_needs_look">تعذّر إنشاء زرّك</string>
 </resources>

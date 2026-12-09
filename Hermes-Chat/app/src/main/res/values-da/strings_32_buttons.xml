@@ -26,4 +26,8 @@
     <string name="btn32_fail_timeout">Agenten svarede ikke i tide.</string>
     <string name="btn32_fail_acted">Agenten begyndte at køre noget i stedet for at skrive knappen, så den blev stoppet.</string>
     <string name="btn32_fail_unreadable">Agentens svar kunne ikke læses.</string>
+    <string name="btn32_keeps_going">Du kan lukke dette. Det fortsætter, og knappen venter på, at du gemmer den.</string>
+    <string name="btn32_ready">Din knap er klar</string>
+    <string name="btn32_review">Gennemse</string>
+    <string name="btn32_needs_look">Din knap kunne ikke laves</string>
 </resources>

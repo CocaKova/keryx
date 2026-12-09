@@ -26,4 +26,8 @@
     <string name="btn32_fail_timeout">Ο πράκτορας δεν απάντησε εγκαίρως.</string>
     <string name="btn32_fail_acted">Ο πράκτορας άρχισε να τρέχει κάτι αντί να γράψει το κουμπί, οπότε σταμάτησε.</string>
     <string name="btn32_fail_unreadable">Η απάντηση του πράκτορα δεν διαβάζεται.</string>
+    <string name="btn32_keeps_going">Μπορείς να το κλείσεις. Συνεχίζει, και το κουμπί σε περιμένει να το αποθηκεύσεις.</string>
+    <string name="btn32_ready">Το κουμπί σου είναι έτοιμο</string>
+    <string name="btn32_review">Έλεγχος</string>
+    <string name="btn32_needs_look">Δεν ήταν δυνατό να φτιαχτεί το κουμπί σου</string>
 </resources>

@@ -26,4 +26,8 @@
     <string name="btn32_fail_timeout">Az ügynök nem válaszolt időben.</string>
     <string name="btn32_fail_acted">Az ügynök a gomb megírása helyett futtatni kezdett valamit, ezért leállítottuk.</string>
     <string name="btn32_fail_unreadable">Az ügynök válasza nem olvasható.</string>
+    <string name="btn32_keeps_going">Ezt bezárhatod. A munka folytatódik, és a gomb megvárja, hogy elmentsd.</string>
+    <string name="btn32_ready">Kész a gombod</string>
+    <string name="btn32_review">Megnézem</string>
+    <string name="btn32_needs_look">Nem sikerült elkészíteni a gombot</string>
 </resources>

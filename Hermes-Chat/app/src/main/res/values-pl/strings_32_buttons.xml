@@ -26,4 +26,8 @@
     <string name="btn32_fail_timeout">Agent nie odpowiedział na czas.</string>
     <string name="btn32_fail_acted">Agent zaczął coś uruchamiać zamiast pisać przycisk, więc został zatrzymany.</string>
     <string name="btn32_fail_unreadable">Nie udało się odczytać odpowiedzi agenta.</string>
+    <string name="btn32_keeps_going">Możesz to zamknąć. Praca trwa dalej, a przycisk poczeka, aż go zapiszesz.</string>
+    <string name="btn32_ready">Twój przycisk jest gotowy</string>
+    <string name="btn32_review">Przejrzyj</string>
+    <string name="btn32_needs_look">Nie udało się utworzyć przycisku</string>
 </resources>

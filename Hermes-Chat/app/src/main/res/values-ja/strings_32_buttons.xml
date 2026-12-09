@@ -26,4 +26,8 @@
     <string name="btn32_fail_timeout">エージェントが時間内に応答しませんでした。</string>
     <string name="btn32_fail_acted">エージェントがボタンを書く代わりに何かを実行し始めたため、停止しました。</string>
     <string name="btn32_fail_unreadable">エージェントの応答を読み取れませんでした。</string>
+    <string name="btn32_keeps_going">閉じても大丈夫です。作業は続き、ボタンは保存されるまで待っています。</string>
+    <string name="btn32_ready">ボタンの準備ができました</string>
+    <string name="btn32_review">確認</string>
+    <string name="btn32_needs_look">ボタンを作れませんでした</string>
 </resources>

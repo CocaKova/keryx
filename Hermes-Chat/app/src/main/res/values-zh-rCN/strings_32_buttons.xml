@@ -26,4 +26,8 @@
     <string name="btn32_fail_timeout">智能体没有及时回答。</string>
     <string name="btn32_fail_acted">智能体没有写按钮，而是开始运行别的东西，所以被停下了。</string>
     <string name="btn32_fail_unreadable">读不懂智能体的回答。</string>
+    <string name="btn32_keeps_going">可以关闭这里。它会继续进行，按钮会等你保存。</string>
+    <string name="btn32_ready">你的按钮已准备好</string>
+    <string name="btn32_review">查看</string>
+    <string name="btn32_needs_look">无法创建你的按钮</string>
 </resources>

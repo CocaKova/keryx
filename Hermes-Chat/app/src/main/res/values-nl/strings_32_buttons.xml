@@ -26,4 +26,8 @@
     <string name="btn32_fail_timeout">De agent antwoordde niet op tijd.</string>
     <string name="btn32_fail_acted">De agent begon iets uit te voeren in plaats van de knop te schrijven, dus is hij gestopt.</string>
     <string name="btn32_fail_unreadable">Het antwoord van de agent is niet te lezen.</string>
+    <string name="btn32_keeps_going">Je kunt dit sluiten. Het gaat door, en de knop wacht tot je hem opslaat.</string>
+    <string name="btn32_ready">Je knop is klaar</string>
+    <string name="btn32_review">Bekijken</string>
+    <string name="btn32_needs_look">Je knop kon niet worden gemaakt</string>
 </resources>

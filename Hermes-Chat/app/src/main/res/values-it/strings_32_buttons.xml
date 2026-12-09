@@ -26,4 +26,8 @@
     <string name="btn32_fail_timeout">L\'agente non ha risposto in tempo.</string>
     <string name="btn32_fail_acted">L\'agente ha iniziato a eseguire qualcosa invece di scrivere il pulsante, quindi è stato fermato.</string>
     <string name="btn32_fail_unreadable">Impossibile leggere la risposta dell\'agente.</string>
+    <string name="btn32_keeps_going">Puoi chiudere qui. Continua, e il pulsante ti aspetta per essere salvato.</string>
+    <string name="btn32_ready">Il tuo pulsante è pronto</string>
+    <string name="btn32_review">Rivedi</string>
+    <string name="btn32_needs_look">Non è stato possibile creare il pulsante</string>
 </resources>

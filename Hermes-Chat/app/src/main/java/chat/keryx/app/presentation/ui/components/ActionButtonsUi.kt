@@ -30,6 +30,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -63,13 +64,28 @@ fun rememberButtonBoard(): ButtonBoard? {
     return remember(ctx) { (ctx as? KeryxApp)?.buttons }
 }
 
-/** Shows the sheet while a message's "Button" action has one in the making. Place once per screen. */
+/**
+ * Shows the sheet while a message's "Button" action has one in the making. Place once per screen.
+ * Closing the sheet only puts it away: the agent keeps writing, and an answer that lands while it
+ * is closed comes back as a notice whose action reopens it ([onNotice]).
+ */
 @Composable
-fun MakeButtonHost(onMade: (String) -> Unit) {
+fun MakeButtonHost(onMade: (String) -> Unit, onNotice: (chat.keryx.app.presentation.KeryxNotice) -> Unit) {
     val board = rememberButtonBoard() ?: return
     val making by board.making.collectAsState()
+    val shown by board.sheetShown.collectAsState()
+    val readyText = stringResource(R.string.btn32_ready)
+    val failedText = stringResource(R.string.btn32_needs_look)
+    val reviewText = stringResource(R.string.btn32_review)
+    LaunchedEffect(board) {
+        board.finishedAway.collect { m ->
+            val text = if (m is ButtonBoard.Making.Ready) readyText else failedText
+            onNotice(chat.keryx.app.presentation.KeryxNotice(text, reviewText) { board.showMaking() })
+        }
+    }
     val m = making ?: return
-    MakeButtonSheet(m, board, onDismiss = { board.dismissMaking() }, onMade = onMade)
+    if (!shown) return
+    MakeButtonSheet(m, board, onDismiss = { board.hideMaking() }, onMade = onMade)
 }
 
 /**
@@ -90,10 +106,10 @@ private fun MakeButtonSheet(
             Modifier.fillMaxWidth().padding(horizontal = KeryxSpacing.gutter).padding(top = KeryxSpacing.s, bottom = KeryxSpacing.xl),
         ) {
             when (making) {
-                ButtonBoard.Making.Writing -> WritingView(onCancel = onDismiss)
-                ButtonBoard.Making.NothingRan -> AnswerView(stringResource(R.string.btn32_no_command), onDismiss)
+                ButtonBoard.Making.Writing -> WritingView(onCancel = { board.dismissMaking() })
+                ButtonBoard.Making.NothingRan -> AnswerView(stringResource(R.string.btn32_no_command), { board.dismissMaking() })
                 is ButtonBoard.Making.NotAButton ->
-                    AnswerView(making.reason.ifBlank { stringResource(R.string.btn32_not_button) }, onDismiss)
+                    AnswerView(making.reason.ifBlank { stringResource(R.string.btn32_not_button) }, { board.dismissMaking() })
                 is ButtonBoard.Making.Failed -> AnswerView(
                     stringResource(
                         when (making.why) {
@@ -103,7 +119,7 @@ private fun MakeButtonSheet(
                             ButtonBoard.Why.UNREADABLE -> R.string.btn32_fail_unreadable
                         },
                     ),
-                    onDismiss,
+                    { board.dismissMaking() },
                     onRetry = { board.retry() },
                 )
                 is ButtonBoard.Making.Ready -> DraftView(making.draft, board, onMade)
@@ -122,6 +138,12 @@ private fun ColumnScope.WritingView(onCancel: () -> Unit) {
             Text(stringResource(R.string.btn32_writing), fontSize = KeryxType.bodyLarge, color = MaterialTheme.colorScheme.onSurface)
             Text(
                 stringResource(R.string.btn32_writing_sub),
+                fontSize = KeryxType.caption,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(top = KeryxSpacing.xs),
+            )
+            Text(
+                stringResource(R.string.btn32_keeps_going),
                 fontSize = KeryxType.caption,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(top = KeryxSpacing.xs),
@@ -257,6 +279,12 @@ private fun ColumnScope.DraftView(draft: ActionButtons.Draft.Ready, board: Butto
         if (saving) CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp, color = MaterialTheme.colorScheme.onPrimary)
         else Text(stringResource(R.string.btn32_save))
     }
+    // A closed sheet keeps the draft; Discard is the way to let it go.
+    TextButton(
+        onClick = { haptics.press(); board.dismissMaking() },
+        enabled = !saving,
+        modifier = Modifier.align(Alignment.CenterHorizontally).padding(top = KeryxSpacing.xs),
+    ) { Text(stringResource(R.string.chat_discard)) }
 }
 
 /**
@@ -325,7 +353,11 @@ fun ButtonsStrip(modifier: Modifier = Modifier) {
     val board = rememberButtonBoard() ?: return
     val buttons by board.buttons.collectAsState()
     val runs by board.runs.collectAsState()
-    if (buttons.isEmpty() || !board.available) return
+    val making by board.making.collectAsState()
+    val sheetShown by board.sheetShown.collectAsState()
+    // A button being written (or written and waiting) while its sheet is closed.
+    val away = making?.takeIf { !sheetShown }
+    if ((buttons.isEmpty() && away == null) || !board.available) return
     val tap = rememberButtonTap(board)
     var managing by remember { mutableStateOf<ButtonBoard.Button?>(null) }
     val haptics = LocalKeryxHaptics.current
@@ -338,6 +370,7 @@ fun ButtonsStrip(modifier: Modifier = Modifier) {
                 .horizontalScroll(rememberScrollState())
                 .padding(horizontal = KeryxSpacing.gutter),
         ) {
+            away?.let { m -> DraftPill(m, onOpen = { haptics.press(); board.showMaking() }) }
             buttons.forEach { b ->
                 val source = remember { MutableInteractionSource() }
                 val shape = RoundedCornerShape(KeryxRadius.field)
@@ -385,6 +418,46 @@ fun ButtonsStrip(modifier: Modifier = Modifier) {
         }
     }
     managing?.let { b -> ButtonSheet(board, b, onDismiss = { managing = null }) }
+}
+
+/** The button still in the making, first in the drawer's row: tap to look at it. */
+@Composable
+private fun DraftPill(making: ButtonBoard.Making, onOpen: () -> Unit) {
+    val shape = RoundedCornerShape(KeryxRadius.field)
+    val ink = when (making) {
+        ButtonBoard.Making.Writing -> MaterialTheme.colorScheme.onSurfaceVariant
+        is ButtonBoard.Making.Ready -> MaterialTheme.colorScheme.primary
+        else -> MaterialTheme.colorScheme.error
+    }
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .clip(shape)
+            .keryxSunken(shape)
+            .keryxPressable(onClick = onOpen)
+            .heightIn(min = 40.dp)
+            .widthIn(max = 220.dp)
+            .padding(horizontal = KeryxSpacing.m, vertical = KeryxSpacing.s),
+    ) {
+        if (making == ButtonBoard.Making.Writing) {
+            CircularProgressIndicator(Modifier.size(14.dp), strokeWidth = 2.dp, color = ink)
+            Spacer(Modifier.width(KeryxSpacing.s))
+        }
+        Text(
+            stringResource(
+                when (making) {
+                    ButtonBoard.Making.Writing -> R.string.btn32_writing
+                    is ButtonBoard.Making.Ready -> R.string.btn32_ready
+                    else -> R.string.btn32_needs_look
+                },
+            ),
+            fontSize = KeryxType.body,
+            fontWeight = FontWeight.SemiBold,
+            color = ink,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
 }
 
 /**

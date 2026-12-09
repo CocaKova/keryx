@@ -26,4 +26,8 @@
     <string name="btn32_fail_timeout">Agentul nu a răspuns la timp.</string>
     <string name="btn32_fail_acted">Agentul a început să ruleze ceva în loc să scrie butonul, așa că a fost oprit.</string>
     <string name="btn32_fail_unreadable">Răspunsul agentului nu poate fi citit.</string>
+    <string name="btn32_keeps_going">Poți închide asta. Continuă, iar butonul te așteaptă să-l salvezi.</string>
+    <string name="btn32_ready">Butonul tău e gata</string>
+    <string name="btn32_review">Verifică</string>
+    <string name="btn32_needs_look">Butonul nu a putut fi creat</string>
 </resources>

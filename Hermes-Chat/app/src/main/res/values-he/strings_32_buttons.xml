@@ -26,4 +26,8 @@
     <string name="btn32_fail_timeout">הסוכן לא ענה בזמן.</string>
     <string name="btn32_fail_acted">הסוכן התחיל להריץ משהו במקום לכתוב את הכפתור, אז הוא נעצר.</string>
     <string name="btn32_fail_unreadable">לא ניתן לקרוא את התשובה של הסוכן.</string>
+    <string name="btn32_keeps_going">אפשר לסגור את זה. העבודה ממשיכה, והכפתור יחכה שתשמרו אותו.</string>
+    <string name="btn32_ready">הכפתור שלך מוכן</string>
+    <string name="btn32_review">סקירה</string>
+    <string name="btn32_needs_look">לא ניתן היה ליצור את הכפתור</string>
 </resources>

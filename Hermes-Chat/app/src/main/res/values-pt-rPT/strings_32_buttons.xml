@@ -26,4 +26,8 @@
     <string name="btn32_fail_timeout">O agente não respondeu a tempo.</string>
     <string name="btn32_fail_acted">O agente começou a executar algo em vez de escrever o botão, por isso foi parado.</string>
     <string name="btn32_fail_unreadable">Não foi possível ler a resposta do agente.</string>
+    <string name="btn32_keeps_going">Pode fechar isto. Continua a correr, e o botão espera que o guarde.</string>
+    <string name="btn32_ready">O seu botão está pronto</string>
+    <string name="btn32_review">Rever</string>
+    <string name="btn32_needs_look">Não foi possível criar o botão</string>
 </resources>

@@ -26,4 +26,8 @@
     <string name="btn32_fail_timeout">Агент не ответил вовремя.</string>
     <string name="btn32_fail_acted">Агент начал что-то запускать вместо того, чтобы написать кнопку, поэтому его остановили.</string>
     <string name="btn32_fail_unreadable">Не удалось прочитать ответ агента.</string>
+    <string name="btn32_keeps_going">Это можно закрыть. Работа продолжится, а кнопка подождёт, пока вы её сохраните.</string>
+    <string name="btn32_ready">Кнопка готова</string>
+    <string name="btn32_review">Посмотреть</string>
+    <string name="btn32_needs_look">Не удалось создать кнопку</string>
 </resources>

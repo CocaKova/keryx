@@ -26,4 +26,8 @@
     <string name="btn32_fail_timeout">Tác tử không trả lời kịp.</string>
     <string name="btn32_fail_acted">Tác tử bắt đầu chạy thứ gì đó thay vì viết nút, nên đã bị dừng.</string>
     <string name="btn32_fail_unreadable">Không đọc được câu trả lời của tác tử.</string>
+    <string name="btn32_keeps_going">Bạn có thể đóng mục này. Việc vẫn tiếp tục, và nút sẽ chờ bạn lưu.</string>
+    <string name="btn32_ready">Nút của bạn đã sẵn sàng</string>
+    <string name="btn32_review">Xem lại</string>
+    <string name="btn32_needs_look">Không tạo được nút của bạn</string>
 </resources>

@@ -39,4 +39,8 @@
     <string name="btn32_fail_timeout">The agent didn\'t answer in time.</string>
     <string name="btn32_fail_acted">The agent started running something instead of writing the button, so it was stopped.</string>
     <string name="btn32_fail_unreadable">The agent\'s answer couldn\'t be read.</string>
+    <string name="btn32_keeps_going">You can close this. It keeps going, and the button waits for you to save it.</string>
+    <string name="btn32_ready">Your button is ready</string>
+    <string name="btn32_review">Review</string>
+    <string name="btn32_needs_look">Your button couldn\'t be made</string>
 </resources>

@@ -26,4 +26,8 @@
     <string name="btn32_fail_timeout">에이전트가 제때 답하지 않았어요.</string>
     <string name="btn32_fail_acted">에이전트가 버튼을 쓰는 대신 무언가를 실행하기 시작해서 멈췄어요.</string>
     <string name="btn32_fail_unreadable">에이전트의 답을 읽을 수 없어요.</string>
+    <string name="btn32_keeps_going">이 창을 닫아도 됩니다. 작업은 계속되고, 버튼은 저장할 때까지 기다립니다.</string>
+    <string name="btn32_ready">버튼이 준비됐어요</string>
+    <string name="btn32_review">확인</string>
+    <string name="btn32_needs_look">버튼을 만들지 못했어요</string>
 </resources>
