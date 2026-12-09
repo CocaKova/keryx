@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="btn32_worked_out">De agent heeft ook uitgezocht</string>
+    <string name="btn32_acts_on">Werkt op</string>
+    <string name="btn32_knows">Weet of het %1$s of %2$s is</string>
+    <string name="btn32_turns_into">Wordt %1$s als het %2$s is</string>
+    <string name="btn32_while">als het %1$s is</string>
+    <string name="btn32_how_checks">Hoe hij de toestand controleert</string>
+    <string name="ring32_open">Je knoppen</string>
+    <string name="ring32_more">Meer</string>
+    <string name="ring32_more_all">Al je knoppen</string>
+    <string name="ring32_hint_drag">Schuif naar een knop en laat los</string>
+    <string name="ring32_hint_tap">Tik op een knop om hem uit te voeren</string>
+    <string name="ring32_let_go">Loslaten om uit te voeren</string>
+    <string name="ring32_let_go_more">Loslaten om ze allemaal te zien</string>
+    <string name="ring32_running">Bezig…</string>
+    <string name="ring32_tap_close">Tik ergens om te sluiten</string>
+    <string name="ring32_checking">controleren…</string>
+    <string name="ring32_age_now">zojuist</string>
+    <string name="ring32_age_min">%1$d min geleden</string>
+    <string name="ring32_age_h">%1$d u geleden</string>
+    <string name="ring32_age_d">%1$d d geleden</string>
+    <string name="ring32_find">Knop zoeken</string>
+    <string name="ring32_back">Terug naar de ring</string>
+    <string name="ring32_other">Overig</string>
+    <string name="ring32_on_ring">Op je ring</string>
+    <string name="ring32_footer">Op je ring. Houd een knop ingedrukt om hem daar te houden.</string>
+    <string name="ring32_keep">Op de ring houden</string>
+    <string name="ring32_unkeep">Van de ring halen</string>
+    <string name="ring32_edit">Hernoemen of verwijderen</string>
+    <string name="ring32_becomes">wordt %1$s als het %2$s is</string>
+    <string name="ring32_no_match">Geen knop gevonden</string>
+</resources>

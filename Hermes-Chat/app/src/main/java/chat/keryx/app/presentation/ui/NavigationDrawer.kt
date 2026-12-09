@@ -412,7 +412,11 @@ fun NavigationDrawerContent(
             LaunchedEffect(drawerVisible) {
                 if (drawerVisible) {
                     // Action buttons (3.2): renamed or removed on another phone or the Desktop.
-                    if (direct) buttonBoard?.refresh()
+                    if (direct) {
+                        buttonBoard?.refresh()
+                        // Toggles say what a tap will do: a state gone stale is checked again.
+                        buttonBoard?.freshen()
+                    }
                     // The agent page's pet (its hero wears it); fetched lazily, as before.
                     if (petInfo == null) viewModel.pet.refreshPet()
                     // The project chips' probe (no-op on Matrix).

@@ -1449,7 +1449,18 @@ fun ChatScreen(
                     },
                 )
             }
+            // The agent's face on the status line opens the buttons' ring (3.2): direct door only,
+            // where buttons live. With none yet, holding it says how to make the first.
+            val ringFace: (@Composable () -> Unit)? = if (isDirect && workingFace != null && buttonBoard != null) ({
+                val ringButtons by buttonBoard.buttons.collectAsState()
+                chat.keryx.app.presentation.ui.components.MascotRingTrigger(
+                    face = workingFace,
+                    hasButtons = ringButtons.isNotEmpty(),
+                    onHint = { viewModel.toast(context.getString(R.string.btn32_none)) },
+                )
+            }) else null
             Composer(
+                ringFace = ringFace,
                 agents = agentChoice,
                 agentName = chatAgentName,
                 ringCacheWarm = (cacheHit ?: 0) >= 80,

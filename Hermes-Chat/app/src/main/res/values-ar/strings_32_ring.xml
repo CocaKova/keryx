@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="btn32_worked_out">عرف الوكيل أيضًا</string>
+    <string name="btn32_acts_on">يعمل على</string>
+    <string name="btn32_knows">يعرف إن كان %1$s أو %2$s</string>
+    <string name="btn32_turns_into">يصبح %1$s عندما يكون %2$s</string>
+    <string name="btn32_while">عندما يكون %1$s</string>
+    <string name="btn32_how_checks">كيف يتحقق من الحالة</string>
+    <string name="ring32_open">أزرارك</string>
+    <string name="ring32_more">المزيد</string>
+    <string name="ring32_more_all">كل أزرارك</string>
+    <string name="ring32_hint_drag">مرّر إلى زر ثم ارفع إصبعك</string>
+    <string name="ring32_hint_tap">اضغط زرًا لتشغيله</string>
+    <string name="ring32_let_go">ارفع إصبعك للتشغيل</string>
+    <string name="ring32_let_go_more">ارفع إصبعك لرؤيتها كلها</string>
+    <string name="ring32_running">يعمل…</string>
+    <string name="ring32_tap_close">اضغط في أي مكان للإغلاق</string>
+    <string name="ring32_checking">جارٍ التحقق…</string>
+    <string name="ring32_age_now">الآن</string>
+    <string name="ring32_age_min">قبل %1$d د</string>
+    <string name="ring32_age_h">قبل %1$d س</string>
+    <string name="ring32_age_d">قبل %1$d ي</string>
+    <string name="ring32_find">ابحث عن زر</string>
+    <string name="ring32_back">العودة إلى الحلقة</string>
+    <string name="ring32_other">أخرى</string>
+    <string name="ring32_on_ring">على حلقتك</string>
+    <string name="ring32_footer">على حلقتك. اضغط مطولًا على زر لإبقائه هناك.</string>
+    <string name="ring32_keep">إبقاء على الحلقة</string>
+    <string name="ring32_unkeep">إزالة من الحلقة</string>
+    <string name="ring32_edit">إعادة التسمية أو الحذف</string>
+    <string name="ring32_becomes">يصبح %1$s عندما يكون %2$s</string>
+    <string name="ring32_no_match">لا يوجد زر مطابق</string>
+</resources>

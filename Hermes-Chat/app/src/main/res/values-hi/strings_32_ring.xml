@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="btn32_worked_out">एजेंट ने यह भी पता लगाया</string>
+    <string name="btn32_acts_on">किस पर काम करता है</string>
+    <string name="btn32_knows">जानता है कि यह %1$s है या %2$s</string>
+    <string name="btn32_turns_into">%2$s होने पर %1$s बन जाता है</string>
+    <string name="btn32_while">जब %1$s हो</string>
+    <string name="btn32_how_checks">स्थिति कैसे जाँचता है</string>
+    <string name="ring32_open">आपके बटन</string>
+    <string name="ring32_more">और</string>
+    <string name="ring32_more_all">आपके सभी बटन</string>
+    <string name="ring32_hint_drag">किसी बटन तक खिसकाएँ और छोड़ दें</string>
+    <string name="ring32_hint_tap">चलाने के लिए किसी बटन पर टैप करें</string>
+    <string name="ring32_let_go">चलाने के लिए छोड़ें</string>
+    <string name="ring32_let_go_more">सब देखने के लिए छोड़ें</string>
+    <string name="ring32_running">चल रहा है…</string>
+    <string name="ring32_tap_close">बंद करने के लिए कहीं भी टैप करें</string>
+    <string name="ring32_checking">जाँच हो रही है…</string>
+    <string name="ring32_age_now">अभी</string>
+    <string name="ring32_age_min">%1$d मिनट पहले</string>
+    <string name="ring32_age_h">%1$d घंटे पहले</string>
+    <string name="ring32_age_d">%1$d दिन पहले</string>
+    <string name="ring32_find">बटन खोजें</string>
+    <string name="ring32_back">रिंग पर वापस</string>
+    <string name="ring32_other">अन्य</string>
+    <string name="ring32_on_ring">आपकी रिंग पर</string>
+    <string name="ring32_footer">आपकी रिंग पर। किसी बटन को वहाँ रखने के लिए उसे देर तक दबाएँ।</string>
+    <string name="ring32_keep">रिंग पर रखें</string>
+    <string name="ring32_unkeep">रिंग से हटाएँ</string>
+    <string name="ring32_edit">नाम बदलें या हटाएँ</string>
+    <string name="ring32_becomes">%2$s होने पर %1$s बन जाता है</string>
+    <string name="ring32_no_match">कोई बटन मेल नहीं खाता</string>
+</resources>

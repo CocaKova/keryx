@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="btn32_worked_out">에이전트가 함께 알아낸 것</string>
+    <string name="btn32_acts_on">대상</string>
+    <string name="btn32_knows">%1$s인지 %2$s인지 압니다</string>
+    <string name="btn32_turns_into">%2$s일 때 %1$s(으)로 바뀜</string>
+    <string name="btn32_while">%1$s일 때</string>
+    <string name="btn32_how_checks">상태 확인 방법</string>
+    <string name="ring32_open">내 버튼</string>
+    <string name="ring32_more">더보기</string>
+    <string name="ring32_more_all">모든 버튼</string>
+    <string name="ring32_hint_drag">버튼으로 밀어서 놓기</string>
+    <string name="ring32_hint_tap">버튼을 탭해 실행</string>
+    <string name="ring32_let_go">놓으면 실행</string>
+    <string name="ring32_let_go_more">놓으면 모두 보기</string>
+    <string name="ring32_running">실행 중…</string>
+    <string name="ring32_tap_close">아무 곳이나 탭해 닫기</string>
+    <string name="ring32_checking">확인 중…</string>
+    <string name="ring32_age_now">방금</string>
+    <string name="ring32_age_min">%1$d분 전</string>
+    <string name="ring32_age_h">%1$d시간 전</string>
+    <string name="ring32_age_d">%1$d일 전</string>
+    <string name="ring32_find">버튼 찾기</string>
+    <string name="ring32_back">링으로 돌아가기</string>
+    <string name="ring32_other">기타</string>
+    <string name="ring32_on_ring">내 링에 있음</string>
+    <string name="ring32_footer">내 링에 있음. 버튼을 길게 누르면 링에 둘 수 있습니다.</string>
+    <string name="ring32_keep">링에 두기</string>
+    <string name="ring32_unkeep">링에서 빼기</string>
+    <string name="ring32_edit">이름 변경 또는 삭제</string>
+    <string name="ring32_becomes">%2$s일 때 %1$s(으)로 바뀜</string>
+    <string name="ring32_no_match">일치하는 버튼 없음</string>
+</resources>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 3.2 The mascot's ring and smarter buttons. Hold the agent's face by the composer: your
+     buttons fan out above it; slide to one and let go to run it. A toggle button reads as what
+     a tap WILL do, from the state its check last saw. A "button" is the user's word; never
+     "job", "cron" or "script" here. %1$s/%2$s in btn32_knows are the agent's two state words
+     (they may be in English); in the age lines %1$d is a number. -->
+<resources>
+    <string name="btn32_worked_out">The agent also worked out</string>
+    <string name="btn32_acts_on">Acts on</string>
+    <string name="btn32_knows">Knows if it\'s %1$s or %2$s</string>
+    <string name="btn32_turns_into">Turns into %1$s when %2$s</string>
+    <string name="btn32_while">while %1$s</string>
+    <string name="btn32_how_checks">How it checks the state</string>
+    <string name="ring32_open">Your buttons</string>
+    <string name="ring32_more">More</string>
+    <string name="ring32_more_all">All your buttons</string>
+    <string name="ring32_hint_drag">Slide to a button and let go</string>
+    <string name="ring32_hint_tap">Tap a button to run it</string>
+    <string name="ring32_let_go">Let go to run it</string>
+    <string name="ring32_let_go_more">Let go to see them all</string>
+    <string name="ring32_running">Running…</string>
+    <string name="ring32_tap_close">Tap anywhere to close</string>
+    <string name="ring32_checking">checking…</string>
+    <string name="ring32_age_now">just now</string>
+    <string name="ring32_age_min">%1$d min ago</string>
+    <string name="ring32_age_h">%1$d h ago</string>
+    <string name="ring32_age_d">%1$d d ago</string>
+    <string name="ring32_find">Find a button</string>
+    <string name="ring32_back">Back to the ring</string>
+    <string name="ring32_other">Other</string>
+    <string name="ring32_on_ring">On your ring</string>
+    <string name="ring32_footer">On your ring. Long-press a button to keep it there.</string>
+    <string name="ring32_keep">Keep on the ring</string>
+    <string name="ring32_unkeep">Take off the ring</string>
+    <string name="ring32_edit">Rename or delete</string>
+    <string name="ring32_becomes">becomes %1$s when %2$s</string>
+    <string name="ring32_no_match">No button matches</string>
+</resources>

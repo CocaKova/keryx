@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="btn32_worked_out">הסוכן גם הבין</string>
+    <string name="btn32_acts_on">פועל על</string>
+    <string name="btn32_knows">יודע אם הוא %1$s או %2$s</string>
+    <string name="btn32_turns_into">הופך ל%1$s כשהוא %2$s</string>
+    <string name="btn32_while">כשהוא %1$s</string>
+    <string name="btn32_how_checks">איך הוא בודק את המצב</string>
+    <string name="ring32_open">הכפתורים שלך</string>
+    <string name="ring32_more">עוד</string>
+    <string name="ring32_more_all">כל הכפתורים שלך</string>
+    <string name="ring32_hint_drag">החלק לכפתור ושחרר</string>
+    <string name="ring32_hint_tap">הקש על כפתור כדי להריץ אותו</string>
+    <string name="ring32_let_go">שחרר כדי להריץ</string>
+    <string name="ring32_let_go_more">שחרר כדי לראות את כולם</string>
+    <string name="ring32_running">רץ…</string>
+    <string name="ring32_tap_close">הקש בכל מקום כדי לסגור</string>
+    <string name="ring32_checking">בודק…</string>
+    <string name="ring32_age_now">הרגע</string>
+    <string name="ring32_age_min">לפני %1$d דק׳</string>
+    <string name="ring32_age_h">לפני %1$d שע׳</string>
+    <string name="ring32_age_d">לפני %1$d ימים</string>
+    <string name="ring32_find">חיפוש כפתור</string>
+    <string name="ring32_back">חזרה לטבעת</string>
+    <string name="ring32_other">אחר</string>
+    <string name="ring32_on_ring">בטבעת שלך</string>
+    <string name="ring32_footer">בטבעת שלך. לחץ לחיצה ארוכה על כפתור כדי להשאיר אותו שם.</string>
+    <string name="ring32_keep">להשאיר בטבעת</string>
+    <string name="ring32_unkeep">להוריד מהטבעת</string>
+    <string name="ring32_edit">שינוי שם או מחיקה</string>
+    <string name="ring32_becomes">הופך ל%1$s כשהוא %2$s</string>
+    <string name="ring32_no_match">אין כפתור מתאים</string>
+</resources>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="btn32_worked_out">Der Agent hat außerdem herausgefunden</string>
+    <string name="btn32_acts_on">Wirkt auf</string>
+    <string name="btn32_knows">Weiß, ob es %1$s oder %2$s ist</string>
+    <string name="btn32_turns_into">Wird zu %1$s, wenn %2$s</string>
+    <string name="btn32_while">wenn %1$s</string>
+    <string name="btn32_how_checks">So prüft er den Zustand</string>
+    <string name="ring32_open">Deine Knöpfe</string>
+    <string name="ring32_more">Mehr</string>
+    <string name="ring32_more_all">Alle deine Knöpfe</string>
+    <string name="ring32_hint_drag">Zu einem Knopf gleiten und loslassen</string>
+    <string name="ring32_hint_tap">Tippe auf einen Knopf, um ihn auszuführen</string>
+    <string name="ring32_let_go">Loslassen zum Ausführen</string>
+    <string name="ring32_let_go_more">Loslassen, um alle zu sehen</string>
+    <string name="ring32_running">Läuft…</string>
+    <string name="ring32_tap_close">Zum Schließen irgendwo tippen</string>
+    <string name="ring32_checking">wird geprüft…</string>
+    <string name="ring32_age_now">gerade eben</string>
+    <string name="ring32_age_min">vor %1$d Min.</string>
+    <string name="ring32_age_h">vor %1$d Std.</string>
+    <string name="ring32_age_d">vor %1$d T.</string>
+    <string name="ring32_find">Knopf suchen</string>
+    <string name="ring32_back">Zurück zum Ring</string>
+    <string name="ring32_other">Sonstiges</string>
+    <string name="ring32_on_ring">Auf deinem Ring</string>
+    <string name="ring32_footer">Auf deinem Ring. Drück lange auf einen Knopf, um ihn dort zu behalten.</string>
+    <string name="ring32_keep">Auf dem Ring behalten</string>
+    <string name="ring32_unkeep">Vom Ring nehmen</string>
+    <string name="ring32_edit">Umbenennen oder löschen</string>
+    <string name="ring32_becomes">wird zu %1$s, wenn %2$s</string>
+    <string name="ring32_no_match">Kein Knopf passt</string>
+</resources>

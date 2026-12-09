@@ -439,9 +439,12 @@ fun HermesApp(viewModel: ChatViewModel) {
         }
     }
 
+    // The buttons' ring (3.2): one per window, held here so it can cover the bar as well.
+    val mascotRing = remember { chat.keryx.app.presentation.ui.components.MascotRingState() }
     CompositionLocalProvider(
         chat.keryx.app.presentation.tour.LocalTourRegistry provides tourRegistry,
         chat.keryx.app.presentation.ui.components.LocalKeryxHaptics provides keryxHaptics,
+        chat.keryx.app.presentation.ui.components.LocalMascotRing provides mascotRing,
         chat.keryx.app.presentation.artifact.LocalArtifactOpener provides artifactOpener,
         chat.keryx.app.presentation.ui.components.LocalPhotoViewer provides photoViewer,
         chat.keryx.app.presentation.model3d.LocalModelViewer provides modelViewer,
@@ -949,6 +952,8 @@ fun HermesApp(viewModel: ChatViewModel) {
                 onDismiss = { showCall = false },
             )
         }
+        // Over the bar and the composer alike; composed only while it is up (or folding away).
+        chat.keryx.app.presentation.ui.components.MascotRingOverlay(mascotRing)
         }
     }
         },

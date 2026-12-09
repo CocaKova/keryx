@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="btn32_worked_out">Agent také zjistil</string>
+    <string name="btn32_acts_on">Působí na</string>
+    <string name="btn32_knows">Ví, jestli je %1$s, nebo %2$s</string>
+    <string name="btn32_turns_into">Změní se na %1$s, když je %2$s</string>
+    <string name="btn32_while">když je %1$s</string>
+    <string name="btn32_how_checks">Jak zjišťuje stav</string>
+    <string name="ring32_open">Vaše tlačítka</string>
+    <string name="ring32_more">Další</string>
+    <string name="ring32_more_all">Všechna vaše tlačítka</string>
+    <string name="ring32_hint_drag">Posuňte prst na tlačítko a pusťte</string>
+    <string name="ring32_hint_tap">Klepnutím tlačítko spustíte</string>
+    <string name="ring32_let_go">Pusťte pro spuštění</string>
+    <string name="ring32_let_go_more">Pusťte pro zobrazení všech</string>
+    <string name="ring32_running">Běží…</string>
+    <string name="ring32_tap_close">Zavřete klepnutím kamkoli</string>
+    <string name="ring32_checking">zjišťuji…</string>
+    <string name="ring32_age_now">právě teď</string>
+    <string name="ring32_age_min">před %1$d min</string>
+    <string name="ring32_age_h">před %1$d h</string>
+    <string name="ring32_age_d">před %1$d d</string>
+    <string name="ring32_find">Najít tlačítko</string>
+    <string name="ring32_back">Zpět na kruh</string>
+    <string name="ring32_other">Ostatní</string>
+    <string name="ring32_on_ring">Na vašem kruhu</string>
+    <string name="ring32_footer">Na vašem kruhu. Podržením tlačítka ho tam ponecháte.</string>
+    <string name="ring32_keep">Ponechat na kruhu</string>
+    <string name="ring32_unkeep">Odebrat z kruhu</string>
+    <string name="ring32_edit">Přejmenovat nebo smazat</string>
+    <string name="ring32_becomes">změní se na %1$s, když je %2$s</string>
+    <string name="ring32_no_match">Žádné tlačítko neodpovídá</string>
+</resources>

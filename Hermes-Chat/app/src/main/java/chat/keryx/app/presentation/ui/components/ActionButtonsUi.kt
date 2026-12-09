@@ -2,7 +2,10 @@ package chat.keryx.app.presentation.ui.components
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -12,6 +15,7 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -27,6 +31,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -39,6 +44,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -50,6 +59,8 @@ import chat.keryx.app.KeryxApp
 import chat.keryx.app.R
 import chat.keryx.app.buttons.ButtonBoard
 import chat.keryx.core.model.ActionButtons
+import chat.keryx.core.model.ButtonIcon
+import chat.keryx.core.model.ButtonStates
 
 /**
  * Action buttons on screen (3.2): the "Make this a button" sheet, the drawer's strip, the
@@ -171,7 +182,11 @@ private fun ColumnScope.AnswerView(text: String, onClose: () -> Unit, onRetry: (
     }
 }
 
-/** The agent's draft: name, what a tap does, the exact script on request, and Make button. */
+/**
+ * The agent's draft: name, what a tap does, what else it worked out (what the button acts on,
+ * and a toggle you can switch off to keep it one-way), the exact script on request, and Make
+ * button.
+ */
 @Composable
 private fun ColumnScope.DraftView(draft: ActionButtons.Draft.Ready, board: ButtonBoard, onMade: (String) -> Unit) {
     val haptics = LocalKeryxHaptics.current
@@ -179,6 +194,8 @@ private fun ColumnScope.DraftView(draft: ActionButtons.Draft.Ready, board: Butto
     var showScript by remember(draft) { mutableStateOf(false) }
     var saving by remember(draft) { mutableStateOf(false) }
     var error by remember(draft) { mutableStateOf<String?>(null) }
+    var useToggle by remember(draft) { mutableStateOf(draft.toggle != null) }
+    val toggle = draft.toggle?.takeIf { useToggle }
     val failedText = stringResource(R.string.btn32_make_failed, "%s")
     val madeText = stringResource(R.string.btn32_made, "%s")
     OutlinedTextField(
@@ -202,13 +219,14 @@ private fun ColumnScope.DraftView(draft: ActionButtons.Draft.Ready, board: Butto
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = Modifier.padding(top = KeryxSpacing.xs),
     )
-    if (draft.destructive) Text(
+    if (toggle?.destructive ?: draft.destructive) Text(
         stringResource(R.string.btn32_asks),
         fontSize = KeryxType.caption,
         color = MaterialTheme.colorScheme.error,
         modifier = Modifier.padding(top = KeryxSpacing.xs),
     )
-    Spacer(Modifier.padding(top = KeryxSpacing.s))
+    WorkedOut(draft, useToggle, enabled = !saving, onToggle = { haptics.commit(); useToggle = it })
+    Spacer(Modifier.padding(top = KeryxSpacing.xs))
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
@@ -233,22 +251,17 @@ private fun ColumnScope.DraftView(draft: ActionButtons.Draft.Ready, board: Butto
         )
     }
     AnimatedVisibility(visible = showScript, enter = keryxReveal(), exit = keryxConceal()) {
-        SelectionContainer {
-            Text(
-                draft.script,
-                fontFamily = FontFamily.Monospace,
-                fontSize = KeryxType.caption,
-                color = MaterialTheme.colorScheme.onSurface,
-                softWrap = false,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(max = 280.dp)
-                    .clip(RoundedCornerShape(KeryxRadius.chip))
-                    .keryxSunken(RoundedCornerShape(KeryxRadius.chip))
-                    .verticalScroll(rememberScrollState())
-                    .horizontalScroll(rememberScrollState())
-                    .padding(KeryxSpacing.m),
-            )
+        Column {
+            ScriptBlock(toggle?.script ?: draft.script)
+            if (toggle != null) {
+                Text(
+                    stringResource(R.string.btn32_how_checks),
+                    fontSize = KeryxType.caption,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(top = KeryxSpacing.m, bottom = KeryxSpacing.xs),
+                )
+                ScriptBlock(toggle.check)
+            }
         }
     }
     error?.let {
@@ -261,7 +274,7 @@ private fun ColumnScope.DraftView(draft: ActionButtons.Draft.Ready, board: Butto
             haptics.commit()
             saving = true
             error = null
-            board.create(label.trim(), draft) { result ->
+            board.create(label.trim(), draft, toggle = useToggle) { result ->
                 saving = false
                 result
                     .onSuccess { haptics.completion(); onMade(madeText.replace("%s", it.label)) }
@@ -287,18 +300,233 @@ private fun ColumnScope.DraftView(draft: ActionButtons.Draft.Ready, board: Butto
     ) { Text(stringResource(R.string.chat_discard)) }
 }
 
+/** A script exactly as it will run, scrollable both ways, selectable. */
+@Composable
+private fun ScriptBlock(script: String) {
+    SelectionContainer {
+        Text(
+            script,
+            fontFamily = FontFamily.Monospace,
+            fontSize = KeryxType.caption,
+            color = MaterialTheme.colorScheme.onSurface,
+            softWrap = false,
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(max = 280.dp)
+                .clip(RoundedCornerShape(KeryxRadius.chip))
+                .keryxSunken(RoundedCornerShape(KeryxRadius.chip))
+                .verticalScroll(rememberScrollState())
+                .horizontalScroll(rememberScrollState())
+                .padding(KeryxSpacing.m),
+        )
+    }
+}
+
+/**
+ * "The agent also worked out": a ruled list of what it named besides the script — what the
+ * button acts on, how it knows the state, and that it turns into its opposite (a switch: off
+ * keeps it a plain one-way button) — then, for a toggle, its two faces side by side.
+ */
+@Composable
+private fun WorkedOut(draft: ActionButtons.Draft.Ready, useToggle: Boolean, enabled: Boolean, onToggle: (Boolean) -> Unit) {
+    val t = draft.toggle
+    if (draft.target == null && t == null) return
+    val ink = MaterialTheme.colorScheme.onSurface
+    val rule = MaterialTheme.colorScheme.outlineVariant
+    Text(
+        stringResource(R.string.btn32_worked_out),
+        fontFamily = chat.keryx.app.theme.CinzelFamily,
+        fontSize = KeryxType.body,
+        fontWeight = FontWeight.SemiBold,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.padding(top = KeryxSpacing.xl),
+    )
+    Column(
+        Modifier
+            .padding(top = KeryxSpacing.s)
+            .fillMaxWidth()
+            .drawBehind { drawLine(ink, Offset.Zero, Offset(size.width, 0f), strokeWidth = 1.25.dp.toPx()) },
+    ) {
+        val rows = buildList<@Composable () -> Unit> {
+            draft.target?.let { target ->
+                add { WorkedRow(KeryxGlyphs.Screen, stringResource(R.string.btn32_acts_on)) { RowValue(target) } }
+            }
+            if (t != null) {
+                add {
+                    WorkedRow(KeryxGlyphs.Check, stringResource(R.string.btn32_knows, t.states[0], t.states[1])) {
+                        if (t.how.isNotBlank()) RowValue(t.how)
+                    }
+                }
+                add {
+                    val other = t.states[1]
+                    WorkedRow(
+                        KeryxGlyphs.Swap,
+                        stringResource(R.string.btn32_turns_into, t.labels[other].orEmpty(), other),
+                        modifier = Modifier.toggleable(
+                            value = useToggle,
+                            enabled = enabled,
+                            role = androidx.compose.ui.semantics.Role.Switch,
+                            onValueChange = onToggle,
+                        ),
+                    ) {
+                        // The row is the switch; this one only shows it.
+                        Switch(checked = useToggle, onCheckedChange = null, enabled = enabled)
+                    }
+                }
+            }
+        }
+        rows.forEachIndexed { i, row ->
+            if (i > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(rule))
+            row()
+        }
+    }
+    if (t != null) AnimatedVisibility(visible = useToggle, enter = keryxReveal(), exit = keryxConceal()) {
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(KeryxSpacing.s),
+            modifier = Modifier.fillMaxWidth().padding(top = KeryxSpacing.m),
+        ) {
+            t.states.forEachIndexed { i, state ->
+                ToggleFace(
+                    icon = ButtonIcon.pick(t.icons[state] ?: draft.icon, t.labels[state].orEmpty()).glyph,
+                    caption = stringResource(R.string.btn32_while, state),
+                    label = t.labels[state].orEmpty(),
+                    current = i == 0,
+                    modifier = Modifier.weight(1f),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun RowValue(text: String) {
+    Text(
+        text,
+        fontSize = KeryxType.bodyLarge,
+        fontWeight = FontWeight.Medium,
+        color = MaterialTheme.colorScheme.onSurface,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+        modifier = Modifier.widthIn(max = 160.dp),
+    )
+}
+
+@Composable
+private fun WorkedRow(icon: ImageVector, text: String, modifier: Modifier = Modifier, trailing: @Composable () -> Unit) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = modifier.fillMaxWidth().heightIn(min = KeryxSpacing.rowMin),
+    ) {
+        Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface, modifier = Modifier.size(18.dp))
+        Spacer(Modifier.width(KeryxSpacing.m))
+        Text(text, fontSize = KeryxType.bodyLarge, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.weight(1f))
+        Spacer(Modifier.width(KeryxSpacing.s))
+        trailing()
+    }
+}
+
+/** One face of a toggle: its icon in a small coin, "while awake", and what a tap does then. */
+@Composable
+private fun ToggleFace(icon: ImageVector, caption: String, label: String, current: Boolean, modifier: Modifier = Modifier) {
+    val ink = MaterialTheme.colorScheme.onSurface
+    val quiet = MaterialTheme.colorScheme.onSurfaceVariant
+    val accent = MaterialTheme.colorScheme.primary
+    val shape = RoundedCornerShape(KeryxRadius.card)
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = modifier
+            .drawBehind {
+                val w = (if (current) 1.25.dp else 1.dp).toPx()
+                drawRoundRect(
+                    color = if (current) ink else quiet,
+                    topLeft = Offset(w / 2, w / 2),
+                    size = androidx.compose.ui.geometry.Size(size.width - w, size.height - w),
+                    cornerRadius = androidx.compose.ui.geometry.CornerRadius(KeryxRadius.card.toPx()),
+                    style = androidx.compose.ui.graphics.drawscope.Stroke(
+                        width = w,
+                        pathEffect = if (current) null else androidx.compose.ui.graphics.PathEffect.dashPathEffect(floatArrayOf(4.dp.toPx(), 3.dp.toPx())),
+                    ),
+                )
+            }
+            .clip(shape)
+            .padding(KeryxSpacing.m),
+    ) {
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier
+                .size(32.dp)
+                .clip(androidx.compose.foundation.shape.CircleShape)
+                .background(if (current) accent else Color.Transparent)
+                .border(1.25.dp, ink, androidx.compose.foundation.shape.CircleShape),
+        ) {
+            Icon(icon, contentDescription = null, tint = if (current) contrastColorFor(accent) else ink, modifier = Modifier.size(18.dp))
+        }
+        Spacer(Modifier.width(KeryxSpacing.s))
+        Column(Modifier.weight(1f)) {
+            Text(caption, fontSize = KeryxType.caption, color = quiet, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(label, fontSize = KeryxType.bodyLarge, fontWeight = FontWeight.Medium, color = ink, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        }
+    }
+}
+
+/** A button's line icon, as Keryx draws it. */
+val ButtonIcon.glyph: ImageVector
+    get() = when (this) {
+        ButtonIcon.MOON -> KeryxGlyphs.Moon
+        ButtonIcon.SUN -> KeryxGlyphs.Sun
+        ButtonIcon.POWER -> KeryxGlyphs.Power
+        ButtonIcon.RESTART -> KeryxGlyphs.Refresh
+        ButtonIcon.LIGHT -> KeryxGlyphs.Bulb
+        ButtonIcon.LOCK -> KeryxGlyphs.Lock
+        ButtonIcon.UNLOCK -> KeryxGlyphs.LockOpen
+        ButtonIcon.PLAY -> KeryxGlyphs.Play
+        ButtonIcon.STOP -> KeryxGlyphs.StopSquare
+        ButtonIcon.DOWNLOAD -> KeryxGlyphs.Download
+        ButtonIcon.UPLOAD -> KeryxGlyphs.Upload
+        ButtonIcon.BROOM -> KeryxGlyphs.Broom
+        ButtonIcon.GAUGE -> KeryxGlyphs.Gauge
+        ButtonIcon.TERMINAL -> KeryxGlyphs.Terminal
+    }
+
+/** "asleep · 2 min ago", "checking…", or null when nothing is known about the state. */
+@Composable
+internal fun stateLine(known: ButtonStates.Known?, checking: Boolean, nowMs: Long): String? {
+    if (known == null) return if (checking) stringResource(R.string.ring32_checking) else null
+    val age = ButtonStates.age(known.atMs, nowMs)
+    val ago = when (age.unit) {
+        ButtonStates.AgeUnit.NOW -> stringResource(R.string.ring32_age_now)
+        ButtonStates.AgeUnit.MINUTES -> stringResource(R.string.ring32_age_min, age.n.toInt())
+        ButtonStates.AgeUnit.HOURS -> stringResource(R.string.ring32_age_h, age.n.toInt())
+        ButtonStates.AgeUnit.DAYS -> stringResource(R.string.ring32_age_d, age.n.toInt())
+    }
+    return known.state + " · " + if (checking) stringResource(R.string.ring32_checking) else ago
+}
+
+/** The time, ticking once a minute while shown, so "2 min ago" doesn't stand still. */
+@Composable
+internal fun rememberMinuteClock(): Long {
+    var now by remember { mutableStateOf(System.currentTimeMillis()) }
+    LaunchedEffect(Unit) {
+        while (true) {
+            kotlinx.coroutines.delay(60_000L - now % 60_000L)
+            now = System.currentTimeMillis()
+        }
+    }
+    return now
+}
+
 /**
  * A tap on a button: straight to a run, or — for one whose command could hurt if pressed by
  * mistake — through a "Run X?" that shows the command. Returns the tap; draws its own dialog.
  */
 @Composable
-fun rememberButtonTap(board: ButtonBoard): (ButtonBoard.Button) -> Unit {
+fun rememberButtonTap(board: ButtonBoard, onDeclined: () -> Unit = {}): (ButtonBoard.Button) -> Unit {
     var asking by remember { mutableStateOf<ButtonBoard.Button?>(null) }
     val haptics = LocalKeryxHaptics.current
     asking?.let { b ->
         AlertDialog(
             shape = RoundedCornerShape(KeryxRadius.sheet),
-            onDismissRequest = { asking = null },
+            onDismissRequest = { asking = null; onDeclined() },
             title = { Text(stringResource(R.string.btn32_run_q, b.label), fontSize = KeryxType.titleLarge) },
             text = {
                 Text(
@@ -314,7 +542,7 @@ fun rememberButtonTap(board: ButtonBoard): (ButtonBoard.Button) -> Unit {
                     Text(stringResource(R.string.btn32_run), color = MaterialTheme.colorScheme.error)
                 }
             },
-            dismissButton = { TextButton(onClick = { asking = null }) { Text(stringResource(R.string.mk_cancel)) } },
+            dismissButton = { TextButton(onClick = { asking = null; onDeclined() }) { Text(stringResource(R.string.mk_cancel)) } },
         )
     }
     return { b ->
@@ -324,7 +552,7 @@ fun rememberButtonTap(board: ButtonBoard): (ButtonBoard.Button) -> Unit {
 
 /** What a button is doing, as the glyph in front of its name. */
 @Composable
-private fun RunMark(run: ButtonBoard.Run?) {
+private fun RunMark(run: ButtonBoard.Run?, idle: ImageVector = KeryxGlyphs.Play) {
     val tint = when (run) {
         is ButtonBoard.Run.Over -> if (run.ok) KeryxStatus.good else MaterialTheme.colorScheme.error
         else -> MaterialTheme.colorScheme.primary
@@ -333,14 +561,14 @@ private fun RunMark(run: ButtonBoard.Run?) {
         when (run) {
             ButtonBoard.Run.Going -> CircularProgressIndicator(Modifier.size(14.dp), strokeWidth = 2.dp, color = tint)
             is ButtonBoard.Run.Over -> Icon(if (run.ok) KeryxGlyphs.Check else KeryxGlyphs.Close, contentDescription = null, tint = tint, modifier = Modifier.size(16.dp))
-            null -> Icon(KeryxGlyphs.Play, contentDescription = null, tint = tint, modifier = Modifier.size(16.dp))
+            null -> Icon(idle, contentDescription = null, tint = tint, modifier = Modifier.size(16.dp))
         }
     }
 }
 
 /** The words a finished run leaves beside its button. */
 @Composable
-private fun overLine(run: ButtonBoard.Run.Over): String =
+internal fun overLine(run: ButtonBoard.Run.Over): String =
     run.line.ifBlank { stringResource(if (run.ok) R.string.btn32_done else R.string.sched32_didnt_finish_short) }
 
 /**
@@ -353,6 +581,7 @@ fun ButtonsStrip(modifier: Modifier = Modifier) {
     val board = rememberButtonBoard() ?: return
     val buttons by board.buttons.collectAsState()
     val runs by board.runs.collectAsState()
+    val states by board.states.collectAsState()
     val making by board.making.collectAsState()
     val sheetShown by board.sheetShown.collectAsState()
     // A button being written (or written and waiting) while its sheet is closed.
@@ -390,10 +619,10 @@ fun ButtonsStrip(modifier: Modifier = Modifier) {
                         .widthIn(max = 220.dp)
                         .padding(horizontal = KeryxSpacing.m, vertical = KeryxSpacing.s),
                 ) {
-                    RunMark(runs[b.id])
+                    RunMark(runs[b.id], b.icon(states[b.id]).glyph)
                     Spacer(Modifier.width(KeryxSpacing.s))
                     Text(
-                        b.label,
+                        b.face(states[b.id]),
                         fontSize = KeryxType.body,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onSurface,
@@ -408,7 +637,7 @@ fun ButtonsStrip(modifier: Modifier = Modifier) {
         AnimatedVisibility(visible = last != null, enter = keryxReveal(), exit = keryxConceal()) {
             val (b, over) = last ?: return@AnimatedVisibility
             Text(
-                b.label + " · " + overLine(over),
+                b.face(states[b.id]) + " · " + overLine(over),
                 fontSize = KeryxType.caption,
                 color = if (over.ok) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.error,
                 maxLines = 2,
@@ -468,6 +697,7 @@ private fun DraftPill(making: ButtonBoard.Making, onOpen: () -> Unit) {
 fun ButtonsGroup(board: ButtonBoard) {
     val buttons by board.buttons.collectAsState()
     val runs by board.runs.collectAsState()
+    val states by board.states.collectAsState()
     if (buttons.isEmpty()) return
     var managing by remember { mutableStateOf<ButtonBoard.Button?>(null) }
     KeryxHubGroup(label = stringResource(R.string.btn32_buttons)) {
@@ -475,8 +705,8 @@ fun ButtonsGroup(board: ButtonBoard) {
             if (i > 0) KeryxHubDivider()
             val run = runs[b.id]
             KeryxHubRow(
-                icon = KeryxGlyphs.Play,
-                title = b.label,
+                icon = b.icon(states[b.id]).glyph,
+                title = b.face(states[b.id]),
                 subtitle = when (run) {
                     ButtonBoard.Run.Going -> "…"
                     is ButtonBoard.Run.Over -> overLine(run)
@@ -492,7 +722,7 @@ fun ButtonsGroup(board: ButtonBoard) {
 /** One button, opened: run it, rename it, see exactly what it runs, delete it. */
 @OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
-private fun ButtonSheet(board: ButtonBoard, button: ButtonBoard.Button, onDismiss: () -> Unit) {
+internal fun ButtonSheet(board: ButtonBoard, button: ButtonBoard.Button, onDismiss: () -> Unit) {
     val runs by board.runs.collectAsState()
     val haptics = LocalKeryxHaptics.current
     var label by remember(button.id) { mutableStateOf(button.label) }
@@ -589,6 +819,8 @@ fun ButtonsEmptyLine(modifier: Modifier = Modifier) {
 fun ButtonPickList(board: ButtonBoard, modifier: Modifier = Modifier) {
     val buttons by board.buttons.collectAsState()
     val runs by board.runs.collectAsState()
+    val states by board.states.collectAsState()
+    LaunchedEffect(buttons.size) { board.freshen() }
     val tap = rememberButtonTap(board)
     Column(modifier.fillMaxWidth()) {
         if (buttons.isEmpty()) {
@@ -606,11 +838,11 @@ fun ButtonPickList(board: ButtonBoard, modifier: Modifier = Modifier) {
                     .heightIn(min = KeryxSpacing.rowMin)
                     .padding(horizontal = KeryxSpacing.m, vertical = KeryxSpacing.s),
             ) {
-                RunMark(run)
+                RunMark(run, b.icon(states[b.id]).glyph)
                 Spacer(Modifier.width(KeryxSpacing.m))
                 Column(Modifier.weight(1f)) {
                     Text(
-                        b.label,
+                        b.face(states[b.id]),
                         fontSize = KeryxType.title,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onSurface,

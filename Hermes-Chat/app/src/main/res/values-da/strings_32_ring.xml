@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="btn32_worked_out">Agenten fandt også ud af</string>
+    <string name="btn32_acts_on">Virker på</string>
+    <string name="btn32_knows">Ved, om den er %1$s eller %2$s</string>
+    <string name="btn32_turns_into">Bliver til %1$s, når den er %2$s</string>
+    <string name="btn32_while">når den er %1$s</string>
+    <string name="btn32_how_checks">Sådan tjekker den tilstanden</string>
+    <string name="ring32_open">Dine knapper</string>
+    <string name="ring32_more">Mere</string>
+    <string name="ring32_more_all">Alle dine knapper</string>
+    <string name="ring32_hint_drag">Glid hen til en knap og slip</string>
+    <string name="ring32_hint_tap">Tryk på en knap for at køre den</string>
+    <string name="ring32_let_go">Slip for at køre</string>
+    <string name="ring32_let_go_more">Slip for at se dem alle</string>
+    <string name="ring32_running">Kører…</string>
+    <string name="ring32_tap_close">Tryk hvor som helst for at lukke</string>
+    <string name="ring32_checking">tjekker…</string>
+    <string name="ring32_age_now">lige nu</string>
+    <string name="ring32_age_min">for %1$d min. siden</string>
+    <string name="ring32_age_h">for %1$d t. siden</string>
+    <string name="ring32_age_d">for %1$d d. siden</string>
+    <string name="ring32_find">Find en knap</string>
+    <string name="ring32_back">Tilbage til ringen</string>
+    <string name="ring32_other">Andet</string>
+    <string name="ring32_on_ring">På din ring</string>
+    <string name="ring32_footer">På din ring. Tryk længe på en knap for at beholde den der.</string>
+    <string name="ring32_keep">Behold på ringen</string>
+    <string name="ring32_unkeep">Fjern fra ringen</string>
+    <string name="ring32_edit">Omdøb eller slet</string>
+    <string name="ring32_becomes">bliver til %1$s, når den er %2$s</string>
+    <string name="ring32_no_match">Ingen knap passer</string>
+</resources>

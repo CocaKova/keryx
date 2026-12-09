@@ -5,6 +5,18 @@ each entry's facts cross-checked against the shipped source. Some versions never
 marked, and their numbers come from the version header in their own plan doc plus the commit that names
 them.
 
+## 3.2.0-beta.13 · versionCode 181 (pre-release)
+
+- **The button ring.** Long-press the agent's small face next to the model name in a chat and
+  your buttons fan out on an ink dial. Slide toward one and let go to run it: it turns into a wax
+  seal and stamps. The last slot, More, opens every button, grouped by what it acts on, with
+  search. Long-press a button there to keep it on the ring. You can also let go first and tap.
+- **Buttons that know the state.** When an action has an opposite, like sleep and wake or on and
+  off, the agent makes the button a toggle with a quick status check. It reads as what a tap will
+  do ("Wake office-pc") with how old that knowledge is, and checks again before it acts.
+- Closing the "Make this a button" sheet no longer stops it: the agent keeps writing, and the
+  draft waits in the drawer with Review and Discard.
+
 ## 3.2.0-beta.12 · versionCode 180 (pre-release)
 
 - **The agent writes your button.** Making a button no longer asks you to pick shell commands.

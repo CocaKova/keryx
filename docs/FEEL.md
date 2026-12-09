@@ -80,6 +80,7 @@ One per surface. Status: planned, building, shipped.
 |---|---|---|
 | Chat: photos | Photos in one message form a stack you flick through. Tap to open full screen, where they grow from the stack, swipe between them, and drag down to put them back. | shipped (3.2.0-beta.1) |
 | Chat: the agent working | The chat's own agent lives in the slot under the newest message: it leans in and nods while you type, pops into work when you send, ripples and sways while it thinks, and hops off when the turn shows its first sign of life. | shipped (3.2.0-beta.4) |
+| Chat: buttons | Hold the agent's face by the composer: your buttons are dealt out of it onto an ink arc. The one you aim at swells into a wax seal and, when you let go, presses like a stamp while a few ink motes drift up. | building |
 | Chat: tools | Many tool calls form a deck. The top card is the one running; tap to fan the deck out. | planned |
 | Chat: rich blocks | Progress fills, charts draw and numbers count up as they scroll in. | planned |
 | Drawer / sessions | Pull past refresh and the mascot stretches out: release for a new chat, pull further for a call. | planned |

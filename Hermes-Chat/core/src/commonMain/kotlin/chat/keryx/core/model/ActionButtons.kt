@@ -35,6 +35,12 @@ object ActionButtons {
     /** The script's file name in the profile's `scripts/` folder. */
     const val SCRIPT_PREFIX = "keryx-button-"
     /**
+     * A toggle button's state check runs as a job of its own (`Button check: Sleep office-pc`,
+     * `keryx-check-….sh`): hidden from every list like the button, run only to read the state.
+     */
+    const val CHECK_NAME_PREFIX = "Button check: "
+    const val CHECK_PREFIX = "keryx-check-"
+    /**
      * A schedule that never comes round: every 100 years. Hermes has no "manual only" kind, and
      * a paused job will not do — Run now on a paused job RESUMES it (`claim_job_for_fire(force)`
      * → `_activate_job_record`), after which it would fire on its own. An enabled job far in the
@@ -126,10 +132,30 @@ object ActionButtons {
             append("- Leave out steps that were only there to figure things out (looking around, reading docs, listing jobs).\n")
             append("- If this can't be one fixed script (it needs judgment, or the right thing to do changes each time), say so instead.\n")
             append("- Don't run anything now and don't call tools: everything you need is above.\n\n")
+            append("Also say what the button acts on (\"target\"): a short name for the machine, device or service, ")
+            append("like \"office-pc\", \"living room lights\" or \"media server\". ")
+            append("And pick an \"icon\" from: ").append(ButtonIcon.KEYS.joinToString(", ")).append(".\n\n")
+            append("A toggle, only when it fits: if the action has a natural opposite (asleep/awake, on/off, running/stopped) ")
+            append("AND there is a cheap, safe way to tell which of the two the target is in right now, add \"toggle\":\n")
+            append("- \"toggle.script\": a second button script, by the same rules, that checks the state first, then does ")
+            append("whichever action is right (puts it to sleep if it's awake, wakes it if it's asleep), checks it worked, and ")
+            append("prints the outcome line, naming the state it left things in with one of the two state words ")
+            append("(\"office-pc is asleep\").\n")
+            append("- \"toggle.check\": a third script that only tells the state. No side effects at all, a timeout on every step, ")
+            append("done in a few seconds. Its LAST line is exactly one of the two state words. Exit 0 whenever it could tell.\n")
+            append("- \"toggle.states\": the two state words, short and lowercase. \"toggle.labels\": for each state, what a tap ")
+            append("does while it's in that state (2 to 5 words). \"toggle.icons\" (optional): an icon for each state. ")
+            append("\"toggle.how\": a few words on how the check tells, like \"by a ping\".\n")
+            append("- \"script\" stays the one-way action you did, for when the user wants a plain button.\n")
+            append("- No natural opposite, or no cheap safe check: leave \"toggle\" out. A one-way button is fine.\n\n")
             append("Reply with one ```json block and nothing else:\n")
             append("```json\n")
             append("{\"ok\": true, \"label\": \"2 to 5 word button name\", \"summary\": \"One plain sentence: what a tap does.\", ")
-            append("\"script\": \"#!/usr/bin/env bash\\n...\"}\n")
+            append("\"script\": \"#!/usr/bin/env bash\\n...\", \"target\": \"office-pc\", \"icon\": \"moon\", ")
+            append("\"toggle\": {\"states\": [\"awake\", \"asleep\"], ")
+            append("\"labels\": {\"awake\": \"Sleep office-pc\", \"asleep\": \"Wake office-pc\"}, ")
+            append("\"icons\": {\"awake\": \"moon\", \"asleep\": \"sun\"}, \"how\": \"by a ping\", ")
+            append("\"script\": \"#!/usr/bin/env bash\\n...\", \"check\": \"#!/usr/bin/env bash\\n...\"}}\n")
             append("```\n")
             append("or, when it can't be a button:\n")
             append("```json\n")
@@ -248,11 +274,40 @@ object ActionButtons {
 
     /** What the agent answered. */
     sealed interface Draft {
-        /** A button: the name (editable), one sentence of what a tap does, and the exact script. */
-        data class Ready(val label: String, val summary: String, val script: String, val destructive: Boolean) : Draft
+        /**
+         * A button: the name (editable), one sentence of what a tap does, the exact one-way
+         * script, and what the agent worked out besides ([target], [icon], [toggle]).
+         */
+        data class Ready(
+            val label: String,
+            val summary: String,
+            val script: String,
+            val destructive: Boolean,
+            val target: String? = null,
+            val icon: ButtonIcon? = null,
+            val toggle: ToggleDraft? = null,
+        ) : Draft
         /** Not a button, in the agent's own words (blank when it gave none). */
         data class NotAButton(val reason: String) : Draft
     }
+
+    /**
+     * The toggle half of a draft: the check-then-act [script], the side-effect-free [check],
+     * the two [states] and what a tap does in each ([labels]).
+     */
+    data class ToggleDraft(
+        val states: List<String>,
+        val labels: Map<String, String>,
+        val icons: Map<String, ButtonIcon>,
+        val how: String,
+        val script: String,
+        val check: String,
+        val destructive: Boolean,
+    )
+
+    const val MAX_STATE = 20
+    const val MAX_TARGET = 32
+    private val STATE_WORD = Regex("""^[\p{L}\p{N}][\p{L}\p{N} _-]*$""")
 
     private val FENCE = Regex("""```[ \t]*([A-Za-z]*)[ \t]*\n([\s\S]*?)\n?[ \t]*```""")
 
@@ -272,7 +327,49 @@ object ActionButtons {
         val script = cleanScript(o.str("script") ?: return null) ?: return null
         val label = clip(o.str("label").orEmpty()).ifBlank { suggestLabel(request) }
         val summary = oneLine(o.str("summary").orEmpty(), 200)
-        return Draft.Ready(label, summary, script, ShellRead.destructive(script))
+        val target = oneLine(o.str("target").orEmpty(), MAX_TARGET).trimEnd('…').trim().ifEmpty { null }
+        return Draft.Ready(
+            label, summary, script, ShellRead.destructive(script),
+            target = target,
+            icon = ButtonIcon.of(o.str("icon")),
+            toggle = (o["toggle"] as? JsonObject)?.let(::toggleOf),
+        )
+    }
+
+    /**
+     * The toggle, read strictly: two different short state words, a label for each, a toggle
+     * script and a check. Anything off and the toggle is dropped, never the button: a one-way
+     * button is a fine answer. A check that could change something (by [ShellRead]) is refused
+     * outright — it runs every time the ring opens.
+     */
+    internal fun toggleOf(t: JsonObject): ToggleDraft? {
+        val states = (t["states"] as? JsonArray)?.map { (it as? JsonPrimitive)?.takeIf { p -> p.isString }?.content ?: return null }
+            ?.map { it.replace(Regex("""\s+"""), " ").trim().lowercase() } ?: return null
+        if (states.size != 2 || states[0] == states[1]) return null
+        if (states.any { it.isEmpty() || it.length > MAX_STATE || !STATE_WORD.matches(it) }) return null
+        val labelsObj = t["labels"] as? JsonObject ?: return null
+        val labels = states.associateWith { st ->
+            val raw = labelsObj.entries.firstOrNull { it.key.trim().lowercase() == st }?.value
+            clip((raw as? JsonPrimitive)?.takeIf { it.isString }?.content.orEmpty()).ifBlank { return null }
+        }
+        if (labels.values.distinct().size != 2) return null
+        val iconsObj = t["icons"] as? JsonObject
+        val icons = states.mapNotNull { st ->
+            val raw = iconsObj?.entries?.firstOrNull { it.key.trim().lowercase() == st }?.value
+            ButtonIcon.of((raw as? JsonPrimitive)?.contentOrNull)?.let { st to it }
+        }.toMap()
+        val script = cleanScript(t.str("script") ?: return null) ?: return null
+        val check = cleanScript(t.str("check") ?: return null) ?: return null
+        if (ShellRead.destructive(check)) return null
+        return ToggleDraft(
+            states = states,
+            labels = labels,
+            icons = icons,
+            how = oneLine(t.str("how").orEmpty(), 40),
+            script = script,
+            check = check,
+            destructive = ShellRead.destructive(script),
+        )
     }
 
     private fun answerObject(reply: String): JsonObject? {
@@ -306,7 +403,7 @@ object ActionButtons {
     // --- The label -----------------------------------------------------------------------------
 
     private val LEAD = Regex(
-        """^(?:(?:hey|hi|hello|ok|okay|so|and|now|then|alright|sy|please|pls|plz|kindly|just|go ahead and|""" +
+        """^(?:(?:hey|hi|hello|ok|okay|so|and|now|then|alright|please|pls|plz|kindly|just|go ahead and|""" +
             """can you|could you|would you|will you|can u|could u|i want you to|i'd like you to|i need you to)\b[\s,:!-]*)+""",
         RegexOption.IGNORE_CASE,
     )
@@ -341,17 +438,32 @@ object ActionButtons {
 
     fun labelOf(name: String): String = name.removePrefix(NAME_PREFIX).trim().ifEmpty { name }
 
-    /** A stock job Keryx made into a button: a script job, under the button's name or script. */
+    /**
+     * A stock job Keryx made for a button — the button itself or its state check: a script job,
+     * under a button's name or script. Every list of jobs leaves these out.
+     */
     fun isButtonJob(name: String, script: String, noAgent: Boolean): Boolean =
-        noAgent && (script.substringAfterLast('/').startsWith(SCRIPT_PREFIX) || name.startsWith(NAME_PREFIX))
+        noAgent && (isCheckJob(name, script) ||
+            script.substringAfterLast('/').startsWith(SCRIPT_PREFIX) || name.startsWith(NAME_PREFIX))
+
+    /** A toggle button's state check (never shown as a button of its own). */
+    fun isCheckJob(name: String, script: String): Boolean =
+        script.substringAfterLast('/').startsWith(CHECK_PREFIX) || name.startsWith(CHECK_NAME_PREFIX)
+
+    fun checkNameOf(label: String): String = CHECK_NAME_PREFIX + clip(label)
 
     /** `keryx-button-put-office-pc-to-sleep-k3x9.sh` — [salt] keeps two same-named buttons apart. */
-    fun scriptName(label: String, salt: String): String {
+    fun scriptName(label: String, salt: String): String = fileName(SCRIPT_PREFIX, label, salt)
+
+    /** `keryx-check-put-office-pc-to-sleep-k3x9.sh`: the button's state check, same salt. */
+    fun checkScriptName(label: String, salt: String): String = fileName(CHECK_PREFIX, label, salt)
+
+    private fun fileName(prefix: String, label: String, salt: String): String {
         val slug = label.lowercase().map { if (it in 'a'..'z' || it in '0'..'9') it else '-' }
             .joinToString("").replace(Regex("-+"), "-").trim('-').take(32).trim('-')
             .ifEmpty { "button" }
         val tail = salt.lowercase().filter { it in 'a'..'z' || it in '0'..'9' }.take(8)
-        return SCRIPT_PREFIX + slug + (if (tail.isNotEmpty()) "-$tail" else "") + ".sh"
+        return prefix + slug + (if (tail.isNotEmpty()) "-$tail" else "") + ".sh"
     }
 
     private const val EXEC = "exec bash -lc '"
@@ -362,11 +474,72 @@ object ActionButtons {
      * ones. The script reads back verbatim through [commandOf], so the gateway stays the only
      * record of what a button runs.
      */
-    fun scriptBody(label: String, script: String): String =
+    fun scriptBody(label: String, script: String, meta: ButtonMeta? = null): String =
         "#!/usr/bin/env bash\n" +
             "# Keryx button: ${label.replace(Regex("""\s+"""), " ").trim()}\n" +
             "# Runs on its own when tapped, without the agent.\n" +
+            (meta?.let { META + metaJson(it) + "\n" } ?: "") +
             EXEC + script.trim().replace("'", "'\\''") + "'\n"
+
+    /** A toggle button's state check: the same wrapper, so [commandOf] reads it back too. */
+    fun checkBody(label: String, script: String): String =
+        "#!/usr/bin/env bash\n" +
+            "# Keryx button check: ${label.replace(Regex("""\s+"""), " ").trim()}\n" +
+            "# Only tells the state (its last line); changes nothing.\n" +
+            EXEC + script.trim().replace("'", "'\\''") + "'\n"
+
+    /** The comment line that carries a button's [ButtonMeta] at the head of its script. */
+    private const val META = "# keryx-meta: "
+
+    /** One line of JSON (newlines in values are escaped, so the comment never ends early). */
+    fun metaJson(meta: ButtonMeta): String = buildJsonObject {
+        put("v", 1)
+        meta.target?.let { put("target", it) }
+        meta.icon?.let { put("icon", it.key) }
+        if (meta.summary.isNotBlank()) put("summary", meta.summary)
+        meta.toggle?.let { t ->
+            put("toggle", buildJsonObject {
+                put("states", JsonArray(t.states.map { JsonPrimitive(it) }))
+                put("labels", JsonObject(t.labels.mapValues { JsonPrimitive(it.value) }))
+                if (t.icons.isNotEmpty()) put("icons", JsonObject(t.icons.mapValues { JsonPrimitive(it.value.key) }))
+                if (t.how.isNotBlank()) put("how", t.how)
+                put("check", t.check)
+            })
+        }
+    }.toString()
+
+    /**
+     * The [ButtonMeta] at the head of a button's script; null for a script without one (a button
+     * from before, or one written by hand) — a plain one-way button. A toggle whose check isn't
+     * a check file of ours, or whose states don't line up with its labels, is read as no toggle.
+     */
+    fun metaOf(file: String): ButtonMeta? {
+        val line = file.lineSequence().take(8).firstOrNull { it.startsWith(META) } ?: return null
+        val o = runCatching { json.parseToJsonElement(line.removePrefix(META)) as? JsonObject }.getOrNull() ?: return null
+        val t = o["toggle"] as? JsonObject
+        val toggle = t?.let {
+            val states = (it["states"] as? JsonArray)?.mapNotNull { e -> (e as? JsonPrimitive)?.contentOrNull } ?: return@let null
+            val labels = (it["labels"] as? JsonObject)?.mapNotNull { (k, v) -> (v as? JsonPrimitive)?.contentOrNull?.let { l -> k to l } }?.toMap()
+                ?: return@let null
+            val check = it.str("check").orEmpty()
+            if (states.size != 2 || states.any { s -> labels[s].isNullOrBlank() }) return@let null
+            if (!check.startsWith(CHECK_PREFIX) || '/' in check) return@let null
+            ButtonMeta.Toggle(
+                states = states,
+                labels = labels,
+                icons = (it["icons"] as? JsonObject)?.mapNotNull { (k, v) -> ButtonIcon.of((v as? JsonPrimitive)?.contentOrNull)?.let { ic -> k to ic } }
+                    ?.toMap().orEmpty(),
+                how = it.str("how").orEmpty(),
+                check = check,
+            )
+        }
+        return ButtonMeta(
+            target = o.str("target")?.trim()?.ifEmpty { null },
+            icon = ButtonIcon.of(o.str("icon")),
+            summary = o.str("summary").orEmpty(),
+            toggle = toggle,
+        )
+    }
 
     /** The script a button runs, read back from its file; null for a file Keryx didn't write. */
     fun commandOf(file: String): String? {
@@ -378,8 +551,8 @@ object ActionButtons {
     }
 
     /** `POST /api/cron/jobs` (dashboard, `CronJobCreate`): a script job that never fires itself. */
-    fun createBody(label: String, scriptFile: String): String = buildJsonObject {
-        put("name", nameOf(label))
+    fun createBody(label: String, scriptFile: String, check: Boolean = false): String = buildJsonObject {
+        put("name", if (check) checkNameOf(label) else nameOf(label))
         put("schedule", SCHEDULE)
         put("prompt", "")
         put("script", scriptFile)
@@ -389,9 +562,9 @@ object ActionButtons {
         put("catch_up", false)
     }.toString()
 
-    /** `PUT /api/cron/jobs/{id}` rename. */
-    fun renameBody(label: String): String = buildJsonObject {
-        put("updates", buildJsonObject { put("name", nameOf(label)) })
+    /** `PUT /api/cron/jobs/{id}` rename (of the button, or of its [check] job). */
+    fun renameBody(label: String, check: Boolean = false): String = buildJsonObject {
+        put("updates", buildJsonObject { put("name", if (check) checkNameOf(label) else nameOf(label)) })
     }.toString()
 
     // --- Reading jobs and runs back ------------------------------------------------------------
@@ -410,13 +583,18 @@ object ActionButtons {
         val lastError: String?,
         /** A run is in flight right now. */
         val live: Boolean,
+        /** A toggle button's state check, not a button. */
+        val isCheck: Boolean = false,
     ) {
         val scriptPath: String get() = if (script.startsWith("/")) script else home.trimEnd('/') + "/scripts/" + script
     }
 
     private val json = Json { ignoreUnknownKeys = true; isLenient = true }
 
-    /** The button jobs in a `GET /api/cron/jobs` answer (a bare list; `{"jobs": […]}` too). */
+    /**
+     * The button jobs in a `GET /api/cron/jobs` answer (a bare list; `{"jobs": […]}` too), state
+     * checks among them ([ButtonJob.isCheck]).
+     */
     fun jobs(body: String): List<ButtonJob>? {
         val el = runCatching { json.parseToJsonElement(body) }.getOrNull() ?: return null
         val arr = el as? JsonArray ?: (el as? JsonObject)?.get("jobs") as? JsonArray ?: return null
@@ -430,9 +608,10 @@ object ActionButtons {
         val name = o.str("name").orEmpty()
         val script = o.str("script").orEmpty()
         if (!isButtonJob(name, script, true)) return null
+        val check = isCheckJob(name, script)
         return ButtonJob(
             id = id,
-            label = labelOf(name),
+            label = if (check) name.removePrefix(CHECK_NAME_PREFIX).trim() else labelOf(name),
             script = script,
             profile = o.str("profile") ?: o.str("profile_name") ?: "",
             home = o.str("hermes_home").orEmpty(),
@@ -442,6 +621,7 @@ object ActionButtons {
             // The list carries the live run; a single job read only its fire claim, held from
             // the claim until the run is recorded.
             live = listOf("live_execution", "fire_claim").any { k -> o[k].let { it != null && it !is JsonNull } },
+            isCheck = check,
         )
     }
 

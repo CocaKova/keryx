@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="btn32_worked_out">Tác tử cũng đã tìm ra</string>
+    <string name="btn32_acts_on">Tác động lên</string>
+    <string name="btn32_knows">Biết nó đang %1$s hay %2$s</string>
+    <string name="btn32_turns_into">Thành %1$s khi %2$s</string>
+    <string name="btn32_while">khi %1$s</string>
+    <string name="btn32_how_checks">Cách nó kiểm tra trạng thái</string>
+    <string name="ring32_open">Nút của bạn</string>
+    <string name="ring32_more">Thêm</string>
+    <string name="ring32_more_all">Tất cả nút của bạn</string>
+    <string name="ring32_hint_drag">Trượt tới một nút rồi thả</string>
+    <string name="ring32_hint_tap">Chạm một nút để chạy</string>
+    <string name="ring32_let_go">Thả để chạy</string>
+    <string name="ring32_let_go_more">Thả để xem tất cả</string>
+    <string name="ring32_running">Đang chạy…</string>
+    <string name="ring32_tap_close">Chạm vào bất kỳ đâu để đóng</string>
+    <string name="ring32_checking">đang kiểm tra…</string>
+    <string name="ring32_age_now">vừa xong</string>
+    <string name="ring32_age_min">%1$d phút trước</string>
+    <string name="ring32_age_h">%1$d giờ trước</string>
+    <string name="ring32_age_d">%1$d ngày trước</string>
+    <string name="ring32_find">Tìm nút</string>
+    <string name="ring32_back">Quay lại vòng</string>
+    <string name="ring32_other">Khác</string>
+    <string name="ring32_on_ring">Trên vòng của bạn</string>
+    <string name="ring32_footer">Trên vòng của bạn. Nhấn giữ một nút để giữ nó ở đó.</string>
+    <string name="ring32_keep">Giữ trên vòng</string>
+    <string name="ring32_unkeep">Bỏ khỏi vòng</string>
+    <string name="ring32_edit">Đổi tên hoặc xóa</string>
+    <string name="ring32_becomes">thành %1$s khi %2$s</string>
+    <string name="ring32_no_match">Không có nút nào khớp</string>
+</resources>

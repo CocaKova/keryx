@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="btn32_worked_out">Agen juga mengetahui</string>
+    <string name="btn32_acts_on">Bekerja pada</string>
+    <string name="btn32_knows">Tahu apakah sedang %1$s atau %2$s</string>
+    <string name="btn32_turns_into">Menjadi %1$s saat %2$s</string>
+    <string name="btn32_while">saat %1$s</string>
+    <string name="btn32_how_checks">Cara memeriksa keadaannya</string>
+    <string name="ring32_open">Tombolmu</string>
+    <string name="ring32_more">Lainnya</string>
+    <string name="ring32_more_all">Semua tombolmu</string>
+    <string name="ring32_hint_drag">Geser ke tombol lalu lepaskan</string>
+    <string name="ring32_hint_tap">Ketuk tombol untuk menjalankannya</string>
+    <string name="ring32_let_go">Lepaskan untuk menjalankan</string>
+    <string name="ring32_let_go_more">Lepaskan untuk melihat semua</string>
+    <string name="ring32_running">Berjalan…</string>
+    <string name="ring32_tap_close">Ketuk di mana saja untuk menutup</string>
+    <string name="ring32_checking">memeriksa…</string>
+    <string name="ring32_age_now">baru saja</string>
+    <string name="ring32_age_min">%1$d mnt lalu</string>
+    <string name="ring32_age_h">%1$d jam lalu</string>
+    <string name="ring32_age_d">%1$d hr lalu</string>
+    <string name="ring32_find">Cari tombol</string>
+    <string name="ring32_back">Kembali ke cincin</string>
+    <string name="ring32_other">Lainnya</string>
+    <string name="ring32_on_ring">Di cincinmu</string>
+    <string name="ring32_footer">Di cincinmu. Tekan lama tombol untuk menyimpannya di sana.</string>
+    <string name="ring32_keep">Simpan di cincin</string>
+    <string name="ring32_unkeep">Lepas dari cincin</string>
+    <string name="ring32_edit">Ganti nama atau hapus</string>
+    <string name="ring32_becomes">menjadi %1$s saat %2$s</string>
+    <string name="ring32_no_match">Tidak ada tombol yang cocok</string>
+</resources>

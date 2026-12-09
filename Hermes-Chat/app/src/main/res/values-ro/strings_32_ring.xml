@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="btn32_worked_out">Agentul a mai aflat</string>
+    <string name="btn32_acts_on">Acționează asupra</string>
+    <string name="btn32_knows">Știe dacă e %1$s sau %2$s</string>
+    <string name="btn32_turns_into">Devine %1$s când e %2$s</string>
+    <string name="btn32_while">când e %1$s</string>
+    <string name="btn32_how_checks">Cum verifică starea</string>
+    <string name="ring32_open">Butoanele tale</string>
+    <string name="ring32_more">Mai mult</string>
+    <string name="ring32_more_all">Toate butoanele tale</string>
+    <string name="ring32_hint_drag">Glisează la un buton și eliberează</string>
+    <string name="ring32_hint_tap">Atinge un buton ca să-l rulezi</string>
+    <string name="ring32_let_go">Eliberează ca să rulezi</string>
+    <string name="ring32_let_go_more">Eliberează ca să le vezi pe toate</string>
+    <string name="ring32_running">Rulează…</string>
+    <string name="ring32_tap_close">Atinge oriunde ca să închizi</string>
+    <string name="ring32_checking">se verifică…</string>
+    <string name="ring32_age_now">chiar acum</string>
+    <string name="ring32_age_min">acum %1$d min</string>
+    <string name="ring32_age_h">acum %1$d h</string>
+    <string name="ring32_age_d">acum %1$d z</string>
+    <string name="ring32_find">Găsește un buton</string>
+    <string name="ring32_back">Înapoi la inel</string>
+    <string name="ring32_other">Altele</string>
+    <string name="ring32_on_ring">Pe inelul tău</string>
+    <string name="ring32_footer">Pe inelul tău. Apasă lung pe un buton ca să-l păstrezi acolo.</string>
+    <string name="ring32_keep">Păstrează pe inel</string>
+    <string name="ring32_unkeep">Scoate de pe inel</string>
+    <string name="ring32_edit">Redenumește sau șterge</string>
+    <string name="ring32_becomes">devine %1$s când e %2$s</string>
+    <string name="ring32_no_match">Niciun buton nu se potrivește</string>
+</resources>

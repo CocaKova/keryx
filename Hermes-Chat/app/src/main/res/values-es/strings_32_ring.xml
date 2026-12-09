@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="btn32_worked_out">El agente también averiguó</string>
+    <string name="btn32_acts_on">Actúa sobre</string>
+    <string name="btn32_knows">Sabe si está %1$s o %2$s</string>
+    <string name="btn32_turns_into">Pasa a %1$s cuando está %2$s</string>
+    <string name="btn32_while">si está %1$s</string>
+    <string name="btn32_how_checks">Cómo comprueba el estado</string>
+    <string name="ring32_open">Tus botones</string>
+    <string name="ring32_more">Más</string>
+    <string name="ring32_more_all">Todos tus botones</string>
+    <string name="ring32_hint_drag">Desliza hasta un botón y suelta</string>
+    <string name="ring32_hint_tap">Toca un botón para ejecutarlo</string>
+    <string name="ring32_let_go">Suelta para ejecutarlo</string>
+    <string name="ring32_let_go_more">Suelta para verlos todos</string>
+    <string name="ring32_running">Ejecutando…</string>
+    <string name="ring32_tap_close">Toca en cualquier sitio para cerrar</string>
+    <string name="ring32_checking">comprobando…</string>
+    <string name="ring32_age_now">ahora mismo</string>
+    <string name="ring32_age_min">hace %1$d min</string>
+    <string name="ring32_age_h">hace %1$d h</string>
+    <string name="ring32_age_d">hace %1$d d</string>
+    <string name="ring32_find">Buscar un botón</string>
+    <string name="ring32_back">Volver al anillo</string>
+    <string name="ring32_other">Otros</string>
+    <string name="ring32_on_ring">En tu anillo</string>
+    <string name="ring32_footer">En tu anillo. Mantén pulsado un botón para dejarlo ahí.</string>
+    <string name="ring32_keep">Dejar en el anillo</string>
+    <string name="ring32_unkeep">Quitar del anillo</string>
+    <string name="ring32_edit">Renombrar o eliminar</string>
+    <string name="ring32_becomes">pasa a %1$s cuando está %2$s</string>
+    <string name="ring32_no_match">Ningún botón coincide</string>
+</resources>

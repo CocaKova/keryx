@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="btn32_worked_out">Agentti selvitti myös</string>
+    <string name="btn32_acts_on">Kohde</string>
+    <string name="btn32_knows">Tietää, onko se %1$s vai %2$s</string>
+    <string name="btn32_turns_into">Muuttuu muotoon %1$s, kun tila on %2$s</string>
+    <string name="btn32_while">tila: %1$s</string>
+    <string name="btn32_how_checks">Näin se tarkistaa tilan</string>
+    <string name="ring32_open">Painikkeesi</string>
+    <string name="ring32_more">Lisää</string>
+    <string name="ring32_more_all">Kaikki painikkeesi</string>
+    <string name="ring32_hint_drag">Liu\'uta painikkeelle ja päästä irti</string>
+    <string name="ring32_hint_tap">Napauta painiketta ajaaksesi sen</string>
+    <string name="ring32_let_go">Päästä irti ajaaksesi</string>
+    <string name="ring32_let_go_more">Päästä irti nähdäksesi kaikki</string>
+    <string name="ring32_running">Käynnissä…</string>
+    <string name="ring32_tap_close">Sulje napauttamalla mihin tahansa</string>
+    <string name="ring32_checking">tarkistetaan…</string>
+    <string name="ring32_age_now">juuri nyt</string>
+    <string name="ring32_age_min">%1$d min sitten</string>
+    <string name="ring32_age_h">%1$d t sitten</string>
+    <string name="ring32_age_d">%1$d pv sitten</string>
+    <string name="ring32_find">Etsi painike</string>
+    <string name="ring32_back">Takaisin renkaaseen</string>
+    <string name="ring32_other">Muut</string>
+    <string name="ring32_on_ring">Renkaallasi</string>
+    <string name="ring32_footer">Renkaallasi. Pidä painiketta painettuna pitääksesi sen siellä.</string>
+    <string name="ring32_keep">Pidä renkaalla</string>
+    <string name="ring32_unkeep">Poista renkaalta</string>
+    <string name="ring32_edit">Nimeä uudelleen tai poista</string>
+    <string name="ring32_becomes">muuttuu muotoon %1$s, kun tila on %2$s</string>
+    <string name="ring32_no_match">Mikään painike ei vastaa</string>
+</resources>

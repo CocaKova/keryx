@@ -4,15 +4,22 @@ import android.content.Context
 import chat.keryx.app.transport.direct.DirectTransport
 import chat.keryx.app.transport.direct.GatewayRest
 import chat.keryx.app.transport.direct.OneShotAsk
-import chat.keryx.app.transport.direct.buttonCommand
+import chat.keryx.app.transport.direct.ButtonPlan
+import chat.keryx.app.transport.direct.buttonFile
 import chat.keryx.app.transport.direct.buttons
 import chat.keryx.app.transport.direct.deleteButton
+import chat.keryx.app.transport.direct.lastPrinted
 import chat.keryx.app.transport.direct.makeButton
 import chat.keryx.app.transport.direct.renameButton
 import chat.keryx.app.transport.direct.runButton
 import chat.keryx.core.model.ActionButtons
 import chat.keryx.core.model.ActionButtons.ButtonJob
+import chat.keryx.core.model.ButtonIcon
+import chat.keryx.core.model.ButtonMeta
+import chat.keryx.core.model.ButtonStates
+import chat.keryx.core.model.CronTriage
 import chat.keryx.core.model.Message
+import chat.keryx.core.model.RingRank
 import chat.keryx.core.model.ShellRead
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -20,6 +27,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.flow.updateAndGet
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
@@ -29,6 +38,8 @@ import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.buildJsonArray
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.contentOrNull
+import kotlinx.serialization.json.doubleOrNull
+import kotlinx.serialization.json.longOrNull
 import kotlinx.serialization.json.put
 
 /**
@@ -38,6 +49,11 @@ import kotlinx.serialization.json.put
  *
  * The gateway is the record ([ActionButtons]); the copy kept here is a cache, so the tile has
  * something to list before the door has dialed and the drawer has no empty frame on open.
+ *
+ * Kept on this phone only, as conveniences: the toggle states last seen (with when — the
+ * gateway still has each check's last run, so a fresh install reads them back), which buttons
+ * you keep on the mascot's ring, and a decaying tap count that fills the ring's other seats
+ * ([RingRank]).
  */
 class ButtonBoard(
     context: Context,
@@ -47,9 +63,24 @@ class ButtonBoard(
 ) {
     private fun rest(): GatewayRest? = door()?.restClient
 
-    data class Button(val job: ButtonJob, val command: String, val destructive: Boolean) {
+    data class Button(
+        val job: ButtonJob,
+        val command: String,
+        val destructive: Boolean,
+        /** What the agent worked out: target, icon, toggle. Null = a plain button from before. */
+        val meta: ButtonMeta? = null,
+        /** A toggle's state check job; null for a one-way button (or a check not found). */
+        val check: ButtonJob? = null,
+    ) {
         val id: String get() = job.id
         val label: String get() = job.label
+        val target: String? get() = meta?.target
+        /** The toggle, only when its check job is really there to tell the state. */
+        val toggle: ButtonMeta.Toggle? get() = meta?.toggle?.takeIf { check != null }
+        /** What a tap does now: the toggle's label for [known], else the name. */
+        fun face(known: ButtonStates.Known?): String = ButtonStates.faceLabel(label, toggle, known)
+        fun icon(known: ButtonStates.Known?): ButtonIcon =
+            ButtonIcon.pick(toggle?.iconFor(known?.state) ?: meta?.icon, face(known))
     }
 
     sealed interface Run {
@@ -66,6 +97,21 @@ class ButtonBoard(
 
     private val _runs = MutableStateFlow<Map<String, Run>>(emptyMap())
     val runs: StateFlow<Map<String, Run>> = _runs.asStateFlow()
+
+    /** The toggle states last seen, by button id. */
+    private val _states = MutableStateFlow(loadStates())
+    val states: StateFlow<Map<String, ButtonStates.Known>> = _states.asStateFlow()
+
+    /** Buttons whose state check is running right now. */
+    private val _checking = MutableStateFlow<Set<String>>(emptySet())
+    val checking: StateFlow<Set<String>> = _checking.asStateFlow()
+
+    /** Buttons kept on the ring, in the order they were put there. */
+    private val _pins = MutableStateFlow(loadPins())
+    val pins: StateFlow<List<String>> = _pins.asStateFlow()
+
+    private val _uses = MutableStateFlow(loadUses())
+    val uses: StateFlow<Map<String, RingRank.Use>> = _uses.asStateFlow()
 
     /** Where the "Make this a button" sheet is; null = no sheet. */
     sealed interface Making {
@@ -113,7 +159,10 @@ class ButtonBoard(
 
     private var refreshing = false
 
-    /** Re-read the list from the gateway; commands are re-read only for scripts not seen before. */
+    /**
+     * Re-read the list from the gateway. A script is re-read (command and meta) only when it is
+     * new; a state check that ran since the state was last seen is read back for its state.
+     */
     fun refresh() {
         if (refreshing) return
         refreshing = true
@@ -121,19 +170,93 @@ class ButtonBoard(
             try {
                 val r = awaitRest(3_000L) ?: return@launch
                 val jobs = r.buttons().getOrNull() ?: return@launch
+                val checks = jobs.filter { it.isCheck }
                 val known = _buttons.value.associateBy { it.job.id }
-                val next = jobs.map { job ->
+                val next = jobs.filterNot { it.isCheck }.map { job ->
                     val held = known[job.id]?.takeIf { it.job.script == job.script && it.command.isNotBlank() }
-                    val command = held?.command ?: r.buttonCommand(job).orEmpty()
+                    val (command, meta) = if (held != null) held.command to held.meta else {
+                        val file = r.buttonFile(job)
+                        file?.let(ActionButtons::commandOf).orEmpty() to file?.let(ActionButtons::metaOf)
+                    }
+                    val check = meta?.toggle?.check?.let { cf -> checks.firstOrNull { it.script.substringAfterLast('/') == cf } }
                     // Unreadable script: ask anyway — a "yes" too many beats a surprise.
-                    Button(job, command, destructive = command.isBlank() || ShellRead.destructive(command))
+                    Button(job, command, destructive = command.isBlank() || ShellRead.destructive(command), meta = meta, check = check)
                 }
                 _buttons.value = next
                 save(next)
+                val ids = next.map { it.id }.toSet()
+                if (_states.value.keys.any { it !in ids }) setStates { m -> m.filterKeys { it in ids } }
+                // A check that ran since (from another phone, or before a reinstall) says the state.
+                next.forEach { b ->
+                    val t = b.toggle ?: return@forEach
+                    val c = b.check ?: return@forEach
+                    val ranAt = CronTriage.parseIso(c.lastRunAt) ?: return@forEach
+                    if (!c.lastStatus.equals("ok", ignoreCase = true)) return@forEach
+                    if ((_states.value[b.id]?.atMs ?: 0L) >= ranAt) return@forEach
+                    val state = r.lastPrinted(c)?.let { ButtonStates.read(it, t.states) } ?: return@forEach
+                    putState(b.id, ButtonStates.Known(state, ranAt))
+                }
             } finally {
                 refreshing = false
             }
         }
+    }
+
+    /**
+     * Check the state of every toggle in [among] (all of them by default) whose state is older
+     * than [ButtonStates.STALE_MS], by running its check job. Async and never blocking: the ring,
+     * More and the drawer call it as they open and show what they know meanwhile.
+     */
+    fun freshen(among: Collection<String>? = null) {
+        val now = System.currentTimeMillis()
+        _buttons.value
+            .filter { among == null || it.id in among }
+            .filter { it.toggle != null && it.id !in _checking.value && ButtonStates.stale(_states.value[it.id], now) }
+            .forEach { b ->
+                val c = b.check ?: return@forEach
+                val t = b.toggle ?: return@forEach
+                _checking.update { it + b.id }
+                scope.launch {
+                    try {
+                        val r = awaitRest() ?: return@launch
+                        val out = runCatching { r.runButton(c, maxWaitMs = CHECK_WAIT_MS) }.getOrNull() ?: return@launch
+                        if (out.ok) ButtonStates.read(out.line, t.states)?.let { putState(b.id, ButtonStates.Known(it, System.currentTimeMillis())) }
+                    } finally {
+                        _checking.update { it - b.id }
+                    }
+                }
+            }
+    }
+
+    private fun putState(id: String, known: ButtonStates.Known) = setStates { it + (id to known) }
+
+    private fun setStates(change: (Map<String, ButtonStates.Known>) -> Map<String, ButtonStates.Known>) {
+        val next = _states.updateAndGet(change)
+        val o = buildJsonObject {
+            next.forEach { (id, k) -> put(id, buildJsonObject { put("state", k.state); put("at", k.atMs) }) }
+        }
+        runCatching { prefs.edit().putString(KEY_STATES, o.toString()).apply() }
+    }
+
+    // --- The ring ----------------------------------------------------------------------------------
+
+    /** Keep [id] on the ring, or take it off. */
+    fun togglePin(id: String) {
+        val next = if (id in _pins.value) _pins.value - id else _pins.value + id
+        _pins.value = next
+        runCatching { prefs.edit().putString(KEY_PINS, buildJsonArray { next.forEach { add(JsonPrimitive(it)) } }.toString()).apply() }
+    }
+
+    /** The ring's buttons ([RingRank]): kept ones first, then the most used lately. */
+    fun ring(buttons: List<Button>, pins: List<String>, uses: Map<String, RingRank.Use>, nowMs: Long = System.currentTimeMillis()): List<Button> {
+        val byId = buttons.associateBy { it.id }
+        return RingRank.pick(buttons.map { it.id }, pins, uses, nowMs).mapNotNull { byId[it] }
+    }
+
+    private fun used(id: String) {
+        val next = _uses.updateAndGet { it + (id to RingRank.bump(it[id], System.currentTimeMillis())) }
+        val o = buildJsonObject { next.forEach { (k, u) -> put(k, buildJsonObject { put("s", u.score); put("at", u.atMs) }) } }
+        runCatching { prefs.edit().putString(KEY_USES, o.toString()).apply() }
     }
 
     // --- Making one ------------------------------------------------------------------------------
@@ -215,16 +338,32 @@ class ButtonBoard(
         _sheetShown.value = false
     }
 
-    fun create(label: String, draft: ActionButtons.Draft.Ready, onDone: (Result<Button>) -> Unit) {
+    /**
+     * Save the draft as a button. [toggle] = false (the sheet's switch) saves the agent's
+     * one-way script with no state check; true saves its check-then-act script and the check.
+     */
+    fun create(label: String, draft: ActionButtons.Draft.Ready, toggle: Boolean, onDone: (Result<Button>) -> Unit) {
         scope.launch {
             val r = awaitRest(3_000L)
+            val t = draft.toggle?.takeIf { toggle }
+            val script = t?.script ?: draft.script
+            val meta = ButtonMeta(
+                target = draft.target,
+                icon = draft.icon,
+                summary = draft.summary,
+                toggle = t?.let { ButtonMeta.Toggle(it.states, it.labels, it.icons, it.how) },
+            )
             val made = if (r == null) Result.failure(IllegalStateException("not connected"))
-            else r.makeButton(label, draft.script).map { job -> Button(job, draft.script, draft.destructive) }
+            else r.makeButton(ButtonPlan(label, script, meta, t?.check)).map { m ->
+                Button(m.job, script, t?.destructive ?: draft.destructive, meta = meta.copy(toggle = meta.toggle?.copy(check = m.check?.script?.substringAfterLast('/').orEmpty())), check = m.check)
+            }
             made.onSuccess { b ->
                 val next = _buttons.value.filterNot { it.id == b.id } + b
                 _buttons.value = next
                 save(next)
                 dismissMaking()
+                // The new toggle's first state, so its face is right from the start.
+                if (b.toggle != null) freshen(listOf(b.id))
             }
             kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) { onDone(made) }
         }
@@ -233,9 +372,10 @@ class ButtonBoard(
     // --- Using one -------------------------------------------------------------------------------
 
     /** Run it now. A second tap while it runs does nothing; the result stays a while, then goes. */
-    fun run(button: Button, onOver: ((Run.Over) -> Unit)? = null) {
+    fun run(button: Button) {
         if (_runs.value[button.id] == Run.Going) return
         set(button.id, Run.Going)
+        used(button.id)
         scope.launch {
             val r = awaitRest()
             val over = if (r == null) Run.Over(false, "")
@@ -243,7 +383,14 @@ class ButtonBoard(
                 .map { Run.Over(it.ok, it.line) }
                 .getOrElse { Run.Over(false, it.message?.take(90).orEmpty()) }
             set(button.id, over)
-            onOver?.let { cb -> kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) { cb(over) } }
+            // A toggle's outcome line says where it left things ("office-pc is asleep"); when it
+            // doesn't, the state is unknown until the next check rather than wrongly kept.
+            button.toggle?.let { t ->
+                val now = System.currentTimeMillis()
+                val said = ButtonStates.read(over.line, t.states)
+                if (said != null) putState(button.id, ButtonStates.Known(said, now))
+                else if (button.id in _states.value) setStates { it - button.id }
+            }
             delay(SHOW_RESULT_MS)
             if (_runs.value[button.id] == over) set(button.id, null)
         }
@@ -256,7 +403,7 @@ class ButtonBoard(
         _buttons.value = _buttons.value.map { if (it.id == button.id) renamed else it }
         save(_buttons.value)
         scope.launch {
-            val ok = rest()?.renameButton(button.job, clean)?.isSuccess == true
+            val ok = rest()?.renameButton(button.job, button.check, clean)?.isSuccess == true
             if (!ok) refresh()
         }
     }
@@ -264,8 +411,9 @@ class ButtonBoard(
     fun delete(button: Button) {
         _buttons.value = _buttons.value.filterNot { it.id == button.id }
         save(_buttons.value)
+        if (button.id in _pins.value) togglePin(button.id)
         scope.launch {
-            val ok = rest()?.deleteButton(button.job)?.isSuccess == true
+            val ok = rest()?.deleteButton(button.job, button.check)?.isSuccess == true
             if (!ok) refresh()
         }
     }
@@ -277,16 +425,21 @@ class ButtonBoard(
     // --- The cache ---------------------------------------------------------------------------------
 
     private fun save(list: List<Button>) {
+        fun jobJson(j: ButtonJob) = buildJsonObject {
+            put("id", j.id)
+            put("label", j.label)
+            put("script", j.script)
+            put("profile", j.profile)
+            put("home", j.home)
+        }
         val arr = buildJsonArray {
             list.forEach { b ->
                 add(buildJsonObject {
-                    put("id", b.job.id)
-                    put("label", b.job.label)
-                    put("script", b.job.script)
-                    put("profile", b.job.profile)
-                    put("home", b.job.home)
+                    jobJson(b.job).forEach { (k, v) -> put(k, v) }
                     put("command", b.command)
                     put("destructive", b.destructive)
+                    b.meta?.let { put("meta", ActionButtons.metaJson(it)) }
+                    b.check?.let { put("check", jobJson(it)) }
                 })
             }
         }
@@ -295,23 +448,58 @@ class ButtonBoard(
 
     private fun load(): List<Button> = runCatching {
         val arr = json.parseToJsonElement(prefs.getString(KEY, null) ?: return emptyList()) as JsonArray
+        fun job(o: JsonObject, isCheck: Boolean): ButtonJob? {
+            fun s(k: String) = (o[k] as? JsonPrimitive)?.contentOrNull.orEmpty()
+            val id = s("id").ifBlank { return null }
+            return ButtonJob(
+                id = id, label = s("label"), script = s("script"), profile = s("profile"), home = s("home"),
+                lastRunAt = null, lastStatus = null, lastError = null, live = false, isCheck = isCheck,
+            )
+        }
         arr.mapNotNull { el ->
             val o = el as? JsonObject ?: return@mapNotNull null
-            fun s(k: String) = (o[k] as? JsonPrimitive)?.contentOrNull.orEmpty()
-            val id = s("id").ifBlank { return@mapNotNull null }
             Button(
-                job = ButtonJob(
-                    id = id, label = s("label"), script = s("script"), profile = s("profile"), home = s("home"),
-                    lastRunAt = null, lastStatus = null, lastError = null, live = false,
-                ),
-                command = s("command"),
+                job = job(o, false) ?: return@mapNotNull null,
+                command = (o["command"] as? JsonPrimitive)?.contentOrNull.orEmpty(),
                 destructive = (o["destructive"] as? JsonPrimitive)?.booleanOrNull ?: true,
+                meta = (o["meta"] as? JsonPrimitive)?.contentOrNull?.let { ActionButtons.metaOf("# keryx-meta: $it") },
+                check = (o["check"] as? JsonObject)?.let { job(it, true) },
             )
         }
     }.getOrDefault(emptyList())
 
+    private fun loadStates(): Map<String, ButtonStates.Known> = runCatching {
+        val o = json.parseToJsonElement(prefs.getString(KEY_STATES, null) ?: return emptyMap()) as JsonObject
+        o.mapNotNull { (id, v) ->
+            val e = v as? JsonObject ?: return@mapNotNull null
+            val state = (e["state"] as? JsonPrimitive)?.contentOrNull ?: return@mapNotNull null
+            val at = (e["at"] as? JsonPrimitive)?.longOrNull ?: return@mapNotNull null
+            id to ButtonStates.Known(state, at)
+        }.toMap()
+    }.getOrDefault(emptyMap())
+
+    private fun loadPins(): List<String> = runCatching {
+        (json.parseToJsonElement(prefs.getString(KEY_PINS, null) ?: return emptyList()) as JsonArray)
+            .mapNotNull { (it as? JsonPrimitive)?.contentOrNull }
+    }.getOrDefault(emptyList())
+
+    private fun loadUses(): Map<String, RingRank.Use> = runCatching {
+        val o = json.parseToJsonElement(prefs.getString(KEY_USES, null) ?: return emptyMap()) as JsonObject
+        o.mapNotNull { (id, v) ->
+            val e = v as? JsonObject ?: return@mapNotNull null
+            val score = (e["s"] as? JsonPrimitive)?.doubleOrNull ?: return@mapNotNull null
+            val at = (e["at"] as? JsonPrimitive)?.longOrNull ?: return@mapNotNull null
+            id to RingRank.Use(score, at)
+        }.toMap()
+    }.getOrDefault(emptyMap())
+
     companion object {
         private const val KEY = "buttons_v1"
+        private const val KEY_STATES = "button_states_v1"
+        private const val KEY_PINS = "ring_pins_v1"
+        private const val KEY_USES = "ring_uses_v1"
+        /** How long a state check may take before it counts as "couldn't tell". */
+        const val CHECK_WAIT_MS = 60_000L
         /** How long "Done" (or the error) stays beside a button after a run. */
         const val SHOW_RESULT_MS = 8_000L
     }

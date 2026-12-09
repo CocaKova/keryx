@@ -43,6 +43,8 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
@@ -156,6 +158,8 @@ internal fun Composer(
     agentName: String? = null,
     /** The model picker's Agent tab (3.1); null keeps the sheet models only. */
     agents: chat.keryx.app.presentation.ui.components.AgentChoice? = null,
+    /** The agent's face at the head of the status line, the way into the buttons' ring (3.2). */
+    ringFace: (@Composable () -> Unit)? = null,
     onSteer: () -> Unit = {},
     onQueue: () -> Unit = {},
     onStop: () -> Unit = {},
@@ -198,6 +202,12 @@ internal fun Composer(
         modifier = Modifier
             .fillMaxWidth()
             .tourTarget(KeryxTour.COMPOSER)
+            // The buttons' ring stands just above the composer, wherever the keyboard put it.
+            .then(
+                chat.keryx.app.presentation.ui.components.LocalMascotRing.current?.let { ring ->
+                    Modifier.onGloballyPositioned { ring.composerTop = it.positionInRoot().y }
+                } ?: Modifier
+            )
             // It floats over the transcript (3.0 depth): it casts a shadow onto the bubbles
             // under it, and its crown catches the light.
             .keryxCastShadow(composerShape, chat.keryx.app.presentation.ui.components.KeryxDepth.Height.Lifted)
@@ -456,6 +466,7 @@ internal fun Composer(
         onContextTap = onContextTap,
         agentName = agentName,
         agents = agents,
+        leading = ringFace,
     )
     } // end composer surface Column
     } // end Column (attach bloom + composer row)
@@ -490,6 +501,8 @@ internal fun ComposerFooter(
     onContextTap: (() -> Unit)? = null,
     agentName: String? = null,
     agents: chat.keryx.app.presentation.ui.components.AgentChoice? = null,
+    /** Drawn first on the line (the agent's face, 3.2), and keeps the line even with no readouts. */
+    leading: (@Composable () -> Unit)? = null,
 ) {
     val usage = contextUsage?.takeIf { roomId != null && it.roomId == roomId }
     // This room's recent readings (3.0), for "about N replies left": the ring's estimate is the
@@ -502,7 +515,11 @@ internal fun ComposerFooter(
     // The pill reads this room's route on arrival (2.10) — within the catalog's TTL this is
     // free, and a new session's sticky model shows without a tap on the pill.
     LaunchedEffect(roomId) { if (roomId != null) onRefreshCatalog() }
-    if (caps == null && usage == null) return
+    if (caps == null && usage == null) {
+        // No readouts yet (the gateway hasn't said): the line keeps just the agent's face.
+        if (leading != null) Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().heightIn(min = 40.dp)) { leading() }
+        return
+    }
     val meta = MaterialTheme.colorScheme.onSurfaceVariant
     // The footer is an instrument readout, but two of its three readouts are the app's most-used
     // controls after Send — the model picker and the reasoning dial. At `padding(vertical = 2.dp)`
@@ -515,8 +532,9 @@ internal fun ComposerFooter(
     )
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier.fillMaxWidth().heightIn(min = 40.dp).padding(start = 8.dp, end = 4.dp),
+        modifier = Modifier.fillMaxWidth().heightIn(min = 40.dp).padding(start = if (leading != null) 0.dp else 8.dp, end = 4.dp),
     ) {
+        leading?.invoke()
         // Model pill — the live brain by name, ▾ inside the same hit target.
         var modelMenu by remember { mutableStateOf(false) }
         val modelName = (usage?.model ?: "").ifBlank { catalog?.model.orEmpty() }
