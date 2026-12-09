@@ -5,6 +5,12 @@ each entry's facts cross-checked against the shipped source. Some versions never
 marked, and their numbers come from the version header in their own plan doc plus the commit that names
 them.
 
+## 3.2.0-beta.19 · versionCode 187 (pre-release)
+
+- **Scrolling up reaches the start of long working chats.** In a chat full of tool steps, scrolling
+  to the top could stop partway, as if the chat began there, and never load the earlier part or
+  your first message. Keryx now keeps loading older history until it reaches the beginning.
+
 ## 3.2.0-beta.18 · versionCode 186 (pre-release)
 
 - **Long tasks keep their question.** When a long-running task got compacted partway through, the

@@ -274,6 +274,10 @@ internal class SessionStore(
     /** Rows fetched so far = the offset the next (older) page starts at. */
     fun historyOffset(): Int = hydratedRows.size
 
+    /** The messages the held rows draw as. Fewer than the rows whenever tool results fold into
+     *  their calls, so a tool-heavy page of 120 rows can be only a few dozen messages. */
+    fun drawnCount(): Int = hydratedMessages.size
+
     /** The persisted rows held, oldest first (2.16 branch-from-here counts over them). */
     fun rowsSnapshot(): List<MessageRow> = hydratedRows
 

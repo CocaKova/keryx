@@ -1416,8 +1416,11 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
                     runCatching { attach(sessionId) }
                     // Keryx's timeline pages by growing `limit`; each growth past what's loaded
                     // pulls ONE more page — the ViewModel's own grew/timeout logic does the rest.
+                    // `limit` counts messages, so it is compared with the messages drawn, not the
+                    // rows held: a tool-heavy chat folds 120 rows into ~40 messages, and comparing
+                    // with rows never fetched the older page, so the chat stopped mid-history.
                     val h = st.history.value
-                    if (limit > st.historyOffset() && h.hasMore && !h.loading) {
+                    if (limit > st.drawnCount() && h.hasMore && !h.loading) {
                         loadEarlier(sessionId)
                     }
                 }
