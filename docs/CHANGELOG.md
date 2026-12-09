@@ -9,10 +9,10 @@ them.
 
 - **The agent writes your button.** Making a button no longer asks you to pick shell commands.
   Keryx asks the agent once, in a hidden chat that is deleted afterwards, to turn what it did into
-  one script that does the job, checks it worked, and ends with a plain result like "blackpearl is
+  one script that does the job, checks it worked, and ends with a plain result like "office-pc is
   asleep". You see a name, one sentence of what it does, and the script under Show command. If
   the task can't be a fixed script, the agent says why instead.
-- A failed run now shows the script's own last line ("blackpearl is still awake") instead of an
+- A failed run now shows the script's own last line ("office-pc is still awake") instead of an
   exit code.
 
 ## 3.2.0-beta.11 · versionCode 179 (pre-release)

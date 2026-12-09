@@ -41,7 +41,7 @@ class SettingsRepositoryImpl(
             "pinned_cron_jobs", "bot_seen_at", "pinned_bots", "mission_events_cursor",
             "gateway_url", "gateway_api_key",
             // A model key (`provider|model`) means nothing across gateways: the sticky model
-            // pinned a fresh Ascent session to Spark 1's 27B (device-caught 2026-09-06).
+            // pinned a fresh Ascent session to a 27B model (device-caught 2026-09-06).
             "recent_models",
         )
         private val GATEWAY_CREDENTIALS = listOf(

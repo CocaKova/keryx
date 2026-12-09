@@ -69,10 +69,10 @@ class AgentRoutesTest {
 
     @Test
     fun `a long path keeps its head and its name`() {
-        val p = "/home/cocakova/workspace/tools/mcp/servers/aseprite-mcp.sh"
+        val p = "/home/user/workspace/tools/mcp/servers/aseprite-mcp.sh"
         val short = middleEllipsis(p, 30)
         assertEquals(30, short.length)
-        assertTrue(short.startsWith("/home/coca"))
+        assertTrue(short.startsWith("/home/user"))
         assertTrue(short.endsWith("aseprite-mcp.sh"))
         assertEquals("short", middleEllipsis("short", 30))
     }

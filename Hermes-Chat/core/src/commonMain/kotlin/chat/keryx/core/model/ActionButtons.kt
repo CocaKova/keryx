@@ -14,7 +14,7 @@ import kotlinx.serialization.json.put
 /**
  * Action buttons (3.2): one tap runs a fixed script on the gateway, without the agent.
  *
- * You ask the agent once ("please put blackpearl to sleep"), it does it, and a long-press on
+ * You ask the agent once ("please put office-pc to sleep"), it does it, and a long-press on
  * that turn offers "Make this a button". The agent then writes the button: Keryx hands it the
  * turn (your request, every tool call it made with its exit code and a clipped, secret-scrubbed
  * output, and what it told you) and asks for ONE script that does the job and checks it worked
@@ -30,7 +30,7 @@ import kotlinx.serialization.json.put
  * Pure Kotlin (KMP rule): no android.* here.
  */
 object ActionButtons {
-    /** The job's name on the gateway: "Button: Put blackpearl to sleep". */
+    /** The job's name on the gateway: "Button: Put office-pc to sleep". */
     const val NAME_PREFIX = "Button: "
     /** The script's file name in the profile's `scripts/` folder. */
     const val SCRIPT_PREFIX = "keryx-button-"
@@ -317,7 +317,7 @@ object ActionButtons {
 
     /**
      * A name from how you asked, for when the agent gave none: "Well done! Please put
-     * blackpearl to sleep now" → "Put blackpearl to sleep". English pleasantries only.
+     * office-pc to sleep now" → "Put office-pc to sleep". English pleasantries only.
      */
     fun suggestLabel(request: String): String {
         val sentence = request.split(Regex("""[.!?\n]+""")).map { it.trim() }
@@ -345,7 +345,7 @@ object ActionButtons {
     fun isButtonJob(name: String, script: String, noAgent: Boolean): Boolean =
         noAgent && (script.substringAfterLast('/').startsWith(SCRIPT_PREFIX) || name.startsWith(NAME_PREFIX))
 
-    /** `keryx-button-put-blackpearl-to-sleep-k3x9.sh` — [salt] keeps two same-named buttons apart. */
+    /** `keryx-button-put-office-pc-to-sleep-k3x9.sh` — [salt] keeps two same-named buttons apart. */
     fun scriptName(label: String, salt: String): String {
         val slug = label.lowercase().map { if (it in 'a'..'z' || it in '0'..'9') it else '-' }
             .joinToString("").replace(Regex("-+"), "-").trim('-').take(32).trim('-')
@@ -457,7 +457,7 @@ object ActionButtons {
 
     /**
      * The finished run, in a line. Failed: the last line the script printed — a button's script
-     * ends on its own sentence ("blackpearl is still awake"), which the gateway keeps after
+     * ends on its own sentence ("office-pc is still awake"), which the gateway keeps after
      * `stdout:` in the error (`cron/scheduler_script.py` `_run_job_script`) — else the error's
      * first line. Worked: the last thing it printed (from the run's output document; `[SILENT]`
      * is nothing printed).

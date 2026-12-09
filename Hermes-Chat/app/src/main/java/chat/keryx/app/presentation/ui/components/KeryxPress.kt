@@ -128,7 +128,7 @@ private fun smooth(a: Float, b: Float, x: Float): Float {
  * coordinates); by 1 it has bloomed out to the whole page. Back runs it the other way and the page
  * folds into what opened it.
  *
- * What keeps it from reading as "a rectangle growing" (3.1, Jonny on the device):
+ * What keeps it from reading as "a rectangle growing" (3.1, found on a device):
  *  - no hard box on the first frame: the container's colour fades in WITH the content, so the
  *    thing you pressed seems to brighten into the page rather than be covered by a box;
  *  - the shape is never a sharp rectangle mid-flight: the corners swell while it travels (pill-
