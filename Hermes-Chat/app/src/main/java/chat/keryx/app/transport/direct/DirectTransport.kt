@@ -1154,6 +1154,7 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
             val live = res["session_id"]?.primitiveOrNull?.contentOrNull ?: error("resume returned no sid")
             storedToLive[storedId] = live
             liveToStored[live] = storedId
+            showReasoningOn(live)
             // Resuming a session compaction rotated out resumes its TIP: the gateway follows
             // the lineage (tui_gateway `_resume_follow_tip`) and says where it landed in
             // `session_key` / `resumed`. Mapped under the id we asked for, this phone read
@@ -2563,6 +2564,7 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
         val stored = created["stored_session_id"]?.primitiveOrNull?.contentOrNull ?: live
         storedToLive[stored] = live
         liveToStored[live] = stored
+        showReasoningOn(live)
         registerProfile(stored, bot)
         // session.create is lazy — no DB row until the first prompt — and the auto-titler can
         // beat the deferred title. Writing the title NOW materializes the row under the
@@ -2806,6 +2808,27 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
     //
     // ⚠️ The session id on this wire is the LIVE sid (`_sessions[…]` on the gateway), not the
     // stored one — so it goes through attach() like every other session-scoped call.
+    /**
+     * Ask the gateway to stream this chat's thinking (3.2). Hermes 1.0 streams `reasoning.delta`
+     * only for a chat whose own display flag is set, or one launched from its own TUI or desktop
+     * app (`gateway/local_viewer_events.py` `launch_shows_reasoning`); a chat Keryx opens is
+     * neither, so the thinking was saved but never reached the phone while the agent worked.
+     * This is the stock per-chat `/reasoning show` (`config.set` key `show_reasoning`). Older
+     * gateways answer it with an error or ignore it; either way nothing else changes.
+     */
+    private fun showReasoningOn(live: String) {
+        val rpc = rpc ?: return
+        scope.launch {
+            runCatching {
+                rpc.request("config.set", buildJsonObject {
+                    put("session_id", JsonPrimitive(live))
+                    put("key", JsonPrimitive("show_reasoning"))
+                    put("value", JsonPrimitive("on"))
+                }, timeoutMs = 10_000)
+            }
+        }
+    }
+
     suspend fun reasoningEffort(sessionId: String?): Result<String> = runCatching {
         val rpc = rpc ?: error("gateway not connected")
         val res = rpc.request("config.get", buildJsonObject {
@@ -2958,6 +2981,7 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
         val newStored = res.strOrNull("stored_session_id") ?: error("branch returned no stored id")
         storedToLive[newStored] = newLive
         liveToStored[newLive] = newStored
+        showReasoningOn(newLive)
         newStored to (res.strOrNull("title") ?: "Branch")
     }
 
@@ -2974,6 +2998,7 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
         val newStored = res.strOrNull("stored_session_id") ?: error("branch returned no stored id")
         storedToLive[newStored] = newLive
         liveToStored[newLive] = newStored
+        showReasoningOn(newLive)
         newStored to (res.strOrNull("title") ?: "Branch")
     }
 
@@ -3065,6 +3090,7 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
         val old = liveToStored[liveSid] ?: return
         if (old == newStored) return
         liveToStored[liveSid] = newStored
+        showReasoningOn(liveSid)
         storedToLive.remove(old)
         storedToLive[newStored] = liveSid
         rotationOrigins[newStored] = old
@@ -3579,6 +3605,7 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
         val stored = res["stored_session_id"]?.primitiveOrNull?.contentOrNull ?: live
         storedToLive[stored] = live
         liveToStored[live] = stored
+        showReasoningOn(live)
         if (onProfile != null) registerProfile(stored, onProfile)
         // Carry it locally so it's selectable and visible before its first message.
         _pendingNew.value = _pendingNew.value.filterNot { it.id == stored } + RoomProfile(

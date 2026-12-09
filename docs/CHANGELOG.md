@@ -5,6 +5,13 @@ each entry's facts cross-checked against the shipped source. Some versions never
 marked, and their numbers come from the version header in their own plan doc plus the commit that names
 them.
 
+## 3.2.0-beta.14 · versionCode 182 (pre-release)
+
+- **Thinking shows again on Hermes 1.0.** Hermes 1.0 only streams a chat's thinking when the chat
+  asks for it, so Keryx chats showed "Working" with nothing under it while the agent thought. Keryx
+  now turns thinking on for every chat it opens (the same as typing /reasoning show), so you see
+  it as it's written again.
+
 ## 3.2.0-beta.13 · versionCode 181 (pre-release)
 
 - **The button ring.** Long-press the agent's small face next to the model name in a chat and
