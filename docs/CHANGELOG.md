@@ -5,6 +5,13 @@ each entry's facts cross-checked against the shipped source. Some versions never
 marked, and their numbers come from the version header in their own plan doc plus the commit that names
 them.
 
+## 3.2.0-beta.17 · versionCode 185 (pre-release)
+
+- **See what the agent is looking at.** When the agent checks a picture it made itself, such as a
+  render, a video frame or a test of its own work, that picture now shows in the tool step, the
+  same way browser screenshots already do. Your own photos are still left out, since they are
+  already in the chat. The phone fetches the picture by itself; nothing extra is sent to the model.
+
 ## 3.2.0-beta.16 · versionCode 184 (pre-release)
 
 - **Silky streaming.** Text used to appear the moment it arrived, so whenever the connection

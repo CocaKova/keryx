@@ -242,7 +242,7 @@ object TranscriptBuilder {
                 else -> resultStatus(resultRow.content)
             },
             result = resultRow?.let { ToolText.displayResult(it.content) } ?: "",
-            imagePath = resultRow?.let { ToolShots.pathOf(call.name, it.content) } ?: "",
+            imagePath = resultRow?.let { ToolShots.pathOf(call.name, it.content, argsJson = call.args?.toString() ?: tc.argumentsJson) } ?: "",
         )
     }
 
