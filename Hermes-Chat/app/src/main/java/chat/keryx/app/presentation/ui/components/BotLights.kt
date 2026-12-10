@@ -81,6 +81,7 @@ fun BotLights(
     val ordered = remember(all, busy, now) { BotRoster.order(all, now, busy) }
     val groups = groupsPanel.data.orEmpty().map { it.room }
     val here = bots.botForSession(current?.id)?.name
+    val reduced by rememberReducedMotion()
 
     LazyRow(
         modifier = modifier.fillMaxWidth(),
@@ -89,15 +90,22 @@ fun BotLights(
     ) {
         items(ordered, key = { "bot:" + it.name }) { bot ->
             val manage = stringResource(R.string.chat_bot_light_manage, bot.label)
+            // A bot that starts working moves to the front: the lights glide, not jump.
             LightCell(
                 label = bot.label,
                 onClick = { onOpenBot(bot) },
                 onLongClick = { onManageBot(bot) },
                 longClickLabel = manage,
+                modifier = keryxItem(reduced),
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     BotFace(bot = bot, viewModel = viewModel, size = 40.dp, working = visible && bot.name in busy, animate = visible)
-                    if (bot.name == here) {
+                    // The "you are here" ring arrives and leaves as itself.
+                    androidx.compose.animation.AnimatedVisibility(
+                        visible = bot.name == here,
+                        enter = keryxPop(),
+                        exit = keryxVanish(),
+                    ) {
                         val light = botLightFor(bot.name, bot.label, bot.isDefault)
                         Box(Modifier.size(46.dp).border(2.dp, light.accent, CircleShape))
                     }
@@ -105,7 +113,7 @@ fun BotLights(
             }
         }
         items(groups, key = { "group:" + it.roomId }) { room ->
-            LightCell(label = room.name, onClick = { onOpenGroup(room) }) { GroupLight(room) }
+            LightCell(label = room.name, onClick = { onOpenGroup(room) }, modifier = keryxItem(reduced)) { GroupLight(room) }
         }
     }
 }
@@ -118,23 +126,29 @@ private fun LightCell(
     onClick: () -> Unit,
     onLongClick: (() -> Unit)? = null,
     longClickLabel: String? = null,
+    modifier: Modifier = Modifier,
     face: @Composable () -> Unit,
 ) {
+    // The cell sinks and its face hops when touched (FEEL "Bots": mascots react when tapped).
+    val press = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = Modifier
+        modifier = modifier
             .width(60.dp)
+            .keryxPressScale(press)
             .clip(MaterialTheme.shapes.medium)
             .combinedClickable(
+                interactionSource = press,
+                indication = androidx.compose.material3.ripple(),
                 role = Role.Button,
                 onClickLabel = label,
                 onClick = onClick,
                 onLongClick = onLongClick,
                 onLongClickLabel = longClickLabel,
             )
-            .padding(vertical = 6.dp),
+            .padding(vertical = KeryxSpacing.s),
     ) {
-        Box(Modifier.size(46.dp), contentAlignment = Alignment.Center) { face() }
+        Box(Modifier.size(46.dp).keryxHopOnPress(press), contentAlignment = Alignment.Center) { face() }
         Spacer(Modifier.height(4.dp))
         Text(
             label,

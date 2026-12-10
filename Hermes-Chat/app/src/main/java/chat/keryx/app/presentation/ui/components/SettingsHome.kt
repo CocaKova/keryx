@@ -60,7 +60,7 @@ internal fun settingsSectionHome(key: String?): String? = when (key) {
 
 /**
  * The Connection row (3.2 places): one door to the wire, whichever transport is in use. It is a
- * hub row with one addition: the link's health breathes on the row's glyph, so the row says
+ * hub row with one addition: the link's health beats on the row's glyph, so the row says
  * whether the agent can hear you before you open it. That pulse is Settings' one signature
  * moment, and it stills under Reduce motion with the colour kept.
  */
@@ -100,11 +100,9 @@ internal fun SettingsConnectionRow(
                     .background(MaterialTheme.colorScheme.surface)
                     .semantics { contentDescription = healthLabel },
             ) {
-                KeryxBreathingDot(
-                    color = linkHealthColor(health),
-                    alive = health == LinkHealth.LIVE || health == LinkHealth.OK,
-                    size = 8.dp,
-                )
+                // 3.2: the link's health as a heartbeat: even while good, uneven while it is
+                // still being checked, still when the gateway can't be reached.
+                LinkHeartDot(health = health, color = linkHealthColor(health), size = 8.dp)
             }
         }
         Spacer(Modifier.width(KeryxSpacing.l))

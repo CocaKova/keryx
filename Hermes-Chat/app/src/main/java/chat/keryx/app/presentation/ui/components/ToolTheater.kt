@@ -4,11 +4,6 @@ import androidx.compose.ui.res.stringResource
 import chat.keryx.app.R
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -88,6 +83,9 @@ fun ToolTheaterRow(
      *  python3 …" on the header and again on the only row inside it (2.16). The row keeps its
      *  verdict, timing and output; the repeated sentence goes. */
     titled: Boolean = true,
+    /** The run this call belongs to is still working: a call landing now arrives on the page
+     *  (3.2). History, including calls that never carried a verdict, is simply there. */
+    live: Boolean = false,
 ) {
     // An inter-agent delivery is a `terminal` call by mechanism and a conversation by meaning.
     // A FAILED one keeps the terminal row on purpose: when the mechanism breaks, the mechanism is
@@ -129,7 +127,15 @@ fun ToolTheaterRow(
     var showOutput by androidx.compose.runtime.saveable.rememberSaveable(
         "out:" + call.name + call.context,
     ) { mutableStateOf(false) }
-    Column(modifier = Modifier.fillMaxWidth().padding(vertical = 1.dp)) {
+    // A call that lands on the page while it is still running arrives (once, layer only, so the
+    // run's height is never in motion); one read back from history is simply there.
+    val arriving = live && ok == null
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .inkArrive(key = "call:" + call.name + ":" + call.context.hashCode(), enabled = arriving)
+            .padding(vertical = 1.dp),
+    ) {
         // One stop for a screen reader: "Succeeded, Ran, ls -la, 2s" — not four.
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -159,11 +165,13 @@ fun ToolTheaterRow(
                     true -> KeryxStatus.good
                     null -> baseColor.copy(alpha = 0.45f)
                 },
-                modifier = Modifier.width(6.dp).semantics {
+                // The settled ✓ writes itself when the call lands while you watch; a failure
+                // takes its ✕ without a shake or a flash.
+                modifier = Modifier.width(6.dp).inkWrite(ok == true).semantics {
                     contentDescription = verdictLabel
                 },
             )
-            Spacer(modifier = Modifier.width(7.dp))
+            Spacer(modifier = Modifier.width(KeryxSpacing.s))
             if (!titled) {
                 // The header above says what ran; this line carries what came of it.
                 ToolOutputToggle(parsed, showOutput, baseColor) { showOutput = !showOutput }
@@ -182,7 +190,7 @@ fun ToolTheaterRow(
                 // The title beside it names the tool; the glyph read aloud is noise.
                 modifier = Modifier.clearAndSetSemantics { },
             )
-            Spacer(modifier = Modifier.width(6.dp))
+            Spacer(modifier = Modifier.width(KeryxSpacing.xs))
             Text(
                 text = ToolGrammar.title(call.name, "", running = false),
                 color = baseColor.copy(alpha = 0.72f),
@@ -190,7 +198,7 @@ fun ToolTheaterRow(
                 maxLines = 1,
             )
             if (target.isNotBlank()) {
-                Spacer(modifier = Modifier.width(6.dp))
+                Spacer(modifier = Modifier.width(KeryxSpacing.s))
                 Text(
                     text = target,
                     color = baseColor.copy(alpha = 0.5f),
@@ -205,11 +213,11 @@ fun ToolTheaterRow(
             }
             }
             if (beat != null && (beat.added > 0 || beat.removed > 0)) {
-                Spacer(modifier = Modifier.width(6.dp))
+                Spacer(modifier = Modifier.width(KeryxSpacing.s))
                 DiffStat(added = beat.added, removed = beat.removed)
             }
             if (durS != null && durS > 0.0) {
-                Spacer(modifier = Modifier.width(6.dp))
+                Spacer(modifier = Modifier.width(KeryxSpacing.s))
                 Text(
                     if (durS >= 1.0) stringResource(R.string.chat_duration_seconds, durS.toInt()) else stringResource(R.string.chat_duration_millis, (durS * 1000).toInt()),
                     fontSize = KeryxType.micro,
@@ -238,7 +246,7 @@ fun ToolTheaterRow(
                 fontSize = KeryxType.micro,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.padding(start = 19.dp, top = 1.dp),
+                modifier = Modifier.padding(start = ToolIndent, top = 1.dp),
             )
         }
         if (ok == false && output.isNotBlank()) {
@@ -249,7 +257,7 @@ fun ToolTheaterRow(
                 fontFamily = FontFamily.Monospace,
                 maxLines = 3,
                 overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.padding(start = 19.dp, top = 1.dp),
+                modifier = Modifier.padding(start = ToolIndent, top = 1.dp),
             )
         } else if (parsed.error != null) {
             // A shell that answered with an error of its own but no failed verdict (the verdict
@@ -261,12 +269,12 @@ fun ToolTheaterRow(
                 fontFamily = FontFamily.Monospace,
                 maxLines = 3,
                 overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.padding(start = 19.dp, top = 1.dp),
+                modifier = Modifier.padding(start = ToolIndent, top = 1.dp),
             )
         }
         if (output.isNotBlank()) {
             if (titled) {
-                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(start = 15.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(start = ToolToggleIndent)) {
                     ToolOutputToggle(parsed, showOutput, baseColor) { showOutput = !showOutput }
                 }
             }
@@ -277,12 +285,12 @@ fun ToolTheaterRow(
                     fontSize = KeryxType.micro,
                     fontFamily = FontFamily.Monospace,
                     modifier = Modifier
-                        .padding(start = 19.dp, top = 2.dp, bottom = 2.dp)
-                        .clip(RoundedCornerShape(8.dp))
+                        .padding(start = ToolIndent, top = 2.dp, bottom = 2.dp)
+                        .clip(RoundedCornerShape(KeryxRadius.chip))
                         .background(baseColor.copy(alpha = 0.06f))
                         .heightIn(max = 260.dp)
                         .verticalScroll(rememberScrollState())
-                        .padding(horizontal = 10.dp, vertical = 8.dp),
+                        .padding(horizontal = KeryxSpacing.m, vertical = KeryxSpacing.s),
                 )
             }
         }
@@ -297,7 +305,7 @@ fun ToolTheaterRow(
                 fontFamily = FontFamily.Monospace,
                 color = baseColor.copy(alpha = 0.72f),
                 modifier = Modifier
-                    .padding(start = 15.dp)
+                    .padding(start = ToolToggleIndent)
                     .clip(RoundedCornerShape(KeryxRadius.chip))
                     .clickable(onClickLabel = if (open) stringResource(R.string.chat_tool_diff_hide) else stringResource(R.string.chat_tool_diff_show)) { open = !open }
                     .semantics { contentDescription = diffLabel }
@@ -308,15 +316,21 @@ fun ToolTheaterRow(
                     diff = beat.inlineDiff,
                     truncated = beat.diffTruncated,
                     baseColor = baseColor,
-                    modifier = Modifier.padding(start = 19.dp, top = 2.dp, bottom = 2.dp),
+                    modifier = Modifier.padding(start = ToolIndent, top = 2.dp, bottom = 2.dp),
                 )
             }
         }
         // What the agent saw, when this call was a look at a screen (3.1).
         val shot = if (call.hasShot) call else beat?.takeIf { it.hasShot }
-        if (shot != null) ToolShot(shot, baseColor, Modifier.padding(start = 19.dp, bottom = 2.dp))
+        if (shot != null) ToolShot(shot, baseColor, Modifier.padding(start = ToolIndent, bottom = 2.dp))
     }
 }
+
+/** Where a call's reason, output and diff sit: under its title, past the verdict and glyph. */
+private val ToolIndent = 20.dp
+
+/** The folds' own indent: their 4 dp of hit padding lands their text on [ToolIndent]. */
+private val ToolToggleIndent = 16.dp
 
 /**
  * The "▸ output" fold and the exit chip beside it (2.16). The chip is the command's verdict in
@@ -362,7 +376,7 @@ private fun ToolOutputToggle(
         modifier = Modifier
             .clip(RoundedCornerShape(KeryxRadius.chip))
             .background(if (failed) KeryxStatus.bad.copy(alpha = 0.10f) else baseColor.copy(alpha = 0.06f))
-            .padding(horizontal = 5.dp, vertical = 1.dp)
+            .padding(horizontal = KeryxSpacing.xs, vertical = 1.dp)
             .semantics { contentDescription = exitLabel },
     )
 }
@@ -441,20 +455,11 @@ fun ToolTheaterRun(
     // the log "closed on its own" while being watched.
     var expanded by androidx.compose.runtime.saveable.rememberSaveable(run.id) { mutableStateOf(false) }
 
-    // Subtle breathing glow while the agent is actively invoking tools. Battery Saver holds it at
-    // the bright end rather than the resting value, so an active run still reads as active.
-    val reduced by rememberReducedMotion()
-    // Read while drawing the border (3.0 perf): read here, it recomposed the whole run, every
-    // call row in it, every frame the agent worked.
-    val glow = if (active && !reduced) {
-        val t = rememberInfiniteTransition(label = "toolPulse")
-        t.animateFloat(
-            initialValue = 0.18f,
-            targetValue = 0.42f,
-            animationSpec = infiniteRepeatable(tween(1100), RepeatMode.Reverse),
-            label = "toolPulseAlpha",
-        )
-    } else null
+    // While the agent works the run's hairline holds the accent and an ink stroke writes itself
+    // along its foot ([inkUnderway], 3.2): life in the page's own hand rather than a breathing
+    // glow. Drawn, not composed, so no call row recomposes for it; Battery Saver keeps the
+    // accent hairline alone, which still reads as running.
+    val headerPress = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
 
     val calls = run.entries.filterIsInstance<ToolRunEntry.Call>().map { it.call }
     val wings = run.entries.filterIsInstance<ToolRunEntry.Delegated>().map { it.run }
@@ -520,20 +525,25 @@ fun ToolTheaterRun(
         // No animateContentSize here (3.0): the body's own reveal already animates the height,
         // and a second size animation over it lagged behind the first — the two fought, and the
         // run wobbled open. Only the header pill keeps one, for its live sentence growing.
-        modifier = Modifier.widthIn(max = 340.dp),
+        // A run that lands while the agent works arrives (once, layer only); history is just there.
+        modifier = Modifier.widthIn(max = 340.dp).inkArrive(key = "run:" + run.id, enabled = active),
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
-                .animateContentSize()
-                .clip(RoundedCornerShape(10.dp))
+                // The header sinks under the finger, like every pressable surface.
+                .keryxPressScale(headerPress)
+                .animateContentSize(KeryxMotion.settleSize)
+                .clip(RoundedCornerShape(KeryxRadius.field))
                 // Hairline, not a filled gradient card. This is scaffolding around the answer,
-                // and at rest it should read as quietly as the live theater does; only the
-                // border carries the "still working" breath.
-                .drawnBorder(1.dp, RoundedCornerShape(10.dp)) {
-                    if (active) accent.copy(alpha = glow?.value ?: 0.42f) else baseColor.copy(alpha = 0.16f)
+                // and at rest it should read as quietly as the live theater does.
+                .drawnBorder(1.dp, RoundedCornerShape(KeryxRadius.field)) {
+                    if (active) accent.copy(alpha = 0.42f) else baseColor.copy(alpha = 0.16f)
                 }
+                .inkUnderway(active, accent.copy(alpha = 0.7f))
                 .combinedClickable(
+                    interactionSource = headerPress,
+                    indication = androidx.compose.material3.ripple(),
                     onClick = { expanded = !expanded; onToggle(expanded) },
                     onClickLabel = if (expanded) stringResource(R.string.chat_steps_fold) else stringResource(R.string.chat_steps_show),
                     onLongClick = onTapIn,
@@ -574,9 +584,10 @@ fun ToolTheaterRun(
                 DiffStat(added = added, removed = removed)
             }
             Spacer(modifier = Modifier.width(8.dp))
+            // One chevron that turns as the run opens, from the header it opens out of.
             Text(
-                if (expanded) "▾" else "▸", color = baseColor.copy(alpha = 0.5f), fontSize = KeryxType.micro,
-                modifier = Modifier.clearAndSetSemantics { },
+                "▸", color = baseColor.copy(alpha = 0.5f), fontSize = KeryxType.micro,
+                modifier = Modifier.keryxChevron(expanded).clearAndSetSemantics { },
             )
         }
 
@@ -617,7 +628,7 @@ fun ToolTheaterRun(
         // amount in the same frame — the header stays under the finger and the steps unroll
         // below it, instead of the run growing upward and the list chasing it afterwards.
         RunReveal(expanded = expanded, onGrow = onGrow) {
-            Column(modifier = Modifier.padding(top = 6.dp, start = 8.dp)) {
+            Column(modifier = Modifier.padding(top = KeryxSpacing.s, start = 8.dp)) {
                 // One consolidated reasoning block for the whole run, above the steps — the same
                 // disclosure every settled thought renders as (3.1 §B3: one renderer, one voice).
                 // Not keyed on the text: the block grows while the run is live, and re-keying
@@ -663,7 +674,7 @@ fun ToolTheaterRun(
                 // (the list state starts at the top) instead of jumping to the newest one.
                 androidx.compose.foundation.lazy.LazyColumn(
                     modifier = Modifier.heightIn(max = 360.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalArrangement = Arrangement.spacedBy(KeryxSpacing.s),
                 ) {
                     items(stepRows.size, key = { stepRows[it] }) { row ->
                         val i = stepRows[row]
@@ -681,6 +692,7 @@ fun ToolTheaterRun(
                                 accent,
                                 baseColor,
                                 titled = !singleCall,
+                                live = active,
                                 deliveryReply = (run.entries.getOrNull(i + 1) as? ToolRunEntry.Note)
                                     ?.takeIf { i + 1 in consumed }
                                     ?.let { chat.keryx.core.model.AgentDeliveryCommand.replyText(it.text) },
@@ -695,9 +707,9 @@ fun ToolTheaterRun(
                                 fontFamily = FontFamily.Monospace,
                                 modifier = Modifier
                                     .padding(start = 8.dp)
-                                    .clip(RoundedCornerShape(8.dp))
+                                    .clip(RoundedCornerShape(KeryxRadius.chip))
                                     .background(baseColor.copy(alpha = 0.06f))
-                                    .padding(horizontal = 10.dp, vertical = 8.dp),
+                                    .padding(horizontal = KeryxSpacing.m, vertical = KeryxSpacing.s),
                             )
                             is ToolRunEntry.Action -> ActionOutputCard(entry.action, accent, baseColor)
                             // A mid-run automated check-in: quieter than everything else in the run.
@@ -718,8 +730,9 @@ fun ToolTheaterRun(
 }
 
 /**
- * A run's body, opened and shut as a fraction of its natural height: critically damped (the
- * shared settle springs a hair past and back, which on a tall log shoved the transcript), and
+ * A run's body, opened and shut as a fraction of its natural height: critically damped, opening
+ * on [KeryxMotion.glide] and shutting on [KeryxMotion.leave] (the shared settle springs a hair
+ * past and back, which on a tall log shoved the transcript), and
  * reporting each frame's growth through [onGrow] from the animation step, which runs before the
  * frame's layout. A restored open run starts open, without a reveal.
  */
@@ -745,7 +758,7 @@ private fun RunReveal(expanded: Boolean, onGrow: (Float) -> Unit, content: @Comp
         if (reduced) {
             fraction.snapTo(target); fraction.step()
         } else {
-            fraction.animateTo(target, androidx.compose.animation.core.spring(dampingRatio = 1f, stiffness = 380f), block = step)
+            fraction.animateTo(target, if (expanded) KeryxMotion.glide else KeryxMotion.leave, block = step)
         }
     }
     if (!expanded && fraction.value == 0f) return

@@ -753,7 +753,10 @@ private fun BotRow(
                 .heightIn(min = KeryxSpacing.rowMin)
                 .padding(horizontal = KeryxSpacing.m, vertical = KeryxSpacing.s),
         ) {
-            BotFace(bot = bot, viewModel = viewModel, size = BOT_FACE, working = active)
+            // Mascots react when tapped (FEEL "Bots"): the face hops as the row sinks.
+            Box(Modifier.keryxHopOnPress(source)) {
+                BotFace(bot = bot, viewModel = viewModel, size = BOT_FACE, working = active)
+            }
             Spacer(Modifier.width(KeryxSpacing.m))
             Column(Modifier.weight(1f)) {
                 Text(
@@ -930,15 +933,24 @@ private fun BotEditSheet(
             Spacer(Modifier.height(KeryxSpacing.s))
             if (bot != null) {
                 // The face is the door to its own picker: tap it to change how the bot looks.
+                // It hops under the finger on the way there.
+                val lookPress = remember { MutableInteractionSource() }
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(KeryxRadius.card))
-                        .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onLook)
+                        .clickable(
+                            interactionSource = lookPress,
+                            indication = androidx.compose.material3.ripple(),
+                            role = androidx.compose.ui.semantics.Role.Button,
+                            onClick = onLook,
+                        )
                         .padding(vertical = KeryxSpacing.s),
                 ) {
-                    BotFace(bot = bot, viewModel = viewModel, size = 56.dp)
+                    Box(Modifier.keryxHopOnPress(lookPress)) {
+                        BotFace(bot = bot, viewModel = viewModel, size = 56.dp)
+                    }
                     Spacer(Modifier.width(KeryxSpacing.l))
                     Column(Modifier.weight(1f)) {
                         Text(stringResource(R.string.look_change), fontSize = KeryxType.body, fontWeight = FontWeight.Medium)

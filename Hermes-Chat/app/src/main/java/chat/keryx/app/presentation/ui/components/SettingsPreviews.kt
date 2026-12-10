@@ -70,7 +70,7 @@ private fun PreviewCard(
             .padding(12.dp),
     ) {
         content()
-        Spacer(Modifier.height(10.dp))
+        Spacer(Modifier.height(KeryxSpacing.m))
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 label,
@@ -97,9 +97,9 @@ private fun PreviewCard(
 /** Two cards to a row; a short last row keeps its cards the same width. */
 @Composable
 private fun <T> PreviewGrid(items: List<T>, columns: Int = 2, cell: @Composable (T, Modifier) -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(KeryxSpacing.m)) {
         items.chunked(columns).forEach { row ->
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(KeryxSpacing.m)) {
                 row.forEach { cell(it, Modifier.weight(1f)) }
                 repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
             }
@@ -110,7 +110,7 @@ private fun <T> PreviewGrid(items: List<T>, columns: Int = 2, cell: @Composable 
 @Composable
 private fun MiniBubble(text: String, mine: Boolean, style: String) {
     val look = bubbleAppearance(isMine = mine, style = style)
-    val shape = RoundedCornerShape(12.dp)
+    val shape = RoundedCornerShape(KeryxRadius.field)
     Box(Modifier.fillMaxWidth(), contentAlignment = if (mine) Alignment.CenterEnd else Alignment.CenterStart) {
         Text(
             text,
@@ -128,7 +128,7 @@ private fun MiniBubble(text: String, mine: Boolean, style: String) {
                         else -> m
                     }
                 }
-                .padding(horizontal = 9.dp, vertical = 5.dp),
+                .padding(horizontal = KeryxSpacing.s, vertical = KeryxSpacing.xs),
         )
     }
 }
@@ -138,7 +138,7 @@ private fun MiniBubble(text: String, mine: Boolean, style: String) {
 internal fun BubbleStylePicker(selected: String, onSelect: (String) -> Unit) {
     PreviewGrid(BubbleStyles.ALL) { style, mod ->
         PreviewCard(picked = selected == style, label = style, onClick = { onSelect(style) }, modifier = mod) {
-            Column(verticalArrangement = Arrangement.spacedBy(5.dp), modifier = Modifier.heightIn(min = 70.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(KeryxSpacing.xs), modifier = Modifier.heightIn(min = 72.dp)) {
                 MiniBubble(stringResource(R.string.settings_preview_bubble_1), mine = false, style = style)
                 MiniBubble(stringResource(R.string.settings_preview_bubble_2), mine = true, style = style)
                 MiniBubble(stringResource(R.string.settings_preview_bubble_3), mine = false, style = style)
@@ -184,6 +184,7 @@ internal fun RoomTransitionPreview(style: RoomTransition, speed: RoomTransitionS
             if (style == RoomTransition.DISSOLVE) {
                 room = 1 - room
                 dissolve.snapTo(0f)
+                // feel: plays the chat's own Dissolve at the speed picked, so it keeps that duration
                 dissolve.animateTo(1f, androidx.compose.animation.core.tween(ms, easing = androidx.compose.animation.core.LinearOutSlowInEasing))
                 continue
             }
@@ -198,6 +199,7 @@ internal fun RoomTransitionPreview(style: RoomTransition, speed: RoomTransitionS
             room = 1 - room
             crossing.progress.snapTo(0f)
             crossing.pending = false
+            // feel: the room crossing runs on its own clock at the speed picked, as in the chat
             crossing.progress.animateTo(1f, androidx.compose.animation.core.tween(ms, easing = androidx.compose.animation.core.LinearEasing))
             crossing.release()
         }
@@ -246,21 +248,21 @@ private fun MiniRoom(which: Int) {
     val lines = if (which == 0) listOf(false to 0.62f, true to 0.44f, false to 0.70f)
     else listOf(true to 0.52f, false to 0.66f, true to 0.34f)
     Column(
-        verticalArrangement = Arrangement.spacedBy(7.dp),
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(KeryxSpacing.s),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = KeryxSpacing.l, vertical = KeryxSpacing.m),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(8.dp).clip(CircleShape).background(light))
-            Spacer(Modifier.width(7.dp))
+            Spacer(Modifier.width(KeryxSpacing.s))
             Box(
                 Modifier.fillMaxWidth(if (which == 0) 0.32f else 0.46f).height(8.dp)
-                    .clip(RoundedCornerShape(4.dp)).background(ink.copy(alpha = 0.22f)),
+                    .clip(CircleShape).background(ink.copy(alpha = 0.22f)),
             )
         }
         lines.forEach { (mine, w) ->
             Box(Modifier.fillMaxWidth(), contentAlignment = if (mine) Alignment.CenterEnd else Alignment.CenterStart) {
                 Box(
-                    Modifier.fillMaxWidth(w).height(17.dp).clip(RoundedCornerShape(9.dp))
+                    Modifier.fillMaxWidth(w).height(17.dp).clip(CircleShape)
                         .background(if (mine) light.copy(alpha = 0.55f) else ink.copy(alpha = 0.10f)),
                 )
             }

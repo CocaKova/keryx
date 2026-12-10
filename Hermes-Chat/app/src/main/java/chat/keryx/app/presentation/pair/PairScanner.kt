@@ -14,10 +14,15 @@ import androidx.camera.core.ImageProxy
 import androidx.camera.core.Preview
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.view.PreviewView
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.animate
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.gestures.Orientation
+import androidx.compose.foundation.gestures.draggable
+import androidx.compose.foundation.gestures.rememberDraggableState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -50,6 +55,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -59,11 +65,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -75,10 +85,19 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import chat.keryx.app.presentation.ui.components.KeryxMotion
+import chat.keryx.app.presentation.ui.components.KeryxPress
+import chat.keryx.app.presentation.ui.components.KeryxRadius
+import chat.keryx.app.presentation.ui.components.KeryxSpacing
 import chat.keryx.app.presentation.ui.components.KeryxType
+import chat.keryx.app.presentation.ui.components.RevealedNote
+import chat.keryx.app.presentation.ui.components.containerReveal
+import chat.keryx.app.presentation.ui.components.drawCornerTicks
+import chat.keryx.app.presentation.ui.components.rememberReducedMotion
 import chat.keryx.core.pair.PairingLink
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import androidx.compose.ui.res.stringResource
 import chat.keryx.app.R
@@ -121,22 +140,73 @@ fun PairScanDialog(onDismiss: () -> Unit, onScanned: (PairingLink) -> Unit) {
     }
     LaunchedEffect(Unit) { if (!granted) ask.launch(Manifest.permission.CAMERA) }
 
+    // It opens out of the Scan button that was pressed and folds back into it; a drag down puts
+    // it away too, following the finger and carrying the fling. Reduced motion: it is simply
+    // there and simply goes. This window is the whole screen, so window coordinates are its own.
+    val reduced by rememberReducedMotion()
+    val from = remember { KeryxPress.pressedBounds() }
+    val open = remember { Animatable(if (reduced) 1f else 0f) }
+    var dragY by remember { mutableFloatStateOf(0f) }
+    val tall = remember { floatArrayOf(1f) }
+    var leaving by remember { mutableStateOf(false) }
+    val cornerPx = with(LocalDensity.current) { KeryxRadius.sheet.toPx() }
+    val putAwayPx = with(LocalDensity.current) { 120.dp.toPx() }
+    LaunchedEffect(Unit) { if (open.value < 1f) open.animateTo(1f, KeryxMotion.settle) }
+    val close: () -> Unit = close@{
+        if (leaving) return@close
+        leaving = true
+        scope.launch {
+            if (!reduced) open.animateTo(0f, KeryxMotion.leave)
+            onDismiss()
+        }
+    }
+    val dragState = rememberDraggableState { dy -> if (!leaving) dragY = (dragY + dy).coerceAtLeast(0f) }
+
+    // feel: the camera needs a window over the system bars; it opens from Scan and leaves by a drag
     Dialog(
-        onDismissRequest = onDismiss,
-        properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false),
+        onDismissRequest = close,
+        properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false), // feel: see above
     ) {
-        Box(Modifier.fillMaxSize().background(Color.Black)) {
+        val origin = from
+        Box(
+            Modifier
+                .fillMaxSize()
+                .onSizeChanged { tall[0] = it.height.toFloat().coerceAtLeast(1f) }
+                .graphicsLayer { translationY = dragY }
+                .then(
+                    if (origin != null && !reduced) {
+                        Modifier.containerReveal({ open.value }, origin, { Offset.Zero }, Color.Black, cornerPx)
+                    } else {
+                        Modifier.graphicsLayer { alpha = open.value.coerceIn(0f, 1f) }
+                    },
+                )
+                .background(Color.Black)
+                .draggable(
+                    state = dragState,
+                    orientation = Orientation.Vertical,
+                    enabled = !leaving,
+                    onDragStopped = { velocity ->
+                        if (dragY > putAwayPx || velocity > putAwayPx * 8f) {
+                            leaving = true
+                            animate(dragY, tall[0], velocity, KeryxMotion.leave) { v, _ -> dragY = v }
+                            onDismiss()
+                        } else {
+                            animate(dragY, 0f, velocity, KeryxMotion.settle) { v, _ -> dragY = v }
+                        }
+                    },
+                ),
+        ) {
             when {
-                granted -> ScannerBody(onScanned, pickScreenshot, pickedNote)
+                granted -> ScannerBody(onScanned, pickScreenshot, pickedNote, reduced)
                 asked -> NoCamera(
                     onRetry = { ask.launch(Manifest.permission.CAMERA) },
                     onPick = pickScreenshot,
                     note = pickedNote,
-                    onDismiss = onDismiss,
+                    onDismiss = close,
                 )
             }
             IconButton(
-                onClick = onDismiss,
+                onClick = close,
                 modifier = Modifier.safeDrawingPadding().padding(8.dp).align(Alignment.TopStart),
             ) {
                 Icon(Icons.Filled.Close, contentDescription = "Close the scanner", tint = Color.White)
@@ -146,8 +216,9 @@ fun PairScanDialog(onDismiss: () -> Unit, onScanned: (PairingLink) -> Unit) {
 }
 
 @Composable
-private fun ScannerBody(onScanned: (PairingLink) -> Unit, onPick: () -> Unit, pickedNote: String?) {
+private fun ScannerBody(onScanned: (PairingLink) -> Unit, onPick: () -> Unit, pickedNote: String?, reduced: Boolean) {
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
     val lifecycleOwner = LocalLifecycleOwner.current
     val haptics = chat.keryx.app.presentation.ui.components.LocalKeryxHaptics.current
     val accent = MaterialTheme.colorScheme.primary
@@ -155,7 +226,32 @@ private fun ScannerBody(onScanned: (PairingLink) -> Unit, onPick: () -> Unit, pi
     var note by remember { mutableStateOf<String?>(null) }
     var camera by remember { mutableStateOf<Camera?>(null) }
     var torch by remember { mutableStateOf(false) }
-    val previewView = remember { PreviewView(context).apply { scaleType = PreviewView.ScaleType.FILL_CENTER } }
+    // COMPATIBLE (a TextureView): the preview must clip, fade and move with the window as it
+    // opens out of Scan and is dragged away; a SurfaceView would sit still behind the motion.
+    val previewView = remember {
+        PreviewView(context).apply {
+            implementationMode = PreviewView.ImplementationMode.COMPATIBLE
+            scaleType = PreviewView.ScaleType.FILL_CENTER
+        }
+    }
+    // The frame's corner ticks: they settle onto the window as it opens, then close in on a
+    // found code with one stamp beat before the scan hands over.
+    val arrive = remember { Animatable(if (reduced) 1f else 0f) }
+    val lock = remember { Animatable(0f) }
+    val press = remember { Animatable(1f) }
+    LaunchedEffect(Unit) { if (arrive.value < 1f) arrive.animateTo(1f, KeryxMotion.settle) }
+    val found: (PairingLink) -> Unit = { pairing ->
+        haptics.commit()
+        if (reduced) scanned(pairing)
+        else scope.launch {
+            launch { lock.animateTo(1f, KeryxMotion.settle) }
+            press.animateTo(0.94f, KeryxMotion.leave)
+            launch { press.animateTo(1f, KeryxMotion.settle) }
+            delay(STAMP_BEAT_MS)
+            scanned(pairing)
+        }
+    }
+    val foundNow by rememberUpdatedState(found)
 
     DisposableEffect(lifecycleOwner) {
         val executor = Executors.newSingleThreadExecutor()
@@ -170,10 +266,7 @@ private fun ScannerBody(onScanned: (PairingLink) -> Unit, onPick: () -> Unit, pi
                     lastText = text
                     when (val parsed = PairingLink.parse(text)) {
                         is PairingLink.Parsed.Ok -> if (done.compareAndSet(false, true)) {
-                            ContextCompat.getMainExecutor(context).execute {
-                                haptics.commit()
-                                scanned(parsed.pairing)
-                            }
+                            ContextCompat.getMainExecutor(context).execute { foundNow(parsed.pairing) }
                         }
                         is PairingLink.Parsed.Rejected ->
                             ContextCompat.getMainExecutor(context).execute { note = parsed.why }
@@ -205,17 +298,33 @@ private fun ScannerBody(onScanned: (PairingLink) -> Unit, onPick: () -> Unit, pi
         ) {
             val side = size.minDimension * 0.68f
             val topLeft = Offset((size.width - side) / 2f, (size.height - side) / 2f - size.height * 0.06f)
+            val corner = CornerRadius(KeryxRadius.sheet.toPx())
             drawRect(Color.Black.copy(alpha = 0.62f))
-            drawRoundRect(Color.Transparent, topLeft, Size(side, side), CornerRadius(28.dp.toPx()), blendMode = BlendMode.Clear)
+            drawRoundRect(Color.Transparent, topLeft, Size(side, side), corner, blendMode = BlendMode.Clear)
+            // A hairline round the window, and crop-mark ticks at its corners: spread wide as it
+            // opens, settled on the window, drawn in tight round a code that was read.
+            val a = arrive.value
+            val l = lock.value
+            val window = Rect(topLeft, Size(side, side))
             drawRoundRect(
-                accent, topLeft, Size(side, side), CornerRadius(28.dp.toPx()),
-                style = androidx.compose.ui.graphics.drawscope.Stroke(width = 3.dp.toPx()),
+                Color.White.copy(alpha = 0.28f * a.coerceIn(0f, 1f)), topLeft, Size(side, side), corner,
+                style = androidx.compose.ui.graphics.drawscope.Stroke(width = 1.dp.toPx()),
             )
+            val gap = 6.dp.toPx()
+            val inset = -gap - side * 0.08f * (1f - a) + (gap + side * 0.06f) * l
+            scale(press.value, pivot = window.center) {
+                drawCornerTicks(
+                    window.deflate(inset),
+                    arm = side * 0.12f,
+                    color = accent.copy(alpha = a.coerceIn(0f, 1f)),
+                    stroke = 2.5.dp.toPx(),
+                )
+            }
         }
         Column(
             Modifier.align(Alignment.BottomCenter).fillMaxWidth().safeDrawingPadding().padding(horizontal = 28.dp, vertical = 24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(10.dp),
+            verticalArrangement = Arrangement.spacedBy(KeryxSpacing.m),
         ) {
             Text(
                 stringResource(R.string.settings_pair_scan),
@@ -229,14 +338,15 @@ private fun ScannerBody(onScanned: (PairingLink) -> Unit, onPick: () -> Unit, pi
                 fontSize = KeryxType.body,
                 textAlign = TextAlign.Center,
             )
-            (pickedNote ?: note)?.let {
-                Surface(color = Color.Black.copy(alpha = 0.7f), shape = RoundedCornerShape(12.dp)) {
+            // Why a code was turned away: revealed in place, never a shake.
+            RevealedNote(pickedNote ?: note, reduced) {
+                Surface(color = Color.Black.copy(alpha = 0.7f), shape = RoundedCornerShape(KeryxRadius.field)) {
                     Text(
                         it,
                         color = Color(0xFFFFC56B),
                         fontSize = KeryxType.body,
                         textAlign = TextAlign.Center,
-                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
+                        modifier = Modifier.padding(horizontal = KeryxSpacing.m, vertical = KeryxSpacing.s),
                     )
                 }
             }
@@ -270,6 +380,9 @@ private fun buildCommandHint() = stringResource(R.string.settings_pair_camera_hi
 
 /** The gateway-side command; never translated. */
 private const val PAIR_COMMAND = "hermes keryx pair"
+
+/** From a code being read to the scan handing over: the corner ticks close in and stamp once. */
+private const val STAMP_BEAT_MS = 300L
 
 @Composable
 private fun NoCamera(onRetry: () -> Unit, onPick: () -> Unit, note: String?, onDismiss: () -> Unit) {
@@ -352,7 +465,7 @@ fun ScanPairingButton(enabled: Boolean, onClick: () -> Unit, modifier: Modifier 
             modifier = Modifier.fillMaxWidth().height(52.dp),
         ) {
             Icon(Icons.Outlined.QrCodeScanner, contentDescription = null)
-            Spacer(Modifier.width(10.dp))
+            Spacer(Modifier.width(KeryxSpacing.s))
             Text(stringResource(R.string.settings_pair_scan), fontSize = KeryxType.titleLarge)
         }
         Text(
@@ -370,7 +483,7 @@ fun ScanPairingButton(enabled: Boolean, onClick: () -> Unit, modifier: Modifier 
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             fontSize = KeryxType.caption,
             textAlign = TextAlign.Center,
-            modifier = Modifier.padding(top = 6.dp),
+            modifier = Modifier.padding(top = KeryxSpacing.s),
         )
     }
 }
@@ -382,15 +495,29 @@ fun ScanPairingButton(enabled: Boolean, onClick: () -> Unit, modifier: Modifier 
 @Composable
 fun PairingBanner(pairing: PairingLink, onCancel: () -> Unit, enabled: Boolean, modifier: Modifier = Modifier) {
     val accent = MaterialTheme.colorScheme.primary
+    // The scanned code lands like a stamp: down from a touch above, settling flat. Reduced
+    // motion: it is simply there.
+    val reduced by rememberReducedMotion()
+    val stamp = remember { Animatable(if (reduced) 1f else 0f) }
+    LaunchedEffect(Unit) { if (stamp.value < 1f) stamp.animateTo(1f, KeryxMotion.settle) }
     Surface(
         color = accent.copy(alpha = 0.08f),
-        shape = RoundedCornerShape(16.dp),
-        modifier = modifier.fillMaxWidth().border(BorderStroke(1.dp, accent.copy(alpha = 0.35f)), RoundedCornerShape(16.dp)),
+        shape = RoundedCornerShape(KeryxRadius.card),
+        modifier = modifier
+            .graphicsLayer {
+                val e = stamp.value
+                alpha = e.coerceIn(0f, 1f)
+                val k = 1.04f - 0.04f * e
+                scaleX = k
+                scaleY = k
+            }
+            .fillMaxWidth()
+            .border(BorderStroke(1.dp, accent.copy(alpha = 0.35f)), RoundedCornerShape(KeryxRadius.card)),
     ) {
         Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Outlined.QrCodeScanner, contentDescription = null, tint = accent, modifier = Modifier.size(20.dp))
-                Spacer(Modifier.width(10.dp))
+                Spacer(Modifier.width(KeryxSpacing.s))
                 Column(Modifier.weight(1f)) {
                     Text(
                         stringResource(R.string.settings_pair_pairing_with, pairing.name),

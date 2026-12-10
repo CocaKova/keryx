@@ -2,11 +2,13 @@ package chat.keryx.app.presentation.ui.components
 
 import androidx.compose.ui.res.stringResource
 import chat.keryx.app.R
+import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -26,6 +28,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.text.font.FontFamily
@@ -61,14 +66,16 @@ internal fun ContextBreakdownSheet(viewModel: ChatViewModel, onDismiss: () -> Un
                 error != null -> Text(error!!, color = MaterialTheme.colorScheme.error, fontSize = KeryxType.body)
                 d == null -> PanelLoading()
                 else -> {
+                    // The sheet's one moment (3.2): the bar inks itself in from the reading edge
+                    // on the settle, and the big number counts up with it. Once per opening;
+                    // reduced motion shows both at once.
+                    val reduced by rememberReducedMotion()
+                    val drawn = remember { Animatable(if (reduced) 1f else 0f) }
+                    LaunchedEffect(Unit) { if (drawn.value < 1f) drawn.animateTo(1f, KeryxMotion.settle) }
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(
-                            "${d.percent}%",
-                            fontSize = KeryxType.hero,
-                            fontWeight = FontWeight.SemiBold,
-                            color = MaterialTheme.colorScheme.onSurface,
-                        )
-                        Spacer(Modifier.width(10.dp))
+                        // Its own scope: the count recomposes this one Text, not the sheet.
+                        CountedPercent(d.percent) { drawn.value }
+                        Spacer(Modifier.width(KeryxSpacing.m))
                         Column {
                             Text(
                                 stringResource(R.string.chat_context_used, compact(d.used), compact(d.max)),
@@ -81,23 +88,34 @@ internal fun ContextBreakdownSheet(viewModel: ChatViewModel, onDismiss: () -> Un
                             )
                         }
                     }
-                    Spacer(Modifier.height(14.dp))
+                    Spacer(Modifier.height(KeryxSpacing.l))
                     // One bar, the categories laid end to end in the gateway's order; each a
                     // step between the two accents so the legend and the bar share a hue.
                     val accent = MaterialTheme.colorScheme.primary
                     val accent2 = MaterialTheme.colorScheme.tertiary
                     val n = d.categories.size.coerceAtLeast(1)
                     fun hue(i: Int): Color = lerp(accent, accent2, if (n == 1) 0f else i.toFloat() / (n - 1))
-                    Row(
+                    Box(
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(10.dp)
-                            .clip(RoundedCornerShape(5.dp))
+                            .clip(RoundedCornerShape(percent = 50))
                             .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.10f)),
                     ) {
-                        d.categories.forEachIndexed { i, c ->
-                            val w = (c.tokens.toFloat() / d.total).coerceAtLeast(0.004f)
-                            Box(Modifier.weight(w).height(10.dp).background(hue(i)))
+                        Row(
+                            Modifier.fillMaxSize().drawWithContent {
+                                val w = size.width * drawn.value.coerceIn(0f, 1f)
+                                if (layoutDirection == LayoutDirection.Rtl) {
+                                    clipRect(left = size.width - w) { this@drawWithContent.drawContent() }
+                                } else {
+                                    clipRect(right = w) { this@drawWithContent.drawContent() }
+                                }
+                            },
+                        ) {
+                            d.categories.forEachIndexed { i, c ->
+                                val w = (c.tokens.toFloat() / d.total).coerceAtLeast(0.004f)
+                                Box(Modifier.weight(w).height(10.dp).background(hue(i)))
+                            }
                         }
                     }
                     Spacer(Modifier.height(12.dp))
@@ -106,8 +124,8 @@ internal fun ContextBreakdownSheet(viewModel: ChatViewModel, onDismiss: () -> Un
                             verticalAlignment = Alignment.CenterVertically,
                             modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
                         ) {
-                            Box(Modifier.size(9.dp).clip(CircleShape).background(hue(i)))
-                            Spacer(Modifier.width(10.dp))
+                            Box(Modifier.size(8.dp).clip(CircleShape).background(hue(i)))
+                            Spacer(Modifier.width(KeryxSpacing.m))
                             Text(
                                 c.label, fontSize = KeryxType.body,
                                 color = MaterialTheme.colorScheme.onSurface,
@@ -117,7 +135,7 @@ internal fun ContextBreakdownSheet(viewModel: ChatViewModel, onDismiss: () -> Un
                                 compact(c.tokens), fontSize = KeryxType.caption, fontFamily = FontFamily.Monospace,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
-                            Spacer(Modifier.width(10.dp))
+                            Spacer(Modifier.width(KeryxSpacing.m))
                             Text(
                                 "${(100f * c.tokens / d.total).let { if (it < 1f) "<1" else it.toInt().toString() }}%",
                                 fontSize = KeryxType.caption, fontFamily = FontFamily.Monospace,
@@ -136,6 +154,16 @@ internal fun ContextBreakdownSheet(viewModel: ChatViewModel, onDismiss: () -> Un
             SessionNumbers(numbers, modifier = Modifier.padding(bottom = 16.dp))
         }
     }
+}
+
+@Composable
+private fun CountedPercent(percent: Int, progress: () -> Float) {
+    Text(
+        "${(percent * progress().coerceIn(0f, 1f)).toInt()}%",
+        fontSize = KeryxType.hero,
+        fontWeight = FontWeight.SemiBold,
+        color = MaterialTheme.colorScheme.onSurface,
+    )
 }
 
 private fun compact(n: Long): String = when {

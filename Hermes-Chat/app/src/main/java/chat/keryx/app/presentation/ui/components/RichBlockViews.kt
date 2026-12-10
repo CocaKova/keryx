@@ -4,9 +4,6 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import chat.keryx.app.R
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -42,11 +39,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
@@ -90,8 +86,11 @@ import kotlin.math.pow
  * drawn here on a Canvas rather than through a chart library: the shapes an agent asks for are
  * few, and owning them keeps the palette, the motion and the type scale Keryx's.
  *
- * Motion: one short draw-in when a block first composes, held still under Battery Saver. Nothing
- * here loops.
+ * Motion (3.2, FEEL.md "Chat: rich blocks"): progress fills, charts draw and the donut's total
+ * counts up, on [KeryxMotion.settle], once per block per app run and only when the block is first
+ * actually on screen ([rememberInkDrawIn]). The draw-in is read while drawing, never while
+ * composing, so a block in a streaming reply costs no recomposition for its motion. Held still
+ * under Battery Saver. Nothing here loops.
  *
  * [renderMarkdown] is the bubble's own markdown path, for the parts of a block that are prose
  * (a card's body, a details section) — so they get links, code and nested blocks like any text.
@@ -124,32 +123,6 @@ private fun Modifier.blockSurface(textColor: Color): Modifier = this
     .padding(vertical = 4.dp)
     .clip(BlockShape)
     .background(textColor.copy(alpha = 0.05f))
-
-/**
- * 0 → 1 once per block per app run; already 1 under reduced motion. A row scrolled out of the
- * list loses its `remember`, so "once" is kept here — scrolling back to a chart must not replay
- * its entrance.
- */
-@Composable
-private fun rememberDrawIn(key: Any, durationMs: Int = 700): Float {
-    val reduced by rememberReducedMotion()
-    val seen = remember(key) { DrawnOnce.seen(key) }
-    val progress = remember(key) { Animatable(if (reduced || seen) 1f else 0f) }
-    LaunchedEffect(key, reduced) {
-        if (reduced || seen) progress.snapTo(1f)
-        else progress.animateTo(1f, tween(durationMs, easing = KeryxMotion.arcane))
-        DrawnOnce.mark(key)
-    }
-    return progress.value
-}
-
-private object DrawnOnce {
-    private val keys = object : LinkedHashMap<Any, Unit>(64, 0.75f, true) {
-        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<Any, Unit>) = size > 256
-    }
-    fun seen(key: Any): Boolean = synchronized(keys) { keys.containsKey(key) }
-    fun mark(key: Any) = synchronized(keys) { keys[key] = Unit }
-}
 
 /** Is the bubble light (dark ink)? Charts darken their hues there and lift them on the void. */
 private fun Color.isInkDark(): Boolean = luminance() < 0.5f
@@ -278,10 +251,10 @@ private fun TextMeasurer.one(text: String, style: TextStyle, maxWidth: Int = Int
 @Composable
 private fun ChartBlock(c: RichBlock.Chart, textColor: Color, modifier: Modifier) {
     val palette = chartPalette(textColor)
-    val progress = rememberDrawIn(c)
+    val ink = rememberInkDrawIn(c)
     val res = androidx.compose.ui.platform.LocalContext.current.resources
     val summary = remember(c, res) { chartSummary(c, res) }
-    Column(modifier = modifier.blockSurface(textColor).padding(12.dp)) {
+    Column(modifier = modifier.then(ink.watch).blockSurface(textColor).padding(12.dp)) {
         val title = listOfNotNull(c.title, c.unit?.takeIf { !shortUnit(it) }?.let { "($it)" }).joinToString(" ")
         if (title.isNotBlank()) {
             Text(title, color = textColor, fontSize = KeryxType.body, fontWeight = FontWeight.SemiBold)
@@ -289,11 +262,11 @@ private fun ChartBlock(c: RichBlock.Chart, textColor: Color, modifier: Modifier)
         }
         val chartModifier = Modifier.fillMaxWidth().semantics { contentDescription = summary }
         when (c.type) {
-            RichBlock.ChartType.BAR -> BarChart(c, palette, textColor, progress, chartModifier.height(190.dp))
-            RichBlock.ChartType.HBAR -> HBarChart(c, palette, textColor, progress, chartModifier)
+            RichBlock.ChartType.BAR -> BarChart(c, palette, textColor, ink, chartModifier.height(190.dp))
+            RichBlock.ChartType.HBAR -> HBarChart(c, palette, textColor, ink, chartModifier)
             RichBlock.ChartType.LINE, RichBlock.ChartType.AREA ->
-                LineChart(c, palette, textColor, progress, area = c.type == RichBlock.ChartType.AREA, modifier = chartModifier.height(180.dp))
-            RichBlock.ChartType.PIE, RichBlock.ChartType.DONUT -> PieChart(c, palette, textColor, progress, chartModifier)
+                LineChart(c, palette, textColor, ink, area = c.type == RichBlock.ChartType.AREA, modifier = chartModifier.height(180.dp))
+            RichBlock.ChartType.PIE, RichBlock.ChartType.DONUT -> PieChart(c, palette, textColor, ink, chartModifier)
         }
         val pie = c.type == RichBlock.ChartType.PIE || c.type == RichBlock.ChartType.DONUT
         if (!pie && c.series.size > 1) {
@@ -313,7 +286,7 @@ private fun Legend(entries: List<Pair<String, Color>>, textColor: Color) {
         entries.forEach { (name, color) ->
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.size(8.dp).clip(CircleShape).background(color))
-                Spacer(Modifier.width(5.dp))
+                Spacer(Modifier.width(4.dp))
                 Text(name, color = textColor.copy(alpha = 0.75f), fontSize = KeryxType.micro, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
@@ -340,6 +313,15 @@ private fun DrawScope.valueGrid(
     return gutter
 }
 
+/** A bar's value label inks in over the last stretch of the draw-in, rather than popping at its end. */
+private fun labelAlpha(progress: Float): Float = ((progress - 0.8f) / 0.2f).coerceIn(0f, 1f)
+
+/** A count that lands on a whole number stays whole on its way up ("42", never "21.3"). */
+private fun countUp(total: Double, progress: Float): Double {
+    val v = total * progress.coerceIn(0f, 1f)
+    return if (total == floor(total)) floor(v) else v
+}
+
 /** Category labels under a plot, thinned so they never overlap. */
 private fun DrawScope.categoryLabels(
     labels: List<String>, measurer: TextMeasurer, style: TextStyle,
@@ -359,7 +341,7 @@ private fun DrawScope.categoryLabels(
 }
 
 @Composable
-private fun BarChart(c: RichBlock.Chart, palette: List<Color>, textColor: Color, progress: Float, modifier: Modifier) {
+private fun BarChart(c: RichBlock.Chart, palette: List<Color>, textColor: Color, ink: InkDrawIn, modifier: Modifier) {
     val measurer = rememberTextMeasurer()
     val style = axisStyle(textColor)
     val valueStyle = style.copy(color = textColor.copy(alpha = 0.8f))
@@ -375,6 +357,8 @@ private fun BarChart(c: RichBlock.Chart, palette: List<Color>, textColor: Color,
         }
     }
     Canvas(modifier) {
+        val progress = ink.progress
+        val valueAlpha = labelAlpha(progress)
         val labelH = measurer.one("Ag", style).size.height.toFloat()
         val top = labelH / 2f + 2.dp.toPx()
         val bottom = size.height - labelH - 6.dp.toPx()
@@ -419,11 +403,11 @@ private fun BarChart(c: RichBlock.Chart, palette: List<Color>, textColor: Color,
                         size = Size(w, abs(zeroY - y).coerceAtLeast(1f)),
                         cornerRadius = radius,
                     )
-                    if (showValues && progress >= 1f) {
+                    if (showValues && valueAlpha > 0f) {
                         val layout = measurer.one(chartNumber(raw), valueStyle)
                         if (layout.size.width <= barW * 1.4f) {
                             val ty = if (raw >= 0) y - layout.size.height - 2.dp.toPx() else y + 2.dp.toPx()
-                            drawText(layout, topLeft = Offset(x + w / 2f - layout.size.width / 2f, ty.coerceAtLeast(0f)))
+                            drawText(layout, topLeft = Offset(x + w / 2f - layout.size.width / 2f, ty.coerceAtLeast(0f)), alpha = valueAlpha)
                         }
                     }
                 }
@@ -434,7 +418,7 @@ private fun BarChart(c: RichBlock.Chart, palette: List<Color>, textColor: Color,
 }
 
 @Composable
-private fun HBarChart(c: RichBlock.Chart, palette: List<Color>, textColor: Color, progress: Float, modifier: Modifier) {
+private fun HBarChart(c: RichBlock.Chart, palette: List<Color>, textColor: Color, ink: InkDrawIn, modifier: Modifier) {
     val measurer = rememberTextMeasurer()
     val style = axisStyle(textColor).copy(fontFamily = FontFamily.Default, color = textColor.copy(alpha = 0.75f))
     val valueStyle = axisStyle(textColor).copy(color = textColor.copy(alpha = 0.8f))
@@ -450,6 +434,8 @@ private fun HBarChart(c: RichBlock.Chart, palette: List<Color>, textColor: Color
         }
     }
     Canvas(modifier.height(rowH * n + 4.dp)) {
+        val progress = ink.progress
+        val valueAlpha = labelAlpha(progress)
         val labelW = min(size.width * 0.34f, (c.labels.maxOf { measurer.one(it, style).size.width } + 8.dp.toPx()))
         val valueW = measurer.one(withUnit(axis.hi, c.unit), valueStyle).size.width + 6.dp.toPx()
         val left = labelW
@@ -477,9 +463,9 @@ private fun HBarChart(c: RichBlock.Chart, palette: List<Color>, textColor: Color
                     )
                 }
                 val total = c.series.sumOf { (it.values[i] ?: 0.0).coerceAtLeast(0.0) }
-                if (progress >= 1f) {
+                if (valueAlpha > 0f) {
                     val t = measurer.one(withUnit(total, c.unit), valueStyle)
-                    drawText(t, topLeft = Offset(left + axis.frac(total) * plotW + 4.dp.toPx(), rowTop + (rowPx - t.size.height) / 2f))
+                    drawText(t, topLeft = Offset(left + axis.frac(total) * plotW + 4.dp.toPx(), rowTop + (rowPx - t.size.height) / 2f), alpha = valueAlpha)
                 }
             } else {
                 val barH = ((rowPx - 10.dp.toPx()) / c.series.size).coerceAtMost(16.dp.toPx())
@@ -494,10 +480,10 @@ private fun HBarChart(c: RichBlock.Chart, palette: List<Color>, textColor: Color
                         size = Size(abs(x - zeroX).coerceAtLeast(1f), barH * 0.8f),
                         cornerRadius = radius,
                     )
-                    if (progress >= 1f) {
+                    if (valueAlpha > 0f) {
                         val t = measurer.one(withUnit(raw, c.unit), valueStyle)
                         val tx = if (raw >= 0) x + 4.dp.toPx() else (x - 4.dp.toPx() - t.size.width).coerceAtLeast(left)
-                        drawText(t, topLeft = Offset(tx.coerceAtMost(size.width - t.size.width), y + (barH - t.size.height) / 2f))
+                        drawText(t, topLeft = Offset(tx.coerceAtMost(size.width - t.size.width), y + (barH - t.size.height) / 2f), alpha = valueAlpha)
                     }
                 }
             }
@@ -508,7 +494,7 @@ private fun HBarChart(c: RichBlock.Chart, palette: List<Color>, textColor: Color
 
 @Composable
 private fun LineChart(
-    c: RichBlock.Chart, palette: List<Color>, textColor: Color, progress: Float, area: Boolean, modifier: Modifier,
+    c: RichBlock.Chart, palette: List<Color>, textColor: Color, ink: InkDrawIn, area: Boolean, modifier: Modifier,
 ) {
     val measurer = rememberTextMeasurer()
     val style = axisStyle(textColor)
@@ -523,6 +509,8 @@ private fun LineChart(
     }
     val showDots = n <= 40
     Canvas(modifier) {
+        // The line is written left to right like a pen stroke; it must not overshoot its page.
+        val progress = ink.clamped
         val labelH = measurer.one("Ag", style).size.height.toFloat()
         val top = labelH / 2f + 2.dp.toPx()
         val bottom = size.height - labelH - 6.dp.toPx()
@@ -562,10 +550,9 @@ private fun LineChart(
                             lineTo(px(run.first()), bottom)
                             close()
                         }
-                        drawPath(
-                            fill,
-                            Brush.verticalGradient(listOf(color.copy(alpha = 0.32f), color.copy(alpha = 0.02f)), startY = top, endY = bottom),
-                        )
+                        // A flat wash of the line's own ink: the page's look is hairlines and
+                        // solid colour, not a gradient.
+                        drawPath(fill, color.copy(alpha = 0.16f))
                     }
                     drawPath(path, color, style = Stroke(width = 2.2.dp.toPx(), cap = StrokeCap.Round))
                     if (showDots || run.size == 1) run.forEach { i ->
@@ -586,7 +573,7 @@ private fun hollowOf(dot: Color): Color =
     if (dot.isInkDark()) lerp(dot, Color.White, 0.55f) else lerp(dot, Color.Black, 0.35f)
 
 @Composable
-private fun PieChart(c: RichBlock.Chart, palette: List<Color>, textColor: Color, progress: Float, modifier: Modifier) {
+private fun PieChart(c: RichBlock.Chart, palette: List<Color>, textColor: Color, ink: InkDrawIn, modifier: Modifier) {
     val values = c.series.single().values.map { (it ?: 0.0).coerceAtLeast(0.0) }
     val total = values.sum()
     val donut = c.type == RichBlock.ChartType.DONUT
@@ -596,6 +583,8 @@ private fun PieChart(c: RichBlock.Chart, palette: List<Color>, textColor: Color,
     val totalWord = stringResource(R.string.chat_chart_total)
     Row(modifier, verticalAlignment = Alignment.CenterVertically) {
         Canvas(Modifier.size(132.dp)) {
+            // An arc that overshot would lap its own start.
+            val progress = ink.clamped
             val d = min(size.width, size.height)
             val stroke = if (donut) d * 0.2f else 0f
             val inset = stroke / 2f
@@ -613,25 +602,26 @@ private fun PieChart(c: RichBlock.Chart, palette: List<Color>, textColor: Color,
                 start += sweep
             }
             if (donut) {
-                val big = measurer.one(withUnit(total, c.unit), centreStyle)
+                // The total counts up as the ring draws.
+                val big = measurer.one(withUnit(countUp(total, progress), c.unit), centreStyle)
                 val small = measurer.one(totalWord, centreSub)
                 val h = big.size.height + small.size.height
                 drawText(big, topLeft = Offset(size.width / 2f - big.size.width / 2f, size.height / 2f - h / 2f))
                 drawText(small, topLeft = Offset(size.width / 2f - small.size.width / 2f, size.height / 2f - h / 2f + big.size.height))
             }
         }
-        Spacer(Modifier.width(14.dp))
-        Column(verticalArrangement = Arrangement.spacedBy(5.dp), modifier = Modifier.weight(1f)) {
+        Spacer(Modifier.width(KeryxSpacing.l))
+        Column(verticalArrangement = Arrangement.spacedBy(KeryxSpacing.xs), modifier = Modifier.weight(1f)) {
             c.labels.forEachIndexed { i, label ->
                 val v = values[i]
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Box(Modifier.size(9.dp).clip(RoundedCornerShape(3.dp)).background(palette[i % palette.size]))
-                    Spacer(Modifier.width(7.dp))
+                    Box(Modifier.size(8.dp).clip(CircleShape).background(palette[i % palette.size]))
+                    Spacer(Modifier.width(KeryxSpacing.s))
                     Text(
                         label, color = textColor.copy(alpha = 0.85f), fontSize = KeryxType.caption,
                         maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false),
                     )
-                    Spacer(Modifier.width(6.dp))
+                    Spacer(Modifier.width(KeryxSpacing.s))
                     Text(
                         (v / total * 100).let { pct -> if (pct > 0 && pct < 0.5) "<1%" else "${chartNumber(pct)}%" },
                         color = textColor.copy(alpha = 0.55f), fontSize = KeryxType.micro, fontFamily = FontFamily.Monospace,
@@ -661,28 +651,30 @@ private fun DiffBlock(d: RichBlock.Diff, textColor: Color, modifier: Modifier) {
     Column(modifier = modifier.blockSurface(textColor)) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.fillMaxWidth().padding(start = 10.dp, end = 4.dp, top = 4.dp),
+            modifier = Modifier.fillMaxWidth().padding(start = KeryxSpacing.s, end = KeryxSpacing.xs, top = KeryxSpacing.xs),
         ) {
             Text("diff", color = textColor.copy(alpha = 0.45f), fontSize = KeryxType.micro, fontFamily = FontFamily.Monospace)
             Spacer(Modifier.width(8.dp))
             Text("+$added", color = good, fontSize = KeryxType.micro, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.SemiBold)
-            Spacer(Modifier.width(6.dp))
+            Spacer(Modifier.width(KeryxSpacing.s))
             Text("−$removed", color = bad, fontSize = KeryxType.micro, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.SemiBold)
             Spacer(Modifier.weight(1f))
+            // Sinks under the finger; the ✓ that answers writes itself.
             Text(
                 text = if (copied) "✓" else "❐",
                 color = if (copied) good else textColor.copy(alpha = 0.45f),
                 fontSize = KeryxType.body,
                 modifier = Modifier
-                    .clip(RoundedCornerShape(6.dp))
-                    .clickable {
+                    .clip(RoundedCornerShape(KeryxRadius.chip))
+                    .keryxPressable {
                         clipboard.setText(AnnotatedString(d.lines.joinToString("\n") { it.text }))
                         copied = true
                     }
-                    .padding(horizontal = 6.dp, vertical = 2.dp),
+                    .padding(horizontal = KeryxSpacing.s, vertical = 2.dp)
+                    .inkWrite(copied),
             )
         }
-        BoxWithConstraints(Modifier.fillMaxWidth().padding(bottom = 6.dp)) {
+        BoxWithConstraints(Modifier.fillMaxWidth().padding(bottom = KeryxSpacing.s)) {
             val minW = maxWidth
             // The app's swipe rule: a scroller only claims drags when there is somewhere to go.
             val scroll = rememberScrollState()
@@ -710,7 +702,7 @@ private fun DiffBlock(d: RichBlock.Diff, textColor: Color, modifier: Modifier) {
                         RichBlock.DiffKind.CONTEXT -> line.text.removePrefix(" ")
                         else -> line.text
                     }
-                    Row(Modifier.fillMaxWidth().background(bg).padding(horizontal = 6.dp)) {
+                    Row(Modifier.fillMaxWidth().background(bg).padding(horizontal = KeryxSpacing.s)) {
                         Text(gutter.first, color = gutter.second, fontSize = KeryxType.caption, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, modifier = Modifier.width(14.dp))
                         Text(body.ifEmpty { " " }, color = ink, fontSize = KeryxType.caption, fontFamily = FontFamily.Monospace, softWrap = false)
                     }
@@ -722,10 +714,10 @@ private fun DiffBlock(d: RichBlock.Diff, textColor: Color, modifier: Modifier) {
                 if (expanded) stringResource(R.string.chat_show_less) else pluralStringResource(R.plurals.chat_show_all_lines, d.lines.size, d.lines.size),
                 color = accent, fontSize = KeryxType.micro, fontWeight = FontWeight.Medium,
                 modifier = Modifier
-                    .padding(start = 6.dp, bottom = 6.dp)
-                    .clip(RoundedCornerShape(6.dp))
-                    .clickable { expanded = !expanded }
-                    .padding(horizontal = 6.dp, vertical = 3.dp),
+                    .padding(start = KeryxSpacing.xs, bottom = KeryxSpacing.s)
+                    .clip(RoundedCornerShape(KeryxRadius.chip))
+                    .keryxPressable { expanded = !expanded }
+                    .padding(horizontal = KeryxSpacing.s, vertical = KeryxSpacing.xs),
             )
         }
     }
@@ -738,7 +730,7 @@ private fun TimelineBlock(t: RichBlock.Timeline, textColor: Color, modifier: Mod
     val accent = keryxAccentInk()
     val rail = textColor.copy(alpha = 0.18f)
     val anyDone = t.items.any { it.done != null }
-    Column(modifier = modifier.blockSurface(textColor).padding(horizontal = 12.dp, vertical = 10.dp)) {
+    Column(modifier = modifier.blockSurface(textColor).padding(KeryxSpacing.m)) {
         t.items.forEachIndexed { i, item ->
             val first = i == 0
             val last = i == t.items.lastIndex
@@ -755,7 +747,7 @@ private fun TimelineBlock(t: RichBlock.Timeline, textColor: Color, modifier: Mod
                     else drawCircle(accent, r - 0.75.dp.toPx(), Offset(cx, cy), style = Stroke(1.5.dp.toPx()))
                 }
                 Spacer(Modifier.width(8.dp))
-                Column(Modifier.weight(1f).padding(bottom = if (last) 0.dp else 10.dp)) {
+                Column(Modifier.weight(1f).padding(bottom = if (last) 0.dp else KeryxSpacing.m)) {
                     item.time?.let {
                         Text(it, color = accent, fontSize = KeryxType.micro, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Medium)
                     }
@@ -780,10 +772,10 @@ private fun TimelineBlock(t: RichBlock.Timeline, textColor: Color, modifier: Mod
 private fun ProgressBlock(p: RichBlock.Progress, textColor: Color, modifier: Modifier) {
     val accent = keryxAccentInk()
     val good = KeryxStatus.good
-    val drawIn = rememberDrawIn(p, durationMs = 900)
+    val ink = rememberInkDrawIn(p)
     Column(
-        modifier = modifier.blockSurface(textColor).padding(horizontal = 12.dp, vertical = 10.dp),
-        verticalArrangement = Arrangement.spacedBy(9.dp),
+        modifier = modifier.then(ink.watch).blockSurface(textColor).padding(KeryxSpacing.m),
+        verticalArrangement = Arrangement.spacedBy(KeryxSpacing.s),
     ) {
         p.items.forEach { item ->
             Column(Modifier.semantics { contentDescription = "${item.label}: ${item.display}" }) {
@@ -797,15 +789,17 @@ private fun ProgressBlock(p: RichBlock.Progress, textColor: Color, modifier: Mod
                 }
                 Spacer(Modifier.height(4.dp))
                 val fill = if (item.fraction >= 1f) good else accent
+                // Fills on the settle spring as the block first shows: solid ink, a hair past its
+                // mark and back, never past the track's end. Drawn from the reading side.
                 Canvas(Modifier.fillMaxWidth().height(6.dp)) {
                     val r = CornerRadius(size.height / 2f, size.height / 2f)
                     drawRoundRect(textColor.copy(alpha = 0.10f), cornerRadius = r)
-                    val w = size.width * item.fraction * drawIn
-                    if (w > 0f) drawRoundRect(
-                        Brush.horizontalGradient(listOf(fill.copy(alpha = 0.75f), fill)),
-                        size = Size(w.coerceAtLeast(size.height), size.height),
-                        cornerRadius = r,
-                    )
+                    val w = size.width * (item.fraction * ink.progress).coerceIn(0f, 1f)
+                    if (w > 0f) {
+                        val bar = w.coerceAtLeast(size.height)
+                        val x = if (layoutDirection == androidx.compose.ui.unit.LayoutDirection.Rtl) size.width - bar else 0f
+                        drawRoundRect(fill, topLeft = Offset(x, 0f), size = Size(bar, size.height), cornerRadius = r)
+                    }
                 }
             }
         }
@@ -821,9 +815,9 @@ private fun SwatchBlock(s: RichBlock.Swatches, textColor: Color, modifier: Modif
     var copiedHex by remember(s) { mutableStateOf<String?>(null) }
     LaunchedEffect(copiedHex) { if (copiedHex != null) { kotlinx.coroutines.delay(1400); copiedHex = null } }
     FlowRow(
-        modifier = modifier.blockSurface(textColor).padding(10.dp),
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
+        modifier = modifier.blockSurface(textColor).padding(KeryxSpacing.m),
+        horizontalArrangement = Arrangement.spacedBy(KeryxSpacing.s),
+        verticalArrangement = Arrangement.spacedBy(KeryxSpacing.s),
     ) {
         s.colors.forEach { sw ->
             val color = Color(sw.argb.toInt())
@@ -832,7 +826,7 @@ private fun SwatchBlock(s: RichBlock.Swatches, textColor: Color, modifier: Modif
                 modifier = Modifier
                     .width(64.dp)
                     .clip(RoundedCornerShape(KeryxRadius.chip))
-                    .clickable {
+                    .keryxPressable {
                         clipboard.setText(AnnotatedString(sw.hex))
                         copiedHex = sw.hex
                     }
@@ -847,9 +841,31 @@ private fun SwatchBlock(s: RichBlock.Swatches, textColor: Color, modifier: Modif
                         .background(color)
                         .border(1.dp, textColor.copy(alpha = 0.14f), RoundedCornerShape(KeryxRadius.field)),
                 ) {
-                    if (copiedHex == sw.hex) {
+                    // The ✓ pops in as itself (the keryxPop pair, by hand: an AnimatedVisibility
+                    // here would resolve to the Column's scope and not compile).
+                    val copiedHere = copiedHex == sw.hex
+                    val reduced by rememberReducedMotion()
+                    val pop = androidx.compose.animation.core.animateFloatAsState(
+                        targetValue = if (copiedHere) 1f else 0f,
+                        animationSpec = when {
+                            reduced -> androidx.compose.animation.core.snap<Float>()
+                            copiedHere -> KeryxMotion.settle
+                            else -> KeryxMotion.leave
+                        },
+                        label = "swatchCopied",
+                    )
+                    if (copiedHere || pop.value > 0.01f) {
                         val ink = if (color.luminance() > 0.5f || color.alpha < 0.4f) Color.Black else Color.White
-                        Text("✓", color = ink, fontSize = KeryxType.title, fontWeight = FontWeight.Bold)
+                        Text(
+                            "✓", color = ink, fontSize = KeryxType.title, fontWeight = FontWeight.Bold,
+                            modifier = Modifier.graphicsLayer {
+                                val v = pop.value
+                                alpha = v.coerceIn(0f, 1f)
+                                val sc = 0.86f + 0.14f * v
+                                scaleX = sc
+                                scaleY = sc
+                            },
+                        )
                     }
                 }
                 Spacer(Modifier.height(4.dp))
@@ -874,7 +890,7 @@ private fun CardBlock(
         modifier = modifier
             .blockSurface(textColor)
             .border(1.dp, textColor.copy(alpha = 0.08f), BlockShape)
-            .then(card.url?.let { u -> Modifier.clickable { runCatching { uri.openUri(u) } } } ?: Modifier),
+            .then(card.url?.let { u -> Modifier.keryxPressable { runCatching { uri.openUri(u) } } } ?: Modifier),
     ) {
         card.image?.let { url ->
             coil3.compose.AsyncImage(
@@ -884,14 +900,14 @@ private fun CardBlock(
                 modifier = Modifier.fillMaxWidth().height(148.dp).background(textColor.copy(alpha = 0.05f)),
             )
         }
-        Column(Modifier.padding(horizontal = 14.dp, vertical = 12.dp)) {
+        Column(Modifier.padding(horizontal = KeryxSpacing.l, vertical = KeryxSpacing.m)) {
             Text(card.title, color = textColor, fontSize = KeryxType.title, fontWeight = FontWeight.SemiBold)
             card.subtitle?.let {
                 Spacer(Modifier.height(2.dp))
                 Text(it, color = textColor.copy(alpha = 0.6f), fontSize = KeryxType.caption)
             }
             if (card.fields.isNotEmpty()) {
-                Spacer(Modifier.height(10.dp))
+                Spacer(Modifier.height(KeryxSpacing.m))
                 card.fields.forEach { (k, v) ->
                     Row(Modifier.fillMaxWidth().padding(vertical = 2.dp)) {
                         Text(k, color = textColor.copy(alpha = 0.55f), fontSize = KeryxType.caption, modifier = Modifier.weight(0.38f))
@@ -921,7 +937,6 @@ private fun DetailsBlock(
     d: RichBlock.Details, textColor: Color, renderMarkdown: @Composable (String) -> Unit, modifier: Modifier,
 ) {
     var open by androidx.compose.runtime.saveable.rememberSaveable(d.hashCode()) { mutableStateOf(false) }
-    val turn by animateFloatAsState(if (open) 90f else 0f, KeryxMotion.glide, label = "detailsChevron")
     Column(modifier = modifier.blockSurface(textColor)) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -929,14 +944,14 @@ private fun DetailsBlock(
                 .fillMaxWidth()
                 .keepInViewWhenOpened(open)
                 .clickable { open = !open }
-                .padding(horizontal = 12.dp, vertical = 10.dp),
+                .padding(KeryxSpacing.m),
         ) {
-            Text("▸", color = textColor.copy(alpha = 0.6f), fontSize = KeryxType.body, modifier = Modifier.rotate(turn))
+            Text("▸", color = textColor.copy(alpha = 0.6f), fontSize = KeryxType.body, modifier = Modifier.keryxChevron(open))
             Spacer(Modifier.width(8.dp))
             Text(d.title, color = textColor, fontSize = KeryxType.body, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
         }
         AnimatedVisibility(visible = open, enter = keryxReveal(), exit = keryxConceal()) {
-            Box(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, bottom = 10.dp)) {
+            Box(Modifier.fillMaxWidth().padding(start = KeryxSpacing.m, end = KeryxSpacing.m, bottom = KeryxSpacing.m)) {
                 renderMarkdown(d.body)
             }
         }

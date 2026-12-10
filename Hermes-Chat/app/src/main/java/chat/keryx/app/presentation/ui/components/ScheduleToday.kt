@@ -474,7 +474,10 @@ private fun TimelineRow(
                     if (!last) drawLine(railBelow, Offset(x, size.height / 2), Offset(x, size.height), w)
                 },
         ) {
-            if (item is CronToday.Item.Running) KeryxBreathingDot(color = accent, alive = true, size = 10.dp)
+            // 3.2 Schedule: the running job's live pulse, ink rings a heartbeat apart.
+            if (item is CronToday.Item.Running) Box(Modifier.size(10.dp).inkPulse(active = true, color = accent)) {
+                KeryxBreathingDot(color = accent, alive = false, size = 10.dp)
+            }
             else Box(
                 Modifier
                     .size(12.dp)

@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -229,6 +230,9 @@ private fun SearchTab(
     // Before a query: the newest things remembered (2.10), so the tab is never a blank page
     // over a full index. Results follow the keystrokes, debounced.
     var recent by remember { mutableStateOf<List<ArchiveStore.Entry>>(emptyList()) }
+    // A day's group fades in as the query finds it and lets go as the query moves on; the
+    // rest glide into its place (3.2 feel). Reduce motion keeps the fades.
+    val reducedDays by rememberReducedMotion()
     LaunchedEffect(query, indexedCount) {
         if (query.isBlank()) {
             hits = emptyList(); searched = false
@@ -266,7 +270,7 @@ private fun SearchTab(
             ) {
                 days.forEach { day ->
                     item(key = "recent-" + day.first().eventId) {
-                        KeryxHubGroup(label = archiveDayLabel(day.first().timestamp)) {
+                        KeryxHubGroup(label = archiveDayLabel(day.first().timestamp), modifier = keryxItem(reducedDays)) {
                             day.forEachIndexed { i, e ->
                                 if (i > 0) KeryxHubDivider()
                                 ArchiveRow(
@@ -310,7 +314,7 @@ private fun SearchTab(
             ) {
                 days.forEach { day ->
                     item(key = "hits-" + day.first().entry.eventId) {
-                        KeryxHubGroup(label = archiveDayLabel(day.first().entry.timestamp)) {
+                        KeryxHubGroup(label = archiveDayLabel(day.first().entry.timestamp), modifier = keryxItem(reducedDays)) {
                             day.forEachIndexed { i, hit ->
                                 if (i > 0) KeryxHubDivider()
                                 ArchiveRow(
@@ -432,7 +436,8 @@ private fun SavedTab(
         modifier = Modifier.fillMaxSize().keryxEdgeFade(top = KeryxSpacing.s, bottom = KeryxSpacing.l),
     ) {
         item(key = "saved") {
-            KeryxHubGroup {
+            // A row taken out of Saved closes its gap on a spring instead of snapping shut.
+            KeryxHubGroup(modifier = Modifier.animateContentSize(KeryxMotion.settleSize)) {
                 entries.forEachIndexed { i, e ->
                     if (i > 0) KeryxHubDivider()
                     ArchiveRow(

@@ -13,7 +13,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.dp
 import chat.keryx.app.audio.TtsController
 import chat.keryx.app.presentation.ChatViewModel
 import chat.keryx.app.presentation.ui.components.ChatRenderItem
@@ -131,7 +130,10 @@ internal fun MessageRow(
     // Gateway machinery (a model switch, a resumed turn, a note left for the model): the same
     // quiet rule, never a bubble (2.16).
     message.mark?.let { mark ->
-        chat.keryx.app.presentation.ui.components.TimelineMarkDivider(mark, "mark-${message.id}")
+        chat.keryx.app.presentation.ui.components.TimelineMarkDivider(
+            mark, "mark-${message.id}",
+            fresh = chat.keryx.app.presentation.ui.components.rememberFreshArrival("mark-${message.id}", message.timestamp),
+        )
         return
     }
     // Automated telemetry never gets a chat bubble: it renders as a quiet, low-contrast block (or
@@ -152,7 +154,7 @@ internal fun MessageRow(
     val flashColor by animateColorAsState(
         targetValue = if (flashed) MaterialTheme.colorScheme.primary.copy(alpha = 0.14f)
         else Color.Transparent,
-        animationSpec = tween(if (flashed) 220 else 900),
+        animationSpec = tween(if (flashed) 220 else 900), // feel: colour-only fade, the halo's ink in and out
         label = "quoteFlash",
     )
     // The gateway reply-threads every chunk of a turn to the triggering message; a quote of the
@@ -234,7 +236,7 @@ internal fun MessageRow(
             onRetry = if (canRetry) {
                 { actions.retry() }
             } else null,
-            modifier = Modifier.background(flashColor, RoundedCornerShape(18.dp)),
+            modifier = Modifier.background(flashColor, RoundedCornerShape(chat.keryx.app.presentation.ui.components.KeryxRadius.sheet)),
         )
     }
 }

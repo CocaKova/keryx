@@ -389,10 +389,9 @@ fun GatewaySpace(viewModel: ChatViewModel, health: LinkHealth, onDismiss: () -> 
         standalone = false,
         liveSlot = {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                KeryxBreathingDot(
-                    color = linkHealthColor(health),
-                    alive = health == LinkHealth.LIVE || health == LinkHealth.OK,
-                )
+                // 3.2: the gateway's health as a heartbeat beside its words: even while good,
+                // uneven while it is being checked, still when it can't be reached.
+                LinkHeartDot(health = health, color = linkHealthColor(health), size = 7.dp)
                 Spacer(Modifier.width(KeryxSpacing.s))
                 Text(
                     text = linkHealthLabel(health) +

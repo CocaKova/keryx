@@ -1,5 +1,9 @@
 package chat.keryx.app.presentation.ui.components
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -122,8 +126,23 @@ fun TurnOutputsRow(outputs: List<TurnOutput>, textColor: Color, roomId: String?)
             outputs.map { o -> async { access.size(o)?.let { o to it } } }.awaitAll().filterNotNull()
         }
     }
-    val found = present ?: return
-    if (found.isEmpty()) return
+    // A row the host only just confirmed is revealed in place; one known on the first frame
+    // (scrolled back to) is simply there, so the transcript never re-animates on a scroll.
+    val visibility = remember(key) { MutableTransitionState(!peeked.isNullOrEmpty()) }
+    visibility.targetState = !present.isNullOrEmpty()
+    val reduced by rememberReducedMotion()
+    AnimatedVisibility(
+        visibleState = visibility,
+        enter = if (reduced) EnterTransition.None else keryxReveal(),
+        exit = if (reduced) ExitTransition.None else keryxConceal(),
+    ) {
+        val found = present
+        if (!found.isNullOrEmpty()) OutputsColumn(found, textColor, roomId, access)
+    }
+}
+
+@Composable
+private fun OutputsColumn(found: List<Pair<TurnOutput, Long>>, textColor: Color, roomId: String?, access: OutputAccess) {
     val ordered = found.sortedBy { (o, _) -> ORDER.indexOf(o.kind) }
     val shown = ordered.take(SHOWN_MAX)
     val pictures = shown.filter { (o, size) -> o.kind == OutputKind.IMAGE && size <= INLINE_IMAGE_MAX }
@@ -232,13 +251,12 @@ private fun ModelCard(o: TurnOutput, size: Long, textColor: Color, access: Outpu
         Modifier
             .widthIn(max = 280.dp)
             .then(origin.modifier())
-            .clip(cardShape)
-            .border(1.dp, textColor.copy(alpha = 0.12f), cardShape)
-            .keryxPressable(enabled = file != null && preview != null && viewer != null) {
+            .mediaPressable(cardShape, enabled = file != null && preview != null && viewer != null) {
                 if (file != null && preview != null && viewer != null) {
                     viewer.show(ModelOpening(file, o.name, facts, preview.thumb, origin.rect))
                 }
             }
+            .border(1.dp, textColor.copy(alpha = 0.12f), cardShape)
             .semantics { contentDescription = label },
     ) {
         val studio = remember {
@@ -254,9 +272,16 @@ private fun ModelCard(o: TurnOutput, size: Long, textColor: Color, access: Outpu
             contentAlignment = Alignment.Center,
         ) {
             val thumb = preview?.thumb
+            // The drawing fades up over the set as it lands, instead of switching on.
+            val thumbIn by rememberArrival(o.toolId + o.path, alreadyThere = false, arrived = thumb != null)
             if (thumb != null) {
                 val image = remember(thumb) { thumb.asImageBitmap() }
-                Image(image, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+                Image(
+                    image,
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize().graphicsLayer { alpha = thumbIn },
+                )
             } else if (loaded == null) {
                 // Being read and drawn: the set breathes until the model is on it.
                 val breath = breathingAlphaState(active = true, low = 0.25f)
@@ -297,7 +322,8 @@ private fun BigFileCard(o: TurnOutput, size: Long, textColor: Color, access: Out
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var fetching by remember { mutableStateOf(false) }
-    var playing by remember { mutableStateOf<File?>(null) }
+    val viewer = LocalPhotoViewer.current
+    val origin = remember { OriginTracker() }
     val sizeText = android.text.format.Formatter.formatShortFileSize(context, size)
     val action = when {
         fetching -> stringResource(R.string.outputs32_fetching)
@@ -309,17 +335,37 @@ private fun BigFileCard(o: TurnOutput, size: Long, textColor: Color, access: Out
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .widthIn(max = 280.dp)
+            .then(origin.modifier())
+            .mediaPressable(shape, enabled = access != null && !fetching) {
+                val a = access ?: return@mediaPressable
+                fetching = true
+                scope.launch {
+                    val f = a.file(o, TAP_MEDIA_MAX)
+                    fetching = false
+                    // 3.2: it plays in the app's viewer, grown out of this card and dragged back into it.
+                    if (f != null) {
+                        viewer?.show(
+                            listOf(
+                                ViewerPhoto(
+                                    key = loadKey(o),
+                                    fileName = o.name,
+                                    loader = {
+                                        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                                            runCatching { f.readBytes() }.getOrNull()
+                                        }
+                                    },
+                                    video = f,
+                                ),
+                            ),
+                            0,
+                            origin.rect,
+                        )
+                    }
+                }
+            }
             .clip(shape)
             .background(textColor.copy(alpha = 0.08f))
             .border(1.dp, textColor.copy(alpha = 0.14f), shape)
-            .keryxPressable(enabled = access != null && !fetching) {
-                val a = access ?: return@keryxPressable
-                fetching = true
-                scope.launch {
-                    playing = a.file(o, TAP_MEDIA_MAX)
-                    fetching = false
-                }
-            }
             .padding(horizontal = KeryxSpacing.m, vertical = KeryxSpacing.m),
     ) {
         Icon(
@@ -335,5 +381,4 @@ private fun BigFileCard(o: TurnOutput, size: Long, textColor: Color, access: Out
             Text("$sizeText · $action", color = textColor.copy(alpha = 0.6f), fontSize = KeryxType.micro, maxLines = 1)
         }
     }
-    playing?.let { f -> FullscreenVideoPlayer(f, o.name) { playing = null } }
 }

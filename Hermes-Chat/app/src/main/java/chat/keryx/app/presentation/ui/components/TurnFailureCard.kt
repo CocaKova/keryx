@@ -62,14 +62,17 @@ internal fun TurnFailureCard(
     val bad = KeryxStatus.bad
     var logOpen by remember { mutableStateOf(false) }
     val shape = RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp, bottomStart = 4.dp, bottomEnd = 16.dp)
-    Column(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+    // A failure arrives calmly (3.2): it lifts a few dp into place and inks in, once, in the
+    // layer only so the transcript's anchoring never sees it move. No shake, no flash: something
+    // broke, and the card's job is to say which layer and what you can do.
+    Column(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp).inkArrive(key = "failure:" + message.id)) {
         Column(
             modifier = Modifier
                 .widthIn(max = 340.dp)
                 .clip(shape)
                 .background(bad.copy(alpha = 0.08f))
                 .border(1.dp, bad.copy(alpha = 0.35f), shape)
-                .padding(horizontal = 14.dp, vertical = 12.dp),
+                .padding(horizontal = KeryxSpacing.l, vertical = KeryxSpacing.m),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(KeryxGlyphs.Warning, contentDescription = stringResource(R.string.chat_tool_failed), tint = bad, modifier = Modifier.width(18.dp))
@@ -92,14 +95,14 @@ internal fun TurnFailureCard(
             }
             val words = failure.message.ifBlank { message.content }
             if (words.isNotBlank()) {
-                Spacer(Modifier.height(6.dp))
+                Spacer(Modifier.height(KeryxSpacing.s))
                 Text(
                     words,
                     color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.85f),
                     fontSize = (13 * textScale).sp,
                 )
             }
-            Spacer(Modifier.height(6.dp))
+            Spacer(Modifier.height(KeryxSpacing.s))
             Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 if (failure.retryable) TextButton(onClick = { viewModel.retryLastTurn() }) {
                     Text(stringResource(R.string.chat_action_retry), fontSize = KeryxType.caption, fontWeight = FontWeight.SemiBold)

@@ -1,5 +1,9 @@
 package chat.keryx.app.presentation.ui.components
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
@@ -8,6 +12,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -37,29 +42,40 @@ fun ToolShot(call: ToolCall, textColor: Color, modifier: Modifier = Modifier, mo
     val loader = LocalToolShotLoader.current ?: return
     if (!call.hasShot) return
     val key = "toolshot:" + call.toolId.ifBlank { call.imagePath }
-    val ready by produceState(initialValue = false, key) { value = loader(call) != null }
-    if (!ready) return
-    Box(modifier = modifier.padding(top = 6.dp)) {
-        MessageMedia(
-            loadKey = key,
-            kind = MediaKind.IMAGE,
-            fileName = "",
-            textColor = textColor,
-            loader = { loader(call) },
-        )
-        if (more > 0) {
-            Text(
-                "+$more",
-                color = Color.White,
-                fontSize = KeryxType.caption,
-                modifier = Modifier
-                    .align(Alignment.BottomEnd)
-                    .padding(6.dp)
-                    .clip(RoundedCornerShape(8.dp))
-                    .background(Color.Black.copy(alpha = 0.55f))
-                    .padding(horizontal = 6.dp, vertical = 2.dp)
-                    .clearAndSetSemantics { },
+    // Seen before (its picture is still decoded): there on the first frame, so scrolling back
+    // never replays the reveal. New: it unfolds under the call once the bytes are in hand.
+    val seen = remember(key) { KeryxBitmapCache.get(key) != null }
+    val ready by produceState(initialValue = seen, key) { value = loader(call) != null }
+    val visibility = remember(key) { MutableTransitionState(seen) }
+    visibility.targetState = ready
+    val reduced by rememberReducedMotion()
+    AnimatedVisibility(
+        visibleState = visibility,
+        enter = if (reduced) EnterTransition.None else keryxReveal(),
+        exit = if (reduced) ExitTransition.None else keryxConceal(),
+    ) {
+        Box(modifier = modifier.padding(top = KeryxSpacing.s)) {
+            MessageMedia(
+                loadKey = key,
+                kind = MediaKind.IMAGE,
+                fileName = "",
+                textColor = textColor,
+                loader = { loader(call) },
             )
+            if (more > 0) {
+                Text(
+                    "+$more",
+                    color = Color.White,
+                    fontSize = KeryxType.caption,
+                    modifier = Modifier
+                        .align(Alignment.BottomEnd)
+                        .padding(KeryxSpacing.s)
+                        .clip(RoundedCornerShape(KeryxRadius.chip))
+                        .background(Color.Black.copy(alpha = 0.55f))
+                        .padding(horizontal = KeryxSpacing.s, vertical = 2.dp)
+                        .clearAndSetSemantics { },
+                )
+            }
         }
     }
 }

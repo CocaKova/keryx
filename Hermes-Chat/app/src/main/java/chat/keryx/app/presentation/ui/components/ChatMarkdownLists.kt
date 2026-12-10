@@ -68,7 +68,11 @@ internal fun ChatBulletMarker(depth: Int, textColor: Color) {
         modifier = Modifier.width(MARKER_COLUMN).height(firstLineHeight()),
         contentAlignment = Alignment.CenterStart,
     ) {
-        Canvas(Modifier.padding(start = 6.dp).size(if (depth == 0) 7.dp else 6.dp)) {
+        Canvas(
+            Modifier
+                .padding(start = KeryxSpacing.xs)
+                .size(if (depth == 0) 7.dp else 6.dp),
+        ) {
             when (depth) {
                 0 -> drawCircle(color)
                 1 -> drawCircle(color, radius = size.minDimension / 2 - 0.6.dp.toPx(), style = Stroke(1.4.dp.toPx()))
@@ -90,7 +94,7 @@ internal fun ChatNumberMarker(number: Int, delimiter: Char, textColor: Color) {
     // No fixed height: the number shares the first line's BASELINE with the item (see
     // ChatOrderedList), so it can't sit a few pixels low the way a centred box did.
     Box(
-        modifier = Modifier.width(NUMBER_COLUMN).padding(end = 6.dp),
+        modifier = Modifier.width(NUMBER_COLUMN).padding(end = KeryxSpacing.xs),
         contentAlignment = Alignment.CenterEnd,
     ) {
         Text(

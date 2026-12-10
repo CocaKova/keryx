@@ -18,6 +18,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -78,6 +79,16 @@ fun PhotoStack(
     val widthPx = with(LocalDensity.current) { CARD_W.toPx() }
     // The top card's ride under the finger. Snaps back to 0 once the card has gone to the back.
     val dx = remember(album.key) { Animatable(0f) }
+    // The card just flicked away, gliding back in under the pile from where it was let go, so
+    // it tucks in at the back instead of blinking there.
+    var tucking by remember(album.key) { mutableStateOf<String?>(null) }
+    val tuck = remember(album.key) { Animatable(0f) }
+    var pressed by remember(album.key) { mutableStateOf(false) }
+    val press by animateFloatAsState(
+        if (pressed && !reduced) KeryxMotion.PRESS_SCALE else 1f,
+        KeryxMotion.settle,
+        label = "stackPress",
+    )
     val mine = photos.first().sender == SenderType.ME
     val context = LocalContext.current
 
@@ -96,7 +107,7 @@ fun PhotoStack(
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 6.dp),
+            .padding(horizontal = KeryxSpacing.gutter, vertical = KeryxSpacing.xs),
         contentAlignment = if (mine) Alignment.CenterEnd else Alignment.CenterStart,
     ) {
         Box(
@@ -121,13 +132,24 @@ fun PhotoStack(
                         depth = depth,
                         reduced = reduced,
                         load = load,
-                        modifier = if (depth != 0) Modifier else origin.modifier()
-                            .graphicsLayer {
-                                translationX = dx.value
-                                rotationZ = if (reduced) 0f else dx.value / widthPx * 14f
+                        modifier = if (depth != 0) {
+                            if (photo.id != tucking) Modifier
+                            else Modifier.graphicsLayer {
+                                translationX = tuck.value
+                                rotationZ = if (reduced) 0f else tuck.value / widthPx * 14f
                             }
+                        } else origin.modifier()
+                            // The finger is read here, outside the card's own moving layer: a
+                            // pointer under a translated layer reads its own ride back as zero.
                             .pointerInput(album.key, front) {
-                                detectTapGestures(onTap = { open() })
+                                detectTapGestures(
+                                    onPress = {
+                                        pressed = true
+                                        tryAwaitRelease()
+                                        pressed = false
+                                    },
+                                    onTap = { open() },
+                                )
                             }
                             .pointerInput(album.key, front) {
                                 val tracker = VelocityTracker()
@@ -145,15 +167,27 @@ fun PhotoStack(
                                         scope.launch {
                                             if (flung && n > 1) {
                                                 val dir = if (dx.value != 0f) sign(dx.value) else sign(v)
-                                                dx.animateTo(dir * widthPx * 1.25f, KeryxMotion.leave, initialVelocity = v)
+                                                // Out past the pile's edge, carrying the flick's speed...
+                                                dx.animateTo(dir * widthPx * 0.9f, KeryxMotion.leave, initialVelocity = v)
+                                                // ...then the card goes to the back and glides home under the others.
+                                                val gone = photos[front].id
+                                                tuck.snapTo(dx.value)
+                                                tucking = gone
                                                 next()
                                                 dx.snapTo(0f)
+                                                if (reduced) tuck.snapTo(0f) else tuck.animateTo(0f, KeryxMotion.glide)
+                                                if (tucking == gone) tucking = null
                                             } else {
                                                 dx.animateTo(0f, KeryxMotion.settle, initialVelocity = v)
                                             }
                                         }
                                     },
                                 )
+                            }
+                            .graphicsLayer {
+                                translationX = dx.value
+                                rotationZ = if (reduced) 0f else dx.value / widthPx * 14f
+                                scaleX = press; scaleY = press
                             },
                     )
                 }
@@ -164,10 +198,10 @@ fun PhotoStack(
                 fontSize = KeryxType.micro,
                 modifier = Modifier
                     .align(Alignment.BottomEnd)
-                    .padding(end = 18.dp, bottom = 16.dp)
+                    .padding(end = 20.dp, bottom = KeryxSpacing.l)
                     .clip(RoundedCornerShape(50))
                     .background(Color.Black.copy(alpha = 0.5f))
-                    .padding(horizontal = 8.dp, vertical = 3.dp),
+                    .padding(horizontal = KeryxSpacing.s, vertical = KeryxSpacing.xs),
             )
         }
     }
@@ -196,6 +230,9 @@ private fun StackCard(
         val bytes = load(photo) ?: return@produceState
         value = decodeSampledAsync(bytes, targetPx = 1_024)?.also { KeryxBitmapCache.put(photo.id, it) }
     }
+    // A print still developing fades up on its card rather than switching on.
+    val arrival by rememberArrival(photo.id, alreadyThere = cached != null, arrived = bitmap != null)
+    val shape = RoundedCornerShape(KeryxRadius.card)
     Box(
         modifier
             .graphicsLayer {
@@ -204,8 +241,8 @@ private fun StackCard(
                 scaleX = s; scaleY = s
             }
             .size(CARD_W, CARD_H)
-            .shadow(if (depth == 0) 6.dp else 2.dp, RoundedCornerShape(16.dp))
-            .clip(RoundedCornerShape(16.dp))
+            .shadow(if (depth == 0) 6.dp else 2.dp, shape)
+            .clip(shape)
             .background(MaterialTheme.colorScheme.surfaceVariant),
     ) {
         val bmp = bitmap
@@ -214,7 +251,7 @@ private fun StackCard(
                 bitmap = bmp,
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier.fillMaxSize().graphicsLayer { alpha = arrival },
             )
         }
     }

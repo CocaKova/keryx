@@ -434,6 +434,10 @@ private fun ProjectDetail(
             }
         }
     }
+    // Opening a project fans its sessions out (FEEL "Projects"): they come down out of the
+    // project's head one after another, once per opening. Reduce motion shows them in place.
+    val fan = rememberKeryxDeal(node.id)
+    val reducedFan by rememberReducedMotion()
     LazyColumn(
         modifier = Modifier.fillMaxSize().keryxEdgeFade(bottom = KeryxSpacing.l),
         contentPadding = PaddingValues(
@@ -469,7 +473,9 @@ private fun ProjectDetail(
                 KeryxHubGroup(label = lane.takeIf { it.isNotBlank() && flat.size > 1 }) {
                     sessions.forEachIndexed { i, session ->
                         if (i > 0) KeryxHubDivider()
-                        ProjectSessionRow(session) { onOpenSession(session.id, session.name) }
+                        Box(Modifier.keryxDealt(fan, session.id, reducedFan, fromY = -KeryxSpacing.m)) {
+                            ProjectSessionRow(session) { onOpenSession(session.id, session.name) }
+                        }
                     }
                 }
             }

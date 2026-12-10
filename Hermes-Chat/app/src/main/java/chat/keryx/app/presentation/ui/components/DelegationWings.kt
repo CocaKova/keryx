@@ -166,7 +166,7 @@ private fun DelegationWing(
                     .then(if (canOpen) Modifier.clickable { onOpen!!(run) } else Modifier),
             )
             if (canOpen) {
-                Spacer(Modifier.width(5.dp))
+                Spacer(Modifier.width(KeryxSpacing.xs))
                 Text("↗", fontSize = KeryxType.micro, color = baseColor.copy(alpha = 0.45f))
             }
         }
@@ -197,11 +197,18 @@ private fun DelegationWing(
         var expanded by rememberSaveable(run.key) { mutableStateOf(false) }
         val expandable = !run.running && tail.isNotBlank()
         if (tail.isNotBlank()) {
+            // The wing's newest line rolls up into place as the old one leaves upward: in on the
+            // settle, out on the leave (3.2). Under reduced motion the words simply change.
+            val reduced by rememberReducedMotion()
             AnimatedContent(
                 targetState = tail,
                 transitionSpec = {
-                    (slideInVertically { it } + fadeIn(tween(180))) togetherWith
-                        (slideOutVertically { -it } + fadeOut(tween(120)))
+                    if (reduced) {
+                        androidx.compose.animation.EnterTransition.None togetherWith androidx.compose.animation.ExitTransition.None
+                    } else {
+                        (slideInVertically(KeryxMotion.settleInt) { it } + fadeIn(KeryxMotion.settle)) togetherWith
+                            (slideOutVertically(KeryxMotion.leaveInt) { -it } + fadeOut(KeryxMotion.leave))
+                    }
                 },
                 label = "wingTail",
             ) { line ->
@@ -230,7 +237,7 @@ private fun DelegationWing(
 private fun Rail(active: Boolean, baseColor: Color, accent: Color) {
     Box(
         Modifier
-            .padding(end = 7.dp, top = 2.dp, bottom = 2.dp)
+            .padding(end = KeryxSpacing.s, top = 2.dp, bottom = 2.dp)
             .width(1.dp)
             .fillMaxHeight()
             .background(if (active) accent.copy(alpha = 0.5f) else baseColor.copy(alpha = 0.25f)),

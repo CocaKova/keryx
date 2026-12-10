@@ -2,8 +2,10 @@ package chat.keryx.app.presentation.ui.components
 
 import androidx.compose.ui.res.stringResource
 import chat.keryx.app.R
+import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -24,8 +26,12 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -36,6 +42,8 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -44,6 +52,8 @@ import androidx.compose.ui.unit.dp
 import chat.keryx.app.theme.CinzelFamily
 import kotlin.math.cos
 import kotlin.math.sin
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 /**
  * A space with nothing in it yet (3.0 redesign): a small line drawing, a Cinzel title, one
@@ -73,7 +83,7 @@ fun KeryxEmptyState(
             verticalArrangement = Arrangement.Center,
         ) {
             if (illustration != null) {
-                illustration()
+                SettlingArt(illustration)
                 Spacer(Modifier.height(20.dp))
             }
             Text(
@@ -91,7 +101,7 @@ fun KeryxEmptyState(
                 textAlign = TextAlign.Center,
             )
             if (actionLabel != null && onAction != null) {
-                Spacer(Modifier.height(22.dp))
+                Spacer(Modifier.height(KeryxSpacing.xl))
                 val fill = keryxAccentInk()
                 Button(
                     onClick = onAction,
@@ -105,6 +115,51 @@ fun KeryxEmptyState(
         }
     }
 }
+
+/**
+ * The empty place's one quiet living touch: the drawing settles in, and a single small ink star
+ * drifts up beside it and comes to rest. Once, on arrival; nothing loops, nothing asks to be
+ * looked at. Reduced motion: the drawing and its star are simply there.
+ */
+@Composable
+private fun SettlingArt(content: @Composable () -> Unit) {
+    val reduced by rememberReducedMotion()
+    val arrive = remember { Animatable(if (reduced) 1f else 0f) }
+    val star = remember { Animatable(if (reduced) 1f else 0f) }
+    LaunchedEffect(Unit) {
+        if (arrive.value >= 1f) return@LaunchedEffect
+        launch { arrive.animateTo(1f, KeryxMotion.settle) }
+        delay(STAR_AFTER_MS)
+        star.animateTo(1f, KeryxMotion.float)
+    }
+    val density = LocalDensity.current
+    val rise = with(density) { KeryxSpacing.s.toPx() }
+    val drift = with(density) { KeryxSpacing.l.toPx() }
+    val starR = with(density) { 5.dp.toPx() }
+    val ink = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f)
+    val path = remember { Path() }
+    Box(
+        Modifier
+            .graphicsLayer {
+                val e = arrive.value
+                alpha = e.coerceIn(0f, 1f)
+                translationY = (1f - e) * rise
+                val k = 0.96f + 0.04f * e
+                scaleX = k
+                scaleY = k
+            }
+            .drawWithContent {
+                drawContent()
+                val k = star.value
+                if (k <= 0f) return@drawWithContent
+                val c = Offset(size.width * 0.9f, size.height * 0.12f + (1f - k) * drift)
+                drawInkStar(path, c, starR, ink.copy(alpha = ink.alpha * k.coerceIn(0f, 1f)))
+            },
+    ) { content() }
+}
+
+/** The star waits for the drawing to land before it rises. */
+private const val STAR_AFTER_MS = 260L
 
 /**
  * The drawings share one hand: a 220 × 168 grid, the frame in the quiet line ink, one subject in

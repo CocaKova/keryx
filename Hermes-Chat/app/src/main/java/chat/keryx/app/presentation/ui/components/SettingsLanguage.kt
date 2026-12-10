@@ -92,7 +92,7 @@ internal fun LanguageChoices() {
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(KeryxRadius.field))
                 .clickable { runCatching { uri.openUri(TRANSLATION_ISSUES_URL) } }
-                .padding(horizontal = 4.dp, vertical = 6.dp),
+                .padding(horizontal = KeryxSpacing.xs, vertical = KeryxSpacing.s),
         ) {
             Text(
                 stringResource(R.string.p2_language_ai_note),
@@ -110,13 +110,15 @@ internal fun LanguageChoices() {
 
 @Composable
 private fun LanguageRow(title: String, subtitle: String?, selected: Boolean, onClick: () -> Unit) {
+    val source = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .fillMaxWidth()
+            .keryxPressScale(source, scale = GROUPED_PRESS_SCALE)
             .clip(RoundedCornerShape(KeryxRadius.field))
-            .clickable(onClick = onClick)
-            .padding(horizontal = 8.dp, vertical = 10.dp),
+            .clickable(interactionSource = source, indication = androidx.compose.material3.ripple(), onClick = onClick)
+            .padding(horizontal = KeryxSpacing.s, vertical = KeryxSpacing.m),
     ) {
         Column(modifier = Modifier.weight(1f)) {
             Text(

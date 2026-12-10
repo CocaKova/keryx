@@ -23,9 +23,11 @@ import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -48,12 +50,14 @@ import androidx.compose.ui.input.pointer.positionChanged
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInWindow
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.lerp
+import androidx.compose.ui.viewinterop.AndroidView
 import chat.keryx.app.R
 import chat.keryx.core.model.MediaKind
 import kotlinx.coroutines.CancellationException
@@ -62,12 +66,32 @@ import kotlinx.coroutines.launch
 import kotlin.math.abs
 import kotlin.math.min
 
-/** One picture the viewer can show: its cache key, its name, and how to fetch its bytes. */
+/**
+ * One thing the viewer can show: its cache key, its name, and how to fetch its bytes. A still
+ * by default; [animated] makes it a moving picture (GIF, animated WebP) that plays in place,
+ * and [video] a video on the phone that plays with its transport controls, [poster] standing
+ * in for it while it grows out of its bubble and shrinks back.
+ */
 data class ViewerPhoto(
     val key: String,
     val fileName: String,
     val loader: suspend () -> ByteArray?,
-)
+    val animated: ByteArray? = null,
+    val video: java.io.File? = null,
+    val poster: ImageBitmap? = null,
+) {
+    internal val kind: MediaKind get() = if (video != null) MediaKind.VIDEO else MediaKind.IMAGE
+
+    /** The name save and share use, never blank. */
+    internal val saveName: String
+        get() = fileName.ifBlank {
+            when {
+                video != null -> "video"
+                animated != null -> "animated image"
+                else -> "image"
+            }
+        }
+}
 
 /**
  * The app's one photo viewer (3.2, docs/FEEL.md rules 1–3). A photo grows out of the spot it
@@ -182,6 +206,22 @@ fun PhotoViewerLayer(state: PhotoViewerState) {
         val dismissPx = with(LocalDensity.current) { 110.dp.toPx() }
         // How far gone the photo is, from every way of leaving at once.
         val away = { min(1f, abs(dragY.value) / (heightPx * 0.55f)) + backProgress * 0.6f }
+        // Read through derived state, so the frames of the grow and the drag repaint layers
+        // instead of recomposing the viewer: these flip a handful of times per opening.
+        val chromeUp by remember(opening, dismissPx) {
+            derivedStateOf { presence.value > 0.6f && abs(dragY.value) < dismissPx / 2 }
+        }
+        // A video's live surface is up only while nothing is moving: a platform surface can't be
+        // scaled with the rest, so its poster does the growing, the dragging and the going home.
+        val still by remember(opening) {
+            derivedStateOf { presence.value > 0.98f && !leaving && dragY.value == 0f && backProgress == 0f }
+        }
+        val onVideo = opening.photos.getOrNull(pager.currentPage)?.video != null
+
+        fun release(velocity: Float) {
+            if (abs(dragY.value) > dismissPx || abs(velocity) > 2_200f) dismiss()
+            else scope.launch { dragY.animateTo(0f, KeryxMotion.settle, initialVelocity = velocity) }
+        }
 
         Box(
             Modifier
@@ -197,52 +237,61 @@ fun PhotoViewerLayer(state: PhotoViewerState) {
             beyondViewportPageCount = 1,
             modifier = Modifier
                 .fillMaxSize()
+                // A video's player takes every touch, so its drag down is caught on the way in.
+                .dragDownOverViews(
+                    key = opening,
+                    enabled = onVideo,
+                    onDelta = { dy -> scope.launch { dragY.snapTo(dragY.value + dy) } },
+                    onRelease = { velocity -> release(velocity) },
+                )
                 .draggable(
                     state = dragState,
                     orientation = Orientation.Vertical,
-                    enabled = !zoomed,
-                    onDragStopped = { velocity ->
-                        if (abs(dragY.value) > dismissPx || abs(velocity) > 2_200f) dismiss()
-                        else scope.launch { dragY.animateTo(0f, KeryxMotion.settle, initialVelocity = velocity) }
-                    },
+                    enabled = !zoomed && !onVideo,
+                    onDragStopped = { velocity -> release(velocity) },
                 ),
         ) { page ->
             val photo = opening.photos[page]
             val isHome = opening.stack || page == opening.start
-            ViewerPage(
-                photo = photo,
-                onZoomed = { if (page == pager.currentPage) zoomed = it },
-                onTap = { chrome = !chrome },
-                modifier = Modifier
-                    .fillMaxSize()
-                    .graphicsLayer {
-                        val p = presence.value
-                        val origin = opening.origin
-                        val shrink = 1f - 0.22f * away()
-                        translationY = dragY.value
-                        if (origin != null && isHome) {
-                            // Grow out of the origin: scale from its width, centre from its centre.
-                            val startScale = (origin.width / widthPx).coerceIn(0.05f, 1f)
-                            val s = lerp(startScale, 1f, p) * shrink
-                            scaleX = s; scaleY = s
-                            translationX = lerp(origin.center.x - hostAt.x - widthPx / 2f, 0f, p)
-                            translationY += lerp(origin.center.y - hostAt.y - heightPx / 2f, 0f, p)
-                        } else {
-                            val s = lerp(0.9f, 1f, p) * shrink
-                            scaleX = s; scaleY = s
-                            alpha = p
-                        }
-                        transformOrigin = TransformOrigin.Center
-                    },
-            )
+            val grow = Modifier
+                .fillMaxSize()
+                .graphicsLayer {
+                    val p = presence.value
+                    val origin = opening.origin
+                    val shrink = 1f - 0.22f * away()
+                    translationY = dragY.value
+                    if (origin != null && isHome) {
+                        // Grow out of the origin: scale from its width, centre from its centre.
+                        val startScale = (origin.width / widthPx).coerceIn(0.05f, 1f)
+                        val s = lerp(startScale, 1f, p) * shrink
+                        scaleX = s; scaleY = s
+                        translationX = lerp(origin.center.x - hostAt.x - widthPx / 2f, 0f, p)
+                        translationY += lerp(origin.center.y - hostAt.y - heightPx / 2f, 0f, p)
+                    } else {
+                        val s = lerp(0.9f, 1f, p) * shrink
+                        scaleX = s; scaleY = s
+                        alpha = p
+                    }
+                    transformOrigin = TransformOrigin.Center
+                }
+            if (photo.video != null) {
+                VideoPage(photo = photo, live = still && page == pager.currentPage, grow = grow)
+            } else {
+                ViewerPage(
+                    photo = photo,
+                    onZoomed = { if (page == pager.currentPage) zoomed = it },
+                    onTap = { chrome = !chrome },
+                    modifier = grow,
+                )
+            }
         }
 
         val total = opening.photos.size
         AnimatedVisibility(
-            visible = chrome && presence.value > 0.6f && abs(dragY.value) < dismissPx / 2,
+            visible = chrome && chromeUp,
             enter = keryxPop(),
             exit = keryxVanish(),
-            modifier = Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = 8.dp),
+            modifier = Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = KeryxSpacing.s),
         ) {
             if (total > 1) {
                 Text(
@@ -252,20 +301,20 @@ fun PhotoViewerLayer(state: PhotoViewerState) {
                     modifier = Modifier
                         .clip(RoundedCornerShape(50))
                         .background(Color.Black.copy(alpha = 0.45f))
-                        .padding(horizontal = 12.dp, vertical = 5.dp),
+                        .padding(horizontal = KeryxSpacing.m, vertical = KeryxSpacing.xs),
                 )
             }
         }
         AnimatedVisibility(
-            visible = chrome && presence.value > 0.6f && abs(dragY.value) < dismissPx / 2,
+            visible = chrome && chromeUp,
             enter = keryxPop(),
             exit = keryxVanish(),
             modifier = Modifier.align(Alignment.TopEnd).statusBarsPadding(),
         ) {
             val photo = opening.photos[pager.currentPage.coerceIn(0, total - 1)]
             MediaActionBar(
-                fileName = photo.fileName.ifBlank { "image" },
-                kind = MediaKind.IMAGE,
+                fileName = photo.saveName,
+                kind = photo.kind,
                 bytesProvider = photo.loader,
                 onDismiss = ::dismiss,
             )
@@ -273,7 +322,11 @@ fun PhotoViewerLayer(state: PhotoViewerState) {
     }
 }
 
-/** One page: the sharp decode (the chat's smaller copy until it lands), pinch and double-tap zoom. */
+/**
+ * One picture: the sharp decode (the chat's smaller copy until it lands), pinch and double-tap
+ * zoom. A moving picture plays under the same zoom: the transform is a layer over its view, so
+ * the animation never learns it is being zoomed.
+ */
 @Composable
 private fun ViewerPage(
     photo: ViewerPhoto,
@@ -281,11 +334,15 @@ private fun ViewerPage(
     onTap: () -> Unit,
     modifier: Modifier,
 ) {
-    val small = remember(photo.key) { KeryxBitmapCache.get(photo.key) }
+    val moving = photo.animated
+    val small = remember(photo.key) { if (moving == null) KeryxBitmapCache.get(photo.key) else null }
     val image by produceState<ImageBitmap?>(initialValue = small, photo.key) {
+        if (moving != null) return@produceState
         val bytes = photo.loader() ?: return@produceState
         decodeSampledAsync(bytes, targetPx = 1_080, longEdge = false)?.let { value = it }
     }
+    // A picture that had nothing to show first fades up as it lands, instead of switching on.
+    val arrival by rememberArrival(photo.key, alreadyThere = small != null, arrived = image != null)
     val scope = rememberCoroutineScope()
     val zoom = remember(photo.key) { Animatable(1f) }
     var pan by remember(photo.key) { mutableStateOf(Offset.Zero) }
@@ -335,18 +392,27 @@ private fun ViewerPage(
             },
         contentAlignment = Alignment.Center,
     ) {
+        val zoomed = Modifier
+            .fillMaxSize()
+            .graphicsLayer {
+                scaleX = zoom.value; scaleY = zoom.value
+                translationX = pan.x; translationY = pan.y
+            }
         val bmp = image
-        if (bmp != null) {
+        if (moving != null) {
+            AnimatedImage(
+                bytes = moving,
+                contentDescription = photo.fileName.ifBlank { stringResource(R.string.chat_animated_image) },
+                textColor = Color.White,
+                constrainAspect = false,
+                modifier = zoomed,
+            )
+        } else if (bmp != null) {
             Image(
                 bitmap = bmp,
                 contentDescription = photo.fileName.ifBlank { stringResource(R.string.chat_image) },
                 contentScale = ContentScale.Fit,
-                modifier = Modifier
-                    .fillMaxSize()
-                    .graphicsLayer {
-                        scaleX = zoom.value; scaleY = zoom.value
-                        translationX = pan.x; translationY = pan.y
-                    },
+                modifier = zoomed.graphicsLayer { alpha = arrival },
             )
         } else {
             Text(
@@ -354,6 +420,61 @@ private fun ViewerPage(
                 color = Color.White.copy(alpha = 0.6f),
                 fontSize = KeryxType.caption,
                 modifier = Modifier.semantics { contentDescription = photo.fileName },
+            )
+        }
+    }
+}
+
+/**
+ * A video, played here with the standard transport controls (3.2: it used to open in a Dialog
+ * of its own, which could neither grow from the bubble nor be dragged away). The player starts
+ * as the viewer opens; its surface joins once the poster has finished growing ([live]) and
+ * steps aside whenever the viewer moves, so the poster can travel and the sound plays on.
+ */
+@Composable
+@androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
+private fun VideoPage(photo: ViewerPhoto, live: Boolean, grow: Modifier) {
+    val file = photo.video ?: return
+    val context = LocalContext.current
+    val player = remember(file) {
+        androidx.media3.exoplayer.ExoPlayer.Builder(context).build().apply {
+            setMediaItem(androidx.media3.common.MediaItem.fromUri(android.net.Uri.fromFile(file)))
+            prepare()
+            playWhenReady = true
+        }
+    }
+    DisposableEffect(player) {
+        onDispose { player.release() }
+    }
+    val description = photo.fileName.ifBlank { stringResource(R.string.chat_video) }
+    Box(Modifier.fillMaxSize()) {
+        Box(grow, contentAlignment = Alignment.Center) {
+            val poster = photo.poster
+            if (poster != null) {
+                Image(
+                    bitmap = poster,
+                    contentDescription = null,
+                    contentScale = ContentScale.Fit,
+                    modifier = Modifier.fillMaxSize(),
+                )
+            }
+        }
+        if (live) {
+            AndroidView(
+                factory = { ctx ->
+                    androidx.media3.ui.PlayerView(ctx).apply {
+                        // See-through until the first frame, so the poster under it holds the
+                        // picture instead of a black flash.
+                        setShutterBackgroundColor(android.graphics.Color.TRANSPARENT)
+                        this.player = player
+                        setShowNextButton(false)
+                        setShowPreviousButton(false)
+                    }
+                },
+                onRelease = { it.player = null },
+                modifier = Modifier
+                    .fillMaxSize()
+                    .semantics { contentDescription = description },
             )
         }
     }

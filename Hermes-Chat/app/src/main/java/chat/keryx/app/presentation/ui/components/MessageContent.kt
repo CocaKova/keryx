@@ -4,15 +4,6 @@ import androidx.compose.ui.res.stringResource
 import chat.keryx.app.R
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.expandVertically
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -47,7 +38,6 @@ import androidx.compose.runtime.withFrameMillis
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -529,7 +519,7 @@ private fun streamSpanStyle(
 fun TelemetryBlock(segment: MessageParser.Segment.Telemetry, baseColor: Color) {
     val muted = baseColor.copy(alpha = 0.42f)
     when (segment.kind) {
-        MessageParser.TelemetryKind.FOOTER -> Column(modifier = Modifier.fillMaxWidth().padding(top = 6.dp)) {
+        MessageParser.TelemetryKind.FOOTER -> Column(modifier = Modifier.fillMaxWidth().padding(top = KeryxSpacing.s)) {
             HorizontalDivider(color = baseColor.copy(alpha = 0.10f))
             Text(
                 text = segment.text,
@@ -547,9 +537,9 @@ fun TelemetryBlock(segment: MessageParser.Segment.Telemetry, baseColor: Color) {
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(vertical = 2.dp)
-                .clip(RoundedCornerShape(8.dp))
+                .clip(RoundedCornerShape(KeryxRadius.chip))
                 .background(baseColor.copy(alpha = 0.045f))
-                .padding(horizontal = 10.dp, vertical = 7.dp),
+                .padding(horizontal = KeryxSpacing.m, vertical = KeryxSpacing.s),
         )
     }
 }
@@ -575,12 +565,13 @@ fun ActionOutputCard(
         modifier = Modifier
             .fillMaxWidth()
             .padding(vertical = 4.dp)
-            .clip(RoundedCornerShape(10.dp))
-            .background(Brush.linearGradient(listOf(accent.copy(alpha = 0.12f), accent.copy(alpha = 0.03f))))
-            .border(1.dp, accent.copy(alpha = 0.2f), RoundedCornerShape(10.dp))
-            .clickable { showRaw = !showRaw }
-            .animateContentSize()
-            .padding(horizontal = 11.dp, vertical = 9.dp),
+            .clip(RoundedCornerShape(KeryxRadius.field))
+            // A flat wash under a hairline; the raw JSON's own reveal carries the height, so no
+            // second size animation fights it (3.2).
+            .background(accent.copy(alpha = 0.07f))
+            .border(1.dp, accent.copy(alpha = 0.2f), RoundedCornerShape(KeryxRadius.field))
+            .keryxPressable { showRaw = !showRaw }
+            .padding(horizontal = KeryxSpacing.m, vertical = KeryxSpacing.s),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text("▣", color = accent, fontSize = KeryxType.body)
@@ -627,21 +618,21 @@ fun ActionOutputCard(
                 color = baseColor.copy(alpha = 0.78f),
                 fontSize = KeryxType.caption,
                 modifier = Modifier
-                    .padding(top = 6.dp)
+                    .padding(top = KeryxSpacing.s)
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(6.dp))
+                    .clip(RoundedCornerShape(KeryxRadius.chip))
                     .background(baseColor.copy(alpha = 0.05f))
-                    .padding(horizontal = 8.dp, vertical = 6.dp),
+                    .padding(horizontal = KeryxSpacing.s, vertical = KeryxSpacing.s),
             )
         }
-        AnimatedVisibility(visible = showRaw, enter = keryxReveal(), exit = fadeOut() + shrinkVertically()) {
+        AnimatedVisibility(visible = showRaw, enter = keryxReveal(), exit = keryxConceal()) {
             val rawScroll = rememberScrollState()
             Text(
                 text = action.raw,
                 color = baseColor.copy(alpha = 0.55f),
                 fontSize = KeryxType.micro,
                 fontFamily = FontFamily.Monospace,
-                modifier = Modifier.padding(top = 6.dp).horizontalScroll(rawScroll, enabled = rawScroll.maxValue > 0),
+                modifier = Modifier.padding(top = KeryxSpacing.s).horizontalScroll(rawScroll, enabled = rawScroll.maxValue > 0),
                 softWrap = false,
             )
         }
@@ -650,8 +641,8 @@ fun ActionOutputCard(
 
 /**
  * The dream-state Reasoning Canvas: Hermes' model reasoning rendered as a frosted, inset stratum of
- * the message. While the agent is still thinking ([active]) it auto-expands and emits a soft pulsing
- * purple glow; once the answer lands it settles into a minimal "💭 Reasoning" indicator. Tap to
+ * the message. While the agent is still thinking ([active]) it auto-expands and an ink stroke
+ * travels along its foot; once the answer lands it settles into a minimal "💭 Reasoning" indicator. Tap to
  * expand/collapse at will (a manual choice overrides the auto behaviour). Italic/muted body text
  * keeps it reading as an inner monologue distinct from the answer.
  */
@@ -663,41 +654,29 @@ internal fun ReasoningCanvas(text: String, baseColor: Color, active: Boolean) {
     var userOverride by remember { mutableStateOf<Boolean?>(null) }
     val expanded = userOverride ?: active
 
-    // Breathing glow while reasoning is actively streaming. Battery Saver holds it at the bright
-    // end rather than the resting value, so a stream still reads as streaming.
-    val reduced by rememberReducedMotion()
-    // Read while drawing the border (3.0 perf), not here: here it recomposed the live thought,
-    // text and all, every frame of a think.
-    val glow = if (active && !reduced) {
-        val t = rememberInfiniteTransition(label = "reasonPulse")
-        t.animateFloat(
-            initialValue = 0.16f,
-            targetValue = 0.5f,
-            animationSpec = infiniteRepeatable(tween(1200), RepeatMode.Reverse),
-            label = "reasonPulseAlpha",
-        )
-    } else null
-    val restGlow = if (active) 0.5f else 0.18f
+    // While the thought streams the hairline holds the accent and an ink stroke writes itself
+    // along its foot ([inkUnderway], 3.2) in place of a breathing glow. Drawn, not composed: the
+    // live thought never recomposes for it. Battery Saver keeps the accent hairline alone.
+    val rim = if (active) 0.5f else 0.18f
 
     Column(
         modifier = Modifier
             .fillMaxWidth()
             .padding(vertical = 4.dp)
-            .clip(RoundedCornerShape(12.dp))
-            // Frosted: a soft translucent accent wash + hairline border that brightens with the pulse.
-            .background(
-                Brush.verticalGradient(listOf(accent.copy(alpha = 0.13f), accent.copy(alpha = 0.04f)))
-            )
-            .drawnBorder(1.dp, RoundedCornerShape(12.dp)) { accent.copy(alpha = glow?.value ?: restGlow) }
+            .clip(RoundedCornerShape(KeryxRadius.field))
+            // A flat accent wash under a hairline: the page's look, not a frosted gradient.
+            .background(accent.copy(alpha = 0.08f))
+            .drawnBorder(1.dp, RoundedCornerShape(KeryxRadius.field)) { accent.copy(alpha = rim) }
+            .inkUnderway(active, accent.copy(alpha = 0.6f))
             .clickable { userOverride = !expanded }
             .animateContentSize(),
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 9.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = KeryxSpacing.m, vertical = KeryxSpacing.s),
         ) {
             Text("💭", fontSize = KeryxType.body)
-            Spacer(modifier = Modifier.width(7.dp))
+            Spacer(modifier = Modifier.width(KeryxSpacing.s))
             Text(
                 text = if (active) stringResource(R.string.chat_reasoning_live) else stringResource(R.string.chat_reasoning_title),
                 color = accent.copy(alpha = 0.92f),
@@ -705,7 +684,7 @@ internal fun ReasoningCanvas(text: String, baseColor: Color, active: Boolean) {
                 fontWeight = FontWeight.SemiBold,
                 modifier = Modifier.weight(1f),
             )
-            Text(if (expanded) "▾" else "▸", color = muted, fontSize = KeryxType.caption)
+            Text("▸", color = muted, fontSize = KeryxType.caption, modifier = Modifier.keryxChevron(expanded))
         }
         AnimatedVisibility(
             visible = expanded,
@@ -722,14 +701,14 @@ internal fun ReasoningCanvas(text: String, baseColor: Color, active: Boolean) {
                     text = rememberPacedStream(text, live = true).text,
                     textColor = muted,
                     style = reasonStyle,
-                    modifier = Modifier.padding(start = 12.dp, end = 12.dp, bottom = 11.dp),
+                    modifier = Modifier.padding(start = KeryxSpacing.m, end = KeryxSpacing.m, bottom = KeryxSpacing.m),
                 )
             } else {
                 Text(
                     text = text,
                     color = muted,
                     style = reasonStyle,
-                    modifier = Modifier.padding(start = 12.dp, end = 12.dp, bottom = 11.dp),
+                    modifier = Modifier.padding(start = KeryxSpacing.m, end = KeryxSpacing.m, bottom = KeryxSpacing.m),
                 )
             }
         }
@@ -746,7 +725,7 @@ private fun ToolCalls(calls: List<chat.keryx.core.model.ToolCall>, baseColor: Co
     val accent = MaterialTheme.colorScheme.primary
     Column(
         modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(KeryxSpacing.s),
     ) {
         calls.forEach { call -> ToolTheaterRow(call, accent, baseColor) }
     }
@@ -767,7 +746,7 @@ internal fun ScrollableCodeBlock(code: String, textColor: Color, language: Strin
         modifier = Modifier
             .fillMaxWidth()
             .padding(vertical = 4.dp)
-            .clip(RoundedCornerShape(8.dp))
+            .clip(RoundedCornerShape(KeryxRadius.chip))
             .background(textColor.copy(alpha = 0.06f)),
     ) {
         // enabled only when the code actually overflows: a scrollable that CAN'T scroll still
@@ -817,7 +796,7 @@ internal fun ScrollableCodeBlock(code: String, textColor: Color, language: Strin
         Column(
             modifier = Modifier
                 .horizontalScroll(codeScroll, enabled = codeScroll.maxValue > 0)
-                .padding(start = 10.dp, top = if (lang.isNotBlank()) 22.dp else 10.dp, bottom = 10.dp, end = 34.dp),
+                .padding(start = KeryxSpacing.m, top = if (lang.isNotBlank()) KeryxSpacing.xl else KeryxSpacing.m, bottom = KeryxSpacing.m, end = 36.dp),
         ) {
             Text(
                 text = coloured,
@@ -834,9 +813,10 @@ internal fun ScrollableCodeBlock(code: String, textColor: Color, language: Strin
                 fontSize = KeryxType.micro,
                 fontFamily = FontFamily.Monospace,
                 letterSpacing = 0.5.sp,
-                modifier = Modifier.align(Alignment.TopStart).padding(start = 10.dp, top = 6.dp),
+                modifier = Modifier.align(Alignment.TopStart).padding(start = KeryxSpacing.m, top = KeryxSpacing.s),
             )
         }
+        // Sinks under the finger (3.2); the ✓ that answers writes itself in.
         Text(
             text = if (copied) "✓" else "❐",
             color = if (copied) Color(0xFF4CAF7D) else textColor.copy(alpha = 0.45f),
@@ -844,12 +824,13 @@ internal fun ScrollableCodeBlock(code: String, textColor: Color, language: Strin
             modifier = Modifier
                 .align(Alignment.TopEnd)
                 .padding(4.dp)
-                .clip(RoundedCornerShape(6.dp))
-                .clickable {
+                .clip(RoundedCornerShape(KeryxRadius.chip))
+                .keryxPressable {
                     clipboard.setText(androidx.compose.ui.text.AnnotatedString(trimmed))
                     copied = true
                 }
-                .padding(horizontal = 6.dp, vertical = 2.dp),
+                .padding(horizontal = KeryxSpacing.s, vertical = 2.dp)
+                .inkWrite(copied),
         )
     }
 }
@@ -975,7 +956,7 @@ private fun MarkdownTable(
             val px = cells.maxOf { (text, style) ->
                 measurer.measure(inlineMarkdownAnnotated(text, linkColor), style, softWrap = false, maxLines = 1).size.width
             }
-            with(density) { (px.toDp() + 22.dp + if (sortable) 12.dp else 0.dp).coerceIn(56.dp, 240.dp) }
+            with(density) { (px.toDp() + CellPadX * 2 + if (sortable) 12.dp else 0.dp).coerceIn(56.dp, 240.dp) }
         }
     }
 
@@ -984,9 +965,9 @@ private fun MarkdownTable(
     val tableScroll = rememberScrollState()
     Column(
         modifier = Modifier
-            .padding(vertical = 6.dp)
-            .clip(RoundedCornerShape(10.dp))
-            .border(1.dp, border, RoundedCornerShape(10.dp))
+            .padding(vertical = KeryxSpacing.s)
+            .clip(RoundedCornerShape(KeryxRadius.field))
+            .border(1.dp, border, RoundedCornerShape(KeryxRadius.field))
             .horizontalScroll(tableScroll, enabled = tableScroll.maxValue > 0)
     ) {
         Row(modifier = Modifier.height(IntrinsicSize.Min).background(headerBg)) {
@@ -1057,9 +1038,12 @@ private fun TableCell(
             MessageParser.ColumnAlign.CENTER -> androidx.compose.ui.text.style.TextAlign.Center
             MessageParser.ColumnAlign.END -> androidx.compose.ui.text.style.TextAlign.End
         },
-        modifier = modifier.width(width).padding(horizontal = 11.dp, vertical = 7.dp),
+        modifier = modifier.width(width).padding(horizontal = CellPadX, vertical = KeryxSpacing.s),
     )
 }
+
+/** A table cell's side padding; the column widths are measured to include it twice. */
+private val CellPadX = KeryxSpacing.m
 
 /** A cell as a number for sorting: "1,204", "$3.50", "42%", "-7 ms" all count. */
 internal fun tableNumber(cell: String): Double? {
@@ -1178,7 +1162,7 @@ private fun SvgBlock(code: String, textColor: Color) {
             stringResource(R.string.chat_show_drawing),
             color = textColor.copy(alpha = 0.55f),
             fontSize = KeryxType.micro,
-            modifier = Modifier.clip(RoundedCornerShape(6.dp)).clickable { showSource = false }.padding(4.dp),
+            modifier = Modifier.clip(RoundedCornerShape(KeryxRadius.chip)).keryxPressable { showSource = false }.padding(4.dp),
         )
         return
     }
@@ -1195,10 +1179,10 @@ private fun SvgBlock(code: String, textColor: Color) {
         contentScale = androidx.compose.ui.layout.ContentScale.Fit,
         onError = { failed = true },
         modifier = Modifier
-            .padding(vertical = 6.dp)
+            .padding(vertical = KeryxSpacing.s)
             .fillMaxWidth()
             .heightIn(min = 24.dp, max = 360.dp)
-            .clip(RoundedCornerShape(10.dp))
+            .clip(RoundedCornerShape(KeryxRadius.field))
             .clickable { showSource = true },
     )
 }

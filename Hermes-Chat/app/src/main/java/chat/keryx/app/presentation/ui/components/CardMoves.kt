@@ -215,8 +215,8 @@ private fun MoveDialog(
                         Text(stringResource(R.string.work_move_no_profile), fontSize = KeryxType.caption, color = MaterialTheme.colorScheme.error)
                     }
                     FlowRow(
-                        horizontalArrangement = Arrangement.spacedBy(6.dp),
-                        verticalArrangement = Arrangement.spacedBy(6.dp),
+                        horizontalArrangement = Arrangement.spacedBy(KeryxSpacing.s),
+                        verticalArrangement = Arrangement.spacedBy(KeryxSpacing.s),
                     ) {
                         profiles.forEach { p ->
                             val selected = p == assignee
@@ -227,13 +227,15 @@ private fun MoveDialog(
                                 softWrap = false,
                                 color = if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.primary,
                                 modifier = Modifier
+                                    // The chosen profile pops as it is picked (3.2 feel).
+                                    .keryxSelectPop(selected)
                                     .clip(RoundedCornerShape(KeryxRadius.chip))
                                     .background(
                                         if (selected) MaterialTheme.colorScheme.primary
                                         else MaterialTheme.colorScheme.primary.copy(alpha = 0.12f),
                                     )
                                     .clickable { assignee = p }
-                                    .padding(horizontal = 10.dp, vertical = 5.dp),
+                                    .padding(horizontal = KeryxSpacing.m, vertical = KeryxSpacing.xs),
                             )
                         }
                     }

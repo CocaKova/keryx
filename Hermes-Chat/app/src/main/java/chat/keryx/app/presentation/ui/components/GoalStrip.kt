@@ -2,7 +2,7 @@ package chat.keryx.app.presentation.ui.components
 
 import androidx.compose.ui.res.stringResource
 import chat.keryx.app.R
-import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -70,8 +70,7 @@ fun GoalStrip(control: SessionControl, onAction: (String) -> Unit) {
                 )
             }
             .clickable(enabled = goal != null, onClickLabel = if (open) stringResource(R.string.chat_goal_close) else stringResource(R.string.chat_goal_open)) { open = !open }
-            .padding(horizontal = 16.dp, vertical = 6.dp)
-            .animateContentSize(),
+            .padding(horizontal = KeryxSpacing.gutter, vertical = KeryxSpacing.s),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
@@ -90,9 +89,12 @@ fun GoalStrip(control: SessionControl, onAction: (String) -> Unit) {
                     // The verdict and the gates changing are worth hearing once each.
                     .semantics { liveRegion = LiveRegionMode.Polite },
             )
-            if (goal != null) Text(if (open) "▾" else "▸", color = quiet.copy(alpha = 0.5f), fontSize = KeryxType.micro)
+            if (goal != null) Text("▸", color = quiet.copy(alpha = 0.5f), fontSize = KeryxType.micro, modifier = Modifier.keryxChevron(open))
         }
-        if (open && goal != null) GoalDetail(goal, onSurface, quiet, good, bad, onAction)
+        // The detail unrolls out of the strip it was tapped on, and rolls back into it.
+        AnimatedVisibility(visible = open && goal != null, enter = keryxReveal(), exit = keryxConceal()) {
+            goal?.let { GoalDetail(it, onSurface, quiet, good, bad, onAction) }
+        }
     }
 }
 
@@ -105,7 +107,7 @@ private fun GoalDetail(
     bad: androidx.compose.ui.graphics.Color,
     onAction: (String) -> Unit,
 ) {
-    Column(Modifier.padding(top = 6.dp)) {
+    Column(Modifier.padding(top = KeryxSpacing.s)) {
         (goal.waitReason ?: goal.pausedReason ?: goal.lastReason)?.let {
             Text(it, color = quiet, fontSize = KeryxType.caption, maxLines = 3, overflow = TextOverflow.Ellipsis)
         }
@@ -118,10 +120,12 @@ private fun GoalDetail(
         }
         goal.gates.forEach { gate ->
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(vertical = 2.dp)) {
+                // A gate going green while you watch writes its ✓ in.
                 Text(
                     when { gate.passed -> "✓"; gate.failed -> "✕"; else -> "○" },
                     color = when { gate.passed -> good; gate.failed -> bad; else -> quiet },
                     fontSize = KeryxType.caption,
+                    modifier = Modifier.inkWrite(gate.passed),
                 )
                 Spacer(Modifier.width(8.dp))
                 Text(

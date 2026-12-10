@@ -29,6 +29,8 @@ import chat.keryx.app.presentation.ui.components.keryxPop
 import chat.keryx.app.presentation.ui.components.keryxVanish
 import chat.keryx.app.presentation.ui.components.keryxPressScale
 import chat.keryx.app.presentation.ui.components.keryxPressable
+import chat.keryx.app.presentation.ui.components.keryxItem
+import chat.keryx.app.presentation.ui.components.keryxSelectPop
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
@@ -149,16 +151,17 @@ private fun PaletteRow(
     title: String,
     subtitle: String?,
     mono: Boolean = false,
+    modifier: Modifier = Modifier,
     onClick: () -> Unit,
 ) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .padding(vertical = 2.dp)
-            .clip(RoundedCornerShape(10.dp))
+            .clip(RoundedCornerShape(KeryxRadius.field))
             .keryxPressable(onClick = onClick)
-            .padding(start = 8.dp, end = 10.dp, top = 10.dp, bottom = 10.dp),
+            .padding(start = 8.dp, end = KeryxSpacing.m, top = KeryxSpacing.s, bottom = KeryxSpacing.s),
     ) {
         Box(
             contentAlignment = Alignment.Center,
@@ -523,12 +526,6 @@ fun NavigationDrawerContent(
                 }
             }
 
-            // Action buttons (3.2): one tap runs a command the agent ran once, without the agent.
-            // The row is there only when there are buttons, and steps aside while you search.
-            if (direct && !searchActive) chat.keryx.app.presentation.ui.components.ButtonsStrip(
-                modifier = Modifier.padding(bottom = KeryxSpacing.m),
-            )
-
             // Deep search rides the same field on the direct door: after a typing pause the
             // gateway's server-side FTS answers over message CONTENT, which the local title
             // filter can never see. Debounced so scrolling through a query doesn't spray
@@ -724,6 +721,12 @@ fun NavigationDrawerContent(
                 },
             )
             val myId = currentUserId
+            // Rows glide, fade in and fade out on KeryxMotion's springs (3.2 feel); reduced motion
+            // keeps the fades and drops the glide.
+            val listReduced by chat.keryx.app.presentation.ui.components.rememberReducedMotion()
+            // The pinned deck's tiles land once; kept here so scrolling the deck away and back
+            // does not deal them again.
+            val deckDeal = chat.keryx.app.presentation.ui.components.rememberKeryxDeal()
             LazyColumn(
                 state = drawerList,
                 modifier = Modifier.weight(1f),
@@ -884,6 +887,7 @@ fun NavigationDrawerContent(
                     item { DrawerSectionHeader(stringResource(R.string.chat_drawer_invites)) }
                     items(invites, key = { "invite-${it.id}" }) { invite ->
                         InviteRow(
+                            modifier = keryxItem(listReduced),
                             invite = invite,
                             onAccept = { viewModel.matrixRooms.acceptInvite(invite.id) },
                             onDecline = { viewModel.matrixRooms.declineInvite(invite.id) },
@@ -893,9 +897,11 @@ fun NavigationDrawerContent(
                 }
 
                 if (sessionsShown && deck.isNotEmpty() && query.isBlank()) {
-                    item { DrawerSectionHeader(lexicon.pinnedHeader) }
-                    item {
+                    item(key = "deck-head") { Box(keryxItem(listReduced)) { DrawerSectionHeader(lexicon.pinnedHeader) } }
+                    item(key = "deck") {
                         chat.keryx.app.presentation.ui.components.QuickRoomsDeck(
+                            modifier = keryxItem(listReduced),
+                            deal = deckDeal,
                             rooms = deck,
                             // A job tile is "here" while its newest run is the open session.
                             selectedRoomId = currentRoom?.id?.let { open ->
@@ -927,22 +933,23 @@ fun NavigationDrawerContent(
                             },
                         )
                     }
-                    item { Spacer(modifier = Modifier.height(KeryxSpacing.l)) }
+                    item(key = "deck-foot") { Spacer(modifier = keryxItem(listReduced).height(KeryxSpacing.l)) }
                 }
 
                 // The palette (2.10): places, commands and Settings rows by name, first because
                 // they are few and exact.
                 if (sessionsShown && query.isNotBlank()) {
                     if (places.isNotEmpty()) {
-                        item(key = "palette-places") { DrawerSectionHeader(stringResource(R.string.chat_drawer_places)) }
+                        item(key = "palette-places") { Box(keryxItem(listReduced)) { DrawerSectionHeader(stringResource(R.string.chat_drawer_places)) } }
                         items(places, key = { "place-" + it.first }) { (label, glyph, dest) ->
-                            PaletteRow(icon = glyph, title = label, subtitle = null) { onOpenSpace(dest) }
+                            PaletteRow(icon = glyph, title = label, subtitle = null, modifier = keryxItem(listReduced)) { onOpenSpace(dest) }
                         }
                     }
                     if (commandHits.isNotEmpty()) {
-                        item(key = "palette-commands") { DrawerSectionHeader(stringResource(R.string.chat_drawer_commands)) }
+                        item(key = "palette-commands") { Box(keryxItem(listReduced)) { DrawerSectionHeader(stringResource(R.string.chat_drawer_commands)) } }
                         items(commandHits, key = { "cmd-" + it.cmd }) { c ->
                             PaletteRow(
+                                modifier = keryxItem(listReduced),
                                 icon = KeryxGlyphs.Routes,
                                 title = c.cmd + (if (c.argsHint.isNotBlank()) " …" else ""),
                                 subtitle = c.description.takeIf { it.isNotBlank() },
@@ -956,10 +963,11 @@ fun NavigationDrawerContent(
                         }
                     }
                     if (settingHits.isNotEmpty()) {
-                        item(key = "palette-settings") { DrawerSectionHeader(stringResource(R.string.chat_place_settings)) }
+                        item(key = "palette-settings") { Box(keryxItem(listReduced)) { DrawerSectionHeader(stringResource(R.string.chat_place_settings)) } }
                         items(settingHits, key = { "setting-" + it.id }) { e ->
                             val sectionKey = e.section(direct)
                             PaletteRow(
+                                modifier = keryxItem(listReduced),
                                 icon = KeryxGlyphs.Sliders,
                                 title = stringResource(e.label),
                                 subtitle = chat.keryx.app.presentation.ui.components.settingsSectionLabel(sectionKey)?.let { stringResource(it) } ?: sectionKey,
@@ -970,7 +978,7 @@ fun NavigationDrawerContent(
                         }
                     }
                     if (filtered.isNotEmpty()) item(key = "results-header") {
-                        DrawerSectionHeader(stringResource(R.string.nav32_chats))
+                        Box(keryxItem(listReduced)) { DrawerSectionHeader(stringResource(R.string.nav32_chats)) }
                     }
                 }
                 if (sessionsShown && (if (query.isNotBlank()) nothingFound else filtered.isEmpty())) {
@@ -1001,7 +1009,7 @@ fun NavigationDrawerContent(
                             unread = section.unread,
                             expanded = open,
                             onToggle = { viewModel.toggleRosterGroup(section.group.name) },
-                            modifier = Modifier.animateItem(),
+                            modifier = keryxItem(listReduced),
                         )
                     }
                     if (open) items(section.rows, key = { it.id }) { room ->
@@ -1098,8 +1106,9 @@ fun NavigationDrawerContent(
                         } else null,
                         avatarLoader = { viewModel.media.loadAvatar(it) },
                         previewLoader = { viewModel.media.roomPreview(room.id, room.timestamp) },
-                        // Rows glide to their new place when activity reorders the list.
-                        modifier = Modifier.animateItem(),
+                        // Rows glide to their new place when activity reorders the list, a pin
+                        // lifts them out, a read or an archive lets them go (KeryxMotion.glide).
+                        modifier = keryxItem(listReduced),
                     )
                     }
                 }
@@ -1109,11 +1118,11 @@ fun NavigationDrawerContent(
                 if (sessionsShown && direct && query.isBlank() && !lensed && hasMore) item(key = "show-older") {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier
+                        modifier = keryxItem(listReduced)
                             .fillMaxWidth()
                             .padding(vertical = KeryxSpacing.xs)
                             .clip(RoundedCornerShape(KeryxRadius.field))
-                            .clickable(enabled = !loadingMore) { viewModel.sessions.loadMoreSessions() }
+                            .keryxPressable(enabled = !loadingMore) { viewModel.sessions.loadMoreSessions() }
                             .padding(horizontal = KeryxSpacing.m, vertical = KeryxSpacing.m),
                     ) {
                         Icon(
@@ -1135,7 +1144,7 @@ fun NavigationDrawerContent(
                 // local index remembers, the match lit. A hit opens its moment, as it did there.
                 if (sessionsShown && query.isNotBlank()) {
                     if (finds.messages.isNotEmpty()) item(key = "finds-messages") {
-                        chat.keryx.app.presentation.ui.components.KeryxHubGroup(label = stringResource(R.string.nav32_section_messages)) {
+                        chat.keryx.app.presentation.ui.components.KeryxHubGroup(label = stringResource(R.string.nav32_section_messages), modifier = keryxItem(listReduced)) {
                             finds.messages.forEachIndexed { i, hit ->
                                 if (i > 0) chat.keryx.app.presentation.ui.components.KeryxHubDivider()
                                 DrawerMessageHit(
@@ -1149,7 +1158,7 @@ fun NavigationDrawerContent(
                         }
                     }
                     if (finds.files.isNotEmpty()) item(key = "finds-files") {
-                        chat.keryx.app.presentation.ui.components.KeryxHubGroup(label = stringResource(R.string.nav32_section_files)) {
+                        chat.keryx.app.presentation.ui.components.KeryxHubGroup(label = stringResource(R.string.nav32_section_files), modifier = keryxItem(listReduced)) {
                             finds.files.forEachIndexed { i, hit ->
                                 if (i > 0) chat.keryx.app.presentation.ui.components.KeryxHubDivider()
                                 DrawerFileHit(
@@ -1173,7 +1182,7 @@ fun NavigationDrawerContent(
                     if (extras.isNotEmpty()) {
                         item { DrawerSectionHeader(stringResource(R.string.chat_drawer_in_transcripts)) }
                         items(extras, key = { "hit-${it.sessionId}" }) { hit ->
-                            SearchHitRow(hit = hit, onClick = {
+                            SearchHitRow(hit = hit, modifier = keryxItem(listReduced), onClick = {
                                 val room = rooms.firstOrNull { it.id == hit.sessionId }
                                     ?: RoomProfile(
                                         id = hit.sessionId,
@@ -1293,14 +1302,14 @@ internal fun DrawerShelfHeader(
     onToggle: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val chevron by animateFloatAsState(if (expanded) 0f else -90f, label = "shelfChevron")
+    val chevron by animateFloatAsState(if (expanded) 0f else -90f, KeryxMotion.settle, label = "shelfChevron")
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = modifier
             .fillMaxWidth()
             // A tap target, so 48dp at least: the padding alone came to 46 (3.0 accessibility pass).
-            .heightIn(min = 48.dp)
-            .clip(RoundedCornerShape(8.dp))
+            .heightIn(min = KeryxSpacing.rowMin)
+            .clip(RoundedCornerShape(KeryxRadius.chip))
             .clickable(onClick = onToggle)
             .padding(top = 8.dp, bottom = 8.dp, start = 8.dp, end = 4.dp),
     ) {
@@ -1312,27 +1321,27 @@ internal fun DrawerShelfHeader(
             fontWeight = FontWeight.Bold,
             letterSpacing = 1.6.sp,
         )
-        Spacer(modifier = Modifier.width(10.dp))
+        Spacer(modifier = Modifier.width(KeryxSpacing.m))
         Box(
             Modifier
                 .weight(1f)
                 .height(1.dp)
                 .background(MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.16f))
         )
-        Spacer(modifier = Modifier.width(10.dp))
+        Spacer(modifier = Modifier.width(KeryxSpacing.m))
         Text(
             text = count.toString(),
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             fontSize = KeryxType.micro,
         )
-        Spacer(modifier = Modifier.width(6.dp))
+        Spacer(modifier = Modifier.width(KeryxSpacing.s))
         // Folded with unread inside: the same pill the doors wear, so "something new here"
         // reads the same on a shelf as on a door.
         AnimatedVisibility(visible = !expanded && unread > 0, enter = keryxPop(), exit = keryxVanish()) {
             Box(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier
-                    .padding(end = 6.dp)
+                    .padding(end = KeryxSpacing.s)
                     .requiredHeight(16.dp)
                     .requiredWidthIn(min = 16.dp)
                     .clip(CircleShape)
@@ -1390,10 +1399,10 @@ private fun LensChip(
     val text = if (selected) MaterialTheme.colorScheme.surface else ink
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(7.dp),
+        horizontalArrangement = Arrangement.spacedBy(KeryxSpacing.s),
         modifier = Modifier
             .heightIn(min = 36.dp)
-            .clip(RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(KeryxRadius.field))
             .background(fill)
             .selectable(selected = selected, role = androidx.compose.ui.semantics.Role.Tab, onClick = onClick)
             .padding(horizontal = 12.dp),
@@ -1415,12 +1424,12 @@ private fun LensChip(
             Box(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier
-                    .clip(RoundedCornerShape(8.dp))
+                    .clip(RoundedCornerShape(KeryxRadius.chip))
                     .background(
                         if (selected) MaterialTheme.colorScheme.primary
                         else MaterialTheme.colorScheme.primary.copy(alpha = 0.14f)
                     )
-                    .padding(horizontal = 6.dp, vertical = 1.dp),
+                    .padding(horizontal = KeryxSpacing.xs, vertical = 1.dp),
             ) {
                 Text(
                     text = DoorBadge.label(count),
@@ -1472,7 +1481,7 @@ private fun AgentPicker(
     val launch by viewModel.agent.profile.collectAsState()
     val homeName = chat.keryx.app.presentation.ui.components.agentDisplayName(viewModel)
     Row(
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        horizontalArrangement = Arrangement.spacedBy(KeryxSpacing.s),
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .fillMaxWidth()
@@ -1534,14 +1543,14 @@ private fun AgentChip(
     }
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        horizontalArrangement = Arrangement.spacedBy(KeryxSpacing.s),
         modifier = Modifier
             .heightIn(min = 36.dp)
-            .clip(RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(KeryxRadius.field))
             .background(fill)
-            .border(1.5.dp, edge, RoundedCornerShape(12.dp))
+            .border(1.5.dp, edge, RoundedCornerShape(KeryxRadius.field))
             .selectable(selected = selected, role = androidx.compose.ui.semantics.Role.Tab, onClick = onClick)
-            .padding(start = if (face != null) 7.dp else 12.dp, end = 12.dp),
+            .padding(start = if (face != null) KeryxSpacing.s else 12.dp, end = 12.dp),
     ) {
         if (face != null) Box(Modifier.clearAndSetSemantics { }) { face() }
         Text(
@@ -1621,7 +1630,7 @@ fun RoomRow(
         // One pass of light the moment a row turns unread — not on first show, not again.
         if (room.hasUnread && !wasUnread) {
             unreadSweep.snapTo(0f)
-            unreadSweep.animateTo(1f, androidx.compose.animation.core.tween(720))
+            unreadSweep.animateTo(1f, KeryxMotion.glide)
         }
         wasUnread = room.hasUnread
     }
@@ -1682,11 +1691,11 @@ fun RoomRow(
             // The open chat stands up out of the list (3.0 depth); the rest lie in the drawer.
             .then(
                 if (isSelected) Modifier.keryxRaised(
-                    RoundedCornerShape(10.dp), height = chat.keryx.app.presentation.ui.components.KeryxDepth.Height.Lifted,
+                    RoundedCornerShape(KeryxRadius.field), height = chat.keryx.app.presentation.ui.components.KeryxDepth.Height.Lifted,
                     tint = MaterialTheme.colorScheme.primary,
                 ) else Modifier,
             )
-            .clip(RoundedCornerShape(10.dp))
+            .clip(RoundedCornerShape(KeryxRadius.field))
             .background(rowFill)
             .then(
                 if (running) Modifier.drawBehind { drawRect(light.copy(alpha = 0.04f + 0.08f * breath.value)) } else Modifier
@@ -1714,11 +1723,11 @@ fun RoomRow(
                     stateDescription = if (picked) pickedLabel else unpickedLabel
                 } else Modifier,
             )
-            .padding(start = 8.dp, end = 10.dp, top = 10.dp, bottom = 10.dp)
+            .padding(start = 8.dp, end = KeryxSpacing.m, top = KeryxSpacing.s, bottom = KeryxSpacing.s)
     ) {
         if (picking) {
             PickMark(picked)
-            Spacer(modifier = Modifier.width(10.dp))
+            Spacer(modifier = Modifier.width(KeryxSpacing.m))
         }
         // Long-press the avatar (specifically) to set a room photo — Matrix only.
         Box(
@@ -1759,7 +1768,7 @@ fun RoomRow(
                     modifier = Modifier.weight(1f, fill = false)
                 )
                 if (room.forkOf != null) {
-                    Spacer(modifier = Modifier.width(6.dp))
+                    Spacer(modifier = Modifier.width(KeryxSpacing.s))
                     Icon(
                         imageVector = KeryxGlyphs.Fork,
                         contentDescription = stringResource(R.string.chat_room_forked),
@@ -1768,7 +1777,7 @@ fun RoomRow(
                     )
                 }
                 if (isTemporary) {
-                    Spacer(modifier = Modifier.width(6.dp))
+                    Spacer(modifier = Modifier.width(KeryxSpacing.s))
                     Icon(
                         imageVector = KeryxGlyphs.Hourglass,
                         contentDescription = stringResource(R.string.chat_room_temporary),
@@ -1777,7 +1786,7 @@ fun RoomRow(
                     )
                 }
                 if (isPinned) {
-                    Spacer(modifier = Modifier.width(6.dp))
+                    Spacer(modifier = Modifier.width(KeryxSpacing.s))
                     Icon(
                         imageVector = KeryxGlyphs.Star,
                         contentDescription = stringResource(R.string.chat_room_pinned),
@@ -1814,13 +1823,13 @@ fun RoomRow(
             // Unread arrives as itself — a pop, not a pixel switch — and leaves the same way.
             AnimatedVisibility(visible = room.unreadCount > 0L, enter = keryxPop(), exit = keryxVanish()) {
                 Column {
-                Spacer(modifier = Modifier.height(3.dp))
+                Spacer(modifier = Modifier.height(KeryxSpacing.xs))
                 Box(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier
                         .clip(CircleShape)
                         .background(MaterialTheme.colorScheme.primary)
-                        .padding(horizontal = 6.dp, vertical = 1.dp)
+                        .padding(horizontal = KeryxSpacing.xs, vertical = 1.dp)
                 ) {
                     Text(
                         text = if (room.unreadCount > 99) "99+" else room.unreadCount.toString(),
@@ -1839,7 +1848,7 @@ fun RoomRow(
             // a watermark, not a count. A dot says exactly that; a "1" would be a lie.
             AnimatedVisibility(visible = room.unreadCount <= 0L && room.unread, enter = keryxPop(), exit = keryxVanish()) {
                 Column {
-                Spacer(modifier = Modifier.height(5.dp))
+                Spacer(modifier = Modifier.height(KeryxSpacing.xs))
                 Box(
                     modifier = Modifier
                         .size(8.dp)
@@ -1900,7 +1909,7 @@ fun RoomRow(
                     modifier = Modifier.size(16.dp),
                 )
             },
-            onClick = { menuOpen = false; onTogglePin() },
+            onClick = { menuOpen = false; haptics.commit(); onTogglePin() },
         )
         if (onMarkUnread != null) {
             DropdownMenuItem(
@@ -1918,14 +1927,14 @@ fun RoomRow(
                     }
                 },
                 leadingIcon = { Icon(KeryxGlyphs.Archive, contentDescription = null, modifier = Modifier.size(16.dp)) },
-                onClick = { menuOpen = false; onArchive() },
+                onClick = { menuOpen = false; haptics.commit(); onArchive() },
             )
         }
         if (onUnarchive != null) {
             DropdownMenuItem(
                 text = { Text(stringResource(R.string.chat_restore_to_list)) },
                 leadingIcon = { Icon(KeryxGlyphs.Archive, contentDescription = null, modifier = Modifier.size(16.dp)) },
-                onClick = { menuOpen = false; onUnarchive() },
+                onClick = { menuOpen = false; haptics.commit(); onUnarchive() },
             )
         }
         if (onExport != null) {
@@ -2083,14 +2092,15 @@ private fun InviteRow(
     invite: RoomInvite,
     onAccept: () -> Unit,
     onDecline: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     Column(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .padding(vertical = 2.dp)
-            .clip(RoundedCornerShape(10.dp))
+            .clip(RoundedCornerShape(KeryxRadius.field))
             .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.08f))
-            .border(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.25f), RoundedCornerShape(10.dp))
+            .border(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.25f), RoundedCornerShape(KeryxRadius.field))
             .padding(horizontal = 12.dp, vertical = 8.dp),
     ) {
         Text(
@@ -2124,6 +2134,7 @@ private fun InviteRow(
 @Composable
 private fun SearchHitRow(
     hit: chat.keryx.core.transport.SessionSearchHit,
+    modifier: Modifier = Modifier,
     onClick: () -> Unit,
 ) {
     val accent = MaterialTheme.colorScheme.primary
@@ -2143,11 +2154,11 @@ private fun SearchHitRow(
         }
     }
     Column(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .padding(vertical = 2.dp)
-            .clip(RoundedCornerShape(10.dp))
-            .clickable(onClick = onClick)
+            .clip(RoundedCornerShape(KeryxRadius.field))
+            .keryxPressable(onClick = onClick)
             .padding(horizontal = 8.dp, vertical = 8.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -2467,6 +2478,8 @@ private fun PickMark(picked: Boolean) {
         contentAlignment = Alignment.Center,
         modifier = Modifier
             .size(22.dp)
+            // Ticked, the mark arrives as itself: a small pop, not a pixel switch.
+            .keryxSelectPop(picked)
             .clip(androidx.compose.foundation.shape.CircleShape)
             .background(if (picked) accent else Color.Transparent)
             .border(
@@ -2486,7 +2499,7 @@ private fun PickMark(picked: Boolean) {
 /** Narrower than a button's default: two verbs share a drawer's width, and "Restore" in some
  *  languages ("Wiederherstellen") runs long. Labels shrink to fit on one line (autoSize) rather
  *  than wrap: a two-line wrap broke German mid-word on the emulator. */
-private val pickButtonPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 10.dp, vertical = 8.dp)
+private val pickButtonPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = KeryxSpacing.m, vertical = 8.dp)
 
 /**
  * Select mode's bar (3.1), held above the list so it stays put while you scroll: how many,
@@ -2505,8 +2518,8 @@ private fun SessionPickBar(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(bottom = 6.dp)
-            .clip(RoundedCornerShape(14.dp))
+            .padding(bottom = KeryxSpacing.s)
+            .clip(RoundedCornerShape(KeryxRadius.card))
             .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.08f))
             .padding(horizontal = 4.dp, vertical = 2.dp),
     ) {
@@ -2531,7 +2544,7 @@ private fun SessionPickBar(
         }
         Row(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
-            modifier = Modifier.fillMaxWidth().padding(start = 8.dp, end = 8.dp, bottom = 6.dp),
+            modifier = Modifier.fillMaxWidth().padding(start = 8.dp, end = 8.dp, bottom = KeryxSpacing.s),
         ) {
             androidx.compose.material3.FilledTonalButton(
                 onClick = onArchive,
@@ -2540,7 +2553,7 @@ private fun SessionPickBar(
                 contentPadding = pickButtonPadding,
             ) {
                 Icon(KeryxGlyphs.Archive, contentDescription = null, modifier = Modifier.size(16.dp))
-                Spacer(Modifier.width(6.dp))
+                Spacer(Modifier.width(KeryxSpacing.s))
                 Text(
                     stringResource(if (archivedLens) R.string.chat_restore else R.string.chat_archive),
                     maxLines = 1, softWrap = false,
@@ -2555,7 +2568,7 @@ private fun SessionPickBar(
                 colors = androidx.compose.material3.ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
             ) {
                 Icon(KeryxGlyphs.Trash, contentDescription = null, modifier = Modifier.size(16.dp))
-                Spacer(Modifier.width(6.dp))
+                Spacer(Modifier.width(KeryxSpacing.s))
                 Text(
                     stringResource(R.string.chat_delete),
                     maxLines = 1, softWrap = false,

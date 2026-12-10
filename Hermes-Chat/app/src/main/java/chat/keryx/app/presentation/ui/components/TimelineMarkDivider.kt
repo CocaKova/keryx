@@ -43,7 +43,12 @@ import chat.keryx.core.model.TimelineMark
  * background process's output) the rule is a tap target and the text opens beneath it.
  */
 @Composable
-fun TimelineMarkDivider(mark: TimelineMark, stateKey: String) {
+fun TimelineMarkDivider(
+    mark: TimelineMark,
+    stateKey: String,
+    /** The mark arrived just now (not from history): its rule draws itself once, like ink. */
+    fresh: Boolean = false,
+) {
     var open by rememberSaveable(stateKey) { mutableStateOf(false) }
     val meta = MaterialTheme.colorScheme.onSurfaceVariant
     val detail = mark.detail
@@ -52,6 +57,7 @@ fun TimelineMarkDivider(mark: TimelineMark, stateKey: String) {
     val shown = remember(detail) {
         detail?.let { if (it.length <= DETAIL_CAP) it else it.take(DETAIL_CAP).trimEnd() + "\n…" }
     }
+    val ink = rememberInkDraw(fresh)
     Column(Modifier.fillMaxWidth().padding(vertical = 2.dp)) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -70,7 +76,7 @@ fun TimelineMarkDivider(mark: TimelineMark, stateKey: String) {
         ) {
             val line = meta.copy(alpha = 0.18f)
             val systemLabel = stringResource(R.string.chat_mark_system, mark.label)
-            Box(Modifier.weight(1f).height(1.dp).background(line))
+            Box(Modifier.weight(1f).height(1.dp).inkStroke(ink, leading = true).background(line))
             Text(
                 text = when {
                     detail == null -> mark.label
@@ -89,10 +95,10 @@ fun TimelineMarkDivider(mark: TimelineMark, stateKey: String) {
                     .widthIn(max = 300.dp)
                     .semantics { contentDescription = systemLabel },
             )
-            Box(Modifier.weight(1f).height(1.dp).background(line))
+            Box(Modifier.weight(1f).height(1.dp).inkStroke(ink, leading = false).background(line))
         }
         if (shown != null) {
-            AnimatedVisibility(visible = open) {
+            AnimatedVisibility(visible = open, enter = keryxReveal(), exit = keryxConceal()) {
                 Text(
                     text = shown,
                     color = meta,
@@ -100,7 +106,7 @@ fun TimelineMarkDivider(mark: TimelineMark, stateKey: String) {
                     lineHeight = 17.sp,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 6.dp)
+                        .padding(horizontal = KeryxSpacing.gutter, vertical = KeryxSpacing.s)
                         .clip(RoundedCornerShape(KeryxRadius.chip))
                         .background(meta.copy(alpha = 0.06f))
                         .padding(12.dp),

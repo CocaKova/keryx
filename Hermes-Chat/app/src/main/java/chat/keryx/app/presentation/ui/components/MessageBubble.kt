@@ -218,9 +218,9 @@ fun MessageBubble(
                             if (next > 0f) change.consume()
                         }
                         if (dragX.value >= replyThresholdPx) onReply()
-                        dragScope.launch { dragX.animateTo(0f, spring(dampingRatio = 0.55f, stiffness = Spring.StiffnessMediumLow)) }
+                        dragScope.launch { dragX.animateTo(0f, KeryxMotion.settle) }
                     } else if (dragX.value > 0f) {
-                        dragScope.launch { dragX.animateTo(0f, spring(dampingRatio = 0.55f, stiffness = Spring.StiffnessMediumLow)) }
+                        dragScope.launch { dragX.animateTo(0f, KeryxMotion.settle) }
                     }
                 }
             }
@@ -291,6 +291,9 @@ fun MessageBubble(
                 bottomEnd = if (isMine) 4.dp else 16.dp
             )
             val baseDensity = LocalDensity.current
+            // Held, the bubble sinks under the finger (FEEL.md "Touchable"), so the long-press menu
+            // reads as coming out of the thing you are pressing.
+            val bubblePress = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
             // The arrival's one focal beat: a single pass of light across the bubble as it first
             // composes. One-shot by construction (the Animatable never resets), and skipped
             // outright under reduced motion — an arrival still reads from the mark above it.
@@ -305,6 +308,7 @@ fun MessageBubble(
             Box(
                 modifier = Modifier
                     .then(if (open) Modifier.fillMaxWidth() else Modifier.widthIn(max = 340.dp))
+                    .keryxPressScale(bubblePress)
                     .keryxLightSweep(
                         herald?.accent ?: MaterialTheme.colorScheme.primary,
                         herald?.accent2 ?: MaterialTheme.colorScheme.tertiary,
@@ -326,6 +330,8 @@ fun MessageBubble(
                         }
                     )
                     .combinedClickable(
+                        interactionSource = bubblePress,
+                        indication = androidx.compose.material3.ripple(),
                         onClick = {},
                         // TalkBack's "double-tap and hold" names what the hold opens (2.16).
                         onLongClickLabel = stringResource(R.string.chat_bubble_hold_label),
@@ -406,7 +412,7 @@ fun MessageBubble(
                 val bloom = remember(heartBloomTick) { Animatable(0f) }
                 LaunchedEffect(heartBloomTick, bloomReduced) {
                     if (bloomReduced) bloom.snapTo(1f)
-                    else bloom.animateTo(1f, tween(650, easing = LinearOutSlowInEasing))
+                    else bloom.animateTo(1f, KeryxMotion.glide)
                 }
                 if (bloom.value < 1f) {
                     Text(
@@ -432,6 +438,7 @@ fun MessageBubble(
             val copySnack = LocalKeryxSnack.current
             val copiedWord = stringResource(R.string.chat_copied)
             ReactionPickerRow(
+                fromEnd = isMine,
                 onPick = { emoji -> showReactionPicker = false; onReact(emoji) },
                 onReply = { showReactionPicker = false; onReply() },
                 onCopy = {
@@ -594,7 +601,7 @@ private fun ReplyQuote(replyTo: Message, textColor: Color, onClick: (() -> Unit)
     Row(
         modifier = Modifier
             .padding(bottom = 6.dp)
-            .clip(RoundedCornerShape(8.dp))
+            .clip(RoundedCornerShape(KeryxRadius.chip))
             .background(accent.copy(alpha = 0.10f))
             .then(if (onClick != null) Modifier.clickable(onClickLabel = stringResource(R.string.chat_go_to_quoted)) { onClick() } else Modifier)
             .height(IntrinsicSize.Min),
@@ -628,7 +635,7 @@ private fun ReactionChips(reactions: List<MessageReaction>, isMine: Boolean, onR
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier
-                    .clip(RoundedCornerShape(12.dp))
+                    .clip(RoundedCornerShape(KeryxRadius.field))
                     .background(bg)
                     .clickable(onClickLabel = if (r.mine) stringResource(R.string.chat_reaction_take_back) else stringResource(R.string.chat_reaction_add)) { onReact(r.emoji) }
                     .padding(horizontal = 8.dp, vertical = 3.dp),
@@ -651,6 +658,8 @@ private fun ReactionChips(reactions: List<MessageReaction>, isMine: Boolean, onR
 @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 private fun ReactionPickerRow(
+    /** The message sits at the end edge (yours): the menu grows from that side. */
+    fromEnd: Boolean = false,
     onPick: (String) -> Unit,
     onReply: () -> Unit,
     onCopy: () -> Unit,
@@ -674,8 +683,9 @@ private fun ReactionPickerRow(
         onDismissRequest = onDismiss,
         properties = androidx.compose.ui.window.PopupProperties(focusable = true),
     ) {
-        // Dream reveal: the bar blooms up from its lower edge with a soft spring + fade, rather than
-        // snapping in like a stock menu. Each emoji then settles in with a gentle staggered scale.
+        // The menu comes out of the message: it unfolds from the corner where it meets the bubble
+        // it was held on, on the settle spring, rather than snapping in like a stock menu. Each
+        // emoji is then dealt in with a small stagger. Under reduced motion it simply appears.
         val visible = remember { MutableTransitionState(false).apply { targetState = true } }
         val accent = MaterialTheme.colorScheme.primary
         val accent2 = MaterialTheme.colorScheme.tertiary
@@ -684,16 +694,16 @@ private fun ReactionPickerRow(
         val reduced by chat.keryx.app.presentation.ui.components.rememberReducedMotion()
         AnimatedVisibility(
             visibleState = visible,
-            enter = fadeIn(animationSpec = tween(180)) +
+            enter = if (reduced) EnterTransition.None else fadeIn(KeryxMotion.settle) +
                 scaleIn(
+                    animationSpec = KeryxMotion.settle,
                     initialScale = 0.82f,
-                    transformOrigin = TransformOrigin(0.15f, 1f),
-                    animationSpec = spring(dampingRatio = 0.62f, stiffness = Spring.StiffnessMediumLow),
+                    transformOrigin = TransformOrigin(if (fromEnd) 0.85f else 0.15f, 0f),
                 ),
-            exit = fadeOut(tween(120)) + scaleOut(targetScale = 0.9f),
+            exit = keryxVanish(),
         ) {
             Surface(
-                shape = RoundedCornerShape(22.dp),
+                shape = RoundedCornerShape(KeryxRadius.sheet),
                 // Solid (2.19.1): at 92% the bubble under it read through the labels.
                 color = MaterialTheme.colorScheme.surface,
                 shadowElevation = 10.dp,
@@ -704,7 +714,7 @@ private fun ReactionPickerRow(
                         brush = Brush.verticalGradient(
                             listOf(accent.copy(alpha = 0.45f), accent2.copy(alpha = 0.22f)),
                         ),
-                        shape = RoundedCornerShape(22.dp),
+                        shape = RoundedCornerShape(KeryxRadius.sheet),
                     ),
             ) {
                 // Two stacked rows (2.11.9): the emoji strip over the action strip, hairline
@@ -724,7 +734,7 @@ private fun ReactionPickerRow(
                         if (!reduced) LaunchedEffect(i) { kotlinx.coroutines.delay(40L * i); shown = true }
                         val scale by animateFloatAsState(
                             targetValue = if (shown) 1f else 0.4f,
-                            animationSpec = spring(dampingRatio = 0.5f, stiffness = Spring.StiffnessMedium),
+                            animationSpec = KeryxMotion.float,
                             label = "emoji_pop",
                         )
                         Text(
@@ -732,7 +742,7 @@ private fun ReactionPickerRow(
                             fontSize = KeryxType.display,
                             modifier = Modifier
                                 .graphicsLayer { scaleX = scale; scaleY = scale; alpha = scale.coerceIn(0f, 1f) }
-                                .clip(RoundedCornerShape(8.dp))
+                                .clip(RoundedCornerShape(KeryxRadius.chip))
                                 .clickable(onClickLabel = stringResource(R.string.chat_react)) { onPick(emoji) }
                                 .padding(4.dp),
                         )
@@ -810,7 +820,7 @@ private fun PickerAction(
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier
             .width(58.dp)
-            .clip(RoundedCornerShape(10.dp))
+            .clip(RoundedCornerShape(KeryxRadius.chip))
             .clickable(onClickLabel = description, onClick = onClick)
             .padding(vertical = 6.dp),
     ) {

@@ -2,6 +2,11 @@ package chat.keryx.app.presentation.ui.components
 
 import androidx.compose.ui.res.stringResource
 import chat.keryx.app.R
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.MutableTransitionState
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
@@ -24,6 +29,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -31,6 +37,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
@@ -63,6 +70,9 @@ fun ApprovalCard(
 ) {
     val warn = KeryxStatus.warn
     val haptics = LocalKeryxHaptics.current
+    var chosen by remember(approval) { mutableStateOf<String?>(null) }
+    ForgetChoice(chosen) { chosen = null }
+    AskArrival(approval) {
     Column(
         Modifier
             .fillMaxWidth()
@@ -83,7 +93,7 @@ fun ApprovalCard(
         // own warn wash (3.0 accessibility pass).
         KeryxSectionHeader(stringResource(R.string.chat_approval_needed), color = keryxAccentInk(warn))
         if (approval.description.isNotBlank()) {
-            Spacer(Modifier.height(6.dp))
+            Spacer(Modifier.height(KeryxSpacing.s))
             Text(
                 approval.description,
                 fontSize = KeryxType.body,
@@ -102,12 +112,12 @@ fun ApprovalCard(
                 color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.85f),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(4.dp))
+                    .clip(RoundedCornerShape(KeryxRadius.chip))
                     .background(MaterialTheme.colorScheme.onBackground.copy(alpha = 0.06f))
-                    .padding(horizontal = 10.dp, vertical = 8.dp),
+                    .padding(horizontal = KeryxSpacing.m, vertical = KeryxSpacing.s),
             )
         }
-        Spacer(Modifier.height(10.dp))
+        Spacer(Modifier.height(KeryxSpacing.m))
         // Wrapped, like the clarify choices: in one Row, large text pushed Deny off the card's
         // edge and broke "Always" a syllable a line (200% font, 3.0 accessibility pass). Deny is
         // the one choice that must always be reachable.
@@ -120,13 +130,59 @@ fun ApprovalCard(
                     "deny" -> stringResource(R.string.chat_approval_deny) to MaterialTheme.colorScheme.error
                     else -> choice to MaterialTheme.colorScheme.onSurface
                 }
-                ApprovalButton(label, color, modifier = Modifier.padding(end = 8.dp, bottom = 8.dp)) {
+                ApprovalButton(
+                    label, color, modifier = Modifier.padding(end = 8.dp, bottom = 8.dp),
+                    stamped = chosen == choice,
+                    receded = chosen != null && chosen != choice,
+                ) {
+                    chosen = choice
                     haptics.commit(); onChoice(choice)
                 }
             }
         }
     }
+    }
 }
+
+/**
+ * The moment the agent needs the person (3.2): an ask arrives with a little more presence than
+ * anything else on the page, popping in as itself inside the reveal that makes room for it, and
+ * one `press` tick so a phone face-down on the desk still says so. Once per [key]. Under reduced
+ * motion it is simply there; the tick stays, since it carries the meaning.
+ */
+@Composable
+private fun AskArrival(key: Any, content: @Composable () -> Unit) {
+    val reduced by rememberReducedMotion()
+    val haptics = LocalKeryxHaptics.current
+    val shown = remember(key) { MutableTransitionState(false).apply { targetState = true } }
+    LaunchedEffect(key) { haptics.press() }
+    AnimatedVisibility(
+        visibleState = shown,
+        enter = if (reduced) EnterTransition.None else keryxPop(),
+        exit = ExitTransition.None,
+        label = "askArrival",
+    ) { content() }
+}
+
+/**
+ * A chosen answer is stamped and the others recede while the gateway takes it. If the card is
+ * still up a moment later (the answer failed, or expired), the choices come back as they were.
+ */
+@Composable
+private fun ForgetChoice(chosen: String?, forget: () -> Unit) {
+    LaunchedEffect(chosen) {
+        if (chosen != null) {
+            kotlinx.coroutines.delay(CHOICE_HOLD_MS)
+            forget()
+        }
+    }
+}
+
+private const val CHOICE_HOLD_MS = 2_400L
+
+/** The stamp key for the free-text Send, which no gateway choice can collide with. */
+private const val SENT = "\u0000send"
+
 
 /**
  * The agent has stopped mid-turn and is waiting on a person: a clarify question, the host's
@@ -149,7 +205,10 @@ fun BlockingRequestCard(
     // Keyed on the request AND the question: a batch walks several questions under one request
     // id, and the second must never inherit the first one's typing.
     var typed by remember(request.requestId, request.questionId) { mutableStateOf("") }
+    var chosen by remember(request.requestId, request.questionId) { mutableStateOf<String?>(null) }
+    ForgetChoice(chosen) { chosen = null }
 
+    AskArrival(request.requestId to request.questionId) {
     Column(
         Modifier
             .fillMaxWidth()
@@ -182,7 +241,7 @@ fun BlockingRequestCard(
             color = keryxAccentInk(accent),
         )
         if (request.prompt.isNotBlank()) {
-            Spacer(Modifier.height(6.dp))
+            Spacer(Modifier.height(KeryxSpacing.s))
             // The sudo prompt is the transport's own English, fixed; say it in the app's language.
             val promptShown = if (request.kind == BlockingKind.SUDO) stringResource(R.string.p2_sudo_prompt) else request.prompt
             Text(promptShown, fontSize = KeryxType.body, lineHeight = 18.sp, color = onSurface)
@@ -199,9 +258,9 @@ fun BlockingRequestCard(
                 color = onSurface.copy(alpha = 0.85f),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(4.dp))
+                    .clip(RoundedCornerShape(KeryxRadius.chip))
                     .background(MaterialTheme.colorScheme.onBackground.copy(alpha = 0.06f))
-                    .padding(horizontal = 10.dp, vertical = 8.dp),
+                    .padding(horizontal = KeryxSpacing.m, vertical = KeryxSpacing.s),
             )
         }
         }
@@ -217,7 +276,7 @@ fun BlockingRequestCard(
         }
 
         if (request.kind == BlockingKind.CLARIFY && request.choices.isNotEmpty()) {
-            Spacer(Modifier.height(10.dp))
+            Spacer(Modifier.height(KeryxSpacing.m))
             // Wrapped rather than a Row: gateway choices are whole phrases, not chips.
             FlowRow {
                 request.choices.forEach { choice ->
@@ -225,7 +284,9 @@ fun BlockingRequestCard(
                         label = choice,
                         color = onSurface,
                         modifier = Modifier.padding(end = 8.dp, bottom = 8.dp),
-                    ) { haptics.commit(); onAnswer(choice) }
+                        stamped = chosen == choice,
+                        receded = chosen != null && chosen != choice,
+                    ) { chosen = choice; haptics.commit(); onAnswer(choice) }
                 }
             }
             if (request.multiSelect) {
@@ -276,7 +337,8 @@ fun BlockingRequestCard(
                 label = stringResource(R.string.chat_send),
                 color = keryxAccentInk(accent),
                 enabled = typed.isNotBlank(),
-            ) { haptics.commit(); onAnswer(typed) }
+                stamped = chosen == SENT,
+            ) { chosen = SENT; haptics.commit(); onAnswer(typed) }
             Spacer(Modifier.width(8.dp))
             // Blank IS the answer the gateway reads as "skipped" — it releases the tool
             // with an empty result rather than leaving the turn parked on the timeout.
@@ -284,6 +346,7 @@ fun BlockingRequestCard(
                 onAnswer("")
             }
         }
+    }
     }
 }
 
@@ -304,23 +367,37 @@ private fun ApprovalButton(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     weight: FontWeight = FontWeight.SemiBold,
+    /** This is the answer given: it presses once like a stamp and its ink fills in. */
+    stamped: Boolean = false,
+    /** Another answer was given: this one steps back while the gateway takes it. */
+    receded: Boolean = false,
     onClick: () -> Unit,
 ) {
     val shape = RoundedCornerShape(KeryxRadius.chip)
     val ink = if (enabled) color else color.copy(alpha = 0.38f)
+    val presence = animateFloatAsState(
+        targetValue = if (receded) RECEDED_ALPHA else 1f,
+        animationSpec = if (receded) KeryxMotion.leave else KeryxMotion.settle,
+        label = "askChoice",
+    )
     Box(
         contentAlignment = Alignment.Center,
         modifier = modifier
+            .graphicsLayer { alpha = presence.value.coerceIn(0f, 1f) }
             // 48dp, a tap target's floor (3.0 accessibility pass; was 44).
             .defaultMinSize(minHeight = 48.dp)
             .clip(shape)
+            .stampPress(stamped, ink, shape)
             .border(1.dp, ink.copy(alpha = if (enabled) 0.35f else 0.18f), shape)
             .keryxPressable(enabled = enabled, onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 7.dp),
+            .padding(horizontal = KeryxSpacing.l, vertical = KeryxSpacing.s),
     ) {
         Text(label, fontSize = KeryxType.body, fontWeight = weight, color = ink)
     }
 }
+
+/** How far the answers not given step back: still legible, plainly not the one chosen. */
+private const val RECEDED_ALPHA = 0.3f
 
 /**
  * The floor under the approval and question cards (3.0). They stand over the foot of the

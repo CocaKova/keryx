@@ -52,6 +52,7 @@ import chat.keryx.app.presentation.ui.components.LinkHealthDot
 import chat.keryx.app.presentation.ui.components.LocalKeryxHaptics
 import chat.keryx.app.presentation.ui.components.agentDisplayName
 import chat.keryx.app.presentation.ui.components.contrastColorFor
+import chat.keryx.app.presentation.ui.components.keryxHopOnPress
 import chat.keryx.app.presentation.ui.components.keryxPressScale
 import chat.keryx.app.presentation.ui.components.linkHealthLabel
 import chat.keryx.app.presentation.ui.components.rememberReducedMotion
@@ -127,7 +128,9 @@ internal fun DrawerHeader(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier
                     .size(44.dp)
-                    .graphicsLayer { scaleX = rise.value; scaleY = rise.value },
+                    .graphicsLayer { scaleX = rise.value; scaleY = rise.value }
+                    // Touch the head and the face hops before its page opens (3.2 feel).
+                    .keryxHopOnPress(source),
             ) {
                 BotFace(bot = bot, viewModel = viewModel, size = 40.dp, working = awaiting, animate = visible)
             }

@@ -20,7 +20,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -33,7 +32,6 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -49,12 +47,19 @@ import androidx.compose.ui.unit.sp
 import chat.keryx.app.presentation.ChatViewModel
 import androidx.compose.ui.res.stringResource
 import chat.keryx.app.R
-import chat.keryx.app.presentation.ui.components.BrailleSnakeAnimation
+import chat.keryx.app.presentation.ui.components.DrawnMascot
+import chat.keryx.app.presentation.ui.components.FeelWelcome
+import chat.keryx.app.presentation.ui.components.InkingDots
+import chat.keryx.app.presentation.ui.components.KeryxSpacing
 import chat.keryx.app.presentation.ui.components.KeryxType
+import chat.keryx.app.presentation.ui.components.LocalKeryxHaptics
+import chat.keryx.app.presentation.ui.components.RevealedNote
+import chat.keryx.app.presentation.ui.components.staggerIn
 
 /**
- * First-run connect/login experience. The Braille snake traces the contour of an emblem while the
- * user picks a door and enters credentials.
+ * First-run connect/login experience. The mascot draws itself while the user picks a door and
+ * enters credentials, works while the link is made, and takes a wax-seal press when it lands
+ * (docs/FEEL.md, "Welcome / pairing").
  *
  * Two doors (absorption plan §5, Phase 4): a Matrix account — the herald's home — or a
  * hermes-agent gateway URL and API key, no homeserver anywhere. The door decides the process
@@ -99,23 +104,20 @@ fun LoginScreen(viewModel: ChatViewModel) {
     // The first run (3.0): a phone that has never had a door opens on the welcome, not a form.
     var welcome by remember { mutableStateOf(viewModel.doors.firstRun) }
 
-    // The herald arrives (3.0): the welcome comes in once, in stages: the mark, the name, then
-    // what it's for. Read in the draw phase only, so it costs no recomposition. Reduced motion
-    // (battery saver included) and every screen but the welcome start it finished.
+    // The herald arrives (3.2): the mascot draws itself while the name, then what it's for, then
+    // each field rise into place, a beat apart ([staggerIn]). Once per entry, never on a
+    // recomposition; the controls are live from the first frame. Reduced motion (battery saver
+    // included): everything is simply there.
     val reduced by chat.keryx.app.presentation.ui.components.rememberReducedMotion()
-    val arrival = remember { androidx.compose.animation.core.Animatable(if (welcome) 0f else 1f) }
-    androidx.compose.runtime.LaunchedEffect(reduced) {
-        if (reduced) arrival.snapTo(1f)
-        else arrival.animateTo(1f, androidx.compose.animation.core.tween(HERALD_ARRIVAL_MS, easing = androidx.compose.animation.core.LinearEasing))
+    val haptics = LocalKeryxHaptics.current
+    val mascotFace = remember { chat.keryx.core.model.DotFaces.forName("keryx") }
+    // The link landed: the mascot's seal press and the completion tick, once.
+    var linked by remember { mutableStateOf(false) }
+    fun sealLink() {
+        if (linked) return
+        linked = true
+        haptics.completion()
     }
-    fun Modifier.heraldStage(from: Float, to: Float, riseDp: Float = 0f, grow: Boolean = false) =
-        this.then(Modifier.graphicsLayer {
-            val e = chat.keryx.app.presentation.ui.components.KeryxMotion.arcane
-                .transform(((arrival.value - from) / (to - from)).coerceIn(0f, 1f))
-            alpha = e
-            translationY = (1f - e) * riseDp * density
-            if (grow) { val k = 0.86f + 0.14f * e; scaleX = k; scaleY = k }
-        })
 
     if (scanning) {
         chat.keryx.app.presentation.pair.PairScanDialog(
@@ -141,7 +143,7 @@ fun LoginScreen(viewModel: ChatViewModel) {
 
     @Composable
     fun LookAroundLink() {
-        TextButton(onClick = ::lookAround, enabled = !connecting, modifier = Modifier.padding(top = 8.dp)) {
+        TextButton(onClick = ::lookAround, enabled = !connecting, modifier = Modifier.padding(top = 8.dp).staggerIn(9, reduced)) {
             Text(stringResource(R.string.settings_login_look_around_link), fontSize = KeryxType.body)
         }
     }
@@ -159,21 +161,22 @@ fun LoginScreen(viewModel: ChatViewModel) {
         Box(
             modifier = Modifier
                 .padding(top = 48.dp)
-                .size(180.dp)
-                .heraldStage(0f, 0.45f, grow = true),
+                .size(180.dp),
             contentAlignment = Alignment.Center,
         ) {
-            BrailleSnakeAnimation(
-                modifier = Modifier.fillMaxSize(),
-                color = accent,
-                // Moving under Battery Saver too (the spinner rule): it is the "Connecting…" sign.
-                running = true,
-                progress = true,
+            // The signature moment: drawn in ink on arrival, working while the link is made,
+            // sealed when it lands. Its own drawing is its entrance.
+            DrawnMascot(
+                face = mascotFace,
+                accent = accent,
+                size = 128.dp,
+                linking = connecting,
+                sealed = linked,
             )
         }
 
         chat.keryx.app.presentation.ui.components.KeryxWordmark(
-            modifier = Modifier.padding(top = 8.dp).heraldStage(0.25f, 0.7f, riseDp = 14f),
+            modifier = Modifier.padding(top = 8.dp).staggerIn(1, reduced, rise = KeryxSpacing.m),
             fontSize = KeryxType.splash,
         )
         Text(
@@ -185,24 +188,24 @@ fun LoginScreen(viewModel: ChatViewModel) {
             },
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             fontSize = KeryxType.bodyLarge,
-            modifier = Modifier.padding(top = 4.dp, bottom = 16.dp).heraldStage(0.45f, 0.8f, riseDp = 8f),
+            modifier = Modifier.padding(top = 4.dp, bottom = 16.dp).staggerIn(2, reduced),
         )
 
         if (welcome) {
             // What Keryx is for, in three lines: an agent at work, not a chat window.
             Column(
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 8.dp).heraldStage(0.6f, 0.9f, riseDp = 8f),
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                for (line in listOf(
+                for ((i, line) in listOf(
                     stringResource(R.string.settings_login_pitch_watch),
                     stringResource(R.string.settings_login_pitch_notify),
                     stringResource(R.string.settings_login_pitch_missions),
-                )) {
-                    Row(verticalAlignment = Alignment.Top) {
+                ).withIndex()) {
+                    Row(verticalAlignment = Alignment.Top, modifier = Modifier.staggerIn(3 + i, reduced)) {
                         Box(
                             Modifier
-                                .padding(top = 9.dp, end = 12.dp)
+                                .padding(top = KeryxSpacing.s, end = KeryxSpacing.m)
                                 .size(6.dp)
                                 .background(accent, CircleShape)
                         )
@@ -216,13 +219,13 @@ fun LoginScreen(viewModel: ChatViewModel) {
                     welcome = false
                     directDoor = true
                 },
-                modifier = Modifier.fillMaxWidth().padding(top = 16.dp).height(52.dp).heraldStage(0.7f, 1f),
+                modifier = Modifier.fillMaxWidth().padding(top = 16.dp).height(52.dp).staggerIn(6, reduced),
             ) {
                 Text(stringResource(R.string.settings_demo_connect), fontSize = KeryxType.titleLarge, fontWeight = FontWeight.SemiBold)
             }
             androidx.compose.material3.OutlinedButton(
                 onClick = ::lookAround,
-                modifier = Modifier.fillMaxWidth().padding(top = 12.dp).height(52.dp).heraldStage(0.7f, 1f),
+                modifier = Modifier.fillMaxWidth().padding(top = 12.dp).height(52.dp).staggerIn(7, reduced),
             ) {
                 Text(stringResource(R.string.settings_login_look_around), fontSize = KeryxType.titleLarge)
             }
@@ -231,14 +234,14 @@ fun LoginScreen(viewModel: ChatViewModel) {
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 fontSize = KeryxType.caption,
                 textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 32.dp).heraldStage(0.7f, 1f),
+                modifier = Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 32.dp).staggerIn(8, reduced),
             )
             return@Column
         }
 
         // The two doors. A quiet segmented pair — the door is a decision, not a setting.
         Row(
-            modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp),
+            modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp).staggerIn(3, reduced),
             horizontalArrangement = Arrangement.Center,
         ) {
             @Composable
@@ -262,7 +265,7 @@ fun LoginScreen(viewModel: ChatViewModel) {
                 chat.keryx.app.presentation.pair.ScanPairingButton(
                     enabled = !connecting,
                     onClick = { scanning = true },
-                    modifier = Modifier.padding(bottom = 16.dp),
+                    modifier = Modifier.padding(bottom = 16.dp).staggerIn(4, reduced),
                 )
             } else {
                 chat.keryx.app.presentation.pair.PairingBanner(
@@ -279,7 +282,7 @@ fun LoginScreen(viewModel: ChatViewModel) {
                 placeholder = { Text(stringResource(R.string.settings_login_name_hint)) },
                 singleLine = true,
                 enabled = !connecting,
-                modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp),
+                modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp).staggerIn(5, reduced),
             )
             OutlinedTextField(
                 value = directUrl,
@@ -289,7 +292,7 @@ fun LoginScreen(viewModel: ChatViewModel) {
                 singleLine = true,
                 enabled = !connecting && pair == null,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().staggerIn(6, reduced),
             )
             OutlinedTextField(
                 value = directKey,
@@ -307,10 +310,10 @@ fun LoginScreen(viewModel: ChatViewModel) {
                         )
                     }
                 },
-                modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
+                modifier = Modifier.fillMaxWidth().padding(top = 12.dp).staggerIn(7, reduced),
             )
             Row(
-                modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
+                modifier = Modifier.fillMaxWidth().padding(top = 12.dp).staggerIn(8, reduced),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(modifier = Modifier.weight(1f)) {
@@ -327,7 +330,8 @@ fun LoginScreen(viewModel: ChatViewModel) {
                 }
                 Switch(checked = allowInsecure, onCheckedChange = { allowInsecure = it }, enabled = !connecting)
             }
-            error?.let {
+            // A failed sign-in reveals its reason; nothing shakes.
+            RevealedNote(error, reduced) {
                 Text(
                     text = it,
                     color = MaterialTheme.colorScheme.error,
@@ -360,8 +364,15 @@ fun LoginScreen(viewModel: ChatViewModel) {
                                 connecting = false
                                 error = message ?: loginFailed
                             } else if (needsRestart) {
-                                relaunch()
+                                sealLink()
+                                // Let the seal land before the process restarts. A main-thread
+                                // post, not the screen's scope: leaving composition must never
+                                // cancel the relaunch.
+                                if (reduced) relaunch()
+                                else android.os.Handler(android.os.Looper.getMainLooper())
+                                    .postDelayed({ relaunch() }, FeelWelcome.SEAL_BEAT_MS)
                             } else {
+                                sealLink()
                                 connecting = false
                             }
                         },
@@ -372,14 +383,11 @@ fun LoginScreen(viewModel: ChatViewModel) {
                 },
                 enabled = !connecting && directUrl.isNotBlank(),
                 // Padding before the height: inside it, the 24 dp came out of the button.
-                modifier = Modifier.fillMaxWidth().padding(top = 24.dp).height(52.dp),
+                modifier = Modifier.fillMaxWidth().padding(top = 24.dp).height(52.dp).staggerIn(9, reduced),
             ) {
                 if (connecting) {
-                    CircularProgressIndicator(
-                        modifier = Modifier.size(22.dp),
-                        color = MaterialTheme.colorScheme.onPrimary,
-                        strokeWidth = 2.dp,
-                    )
+                    // Waiting as life: ink being written, not a bare spinner.
+                    InkingDots(color = MaterialTheme.colorScheme.onPrimary)
                 } else {
                     Text(stringResource(R.string.settings_login_connect), fontSize = KeryxType.titleLarge, fontWeight = FontWeight.SemiBold)
                 }
@@ -415,7 +423,7 @@ fun LoginScreen(viewModel: ChatViewModel) {
             singleLine = true,
             enabled = !connecting,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().staggerIn(4, reduced),
         )
         OutlinedTextField(
             value = username,
@@ -424,7 +432,7 @@ fun LoginScreen(viewModel: ChatViewModel) {
             placeholder = { Text(stringResource(R.string.settings_login_username_hint)) },
             singleLine = true,
             enabled = !connecting,
-            modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
+            modifier = Modifier.fillMaxWidth().padding(top = 12.dp).staggerIn(5, reduced),
         )
         OutlinedTextField(
             value = password,
@@ -442,12 +450,12 @@ fun LoginScreen(viewModel: ChatViewModel) {
                     )
                 }
             },
-            modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
+            modifier = Modifier.fillMaxWidth().padding(top = 12.dp).staggerIn(6, reduced),
         )
 
         TextButton(
             onClick = { showAdvanced = !showAdvanced },
-            modifier = Modifier.align(Alignment.Start),
+            modifier = Modifier.align(Alignment.Start).staggerIn(7, reduced),
         ) {
             Text(if (showAdvanced) stringResource(R.string.settings_login_hide_advanced) else stringResource(R.string.settings_login_advanced))
         }
@@ -482,7 +490,7 @@ fun LoginScreen(viewModel: ChatViewModel) {
             }
         }
 
-        error?.let {
+        RevealedNote(error, reduced) {
             Text(
                 text = it,
                 color = MaterialTheme.colorScheme.error,
@@ -501,18 +509,14 @@ fun LoginScreen(viewModel: ChatViewModel) {
                 viewModel.setAllowInsecure(allowInsecure)
                 viewModel.doors.loginToMatrix(username.trim(), password) { success, message ->
                     connecting = false
-                    if (!success) error = message ?: loginFailed
+                    if (!success) error = message ?: loginFailed else sealLink()
                 }
             },
             enabled = !connecting && homeserver.isNotBlank() && username.isNotBlank() && password.isNotBlank(),
-            modifier = Modifier.fillMaxWidth().padding(top = 24.dp).height(52.dp),
+            modifier = Modifier.fillMaxWidth().padding(top = 24.dp).height(52.dp).staggerIn(8, reduced),
         ) {
             if (connecting) {
-                CircularProgressIndicator(
-                    modifier = Modifier.size(22.dp),
-                    color = MaterialTheme.colorScheme.onPrimary,
-                    strokeWidth = 2.dp,
-                )
+                InkingDots(color = MaterialTheme.colorScheme.onPrimary)
             } else {
                 Text(stringResource(R.string.settings_login_connect), fontSize = KeryxType.titleLarge, fontWeight = FontWeight.SemiBold)
             }
@@ -520,7 +524,3 @@ fun LoginScreen(viewModel: ChatViewModel) {
         LookAroundLink()
     }
 }
-
-/** The welcome's first arrival, end to end: long enough to read as an entrance, short enough
- *  that nobody waits on it (the buttons are live from the first frame). */
-private const val HERALD_ARRIVAL_MS = 1_100

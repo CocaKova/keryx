@@ -5,6 +5,34 @@ each entry's facts cross-checked against the shipped source. Some versions never
 marked, and their numbers come from the version header in their own plan doc plus the commit that names
 them.
 
+## 3.2.0-beta.25 · versionCode 193 (pre-release)
+
+The animation pass. Everything below goes still under Reduce motion.
+
+- **Welcome and pairing.** The mascot inks itself in dot by dot, blinks awake, and takes a seal
+  press when the link completes. The QR scanner opens from its button, can be dragged away, and
+  its corner ticks close on a code when one is read.
+- **Chat.** A new reply rises into place once; history never moves. The send button and mic change
+  shape instead of swapping, the composer grows smoothly with the draft, and dividers draw their
+  line outward. The long-press menu grows from the message.
+- **GIFs and videos open like photos.** They grow out of the thumbnail and leave by a drag down.
+  The photo stack now follows the finger exactly.
+- **The call screen is redrawn.** The agent's face sits in a dial: your voice lifts the outer
+  ticks, the agent's voice reaches inward, and a small star orbits while it thinks. The call now
+  follows the app's theme. Dragging the screen down ends the call.
+- **What the agent writes.** Charts draw, progress bars fill and totals count up, once, when first
+  seen. A tool's tick writes itself when it finishes. A chosen answer presses like a stamp.
+  Notices can be flicked away.
+- **Drawer, Tasks, Bots, Projects.** Rows glide when the list changes. Task cards are dealt in and
+  slide to their new lane. A bot's face hops when pressed.
+- **Settings, Schedule, Connection.** Switches spring. On the Appearance page a change of theme,
+  palette or accent spreads from your finger. A running job pulses, and a job row flicked sideways
+  pauses or resumes it. Link health shows as a heartbeat.
+- **Tidier spacing.** Most gaps and corners now sit on the shared scales, so some rows are a few
+  pixels taller or shorter. Gradients are gone from decision tiles, citation chips and notices.
+- **The button row is gone from the drawer.** Buttons live in the ring by the composer and on the
+  Schedule page.
+
 ## 3.2.0-beta.24 · versionCode 192 (pre-release)
 
 - **A finished run no longer keeps counting in the notification shade.** If a turn ended while the

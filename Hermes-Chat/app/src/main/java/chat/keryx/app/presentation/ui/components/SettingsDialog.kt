@@ -189,10 +189,21 @@ fun SettingsScreen(
                 val settingsFocus = remember(focusId, scrollState) {
                     SettingsFocus(target = focusId, scroll = scrollState, contentTop = { contentTop }) { focusId = null }
                 }
-                CompositionLocalProvider(LocalSettingsFocus provides settingsFocus) {
+                // 3.2 feel: a detail page's groups arrive one after another, once; on Appearance,
+                // a new theme or palette spreads over the page from what was pressed.
+                val arrival = rememberPageArrival()
+                val ink = rememberInkReveal()
+                val pageHaptics = LocalKeryxHaptics.current
+                val inkOnPage = if (shown == "Appearance") Modifier.inkReveal(ink, MaterialTheme.colorScheme.onSurface) else Modifier
+                CompositionLocalProvider(
+                    LocalSettingsFocus provides settingsFocus,
+                    LocalPageArrival provides (if (shown != null) arrival else null),
+                    LocalInkReveal provides (if (shown == "Appearance") ink else null),
+                ) {
                 Column(
                     modifier = reveal
                         .fillMaxSize()
+                        .then(inkOnPage)
                         // 3.2: rows slide under the header and the bottom edge instead of being
                         // sliced by them. Applied before the scroll, so it fades the viewport.
                         .keryxEdgeFade(top = KeryxSpacing.m, bottom = KeryxSpacing.xl)
@@ -772,7 +783,10 @@ fun SettingsScreen(
                             KeryxSegmented(
                                 options = listOf("system" to stringResource(R.string.settings_theme_system), "light" to stringResource(R.string.settings_theme_light), "dark" to stringResource(R.string.settings_theme_dark)),
                                 selected = when (isDark) { null -> "system"; true -> "dark"; false -> "light" },
-                                onSelect = { viewModel.prefs.toggleTheme(when (it) { "dark" -> true; "light" -> false; else -> null }) },
+                                onSelect = { pick ->
+                                    pageHaptics.commit()
+                                    ink.change { viewModel.prefs.toggleTheme(when (pick) { "dark" -> true; "light" -> false; else -> null }) }
+                                },
                             )
                         }
                         SettingsDivider(Modifier.padding(vertical = KeryxSpacing.m))

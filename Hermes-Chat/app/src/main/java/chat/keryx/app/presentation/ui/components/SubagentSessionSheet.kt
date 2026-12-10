@@ -99,7 +99,7 @@ fun SubagentSessionSheet(
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
-        Column(Modifier.fillMaxWidth().padding(horizontal = 18.dp).padding(bottom = 24.dp)) {
+        Column(Modifier.fillMaxWidth().padding(horizontal = KeryxSpacing.gutter).padding(bottom = 24.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("⑂", fontSize = KeryxType.title, color = MaterialTheme.colorScheme.tertiary)
                 Spacer(Modifier.width(8.dp))
@@ -138,10 +138,10 @@ fun SubagentSessionSheet(
                     fontSize = KeryxType.micro,
                     fontFamily = FontFamily.Monospace,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(top = 4.dp, start = 23.dp),
+                    modifier = Modifier.padding(top = 4.dp, start = KeryxSpacing.xl),
                 )
             }
-            Spacer(Modifier.padding(top = 10.dp))
+            Spacer(Modifier.padding(top = KeryxSpacing.m))
 
             if (run.running) {
                 // The direct door can open the child's own session while it flies (2.13): the
@@ -173,7 +173,7 @@ fun SubagentSessionSheet(
                     }
                 }
                 if (!addressable) return@Column
-                Spacer(Modifier.padding(top = 10.dp))
+                Spacer(Modifier.padding(top = KeryxSpacing.m))
                 chat.keryx.app.presentation.tapin.SteerBar(
                     placeholder = stringResource(R.string.agent_sub_steer_hint, shownRole),
                     onSteer = { text -> watch.steer(run.key, role.ifBlank { theHelper }, text) },
@@ -213,7 +213,7 @@ fun SubagentSessionSheet(
                         strokeWidth = 2.dp,
                         modifier = Modifier.width(16.dp).heightIn(min = 16.dp, max = 16.dp),
                     )
-                    Spacer(Modifier.width(10.dp))
+                    Spacer(Modifier.width(KeryxSpacing.m))
                     Text(stringResource(R.string.agent_sub_opening), fontSize = KeryxType.caption)
                 }
 
@@ -244,7 +244,7 @@ fun SubagentSessionSheet(
                                     fontSize = KeryxType.body,
                                     lineHeight = 17.sp,
                                     color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.85f),
-                                    modifier = Modifier.padding(top = 10.dp),
+                                    modifier = Modifier.padding(top = KeryxSpacing.m),
                                 )
                             }
                         } else {
@@ -268,7 +268,7 @@ fun SubagentSessionSheet(
                                 fontSize = KeryxType.body,
                                 lineHeight = 17.sp,
                                 color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.85f),
-                                modifier = Modifier.padding(top = 10.dp),
+                                modifier = Modifier.padding(top = KeryxSpacing.m),
                             )
                         }
                     },
@@ -305,10 +305,10 @@ private fun CrewMindView(mind: CrewMind, trail: List<DelegationBeat>, modifier: 
             Column(
                 Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(8.dp))
+                    .clip(RoundedCornerShape(KeryxRadius.chip))
                     .background(base.copy(alpha = 0.04f))
                     .clickable { earlierOpen = !earlierOpen }
-                    .padding(horizontal = 10.dp, vertical = 8.dp),
+                    .padding(horizontal = KeryxSpacing.m, vertical = KeryxSpacing.s),
             ) {
                 Text(
                     if (earlierOpen) stringResource(R.string.agent_sub_before_opened) else stringResource(R.string.agent_sub_before_opened_tap),
@@ -316,14 +316,15 @@ private fun CrewMindView(mind: CrewMind, trail: List<DelegationBeat>, modifier: 
                     fontWeight = FontWeight.Medium,
                     color = base.copy(alpha = 0.55f),
                 )
-                if (earlierOpen) {
+                // Unrolls out of the line that was tapped, and rolls back into it.
+                androidx.compose.animation.AnimatedVisibility(visible = earlierOpen, enter = keryxReveal(), exit = keryxConceal()) {
                     Text(
                         mind.earlier,
                         fontSize = KeryxType.micro,
                         lineHeight = 15.sp,
                         fontFamily = FontFamily.Monospace,
                         color = base.copy(alpha = 0.7f),
-                        modifier = Modifier.padding(top = 6.dp),
+                        modifier = Modifier.padding(top = KeryxSpacing.s),
                     )
                 }
             }
@@ -341,7 +342,7 @@ private fun CrewMindView(mind: CrewMind, trail: List<DelegationBeat>, modifier: 
                     fontSize = KeryxType.caption,
                     lineHeight = 17.sp,
                     color = base.copy(alpha = 0.7f),
-                    modifier = Modifier.padding(top = 3.dp),
+                    modifier = Modifier.padding(top = KeryxSpacing.xs),
                 )
             }
         }
@@ -387,7 +388,7 @@ private fun CrewMindView(mind: CrewMind, trail: List<DelegationBeat>, modifier: 
                     fontSize = KeryxType.body,
                     lineHeight = 17.sp,
                     color = base.copy(alpha = 0.85f),
-                    modifier = Modifier.padding(top = 3.dp),
+                    modifier = Modifier.padding(top = KeryxSpacing.xs),
                 )
             }
         }
@@ -477,9 +478,9 @@ private fun ChildTurn(m: HubMessage) {
     Column(
         Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(8.dp))
+            .clip(RoundedCornerShape(KeryxRadius.chip))
             .background(base.copy(alpha = 0.05f))
-            .padding(horizontal = 10.dp, vertical = 8.dp),
+            .padding(horizontal = KeryxSpacing.m, vertical = KeryxSpacing.s),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             // Same glyph vocabulary as everywhere else — a child's tool call is still a tool call.
@@ -488,7 +489,7 @@ private fun ChildTurn(m: HubMessage) {
                 fontSize = KeryxType.micro,
                 color = base.copy(alpha = 0.5f),
             )
-            Spacer(Modifier.width(7.dp))
+            Spacer(Modifier.width(KeryxSpacing.s))
             Text(
                 label,
                 fontSize = KeryxType.micro,
@@ -496,7 +497,7 @@ private fun ChildTurn(m: HubMessage) {
                 color = base.copy(alpha = 0.6f),
             )
             if (m.toolCallCount > 1) {
-                Spacer(Modifier.width(6.dp))
+                Spacer(Modifier.width(KeryxSpacing.s))
                 Text(
                     "×${m.toolCallCount}",
                     fontSize = KeryxType.micro,
@@ -555,7 +556,7 @@ fun SessionTranscriptSheet(
         }
     }
     KeryxSheet(onDismiss = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
-        Column(Modifier.fillMaxWidth().padding(horizontal = 18.dp).padding(bottom = 24.dp)) {
+        Column(Modifier.fillMaxWidth().padding(horizontal = KeryxSpacing.gutter).padding(bottom = 24.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (live) {
                     KeryxBreathingDot(color = MaterialTheme.colorScheme.primary, alive = true, size = 8.dp)
@@ -583,7 +584,7 @@ fun SessionTranscriptSheet(
                     modifier = Modifier.padding(top = 2.dp),
                 )
             }
-            Spacer(Modifier.padding(top = 10.dp))
+            Spacer(Modifier.padding(top = KeryxSpacing.m))
             when (val result = state) {
                 null -> Row(
                     verticalAlignment = Alignment.CenterVertically,
@@ -593,7 +594,7 @@ fun SessionTranscriptSheet(
                         strokeWidth = 2.dp,
                         modifier = Modifier.width(16.dp).heightIn(min = 16.dp, max = 16.dp),
                     )
-                    Spacer(Modifier.width(10.dp))
+                    Spacer(Modifier.width(KeryxSpacing.m))
                     Text(stringResource(R.string.agent_sub_opening_session), fontSize = KeryxType.caption)
                 }
                 else -> result.fold(

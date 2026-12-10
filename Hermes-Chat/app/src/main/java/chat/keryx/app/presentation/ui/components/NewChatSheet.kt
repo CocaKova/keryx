@@ -98,7 +98,7 @@ fun NewChatSheet(
                     fontSize = KeryxType.caption,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                Spacer(Modifier.height(10.dp))
+                Spacer(Modifier.height(KeryxSpacing.s))
                 OutlinedTextField(
                     value = title,
                     onValueChange = { title = it },
@@ -108,14 +108,14 @@ fun NewChatSheet(
                     shape = androidx.compose.foundation.shape.RoundedCornerShape(KeryxRadius.field),
                 )
                 if (agents.size > 1) {
-                    Spacer(Modifier.height(10.dp))
+                    Spacer(Modifier.height(KeryxSpacing.s))
                     Text(stringResource(R.string.chat_agent), fontSize = KeryxType.caption, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Spacer(Modifier.height(4.dp))
                     Row(
                         Modifier
                             .fillMaxWidth()
                             .horizontalScroll(rememberScrollState()),
-                        horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(6.dp),
+                        horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(KeryxSpacing.s),
                     ) {
                         agents.forEach { bot ->
                             val key = if (bot.isDefault) "" else bot.name
@@ -123,7 +123,7 @@ fun NewChatSheet(
                         }
                     }
                 }
-                Spacer(Modifier.height(6.dp))
+                Spacer(Modifier.height(KeryxSpacing.s))
                 // Temporary: a scratch conversation that owes the roster nothing. It behaves
                 // like any session while the app lives; the next cold start deletes it from
                 // the gateway (the drawer marks it with the hourglass meanwhile).
@@ -132,7 +132,7 @@ fun NewChatSheet(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clickable { temporary = !temporary }
-                        .padding(vertical = 6.dp),
+                        .padding(vertical = KeryxSpacing.s),
                 ) {
                     Icon(
                         Icons.Default.HourglassEmpty,
@@ -167,7 +167,7 @@ fun NewChatSheet(
                     viewModel.sessions.createSession(title, temporary, profile = agent, onDone = ::done)
                 }
                 error?.let {
-                    Spacer(Modifier.height(6.dp))
+                    Spacer(Modifier.height(KeryxSpacing.s))
                     Text(stringResource(R.string.chat_error_line, it), fontSize = KeryxType.caption, color = MaterialTheme.colorScheme.error)
                 }
                 return@Column
@@ -212,7 +212,7 @@ fun NewChatSheet(
                     modifier = Modifier.fillMaxWidth(),
                     shape = androidx.compose.foundation.shape.RoundedCornerShape(KeryxRadius.field),
                 )
-                Spacer(Modifier.height(6.dp))
+                Spacer(Modifier.height(KeryxSpacing.s))
                 OutlinedTextField(
                     value = invitee,
                     onValueChange = { invitee = it },
@@ -250,7 +250,7 @@ fun NewChatSheet(
             }
 
             error?.let {
-                Spacer(Modifier.height(6.dp))
+                Spacer(Modifier.height(KeryxSpacing.s))
                 Text(stringResource(R.string.chat_error_line, it), fontSize = KeryxType.caption, color = MaterialTheme.colorScheme.error)
             }
         }
@@ -295,17 +295,20 @@ private fun NewChatRow(
 private fun AgentPill(bot: chat.keryx.core.model.BotProfile, selected: Boolean, onClick: () -> Unit) {
     val light = botLightFor(bot.name, bot.label, bot.isDefault)
     val shape = androidx.compose.foundation.shape.RoundedCornerShape(KeryxRadius.chip)
+    val haptics = LocalKeryxHaptics.current
+    // The pick sinks under the finger, pops as it is chosen and ticks once (3.2 feel).
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
+            .keryxSelectPop(selected)
             .clip(shape)
             .background(if (selected) light.accent.copy(alpha = 0.16f) else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f))
             .border(1.dp, if (selected) light.accent else Color.Transparent, shape)
-            .clickable(onClick = onClick)
-            .padding(horizontal = 10.dp, vertical = 6.dp),
+            .keryxPressable { if (!selected) haptics.commit(); onClick() }
+            .padding(horizontal = KeryxSpacing.m, vertical = KeryxSpacing.s),
     ) {
         HeraldSigil(light, fontSize = KeryxType.caption)
-        Spacer(Modifier.width(5.dp))
+        Spacer(Modifier.width(KeryxSpacing.xs))
         Text(
             bot.label,
             fontSize = KeryxType.body,
@@ -325,7 +328,7 @@ private fun SheetActionRow(busy: Boolean, enabled: Boolean, label: String, onAct
     ) {
         if (busy) {
             CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp)
-            Spacer(Modifier.width(10.dp))
+            Spacer(Modifier.width(KeryxSpacing.m))
         }
         TextButton(onClick = onAction, enabled = enabled && !busy) { Text(label) }
     }

@@ -75,6 +75,11 @@ import chat.keryx.app.presentation.ui.components.keryxLightSweep
 import chat.keryx.app.presentation.ui.components.KeryxMotion
 import chat.keryx.app.presentation.ui.components.keryxReveal
 import chat.keryx.app.presentation.ui.components.keryxConceal
+import chat.keryx.app.presentation.ui.components.keryxPop
+import chat.keryx.app.presentation.ui.components.keryxVanish
+import chat.keryx.app.presentation.ui.components.keryxPressScale
+import chat.keryx.app.presentation.ui.components.keryxArrival
+import chat.keryx.app.presentation.ui.components.KeryxSpacing
 import chat.keryx.app.presentation.ui.components.rememberSweepProgress
 import androidx.compose.ui.text.font.FontFamily
 import chat.keryx.app.presentation.ui.components.GroupedTimeline
@@ -543,6 +548,7 @@ fun ChatScreen(
             }
             val left = 230 - (System.currentTimeMillis() - waited)
             if (left > 0) kotlinx.coroutines.delay(left)
+            // feel: the crossing's length is the user's own setting (Appearance, crossing speed)
             dissolve.animateTo(1f, tween(roomTransitionSpeed.scaled(1050), easing = LinearOutSlowInEasing))
         }
         lastRoomForDissolve = id
@@ -978,7 +984,12 @@ fun ChatScreen(
                 item(key = "livestream") {
                     // animateItem so the handoff reads as a soft cross-fade: this bubble fades out
                     // the same beat the committed Matrix bubble animates in — no pop, no jump.
-                    Box(modifier = Modifier.animateItem()) {
+                    // The reply's first words rise the last few dp into place, once per stream
+                    // (never when scrolled back to); the layer only, so tail-follow is untouched.
+                    val streamFresh = chat.keryx.app.presentation.ui.components.rememberFreshArrival(
+                        "stream-${stream.roomId}-${stream.startedAt}", stream.startedAt,
+                    )
+                    Box(modifier = Modifier.animateItem().keryxArrival(streamFresh)) {
                         StreamingBubble(
                             stream = stream,
                             bubbleStyle = bubbleStyle,
@@ -1055,9 +1066,17 @@ fun ChatScreen(
                 // While a tool run opens or shuts, the rows around it follow it in the same frame
                 // (3.0): their placement glide chased the growing run a few frames behind, and for
                 // those frames the run's steps were drawn over the message above it.
+                // New agent words arrive with a quiet rise, once: only a reply that is streaming the
+                // first time it is seen. History, a scroll back, and the committed twin of a
+                // side-channel stream (never streaming) arrive still.
+                val liveAgent = (item as? ChatRenderItem.Single)?.message
+                    ?.takeIf { it.isStreaming && it.sender == SenderType.HERMES }
+                val arriving = if (liveAgent != null) {
+                    chat.keryx.app.presentation.ui.components.rememberFreshArrival("live-${liveAgent.id}", System.currentTimeMillis())
+                } else false
                 Box(
-                    modifier = if (runReveal) Modifier.animateItem(placementSpec = null)
-                    else Modifier.animateItem(),
+                    modifier = (if (runReveal) Modifier.animateItem(placementSpec = null)
+                    else Modifier.animateItem()).keryxArrival(arriving),
                 ) {
                     when (item) {
                         is ChatRenderItem.DayHeader -> DaySeparator(item.epochMillis)
@@ -1192,30 +1211,40 @@ fun ChatScreen(
         }
         LaunchedEffect(listState) { snapshotFlow { atBottom }.collect { if (it) missedWhileAway = 0 } }
         val showJump by remember(listState) { derivedStateOf { listState.firstVisibleItemIndex > 4 } }
+        // It pops in as itself when you scroll away and vanishes when you are back; a plain fade
+        // under reduced motion.
+        val jumpReduced by chat.keryx.app.presentation.ui.components.rememberReducedMotion()
         AnimatedVisibility(
             visible = showJump,
-            enter = fadeIn(tween(160)) + scaleIn(initialScale = 0.85f),
-            exit = fadeOut(tween(120)) + scaleOut(targetScale = 0.9f),
+            enter = if (jumpReduced) fadeIn(KeryxMotion.settle) else keryxPop(),
+            exit = if (jumpReduced) fadeOut(KeryxMotion.leave) else keryxVanish(),
             modifier = Modifier
                 .align(Alignment.BottomEnd)
-                .padding(bottom = bottomReserve + 10.dp, end = 18.dp),
+                .padding(bottom = bottomReserve + KeryxSpacing.m, end = KeryxSpacing.gutter),
         ) {
             val accent = MaterialTheme.colorScheme.primary
             val accent2 = MaterialTheme.colorScheme.tertiary
+            val jumpPress = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
             Surface(
-                shape = RoundedCornerShape(18.dp),
+                shape = RoundedCornerShape(KeryxRadius.sheet),
                 color = MaterialTheme.colorScheme.surface.copy(alpha = 0.92f),
                 shadowElevation = 8.dp,
-                modifier = Modifier.border(
-                    width = 1.dp,
-                    brush = Brush.verticalGradient(listOf(accent.copy(alpha = 0.45f), accent2.copy(alpha = 0.22f))),
-                    shape = RoundedCornerShape(18.dp),
-                ),
+                modifier = Modifier
+                    .keryxPressScale(jumpPress)
+                    .border(
+                        width = 1.dp,
+                        brush = Brush.verticalGradient(listOf(accent.copy(alpha = 0.45f), accent2.copy(alpha = 0.22f))),
+                        shape = RoundedCornerShape(KeryxRadius.sheet),
+                    ),
             ) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier
-                        .clickable(onClickLabel = stringResource(R.string.chat_jump_newest)) { scope.launch { listState.animateScrollToItem(0) } }
+                        .clickable(
+                            interactionSource = jumpPress,
+                            indication = androidx.compose.material3.ripple(),
+                            onClickLabel = stringResource(R.string.chat_jump_newest),
+                        ) { scope.launch { listState.animateScrollToItem(0) } }
                         .padding(horizontal = 12.dp, vertical = 8.dp),
                 ) {
                     if (missedWhileAway > 0) {
@@ -1225,7 +1254,7 @@ fun ChatScreen(
                             fontSize = KeryxType.caption,
                             fontWeight = FontWeight.SemiBold,
                             // Spoken once, with the arrow's words, not as a bare number first.
-                            modifier = Modifier.padding(end = 6.dp).clearAndSetSemantics { },
+                            modifier = Modifier.padding(end = KeryxSpacing.xs).clearAndSetSemantics { },
                         )
                     }
                     Icon(
@@ -1245,10 +1274,15 @@ fun ChatScreen(
             // covers the gap until the first successful fetch.
             if (commandMenuVisible) viewModel.refreshCommands()
         }
+        // Rises out of the composer the "/" was typed in and sinks back into it; a fade under
+        // reduced motion.
+        val paletteReduced by chat.keryx.app.presentation.ui.components.rememberReducedMotion()
         AnimatedVisibility(
             visible = commandMenuVisible,
-            enter = slideInVertically(initialOffsetY = { it }) + fadeIn(),
-            exit = slideOutVertically(targetOffsetY = { it }) + fadeOut(),
+            enter = if (paletteReduced) fadeIn(KeryxMotion.settle)
+            else slideInVertically(KeryxMotion.settleInt, initialOffsetY = { it }) + fadeIn(KeryxMotion.settle),
+            exit = if (paletteReduced) fadeOut(KeryxMotion.leave)
+            else slideOutVertically(KeryxMotion.leaveInt, targetOffsetY = { it }) + fadeOut(KeryxMotion.leave),
             // Sits on top of the composer as MEASURED, not a guessed 90dp: the composer grows
             // (the Matrix door's rows, a reply target, a multi-line draft) and a fixed offset
             // left the palette's lower rows under it, down by the keyboard. The measure is
@@ -1608,9 +1642,15 @@ fun ChatScreen(
                     chat.keryx.app.presentation.ui.components.FlightPlanStrip(plan)
                 }
             }
-            // FIND (2.16): above everything else in the rail while it is open.
-            if (findOpen) {
-                Box(Modifier.zIndex(1f)) {
+            // FIND (2.16): above everything else in the rail while it is open. It unrolls into
+            // the rail and rolls back up, rather than snapping.
+            androidx.compose.animation.AnimatedVisibility(
+                visible = findOpen,
+                enter = keryxReveal(),
+                exit = keryxConceal(),
+                modifier = Modifier.zIndex(1f),
+            ) {
+                Box {
                     chat.keryx.app.presentation.ui.components.FindBar(
                         query = findQuery,
                         onQuery = { q ->

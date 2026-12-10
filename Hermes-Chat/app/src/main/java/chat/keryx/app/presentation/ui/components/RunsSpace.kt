@@ -913,7 +913,9 @@ internal fun JobFace(name: String, tint: Color, status: Color, running: Boolean)
     val initial = remember(name) {
         name.trim().let { if (it.isEmpty()) "·" else it.substring(0, Character.charCount(it.codePointAt(0))).uppercase() }
     }
-    Box(Modifier.size(JOB_FACE)) {
+    // 3.2 Schedule: a running job has a pulse, two hairline ink rings a heartbeat apart
+    // widening from the face. Only while it runs and the row is on screen; still under Reduce motion.
+    Box(Modifier.size(JOB_FACE).inkPulse(active = running, color = status)) {
         Box(
             contentAlignment = Alignment.Center,
             modifier = Modifier.fillMaxSize().clip(CircleShape).background(tint.copy(alpha = 0.24f)),
@@ -933,7 +935,8 @@ internal fun JobFace(name: String, tint: Color, status: Color, running: Boolean)
                 .clip(CircleShape)
                 .background(MaterialTheme.colorScheme.surface),
         ) {
-            KeryxBreathingDot(color = status, alive = running, size = 8.dp)
+            // The rings are the life; the verdict dot holds still under them.
+            KeryxBreathingDot(color = status, alive = false, size = 8.dp)
         }
     }
 }
@@ -1011,10 +1014,31 @@ private fun JobRow(
     }
     val actionsFor = stringResource(R.string.runs32_actions_for, card.name)
 
+    // The pause switch's state (11-16), shared with the sideways flick (3.2): shown flipped at
+    // once; the next poll brings the gateway's word.
+    val canSwitch = job != null && !done
+    val isOn = row.health != CronHealth.PAUSED
+    var pending by remember(isOn) { mutableStateOf<Boolean?>(null) }
+    val switchedOn = pending ?: isOn
+    val setOn: (Boolean) -> Unit = { want ->
+        if (job != null) {
+            pending = want
+            viewModel.hub.jobAction(job.id, if (want) "resume" else "pause")
+        }
+    }
+
     val source = remember { MutableInteractionSource() }
     Column(Modifier.fillMaxWidth().animateContentSize(KeryxMotion.settleSize)) {
         // The menu is anchored to the row: it opens from the job that was pressed.
         Box {
+            // 3.2 Schedule: flick a job sideways to pause it (or to resume a paused one). The row
+            // follows the finger and springs home; past a third of its width the switch flips.
+            FlickRow(
+                enabled = canSwitch,
+                glyph = if (switchedOn) KeryxGlyphs.StopSquare else KeryxGlyphs.Play,
+                tint = quiet,
+                onCommit = { setOn(!switchedOn) },
+            ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier
@@ -1069,17 +1093,13 @@ private fun JobRow(
                 // resume, and runs of a deleted job have no job to switch; those rows show
                 // the fold mark instead, so every row has exactly one thing at its end.
                 Spacer(Modifier.width(KeryxSpacing.s))
-                if (job != null && !done) {
-                    val isOn = row.health != CronHealth.PAUSED
-                    // Shown flipped at once; the next poll brings the gateway's word.
-                    var pending by remember(isOn) { mutableStateOf<Boolean?>(null) }
-                    val label = stringResource(if (pending ?: isOn) R.string.work_move_pause else R.string.work_runs_resume) + " " + card.name
-                    androidx.compose.material3.Switch(
-                        checked = pending ?: isOn,
+                if (canSwitch) {
+                    val label = stringResource(if (switchedOn) R.string.work_move_pause else R.string.work_runs_resume) + " " + card.name
+                    KeryxSwitch(
+                        checked = switchedOn,
                         onCheckedChange = { want ->
                             haptics.press()
-                            pending = want
-                            viewModel.hub.jobAction(job.id, if (want) "resume" else "pause")
+                            setOn(want)
                         },
                         modifier = Modifier.semantics { contentDescription = label },
                     )
@@ -1091,6 +1111,7 @@ private fun JobRow(
                         modifier = Modifier.size(20.dp).rotate(if (open) 180f else 0f),
                     )
                 }
+            }
             }
             KeryxMenu(expanded = menuOpen, onDismiss = { menuOpen = false }) {
                 if (job != null) {

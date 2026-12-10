@@ -43,7 +43,7 @@ fun KeryxRunCard(
     KeryxCard(modifier = modifier, onClick = onOpen, tint = tint, breathing = breathing) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(glyph, fontSize = KeryxType.titleLarge, color = tint ?: ink.copy(alpha = 0.7f))
-            Spacer(Modifier.width(8.dp))
+            Spacer(Modifier.width(KeryxSpacing.s))
             Text(
                 title,
                 fontSize = KeryxType.body,
@@ -55,7 +55,7 @@ fun KeryxRunCard(
             )
             if (onOpen != null) Text("↗", fontSize = KeryxType.micro, color = ink.copy(alpha = 0.45f))
         }
-        Spacer(Modifier.height(6.dp))
+        Spacer(Modifier.height(KeryxSpacing.s))
         if (meta.isNotEmpty()) {
             Text(
                 meta.joinToString(" · "),
@@ -65,12 +65,12 @@ fun KeryxRunCard(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
-            Spacer(Modifier.height(6.dp))
+            Spacer(Modifier.height(KeryxSpacing.s))
         }
         if (activity != null) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 KeryxBreathingDot(color = tint ?: ink, alive = alive, size = 5.dp)
-                Spacer(Modifier.width(6.dp))
+                Spacer(Modifier.width(KeryxSpacing.s))
                 Text(
                     activity,
                     fontSize = KeryxType.caption,

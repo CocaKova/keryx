@@ -69,7 +69,8 @@ import kotlin.math.atan2
 internal fun SettingsCard(title: String?, anchor: SettingsRow? = null, content: @Composable ColumnScope.() -> Unit) {
     // A labelled group stands a full group-gap from the last; an unlabelled one continues the
     // group above it, so it sits closer.
-    Column(Modifier.fillMaxWidth().padding(top = if (title != null) KeryxSpacing.group else KeryxSpacing.m)) {
+    // 3.2: on a page that has just opened, the groups arrive one after another, once.
+    Column(Modifier.fillMaxWidth().padding(top = if (title != null) KeryxSpacing.group else KeryxSpacing.m).keryxArrive()) {
         // The label starts where the rows' text starts, so label and rows read as one column.
         if (title != null) KeryxSectionHeader(title, modifier = Modifier.padding(start = KeryxSpacing.l, bottom = KeryxSpacing.s))
         Column(
@@ -96,7 +97,7 @@ internal fun SettingsShowcase(
     top: androidx.compose.ui.unit.Dp = KeryxSpacing.group,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    Column(Modifier.fillMaxWidth().padding(top = top)) {
+    Column(Modifier.fillMaxWidth().padding(top = top).keryxArrive()) {
         CompositionLocalProvider(LocalSettingsShowcase provides true) {
             if (anchor != null) SettingsAnchor(anchor, content) else Column(content = content)
         }
@@ -156,6 +157,7 @@ fun SettingsAnchor(row: SettingsRow, content: @Composable ColumnScope.() -> Unit
         val to = (y - focus.contentTop() - offset).toInt().coerceAtLeast(0)
         focus.scroll.animateScrollTo(to)
         glow.snapTo(1f)
+        // feel: an alpha-only fade of the search light, which a spring can't carry
         glow.animateTo(0f, androidx.compose.animation.core.tween(1800))
         focus.consume()
     }
@@ -180,14 +182,25 @@ fun SettingsSwitchRow(
     onCheckedChange: (Boolean) -> Unit,
     anchor: SettingsRow? = null,
 ) {
+    val haptics = LocalKeryxHaptics.current
+    val source = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
     val row: @Composable ColumnScope.() -> Unit = {
         // 3.2 "Ordered": the whole row is the switch (a tap anywhere on it flips it, and a
-        // screen reader hears one switch with its name), never shorter than a row.
+        // screen reader hears one switch with its name), never shorter than a row. 3.2 feel:
+        // the row sinks under the finger, the thumb snaps across on a spring, and the flip
+        // lands with a commit tick.
         Row(
             modifier = Modifier
                 .fillMaxWidth()
+                .keryxPressScale(source, scale = GROUPED_PRESS_SCALE)
                 .clip(RoundedCornerShape(KeryxRadius.chip))
-                .toggleable(value = checked, role = androidx.compose.ui.semantics.Role.Switch, onValueChange = onCheckedChange)
+                .toggleable(
+                    value = checked,
+                    interactionSource = source,
+                    indication = androidx.compose.material3.ripple(),
+                    role = androidx.compose.ui.semantics.Role.Switch,
+                    onValueChange = { haptics.commit(); onCheckedChange(it) },
+                )
                 .heightIn(min = KeryxSpacing.rowMin)
                 .padding(vertical = KeryxSpacing.s),
             verticalAlignment = Alignment.CenterVertically
@@ -197,7 +210,7 @@ fun SettingsSwitchRow(
                 Text(text = subtitle, fontSize = KeryxType.caption, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Spacer(Modifier.width(KeryxSpacing.l))
-            Switch(checked = checked, onCheckedChange = null)
+            KeryxSwitch(checked = checked, onCheckedChange = null, interactionSource = source)
         }
     }
     if (anchor != null) SettingsAnchor(anchor, row) else Column(content = row)

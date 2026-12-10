@@ -47,6 +47,9 @@ fun CompactionDivider(message: Message) {
     }
     val summary = remember(message.content) { CompactionCarryOver.summary(message.content) }
     val meta = MaterialTheme.colorScheme.onSurfaceVariant
+    // A compaction that happens while you watch draws its rule from the label outward, once, like
+    // ink; one met in history (or scrolled back to) is simply there.
+    val ink = rememberInkDraw(rememberFreshArrival("compaction-${message.id}", message.timestamp))
     Column(Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -59,7 +62,7 @@ fun CompactionDivider(message: Message) {
                 .clickable(onClickLabel = if (open) stringResource(R.string.chat_summary_hide) else stringResource(R.string.chat_summary_read)) { open = !open },
         ) {
             val line = meta.copy(alpha = 0.18f)
-            Box(Modifier.weight(1f).height(1.dp).background(line))
+            Box(Modifier.weight(1f).height(1.dp).inkStroke(ink, leading = true).background(line))
             Text(
                 text = stringResource(R.string.chat_context_compacted, clock),
                 color = meta.copy(alpha = 0.75f),
@@ -67,9 +70,9 @@ fun CompactionDivider(message: Message) {
                 fontWeight = FontWeight.Medium,
                 modifier = Modifier.padding(horizontal = 12.dp),
             )
-            Box(Modifier.weight(1f).height(1.dp).background(line))
+            Box(Modifier.weight(1f).height(1.dp).inkStroke(ink, leading = false).background(line))
         }
-        AnimatedVisibility(visible = open) {
+        AnimatedVisibility(visible = open, enter = keryxReveal(), exit = keryxConceal()) {
             Text(
                 text = summary,
                 color = meta,
@@ -77,7 +80,7 @@ fun CompactionDivider(message: Message) {
                 lineHeight = 17.sp,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 6.dp)
+                    .padding(horizontal = KeryxSpacing.gutter, vertical = KeryxSpacing.s)
                     .clip(RoundedCornerShape(KeryxRadius.chip))
                     .background(meta.copy(alpha = 0.06f))
                     .padding(12.dp),
