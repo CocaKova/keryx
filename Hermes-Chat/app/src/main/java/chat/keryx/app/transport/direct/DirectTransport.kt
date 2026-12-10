@@ -392,6 +392,7 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
             if (!newStored.isNullOrBlank()) maybeRotateStored(ev.sessionId, newStored)
         }
         val storedId = liveToStored[ev.sessionId] ?: return
+        noteGeneration(storedId, ev.payload)
         val store = stores[storedId] ?: return
         // Every handled frame is proof the turn is still alive. The janitor seals a run that
         // stops producing frames with no tool out (RUN_IDLE_SEAL_MS) — reasoning deltas count,
@@ -1154,6 +1155,7 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
             val live = res["session_id"]?.primitiveOrNull?.contentOrNull ?: error("resume returned no sid")
             storedToLive[storedId] = live
             liveToStored[live] = storedId
+            noteGeneration(storedId, res)
             showReasoningOn(live)
             // Resuming a session compaction rotated out resumes its TIP: the gateway follows
             // the lineage (tui_gateway `_resume_follow_tip`) and says where it landed in
@@ -1177,6 +1179,11 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
                     val params = o["params"] as? kotlinx.serialization.json.JsonObject ?: return@forEach
                     onServerRequest(GatewayRpc.ServerRequest(id, method, params))
                 }
+            // Hermes 1.0 lists the prompts still waiting on a person (clarify / approval) the same
+            // way: the card comes back on a reopened chat, answerable with its prompt id.
+            (res["prompts"] as? kotlinx.serialization.json.JsonArray)
+                ?.mapNotNull { it as? kotlinx.serialization.json.JsonObject }
+                ?.forEach { o -> asks.onLegacyEvent("${o["kind"]?.primitiveOrNull?.contentOrNull}.request", liveToStored[live] ?: storedId, o) }
             // The ack's `info` IS a session.info for a session the gateway holds live — its
             // `usage` is the ring's reading. Only session.info EVENTS fed the meta before, and
             // those arrive at turn end: a room opened in a fresh process sat dark until the
@@ -2682,10 +2689,13 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
         val live = attach(sessionId)
         // session.steer lands the text on the LAST tool result of the next tool batch —
         // no interrupt, no new turn, no alternation violation (mirrors AIAgent.steer()).
-        val res = rpc.request("session.steer", buildJsonObject {
-            put("session_id", JsonPrimitive(live))
-            put("text", JsonPrimitive(text))
-        })
+        val res = withGeneration(sessionId) { gen ->
+            rpc.request("session.steer", buildJsonObject {
+                put("session_id", JsonPrimitive(live))
+                put("text", JsonPrimitive(text))
+                gen?.let { put("execution_generation", JsonPrimitive(it)) }
+            })
+        }
         val accepted = res.strOrNull("status") == "queued"
         if (accepted) {
             // The gateway records the correction on the inflight turn server-side; echo it
@@ -2712,10 +2722,13 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
         val rpc = rpc ?: error("gateway not connected")
         val live = attach(sessionId)
         val res = try {
-            rpc.request("session.redirect", buildJsonObject {
-                put("session_id", JsonPrimitive(live))
-                put("text", JsonPrimitive(text))
-            })
+            withGeneration(sessionId) { gen ->
+                rpc.request("session.redirect", buildJsonObject {
+                    put("session_id", JsonPrimitive(live))
+                    put("text", JsonPrimitive(text))
+                    gen?.let { put("execution_generation", JsonPrimitive(it)) }
+                })
+            }
         } catch (e: GatewayRpc.RpcException) {
             val never = chat.keryx.core.model.RedirectOutcome.ofErrorCode(e.code) ?: throw e
             _redirectAvailable.value = false
@@ -3397,12 +3410,54 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
             CommandCatalog.parse(res)
         }
 
+    // --- Hermes 1.0 execution generations ------------------------------------------------
+    // Every control on a running turn (Stop, steer, redirect, prompt answers) names the turn's
+    // `execution_generation`, or the gateway refuses it: `stale_generation` for Stop, steer and
+    // redirect, `4001 invalid_params` for an answer. Keryx sent none, so on Hermes 1.0 Stop failed
+    // "stale generation" and a reply to the agent's question failed "invalid_params" (12-09).
+    // The number rides on session.resume and on session events; the largest seen is current.
+    private val generations = java.util.concurrent.ConcurrentHashMap<String, Int>()
+
+    private fun noteGeneration(storedId: String, o: kotlinx.serialization.json.JsonObject?) {
+        val g = o?.get("execution_generation")?.primitiveOrNull?.contentOrNull?.toIntOrNull() ?: return
+        generations.merge(storedId, g) { a, b -> maxOf(a, b) }
+    }
+
+    /** Re-read the generation from the gateway (a resume of the session already attached). */
+    private suspend fun refreshGeneration(storedId: String): Int? {
+        val rpc = rpc ?: return null
+        val res = runCatching {
+            rpc.request("session.resume", buildJsonObject {
+                put("session_id", JsonPrimitive(storedId))
+                put("omit_messages", JsonPrimitive(true))
+                profileFor(storedId)?.let { put("profile", JsonPrimitive(it)) }
+            })
+        }.getOrNull() ?: return null
+        res["execution_generation"]?.primitiveOrNull?.contentOrNull?.toIntOrNull()?.let { generations[storedId] = it }
+        return generations[storedId]
+    }
+
+    /** [call] with the session's generation; one re-read and retry when the gateway says stale. */
+    private suspend fun <T> withGeneration(sessionId: String, call: suspend (Int?) -> T): T {
+        val storedId = forwarded(sessionId)
+        val known = generations[storedId] ?: refreshGeneration(storedId)
+        return try {
+            call(known)
+        } catch (e: GatewayRpc.RpcException) {
+            if (e.message?.contains("stale_generation") != true) throw e
+            call(refreshGeneration(storedId) ?: throw e)
+        }
+    }
+
     suspend fun interruptTurn(sessionId: String): Result<Unit> = runCatching {
         val rpc = rpc ?: error("gateway not connected")
         val live = attach(sessionId)
-        rpc.request("session.interrupt", buildJsonObject {
-            put("session_id", JsonPrimitive(live))
-        })
+        withGeneration(sessionId) { gen ->
+            rpc.request("session.interrupt", buildJsonObject {
+                put("session_id", JsonPrimitive(live))
+                gen?.let { put("execution_generation", JsonPrimitive(it)) }
+            })
+        }
         // The stop is cooperative and the turn's own `message.complete` is what seals the
         // stream — usually within a second. A turn interrupted in its build window (running,
         // no agent yet) ends with no completion at all, and the thought kept streaming on the
@@ -3451,7 +3506,22 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
         requestId: String,
         kind: chat.keryx.core.model.BlockingKind,
         answer: String,
-    ): Result<Unit> = asks.respondBlocking(sessionId, requestId, kind, answer)
+    ): Result<Unit> {
+        val generation = asks.promptGeneration(requestId)
+            ?: return asks.respondBlocking(sessionId, requestId, kind, answer)
+        // A Hermes 1.0 prompt: `clarify.respond` with exactly these four keys (see PendingAsks.prompts).
+        return runCatching {
+            val rpc = rpc ?: error("gateway not connected")
+            val live = attach(sessionId)
+            rpc.request("clarify.respond", buildJsonObject {
+                put("session_id", JsonPrimitive(live))
+                put("execution_generation", JsonPrimitive(generation))
+                put("prompt_id", JsonPrimitive(requestId))
+                put("answer", JsonPrimitive(answer))
+            })
+            asks.promptAnswered(forwarded(sessionId), requestId)
+        }
+    }
 
     /** [expectedRequestId]: the request a notification was posted for. When the pending one is
      *  a different request (the first expired, the agent asked again), nothing is answered:
@@ -3466,6 +3536,19 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
         // the wait (timeout, /approve all, coalescing) and settling the entry withdraws the
         // server request. `request_id` pins the exact entry when the gateway asked as a request;
         // the notification path has only the session and relies on the queue's own lookup.
+        val pending = asks.approval(sessionId).value?.requestId?.takeIf { it.isNotBlank() }
+        val generation = pending?.let(asks::promptGeneration)
+        if (pending != null && generation != null) {
+            // A Hermes 1.0 prompt: exactly {session_id, execution_generation, prompt_id, choice}.
+            val r = rpc.request("approval.respond", buildJsonObject {
+                put("session_id", JsonPrimitive(live))
+                put("execution_generation", JsonPrimitive(generation))
+                put("prompt_id", JsonPrimitive(pending))
+                put("choice", JsonPrimitive(choice))
+            })
+            asks.promptAnswered(forwarded(sessionId), pending)
+            return@runCatching r.strOrNull("status") == "resolved"
+        }
         val res = rpc.request("approval.respond", buildJsonObject {
             put("session_id", JsonPrimitive(live))
             put("choice", JsonPrimitive(choice))

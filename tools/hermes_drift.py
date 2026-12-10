@@ -133,7 +133,8 @@ def run(root: Path) -> tuple[list[dict], dict]:
     primary = kotlin_pairs(known_text, "PRIMARY_ARGS")
     keryx_aliases = kotlin_pairs(TOOL_WIRE.read_text(), "LEGACY_ALIASES")
     contract = json.loads((root / CONTRACT).read_text())
-    methods = {m["name"] for m in contract.get("methods", [])}
+    # Hermes 1.0 keeps its session-authority methods (clarify.respond, …) in their own list.
+    methods = {m["name"] for m in contract.get("methods", []) + contract.get("x-canonical-methods", [])}
     notes = {n["name"] for n in contract.get("x-notifications", [])}
     requests = {n["name"] for n in contract.get("x-server-requests", [])}
 

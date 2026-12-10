@@ -66,7 +66,7 @@ object KnownWire {
 
     /** Gateway JSON-RPC methods the app calls. */
     val METHODS: Set<String> = setOf(
-        "approval.respond", "clarify.lock", "client.capabilities", "command.dispatch", "commands.catalog",
+        "approval.respond", "clarify.lock", "clarify.respond", "client.capabilities", "command.dispatch", "commands.catalog",
         "complete.path", "config.get", "config.set", "file.attach", "groups.approve",
         "groups.create", "groups.disband", "groups.list", "groups.log", "groups.rename",
         "groups.retry", "groups.send", "groups.state", "groups.stop", "image.attach_bytes",
@@ -97,7 +97,7 @@ object KnownWire {
 
     /** Events from before blocking prompts became server requests; still read, no longer sent. */
     val LEGACY_EVENTS: Set<String> = setOf(
-        "approval.request", "clarify.request", "clarify.expire", "sudo.request", "sudo.expire",
+        "approval.request", "approval.settled", "clarify.request", "clarify.settled", "clarify.expire", "sudo.request", "sudo.expire",
         "secret.request", "secret.expire",
     )
 

@@ -30,8 +30,24 @@ internal class PendingAsks(private val rpc: () -> GatewayRpc?) {
         val LEGACY_EVENTS = setOf(
             "clarify.request", "sudo.request", "secret.request",
             "clarify.expire", "sudo.expire", "secret.expire", "approval.request",
+            "clarify.settled", "approval.settled",
         )
     }
+
+    /**
+     * Hermes 1.0 asks clarify and approval as generation-bound PROMPTS: a `clarify.request` /
+     * `approval.request` event carrying `prompt_id` + `execution_generation`, settled by a
+     * `<kind>.settled` event and answered with `clarify.respond` / `approval.respond`
+     * `{session_id, execution_generation, prompt_id, answer|choice}` — exactly those keys, or
+     * the gateway refuses `4001 invalid_params`. A card filed under a prompt id is answered
+     * that way; [promptGeneration] says which ids are prompts and the generation each belongs to.
+     */
+    private val prompts = ConcurrentHashMap<String, Int>()
+
+    fun promptGeneration(id: String): Int? = prompts[id]
+
+    private fun pInt(p: JsonObject?, key: String) =
+        (p?.get(key) as? JsonPrimitive)?.contentOrNull?.toIntOrNull()
 
     private val approvalFlows = ConcurrentHashMap<String, MutableStateFlow<ApprovalRequest?>>()
     private val blockingFlows = ConcurrentHashMap<String, MutableStateFlow<BlockingRequest?>>()
@@ -117,6 +133,12 @@ internal class PendingAsks(private val rpc: () -> GatewayRpc?) {
     fun onLegacyEvent(type: String, storedId: String, p: JsonObject?) {
         fun pStr(key: String) = (p?.get(key) as? JsonPrimitive)?.contentOrNull
         fun pList(key: String) = (p?.get(key) as? JsonArray)?.mapNotNull { (it as? JsonPrimitive)?.contentOrNull }
+        val promptId = pStr("prompt_id")
+        val generation = pInt(p, "execution_generation")
+        if (promptId != null && generation != null) {
+            onPrompt(type, storedId, promptId, generation, p)
+            return
+        }
         when (type) {
             "clarify.request" -> setBlocking(
                 storedId,
@@ -163,12 +185,59 @@ internal class PendingAsks(private val rpc: () -> GatewayRpc?) {
         }
     }
 
+    /** A Hermes 1.0 prompt event (see [prompts]); also fed from `session.resume`'s `prompts`. */
+    fun onPrompt(type: String, storedId: String, promptId: String, generation: Int, p: JsonObject?) {
+        fun pStr(key: String) = (p?.get(key) as? JsonPrimitive)?.contentOrNull
+        fun pList(key: String) = (p?.get(key) as? JsonArray)?.mapNotNull { (it as? JsonPrimitive)?.contentOrNull } ?: emptyList()
+        when (type) {
+            "clarify.request" -> {
+                prompts[promptId] = generation
+                // The same question may also have come as a server request (a batch shell the
+                // prompt supersedes): its card is replaced, and the prompt is what gets answered.
+                blockingFlow(storedId).value?.requestId?.let { batches.remove(it) }
+                val choices = pList("choices")
+                setBlocking(storedId, BlockingRequest(
+                    kind = BlockingKind.CLARIFY,
+                    requestId = promptId,
+                    prompt = pStr("question").orEmpty(),
+                    choices = choices,
+                    multiSelect = pStr("multi_select") == "true" && choices.isNotEmpty(),
+                ))
+            }
+            "approval.request" -> {
+                prompts[promptId] = generation
+                setApproval(storedId, ApprovalRequest(
+                    command = pStr("command").orEmpty(),
+                    description = pStr("description").orEmpty(),
+                    choices = pList("choices").ifEmpty { listOf("once", "deny") },
+                    requestId = promptId,
+                ))
+            }
+            "clarify.settled", "approval.settled" -> {
+                prompts.remove(promptId)
+                if (blockingFlow(storedId).value?.requestId == promptId) setBlocking(storedId, null)
+                if (approvalFlow(storedId).value?.requestId == promptId) setApproval(storedId, null)
+            }
+        }
+    }
+
+    /** A prompt answered here: its card comes down now, the `.settled` event confirms. */
+    fun promptAnswered(storedId: String, promptId: String) {
+        prompts.remove(promptId)
+        if (blockingFlow(storedId).value?.requestId == promptId) setBlocking(storedId, null)
+        if (approvalFlow(storedId).value?.requestId == promptId) setApproval(storedId, null)
+    }
+
     /** A request the gateway asked about [storedId] (already resolved from its live id). */
     fun onServerRequest(req: GatewayRpc.ServerRequest, storedId: String) {
         val p = req.params
         fun pStr(key: String) = (p[key] as? JsonPrimitive)?.contentOrNull
         fun pList(key: String) = (p[key] as? JsonArray)
             ?.mapNotNull { (it as? JsonPrimitive)?.contentOrNull } ?: emptyList()
+        // A Hermes 1.0 prompt already holds this session's card: the server request is the
+        // same ask, and answering it (clarify.lock) is refused. The prompt is what gets answered.
+        if (req.method == "clarify" && blockingFlow(storedId).value?.requestId?.let(prompts::containsKey) == true) return
+        if (req.method == "approval" && approvalFlow(storedId).value?.requestId?.let(prompts::containsKey) == true) return
         when (req.method) {
             "clarify" -> {
                 val batch = ClarifyBatch.fromParams(req.id, p)
