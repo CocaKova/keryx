@@ -58,4 +58,35 @@ class RunActivityStallTest {
         for (alive in listOf("working", "waiting", "starting")) assertTrue(RunActivities.gatewayStillWorking(alive), alive)
         for (gone in listOf("idle", "", "something-new")) assertFalse(RunActivities.gatewayStillWorking(gone), gone)
     }
+
+    @Test
+    fun quiet_ignoresWhatIsOut_butNotThePersonOrTheWindow() {
+        val late = now - WINDOW - 1
+        assertTrue(RunActivities.isQuiet(now, late, WINDOW, awaitingUser = false))
+        assertFalse(RunActivities.isQuiet(now, late, WINDOW, awaitingUser = true))
+        assertFalse(RunActivities.isQuiet(now, now - WINDOW, WINDOW, awaitingUser = false))
+    }
+
+    @Test
+    fun toolStillOut_gatewaySaysIdle_isSealed() {
+        // The reported bug: every session finished, the shade still counting with a Stop button.
+        for (gone in listOf("idle", "")) assertTrue(RunActivities.sealQuiet(run(oneTool), gone), gone)
+    }
+
+    @Test
+    fun toolStillOut_gatewaySaysWorking_isLeftBe() {
+        for (alive in listOf("working", "waiting", "starting")) assertFalse(RunActivities.sealQuiet(run(oneTool), alive), alive)
+    }
+
+    @Test
+    fun gatewayCannotBeAsked_silenceDecidesOnlyWithNothingOut() {
+        assertTrue(RunActivities.sealQuiet(run(), null))
+        assertFalse(RunActivities.sealQuiet(run(oneTool), null))
+    }
+
+    @Test
+    fun nothingOut_gatewayWordStillRules() {
+        assertTrue(RunActivities.sealQuiet(run(), "idle"))
+        assertFalse(RunActivities.sealQuiet(run(), "working"))
+    }
 }

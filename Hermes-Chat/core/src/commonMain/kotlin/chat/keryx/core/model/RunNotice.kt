@@ -91,6 +91,26 @@ object RunActivities {
     ): Boolean = a.running.isEmpty() && !awaitingUser && now - lastFrameAt > windowMs
 
     /**
+     * A run silent past the window, whatever it has out. This is when the gateway gets asked:
+     * [isStalled] alone left a run whose tool never reported back (its `tool.complete` and the
+     * turn's end both lost) up for good, counting, with nobody ever checking on it.
+     */
+    fun isQuiet(now: Long, lastFrameAt: Long, windowMs: Long, awaitingUser: Boolean): Boolean =
+        !awaitingUser && now - lastFrameAt > windowMs
+
+    /**
+     * Whether to seal a quiet run, given the gateway's word on its session ([gatewayStatus], see
+     * [gatewayStillWorking]; null = it could not be asked).
+     *
+     * The gateway is the authority when it answers: still at work there, the run stays, tool or
+     * no tool; idle or gone there, the run is over, even with a tool the phone still thinks is
+     * out. When it cannot be asked, silence decides, but only for a run with nothing out: a long
+     * tool call is legitimately silent, and is never cut on a guess.
+     */
+    fun sealQuiet(a: RunActivity, gatewayStatus: String?): Boolean =
+        if (gatewayStatus == null) a.running.isEmpty() else !gatewayStillWorking(gatewayStatus)
+
+    /**
      * The gateway's own word on a run gone quiet, from its `session.active_list` status: true =
      * it is still at work there, so leave the run be. Quiet is not dead: a turn queued behind
      * another on a one-request local engine, or deep in a long prefill, sends nothing for

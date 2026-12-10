@@ -3313,24 +3313,26 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
                 while (live) {
                     delay(RUN_IDLE_SWEEP_MS)
                     val now = System.currentTimeMillis()
-                    // A tool still out, or a turn waiting on the user, is legitimately silent — never
-                    // cut it. Everything else past the window is a turn that died without a seal.
-                    val stale = _runs.value.values
+                    // A turn waiting on the user is never cut. Everything else silent past the
+                    // window gets the gateway asked about it, a tool out or not: a tool whose
+                    // return was lost along with the turn's end used to stay "running" for good.
+                    val quiet = _runs.value.values
                         .filter {
-                            chat.keryx.core.model.RunActivities.isStalled(
-                                it, now, lastFrameAt[it.sessionId] ?: it.startedAt,
+                            chat.keryx.core.model.RunActivities.isQuiet(
+                                now, lastFrameAt[it.sessionId] ?: it.startedAt,
                                 RUN_IDLE_SEAL_MS, awaitingUser(it.sessionId),
                             )
                         }
-                        .map { it.sessionId }
-                    for (storedId in stale) {
+                    for (run in quiet) {
+                        val storedId = run.sessionId
                         // Ask before sealing. Still at work on the gateway: look again a window
-                        // from now. Couldn't ask (an older gateway, the link mid-drop): silence decides.
+                        // from now. Couldn't ask (an older gateway, the link mid-drop): silence
+                        // decides, but only with nothing out (RunActivities.sealQuiet).
                         val status = gatewayLiveStatus(storedId)
-                        if (status != null && chat.keryx.core.model.RunActivities.gatewayStillWorking(status)) {
-                            lastFrameAt[storedId] = System.currentTimeMillis()
+                        if (chat.keryx.core.model.RunActivities.sealQuiet(run, status)) {
+                            sealStalledRun(storedId, gatewayStatus = status)
                         } else {
-                            sealStalledRun(storedId)
+                            lastFrameAt[storedId] = System.currentTimeMillis()
                         }
                     }
                 }
@@ -3344,7 +3346,11 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
      * One small call, made only for a run already quiet past the window.
      */
     private suspend fun gatewayLiveStatus(storedId: String): String? {
-        val live = storedToLive[storedId] ?: return ""
+        // No live id on this side: nothing to look up. A run with nothing out is over ("");
+        // one with a tool out is not judged on a missing mapping, which a resume in flight
+        // also looks like (null = not asked).
+        val live = storedToLive[storedId]
+            ?: return if (_runs.value[storedId]?.running.isNullOrEmpty()) "" else null
         val r = rpc ?: return null
         val res = runCatching { r.request("session.active_list", timeoutMs = 10_000) }.getOrNull() ?: return null
         val rows = res["sessions"] as? kotlinx.serialization.json.JsonArray ?: return null
@@ -3355,17 +3361,17 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
     }
 
     /** Seal a run that stopped producing frames — the same close [interruptTurn] does after a Stop. */
-    private fun sealStalledRun(storedId: String) {
+    private fun sealStalledRun(storedId: String, gatewayStatus: String?) {
         synchronized(pumpLock) {
             // A frame may have landed, a tool gone out, or an ask been raised between the sweep's
             // snapshot and here.
             val run = _runs.value[storedId] ?: return
-            if (!chat.keryx.core.model.RunActivities.isStalled(
-                    run, System.currentTimeMillis(), lastFrameAt[storedId] ?: run.startedAt,
+            if (!chat.keryx.core.model.RunActivities.isQuiet(
+                    System.currentTimeMillis(), lastFrameAt[storedId] ?: run.startedAt,
                     RUN_IDLE_SEAL_MS, awaitingUser(storedId),
-                )
+                ) || !chat.keryx.core.model.RunActivities.sealQuiet(run, gatewayStatus)
             ) return
-            android.util.Log.w("KeryxGw", "run ${storedId.take(8)}: no frame for $RUN_IDLE_SEAL_MS ms and not working on the gateway, sealing locally")
+            android.util.Log.w("KeryxGw", "run ${storedId.take(8)}: no frame for $RUN_IDLE_SEAL_MS ms, gateway says '${gatewayStatus ?: "(not asked)"}', ${run.running.size} tool(s) out, sealing locally")
             stores[storedId]?.let { st ->
                 if (st.isStreaming) { st.streamComplete(finalText = "", error = false); settleRate(st, null, "") }
             }

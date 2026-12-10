@@ -5,6 +5,15 @@ each entry's facts cross-checked against the shipped source. Some versions never
 marked, and their numbers come from the version header in their own plan doc plus the commit that names
 them.
 
+## 3.2.0-beta.24 · versionCode 192 (pre-release)
+
+- **A finished run no longer keeps counting in the notification shade.** If a turn ended while the
+  phone still believed one of its tools was running, the "agent running" notice stayed up for good,
+  timer counting, Stop button and all. Keryx only checked on quiet runs that had nothing out. It
+  now asks the gateway about any run that has been silent for four minutes, and takes the notice
+  down when the gateway says that session is idle. A long tool call the gateway still reports as
+  working is left alone, as before.
+
 ## 3.2.0-beta.23 · versionCode 191 (pre-release)
 
 - **Pages that fill the screen show up.** Some pages the agent builds, like a 3D scene, stayed black
