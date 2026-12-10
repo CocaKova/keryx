@@ -214,6 +214,6 @@ Keryx is MIT licensed, see [LICENSE](LICENSE). It includes the math typesetter f
 ---
 
 <p align="center">
-  <a href="https://x.com/jonnykov">@jonnykov on X</a> · <a href="https://github.com/CocaKova">CocaKova on GitHub</a> ·
+  <a href="https://x.com/CocaKova">@CocaKova on X</a> · <a href="https://github.com/CocaKova">CocaKova on GitHub</a> ·
   <a href="docs/CHANGELOG.md">Changelog</a>
 </p>
