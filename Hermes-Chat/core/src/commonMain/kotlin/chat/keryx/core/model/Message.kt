@@ -42,19 +42,50 @@ data class Message(
     /** Files the turn's tools wrote that Keryx can show (3.2, [chat.keryx.core.protocol.TurnOutputs]).
      *  Set only on the one row that row-closes a settled turn; empty everywhere else. */
     val outputs: List<TurnOutput> = emptyList(),
+    /**
+     * Set when this is your message the model's safety filter refused (Hermes 1.0 `display_kind:
+     * "content_refused"`): the gateway's notice to show under it, greyed. The message itself is
+     * still yours and still shown; it just never reached the model's context.
+     */
+    val refusedNotice: String? = null,
 )
 
 /**
  * The gateway's `error_surface` (hermes ≥ 2026.8.21): the layer that failed, a code, and
  * whether retrying could change anything. [message] is the failure's own words. A gateway that
  * predates the descriptor sends none — [layer] is then "" and the card renders generically.
+ *
+ * Hermes 1.0 adds the optional fields below (all absent on older gateways): see
+ * [ErrorSurfaces.parse]. [kind] and [fix] are what the recovery card is built from.
  */
 data class TurnFailure(
     val layer: String,
     val code: String,
     val retryable: Boolean,
     val message: String,
+    /** The failing session's provider slug (`openrouter`, `nous`), captured when it failed. */
+    val provider: String? = null,
+    /** The failing model, captured when it failed (it may differ from the composer's now). */
+    val model: String? = null,
+    /** Display name of the provider ("Nous Portal"), auth layer only. */
+    val providerLabel: String? = null,
+    /** Epoch SECONDS when the provider said its limit lifts (rate limits, usage windows). */
+    val resetsAt: Long? = null,
+    /** Auth layer: `oauth` (sign in again) or `api_key` (replace the key). */
+    val authKind: String? = null,
+    /** Auth layer, api_key only: the env var holding the rejected key (`OPENAI_API_KEY`). */
+    val apiKeyEnv: String? = null,
+    /** The backend's own sentence for this failure (free tier, usage window): the card body. */
+    val surfaceMessage: String? = null,
+    /** `usage_window` only: models that still work past the limit, and the credits option. */
+    val usageLimit: UsageLimit? = null,
 ) {
+    /** What went wrong, as one of a small set the UI has words for. */
+    val kind: ErrorKind get() = ErrorSurfaces.kindOf(code, layer)
+
+    /** The fix the card offers, judged at [nowEpochSec] (a reset in the past is a plain retry). */
+    fun fix(nowEpochSec: Long): ErrorFix = ErrorSurfaces.fixFor(this, nowEpochSec)
+
     /** What to call it, by layer — the Desktop's names, in the herald's voice. */
     val title: String get() = when (layer) {
         "provider" -> "The provider refused"

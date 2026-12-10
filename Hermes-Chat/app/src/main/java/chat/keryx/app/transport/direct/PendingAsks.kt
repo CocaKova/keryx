@@ -174,14 +174,7 @@ internal class PendingAsks(private val rpc: () -> GatewayRpc?) {
                 // newer question the agent has already asked in its place.
                 if (rid != null && blockingFlow(storedId).value?.requestId == rid) setBlocking(storedId, null)
             }
-            "approval.request" -> setApproval(
-                storedId,
-                ApprovalRequest(
-                    command = pStr("command") ?: "",
-                    description = pStr("description") ?: "",
-                    choices = pList("choices")?.ifEmpty { null } ?: listOf("once", "deny"),
-                ),
-            )
+            "approval.request" -> setApproval(storedId, ApprovalRequest.fromParams(p))
         }
     }
 
@@ -206,12 +199,7 @@ internal class PendingAsks(private val rpc: () -> GatewayRpc?) {
             }
             "approval.request" -> {
                 prompts[promptId] = generation
-                setApproval(storedId, ApprovalRequest(
-                    command = pStr("command").orEmpty(),
-                    description = pStr("description").orEmpty(),
-                    choices = pList("choices").ifEmpty { listOf("once", "deny") },
-                    requestId = promptId,
-                ))
+                setApproval(storedId, ApprovalRequest.fromParams(p, requestId = promptId))
             }
             "clarify.settled", "approval.settled" -> {
                 prompts.remove(promptId)
@@ -285,15 +273,7 @@ internal class PendingAsks(private val rpc: () -> GatewayRpc?) {
                     envVar = pStr("env_var").orEmpty(),
                 ),
             )
-            "approval" -> setApproval(
-                storedId,
-                ApprovalRequest(
-                    command = pStr("command").orEmpty(),
-                    description = pStr("description").orEmpty(),
-                    choices = pList("choices").ifEmpty { listOf("once", "deny") },
-                    requestId = req.id,
-                ),
-            )
+            "approval" -> setApproval(storedId, ApprovalRequest.fromParams(p, requestId = req.id))
             // Desktop-only bridges (terminal.read, preview.act, vault prompts, the tour): no
             // surface for them on a phone. Decline as "not shown here" — a Desktop window on
             // the same session still answers, and with none attached the tool fails at once.

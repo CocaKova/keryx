@@ -62,6 +62,9 @@ class GatewayRpc(
     /** True while nobody is looking (app in the background): retries stretch to minutes, not
      *  seconds. A return to the foreground or a network change wakes the loop at once. */
     private val idle: () -> Boolean = { false },
+    /** How this app names itself to the gateway (`{name, version, kind}`, Hermes 1.0); null = say
+     *  nothing. Built by [chat.keryx.core.protocol.ClientHandshake.identity]. */
+    private val clientIdentity: JsonObject? = null,
 ) {
     sealed interface ConnState {
         data object Disconnected : ConnState
@@ -295,12 +298,17 @@ class GatewayRpc(
                     reachedReady = true
                     authRejects = 0
                     readyAt = System.currentTimeMillis()
+                    _capabilities.value = chat.keryx.core.protocol.ClientHandshake.Capabilities()
+                    resumedHandshake = chat.keryx.core.protocol.ClientHandshake.resumedHandshake(ev.payload)
                     _state.value = ConnState.Ready(ev.payload?.get("skin") as? JsonObject)
                     // Say so on EVERY fresh socket: the backend keeps the flag per connection,
                     // and without it every clarify/approval/sudo for our sessions fails in the
                     // same millisecond it is asked (the wire pinned on 09-24: three clarify calls,
                     // each back empty in 20 ms). An older backend answers -32601; ignored.
-                    advertiseCapabilities()
+                    // Hermes 1.0 (`resumed_handshake`): the transport folds this into ONE
+                    // `client.hello` as its first frame instead, and calls [advertiseCapabilities]
+                    // itself only if the hello is refused.
+                    if (!resumedHandshake) advertiseCapabilities()
                 }
                 _events.tryEmit(ev)
             }
@@ -325,13 +333,43 @@ class GatewayRpc(
      * ack lists the request methods it may send, which we don't need, and a failure only means
      * an older backend that still speaks `*.request` events — those are handled as before.
      */
-    private fun advertiseCapabilities() {
+    fun advertiseCapabilities() {
         scope?.launch {
             runCatching {
                 request("client.capabilities", buildJsonObject { put("server_requests", JsonPrimitive(true)) })
+            }.onSuccess(::noteCapabilities)
+            // Who we are, as its OWN call (Hermes 1.0 `client`): a backend older than the field
+            // refuses the unknown key, and that refusal must not cost the server_requests above.
+            clientIdentity?.let { id ->
+                runCatching { request("client.capabilities", buildJsonObject { put("client", id) }) }
+                    .onSuccess(::noteCapabilities)
             }
         }
     }
+
+    /** The capabilities this app declares, as `client.hello` carries them (identity included:
+     *  a backend that folds the handshake is new enough to take it). */
+    fun capabilitiesParams(): JsonObject = buildJsonObject {
+        put("server_requests", JsonPrimitive(true))
+        clientIdentity?.let { put("client", it) }
+    }
+
+    /** Record what a capabilities answer (or `client.hello`'s `capabilities_result`) allows. */
+    fun noteCapabilities(result: JsonObject?) {
+        _capabilities.value = chat.keryx.core.protocol.ClientHandshake.capabilities(result)
+    }
+
+    /** Whether THIS socket's `gateway.ready` advertised `client.hello` (Hermes 1.0). */
+    @Volatile var resumedHandshake: Boolean = false
+        private set
+
+    private val _capabilities = MutableStateFlow(chat.keryx.core.protocol.ClientHandshake.Capabilities())
+
+    /** What the backend said this connection supports; reset on every fresh socket. */
+    val capabilities: StateFlow<chat.keryx.core.protocol.ClientHandshake.Capabilities> = _capabilities.asStateFlow()
+
+    /** The identity this connection declared, for `session.create {client}` (null = none). */
+    fun identity(): JsonObject? = clientIdentity
 
     /** Answer a [ServerRequest] with [result]. False when the socket is gone (the backend will
      *  time the request out on its own; a reconnect replays it). */

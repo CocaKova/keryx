@@ -30,6 +30,29 @@ data class MessageRow(
     val reactions: List<chat.keryx.core.model.RawReaction> = emptyList(),
     /** `display_metadata.interrupted`: the partial reply of a turn that was stopped (2.19). */
     val interrupted: Boolean = false,
+    /**
+     * Hermes 1.0 `display_content`: what the transcript should SHOW for this row when it differs
+     * from what the model was sent — a steer's own words, the prompt a plugin withheld, the ask a
+     * compaction restated. Null on older gateways and on rows where the two agree.
+     */
+    val displayContent: String? = null,
+    /** A `failed_turn` row's failure, rebuilt from `display_metadata.{error, error_surface}`. */
+    val failure: chat.keryx.core.model.TurnFailure? = null,
+    /** A `content_refused` row's notice (`display_metadata.content_refused.notice`). */
+    val refusedNotice: String? = null,
+)
+
+/**
+ * One `/messages` page with its paging facts. [nextCursor] is Hermes 1.0's `before_cursor` for the
+ * page older than this one; [cursorPaging] is whether the server speaks cursors at all (the
+ * `next_cursor` key is present, even when null). [hasMore] is the server's own word, null when it
+ * sent none (older gateways: the caller falls back to "a full page means more").
+ */
+data class MessagePage(
+    val rows: List<MessageRow>,
+    val hasMore: Boolean?,
+    val nextCursor: String?,
+    val cursorPaging: Boolean,
 )
 
 /** One entry of an assistant row's `tool_calls[]`: `{id, function: {name, arguments}}`. */

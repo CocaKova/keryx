@@ -229,7 +229,66 @@ data class ApprovalRequest(
      *  blank on the older `approval.request` event. Rides along on `approval.respond` so the
      *  gateway settles exactly this entry, and names the card a `request.cancel` withdraws. */
     val requestId: String = "",
-)
+    /**
+     * Hermes 1.0: what is being asked. [ApprovalKind.COMMAND] (absent on the wire = a command) is
+     * the old card. [ApprovalKind.ACCESS] asks for a folder ([path], [access]); [ApprovalKind.NETWORK]
+     * for a site ([host], [label]). On those two, `once` allows until the sandbox is off and
+     * `always` saves the rule, and a deny may carry the user's reason.
+     */
+    val kind: ApprovalKind = ApprovalKind.COMMAND,
+    /** ACCESS: the folder asked for. */
+    val path: String? = null,
+    /** ACCESS: `read` or `read_write`. */
+    val access: String? = null,
+    /** NETWORK: the site asked for. */
+    val host: String? = null,
+    /** NETWORK: an optional display name for [host]. */
+    val label: String? = null,
+    /** One short line to show under the folder or site. */
+    val risk: String? = null,
+    /** The tool that asked, when the gateway names it. */
+    val toolName: String? = null,
+) {
+    /** A deny on this card may say why (`approval.respond {reason}`); command approvals ignore it. */
+    val takesReason: Boolean get() = kind != ApprovalKind.COMMAND
+
+    companion object {
+        /**
+         * The card out of an approval's params — a server request's, a legacy
+         * `approval.request` event's, or a 1.0 prompt's — under [requestId]. An `access` without
+         * a path or a `network` without a host is malformed upstream (its own validator refuses
+         * it); it falls back to a command card rather than a blank one.
+         */
+        fun fromParams(p: kotlinx.serialization.json.JsonObject?, requestId: String = ""): ApprovalRequest {
+            fun s(key: String) = (p?.get(key) as? kotlinx.serialization.json.JsonPrimitive)
+                ?.takeIf { it.isString }?.content?.trim()?.takeIf { it.isNotEmpty() }
+            val choices = (p?.get("choices") as? kotlinx.serialization.json.JsonArray)
+                ?.mapNotNull { (it as? kotlinx.serialization.json.JsonPrimitive)?.takeIf { e -> e.isString }?.content }
+                .orEmpty().ifEmpty { listOf("once", "deny") }
+            val wanted = when (s("kind")) {
+                "access" -> ApprovalKind.ACCESS.takeIf { s("path") != null }
+                "network" -> ApprovalKind.NETWORK.takeIf { s("host") != null }
+                else -> null
+            } ?: ApprovalKind.COMMAND
+            return ApprovalRequest(
+                command = s("command").orEmpty(),
+                description = s("description").orEmpty(),
+                choices = choices,
+                requestId = requestId,
+                kind = wanted,
+                path = s("path"),
+                access = s("access")?.takeIf { it == "read" || it == "read_write" },
+                host = s("host"),
+                label = s("label"),
+                risk = s("risk"),
+                toolName = s("tool_name"),
+            )
+        }
+    }
+}
+
+/** What an approval card asks for (Hermes 1.0 `ApprovalKind`). */
+enum class ApprovalKind { COMMAND, ACCESS, NETWORK }
 
 /** One scheduled job (`cron.manage {action: list}`), fields straight off the wire. */
 data class CronJob(

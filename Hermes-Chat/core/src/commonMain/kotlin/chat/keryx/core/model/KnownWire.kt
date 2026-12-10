@@ -66,14 +66,14 @@ object KnownWire {
 
     /** Gateway JSON-RPC methods the app calls. */
     val METHODS: Set<String> = setOf(
-        "approval.respond", "clarify.lock", "clarify.respond", "client.capabilities", "command.dispatch", "commands.catalog",
+        "approval.respond", "clarify.lock", "clarify.respond", "client.activity", "client.capabilities", "client.hello", "command.dispatch", "commands.catalog",
         "complete.path", "config.get", "config.set", "file.attach", "groups.approve",
         "groups.create", "groups.disband", "groups.list", "groups.log", "groups.rename",
         "groups.retry", "groups.send", "groups.state", "groups.stop", "image.attach_bytes",
         "message.react", "model.options", "profiles.configure", "profiles.create",
         "profiles.get_asset", "profiles.set_asset", "pet.gallery", "pet.thumb", "profiles.list", "projects.archive", "projects.create",
         "projects.delete", "projects.list", "projects.project_sessions", "projects.tree",
-        "prompt.btw", "prompt.submit", "session.active_list", "session.branch", "session.close",
+        "prompt.btw", "prompt.resume_queue", "prompt.submit", "session.active_list", "session.branch", "session.close",
         "session.compress", "session.context_breakdown", "session.control",
         "session.control.read", "session.create", "session.events.since", "session.interrupt",
         "session.list", "session.redirect", "session.resume", "session.steer", "session.title",
@@ -84,7 +84,7 @@ object KnownWire {
     /** Gateway notifications the app handles. */
     val EVENTS: Set<String> = setOf(
         "approval.cancelled", "btw.complete", "gateway.ready", "message.complete",
-        "message.delta", "message.interim", "message.start", "reasoning.available",
+        "message.delta", "message.interim", "message.start", "projects.changed", "reasoning.available",
         "reasoning.delta", "request.cancel", "review.summary", "session.control.update",
         "session.info", "session.reclaimed", "session.usage", "sessions.changed",
         "status.update", "subagent.complete", "subagent.progress", "subagent.spawn_requested",

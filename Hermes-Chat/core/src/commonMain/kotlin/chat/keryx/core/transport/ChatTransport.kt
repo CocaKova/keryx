@@ -362,7 +362,13 @@ interface AgentInstruments {
 
     /** Answers the open approval with one of its choices. False = it had already gone (expired,
      *  answered elsewhere, or not the [expectedRequestId] any more). */
-    suspend fun respondApproval(sessionId: String, choice: String, expectedRequestId: String? = null): Result<Boolean>
+    suspend fun respondApproval(
+        sessionId: String,
+        choice: String,
+        expectedRequestId: String? = null,
+        /** Why the user denied an ACCESS / NETWORK card (Hermes 1.0); ignored for commands. */
+        reason: String? = null,
+    ): Result<Boolean>
 
     /** Each session whose turn just ended, as it ends: the authoritative "done", ahead of any
      *  quiet window (the gateway's `message.complete`; the demo's last word). */

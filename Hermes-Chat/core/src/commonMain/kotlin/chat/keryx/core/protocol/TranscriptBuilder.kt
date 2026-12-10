@@ -41,7 +41,14 @@ object TranscriptBuilder {
                 // Not everything the gateway files as role:"user" is something you said. It
                 // is also the channel it uses to hand the MODEL things between turns, and
                 // those arrived wearing your name and your bubble colour.
-                "user" -> if (row.content.isNotBlank() && !DisplayKind.hidesText(row.displayKind)) {
+                // Hermes 1.0 `display_content`: what to SHOW when it differs from what the model
+                // was sent (a steer's words, a withheld prompt, a restated ask). A compaction
+                // carry-over keeps its own handling below, which reads the raw carrier.
+                "user" -> if ((row.content.isNotBlank() || !row.displayContent.isNullOrBlank()) &&
+                    !DisplayKind.hidesText(row.displayKind)
+                ) {
+                    val carry = isCompactionCarryOver(row.content)
+                    val shownText = if (!carry) row.displayContent?.takeIf { it.isNotBlank() } ?: row.content else row.content
                     val wings = if (DelegationReport.isReport(row.content))
                         DelegationReport.parse(row.content) else emptyList()
                     // Another AGENT talking to this one ("bot mode", upstream 08-14) — or, 2.18,
@@ -54,9 +61,14 @@ object TranscriptBuilder {
                         ?: chat.keryx.core.model.AgentDeliveryCommand.completionReply(row.content)
                     // A mid-turn steer is you, inside the marker the model trusts: your words,
                     // without the wrapper (2.19 — it used to show the whole marker).
-                    val steer = DisplayKind.steerText(row.displayKind, row.content)
+                    val steer = if (row.displayKind == DisplayKind.STEER && !carry && !row.displayContent.isNullOrBlank())
+                        row.displayContent else DisplayKind.steerText(row.displayKind, row.content)
                     out += when {
                         steer != null -> text(roomId, row, SenderType.ME).copy(content = steer)
+                        // Your message, refused by the model's safety filter: still yours, shown
+                        // greyed with Hermes' notice; it never reached the model's context.
+                        row.displayKind == DisplayKind.CONTENT_REFUSED ->
+                            text(roomId, row, SenderType.ME).copy(content = shownText, refusedNotice = row.refusedNotice)
                         delivery != null -> Message(
                             id = row.id.toString(),
                             roomId = roomId,
@@ -103,7 +115,7 @@ object TranscriptBuilder {
                             chat.keryx.core.model.TodoPlanParser.isTodoInjection(row.content) ||
                             MessageParser.isGatewayNote(row.content) ->
                             markedNote(roomId, row)
-                        else -> text(roomId, row, SenderType.ME)
+                        else -> text(roomId, row, SenderType.ME).copy(content = shownText)
                     }
                     // A task still running when compaction struck is restated after the summary,
                     // and the gateway's display read then drops the original request row, so the
@@ -126,7 +138,15 @@ object TranscriptBuilder {
                     // A "hidden" row is an empty placeholder the model was handed, not a turn
                     // — but its tool_calls below are real work that really ran, so only the
                     // prose is suppressed. Dropping the whole row would vanish the tools.
-                    if (row.content.isNotBlank() && !DisplayKind.hidesText(row.displayKind)) {
+                    // Hermes 1.0 types a failed turn's closing row (`failed_turn`): reopened, it is
+                    // the failure card again, never Hermes' notice dressed as the agent's reply.
+                    if (row.displayKind == DisplayKind.FAILED_TURN) {
+                        val f = row.failure ?: chat.keryx.core.model.TurnFailure.fromWire(null, null, null, row.content.trim())
+                        out += text(roomId, row, SenderType.SYSTEM).copy(
+                            content = f.message.ifBlank { row.content.trim() },
+                            failure = f,
+                        )
+                    } else if (row.content.isNotBlank() && !DisplayKind.hidesText(row.displayKind)) {
                         // The compaction handoff lands as role:"assistant" too (measured
                         // 2026-09-25, a cron session compacted mid-turn): the summary of
                         // everything before it, not a thing the agent said to you. The system
@@ -430,7 +450,7 @@ object InterruptSentinel {
             val next = rows.subList(i + 1, rows.size).firstOrNull {
                 it.content.isNotBlank() || it.toolCalls.isNotEmpty()
             } ?: continue
-            val human = next.role == "user" && next.displayKind == null &&
+            val human = next.role == "user" && (next.displayKind == null || next.displayKind == DisplayKind.CONTENT_REFUSED) &&
                 !MessageParser.isGatewayNote(next.content) && DisplayKind.steerText(null, next.content) == null
             if (!human) out += row.id
         }

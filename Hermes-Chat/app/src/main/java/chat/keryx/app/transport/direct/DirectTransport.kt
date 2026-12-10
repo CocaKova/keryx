@@ -134,6 +134,10 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
          * syntax-highlight work, and tool-card construction before anything paints.
          */
         private const val HISTORY_PAGE = 120
+        /** How long a profile's `compression` config is trusted before it is read again. */
+        private const val COMPRESSION_CONFIG_TTL_MS = 10 * 60_000L
+                /** `session.create` refusals that can mean "unknown key `client`" on an older owner. */
+        private val CREATE_KEY_REFUSALS = setOf(4000, 4001, -32602)
 
         /** Floors between roster refreshes driven by `sessions.changed` (2.13.10). A running
          *  turn anywhere moves the store every ~2 s; on screen the drawer keeps that pace,
@@ -276,11 +280,22 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
         // share a refresh mutex, so one expiry rotates once for everyone.
         val auth = DirectAuth(settings, settings.allowInsecure)
         rest = GatewayRest(url, token, settings.allowInsecure, auth)
-        rpc = GatewayRpc(url, { auth.wsCredentialQuery(url) }, settings.allowInsecure, idle = { !foreground.value }).also { r ->
+        rpc = GatewayRpc(
+            url, { auth.wsCredentialQuery(url) }, settings.allowInsecure, idle = { !foreground.value },
+            // Hermes 1.0: say who we are (attribution only; it grants nothing).
+            clientIdentity = chat.keryx.core.protocol.ClientHandshake.identity(chat.keryx.app.BuildConfig.VERSION_NAME),
+        ).also { r ->
             r.connect(scope)
             pumpJob = scope.launch { r.events.collect(::onEvent) }
             requestJob = scope.launch { r.serverRequests.collect(::onServerRequest) }
             ensureRunJanitor()
+            // A capabilities answer that allows presence: say what is on screen right away.
+            activityJob?.cancel()
+            // And again on every trip to and from the background.
+            activityJob = scope.launch {
+                combine(r.capabilities, foreground) { caps, _ -> caps.clientActivity }
+                    .collect { allowed -> if (allowed) reportActivity() }
+            }
             stateJob = scope.launch {
                 r.state.collect { st ->
                     _linkState.value = when (st) {
@@ -318,6 +333,7 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
     }
 
     private var stateJob: Job? = null
+    private var activityJob: Job? = null
     private val _linkState = MutableStateFlow(chat.keryx.core.model.LinkState.DISCONNECTED)
     fun linkState(): Flow<chat.keryx.core.model.LinkState> = _linkState
 
@@ -361,7 +377,8 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
     // runs in appScope, and the stream must survive whatever a future gateway emits.
     private fun handleEvent(ev: GatewayRpc.GatewayEvent) {
         // Global broadcasts carry no session id.
-        if (ev.type == "sessions.changed") { onSessionsChanged(); return }
+        if (ev.type == "sessions.changed") { onSessionsChanged(ev.payload); return }
+        if (ev.type == "projects.changed") { onProjectsChanged(ev.payload); return }
         // A fresh socket. Everything we know may be stale, so this is the resync point.
         if (ev.type == "gateway.ready") {
             onGatewayReady(ev.payload?.get("replay_epoch")?.primitiveOrNull?.contentOrNull)
@@ -393,6 +410,7 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
         }
         val storedId = liveToStored[ev.sessionId] ?: return
         noteGeneration(storedId, ev.payload)
+        if (ev.type == "session.info") noteQueueHeld(storedId, ev.payload)
         val store = stores[storedId] ?: return
         // Every handled frame is proof the turn is still alive. The janitor seals a run that
         // stops producing frames with no tool out (RUN_IDLE_SEAL_MS) — reasoning deltas count,
@@ -404,14 +422,11 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
         // failure's words. A gateway without it yields a layer-less failure — still a card.
         fun pFailure(): chat.keryx.core.model.TurnFailure? {
             if (pStr("status") != "error" && ev.type != "error") return null
+            // Hermes 1.0 sends the full surface (provider, model, resets_at, auth_kind, …); the
+            // core reader keeps every field and maps the code to a kind and a fix.
             val surface = p?.get("error_surface") as? kotlinx.serialization.json.JsonObject
             val words = pStr("error") ?: pStr("message") ?: pStr("text").orEmpty()
-            return chat.keryx.core.model.TurnFailure.fromWire(
-                layer = surface?.get("layer")?.primitiveOrNull?.contentOrNull,
-                code = surface?.get("code")?.primitiveOrNull?.contentOrNull,
-                retryable = surface?.get("retryable")?.primitiveOrNull?.booleanOrNull,
-                message = words.removePrefix("Error: ").trim(),
-            )
+            return chat.keryx.core.model.ErrorSurfaces.parse(surface, words)
         }
         // The gateway only continues the turn once an approval resolves (any client, or
         // timeout), so ANY further turn traffic for this session means the card is stale.
@@ -721,7 +736,42 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
         }
     }
 
-    private fun onSessionsChanged() = listRefresh.poke()
+    /**
+     * `sessions.changed` (Hermes 1.0 names what moved). A broadcast already seen (its per-profile
+     * `seq` is not newer) is skipped; deleted chats leave the lists at once with no read; a pure
+     * delete costs nothing more. Anything else pokes the coalesced quick read, whose list routes
+     * answer 304 when nothing really moved. The legacy empty `{}` is a full refresh, as before.
+     * [changedSessions] tells listeners which chats changed (empty set = unknown, assume any).
+     */
+    private val listSeqs = chat.keryx.core.protocol.ListChanges.SeqWatch()
+    private val _changedSessions = MutableSharedFlow<Set<String>>(extraBufferCapacity = 16)
+
+    /** Chats a `sessions.changed` named (empty = the gateway could not say; treat as all). */
+    val changedSessions: kotlinx.coroutines.flow.SharedFlow<Set<String>> = _changedSessions
+
+    private val _projectsChanged = MutableSharedFlow<Unit>(extraBufferCapacity = 4)
+
+    /** Fires on each new `projects.changed`: the Projects surface re-reads its tree. */
+    val projectsChanged: kotlinx.coroutines.flow.SharedFlow<Unit> = _projectsChanged
+
+    private fun onSessionsChanged(payload: kotlinx.serialization.json.JsonObject?) {
+        val change = chat.keryx.core.protocol.ListChanges.sessions(payload)
+        if (!listSeqs.isNew(change)) return
+        if (change.deleted.isNotEmpty()) {
+            _sessionRows.value = _sessionRows.value.filterNot { it.id in change.deleted }
+            _cronRows.value = _cronRows.value.filterNot { it.id in change.deleted }
+        }
+        _changedSessions.tryEmit(if (change.fullRefresh) emptySet() else change.changed + change.deleted)
+        if (change.deletesOnly) return
+        listRefresh.poke()
+    }
+
+    private fun onProjectsChanged(payload: kotlinx.serialization.json.JsonObject?) {
+        if (listSeqs.isNew(chat.keryx.core.protocol.ListChanges.projects(payload).let {
+                // Projects number their own seq per profile: keep them apart from the sessions'.
+                it.copy(seqs = it.seqs.mapKeys { (k, _) -> "projects:$k" })
+            })) _projectsChanged.tryEmit(Unit)
+    }
 
     /**
      * A socket just went live. Re-sync everything, because a reconnect is the one moment
@@ -748,6 +798,8 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
         // resume with the SAME id, and that id's numbered frames are what let it catch up.
         val priorLive = HashMap(storedToLive)
         val gen = replay.onReady(replayEpoch)
+        createTakesClient = true // a new socket may be a newer gateway
+        listSeqs.reset() // a restarted gateway counts its broadcasts from 1 again
         storedToLive.clear()
         liveToStored.clear()
         // It didn't blink (2.16): an open or mid-turn session the gateway can replay catches up
@@ -775,6 +827,11 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
         lastFrameAt.clear()
         scope.launch { refreshSessions() }
         scope.launch {
+            // Hermes 1.0 (`gateway.ready.resumed_handshake`): ONE `client.hello` carries the
+            // capabilities and every caught-up session's replay window, instead of a
+            // client.capabilities call plus one session.events.since per session. A refusal
+            // (older owner, -32601) falls back to the old sequence on the same socket.
+            val hello = helloOnReady(replayEpoch, seamless.values.toList())
             // Re-open what the user actually has open. Sessions are only in `stores` once
             // something opened them, so this is bounded by what this run has touched.
             stores.entries.toList().forEach { (storedId, st) ->
@@ -790,7 +847,7 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
                 // another session's re-read.
                 launch {
                     val live = seamless[storedId]
-                    if (live != null && catchUp(storedId, st, live, gen, wasBusy = storedId in wasBusy)) {
+                    if (live != null && catchUp(storedId, st, live, gen, wasBusy = storedId in wasBusy, hello = hello)) {
                         return@launch
                     }
                     runCatching { rehydrate(storedId, st, abandonTurn = true) }
@@ -813,18 +870,68 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
      * session came back as a new runtime, the ring overflowed or forgot it, the gateway
      * restarted, or it is too old to replay at all.
      */
+    /**
+     * The folded reconnect (Hermes 1.0 `client.hello`), sent only when this socket's ready said
+     * `resumed_handshake`. Null = the old path: the socket did not offer it, or the hello was
+     * refused — in which case the capabilities are declared the old way right here, so a refused
+     * hello never leaves the connection without `server_requests`.
+     */
+    private suspend fun helloOnReady(
+        replayEpoch: String?,
+        liveIds: List<String>,
+    ): chat.keryx.core.protocol.ClientHandshake.Hello? {
+        val r = rpc ?: return null
+        if (!r.resumedHandshake) return null
+        val watermarks = synchronized(pumpLock) {
+            liveIds.mapNotNull { sid -> replay.watermark(sid)?.let { sid to it } }.toMap()
+        }
+        val res = runCatching {
+            r.request(
+                "client.hello",
+                chat.keryx.core.protocol.ClientHandshake.helloParams(r.capabilitiesParams(), replayEpoch, watermarks),
+                timeoutMs = 20_000,
+            )
+        }.getOrElse { e ->
+            android.util.Log.w("KeryxGw", "client.hello refused, using the per-session catch-up: ${e.message}")
+            r.advertiseCapabilities()
+            return null
+        }
+        r.noteCapabilities(res["capabilities_result"] as? kotlinx.serialization.json.JsonObject)
+        val hello = chat.keryx.core.protocol.ClientHandshake.hello(res)
+        // Questions for sessions this phone is not replaying: no replayed frame can clear them,
+        // so they go to their handlers now (the replayed sessions get theirs after their frames).
+        hello.openRequests
+            .filter { req -> (req["params"] as? kotlinx.serialization.json.JsonObject)?.get("session_id")
+                ?.primitiveOrNull?.contentOrNull !in hello.windows.keys }
+            .let { ReplayLedger.openRequests(kotlinx.serialization.json.JsonArray(it)) }
+            .forEach(::onServerRequest)
+        android.util.Log.w("KeryxGw", "client.hello: ${hello.windows.size} replay windows, ${hello.openRequests.size} open requests")
+        return hello
+    }
+
     private suspend fun catchUp(
         storedId: String,
         st: SessionStore,
         priorLive: String,
         gen: Long,
         wasBusy: Boolean,
+        /** The `client.hello` answer when this reconnect was folded; null = ask per session. */
+        hello: chat.keryx.core.protocol.ClientHandshake.Hello? = null,
     ): Boolean {
         val plan = try {
             val rpc = rpc ?: error("gateway not connected")
             val live = attach(storedId)
             if (live != priorLive) {
                 ReplayLedger.Plan.Reload("resumed as a new runtime")
+            } else if (hello != null) {
+                // The window the hello already carried, read by the same planner.
+                val (epoch, since) = synchronized(pumpLock) { replay.epoch to replay.watermark(live) }
+                val w = hello.windows[live]
+                when {
+                    w == null -> ReplayLedger.Plan.Reload("client.hello carried no window")
+                    w.error != null -> ReplayLedger.Plan.Reload("client.hello: ${w.error}")
+                    else -> ReplayLedger.plan(epoch, since, Result.success(w.window))
+                }
             } else {
                 val (epoch, since) = synchronized(pumpLock) { replay.epoch to replay.watermark(live) }
                 val res = runCatching {
@@ -897,14 +1004,16 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
         val rest = rest ?: return
         val want = st.history.value.loaded.coerceIn(HISTORY_PAGE, 500)
         val body = rest.messagesRaw(storedId, limit = want, profile = profileFor(storedId)).getOrThrow()
-        val rows = rest.parseMessages(body)
+        val page = rest.parsePage(body)
+        val rows = page.rows
         // The persisted page supersedes the folded live rows; swapped in the same publish so
         // the timeline never paints the gap between dropping one and drawing the other. Under
         // the pump's lock: a frame landing mid-swap must not see half of it.
         synchronized(pumpLock) {
             if (abandonTurn) st.abandonTurnQuietly()
             if (!st.isStreaming) st.dropPersistedTwinsQuietly()
-            st.setHistory(rows, more = rows.size >= want)
+            st.setHistory(rows, more = pageHasMore(page, want))
+            st.notePage(page)
         }
         st.hydrated = true
         // The re-read is the freshest page there is; it is what the next cold open should paint.
@@ -964,6 +1073,25 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
     private val fullReadOnReturn = scope.launch {
         foreground.collect { fg ->
             if (fg && _sessionRows.value.isNotEmpty()) listRefresh.poke()
+        }
+    }
+
+    // ---- presence (Hermes 1.0 `client.activity`) ------------------------------------------
+    /**
+     * Tell the gateway which chats are on this phone's screen, so a plugin (or Hermes itself)
+     * can skip a push for a chat the user is already reading. Sent only on a connection whose
+     * capabilities answer said `client_activity: true`; each report replaces the last. Called on
+     * foreground/background and whenever an open chat gains or loses its last reader.
+     */
+    private fun reportActivity() {
+        val r = rpc ?: return
+        if (!r.capabilities.value.clientActivity) return
+        val away = !foreground.value
+        val open = stores.entries.filter { it.value.followers > 0 }.map { storedToLive[it.key] ?: it.key }
+        scope.launch {
+            runCatching {
+                r.request("client.activity", chat.keryx.core.protocol.ClientHandshake.activityParams(open, 0.0, away), timeoutMs = 10_000)
+            }.onFailure { android.util.Log.w("KeryxGw", "client.activity refused: ${it.message}") }
         }
     }
 
@@ -1156,6 +1284,7 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
             storedToLive[storedId] = live
             liveToStored[live] = storedId
             noteGeneration(storedId, res)
+            noteQueueHeld(storedId, res)
             showReasoningOn(live)
             // Resuming a session compaction rotated out resumes its TIP: the gateway follows
             // the lineage (tui_gateway `_resume_follow_tip`) and says where it landed in
@@ -1228,6 +1357,7 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
             model = res.strOrNull("model").orEmpty(),
             compactAt = res["compact_at"]?.primitiveOrNull?.longOrNull ?: 0L,
         )
+        fillCompactAt(storedId)
     }
 
     /** Fill in a session's model from `session.active_list` (its rows carry `model`). */
@@ -1270,19 +1400,23 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
         // so a message undone or archived elsewhere shows for one round trip, then goes.
         if (!st.painted) readCachedPage(storedId)?.let { rows ->
             st.setHistory(rows, more = true)
+            st.forgetPaging()
             st.painted = true
             android.util.Log.w("KeryxPerf", "open ${storedId.take(8)}: painted ${rows.size} rows from cache in ${android.os.SystemClock.uptimeMillis() - t0} ms")
         }
         rest.messagesRaw(storedId, limit = HISTORY_PAGE, profile = profileFor(storedId)).onSuccess { body ->
             // A body that isn't the messages JSON (a proxy's login page) keeps what's painted.
-            val rows = runCatching { rest.parseMessages(body) }.getOrElse {
+            val page = runCatching { rest.parsePage(body) }.getOrElse {
                 android.util.Log.w("KeryxPerf", "open ${storedId.take(8)}: unreadable page: ${it.message}")
                 return@onSuccess
             }
+            val rows = page.rows
             // A full page means there is almost certainly more behind it. Being wrong here is
             // cheap and self-correcting: the next page comes back empty and the affordance
-            // retires itself.
-            st.setHistory(rows, more = rows.size >= HISTORY_PAGE)
+            // retires itself. Hermes 1.0 says so itself (`has_more`); a "no" with a cursor still
+            // in hand is not trusted over the full-page rule.
+            st.setHistory(rows, more = pageHasMore(page, HISTORY_PAGE))
+            st.notePage(page)
             st.hydrated = true
             android.util.Log.w("KeryxPerf", "open ${storedId.take(8)}: wire page ${rows.size} rows in ${android.os.SystemClock.uptimeMillis() - t0} ms" +
                 (if (st.painted) " (cache painted first)" else " (no cache — first open on this phone)"))
@@ -1327,13 +1461,30 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
         if (st.history.value.loading || !st.history.value.hasMore) return@runCatching
         val rest = rest ?: error("gateway not connected")
         st.historyLoading(true)
-        val rows = try {
-            rest.messages(sessionId, limit = HISTORY_PAGE, offset = st.historyOffset(), profile = profileFor(sessionId)).getOrThrow()
+        // Hermes 1.0: by `before_cursor` (durable row ids, stable across a compaction or a
+        // set-aside tail); an older gateway, or a cache-painted page, by offset as before.
+        val cursor = st.olderCursor?.takeIf { st.cursorPaging }
+        val page = try {
+            if (cursor != null) {
+                rest.parsePage(rest.messagesRaw(sessionId, limit = HISTORY_PAGE, beforeCursor = cursor, profile = profileFor(sessionId)).getOrThrow())
+            } else {
+                rest.parsePage(rest.messagesRaw(sessionId, limit = HISTORY_PAGE, offset = st.historyOffset(), profile = profileFor(sessionId)).getOrThrow())
+            }
         } catch (e: Exception) {
             st.historyLoading(false)
             throw e
         }
-        st.prependHistory(rows, more = rows.size >= HISTORY_PAGE)
+        st.prependHistory(page.rows, more = pageHasMore(page, HISTORY_PAGE))
+        // An offset page's cursor is just as good: from here on the walk goes by cursor.
+        st.notePage(page)
+    }
+
+    /** More history behind [page]? The server's `has_more` when it pages by cursor and still
+     *  hands one back; otherwise the full-page rule (beta.19 keeps walking until a short page). */
+    private fun pageHasMore(page: chat.keryx.core.protocol.MessagePage, asked: Int): Boolean = when {
+        page.cursorPaging && page.nextCursor == null -> page.hasMore == true && page.rows.size >= asked
+        page.cursorPaging && page.hasMore != null -> page.hasMore == true
+        else -> page.rows.size >= asked
     }
 
     // ---- ChatRepository -------------------------------------------------------------
@@ -1484,6 +1635,7 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
 
     private fun startFollowing(storedId: String, st: SessionStore) {
         st.followers++
+        if (st.followers == 1) reportActivity()
         if (st.followJob?.isActive == true) return
         st.followJob = scope.launch { followElsewhere(storedId, st) }
     }
@@ -1491,6 +1643,7 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
     private fun stopFollowing(st: SessionStore) {
         st.followers = (st.followers - 1).coerceAtLeast(0)
         if (st.followers == 0) {
+            reportActivity()
             st.followJob?.cancel()
             st.followJob = null
             // Nobody follows it now, so nothing would ever clear the words: the next open
@@ -1830,6 +1983,44 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
      * notification watcher reads — it must never cost the gateway a live agent per row. A
      * store that is already hydrated answers from memory instead.
      */
+    // ---- scheduled-job chats (3.2 "Continue in a new chat") ------------------------------
+
+    /**
+     * Is [sessionId] a scheduled job's run (source `cron`)? Such a chat only runs its job — a
+     * typed message is refused `cron_session_read_only` — so the UI offers "Continue in a new
+     * chat" instead of the composer. Read from the rows this phone holds; false when unknown.
+     */
+    fun isCronChat(sessionId: String): Boolean {
+        val id = forwarded(sessionId)
+        return _cronRows.value.any { it.id == id } ||
+            _sessionRows.value.any { it.id == id && chat.keryx.core.model.CronContinuation.isCronSource(it.source) }
+    }
+
+    /** [isCronChat] as a flow, for a screen that opens before the lists land. */
+    fun cronChat(sessionId: String): Flow<Boolean> =
+        combine(_cronRows, _sessionRows) { _, _ -> isCronChat(sessionId) }.distinctUntilChanged()
+
+    /**
+     * Start a new chat whose first message quotes the run's final report (and [note], the user's
+     * own words, if any), and send it. Returns the new chat's id. Fails when the run has no
+     * report to quote.
+     */
+    suspend fun continueCronInNewChat(sessionId: String, note: String? = null): Result<String> = runCatching {
+        val id = forwarded(sessionId)
+        val held = peekLatest(id, 40)
+        val report = chat.keryx.core.model.CronContinuation.finalReport(held)
+            ?: error("this run has no report to continue from")
+        val row = (_cronRows.value + _sessionRows.value).firstOrNull { it.id == id }
+        val job = row?.title?.takeIf { it.isNotBlank() }
+        val newId = createSession(title = job?.let { "Re: $it" }, cwd = null).getOrThrow()
+        sendMessage(newId, chat.keryx.core.model.CronContinuation.firstMessage(report, job, note))
+        newId
+    }
+
+    /** config.yaml problems for [profile] (Hermes 1.0 `GET /api/config/issues`); see [configIssues]. */
+    suspend fun configIssues(profile: String? = null): chat.keryx.core.model.Routed<List<chat.keryx.core.model.ConfigIssue>> =
+        rest?.configIssues(profile) ?: chat.keryx.core.model.Routed.Failed("The gateway isn't connected.")
+
     suspend fun peekLatest(sessionId: String, n: Int): List<Message> {
         stores[sessionId]?.takeIf { it.hydrated }?.messages?.value?.let { held ->
             if (held.isNotEmpty()) return held.takeLast(n)
@@ -2563,7 +2754,7 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
         }
         // A genuine miss: mint the ONE forever chat. Hidden from the global list at birth;
         // follow_profile_config so a resume never restores a stale model pin from the row.
-        val created = rpc.request("session.create", buildJsonObject {
+        val created = createSessionNamed(rpc, buildJsonObject {
             putProfile(bot)
             put("title", JsonPrimitive(chat.keryx.core.model.BotRoster.CANONICAL_TITLE))
             put("hidden", JsonPrimitive(true))
@@ -3455,13 +3646,72 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
         }
     }
 
-    suspend fun interruptTurn(sessionId: String): Result<Unit> = runCatching {
+    // ---- Stop holds the queue (Hermes 1.0 `hold_queue`) -----------------------------------
+    // A person's Stop keeps the messages queued behind the turn queued, until Resume or their next
+    // send. Only an owner whose snapshot carries `queue_held` (even false) knows the key; an older
+    // one refuses it, so it is sent only to sessions that have shown it.
+    private val queueHoldSupported: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
+    private val queueHeldFlows = java.util.concurrent.ConcurrentHashMap<String, MutableStateFlow<Boolean>>()
+    private fun queueHeldFlow(storedId: String) = queueHeldFlows.getOrPut(storedId) { MutableStateFlow(false) }
+
+    private fun noteQueueHeld(storedId: String, o: kotlinx.serialization.json.JsonObject?) {
+        val p = o?.get("queue_held") as? JsonPrimitive ?: return
+        if (p is kotlinx.serialization.json.JsonNull) return
+        queueHoldSupported += storedId
+        queueHeldFlow(storedId).value = p.booleanOrNull == true
+    }
+
+    /** True while a Stop is holding this chat's queued messages (resume with [resumeQueue]). */
+    fun queueHeld(sessionId: String): StateFlow<Boolean> = queueHeldFlow(forwarded(sessionId))
+
+    /** Whether this chat's gateway holds the queue on Stop (it has said `queue_held` at least once). */
+    fun queueHoldSupported(sessionId: String): Boolean = forwarded(sessionId) in queueHoldSupported
+
+    /** Release the messages a Stop held and let them run (`prompt.resume_queue`; a no-op when
+     *  nothing is held). Fails on a gateway without the hold. */
+    suspend fun resumeQueue(sessionId: String): Result<Unit> = runCatching {
+        val rpc = rpc ?: error("gateway not connected")
+        val storedId = forwarded(sessionId)
+        check(storedId in queueHoldSupported) { "this gateway does not hold the queue" }
+        val live = attach(sessionId)
+        rpc.request("prompt.resume_queue", buildJsonObject {
+            put("session_id", JsonPrimitive(live))
+            profileFor(storedId)?.let { put("profile", JsonPrimitive(it)) }
+        })
+        queueHeldFlow(storedId).value = false
+    }
+
+    /** [holdQueue]: a person's Stop (the default) keeps queued messages waiting where the gateway
+     *  supports it; pass false for an interrupt that exists to reach the queue. */
+    /**
+     * `session.create` naming this app (Hermes 1.0 `client`, owners advertising
+     * `session-client-v1`). An older owner refuses the unknown key (4000) — that create is sent
+     * again without it and this connection stops sending it. A refused create made nothing, so
+     * the retry never doubles a chat.
+     */
+    @Volatile private var createTakesClient = true
+
+    private suspend fun createSessionNamed(rpc: GatewayRpc, params: kotlinx.serialization.json.JsonObject): kotlinx.serialization.json.JsonObject {
+        val id = rpc.identity()
+        if (id == null || !createTakesClient) return rpc.request("session.create", params)
+        return try {
+            rpc.request("session.create", kotlinx.serialization.json.JsonObject(params + ("client" to id)))
+        } catch (e: GatewayRpc.RpcException) {
+            if (e.code !in CREATE_KEY_REFUSALS) throw e
+            createTakesClient = false
+            rpc.request("session.create", params)
+        }
+    }
+
+    suspend fun interruptTurn(sessionId: String, holdQueue: Boolean = true): Result<Unit> = runCatching {
         val rpc = rpc ?: error("gateway not connected")
         val live = attach(sessionId)
+        val hold = holdQueue && forwarded(sessionId) in queueHoldSupported
         withGeneration(sessionId) { gen ->
             rpc.request("session.interrupt", buildJsonObject {
                 put("session_id", JsonPrimitive(live))
                 gen?.let { put("execution_generation", JsonPrimitive(it)) }
+                if (hold) put("hold_queue", JsonPrimitive(true))
             })
         }
         // The stop is cooperative and the turn's own `message.complete` is what seals the
@@ -3532,7 +3782,7 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
     /** [expectedRequestId]: the request a notification was posted for. When the pending one is
      *  a different request (the first expired, the agent asked again), nothing is answered:
      *  a retried shade tap must not approve a command its notice never showed. */
-    override suspend fun respondApproval(sessionId: String, choice: String, expectedRequestId: String?): Result<Boolean> = runCatching {
+    override suspend fun respondApproval(sessionId: String, choice: String, expectedRequestId: String?, reason: String?): Result<Boolean> = runCatching {
         val rpc = rpc ?: error("gateway not connected")
         val live = attach(sessionId)
         if (!expectedRequestId.isNullOrBlank() && asks.approval(sessionId).value?.requestId != expectedRequestId) {
@@ -3555,11 +3805,17 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
             asks.promptAnswered(forwarded(sessionId), pending)
             return@runCatching r.strOrNull("status") == "resolved"
         }
+        val card = asks.approval(sessionId).value
         val res = rpc.request("approval.respond", buildJsonObject {
             put("session_id", JsonPrimitive(live))
             put("choice", JsonPrimitive(choice))
-            asks.approval(sessionId).value?.requestId?.takeIf { it.isNotBlank() }
+            card?.requestId?.takeIf { it.isNotBlank() }
                 ?.let { put("request_id", JsonPrimitive(it)) }
+            // Hermes 1.0: a deny on a folder or site card may say why. Only on those cards, so a
+            // gateway that predates them (whose cards are all commands) never sees the key.
+            if (choice == "deny" && card?.takesReason == true) {
+                reason?.trim()?.takeIf { it.isNotEmpty() }?.let { put("reason", JsonPrimitive(it)) }
+            }
         })
         asks.setApproval(sessionId, null)
         // resolved=0 means the wait already failed closed (approvals.timeout) — the caller
@@ -3615,6 +3871,52 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
             // compactions, the session's token totals — read for the context sheet.
             chat.keryx.core.model.SessionUsage.fold(it, usage, System.currentTimeMillis())
         }
+        fillCompactAt(storedId)
+    }
+
+    // ---- the compaction marker without `compact_at` (Hermes 1.0) --------------------------
+    // `compact_at` only ever came from keryx-stream's side routes; on Hermes 1.0 the socket is
+    // relayed to the gateway, which never sends it, and the ring's marker went dark. Stock
+    // fallback: the profile's `compression` config (GET /api/config), turned into the trigger the
+    // way Hermes computes it ([chat.keryx.core.model.CompactionTrigger]). Cached per profile.
+    private val compressionConfigs = java.util.concurrent.ConcurrentHashMap<String, Pair<Long, chat.keryx.core.model.CompressionConfig>>()
+    private val compactFill = java.util.concurrent.ConcurrentHashMap.newKeySet<String>()
+
+    private suspend fun compressionConfig(profile: String?): chat.keryx.core.model.CompressionConfig? {
+        val key = profile.orEmpty()
+        val now = System.currentTimeMillis()
+        compressionConfigs[key]?.takeIf { now - it.first < COMPRESSION_CONFIG_TTL_MS }?.let { return it.second }
+        val r = rest ?: return null
+        val body = when (val got = r.routed("GET", "/api/config" + (profile?.takeIf { it.isNotBlank() }
+            ?.let { "?profile=" + java.net.URLEncoder.encode(it, "UTF-8") } ?: ""))) {
+            is chat.keryx.core.model.Routed.Ok -> got.value
+            else -> return null
+        }
+        val cfg = runCatching {
+            chat.keryx.core.model.CompactionTrigger.config(kotlinx.serialization.json.Json.parseToJsonElement(body))
+        }.getOrNull() ?: return null
+        compressionConfigs[key] = now to cfg
+        return cfg
+    }
+
+    /** Derive [chat.keryx.core.model.SessionMeta.compactAt] when the gateway gave none but the
+     *  window is known. One read in flight per session; the config read is cached per profile. */
+    private fun fillCompactAt(storedId: String) {
+        val m = meta(storedId).value
+        if (m.compactAt > 0L || m.contextMax <= 0L) return
+        if (!compactFill.add(storedId)) return
+        scope.launch {
+            try {
+                val cfg = compressionConfig(profileFor(storedId)) ?: return@launch
+                val flow = meta(storedId)
+                val cur = flow.value
+                if (cur.compactAt > 0L || cur.contextMax <= 0L) return@launch
+                val at = chat.keryx.core.model.CompactionTrigger.tokens(cfg, cur.contextMax, cur.model)
+                if (at > 0L) flow.value = cur.copy(compactAt = at)
+            } finally {
+                compactFill.remove(storedId)
+            }
+        }
     }
 
     override suspend fun setTyping(sessionId: String, typing: Boolean) { /* not surfaced */ }
@@ -3646,6 +3948,7 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
         pumpJob?.cancel()
         requestJob?.cancel()
         stateJob?.cancel()
+        activityJob?.cancel()
         dropLiveState()
         rest = null
         _linkState.value = chat.keryx.core.model.LinkState.DISCONNECTED
@@ -3682,7 +3985,7 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
     ): Result<String> = runCatching {
         val rpc = rpc ?: error("gateway not connected")
         val onProfile = profile?.takeIf { !it.isDefault }
-        val res = rpc.request("session.create", buildJsonObject {
+        val res = createSessionNamed(rpc, buildJsonObject {
             put("cols", JsonPrimitive(100))
             if (!title.isNullOrBlank()) put("title", JsonPrimitive(title))
             if (!cwd.isNullOrBlank()) put("cwd", JsonPrimitive(cwd))

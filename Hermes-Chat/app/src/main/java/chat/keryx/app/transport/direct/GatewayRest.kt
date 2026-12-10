@@ -142,7 +142,7 @@ class GatewayRest(
         /** The gateway's own vocabulary: `exclude` (default) · `only` · `include`. */
         archived: String = "exclude",
     ): Result<List<SessionRow>> =
-        get(
+        getConditional(
             "/api/sessions?limit=${limit.coerceAtMost(100)}&offset=$offset&order=recent" +
                 (if (archived == "exclude") "" else "&archived=$archived") +
                 (if (sources.isEmpty()) "" else "&sources=" + sources.joinToString(",")) +
@@ -185,7 +185,7 @@ class GatewayRest(
         limit: Int = 50,
         sources: List<String> = emptyList(),
     ): Result<List<SessionRow>> =
-        get(
+        getConditional(
             "/api/profiles/sessions?profile=all&order=recent&limit=${limit.coerceAtMost(500)}" +
                 (if (sources.isEmpty()) "" else "&sources=" + sources.joinToString(","))
         ).mapCatching { body ->
@@ -257,51 +257,20 @@ class GatewayRest(
         offset: Int = 0,
         newestFirst: Boolean = true,
         profile: String? = null,
+        /** Hermes 1.0 cursor paging; see [sessionMessagesQuery]. */
+        beforeCursor: String? = null,
     ): Result<String> =
         get(
-            "/api/sessions/$sessionId/messages?" + sessionMessagesQuery(limit, offset, newestFirst) +
+            "/api/sessions/$sessionId/messages?" + sessionMessagesQuery(limit, offset, newestFirst, beforeCursor) +
                 profileQuery(profile)
         )
 
-    /** One parser for a page, whether it came off the wire or out of the cache. */
-    fun parseMessages(body: String): List<MessageRow> {
-            val rows = json.parseToJsonElement(body).jsonObject["messages"]?.jsonArray ?: JsonArray(emptyList())
-            return rows.mapNotNull { el ->
-                val o = el as? JsonObject ?: return@mapNotNull null
-                MessageRow(
-                    id = (o["id"] as? JsonPrimitive)?.longOrNull ?: return@mapNotNull null,
-                    role = o.str("role") ?: "assistant",
-                    content = o.textContent(),
-                    toolName = o.str("tool_name"),
-                    timestamp = o.epochMs("timestamp"),
-                    reasoning = o.str("reasoning") ?: o.str("reasoning_content"),
-                    toolCallId = o.str("tool_call_id"),
-                    toolCalls = (o["tool_calls"] as? JsonArray)?.mapNotNull { tc ->
-                        val call = tc as? JsonObject ?: return@mapNotNull null
-                        val fn = call["function"] as? JsonObject ?: return@mapNotNull null
-                        RestToolCall(
-                            id = call.str("id") ?: call.str("call_id") ?: return@mapNotNull null,
-                            name = fn.str("name") ?: return@mapNotNull null,
-                            argumentsJson = fn.str("arguments") ?: "{}",
-                        )
-                    } ?: emptyList(),
-                    displayKind = o.str("display_kind"),
-                    displayText = (o["display_metadata"] as? JsonObject)?.str("display_text"),
-                    // `display_metadata.reactions`: [{emoji, author, at}] — Tapback rows the
-                    // gateway persists per author (the desktop's and the react tool's writes
-                    // both land here).
-                    reactions = ((o["display_metadata"] as? JsonObject)
-                        ?.get("reactions") as? JsonArray)
-                        ?.mapNotNull { r ->
-                            val ro = r as? JsonObject ?: return@mapNotNull null
-                            val emoji = ro.str("emoji") ?: return@mapNotNull null
-                            chat.keryx.core.model.RawReaction(emoji, ro.str("author") ?: "user")
-                        } ?: emptyList(),
-                    interrupted = ((o["display_metadata"] as? JsonObject)?.get("interrupted") as? JsonPrimitive)
-                        ?.contentOrNull == "true",
-                )
-            }
-    }
+    /** One parser for a page, whether it came off the wire or out of the cache. The row shape
+     *  lives in core ([chat.keryx.core.protocol.MessageRows]) where it is unit-tested. */
+    fun parseMessages(body: String): List<MessageRow> = chat.keryx.core.protocol.MessageRows.parse(body)
+
+    /** A page with its paging facts (Hermes 1.0 `pagination.next_cursor` / `has_more`). */
+    fun parsePage(body: String): chat.keryx.core.protocol.MessagePage = chat.keryx.core.protocol.MessageRows.page(body)
 
     /** One hit from the gateway's FTS index: the session, plus the line that matched. */
     data class SearchHit(
@@ -705,6 +674,44 @@ class GatewayRest(
         }
     }
 
+    /**
+     * Conditional GET for the list routes (Hermes 1.0 #165247): the gateway hashes the exact list
+     * body into an ETag and answers `304` with no body when nothing moved. The last body per path
+     * is kept in memory and handed back on a 304, so callers parse as before and a reconnect that
+     * changed nothing costs a header. An older gateway sends no ETag; nothing is kept for it.
+     */
+    private val listCache = java.util.concurrent.ConcurrentHashMap<String, Pair<String, String>>()
+
+    /** Whether the last [getConditional] of [path] came back 304 (nothing changed). */
+    fun lastWasNotModified(path: String): Boolean = notModified[path] == true
+    private val notModified = java.util.concurrent.ConcurrentHashMap<String, Boolean>()
+
+    internal suspend fun getConditional(path: String): Result<String> = withContext(Dispatchers.IO) {
+        runCatching {
+            val held = listCache[path]
+            fun run(hdr: Pair<String, String>?): Triple<Int, String, String?> {
+                val req = Request.Builder().url(base + path).get()
+                    .apply { hdr?.let { header(it.first, it.second) } }
+                    .apply { held?.let { header("If-None-Match", it.first) } }
+                    .build()
+                return client.newCall(req).execute().use { resp ->
+                    Triple(resp.code, resp.body?.string().orEmpty(), resp.header("ETag"))
+                }
+            }
+            var r = run(authHeader())
+            if (r.first == 401 && auth?.nativeMode == true && auth.bearer(base, force = true) != null) r = run(authHeader())
+            val (code, body, etag) = r
+            if (code == 304 && held != null) {
+                notModified[path] = true
+                return@runCatching held.second
+            }
+            notModified[path] = false
+            if (code !in 200..299) error("HTTP $code for $path" + body.take(160).let { if (it.isBlank()) "" else " — $it" })
+            if (!etag.isNullOrBlank()) listCache[path] = etag to body else listCache.remove(path)
+            body
+        }
+    }
+
     private suspend fun send(method: String, path: String, jsonBody: String?): Result<String> =
         exchange(method, path, jsonBody).mapCatching { (code, body) ->
             // Carry the server's own words into the failure: "HTTP 404" alone sent us
@@ -740,25 +747,6 @@ class GatewayRest(
     /** Server timestamps are REAL epoch seconds (may be fractional); the app runs on millis. */
     private fun JsonObject.epochMs(key: String): Long =
         (((this[key] as? JsonPrimitive)?.doubleOrNull) ?: 0.0).let { (it * 1000).toLong() }
-
-    private fun imagePlaceholders(text: String): String =
-        if ("[image]" !in text) text
-        else text.lines().joinToString("\n") { if (it.trim() == "[image]") "🖼 image" else it }.trim()
-
-    /** `content` is a plain string OR a multimodal part array — flatten to displayable text. */
-    private fun JsonObject.textContent(): String {
-        val el = this["content"] ?: return ""
-        return when (el) {
-            is JsonArray -> el.joinToString("\n") { part ->
-                val p = (part as? JsonObject) ?: return@joinToString ""
-                p.str("text") ?: p.str("content") ?: if (p.str("type") == "image_url") "🖼 image" else ""
-            }.trim()
-            // Hermes stores dict content as-is; show its text if it has one.
-            is JsonObject -> el.str("text") ?: el.str("content") ?: ""
-            // `inline_images=false` (the page query) sends each image as an "[image]" line.
-            else -> (el as? JsonPrimitive)?.contentOrNull?.let(::imagePlaceholders) ?: ""
-        }
-    }
 }
 
 /** The most a media or file download reads into memory. */

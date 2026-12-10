@@ -171,7 +171,7 @@ class DemoTransport(private val scope: CoroutineScope) : ChatTransport, GatewayC
     override fun pendingApproval(sessionId: String): Flow<ApprovalRequest?> = approvalOf(sessionId)
 
     /** The visitor's answer: the card goes, and the job carries on the way that answer leads. */
-    override suspend fun respondApproval(sessionId: String, choice: String, expectedRequestId: String?): Result<Boolean> {
+    override suspend fun respondApproval(sessionId: String, choice: String, expectedRequestId: String?, reason: String?): Result<Boolean> {
         val ask = DemoScript.sessions.firstOrNull { it.id == sessionId }?.ask ?: return Result.success(false)
         val card = approvalOf(sessionId)
         val open = card.value ?: return Result.success(false)

@@ -274,6 +274,31 @@ internal class SessionStore(
     /** Rows fetched so far = the offset the next (older) page starts at. */
     fun historyOffset(): Int = hydratedRows.size
 
+    /**
+     * Hermes 1.0 cursor paging (3.2): the `before_cursor` for the page older than everything
+     * held, from the newest page read ([notePage] after [setHistory]) and then each older page.
+     * Durable row ids, so a compaction or a set-aside tail between two pages never shifts it the
+     * way the row-count offset shifts. Null with [cursorPaging] true = the start of the chat.
+     */
+    @Volatile var olderCursor: String? = null
+        private set
+
+    /** The gateway pages by cursor (its last page carried the `next_cursor` key). */
+    @Volatile var cursorPaging: Boolean = false
+        private set
+
+    /** Take the paging facts of the page just applied (the newest page, or an older one). */
+    fun notePage(page: chat.keryx.core.protocol.MessagePage) {
+        cursorPaging = page.cursorPaging
+        olderCursor = page.nextCursor
+    }
+
+    /** A page from the disk cache: its cursor is unknown, so offset paging until the wire's. */
+    fun forgetPaging() {
+        cursorPaging = false
+        olderCursor = null
+    }
+
     /** The messages the held rows draw as. Fewer than the rows whenever tool results fold into
      *  their calls, so a tool-heavy page of 120 rows can be only a few dozen messages. */
     fun drawnCount(): Int = hydratedMessages.size
