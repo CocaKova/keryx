@@ -103,10 +103,12 @@ fun Modifier.trackKeryxPress(): Modifier = composed {
         }
 }
 
-/** The grow's timing: unhurried, with Material's emphasized curves — in decelerates, out accelerates. */
+/** The grow's timing: unhurried, with Material's emphasized curves — in decelerates, and out settles onto where it came from. */
 object RevealMotion {
     val open: TweenSpec<Float> = tween(560, easing = CubicBezierEasing(0.05f, 0.7f, 0.1f, 1f))
-    val close: TweenSpec<Float> = tween(400, easing = CubicBezierEasing(0.3f, 0f, 0.8f, 0.15f))
+    // 3.2: the way home decelerates onto its row. The old curve held the page nearly whole and
+    // dropped it in the last frames, so the fold was never seen arriving.
+    val close: TweenSpec<Float> = tween(380, easing = CubicBezierEasing(0.4f, 0f, 0.2f, 1f))
 }
 
 /** A rounded rectangle somewhere inside the layer — the container's edge mid-flight. */
@@ -145,9 +147,16 @@ fun Modifier.containerReveal(
     hostAt: () -> Offset,
     surface: Color,
     cornerPx: Float,
-): Modifier = this
+): Modifier = composed {
+    // Which way it is going, read off the progress itself so no caller has to say. The way home
+    // (3.2) must stay solid until it has folded down onto what opened it: fading on the opening
+    // curve, the page was gone while still half the screen wide, and never met its row.
+    val way = remember { floatArrayOf(0f, 0f) } // [last progress, 1 when closing]
+    this
     .graphicsLayer {
         val g = progress().coerceIn(0f, 1f)
+        if (g < way[0] - 0.0005f) way[1] = 1f else if (g > way[0] + 0.0005f) way[1] = 0f
+        way[0] = g
         val h = hostAt()
         // Arc motion: the horizontal edges lead, the vertical ones follow.
         val gx = 1f - (1f - g) * (1f - g)          // ease-out: quick to widen
@@ -167,11 +176,11 @@ fun Modifier.containerReveal(
         clip = true
     }
     // The container fades in with the content: no solid box on the first frames.
-    .drawBehind { drawRect(surface, alpha = smooth(0f, 0.45f, progress())) }
+    .drawBehind { drawRect(surface, alpha = if (way[1] == 1f) smooth(0f, 0.08f, progress()) else smooth(0f, 0.45f, progress())) }
     .graphicsLayer {
         val g = progress().coerceIn(0f, 1f)
         val h = hostAt()
-        alpha = smooth(0.12f, 0.6f, g)
+        alpha = if (way[1] == 1f) smooth(0f, 0.08f, g) else smooth(0.12f, 0.6f, g)
         val s = lerp(0.92f, 1f, g)
         scaleX = s
         scaleY = s
@@ -183,6 +192,7 @@ fun Modifier.containerReveal(
         }
         compositingStrategy = CompositingStrategy.ModulateAlpha
     }
+}
 
 /** The floor under a blooming place: dims a little as the place comes forward. */
 fun Modifier.revealScrim(progress: () -> Float): Modifier =
