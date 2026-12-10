@@ -4,6 +4,7 @@ import chat.keryx.app.R
 import androidx.compose.ui.res.stringResource
 import android.annotation.SuppressLint
 import android.content.Intent
+import android.view.View
 import android.webkit.WebResourceRequest
 import android.webkit.WebSettings
 import android.webkit.WebView
@@ -310,6 +311,14 @@ private fun ArtifactWebView(
                         }
                         return true
                     }
+
+                    // The deferred load above boots a page with a real viewport, but a page that
+                    // sizes late — or a view resized away and back after load — can still end up
+                    // drawing 0x0. Nudge it once the document is finished: a page that re-checks
+                    // its size on `resize` heals; one that does not was already sized right.
+                    override fun onPageFinished(view: WebView?, url: String?) {
+                        view?.evaluateJavascript("window.dispatchEvent(new Event('resize'))", null)
+                    }
                 }
                 view = this
             }
@@ -319,7 +328,33 @@ private fun ArtifactWebView(
             // and throw away the scroll; a reload that fetched new bytes must.
             if (wv.tag != html) {
                 wv.tag = html
-                wv.loadDataWithBaseURL(base, html, "text/html", "utf-8", null)
+                // AndroidView's update runs before the first measure, so the view can still be
+                // 0x0 here. A page that sizes its renderer from window.innerWidth at module time
+                // (the three.js idiom: setSize(innerWidth, innerHeight) once, re-size only on
+                // `resize`) would draw into a 0x0 buffer, and the 0x0 -> real-size change lands
+                // while the page is still awaiting its boot — before its resize listener exists —
+                // so no event ever heals it (3.2.0-beta.20). Load once the view has
+                // a real size instead; the tag guard drops a load a newer page has superseded.
+                val load = {
+                    if (wv.tag == html && wv.width > 0 && wv.height > 0) {
+                        wv.loadDataWithBaseURL(base, html, "text/html", "utf-8", null)
+                    }
+                }
+                if (wv.width > 0 && wv.height > 0) {
+                    load()
+                } else {
+                    wv.addOnLayoutChangeListener(object : View.OnLayoutChangeListener {
+                        override fun onLayoutChange(
+                            v: View, left: Int, top: Int, right: Int, bottom: Int,
+                            oldLeft: Int, oldTop: Int, oldRight: Int, oldBottom: Int,
+                        ) {
+                            if (v.width > 0 && v.height > 0) {
+                                v.removeOnLayoutChangeListener(this)
+                                load()
+                            }
+                        }
+                    })
+                }
             }
         },
     )

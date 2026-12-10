@@ -5,6 +5,13 @@ each entry's facts cross-checked against the shipped source. Some versions never
 marked, and their numbers come from the version header in their own plan doc plus the commit that names
 them.
 
+## 3.2.0-beta.20 · versionCode 188 (pre-release)
+
+- **3D pages the agent builds open in Keryx.** Some single-file pages, like a three.js scene, came up
+  blank in Keryx while working in Chrome: they measured the screen before Keryx had laid the viewer
+  out, read a size of zero and drew into nothing. Keryx now loads a page only once the viewer has a
+  real size, and tells the page to re-measure when it finishes loading.
+
 ## 3.2.0-beta.19 · versionCode 187 (pre-release)
 
 - **Scrolling up reaches the start of long working chats.** In a chat full of tool steps, scrolling
