@@ -5,6 +5,25 @@ each entry's facts cross-checked against the shipped source. Some versions never
 marked, and their numbers come from the version header in their own plan doc plus the commit that names
 them.
 
+## 3.2.0-beta.23 · versionCode 191 (pre-release)
+
+- **Pages that fill the screen show up.** Some pages the agent builds, like a 3D scene, stayed black
+  under their title in Keryx while working in Chrome. The page viewer had no fixed size, so the page
+  was told the screen was 0 pixels tall and anything sized to the screen disappeared. The viewer now
+  fills its card, and pages see the real screen height.
+- A page that fails in its script now leaves its error in the device log (`adb logcat -s KeryxPage`),
+  so a blank page can be diagnosed instead of guessed at.
+
+## 3.2.0-beta.22 · versionCode 190 (pre-release)
+
+- **Stop, steer and answering the agent work again on Hermes 1.0.** Hermes 1.0 asks every control
+  on a running turn to name that turn, and Keryx did not: Stop failed with "stale generation" and a
+  reply to the agent's question failed with "invalid_params", which left a running chat with no way
+  to stop it from the phone. Stop, steer, redirect, question replies and command approvals now all
+  name the turn, and a question still waiting comes back when you reopen the chat.
+
+(3.2.0-beta.21 was a diagnostic build and was not released.)
+
 ## 3.2.0-beta.20 · versionCode 188 (pre-release)
 
 - **3D pages the agent builds open in Keryx.** Some single-file pages, like a three.js scene, came up

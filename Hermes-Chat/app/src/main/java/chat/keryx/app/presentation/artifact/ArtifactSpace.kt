@@ -264,6 +264,16 @@ private fun ArtifactWebView(
         modifier = modifier,
         factory = { ctx ->
             WebView(ctx).apply {
+                // AndroidView hands its view WRAP_CONTENT, and a WebView laid out WRAP_CONTENT gives
+                // the page a 0px-tall layout viewport: `100vh`, `height:100%` on html/body and the
+                // initial containing block all come out 0 while innerHeight stays real. A page with
+                // `html, body { height:100%; overflow:hidden }` then clips everything in flow and
+                // shows only its position:fixed layers (a three.js scene drew 60 fps behind a black
+                // card; 3.2.0-beta.23). The viewer fills its box, so say so.
+                layoutParams = android.view.ViewGroup.LayoutParams(
+                    android.view.ViewGroup.LayoutParams.MATCH_PARENT,
+                    android.view.ViewGroup.LayoutParams.MATCH_PARENT,
+                )
                 settings.javaScriptEnabled = true
                 settings.domStorageEnabled = true
                 settings.allowFileAccess = false
@@ -276,6 +286,21 @@ private fun ArtifactWebView(
                 settings.loadWithOverviewMode = true
                 settings.builtInZoomControls = true
                 settings.displayZoomControls = false
+                // A page that fails in its script (an uncaught throw, a rejected import) shows
+                // nothing on screen. Its warnings and errors go to logcat under KeryxPage, so a
+                // blank page can be read with `adb logcat -s KeryxPage` instead of guessed at.
+                webChromeClient = object : android.webkit.WebChromeClient() {
+                    override fun onConsoleMessage(msg: android.webkit.ConsoleMessage?): Boolean {
+                        val m = msg ?: return false
+                        val level = m.messageLevel()
+                        if (level == android.webkit.ConsoleMessage.MessageLevel.ERROR ||
+                            level == android.webkit.ConsoleMessage.MessageLevel.WARNING
+                        ) {
+                            android.util.Log.w("KeryxPage", "$level ${m.message().take(600)} @${m.lineNumber()}")
+                        }
+                        return true
+                    }
+                }
                 webViewClient = object : WebViewClient() {
                     // Siblings (2.16): a request on the synthetic origin, inside the page's own
                     // folder, is answered from the gateway's file API. Called off the main
