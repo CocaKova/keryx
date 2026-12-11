@@ -5,6 +5,11 @@ each entry's facts cross-checked against the shipped source. Some versions never
 marked, and their numbers come from the version header in their own plan doc plus the commit that names
 them.
 
+## 3.2.0-beta.36 · versionCode 204 (pre-release)
+
+- **Tapping a bot only opens its chat.** A bot with no chat yet got one made and a hello sent in
+  your name; now the chat opens empty and nothing is sent. Only a bot you just created says hello.
+
 ## 3.2.0-beta.35 · versionCode 203 (pre-release)
 
 - **The working cloud is gone; the top bar does its job.** While the agent works, the bar's second

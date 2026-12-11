@@ -3024,9 +3024,11 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
             }
         }
         store(stored).hydrated = true // nothing to hydrate yet; the intro turn streams in live
-        if (kickoff || titled.isFailure) {
-            // A newborn introduces itself; and on a gateway without the eager title the
-            // prompt is what persists the row at all.
+        // Only a bot just made says hello. Opening a bot's chat from its face never sends
+        // anything (owner, 12-11): a failed title write used to fire the hello too, so a tap
+        // on a bot with no chat yet spoke for you. Hermes 1.0 keeps the row from the create's
+        // own title, so the hello isn't needed to hold it.
+        if (kickoff) {
             // A refused hello takes its bubble with it: left behind, it read as the bot
             // working on an answer that was never coming.
             val echo = store(stored).localUserMessage(chat.keryx.core.model.BotRoster.KICKOFF)
