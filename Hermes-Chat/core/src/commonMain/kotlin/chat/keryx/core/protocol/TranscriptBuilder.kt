@@ -63,6 +63,14 @@ object TranscriptBuilder {
                     // without the wrapper (2.19 — it used to show the whole marker).
                     val steer = if (row.displayKind == DisplayKind.STEER && !carry && !row.displayContent.isNullOrBlank())
                         row.displayContent else DisplayKind.steerText(row.displayKind, row.content)
+                    // Hermes 1.0 folds the request a compaction absorbed INTO the summary row: the
+                    // row's `content` is the summary the model reads, its `display_content` the
+                    // words you typed (`_compressed_summary_has_user_turn`), and the original row is
+                    // gone from the display read. Drawing only the divider lost the chat's opening
+                    // request, so a compacted chat scrolled up to a tool call with nothing above it.
+                    // Shown as yours under the divider, the same place a restated request goes.
+                    val absorbed = if (carry) row.displayContent?.trim()
+                        ?.takeIf { it.isNotBlank() && !isCompactionCarryOver(it) } else null
                     out += when {
                         steer != null -> text(roomId, row, SenderType.ME).copy(content = steer)
                         // Your message, refused by the model's safety filter: still yours, shown
@@ -121,7 +129,8 @@ object TranscriptBuilder {
                     // and the gateway's display read then drops the original request row, so the
                     // chat opened on a tool call with no question above it. Show the restated
                     // request as yours, unless your own row for it is still in the history.
-                    if (isCompactionCarryOver(row.content)) CompactionCarryOver.restatedRequest(row.content)
+                    if (absorbed != null) out += text(roomId, row, SenderType.ME).copy(id = "${row.id}-ask", content = absorbed)
+                    if (absorbed == null && isCompactionCarryOver(row.content)) CompactionCarryOver.restatedRequest(row.content)
                         ?.takeIf { ask -> rows.none { it.role == "user" && it.id != row.id && it.content.trim() == ask } }
                         ?.let { ask -> out += text(roomId, row, SenderType.ME).copy(id = "${row.id}-ask", content = ask) }
                 }

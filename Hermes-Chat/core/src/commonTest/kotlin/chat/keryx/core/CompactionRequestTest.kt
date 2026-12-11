@@ -39,6 +39,26 @@ class CompactionRequestTest {
         assertEquals(ask, out[1].content)
     }
 
+    private val summaryOnly = carryOver.substringBefore("--- END OF CONTEXT SUMMARY")
+
+    @Test
+    fun hermes_one_absorbed_request_is_drawn_from_display_content() {
+        // Hermes 1.0: the request rides on the summary row as display_content; its own row is gone.
+        val carry = row(2, "user", summaryOnly).copy(displayContent = ask)
+        val out = TranscriptBuilder.build("r", listOf(carry, row(3, "assistant", "Continuing.")))
+        assertEquals(SenderType.SYSTEM, out[0].sender)
+        assertEquals(SenderType.ME, out[1].sender)
+        assertEquals(ask, out[1].content)
+        assertEquals(1, out.count { it.sender == SenderType.ME })
+    }
+
+    @Test
+    fun absorbed_and_restated_request_shows_once() {
+        val carry = row(2, "user", carryOver).copy(displayContent = ask)
+        val out = TranscriptBuilder.build("r", listOf(carry))
+        assertEquals(1, out.count { it.sender == SenderType.ME })
+    }
+
     @Test
     fun a_request_still_in_the_history_is_not_shown_twice() {
         val out = TranscriptBuilder.build("r", listOf(row(1, "user", ask), row(2, "user", carryOver)))

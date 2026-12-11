@@ -5,6 +5,14 @@ each entry's facts cross-checked against the shipped source. Some versions never
 marked, and their numbers come from the version header in their own plan doc plus the commit that names
 them.
 
+## 3.2.0-beta.27 · versionCode 195 (pre-release)
+
+- **Compacted chats open on their first request again.** On Hermes 1.0, compaction folds the request
+  it summarised into the summary row itself (its display text), and the request's own row leaves the
+  history. Keryx drew that row only as the "context compacted" divider, so scrolling up to the top
+  of a long compacted chat ended on a tool card with your opening message nowhere. It now shows
+  your words, as yours, under the divider.
+
 ## 3.2.0-beta.26 · versionCode 194 (pre-release)
 
 Made for Hermes 1.0. Everything falls back to the old behaviour on an older Hermes.
