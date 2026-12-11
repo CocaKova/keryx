@@ -5,6 +5,16 @@ each entry's facts cross-checked against the shipped source. Some versions never
 marked, and their numbers come from the version header in their own plan doc plus the commit that names
 them.
 
+## 3.2.0-beta.29 · versionCode 197 (pre-release)
+
+- **The model picker works on Hermes 1.0.** Hermes 1.0 refuses the old way of switching a chat's
+  model ("Switch refused"). Keryx now switches it the 1.0 way, for that chat only. It asks first
+  only when the chat is already long enough that the new model must re-read all of it (past
+  Hermes's `model.switch_context_confirm_tokens`); cost notes no longer stop a switch you picked.
+  An older Hermes gets the old switch.
+- **Typing `/model <name>` or `/model reset` in a chat works on Hermes 1.0 too.** Hermes 1.0 no
+  longer runs that command itself, so Keryx switches the chat the same way the picker does.
+
 ## 3.2.0-beta.28 · versionCode 196 (pre-release)
 
 - **New chats work on Hermes 1.0.** A chat Keryx made stayed empty with "invalid_params": Hermes 1.0

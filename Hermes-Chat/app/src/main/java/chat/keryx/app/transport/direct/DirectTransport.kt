@@ -2101,6 +2101,34 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
             store(liveToStored[live] ?: sessionId).localSystemMessage(note)
             return
         }
+        // `/model <name> [--provider p]` and `/model reset`: Hermes 1.0 runs neither through
+        // slash.exec nor command.dispatch (4001 unsupported_command); a pick is the client's
+        // fenced session.mutate. The picker's own path does that, and falls back to the old
+        // config.set on an older Hermes. A bare `/model` (show the current one) stays below.
+        val modelArgs = trimmed.removePrefix("/model").takeIf { compressVerb == "/model" }?.trim().orEmpty()
+        if (modelArgs.isNotEmpty()) {
+            val target = store(liveToStored[live] ?: sessionId)
+            target.localUserMessage(content)
+            val words = modelArgs.split(Regex("\\s+"))
+            val provider = words.indexOf("--provider").takeIf { it >= 0 }?.let { words.getOrNull(it + 1) }
+            val pick = words.filterIndexed { i, w -> !w.startsWith("--") && (i == 0 || words[i - 1] != "--provider") }
+                .firstOrNull()
+            if (pick == null) {
+                target.localSystemMessage("Usage: /model <name> [--provider <name>], or /model reset")
+                return
+            }
+            val out = selectModel(sessionId, pick, provider, confirm = false, global = "--global" in words).getOrThrow()
+            target.localSystemMessage(
+                when {
+                    out.confirmRequired -> (out.message.ifBlank { "This model needs a confirmation." }) +
+                        "\n\nPick it in the model picker to confirm."
+                    pick.equals("reset", ignoreCase = true) -> "✓ Model reset to the default" +
+                        out.model.takeIf { it.isNotBlank() && !it.equals("reset", true) }?.let { ": $it" }.orEmpty()
+                    else -> "✓ This chat now uses ${out.model.ifBlank { pick }}"
+                },
+            )
+            return
+        }
         if (trimmed.startsWith("/") && trimmed.length > 1 && !trimmed.startsWith("//")) {
             val rpc = rpc ?: error("gateway not connected")
             store(liveToStored[live] ?: sessionId).localUserMessage(content)
@@ -2623,13 +2651,19 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
             if (!provider.isNullOrBlank()) append(" --provider ").append(provider)
             append(if (global) " --global" else " --session")
         }
-        val res = rpc.request("config.set", buildJsonObject {
-            put("key", JsonPrimitive("model"))
-            put("value", JsonPrimitive(value))
-            put("session_id", JsonPrimitive(live))
-            put("confirm_expensive_model", JsonPrimitive(confirm))
-        }, timeoutMs = 60_000)
-        val out = chat.keryx.core.model.ModelSwitchOutcome.parse(res)
+        val out = try {
+            chat.keryx.core.model.ModelSwitchOutcome.parse(rpc.request("config.set", buildJsonObject {
+                put("key", JsonPrimitive("model"))
+                put("value", JsonPrimitive(value))
+                put("session_id", JsonPrimitive(live))
+                put("confirm_expensive_model", JsonPrimitive(confirm))
+            }, timeoutMs = 60_000))
+        } catch (e: GatewayRpc.RpcException) {
+            // Hermes 1.0 refuses a model write for the chats it owns: the pick is the fenced
+            // `session.mutate {operation: model}`, which applies to this chat only.
+            if ("use_session_mutation_model" !in e.message.orEmpty()) throw e
+            mutateModel(rpc, sessionId, live, model, provider, confirm)
+        }
         // The pill reads this session's meta, and the meta was seeded from the resume — the
         // model the session had BEFORE this switch. Nothing rewrote it on an applied switch,
         // so a fresh chat carried on wearing the gateway default while the sticky pick ran
@@ -2640,6 +2674,74 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
             flow.value = flow.value.copy(model = out.model.ifBlank { model })
         }
         out
+    }
+
+    /** Hermes 1.0's confirm tokens for an expensive pick, keyed by chat, model and provider. */
+    private val modelConfirmTokens = java.util.concurrent.ConcurrentHashMap<String, String>()
+
+    /**
+     * Hermes 1.0 model pick: `session.mutate` fenced by the chat's revision and generation. An
+     * expensive model is refused once with a `confirm` token bound to that exact switch; the
+     * picker's confirm sends it back. One revision conflict is answered by a fresh snapshot.
+     */
+    private suspend fun mutateModel(
+        rpc: GatewayRpc,
+        sessionId: String,
+        live: String,
+        model: String,
+        provider: String?,
+        confirm: Boolean,
+    ): chat.keryx.core.model.ModelSwitchOutcome {
+        val stored = forwarded(sessionId)
+        val client = rest ?: error("gateway not connected")
+        val key = "$stored|$model|${provider.orEmpty()}"
+        var attempt = 0
+        var autoConfirm = false
+        while (true) {
+            val id = client.mutationIdentity(stored, profileFor(stored)).getOrThrow()
+                ?: error("this Hermes switches models only through session.mutate, and gave no fence for it")
+            val res = try {
+                rpc.request("session.mutate", buildJsonObject {
+                    put("session_id", JsonPrimitive(live))
+                    put("request_id", JsonPrimitive(id.requestId))
+                    put("expected_revision", JsonPrimitive(id.revision))
+                    id.generation?.let { put("expected_generation", JsonPrimitive(it)) }
+                    put("operation", JsonPrimitive("model"))
+                    put("payload", buildJsonObject {
+                        put("model", JsonPrimitive(model))
+                        provider?.takeIf { it.isNotBlank() }?.let { put("provider", JsonPrimitive(it)) }
+                        if (confirm || autoConfirm) modelConfirmTokens[key]?.let { put("confirm", JsonPrimitive(it)) }
+                    })
+                }, timeoutMs = 60_000)
+            } catch (e: GatewayRpc.RpcException) {
+                val m = e.message.orEmpty()
+                if (attempt++ == 0 && ("revision_conflict" in m || "stale_generation" in m)) continue
+                throw e
+            }
+            fun s(k: String) = res[k]?.primitiveOrNull?.contentOrNull.orEmpty()
+            if (res["confirm_required"]?.primitiveOrNull?.booleanOrNull == true) {
+                s("confirm").takeIf { it.isNotBlank() }?.let { modelConfirmTokens[key] = it }
+                // Only a switch in a chat already past Hermes's context threshold
+                // (model.switch_context_confirm_tokens: the whole chat is re-read uncached on the
+                // new model) is worth a question. Cost and data-policy notes are confirmed here:
+                // picking the model is the decision.
+                val kinds = (res["warnings"] as? kotlinx.serialization.json.JsonArray).orEmpty()
+                    .mapNotNull { (it as? kotlinx.serialization.json.JsonObject)?.get("kind")?.primitiveOrNull?.contentOrNull }
+                if (!confirm && !autoConfirm && "context_cache" !in kinds && modelConfirmTokens[key] != null) {
+                    autoConfirm = true
+                    continue
+                }
+                return chat.keryx.core.model.ModelSwitchOutcome(
+                    model = s("target_model").ifBlank { model }, scope = "session", deferred = false,
+                    confirmRequired = true, message = s("confirm_message"),
+                )
+            }
+            modelConfirmTokens.remove(key)
+            return chat.keryx.core.model.ModelSwitchOutcome(
+                model = s("model").ifBlank { model }, scope = "session", deferred = false,
+                confirmRequired = false, message = "",
+            )
+        }
     }
 
     // The Shipyard moved off this seam to ShipyardRest (Hermes Link base) — this door's

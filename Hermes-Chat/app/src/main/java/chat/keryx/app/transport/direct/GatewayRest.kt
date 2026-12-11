@@ -341,6 +341,19 @@ class GatewayRest(
             build = { id -> path to SessionFence.withIdentity(edit, id).toString() }).map { }
     }
 
+    /**
+     * The session's fence for a WS `session.mutate` (Hermes 1.0: a model pick is a fenced
+     * mutation, not a config write). Null when this gateway has no fence.
+     */
+    internal suspend fun mutationIdentity(sessionId: String, profile: String? = null): Result<SessionFence.Identity?> = runCatching {
+        val (code, body) = exchange("GET", "/api/sessions/$sessionId/mutation-snapshot" + profileQuery(profile, first = true), null).getOrThrow()
+        when (val snap = SessionFence.parseSnapshot(code, body) { java.util.UUID.randomUUID().toString() }) {
+            is SessionFence.Snapshot.Fenced -> snap.identity
+            SessionFence.Snapshot.Gone -> error("session not found: $sessionId")
+            SessionFence.Snapshot.Unfenced -> null
+        }
+    }
+
     suspend fun deleteSession(sessionId: String, profile: String? = null): Result<Unit> {
         val path = "/api/sessions/$sessionId"
         return SessionFence.mutate({ m, p, b -> exchange(m, p, b) }, "DELETE", path, profileQuery(profile, first = true),
