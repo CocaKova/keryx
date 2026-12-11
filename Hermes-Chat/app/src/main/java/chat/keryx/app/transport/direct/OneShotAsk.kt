@@ -48,11 +48,11 @@ internal object OneShotAsk {
         title: String,
     ): String = coroutineScope {
         val created = rpc.request("session.create", buildJsonObject {
-            put("cols", JsonPrimitive(100))
+            // No `cols` and no `close_on_disconnect`: Hermes 1.0's create refuses both as unknown
+            // keys (4001 invalid_params, and nothing is created). The `finally` below closes it.
             // A title of its own keeps the auto-titler from spending a model call on it.
             put("title", JsonPrimitive(title))
             put("hidden", JsonPrimitive(true))
-            put("close_on_disconnect", JsonPrimitive(true))
             if (!profile.isNullOrBlank()) {
                 put("profile", JsonPrimitive(profile))
                 put("follow_profile_config", JsonPrimitive(true))

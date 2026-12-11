@@ -318,7 +318,12 @@ class GatewayRpc(
                 val error = inbound.error
                 if (error != null) {
                     val code = error["code"]?.jsonPrimitive?.longOrNull?.toInt() ?: -1
-                    val msg = error["message"]?.jsonPrimitive?.contentOrNull ?: "unknown error"
+                    val base = error["message"]?.jsonPrimitive?.contentOrNull ?: "unknown error"
+                    // Hermes 1.0 names the refused keys (`data.fields`); without them a 4001 said
+                    // only "invalid_params", and which key a new gateway refused stayed a guess.
+                    val fields = (error["data"] as? JsonObject)?.get("fields") as? kotlinx.serialization.json.JsonArray
+                    val named = fields?.mapNotNull { it.jsonPrimitive.contentOrNull }?.takeIf { it.isNotEmpty() }
+                    val msg = if (named != null) "$base (${named.joinToString()})" else base
                     waiter.completeExceptionally(RpcException(code, msg))
                 } else {
                     waiter.complete(inbound.result ?: JsonObject(emptyMap()))
@@ -416,6 +421,26 @@ class GatewayRpc(
         params: JsonObject = JsonObject(emptyMap()),
         timeoutMs: Long = 30_000,
     ): JsonObject {
+        // Hermes 1.0 admits a turn into a chat it created only with a `submission_id` (the
+        // admission's own request id); without one the send is refused 4001 invalid_params and
+        // nothing is written, so a new chat stayed empty. Older gateways close their params and
+        // refuse the unknown key (4000, naming it): that send is made again without it, and this
+        // connection stops sending it. A refused send admitted nothing, so the retry never doubles.
+        if (method == "prompt.submit" && submitTakesId && "submission_id" !in params) {
+            val withId = JsonObject(params + ("submission_id" to JsonPrimitive(java.util.UUID.randomUUID().toString())))
+            try {
+                return exchange(method, withId, timeoutMs)
+            } catch (e: RpcException) {
+                if (e.code != 4000 || "submission_id" !in e.message.orEmpty()) throw e
+                submitTakesId = false
+            }
+        }
+        return exchange(method, params, timeoutMs)
+    }
+
+    @Volatile private var submitTakesId = true
+
+    private suspend fun exchange(method: String, params: JsonObject, timeoutMs: Long): JsonObject {
         val ws = socket ?: throw IllegalStateException("gateway socket not connected")
         val id = nextId.getAndIncrement()
         val waiter = CompletableDeferred<JsonObject>()

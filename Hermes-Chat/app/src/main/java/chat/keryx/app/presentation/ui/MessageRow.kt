@@ -174,7 +174,11 @@ internal fun MessageRow(
             )
         }
         val failure = message.failure
-        if (failure != null) {
+        if (failure?.kind == chat.keryx.core.model.ErrorKind.CRON_READ_ONLY) {
+            // A message typed into a scheduled job's chat, refused by Hermes 1.0 before it was
+            // stored. The job-chat bar under the transcript already says why and offers the way
+            // on; a card repeating it (with a plain "New chat" beside the bar's Continue) was noise.
+        } else if (failure != null) {
             // A failed turn is a card, not a bubble that says "Error:" (2.10).
             chat.keryx.app.presentation.ui.components.TurnFailureCard(
                 message = message,

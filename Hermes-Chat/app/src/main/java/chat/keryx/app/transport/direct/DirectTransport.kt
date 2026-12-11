@@ -2162,6 +2162,7 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
                 put("session_id", JsonPrimitive(live))
                 put("text", JsonPrimitive(content))
             }) ?: error("gateway not connected")
+            applyPendingTitle(stored)
         } catch (e: Exception) {
             // Not sent (link down, session busy elsewhere): no bubble that looks delivered.
             store(stored).dropLocal(echo)
@@ -2785,7 +2786,7 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
             put("title", JsonPrimitive(chat.keryx.core.model.BotRoster.CANONICAL_TITLE))
             put("hidden", JsonPrimitive(true))
             put("follow_profile_config", JsonPrimitive(true))
-            put("cols", JsonPrimitive(100))
+            // No `cols`: Hermes 1.0's create refuses it (4001 invalid_params). Resume still takes it.
         })
         val live = created["session_id"]?.primitiveOrNull?.contentOrNull ?: error("create returned no sid")
         val stored = created["stored_session_id"]?.primitiveOrNull?.contentOrNull ?: live
@@ -3049,6 +3050,22 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
      * This is the stock per-chat `/reasoning show` (`config.set` key `show_reasoning`). Older
      * gateways answer it with an error or ignore it; either way nothing else changes.
      */
+    /** Titles for chats made untitled (see [createSession]), applied by the fenced rename once the
+     *  first message has made the row real: Hermes 1.0 has no `session.title`, and its rename
+     *  needs a stored row and revision to fence against. */
+    private val pendingTitles = java.util.concurrent.ConcurrentHashMap<String, String>()
+
+    private fun applyPendingTitle(stored: String) {
+        val title = pendingTitles.remove(stored) ?: return
+        scope.launch {
+            // The row lands with the prompt; give the store a beat before fencing on it.
+            for (attempt in 0 until 3) {
+                delay(1_500L * (attempt + 1))
+                if (renameSession(stored, title).isSuccess) return@launch
+            }
+        }
+    }
+
     private fun showReasoningOn(live: String) {
         val rpc = rpc ?: return
         scope.launch {
@@ -4012,8 +4029,13 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
         val rpc = rpc ?: error("gateway not connected")
         val onProfile = profile?.takeIf { !it.isDefault }
         val res = createSessionNamed(rpc, buildJsonObject {
-            put("cols", JsonPrimitive(100))
-            if (!title.isNullOrBlank()) put("title", JsonPrimitive(title))
+            // No `cols`: Hermes 1.0's create refuses it as an unknown key (4001 invalid_params,
+            // nothing created), so every new chat failed. Older gateways default it anyway.
+            // No `title` either: on Hermes 1.0 a create's title is its IDENTITY. The same title
+            // hands back the chat already minted under it, even one since closed, and the first
+            // message then failed 4001 ("Continue in a new chat" twice on one run did exactly
+            // that). The chat is made untitled and takes its name after its first message; see
+            // [pendingTitles].
             if (!cwd.isNullOrBlank()) put("cwd", JsonPrimitive(cwd))
             // Another agent's session runs as that agent: its store, and its config live —
             // the same create a Bot Chat gets, minus the canonical title and the hiding.
@@ -4028,6 +4050,7 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
         liveToStored[live] = stored
         showReasoningOn(live)
         if (onProfile != null) registerProfile(stored, onProfile)
+        if (!title.isNullOrBlank()) pendingTitles[stored] = title
         // Carry it locally so it's selectable and visible before its first message.
         _pendingNew.value = _pendingNew.value.filterNot { it.id == stored } + RoomProfile(
             id = stored,

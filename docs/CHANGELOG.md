@@ -5,6 +5,20 @@ each entry's facts cross-checked against the shipped source. Some versions never
 marked, and their numbers come from the version header in their own plan doc plus the commit that names
 them.
 
+## 3.2.0-beta.28 · versionCode 196 (pre-release)
+
+- **New chats work on Hermes 1.0.** A chat Keryx made stayed empty with "invalid_params": Hermes 1.0
+  refuses two old fields on a new chat, and takes a message into a chat it made only when the
+  message carries its own send id. Keryx now sends that id with every message (an older Hermes,
+  which refuses it, gets the message again without it) and no longer sends the old fields. This
+  fixes plain New chat and "Continue in a new chat".
+- **"Continue in a new chat" makes a new chat every time.** On Hermes 1.0 a chat's starting title
+  is its identity: the same title handed back the chat already made under it. The chat now starts
+  untitled and takes its "Re: …" name after its first message.
+- **One explanation in a job's chat.** The refused-message card no longer repeats what the job-chat
+  bar already says.
+- **Errors name the fields Hermes refused**, so "invalid_params" says which one.
+
 ## 3.2.0-beta.27 · versionCode 195 (pre-release)
 
 - **Compacted chats open on their first request again.** On Hermes 1.0, compaction folds the request
