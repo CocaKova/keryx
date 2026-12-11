@@ -70,6 +70,8 @@ class ChatViewModel(
     private val gateway get() = transport.gateway
 
     companion object {
+        /** What the recovery card's Continue says to the model (Hermes reads it, not a person). */
+        private const val CONTINUE_PROMPT = "Continue from where you stopped."
         private const val INITIAL_LIMIT = 50
         private const val PAGE = 50
         // Soft ceiling + decay for the loaded window (see loadOlderMessages/onViewportAtBottom):
@@ -561,10 +563,11 @@ class ChatViewModel(
             if (r == null || d == null) flowOf(null) else d.todoPlan(r.id)
         }.stateIn(viewModelScope, SharingStarted.Lazily, null)
 
-    fun respondApproval(choice: String) {
+    /** [reason]: why a folder or site card was denied (Hermes 1.0); null everywhere else. */
+    fun respondApproval(choice: String, reason: String? = null) {
         val room = _currentRoom.value ?: return
         viewModelScope.launch {
-            instruments?.respondApproval(room.id, choice)
+            instruments?.respondApproval(room.id, choice, reason = reason?.trim()?.takeIf { it.isNotEmpty() })
                 ?.onSuccess { resolved -> if (!resolved) _toasts.tryEmit(KeryxText.get(R.string.app_approval_expired)) }
                 ?.onFailure { _toasts.tryEmit(KeryxText.get(R.string.app_approval_failed, it.message?.take(80).orEmpty())) }
         }
@@ -577,6 +580,74 @@ class ChatViewModel(
                 ?.onFailure { _toasts.tryEmit(KeryxText.get(R.string.app_reply_failed, it.message?.take(80).orEmpty())) }
         }
     }
+
+    // --- Hermes 1.0 surfaces (3.2): a held queue, scheduled-job chats, the recovery card's fixes ---
+
+    /** A Stop is holding the open chat's queued messages (direct door, gateways that hold). */
+    val queueHeld: StateFlow<Boolean> =
+        _currentRoom.flatMapLatest { r ->
+            val d = direct
+            if (r == null || d == null) flowOf(false) else d.queueHeld(r.id)
+        }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
+
+    /** Let the messages a Stop held run. */
+    fun resumeQueue() {
+        val room = _currentRoom.value ?: return
+        val d = direct ?: return
+        viewModelScope.launch {
+            d.resumeQueue(room.id).onFailure {
+                _toasts.tryEmit(KeryxText.get(R.string.h1_queue_resume_failed, chat.keryx.core.model.FriendlyError.of(it.message)))
+            }
+        }
+    }
+
+    /** The open chat is a scheduled job's run: it only runs that job, so it gets no composer. */
+    val cronChat: StateFlow<Boolean> =
+        _currentRoom.flatMapLatest { r ->
+            val d = direct
+            if (r == null || d == null) flowOf(false) else d.cronChat(r.id)
+        }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
+
+    /** A new chat that quotes this run's report (and [note]); opens it. [onDone] gets the error, or null. */
+    fun continueCronInNewChat(note: String?, onDone: (String?) -> Unit) {
+        val room = _currentRoom.value ?: return
+        val d = direct ?: return
+        viewModelScope.launch {
+            d.continueCronInNewChat(room.id, note?.trim()?.takeIf { it.isNotEmpty() })
+                .onSuccess { id -> openRoomById(id); onDone(null) }
+                .onFailure { onDone(chat.keryx.core.model.FriendlyError.of(it.message)) }
+        }
+    }
+
+    /** The recovery card's Continue: a reply cut off at the output limit carries on. */
+    fun continueTurn() = sendMessage(CONTINUE_PROMPT)
+
+    /** The recovery card's Compress: the chat's own `/compress`, then the person sends again. */
+    fun compressChat() = sendMessage("/compress")
+
+    /** The recovery card's New chat: a fresh chat with the same agent. */
+    fun newChatLikeThis() {
+        val profile = bots.agentOf(_currentRoom.value?.id)?.takeIf { !it.isDefault }
+        sessions.createSession("", profile = profile) { err ->
+            if (err != null) _toasts.tryEmit(KeryxText.get(R.string.chat_new_session_failed, chat.keryx.core.model.FriendlyError.of(err)))
+        }
+    }
+
+    /** The recovery card's Sign in: Settings, on the Connection page. */
+    fun openConnection() {
+        jumpToSetting(chat.keryx.app.presentation.ui.components.SettingsRow.CONNECTION_GATEWAY.id)
+        requestSpace(chat.keryx.app.presentation.ui.nav.KeryxDest.Settings.route)
+    }
+
+    /** config.yaml's problems on the connected gateway (Hermes 1.0); null off the direct door. */
+    suspend fun configIssues(): chat.keryx.core.model.Routed<List<chat.keryx.core.model.ConfigIssue>>? =
+        direct?.configIssues()
+
+    /** The recovery card's Choose a model: the composer opens its model picker. */
+    private val _modelPickerAsked = MutableStateFlow(false)
+    val modelPickerAsked: StateFlow<Boolean> = _modelPickerAsked.asStateFlow()
+    fun askModelPicker() { _modelPickerAsked.value = true }
+    fun modelPickerAskHandled() { _modelPickerAsked.value = false }
 
     /** Theme, accents, bubbles, motion, lock, E2EE, telemetry, Matrix fields (3.0 split). */
     val prefs = PreferencesDelegate(settingsRepository)

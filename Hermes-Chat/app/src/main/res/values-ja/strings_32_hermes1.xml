@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="h1_err_context_full_title">このチャットは長すぎます</string>
+    <string name="h1_err_context_full_body">このチャットはモデルにとって長すぎます。続けるには圧縮するか、新しいチャットを始めてください。</string>
+    <string name="h1_err_truncated_title">返信が途中で切れました</string>
+    <string name="h1_err_truncated_body">返信がモデルの長さの上限に達し、途中で止まりました。</string>
+    <string name="h1_err_rate_limited_title">リクエストが多すぎます</string>
+    <string name="h1_err_rate_limited_body">モデルの提供元から少し待つよう求められました。しばらくしてからもう一度お試しください。</string>
+    <string name="h1_err_provider_down_title">モデルが混み合っています</string>
+    <string name="h1_err_provider_down_body">モデルのサーバーが今は応答していません。</string>
+    <string name="h1_err_network_title">接続が切れました</string>
+    <string name="h1_err_network_body">Hermes とモデルの接続が途中で切れました。</string>
+    <string name="h1_err_tls_title">接続が信頼できません</string>
+    <string name="h1_err_tls_body">Hermes はモデルのサーバーの証明書を確認できなかったため、接続しませんでした。</string>
+    <string name="h1_err_auth_title">もう一度ログインしてください</string>
+    <string name="h1_err_auth_body">モデルの提供元がログインまたはキーを受け付けませんでした。</string>
+    <string name="h1_err_billing_title">クレジットがありません</string>
+    <string name="h1_err_billing_body">このアカウントはこのモデルのクレジットを使い切りました。</string>
+    <string name="h1_err_usage_window_title">利用上限に達しました</string>
+    <string name="h1_err_usage_window_body">このプランの今の上限を使い切りました。時間がたつと自動で戻ります。</string>
+    <string name="h1_err_free_tier_title">無料プランでは対応できませんでした</string>
+    <string name="h1_err_free_tier_body">無料プランではこのリクエストを受け付けられませんでした。</string>
+    <string name="h1_err_model_unavailable_title">このモデルは利用できません</string>
+    <string name="h1_err_model_unavailable_body">モデル名が間違っているか、このアカウントでは使えません。</string>
+    <string name="h1_err_policy_blocked_title">リクエストがブロックされました</string>
+    <string name="h1_err_policy_blocked_body">モデルへの途中にあるポリシーがこのリクエストを拒否しました。</string>
+    <string name="h1_err_bad_response_title">返信の内容が読み取れませんでした</string>
+    <string name="h1_err_bad_response_body">モデルから Hermes が使えない内容が返ってきました。</string>
+    <string name="h1_err_session_busy_title">まだ処理中です</string>
+    <string name="h1_err_session_busy_body">このチャットはまだ別の作業をしていました。</string>
+    <string name="h1_err_session_unconfirmed_title">届いたかわかりません</string>
+    <string name="h1_err_session_unconfirmed_body">メッセージはすでに順番待ちかもしれません。少し待ってから送り直してください。</string>
+    <string name="h1_err_session_not_owned_title">このチャットは別の場所にあります</string>
+    <string name="h1_err_session_not_owned_body">このチャットは別の Hermes が動かしているため、ここでは続けられません。</string>
+    <string name="h1_err_cron_read_only_title">このチャットはスケジュールされたジョブのものです</string>
+    <string name="h1_err_cron_read_only_body">ここではそのジョブだけが実行されます。新しいチャットで続けてください。</string>
+    <string name="h1_err_read_only_title">このチャットは読み取り専用です</string>
+    <string name="h1_err_read_only_body">このチャットは読めますが、続けることはできません。</string>
+    <string name="h1_err_workspace_missing_title">チャットのフォルダがありません</string>
+    <string name="h1_err_workspace_missing_body">このチャットが作業するフォルダは移動または削除されました。</string>
+    <string name="h1_err_credentials_changed_title">キーが変わりました</string>
+    <string name="h1_err_credentials_changed_body">このチャットを始めたときのキーが変わりました。新しいチャットでは今のキーを使います。</string>
+    <string name="h1_err_local_runtime_down_title">ローカルモデルが動いていません</string>
+    <string name="h1_err_local_runtime_down_body">このマシンのモデルは停止しているか、まだ起動中です。</string>
+    <string name="h1_err_agent_init_title">エージェントを起動できませんでした</string>
+    <string name="h1_err_agent_init_body">Hermes はこのターンのエージェントを起動できませんでした。</string>
+    <string name="h1_err_disk_full_title">ディスクがいっぱいです</string>
+    <string name="h1_err_disk_full_body">Hermes が動いているマシンの空き容量がなくなりました。</string>
+    <string name="h1_err_no_reply_title">返信が届きませんでした</string>
+    <string name="h1_err_no_reply_body">このスマートフォンに返信が届かないままターンが終わりました。</string>
+    <string name="h1_err_unknown_title">問題が発生しました</string>
+    <string name="h1_err_unknown_body">このターンは完了しませんでした。</string>
+
+    <string name="h1_fix_compress">圧縮</string>
+    <string name="h1_fix_continue">続ける</string>
+    <string name="h1_fix_retry">再試行</string>
+    <string name="h1_fix_new_chat">新しいチャット</string>
+    <string name="h1_fix_sign_in">ログイン</string>
+    <string name="h1_fix_choose_model">モデルを選択</string>
+    <string name="h1_fix_wait_until">%1$s に再試行</string>
+    <string name="h1_details">詳細</string>
+
+    <string name="h1_refused_notice">安全フィルターがこのメッセージを拒否したため、モデルには届いていません。</string>
+
+    <string name="h1_approval_access">フォルダへのアクセス</string>
+    <string name="h1_approval_network">サイトへのアクセス</string>
+    <string name="h1_approval_access_read">エージェントがこのフォルダ内のファイルを読もうとしています。</string>
+    <string name="h1_approval_access_read_write">エージェントがこのフォルダ内のファイルを読んで変更しようとしています。</string>
+    <string name="h1_approval_network_body">エージェントがこのサイトにアクセスしようとしています。</string>
+    <string name="h1_approval_reason_hint">許可しない理由（任意）</string>
+
+    <string name="h1_queue_paused">順番待ちのメッセージを一時停止中</string>
+    <string name="h1_queue_resume">再開</string>
+    <string name="h1_queue_resume_failed">順番待ちを再開できませんでした：%1$s</string>
+
+    <string name="h1_cron_bar">このチャットはスケジュールされたジョブのものです。</string>
+    <string name="h1_cron_continue">新しいチャットで続ける</string>
+    <string name="h1_cron_sheet_body">新しいチャットは、この実行のレポートから始まります。</string>
+    <string name="h1_cron_note_hint">メモを追加（任意）</string>
+    <string name="h1_cron_go">続ける</string>
+    <string name="h1_cron_failed">新しいチャットを始められませんでした：%1$s</string>
+
+    <plurals name="h1_worked_seconds">
+        <item quantity="other">%d 秒作業しました</item>
+    </plurals>
+    <plurals name="h1_worked_minutes">
+        <item quantity="other">%d 分作業しました</item>
+    </plurals>
+    <plurals name="h1_worked_steps">
+        <item quantity="other">%d ステップ作業しました</item>
+    </plurals>
+    <string name="h1_fold_open">ステップを表示</string>
+    <string name="h1_fold_close">ステップを隠す</string>
+
+    <plurals name="h1_config_problems">
+        <item quantity="other">config.yaml に %d 件の問題があります</item>
+    </plurals>
+    <plurals name="h1_config_errors">
+        <item quantity="other">エラー %d 件</item>
+    </plurals>
+    <plurals name="h1_config_warnings">
+        <item quantity="other">警告 %d 件</item>
+    </plurals>
+    <string name="h1_config_error">エラー</string>
+    <string name="h1_config_warning">警告</string>
+</resources>

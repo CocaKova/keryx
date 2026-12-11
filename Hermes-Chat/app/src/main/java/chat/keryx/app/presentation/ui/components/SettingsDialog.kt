@@ -349,6 +349,9 @@ fun SettingsScreen(
                     // 3.2: each gateway is already a tinted tile of its own, so the registry stands on
                     // the page rather than in a group (no card in a card), and the switches that
                     // govern it sit in an unlabelled group just under it.
+                    // config.yaml's problems (Hermes 1.0): one row when the gateway found any,
+                    // nothing at all when it found none or predates the route.
+                    if (shown == "Connection" && direct) ConfigIssuesRow(load = { viewModel.configIssues() })
                     if (shown == "Connection" && direct) SettingsShowcase(anchor = SettingsRow.CONNECTION_GATEWAY) {
                         KeryxSectionHeader(stringResource(R.string.settings_row_connection_gateway),
                             modifier = Modifier.padding(start = KeryxSpacing.l, bottom = KeryxSpacing.s))

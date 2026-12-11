@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="h1_err_context_full_title">यह चैट बहुत लंबी है</string>
+    <string name="h1_err_context_full_body">यह चैट मॉडल के लिए बहुत लंबी है। आगे बढ़ने के लिए इसे छोटा करें, या नई चैट शुरू करें।</string>
+    <string name="h1_err_truncated_title">जवाब बीच में कट गया</string>
+    <string name="h1_err_truncated_body">जवाब मॉडल की लंबाई की सीमा तक पहुँच गया और बीच में रुक गया।</string>
+    <string name="h1_err_rate_limited_title">बहुत ज़्यादा अनुरोध</string>
+    <string name="h1_err_rate_limited_body">मॉडल के प्रदाता ने थोड़ा रुकने को कहा है। कुछ देर में फिर कोशिश करें।</string>
+    <string name="h1_err_provider_down_title">मॉडल व्यस्त है</string>
+    <string name="h1_err_provider_down_body">मॉडल का सर्वर अभी जवाब नहीं दे रहा है।</string>
+    <string name="h1_err_network_title">कनेक्शन टूट गया</string>
+    <string name="h1_err_network_body">Hermes का मॉडल से कनेक्शन बीच में ही टूट गया।</string>
+    <string name="h1_err_tls_title">कनेक्शन भरोसेमंद नहीं है</string>
+    <string name="h1_err_tls_body">Hermes मॉडल सर्वर का सर्टिफ़िकेट जाँच नहीं सका, इसलिए उसने कनेक्ट नहीं किया।</string>
+    <string name="h1_err_auth_title">फिर से साइन इन करें</string>
+    <string name="h1_err_auth_body">मॉडल के प्रदाता ने साइन-इन या की स्वीकार नहीं की।</string>
+    <string name="h1_err_billing_title">क्रेडिट खत्म</string>
+    <string name="h1_err_billing_body">इस खाते में इस मॉडल के लिए क्रेडिट खत्म हो गया है।</string>
+    <string name="h1_err_usage_window_title">उपयोग की सीमा पूरी हुई</string>
+    <string name="h1_err_usage_window_body">इस प्लान की अभी की सीमा पूरी हो गई है। यह अपने आप फिर से शुरू हो जाएगी।</string>
+    <string name="h1_err_free_tier_title">मुफ़्त प्लान मदद नहीं कर सका</string>
+    <string name="h1_err_free_tier_body">मुफ़्त प्लान यह अनुरोध नहीं ले सका।</string>
+    <string name="h1_err_model_unavailable_title">यह मॉडल उपलब्ध नहीं है</string>
+    <string name="h1_err_model_unavailable_body">मॉडल का नाम गलत है, या यह खाता इसका इस्तेमाल नहीं कर सकता।</string>
+    <string name="h1_err_policy_blocked_title">अनुरोध रोक दिया गया</string>
+    <string name="h1_err_policy_blocked_body">मॉडल तक के रास्ते में एक नीति ने इस अनुरोध को मना कर दिया।</string>
+    <string name="h1_err_bad_response_title">जवाब समझ में नहीं आया</string>
+    <string name="h1_err_bad_response_body">मॉडल ने कुछ ऐसा भेजा जिसे Hermes इस्तेमाल नहीं कर सका।</string>
+    <string name="h1_err_session_busy_title">अभी भी व्यस्त</string>
+    <string name="h1_err_session_busy_body">यह चैट अभी किसी और काम में लगी थी।</string>
+    <string name="h1_err_session_unconfirmed_title">पक्का नहीं कि यह पहुँचा</string>
+    <string name="h1_err_session_unconfirmed_body">हो सकता है आपका मैसेज पहले से कतार में हो। दोबारा भेजने से पहले थोड़ा रुकें।</string>
+    <string name="h1_err_session_not_owned_title">यह चैट कहीं और चलती है</string>
+    <string name="h1_err_session_not_owned_body">यह चैट कोई दूसरा Hermes चलाता है, इसलिए यह यहाँ जारी नहीं रह सकती।</string>
+    <string name="h1_err_cron_read_only_title">यह चैट एक शेड्यूल्ड जॉब की है</string>
+    <string name="h1_err_cron_read_only_body">यहाँ सिर्फ़ उसका जॉब चलता है। नई चैट में आगे बढ़ें।</string>
+    <string name="h1_err_read_only_title">यह चैट सिर्फ़ पढ़ने के लिए है</string>
+    <string name="h1_err_read_only_body">यह चैट पढ़ी जा सकती है, पर आगे नहीं बढ़ाई जा सकती।</string>
+    <string name="h1_err_workspace_missing_title">चैट का फ़ोल्डर नहीं मिला</string>
+    <string name="h1_err_workspace_missing_body">जिस फ़ोल्डर में यह चैट काम करती है, वह हटा दिया गया या कहीं और ले जाया गया।</string>
+    <string name="h1_err_credentials_changed_title">की बदल गई</string>
+    <string name="h1_err_credentials_changed_body">जिस की से यह चैट शुरू हुई थी, वह बदल गई है। नई चैट मौजूदा की इस्तेमाल करती है।</string>
+    <string name="h1_err_local_runtime_down_title">लोकल मॉडल नहीं चल रहा</string>
+    <string name="h1_err_local_runtime_down_body">इस मशीन पर मॉडल बंद है या अभी शुरू हो रहा है।</string>
+    <string name="h1_err_agent_init_title">एजेंट शुरू नहीं हो सका</string>
+    <string name="h1_err_agent_init_body">Hermes इस बारी के लिए एजेंट शुरू नहीं कर सका।</string>
+    <string name="h1_err_disk_full_title">डिस्क भर गई है</string>
+    <string name="h1_err_disk_full_body">जिस मशीन पर Hermes चलता है, उसमें जगह खत्म हो गई है।</string>
+    <string name="h1_err_no_reply_title">कोई जवाब नहीं आया</string>
+    <string name="h1_err_no_reply_body">बारी खत्म हो गई, पर इस फ़ोन तक कोई जवाब नहीं पहुँचा।</string>
+    <string name="h1_err_unknown_title">कुछ गड़बड़ हो गई</string>
+    <string name="h1_err_unknown_body">यह बारी पूरी नहीं हुई।</string>
+
+    <string name="h1_fix_compress">छोटा करें</string>
+    <string name="h1_fix_continue">जारी रखें</string>
+    <string name="h1_fix_retry">फिर कोशिश करें</string>
+    <string name="h1_fix_new_chat">नई चैट</string>
+    <string name="h1_fix_sign_in">साइन इन करें</string>
+    <string name="h1_fix_choose_model">मॉडल चुनें</string>
+    <string name="h1_fix_wait_until">%1$s पर फिर कोशिश करें</string>
+    <string name="h1_details">विवरण</string>
+
+    <string name="h1_refused_notice">सुरक्षा फ़िल्टर ने यह मैसेज मना कर दिया, इसलिए मॉडल ने इसे कभी नहीं देखा।</string>
+
+    <string name="h1_approval_access">फ़ोल्डर तक पहुँच</string>
+    <string name="h1_approval_network">साइट तक पहुँच</string>
+    <string name="h1_approval_access_read">एजेंट इस फ़ोल्डर की फ़ाइलें पढ़ना चाहता है।</string>
+    <string name="h1_approval_access_read_write">एजेंट इस फ़ोल्डर की फ़ाइलें पढ़ना और बदलना चाहता है।</string>
+    <string name="h1_approval_network_body">एजेंट इस साइट तक पहुँचना चाहता है।</string>
+    <string name="h1_approval_reason_hint">क्यों नहीं? (वैकल्पिक)</string>
+
+    <string name="h1_queue_paused">कतार के मैसेज रुके हुए हैं</string>
+    <string name="h1_queue_resume">फिर से शुरू करें</string>
+    <string name="h1_queue_resume_failed">कतार फिर से शुरू नहीं हो सकी: %1$s</string>
+
+    <string name="h1_cron_bar">यह चैट एक शेड्यूल्ड जॉब की है।</string>
+    <string name="h1_cron_continue">नई चैट में जारी रखें</string>
+    <string name="h1_cron_sheet_body">नई चैट इस रन की रिपोर्ट से शुरू होती है।</string>
+    <string name="h1_cron_note_hint">नोट जोड़ें (वैकल्पिक)</string>
+    <string name="h1_cron_go">जारी रखें</string>
+    <string name="h1_cron_failed">नई चैट शुरू नहीं हो सकी: %1$s</string>
+
+    <plurals name="h1_worked_seconds">
+        <item quantity="one">%d सेकंड काम किया</item>
+        <item quantity="other">%d सेकंड काम किया</item>
+    </plurals>
+    <plurals name="h1_worked_minutes">
+        <item quantity="one">%d मिनट काम किया</item>
+        <item quantity="other">%d मिनट काम किया</item>
+    </plurals>
+    <plurals name="h1_worked_steps">
+        <item quantity="one">%d चरण में काम किया</item>
+        <item quantity="other">%d चरणों में काम किया</item>
+    </plurals>
+    <string name="h1_fold_open">चरण दिखाएँ</string>
+    <string name="h1_fold_close">चरण छिपाएँ</string>
+
+    <plurals name="h1_config_problems">
+        <item quantity="one">config.yaml में %d समस्या है</item>
+        <item quantity="other">config.yaml में %d समस्याएँ हैं</item>
+    </plurals>
+    <plurals name="h1_config_errors">
+        <item quantity="one">%d त्रुटि</item>
+        <item quantity="other">%d त्रुटियाँ</item>
+    </plurals>
+    <plurals name="h1_config_warnings">
+        <item quantity="one">%d चेतावनी</item>
+        <item quantity="other">%d चेतावनियाँ</item>
+    </plurals>
+    <string name="h1_config_error">त्रुटि</string>
+    <string name="h1_config_warning">चेतावनी</string>
+</resources>

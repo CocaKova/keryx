@@ -274,6 +274,28 @@ fun ChatScreen(
     var runRevealJob by remember { mutableStateOf<kotlinx.coroutines.Job?>(null) }
     /** The sub-pixel part of a run's growth, carried to the next frame. */
     var runGrowCarry by remember { mutableStateOf(0f) }
+    /** A run (or a folded turn) is opening or shutting: hold the rows' glide until it settles. */
+    fun onRunToggle() {
+        runRevealJob?.cancel()
+        runReveal = true
+        runRevealJob = scope.launch {
+            kotlinx.coroutines.delay(RUN_REVEAL_SETTLE_MS)
+            runReveal = false
+        }
+    }
+    // Asked of the list's NEXT layout, not dispatched now: a scroll now is bounded by the
+    // heights before the growth, and near the top of a short chat most of it was refused, so
+    // the header rose anyway. The transcript moves by exactly what the run grows, in the same
+    // frame, so the header stays where it was tapped and the steps unroll beneath it (3.0).
+    fun onRunGrow(grew: Float) {
+        runGrowCarry += grew
+        val px = runGrowCarry.toInt()
+        runGrowCarry -= px
+        if (px != 0) listState.requestScrollToItem(
+            listState.firstVisibleItemIndex,
+            (listState.firstVisibleItemScrollOffset + px).coerceAtLeast(0),
+        )
+    }
     val context = LocalContext.current
     val density = LocalDensity.current
     val focusRequester = remember { FocusRequester() }
@@ -467,6 +489,39 @@ fun ChatScreen(
     val shownItems by remember {
         derivedStateOf { chat.keryx.app.presentation.ui.components.gatherAlbums(renderItems) }
     }
+    // "Worked for 33 s" (3.2, Hermes 1.0): each settled turn's steps ride in one row above its
+    // answer, folded under an ink line. Display-only, like the albums: find, Tap-In and the theater
+    // still read the unfolded items. A live turn has no fold (TurnFolds gives none while anything
+    // streams), so nothing here moves during streaming; the turn you watched live settles OPEN,
+    // and turns that were already settled when they loaded start folded. Fold state lives as
+    // long as the chat stays open.
+    val turnFolds by remember {
+        derivedStateOf {
+            val msgs = messagesState.value
+            val folds = chat.keryx.core.model.TurnFolds.of(msgs)
+            // While a turn runs, its interim words can look like a settled answer between two
+            // tool calls: the newest turn never folds until the turn has ended.
+            if (awaitingReply || liveTurnSigns) {
+                val newestPrompt = msgs.lastOrNull { it.sender == SenderType.ME && it.mark == null }?.id
+                folds.filter { it.promptId != newestPrompt }
+            } else folds
+        }
+    }
+    val transcriptRows by remember {
+        derivedStateOf { chat.keryx.app.presentation.ui.components.foldTranscript(shownItems, turnFolds) }
+    }
+    val foldOpen = remember(currentRoom?.id) { androidx.compose.runtime.mutableStateMapOf<String, Boolean>() }
+    // Prompts whose turn was live while this chat was open: their fold starts open. A plain
+    // holder, read only when the fold first appears (after the turn settles).
+    val watchedLive = remember(currentRoom?.id) { HashSet<String>() }
+    LaunchedEffect(currentRoom?.id) {
+        snapshotFlow {
+            val msgs = messagesState.value
+            val live = awaitingReply || liveTurnSigns || msgs.lastOrNull()?.isStreaming == true
+            if (live) msgs.lastOrNull { it.sender == SenderType.ME && it.mark == null }?.id else null
+        }.collect { id -> if (id != null) watchedLive += id }
+    }
+    fun foldIsOpen(promptId: String): Boolean = foldOpen[promptId] ?: (promptId in watchedLive)
     // Which bubbles an arrival announced — they get the single light sweep as they first compose.
     val arrivalIds by remember {
         derivedStateOf { renderItems.filterIsInstance<ChatRenderItem.Arrival>().mapTo(HashSet()) { it.message.id } }
@@ -716,7 +771,7 @@ fun ChatScreen(
 
     // Pagination: when the oldest loaded item scrolls into view, request more history.
     LaunchedEffect(listState) {
-        snapshotFlow { (listState.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0) to shownItems.size }
+        snapshotFlow { (listState.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0) to transcriptRows.size }
             .distinctUntilChanged()
             .collect { (lastVisible, size) ->
                 if (size > 0 && lastVisible >= size - 3) {
@@ -773,9 +828,15 @@ fun ChatScreen(
     LaunchedEffect(currentRoom?.id) { viewModel.setFindOpen(false); findQuery = "" }
 
     fun jumpToMessage(id: String) {
-        val idx = shownItems.indexOfFirst {
-            (it is ChatRenderItem.Single && it.message.id == id) ||
-                (it is ChatRenderItem.Album && it.photos.any { p -> p.id == id })
+        fun hit(it: ChatRenderItem) = (it is ChatRenderItem.Single && it.message.id == id) ||
+            (it is ChatRenderItem.Album && it.photos.any { p -> p.id == id })
+        val idx = transcriptRows.indexOfFirst { row ->
+            when (row) {
+                is chat.keryx.app.presentation.ui.components.TranscriptRow.Plain -> hit(row.item)
+                // A message inside a folded turn: the turn opens so the jump has somewhere to land.
+                is chat.keryx.app.presentation.ui.components.TranscriptRow.Folded ->
+                    row.steps.any { hit(it.first) }.also { found -> if (found) foldOpen[row.fold.promptId] = true }
+            }
         }
         if (idx >= 0) {
             flashMessageId = id
@@ -922,6 +983,69 @@ fun ChatScreen(
             // The Mascot loading style wears this chat's agent (3.2).
             chat.keryx.app.presentation.ui.components.LocalWorkingFace provides workingFace,
         ) {
+        // One transcript row: a display item, as it always drew. A local function so a folded
+        // turn draws its steps with exactly the same code the list does.
+        @Composable
+        fun TranscriptItem(item: ChatRenderItem, index: Int) {
+            when (item) {
+                is ChatRenderItem.DayHeader -> DaySeparator(item.epochMillis)
+                is ChatRenderItem.Arrival -> ArrivalMark(item.message)
+                is ChatRenderItem.Album -> chat.keryx.app.presentation.ui.components.PhotoStack(
+                    album = item,
+                    load = { m -> rowActions.media(m) },
+                )
+                is ChatRenderItem.ToolRun -> ToolTheaterRun(
+                    run = item,
+                    // Only the newest run, and only in the room it was watched in: the
+                    // record is of one turn, and putting it on an older run would be
+                    // attaching one turn's diffs to another's calls.
+                    structured = if (item.key == newestToolRunKey) lastTurnBeats else emptyList(),
+                    onOpenSubagent = { openSubagent = it; openSubagentRoom = currentRoom?.id },
+                    onTapIn = if (item.key == newestToolRunKey) ({ openTapIn() }) else null,
+                    // The newest item (index 0 under reverseLayout) is "running" while we
+                    // still await Hermes' reply; older runs are settled ("Ran N tools").
+                    active = index == 0 && awaitingReply,
+                    baseColor = MaterialTheme.colorScheme.onSurface,
+                    // Opening a run is ONE motion (3.0): the transcript moves by exactly what
+                    // the run grows, in the same frame, so the header stays where it was
+                    // tapped and the steps unroll beneath it. It used to scroll to the run
+                    // while the run grew, and the two motions fought.
+                    onToggle = { onRunToggle() },
+                    onGrow = ::onRunGrow,
+                )
+                is ChatRenderItem.Single -> {
+                    val message = item.message
+                    // A turn's files (3.2) take a row only once one of them is known to be there.
+                    if (message.outputs.isNotEmpty() &&
+                        !chat.keryx.app.presentation.ui.components.rememberAnyOutputPresent(message.outputs)
+                    ) return
+                    MessageRow(
+                        item = item,
+                        replyTo = message.replyToId?.takeUnless { item.suppressQuote }?.let { byId[it] },
+                        bubbleStyle = bubbleStyle,
+                        animationStyle = animationStyle,
+                        textScale = messageTextScale,
+                        showSender = isGroupRoom,
+                        showTelemetry = showTelemetry,
+                        arrival = message.id in arrivalIds,
+                        flashed = flashMessageId == message.id,
+                        kept = savedIds.contains(message.id),
+                        speaking = ttsState.messageId == message.id &&
+                            ttsState.phase != chat.keryx.app.audio.TtsController.Phase.IDLE,
+                        isDirect = isDirect,
+                        canDeleteMessages = canDeleteMessages,
+                        archiveAvailable = archiveAvailable,
+                        canUndo = isDirect && message.id == lastAgentId && !awaitingReply,
+                        canRetry = isDirect && message.id == lastAgentId && !awaitingReply && canRetryLast,
+                        actions = rowActions,
+                        viewModel = viewModel,
+                        // One clock per turn (3.2): a piece with more of the same
+                        // sender's turn right below it leaves the time to the last.
+                        showFooter = !continuesBelow(message, shownItems.getOrNull(index - 1)),
+                    )
+                }
+            }
+        }
         LazyColumn(
             state = listState,
             modifier = Modifier
@@ -1048,110 +1172,64 @@ fun ChatScreen(
                     }
                 }
             }
-            itemsIndexed(
-                items = shownItems,
-                key = { _, item -> item.key },
+            items(
+                items = transcriptRows,
+                key = { row -> row.key },
                 // Heterogeneous rows: telling Lazy layout which kind each item is lets it reuse
                 // compositions within a kind during scroll instead of across unrelated shapes.
-                contentType = { _, item ->
-                    when (item) {
-                        is ChatRenderItem.DayHeader -> "day"
-                        is ChatRenderItem.ToolRun -> "run"
-                        is ChatRenderItem.Single -> "single"
-                        is ChatRenderItem.Arrival -> "arrival"
-                        is ChatRenderItem.Album -> "album"
+                contentType = { row ->
+                    when (row) {
+                        is chat.keryx.app.presentation.ui.components.TranscriptRow.Folded -> "fold"
+                        is chat.keryx.app.presentation.ui.components.TranscriptRow.Plain -> when (row.item) {
+                            is ChatRenderItem.DayHeader -> "day"
+                            is ChatRenderItem.ToolRun -> "run"
+                            is ChatRenderItem.Single -> "single"
+                            is ChatRenderItem.Arrival -> "arrival"
+                            is ChatRenderItem.Album -> "album"
+                        }
                     }
                 },
-            ) { index, item ->
+            ) { row ->
                 // While a tool run opens or shuts, the rows around it follow it in the same frame
                 // (3.0): their placement glide chased the growing run a few frames behind, and for
                 // those frames the run's steps were drawn over the message above it.
                 // New agent words arrive with a quiet rise, once: only a reply that is streaming the
                 // first time it is seen. History, a scroll back, and the committed twin of a
                 // side-channel stream (never streaming) arrive still.
-                val liveAgent = (item as? ChatRenderItem.Single)?.message
+                val liveAgent = ((row as? chat.keryx.app.presentation.ui.components.TranscriptRow.Plain)?.item as? ChatRenderItem.Single)?.message
                     ?.takeIf { it.isStreaming && it.sender == SenderType.HERMES }
                 val arriving = if (liveAgent != null) {
                     chat.keryx.app.presentation.ui.components.rememberFreshArrival("live-${liveAgent.id}", System.currentTimeMillis())
                 } else false
                 Box(
                     modifier = (if (runReveal) Modifier.animateItem(placementSpec = null)
+                    // A fold appears when a watched turn settles, around steps already on screen:
+                    // it must not fade in over them.
+                    else if (row is chat.keryx.app.presentation.ui.components.TranscriptRow.Folded) Modifier.animateItem(fadeInSpec = null)
                     else Modifier.animateItem()).keryxArrival(arriving),
                 ) {
-                    when (item) {
-                        is ChatRenderItem.DayHeader -> DaySeparator(item.epochMillis)
-                        is ChatRenderItem.Arrival -> ArrivalMark(item.message)
-                        is ChatRenderItem.Album -> chat.keryx.app.presentation.ui.components.PhotoStack(
-                            album = item,
-                            load = { m -> rowActions.media(m) },
-                        )
-                        is ChatRenderItem.ToolRun -> ToolTheaterRun(
-                            run = item,
-                            // Only the newest run, and only in the room it was watched in: the
-                            // record is of one turn, and putting it on an older run would be
-                            // attaching one turn's diffs to another's calls.
-                            structured = if (item.key == newestToolRunKey) lastTurnBeats else emptyList(),
-                            onOpenSubagent = { openSubagent = it; openSubagentRoom = currentRoom?.id },
-                            onTapIn = if (item.key == newestToolRunKey) ({ openTapIn() }) else null,
-                            // The newest item (index 0 under reverseLayout) is "running" while we
-                            // still await Hermes' reply; older runs are settled ("Ran N tools").
-                            active = index == 0 && awaitingReply,
-                            baseColor = MaterialTheme.colorScheme.onSurface,
-                            // Opening a run is ONE motion (3.0): the transcript moves by exactly what
-                            // the run grows, in the same frame, so the header stays where it was
-                            // tapped and the steps unroll beneath it. It used to scroll to the run
-                            // while the run grew, and the two motions fought.
-                            onToggle = {
-                                runRevealJob?.cancel()
-                                runReveal = true
-                                runRevealJob = scope.launch {
-                                    kotlinx.coroutines.delay(RUN_REVEAL_SETTLE_MS)
-                                    runReveal = false
+                    when (row) {
+                        is chat.keryx.app.presentation.ui.components.TranscriptRow.Plain -> TranscriptItem(row.item, row.index)
+                        is chat.keryx.app.presentation.ui.components.TranscriptRow.Folded -> Column {
+                            val promptId = row.fold.promptId
+                            val open = foldIsOpen(promptId)
+                            chat.keryx.app.presentation.ui.components.WorkedForLine(row.fold, open) {
+                                onRunToggle()
+                                foldOpen[promptId] = !open
+                            }
+                            // The steps open in place under the line, by the same reveal a tool run
+                            // uses: the transcript moves by what it grows in the same frame, so the
+                            // line stays under the finger. Folded, nothing below the line composes.
+                            chat.keryx.app.presentation.ui.components.RunReveal(expanded = open, onGrow = ::onRunGrow) {
+                                Column(
+                                    verticalArrangement = Arrangement.spacedBy(10.dp), // feel: the transcript's own row gap, so an open fold reads as the rows it holds
+                                    modifier = Modifier.padding(top = KeryxSpacing.s),
+                                ) {
+                                    row.steps.asReversed().forEach { (step, index) ->
+                                        androidx.compose.runtime.key(step.key) { TranscriptItem(step, index) }
+                                    }
                                 }
-                            },
-                            // Asked of the list's NEXT layout, not dispatched now: a scroll now is bounded by the
-                            // heights before the growth, and near the top of a short chat most of it
-                            // was refused, so the header rose anyway.
-                            onGrow = { grew ->
-                                runGrowCarry += grew
-                                val px = runGrowCarry.toInt()
-                                runGrowCarry -= px
-                                if (px != 0) listState.requestScrollToItem(
-                                    listState.firstVisibleItemIndex,
-                                    (listState.firstVisibleItemScrollOffset + px).coerceAtLeast(0),
-                                )
-                            },
-                        )
-                        is ChatRenderItem.Single -> {
-                            val message = item.message
-                            // A turn's files (3.2) take a row only once one of them is known to be there.
-                            if (message.outputs.isNotEmpty() &&
-                                !chat.keryx.app.presentation.ui.components.rememberAnyOutputPresent(message.outputs)
-                            ) return@Box
-                            MessageRow(
-                                item = item,
-                                replyTo = message.replyToId?.takeUnless { item.suppressQuote }?.let { byId[it] },
-                                bubbleStyle = bubbleStyle,
-                                animationStyle = animationStyle,
-                                textScale = messageTextScale,
-                                showSender = isGroupRoom,
-                                showTelemetry = showTelemetry,
-                                arrival = message.id in arrivalIds,
-                                flashed = flashMessageId == message.id,
-                                kept = savedIds.contains(message.id),
-                                speaking = ttsState.messageId == message.id &&
-                                    ttsState.phase != chat.keryx.app.audio.TtsController.Phase.IDLE,
-                                isDirect = isDirect,
-                                canDeleteMessages = canDeleteMessages,
-                                archiveAvailable = archiveAvailable,
-                                canUndo = isDirect && message.id == lastAgentId && !awaitingReply,
-                                canRetry = isDirect && message.id == lastAgentId && !awaitingReply && canRetryLast,
-                                actions = rowActions,
-                                viewModel = viewModel,
-                                // One clock per turn (3.2): a piece with more of the same
-                                // sender's turn right below it leaves the time to the last.
-                                showFooter = !continuesBelow(message, shownItems.getOrNull(index - 1)),
-                            )
+                            }
                         }
                     }
                 }
@@ -1356,8 +1434,8 @@ fun ChatScreen(
             ) {
                 pendingApproval?.let { approval ->
                     Box(Modifier.tourTarget(KeryxTour.APPROVAL).padding(bottom = 6.dp)) {
-                        chat.keryx.app.presentation.ui.components.ApprovalCard(approval) {
-                            viewModel.respondApproval(it)
+                        chat.keryx.app.presentation.ui.components.ApprovalCard(approval) { choice, reason ->
+                            viewModel.respondApproval(choice, reason)
                         }
                     }
                 }
@@ -1418,6 +1496,13 @@ fun ChatScreen(
                     }
                     Spacer(modifier = Modifier.height(6.dp))
                 }
+            }
+            // After Stop, on a gateway that holds the queue (Hermes 1.0): what you queued waits,
+            // and says so, until Resume or your next send.
+            val queueHeld by viewModel.queueHeld.collectAsState()
+            val cronChat by viewModel.cronChat.collectAsState()
+            androidx.compose.animation.AnimatedVisibility(visible = queueHeld && !cronChat, enter = keryxReveal(), exit = keryxConceal()) {
+                chat.keryx.app.presentation.ui.components.QueuePausedBar(onResume = { viewModel.resumeQueue() })
             }
             val composerCaps by viewModel.hub.reasoningCaps.collectAsState()
             val composerUsage by viewModel.contextUsage.collectAsState()
@@ -1493,7 +1578,29 @@ fun ChatScreen(
                     onHint = { viewModel.toast(context.getString(R.string.btn32_none)) },
                 )
             }) else null
-            Composer(
+            // The recovery card's Choose a model (3.2): the same picker the composer's model pill opens.
+            val modelPickerAsked by viewModel.modelPickerAsked.collectAsState()
+            LaunchedEffect(modelPickerAsked) {
+                if (modelPickerAsked) {
+                    viewModel.models.refreshReasoningCaps(); viewModel.hub.refreshBrains(); viewModel.models.refresh()
+                }
+            }
+            if (modelPickerAsked) chat.keryx.app.presentation.ui.components.ModelPickerSheet(
+                catalog = modelCatalog,
+                loading = modelCatalogLoading,
+                recents = modelRecents,
+                brains = hubBrainsPanel.data,
+                onDismiss = { viewModel.modelPickerAskHandled() },
+                onPick = { choice, global -> viewModel.models.select(choice, global) },
+                onBrainPick = { viewModel.hub.brainSelect(it) },
+                onRefresh = { viewModel.models.refreshReasoningCaps(); viewModel.hub.refreshBrains(); viewModel.models.refresh(force = true) },
+                agents = agentChoice,
+            )
+            // A scheduled job's chat (3.2): the job owns it and a typed message would only be
+            // refused, so in the composer's seat there is the way on instead of a dead end.
+            if (cronChat) chat.keryx.app.presentation.ui.components.CronChatBar { note, done ->
+                viewModel.continueCronInNewChat(note, done)
+            } else Composer(
                 ringFace = ringFace,
                 agents = agentChoice,
                 agentName = chatAgentName,

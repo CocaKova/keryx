@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="h1_err_context_full_title">Αυτή η συνομιλία είναι πολύ μεγάλη</string>
+    <string name="h1_err_context_full_body">Αυτή η συνομιλία είναι πολύ μεγάλη για το μοντέλο. Συμπυκνώστε την για να συνεχίσετε ή ξεκινήστε νέα συνομιλία.</string>
+    <string name="h1_err_truncated_title">Η απάντηση κόπηκε</string>
+    <string name="h1_err_truncated_body">Η απάντηση έφτασε το όριο μήκους του μοντέλου και σταμάτησε στη μέση.</string>
+    <string name="h1_err_rate_limited_title">Πάρα πολλά αιτήματα</string>
+    <string name="h1_err_rate_limited_body">Ο πάροχος του μοντέλου ζήτησε μια παύση. Δοκιμάστε ξανά σε λίγο.</string>
+    <string name="h1_err_provider_down_title">Το μοντέλο είναι απασχολημένο</string>
+    <string name="h1_err_provider_down_body">Ο διακομιστής του μοντέλου δεν απαντά αυτή τη στιγμή.</string>
+    <string name="h1_err_network_title">Η σύνδεση διακόπηκε</string>
+    <string name="h1_err_network_body">Το Hermes έχασε τη σύνδεση με το μοντέλο στη μέση.</string>
+    <string name="h1_err_tls_title">Η σύνδεση δεν είναι αξιόπιστη</string>
+    <string name="h1_err_tls_body">Το Hermes δεν μπόρεσε να επαληθεύσει το πιστοποιητικό του διακομιστή του μοντέλου, οπότε δεν συνδέθηκε.</string>
+    <string name="h1_err_auth_title">Συνδεθείτε ξανά</string>
+    <string name="h1_err_auth_body">Ο πάροχος του μοντέλου δεν δέχτηκε τη σύνδεση ή το κλειδί.</string>
+    <string name="h1_err_billing_title">Τελείωσε η πίστωση</string>
+    <string name="h1_err_billing_body">Αυτός ο λογαριασμός δεν έχει άλλη πίστωση για αυτό το μοντέλο.</string>
+    <string name="h1_err_usage_window_title">Συμπληρώθηκε το όριο χρήσης</string>
+    <string name="h1_err_usage_window_body">Το τρέχον όριο αυτού του πακέτου εξαντλήθηκε. Μηδενίζεται από μόνο του.</string>
+    <string name="h1_err_free_tier_title">Το δωρεάν επίπεδο δεν μπόρεσε να βοηθήσει</string>
+    <string name="h1_err_free_tier_body">Το δωρεάν επίπεδο δεν μπόρεσε να δεχτεί αυτό το αίτημα.</string>
+    <string name="h1_err_model_unavailable_title">Αυτό το μοντέλο δεν είναι διαθέσιμο</string>
+    <string name="h1_err_model_unavailable_body">Το όνομα του μοντέλου είναι λάθος ή αυτός ο λογαριασμός δεν μπορεί να το χρησιμοποιήσει.</string>
+    <string name="h1_err_policy_blocked_title">Το αίτημα αποκλείστηκε</string>
+    <string name="h1_err_policy_blocked_body">Μια πολιτική στη διαδρομή προς το μοντέλο απέρριψε αυτό το αίτημα.</string>
+    <string name="h1_err_bad_response_title">Η απάντηση δεν έβγαζε νόημα</string>
+    <string name="h1_err_bad_response_body">Το μοντέλο έστειλε πίσω κάτι που το Hermes δεν μπορούσε να χρησιμοποιήσει.</string>
+    <string name="h1_err_session_busy_title">Ακόμα απασχολημένο</string>
+    <string name="h1_err_session_busy_body">Αυτή η συνομιλία δούλευε ακόμα σε κάτι άλλο.</string>
+    <string name="h1_err_session_unconfirmed_title">Δεν είναι σίγουρο ότι στάλθηκε</string>
+    <string name="h1_err_session_unconfirmed_body">Το μήνυμά σας ίσως ήδη περιμένει στη σειρά. Περιμένετε λίγο πριν το στείλετε ξανά.</string>
+    <string name="h1_err_session_not_owned_title">Αυτή η συνομιλία τρέχει αλλού</string>
+    <string name="h1_err_session_not_owned_body">Ένα άλλο Hermes τρέχει αυτή τη συνομιλία, οπότε δεν μπορεί να συνεχίσει εδώ.</string>
+    <string name="h1_err_cron_read_only_title">Αυτή η συνομιλία ανήκει σε προγραμματισμένη εργασία</string>
+    <string name="h1_err_cron_read_only_body">Εδώ τρέχει μόνο η εργασία της. Συνεχίστε σε νέα συνομιλία.</string>
+    <string name="h1_err_read_only_title">Αυτή η συνομιλία είναι μόνο για ανάγνωση</string>
+    <string name="h1_err_read_only_body">Αυτή η συνομιλία μπορεί να διαβαστεί αλλά όχι να συνεχιστεί.</string>
+    <string name="h1_err_workspace_missing_title">Ο φάκελος της συνομιλίας χάθηκε</string>
+    <string name="h1_err_workspace_missing_body">Ο φάκελος όπου δουλεύει αυτή η συνομιλία μετακινήθηκε ή διαγράφηκε.</string>
+    <string name="h1_err_credentials_changed_title">Το κλειδί άλλαξε</string>
+    <string name="h1_err_credentials_changed_body">Το κλειδί με το οποίο ξεκίνησε αυτή η συνομιλία άλλαξε. Μια νέα συνομιλία χρησιμοποιεί το τρέχον.</string>
+    <string name="h1_err_local_runtime_down_title">Το τοπικό μοντέλο δεν τρέχει</string>
+    <string name="h1_err_local_runtime_down_body">Το μοντέλο σε αυτό το μηχάνημα έχει σταματήσει ή ακόμα ξεκινά.</string>
+    <string name="h1_err_agent_init_title">Ο πράκτορας δεν μπόρεσε να ξεκινήσει</string>
+    <string name="h1_err_agent_init_body">Το Hermes δεν μπόρεσε να ξεκινήσει τον πράκτορα για αυτόν τον γύρο.</string>
+    <string name="h1_err_disk_full_title">Ο δίσκος είναι γεμάτος</string>
+    <string name="h1_err_disk_full_body">Το μηχάνημα όπου τρέχει το Hermes δεν έχει άλλο χώρο.</string>
+    <string name="h1_err_no_reply_title">Δεν ήρθε απάντηση</string>
+    <string name="h1_err_no_reply_body">Ο γύρος τελείωσε χωρίς να φτάσει απάντηση σε αυτό το τηλέφωνο.</string>
+    <string name="h1_err_unknown_title">Κάτι πήγε στραβά</string>
+    <string name="h1_err_unknown_body">Αυτός ο γύρος δεν ολοκληρώθηκε.</string>
+    <string name="h1_fix_compress">Συμπύκνωση</string>
+    <string name="h1_fix_continue">Συνέχεια</string>
+    <string name="h1_fix_retry">Δοκιμάστε ξανά</string>
+    <string name="h1_fix_new_chat">Νέα συνομιλία</string>
+    <string name="h1_fix_sign_in">Σύνδεση</string>
+    <string name="h1_fix_choose_model">Επιλογή μοντέλου</string>
+    <string name="h1_fix_wait_until">Δοκιμάστε ξανά στις %1$s</string>
+    <string name="h1_details">Λεπτομέρειες</string>
+    <string name="h1_refused_notice">Το φίλτρο ασφαλείας απέρριψε αυτό το μήνυμα, οπότε το μοντέλο δεν το είδε ποτέ.</string>
+    <string name="h1_approval_access">Πρόσβαση σε φάκελο</string>
+    <string name="h1_approval_network">Πρόσβαση σε ιστότοπο</string>
+    <string name="h1_approval_access_read">Ο πράκτορας θέλει να διαβάσει τα αρχεία αυτού του φακέλου.</string>
+    <string name="h1_approval_access_read_write">Ο πράκτορας θέλει να διαβάσει και να αλλάξει τα αρχεία αυτού του φακέλου.</string>
+    <string name="h1_approval_network_body">Ο πράκτορας θέλει να συνδεθεί σε αυτόν τον ιστότοπο.</string>
+    <string name="h1_approval_reason_hint">Γιατί όχι; (προαιρετικό)</string>
+    <string name="h1_queue_paused">Τα μηνύματα σε αναμονή σταμάτησαν</string>
+    <string name="h1_queue_resume">Συνέχιση</string>
+    <string name="h1_queue_resume_failed">Δεν ήταν δυνατή η συνέχιση της ουράς: %1$s</string>
+    <string name="h1_cron_bar">Αυτή η συνομιλία ανήκει σε προγραμματισμένη εργασία.</string>
+    <string name="h1_cron_continue">Συνέχεια σε νέα συνομιλία</string>
+    <string name="h1_cron_sheet_body">Η νέα συνομιλία ξεκινά με την αναφορά αυτής της εκτέλεσης.</string>
+    <string name="h1_cron_note_hint">Προσθήκη σημείωσης (προαιρετικό)</string>
+    <string name="h1_cron_go">Συνέχεια</string>
+    <string name="h1_cron_failed">Δεν ήταν δυνατή η έναρξη νέας συνομιλίας: %1$s</string>
+    <string name="h1_fold_open">Εμφάνιση βημάτων</string>
+    <string name="h1_fold_close">Απόκρυψη βημάτων</string>
+    <string name="h1_config_error">Σφάλμα</string>
+    <string name="h1_config_warning">Προειδοποίηση</string>
+    <plurals name="h1_worked_seconds">
+        <item quantity="one">Δούλεψε %d δευτ.</item>
+        <item quantity="other">Δούλεψε %d δευτ.</item>
+    </plurals>
+    <plurals name="h1_worked_minutes">
+        <item quantity="one">Δούλεψε %d λεπ.</item>
+        <item quantity="other">Δούλεψε %d λεπ.</item>
+    </plurals>
+    <plurals name="h1_worked_steps">
+        <item quantity="one">Ολοκλήρωσε %d βήμα</item>
+        <item quantity="other">Ολοκλήρωσε %d βήματα</item>
+    </plurals>
+    <plurals name="h1_config_problems">
+        <item quantity="one">Το config.yaml έχει %d πρόβλημα</item>
+        <item quantity="other">Το config.yaml έχει %d προβλήματα</item>
+    </plurals>
+    <plurals name="h1_config_errors">
+        <item quantity="one">%d σφάλμα</item>
+        <item quantity="other">%d σφάλματα</item>
+    </plurals>
+    <plurals name="h1_config_warnings">
+        <item quantity="one">%d προειδοποίηση</item>
+        <item quantity="other">%d προειδοποιήσεις</item>
+    </plurals>
+</resources>

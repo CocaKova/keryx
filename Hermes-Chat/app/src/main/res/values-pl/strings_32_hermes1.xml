@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="h1_err_context_full_title">Ten czat jest za długi</string>
+    <string name="h1_err_context_full_body">Ten czat jest za długi dla modelu. Skompresuj go, aby kontynuować, albo zacznij nowy czat.</string>
+    <string name="h1_err_truncated_title">Odpowiedź została ucięta</string>
+    <string name="h1_err_truncated_body">Odpowiedź osiągnęła limit długości modelu i zatrzymała się w połowie.</string>
+    <string name="h1_err_rate_limited_title">Za dużo żądań</string>
+    <string name="h1_err_rate_limited_body">Dostawca modelu poprosił o przerwę. Spróbuj ponownie za chwilę.</string>
+    <string name="h1_err_provider_down_title">Model jest zajęty</string>
+    <string name="h1_err_provider_down_body">Serwer modelu w tej chwili nie odpowiada.</string>
+    <string name="h1_err_network_title">Połączenie zostało przerwane</string>
+    <string name="h1_err_network_body">Hermes stracił połączenie z modelem w trakcie pracy.</string>
+    <string name="h1_err_tls_title">Połączenie nie jest zaufane</string>
+    <string name="h1_err_tls_body">Hermes nie mógł zweryfikować certyfikatu serwera modelu, więc się nie połączył.</string>
+    <string name="h1_err_auth_title">Zaloguj się ponownie</string>
+    <string name="h1_err_auth_body">Dostawca modelu nie przyjął logowania ani klucza.</string>
+    <string name="h1_err_billing_title">Brak środków</string>
+    <string name="h1_err_billing_body">Na tym koncie skończyły się środki na ten model.</string>
+    <string name="h1_err_usage_window_title">Osiągnięto limit użycia</string>
+    <string name="h1_err_usage_window_body">Limit tego planu na razie się wyczerpał. Odnowi się sam.</string>
+    <string name="h1_err_free_tier_title">Darmowy plan nie mógł pomóc</string>
+    <string name="h1_err_free_tier_body">Darmowy plan nie mógł przyjąć tego żądania.</string>
+    <string name="h1_err_model_unavailable_title">Ten model jest niedostępny</string>
+    <string name="h1_err_model_unavailable_body">Nazwa modelu jest błędna albo to konto nie może go używać.</string>
+    <string name="h1_err_policy_blocked_title">Żądanie zostało zablokowane</string>
+    <string name="h1_err_policy_blocked_body">Reguła po drodze do modelu odrzuciła to żądanie.</string>
+    <string name="h1_err_bad_response_title">Odpowiedź nie miała sensu</string>
+    <string name="h1_err_bad_response_body">Model odesłał coś, czego Hermes nie mógł użyć.</string>
+    <string name="h1_err_session_busy_title">Nadal zajęty</string>
+    <string name="h1_err_session_busy_body">Ten czat nadal pracował nad czymś innym.</string>
+    <string name="h1_err_session_unconfirmed_title">Nie wiadomo, czy dotarło</string>
+    <string name="h1_err_session_unconfirmed_body">Twoja wiadomość może już czekać w kolejce. Odczekaj chwilę, zanim wyślesz ją ponownie.</string>
+    <string name="h1_err_session_not_owned_title">Ten czat jest gdzie indziej</string>
+    <string name="h1_err_session_not_owned_body">Ten czat prowadzi inny Hermes, więc nie może być kontynuowany tutaj.</string>
+    <string name="h1_err_cron_read_only_title">Ten czat należy do zaplanowanego zlecenia</string>
+    <string name="h1_err_cron_read_only_body">Działa tu tylko jego zlecenie. Kontynuuj w nowym czacie.</string>
+    <string name="h1_err_read_only_title">Ten czat jest tylko do odczytu</string>
+    <string name="h1_err_read_only_body">Ten czat można czytać, ale nie można go kontynuować.</string>
+    <string name="h1_err_workspace_missing_title">Folder czatu zniknął</string>
+    <string name="h1_err_workspace_missing_body">Folder, w którym pracuje ten czat, został przeniesiony lub usunięty.</string>
+    <string name="h1_err_credentials_changed_title">Klucz się zmienił</string>
+    <string name="h1_err_credentials_changed_body">Klucz, z którym zaczął się ten czat, się zmienił. Nowy czat użyje obecnego.</string>
+    <string name="h1_err_local_runtime_down_title">Lokalny model nie działa</string>
+    <string name="h1_err_local_runtime_down_body">Model na tym komputerze jest zatrzymany albo wciąż się uruchamia.</string>
+    <string name="h1_err_agent_init_title">Agent nie mógł się uruchomić</string>
+    <string name="h1_err_agent_init_body">Hermes nie mógł uruchomić agenta w tej turze.</string>
+    <string name="h1_err_disk_full_title">Dysk jest pełny</string>
+    <string name="h1_err_disk_full_body">Na komputerze, na którym działa Hermes, skończyło się miejsce.</string>
+    <string name="h1_err_no_reply_title">Nie dotarła żadna odpowiedź</string>
+    <string name="h1_err_no_reply_body">Tura zakończyła się, zanim odpowiedź dotarła do tego telefonu.</string>
+    <string name="h1_err_unknown_title">Coś poszło nie tak</string>
+    <string name="h1_err_unknown_body">Ta tura się nie zakończyła.</string>
+
+    <string name="h1_fix_compress">Kompresuj</string>
+    <string name="h1_fix_continue">Kontynuuj</string>
+    <string name="h1_fix_retry">Ponów</string>
+    <string name="h1_fix_new_chat">Nowy czat</string>
+    <string name="h1_fix_sign_in">Zaloguj się</string>
+    <string name="h1_fix_choose_model">Wybierz model</string>
+    <string name="h1_fix_wait_until">Spróbuj ponownie o %1$s</string>
+    <string name="h1_details">Szczegóły</string>
+
+    <string name="h1_refused_notice">Filtr bezpieczeństwa odrzucił tę wiadomość, więc model jej nie zobaczył.</string>
+
+    <string name="h1_approval_access">Dostęp do folderu</string>
+    <string name="h1_approval_network">Dostęp do strony</string>
+    <string name="h1_approval_access_read">Agent chce odczytać pliki w tym folderze.</string>
+    <string name="h1_approval_access_read_write">Agent chce odczytać i zmienić pliki w tym folderze.</string>
+    <string name="h1_approval_network_body">Agent chce połączyć się z tą stroną.</string>
+    <string name="h1_approval_reason_hint">Dlaczego nie? (opcjonalnie)</string>
+
+    <string name="h1_queue_paused">Wiadomości w kolejce wstrzymane</string>
+    <string name="h1_queue_resume">Wznów</string>
+    <string name="h1_queue_resume_failed">Nie udało się wznowić kolejki: %1$s</string>
+
+    <string name="h1_cron_bar">Ten czat należy do zaplanowanego zlecenia.</string>
+    <string name="h1_cron_continue">Kontynuuj w nowym czacie</string>
+    <string name="h1_cron_sheet_body">Nowy czat zacznie się od raportu z tego uruchomienia.</string>
+    <string name="h1_cron_note_hint">Dodaj notatkę (opcjonalnie)</string>
+    <string name="h1_cron_go">Kontynuuj</string>
+    <string name="h1_cron_failed">Nie udało się rozpocząć nowego czatu: %1$s</string>
+
+    <plurals name="h1_worked_seconds">
+        <item quantity="one">Praca: %d s</item>
+        <item quantity="few">Praca: %d s</item>
+        <item quantity="many">Praca: %d s</item>
+        <item quantity="other">Praca: %d s</item>
+    </plurals>
+    <plurals name="h1_worked_minutes">
+        <item quantity="one">Praca: %d min</item>
+        <item quantity="few">Praca: %d min</item>
+        <item quantity="many">Praca: %d min</item>
+        <item quantity="other">Praca: %d min</item>
+    </plurals>
+    <plurals name="h1_worked_steps">
+        <item quantity="one">Wykonano %d krok</item>
+        <item quantity="few">Wykonano %d kroki</item>
+        <item quantity="many">Wykonano %d kroków</item>
+        <item quantity="other">Wykonano %d kroku</item>
+    </plurals>
+    <string name="h1_fold_open">Pokaż kroki</string>
+    <string name="h1_fold_close">Ukryj kroki</string>
+
+    <plurals name="h1_config_problems">
+        <item quantity="one">config.yaml ma %d problem</item>
+        <item quantity="few">config.yaml ma %d problemy</item>
+        <item quantity="many">config.yaml ma %d problemów</item>
+        <item quantity="other">config.yaml ma %d problemu</item>
+    </plurals>
+    <plurals name="h1_config_errors">
+        <item quantity="one">%d błąd</item>
+        <item quantity="few">%d błędy</item>
+        <item quantity="many">%d błędów</item>
+        <item quantity="other">%d błędu</item>
+    </plurals>
+    <plurals name="h1_config_warnings">
+        <item quantity="one">%d ostrzeżenie</item>
+        <item quantity="few">%d ostrzeżenia</item>
+        <item quantity="many">%d ostrzeżeń</item>
+        <item quantity="other">%d ostrzeżenia</item>
+    </plurals>
+    <string name="h1_config_error">Błąd</string>
+    <string name="h1_config_warning">Ostrzeżenie</string>
+</resources>

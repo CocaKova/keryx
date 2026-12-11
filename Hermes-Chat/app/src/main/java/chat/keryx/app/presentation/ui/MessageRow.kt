@@ -4,6 +4,9 @@ import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -179,7 +182,11 @@ internal fun MessageRow(
                 viewModel = viewModel,
                 textScale = textScale,
             )
-        } else MessageBubble(
+        } else {
+        // Your message the safety filter refused (Hermes 1.0): still yours and still shown, greyed,
+        // with the gateway's notice beneath it in caption type.
+        val refused = message.refusedNotice?.takeIf { message.sender == SenderType.ME }
+        MessageBubble(
             showFooter = showFooter,
             message = message,
             replyTo = replyTo,
@@ -236,7 +243,25 @@ internal fun MessageRow(
             onRetry = if (canRetry) {
                 { actions.retry() }
             } else null,
-            modifier = Modifier.background(flashColor, RoundedCornerShape(chat.keryx.app.presentation.ui.components.KeryxRadius.sheet)),
+            modifier = Modifier.background(flashColor, RoundedCornerShape(chat.keryx.app.presentation.ui.components.KeryxRadius.sheet))
+                .then(if (refused != null) Modifier.graphicsLayer { alpha = REFUSED_ALPHA } else Modifier),
         )
+        if (refused != null) {
+            androidx.compose.material3.Text(
+                refused.ifBlank { androidx.compose.ui.res.stringResource(chat.keryx.app.R.string.h1_refused_notice) },
+                fontSize = chat.keryx.app.presentation.ui.components.KeryxType.caption,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = androidx.compose.ui.text.style.TextAlign.End,
+                modifier = Modifier.fillMaxWidth().padding(
+                    start = chat.keryx.app.presentation.ui.components.KeryxSpacing.xxl,
+                    end = chat.keryx.app.presentation.ui.components.KeryxSpacing.m,
+                    bottom = chat.keryx.app.presentation.ui.components.KeryxSpacing.xs,
+                ),
+            )
+        }
+        }
     }
 }
+
+/** How far a refused message of yours greys out: legible, plainly not a live part of the chat. */
+private const val REFUSED_ALPHA = 0.5f

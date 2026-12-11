@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="h1_err_context_full_title">이 채팅이 너무 길어요</string>
+    <string name="h1_err_context_full_body">이 채팅은 모델이 처리하기에 너무 길어요. 계속하려면 압축하거나 새 채팅을 시작하세요.</string>
+    <string name="h1_err_truncated_title">답장이 중간에 끊겼어요</string>
+    <string name="h1_err_truncated_body">답장이 모델의 길이 한도에 닿아 중간에 멈췄어요.</string>
+    <string name="h1_err_rate_limited_title">요청이 너무 많아요</string>
+    <string name="h1_err_rate_limited_body">모델 제공업체가 잠시 쉬어 달라고 요청했어요. 잠시 후 다시 시도하세요.</string>
+    <string name="h1_err_provider_down_title">모델이 바빠요</string>
+    <string name="h1_err_provider_down_body">지금은 모델 서버가 응답하지 않아요.</string>
+    <string name="h1_err_network_title">연결이 끊겼어요</string>
+    <string name="h1_err_network_body">Hermes가 도중에 모델과의 연결을 잃었어요.</string>
+    <string name="h1_err_tls_title">신뢰할 수 없는 연결이에요</string>
+    <string name="h1_err_tls_body">Hermes가 모델 서버의 인증서를 확인하지 못해 연결하지 않았어요.</string>
+    <string name="h1_err_auth_title">다시 로그인하세요</string>
+    <string name="h1_err_auth_body">모델 제공업체가 로그인 또는 키를 받아들이지 않았어요.</string>
+    <string name="h1_err_billing_title">크레딧이 없어요</string>
+    <string name="h1_err_billing_body">이 계정은 이 모델에 쓸 크레딧이 다 떨어졌어요.</string>
+    <string name="h1_err_usage_window_title">사용 한도에 도달했어요</string>
+    <string name="h1_err_usage_window_body">이 요금제의 현재 한도를 모두 썼어요. 시간이 지나면 저절로 초기화돼요.</string>
+    <string name="h1_err_free_tier_title">무료 요금제로는 처리할 수 없었어요</string>
+    <string name="h1_err_free_tier_body">무료 요금제가 이 요청을 받을 수 없었어요.</string>
+    <string name="h1_err_model_unavailable_title">이 모델은 사용할 수 없어요</string>
+    <string name="h1_err_model_unavailable_body">모델 이름이 잘못됐거나 이 계정으로는 쓸 수 없어요.</string>
+    <string name="h1_err_policy_blocked_title">요청이 차단됐어요</string>
+    <string name="h1_err_policy_blocked_body">모델로 가는 길에 있는 정책이 이 요청을 거부했어요.</string>
+    <string name="h1_err_bad_response_title">답장을 이해할 수 없어요</string>
+    <string name="h1_err_bad_response_body">모델이 Hermes가 쓸 수 없는 내용을 보냈어요.</string>
+    <string name="h1_err_session_busy_title">아직 작업 중이에요</string>
+    <string name="h1_err_session_busy_body">이 채팅은 아직 다른 일을 하고 있었어요.</string>
+    <string name="h1_err_session_unconfirmed_title">전송됐는지 확실하지 않아요</string>
+    <string name="h1_err_session_unconfirmed_body">메시지가 이미 대기 중일 수 있어요. 다시 보내기 전에 잠시 기다려 주세요.</string>
+    <string name="h1_err_session_not_owned_title">이 채팅은 다른 곳에 있어요</string>
+    <string name="h1_err_session_not_owned_body">다른 Hermes가 이 채팅을 실행하고 있어서 여기서는 이어갈 수 없어요.</string>
+    <string name="h1_err_cron_read_only_title">이 채팅은 예약된 작업의 채팅이에요</string>
+    <string name="h1_err_cron_read_only_body">여기서는 그 작업만 실행돼요. 새 채팅에서 이어가세요.</string>
+    <string name="h1_err_read_only_title">이 채팅은 읽기 전용이에요</string>
+    <string name="h1_err_read_only_body">이 채팅은 읽을 수는 있지만 이어갈 수는 없어요.</string>
+    <string name="h1_err_workspace_missing_title">채팅 폴더가 없어졌어요</string>
+    <string name="h1_err_workspace_missing_body">이 채팅이 작업하는 폴더가 이동되었거나 삭제되었어요.</string>
+    <string name="h1_err_credentials_changed_title">키가 바뀌었어요</string>
+    <string name="h1_err_credentials_changed_body">이 채팅을 시작할 때 쓴 키가 바뀌었어요. 새 채팅은 현재 키를 사용해요.</string>
+    <string name="h1_err_local_runtime_down_title">로컬 모델이 실행 중이 아니에요</string>
+    <string name="h1_err_local_runtime_down_body">이 기기의 모델이 멈췄거나 아직 시작하는 중이에요.</string>
+    <string name="h1_err_agent_init_title">에이전트를 시작할 수 없었어요</string>
+    <string name="h1_err_agent_init_body">Hermes가 이번 턴의 에이전트를 시작하지 못했어요.</string>
+    <string name="h1_err_disk_full_title">디스크가 가득 찼어요</string>
+    <string name="h1_err_disk_full_body">Hermes가 실행되는 기기의 저장 공간이 부족해요.</string>
+    <string name="h1_err_no_reply_title">답장이 오지 않았어요</string>
+    <string name="h1_err_no_reply_body">이 휴대폰에 답장이 도착하지 않은 채로 턴이 끝났어요.</string>
+    <string name="h1_err_unknown_title">문제가 발생했어요</string>
+    <string name="h1_err_unknown_body">이번 턴이 끝나지 않았어요.</string>
+
+    <string name="h1_fix_compress">압축</string>
+    <string name="h1_fix_continue">계속</string>
+    <string name="h1_fix_retry">다시 시도</string>
+    <string name="h1_fix_new_chat">새 채팅</string>
+    <string name="h1_fix_sign_in">로그인</string>
+    <string name="h1_fix_choose_model">모델 선택</string>
+    <string name="h1_fix_wait_until">%1$s에 다시 시도</string>
+    <string name="h1_details">세부정보</string>
+
+    <string name="h1_refused_notice">안전 필터가 이 메시지를 거부해서 모델은 이 메시지를 보지 못했어요.</string>
+
+    <string name="h1_approval_access">폴더 접근</string>
+    <string name="h1_approval_network">사이트 접근</string>
+    <string name="h1_approval_access_read">에이전트가 이 폴더의 파일을 읽으려고 해요.</string>
+    <string name="h1_approval_access_read_write">에이전트가 이 폴더의 파일을 읽고 변경하려고 해요.</string>
+    <string name="h1_approval_network_body">에이전트가 이 사이트에 접속하려고 해요.</string>
+    <string name="h1_approval_reason_hint">왜 안 되나요? (선택)</string>
+
+    <string name="h1_queue_paused">대기 중인 메시지 일시정지됨</string>
+    <string name="h1_queue_resume">재개</string>
+    <string name="h1_queue_resume_failed">대기열을 재개할 수 없어요: %1$s</string>
+
+    <string name="h1_cron_bar">이 채팅은 예약된 작업의 채팅이에요.</string>
+    <string name="h1_cron_continue">새 채팅에서 계속</string>
+    <string name="h1_cron_sheet_body">새 채팅은 이번 실행의 보고서로 시작해요.</string>
+    <string name="h1_cron_note_hint">메모 추가 (선택)</string>
+    <string name="h1_cron_go">계속</string>
+    <string name="h1_cron_failed">새 채팅을 시작할 수 없어요: %1$s</string>
+
+    <plurals name="h1_worked_seconds">
+        <item quantity="other">%d초 동안 작업함</item>
+    </plurals>
+    <plurals name="h1_worked_minutes">
+        <item quantity="other">%d분 동안 작업함</item>
+    </plurals>
+    <plurals name="h1_worked_steps">
+        <item quantity="other">%d단계 작업함</item>
+    </plurals>
+    <string name="h1_fold_open">단계 보기</string>
+    <string name="h1_fold_close">단계 숨기기</string>
+
+    <plurals name="h1_config_problems">
+        <item quantity="other">config.yaml에 문제 %d개</item>
+    </plurals>
+    <plurals name="h1_config_errors">
+        <item quantity="other">오류 %d개</item>
+    </plurals>
+    <plurals name="h1_config_warnings">
+        <item quantity="other">경고 %d개</item>
+    </plurals>
+    <string name="h1_config_error">오류</string>
+    <string name="h1_config_warning">경고</string>
+</resources>

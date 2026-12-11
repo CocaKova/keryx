@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="h1_err_context_full_title">Cuộc trò chuyện này quá dài</string>
+    <string name="h1_err_context_full_body">Cuộc trò chuyện này quá dài đối với mô hình. Hãy nén lại để tiếp tục, hoặc bắt đầu cuộc trò chuyện mới.</string>
+    <string name="h1_err_truncated_title">Câu trả lời bị cắt ngang</string>
+    <string name="h1_err_truncated_body">Câu trả lời chạm giới hạn độ dài của mô hình và dừng giữa chừng.</string>
+    <string name="h1_err_rate_limited_title">Quá nhiều yêu cầu</string>
+    <string name="h1_err_rate_limited_body">Nhà cung cấp mô hình yêu cầu tạm dừng. Hãy thử lại sau giây lát.</string>
+    <string name="h1_err_provider_down_title">Mô hình đang bận</string>
+    <string name="h1_err_provider_down_body">Máy chủ của mô hình hiện không phản hồi.</string>
+    <string name="h1_err_network_title">Mất kết nối</string>
+    <string name="h1_err_network_body">Hermes bị mất kết nối với mô hình giữa chừng.</string>
+    <string name="h1_err_tls_title">Kết nối không đáng tin cậy</string>
+    <string name="h1_err_tls_body">Hermes không xác minh được chứng chỉ của máy chủ mô hình nên đã không kết nối.</string>
+    <string name="h1_err_auth_title">Đăng nhập lại</string>
+    <string name="h1_err_auth_body">Nhà cung cấp mô hình không chấp nhận thông tin đăng nhập hoặc khóa.</string>
+    <string name="h1_err_billing_title">Hết tín dụng</string>
+    <string name="h1_err_billing_body">Tài khoản này đã hết tín dụng cho mô hình này.</string>
+    <string name="h1_err_usage_window_title">Đã đạt giới hạn sử dụng</string>
+    <string name="h1_err_usage_window_body">Giới hạn của gói này tạm thời đã hết. Nó sẽ tự đặt lại.</string>
+    <string name="h1_err_free_tier_title">Gói miễn phí không xử lý được</string>
+    <string name="h1_err_free_tier_body">Gói miễn phí không nhận được yêu cầu này.</string>
+    <string name="h1_err_model_unavailable_title">Mô hình này không khả dụng</string>
+    <string name="h1_err_model_unavailable_body">Tên mô hình bị sai, hoặc tài khoản này không dùng được mô hình đó.</string>
+    <string name="h1_err_policy_blocked_title">Yêu cầu đã bị chặn</string>
+    <string name="h1_err_policy_blocked_body">Một chính sách trên đường đến mô hình đã từ chối yêu cầu này.</string>
+    <string name="h1_err_bad_response_title">Câu trả lời không hợp lệ</string>
+    <string name="h1_err_bad_response_body">Mô hình gửi về thứ mà Hermes không dùng được.</string>
+    <string name="h1_err_session_busy_title">Vẫn đang bận</string>
+    <string name="h1_err_session_busy_body">Cuộc trò chuyện này vẫn đang làm việc khác.</string>
+    <string name="h1_err_session_unconfirmed_title">Chưa chắc đã gửi được</string>
+    <string name="h1_err_session_unconfirmed_body">Tin nhắn của bạn có thể đã ở trong hàng chờ. Hãy đợi một chút trước khi gửi lại.</string>
+    <string name="h1_err_session_not_owned_title">Cuộc trò chuyện này ở nơi khác</string>
+    <string name="h1_err_session_not_owned_body">Một Hermes khác đang chạy cuộc trò chuyện này, nên không thể tiếp tục ở đây.</string>
+    <string name="h1_err_cron_read_only_title">Cuộc trò chuyện này thuộc về một tác vụ đã lên lịch</string>
+    <string name="h1_err_cron_read_only_body">Chỉ tác vụ đó chạy ở đây. Hãy tiếp tục trong cuộc trò chuyện mới.</string>
+    <string name="h1_err_read_only_title">Cuộc trò chuyện này chỉ đọc</string>
+    <string name="h1_err_read_only_body">Có thể đọc cuộc trò chuyện này nhưng không thể tiếp tục.</string>
+    <string name="h1_err_workspace_missing_title">Thư mục của cuộc trò chuyện đã mất</string>
+    <string name="h1_err_workspace_missing_body">Thư mục mà cuộc trò chuyện này làm việc đã bị di chuyển hoặc xóa.</string>
+    <string name="h1_err_credentials_changed_title">Khóa đã thay đổi</string>
+    <string name="h1_err_credentials_changed_body">Khóa dùng khi bắt đầu cuộc trò chuyện này đã thay đổi. Cuộc trò chuyện mới sẽ dùng khóa hiện tại.</string>
+    <string name="h1_err_local_runtime_down_title">Mô hình cục bộ không chạy</string>
+    <string name="h1_err_local_runtime_down_body">Mô hình trên máy này đã dừng hoặc vẫn đang khởi động.</string>
+    <string name="h1_err_agent_init_title">Không khởi động được tác tử</string>
+    <string name="h1_err_agent_init_body">Hermes không khởi động được tác tử cho lượt này.</string>
+    <string name="h1_err_disk_full_title">Ổ đĩa đã đầy</string>
+    <string name="h1_err_disk_full_body">Máy chạy Hermes đã hết dung lượng.</string>
+    <string name="h1_err_no_reply_title">Không nhận được câu trả lời</string>
+    <string name="h1_err_no_reply_body">Lượt này kết thúc mà không có câu trả lời nào đến điện thoại này.</string>
+    <string name="h1_err_unknown_title">Đã xảy ra lỗi</string>
+    <string name="h1_err_unknown_body">Lượt này chưa hoàn tất.</string>
+    <string name="h1_fix_compress">Nén</string>
+    <string name="h1_fix_continue">Tiếp tục</string>
+    <string name="h1_fix_retry">Thử lại</string>
+    <string name="h1_fix_new_chat">Trò chuyện mới</string>
+    <string name="h1_fix_sign_in">Đăng nhập</string>
+    <string name="h1_fix_choose_model">Chọn mô hình</string>
+    <string name="h1_fix_wait_until">Thử lại lúc %1$s</string>
+    <string name="h1_details">Chi tiết</string>
+    <string name="h1_refused_notice">Bộ lọc an toàn đã từ chối tin nhắn này, nên mô hình chưa từng thấy nó.</string>
+    <string name="h1_approval_access">Quyền truy cập thư mục</string>
+    <string name="h1_approval_network">Quyền truy cập trang web</string>
+    <string name="h1_approval_access_read">Tác tử muốn đọc các tệp trong thư mục này.</string>
+    <string name="h1_approval_access_read_write">Tác tử muốn đọc và thay đổi các tệp trong thư mục này.</string>
+    <string name="h1_approval_network_body">Tác tử muốn truy cập trang web này.</string>
+    <string name="h1_approval_reason_hint">Vì sao không? (không bắt buộc)</string>
+    <string name="h1_queue_paused">Tin nhắn trong hàng chờ đã tạm dừng</string>
+    <string name="h1_queue_resume">Tiếp tục</string>
+    <string name="h1_queue_resume_failed">Không tiếp tục được hàng chờ: %1$s</string>
+    <string name="h1_cron_bar">Cuộc trò chuyện này thuộc về một tác vụ đã lên lịch.</string>
+    <string name="h1_cron_continue">Tiếp tục trong cuộc trò chuyện mới</string>
+    <string name="h1_cron_sheet_body">Cuộc trò chuyện mới bắt đầu với báo cáo của lần chạy này.</string>
+    <string name="h1_cron_note_hint">Thêm ghi chú (không bắt buộc)</string>
+    <string name="h1_cron_go">Tiếp tục</string>
+    <string name="h1_cron_failed">Không bắt đầu được cuộc trò chuyện mới: %1$s</string>
+    <plurals name="h1_worked_seconds">
+        <item quantity="other">Đã làm việc %d giây</item>
+    </plurals>
+    <plurals name="h1_worked_minutes">
+        <item quantity="other">Đã làm việc %d phút</item>
+    </plurals>
+    <plurals name="h1_worked_steps">
+        <item quantity="other">Đã làm qua %d bước</item>
+    </plurals>
+    <string name="h1_fold_open">Xem các bước</string>
+    <string name="h1_fold_close">Ẩn các bước</string>
+    <plurals name="h1_config_problems">
+        <item quantity="other">config.yaml có %d vấn đề</item>
+    </plurals>
+    <plurals name="h1_config_errors">
+        <item quantity="other">%d lỗi</item>
+    </plurals>
+    <plurals name="h1_config_warnings">
+        <item quantity="other">%d cảnh báo</item>
+    </plurals>
+    <string name="h1_config_error">Lỗi</string>
+    <string name="h1_config_warning">Cảnh báo</string>
+</resources>

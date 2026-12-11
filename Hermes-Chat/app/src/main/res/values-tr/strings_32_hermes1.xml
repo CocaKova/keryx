@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="h1_err_context_full_title">Bu sohbet çok uzun</string>
+    <string name="h1_err_context_full_body">Bu sohbet model için çok uzun. Devam etmek için sıkıştır ya da yeni bir sohbet başlat.</string>
+    <string name="h1_err_truncated_title">Yanıt yarıda kesildi</string>
+    <string name="h1_err_truncated_body">Yanıt modelin uzunluk sınırına ulaştı ve yarıda durdu.</string>
+    <string name="h1_err_rate_limited_title">Çok fazla istek</string>
+    <string name="h1_err_rate_limited_body">Model sağlayıcısı biraz ara verilmesini istedi. Birazdan yeniden dene.</string>
+    <string name="h1_err_provider_down_title">Model meşgul</string>
+    <string name="h1_err_provider_down_body">Modelin sunucusu şu anda yanıt vermiyor.</string>
+    <string name="h1_err_network_title">Bağlantı koptu</string>
+    <string name="h1_err_network_body">Hermes, işin ortasında modelle bağlantısını kaybetti.</string>
+    <string name="h1_err_tls_title">Bağlantı güvenilir değil</string>
+    <string name="h1_err_tls_body">Hermes model sunucusunun sertifikasını doğrulayamadı, bu yüzden bağlanmadı.</string>
+    <string name="h1_err_auth_title">Yeniden oturum aç</string>
+    <string name="h1_err_auth_body">Model sağlayıcısı oturum açma bilgisini veya anahtarı kabul etmedi.</string>
+    <string name="h1_err_billing_title">Kredi bitti</string>
+    <string name="h1_err_billing_body">Bu hesabın bu model için kredisi bitti.</string>
+    <string name="h1_err_usage_window_title">Kullanım sınırına ulaşıldı</string>
+    <string name="h1_err_usage_window_body">Bu planın şimdilik sınırı doldu. Kendiliğinden sıfırlanacak.</string>
+    <string name="h1_err_free_tier_title">Ücretsiz plan yardımcı olamadı</string>
+    <string name="h1_err_free_tier_body">Ücretsiz plan bu isteği alamadı.</string>
+    <string name="h1_err_model_unavailable_title">Bu model kullanılamıyor</string>
+    <string name="h1_err_model_unavailable_body">Model adı yanlış ya da bu hesap bu modeli kullanamıyor.</string>
+    <string name="h1_err_policy_blocked_title">İstek engellendi</string>
+    <string name="h1_err_policy_blocked_body">Modele giden yoldaki bir kural bu isteği reddetti.</string>
+    <string name="h1_err_bad_response_title">Yanıt anlaşılamadı</string>
+    <string name="h1_err_bad_response_body">Model, Hermes\'in kullanamadığı bir şey gönderdi.</string>
+    <string name="h1_err_session_busy_title">Hâlâ meşgul</string>
+    <string name="h1_err_session_busy_body">Bu sohbet hâlâ başka bir iş üzerindeydi.</string>
+    <string name="h1_err_session_unconfirmed_title">Gidip gitmediği belli değil</string>
+    <string name="h1_err_session_unconfirmed_body">Mesajın zaten sırada bekliyor olabilir. Yeniden göndermeden önce biraz bekle.</string>
+    <string name="h1_err_session_not_owned_title">Bu sohbet başka yerde</string>
+    <string name="h1_err_session_not_owned_body">Bu sohbeti başka bir Hermes yürütüyor, bu yüzden burada devam edemez.</string>
+    <string name="h1_err_cron_read_only_title">Bu sohbet zamanlanmış bir işe ait</string>
+    <string name="h1_err_cron_read_only_body">Burada yalnızca o iş çalışır. Yeni bir sohbette devam et.</string>
+    <string name="h1_err_read_only_title">Bu sohbet salt okunur</string>
+    <string name="h1_err_read_only_body">Bu sohbet okunabilir ama devam ettirilemez.</string>
+    <string name="h1_err_workspace_missing_title">Sohbetin klasörü yok</string>
+    <string name="h1_err_workspace_missing_body">Bu sohbetin çalıştığı klasör taşındı ya da silindi.</string>
+    <string name="h1_err_credentials_changed_title">Anahtar değişti</string>
+    <string name="h1_err_credentials_changed_body">Bu sohbetin başladığı anahtar değişti. Yeni bir sohbet güncel anahtarı kullanır.</string>
+    <string name="h1_err_local_runtime_down_title">Yerel model çalışmıyor</string>
+    <string name="h1_err_local_runtime_down_body">Bu makinedeki model durdurulmuş ya da hâlâ açılıyor.</string>
+    <string name="h1_err_agent_init_title">Ajan başlatılamadı</string>
+    <string name="h1_err_agent_init_body">Hermes bu tur için ajanı başlatamadı.</string>
+    <string name="h1_err_disk_full_title">Disk dolu</string>
+    <string name="h1_err_disk_full_body">Hermes\'in çalıştığı makinede yer kalmadı.</string>
+    <string name="h1_err_no_reply_title">Yanıt gelmedi</string>
+    <string name="h1_err_no_reply_body">Tur, bu telefona bir yanıt ulaşmadan bitti.</string>
+    <string name="h1_err_unknown_title">Bir şeyler ters gitti</string>
+    <string name="h1_err_unknown_body">Bu tur tamamlanmadı.</string>
+    <string name="h1_fix_compress">Sıkıştır</string>
+    <string name="h1_fix_continue">Devam et</string>
+    <string name="h1_fix_retry">Yeniden dene</string>
+    <string name="h1_fix_new_chat">Yeni sohbet</string>
+    <string name="h1_fix_sign_in">Oturum aç</string>
+    <string name="h1_fix_choose_model">Model seç</string>
+    <string name="h1_fix_wait_until">Saat %1$s olunca yeniden dene</string>
+    <string name="h1_details">Ayrıntılar</string>
+    <string name="h1_refused_notice">Güvenlik filtresi bu mesajı reddetti, bu yüzden model onu hiç görmedi.</string>
+    <string name="h1_approval_access">Klasör erişimi</string>
+    <string name="h1_approval_network">Site erişimi</string>
+    <string name="h1_approval_access_read">Ajan bu klasördeki dosyaları okumak istiyor.</string>
+    <string name="h1_approval_access_read_write">Ajan bu klasördeki dosyaları okumak ve değiştirmek istiyor.</string>
+    <string name="h1_approval_network_body">Ajan bu siteye erişmek istiyor.</string>
+    <string name="h1_approval_reason_hint">Neden olmasın? (isteğe bağlı)</string>
+    <string name="h1_queue_paused">Sıradaki mesajlar duraklatıldı</string>
+    <string name="h1_queue_resume">Devam ettir</string>
+    <string name="h1_queue_resume_failed">Sıra devam ettirilemedi: %1$s</string>
+    <string name="h1_cron_bar">Bu sohbet zamanlanmış bir işe ait.</string>
+    <string name="h1_cron_continue">Yeni bir sohbette devam et</string>
+    <string name="h1_cron_sheet_body">Yeni sohbet bu çalıştırmanın raporuyla başlar.</string>
+    <string name="h1_cron_note_hint">Not ekle (isteğe bağlı)</string>
+    <string name="h1_cron_go">Devam et</string>
+    <string name="h1_cron_failed">Yeni sohbet başlatılamadı: %1$s</string>
+    <plurals name="h1_worked_seconds">
+        <item quantity="one">%d sn çalıştı</item>
+        <item quantity="other">%d sn çalıştı</item>
+    </plurals>
+    <plurals name="h1_worked_minutes">
+        <item quantity="one">%d dk çalıştı</item>
+        <item quantity="other">%d dk çalıştı</item>
+    </plurals>
+    <plurals name="h1_worked_steps">
+        <item quantity="one">%d adımda çalıştı</item>
+        <item quantity="other">%d adımda çalıştı</item>
+    </plurals>
+    <string name="h1_fold_open">Adımları göster</string>
+    <string name="h1_fold_close">Adımları gizle</string>
+    <plurals name="h1_config_problems">
+        <item quantity="one">config.yaml dosyasında %d sorun var</item>
+        <item quantity="other">config.yaml dosyasında %d sorun var</item>
+    </plurals>
+    <plurals name="h1_config_errors">
+        <item quantity="one">%d hata</item>
+        <item quantity="other">%d hata</item>
+    </plurals>
+    <plurals name="h1_config_warnings">
+        <item quantity="one">%d uyarı</item>
+        <item quantity="other">%d uyarı</item>
+    </plurals>
+    <string name="h1_config_error">Hata</string>
+    <string name="h1_config_warning">Uyarı</string>
+</resources>

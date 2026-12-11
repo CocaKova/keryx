@@ -50,6 +50,7 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import chat.keryx.core.model.ApprovalKind
 import chat.keryx.core.model.ApprovalRequest
 import chat.keryx.core.model.BlockingKind
 import chat.keryx.core.model.BlockingRequest
@@ -63,14 +64,20 @@ import chat.keryx.core.model.BlockingRequest
  * Merge dowry (absorption plan §5): it exists because the direct wire carries the event,
  * not because The Gate came back — no movement is built around this card.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ApprovalCard(
     approval: ApprovalRequest,
-    onChoice: (String) -> Unit,
+    /** The choice, and for a denied folder or site card the person's reason (null when none). */
+    onChoice: (choice: String, reason: String?) -> Unit,
 ) {
     val warn = KeryxStatus.warn
     val haptics = LocalKeryxHaptics.current
     var chosen by remember(approval) { mutableStateOf<String?>(null) }
+    // A folder or site card (Hermes 1.0) can say why it was denied: the first Deny opens a one-line
+    // field, the second sends (with or without words in it).
+    var denying by remember(approval) { mutableStateOf(false) }
+    var reason by remember(approval) { mutableStateOf("") }
     ForgetChoice(chosen) { chosen = null }
     AskArrival(approval) {
     Column(
@@ -91,7 +98,42 @@ fun ApprovalCard(
         Column(Modifier.semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Assertive }) {
         // Pressed like the accent: warn clears AA on bare paper but read 4.47:1 on this card's
         // own warn wash (3.0 accessibility pass).
-        KeryxSectionHeader(stringResource(R.string.chat_approval_needed), color = keryxAccentInk(warn))
+        KeryxSectionHeader(
+            when (approval.kind) {
+                ApprovalKind.ACCESS -> stringResource(R.string.h1_approval_access)
+                ApprovalKind.NETWORK -> stringResource(R.string.h1_approval_network)
+                ApprovalKind.COMMAND -> stringResource(R.string.chat_approval_needed)
+            },
+            color = keryxAccentInk(warn),
+        )
+        // What a folder or site card asks, in plain words, then the thing itself.
+        if (approval.kind != ApprovalKind.COMMAND) {
+            Spacer(Modifier.height(KeryxSpacing.s))
+            Text(
+                when (approval.kind) {
+                    ApprovalKind.ACCESS -> if (approval.access == "read") stringResource(R.string.h1_approval_access_read)
+                    else stringResource(R.string.h1_approval_access_read_write)
+                    else -> stringResource(R.string.h1_approval_network_body)
+                },
+                fontSize = KeryxType.body,
+                lineHeight = 18.sp,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+            val siteName = approval.label
+            if (approval.kind == ApprovalKind.NETWORK && siteName != null && siteName != approval.host) {
+                Spacer(Modifier.height(KeryxSpacing.s))
+                Text(siteName, fontSize = KeryxType.body, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
+            }
+            val target = if (approval.kind == ApprovalKind.ACCESS) approval.path else approval.host
+            if (target != null) {
+                Spacer(Modifier.height(KeryxSpacing.s))
+                ApprovalMono(target)
+            }
+            approval.risk?.let { risk ->
+                Spacer(Modifier.height(KeryxSpacing.s))
+                Text(risk, fontSize = KeryxType.caption, lineHeight = 16.sp, color = keryxAccentInk(warn))
+            }
+        }
         if (approval.description.isNotBlank()) {
             Spacer(Modifier.height(KeryxSpacing.s))
             Text(
@@ -102,19 +144,23 @@ fun ApprovalCard(
             )
         }
         }
-        if (approval.command.isNotBlank()) {
+        if (approval.kind == ApprovalKind.COMMAND && approval.command.isNotBlank()) {
             Spacer(Modifier.height(8.dp))
-            Text(
-                approval.command,
-                fontSize = KeryxType.caption,
-                fontFamily = FontFamily.Monospace,
-                lineHeight = 16.sp,
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.85f),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(KeryxRadius.chip))
-                    .background(MaterialTheme.colorScheme.onBackground.copy(alpha = 0.06f))
-                    .padding(horizontal = KeryxSpacing.m, vertical = KeryxSpacing.s),
+            ApprovalMono(approval.command)
+        }
+        androidx.compose.animation.AnimatedVisibility(visible = denying, enter = keryxReveal(), exit = keryxConceal()) {
+            OutlinedTextField(
+                value = reason,
+                onValueChange = { reason = it.replace('\n', ' ') },
+                singleLine = true,
+                textStyle = TextStyle(textDirection = androidx.compose.ui.text.style.TextDirection.Content, fontSize = KeryxType.body),
+                shape = RoundedCornerShape(KeryxRadius.field),
+                placeholder = { Text(stringResource(R.string.h1_approval_reason_hint), fontSize = KeryxType.body) },
+                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
+                keyboardActions = KeyboardActions(onSend = {
+                    chosen = "deny"; haptics.commit(); onChoice("deny", reason)
+                }),
+                modifier = Modifier.fillMaxWidth().padding(top = KeryxSpacing.m),
             )
         }
         Spacer(Modifier.height(KeryxSpacing.m))
@@ -135,13 +181,35 @@ fun ApprovalCard(
                     stamped = chosen == choice,
                     receded = chosen != null && chosen != choice,
                 ) {
-                    chosen = choice
-                    haptics.commit(); onChoice(choice)
+                    if (choice == "deny" && approval.takesReason && !denying) {
+                        haptics.press(); denying = true
+                    } else {
+                        chosen = choice
+                        haptics.commit()
+                        onChoice(choice, if (choice == "deny" && approval.takesReason) reason else null)
+                    }
                 }
             }
         }
     }
     }
+}
+
+/** The command, folder or site an approval is about, in the card's mono box. */
+@Composable
+private fun ApprovalMono(text: String) {
+    Text(
+        text,
+        fontSize = KeryxType.caption,
+        fontFamily = FontFamily.Monospace,
+        lineHeight = 16.sp,
+        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.85f),
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(KeryxRadius.chip))
+            .background(MaterialTheme.colorScheme.onBackground.copy(alpha = 0.06f))
+            .padding(horizontal = KeryxSpacing.m, vertical = KeryxSpacing.s),
+    )
 }
 
 /**

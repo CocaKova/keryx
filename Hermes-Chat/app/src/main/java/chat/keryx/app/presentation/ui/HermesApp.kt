@@ -161,6 +161,8 @@ fun HermesApp(viewModel: ChatViewModel) {
                 "archive" -> KeryxDest.Archive
                 "projects" -> KeryxDest.Projects
                 "bots" -> KeryxDest.Bots
+                // The recovery card's Sign in (3.2): Settings, landing on Connection via the jump.
+                "settings" -> KeryxDest.Settings
                 else -> null
             }
             if (route != null) {

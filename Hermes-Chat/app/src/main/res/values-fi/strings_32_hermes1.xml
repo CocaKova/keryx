@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="h1_err_context_full_title">Tämä keskustelu on liian pitkä</string>
+    <string name="h1_err_context_full_body">Tämä keskustelu on liian pitkä mallille. Tiivistä se jatkaaksesi tai aloita uusi keskustelu.</string>
+    <string name="h1_err_truncated_title">Vastaus katkesi</string>
+    <string name="h1_err_truncated_body">Vastaus osui mallin pituusrajaan ja pysähtyi kesken.</string>
+    <string name="h1_err_rate_limited_title">Liikaa pyyntöjä</string>
+    <string name="h1_err_rate_limited_body">Mallin palveluntarjoaja pyysi taukoa. Yritä hetken päästä uudelleen.</string>
+    <string name="h1_err_provider_down_title">Malli on varattu</string>
+    <string name="h1_err_provider_down_body">Mallin palvelin ei vastaa juuri nyt.</string>
+    <string name="h1_err_network_title">Yhteys katkesi</string>
+    <string name="h1_err_network_body">Hermesin yhteys malliin katkesi kesken.</string>
+    <string name="h1_err_tls_title">Yhteys ei ole luotettava</string>
+    <string name="h1_err_tls_body">Hermes ei voinut varmistaa mallipalvelimen varmennetta, joten se ei muodostanut yhteyttä.</string>
+    <string name="h1_err_auth_title">Kirjaudu uudelleen</string>
+    <string name="h1_err_auth_body">Mallin palveluntarjoaja ei hyväksynyt kirjautumista tai avainta.</string>
+    <string name="h1_err_billing_title">Saldo loppui</string>
+    <string name="h1_err_billing_body">Tältä tililtä on loppunut saldo tähän malliin.</string>
+    <string name="h1_err_usage_window_title">Käyttöraja täynnä</string>
+    <string name="h1_err_usage_window_body">Tämän paketin tämänhetkinen raja on käytetty. Se nollautuu itsestään.</string>
+    <string name="h1_err_free_tier_title">Ilmaistaso ei riittänyt</string>
+    <string name="h1_err_free_tier_body">Ilmaistaso ei voinut ottaa tätä pyyntöä vastaan.</string>
+    <string name="h1_err_model_unavailable_title">Tämä malli ei ole saatavilla</string>
+    <string name="h1_err_model_unavailable_body">Mallin nimi on väärä, tai tämä tili ei voi käyttää sitä.</string>
+    <string name="h1_err_policy_blocked_title">Pyyntö estettiin</string>
+    <string name="h1_err_policy_blocked_body">Matkalla malliin oleva käytäntö hylkäsi tämän pyynnön.</string>
+    <string name="h1_err_bad_response_title">Vastauksessa ei ollut järkeä</string>
+    <string name="h1_err_bad_response_body">Malli lähetti takaisin jotain, mitä Hermes ei voinut käyttää.</string>
+    <string name="h1_err_session_busy_title">Vielä kesken</string>
+    <string name="h1_err_session_busy_body">Tämä keskustelu teki vielä jotain muuta.</string>
+    <string name="h1_err_session_unconfirmed_title">Ei varmuutta, menikö se perille</string>
+    <string name="h1_err_session_unconfirmed_body">Viestisi saattaa jo odottaa jonossa. Odota hetki ennen kuin lähetät uudelleen.</string>
+    <string name="h1_err_session_not_owned_title">Tätä keskustelua ajetaan muualla</string>
+    <string name="h1_err_session_not_owned_body">Toinen Hermes ajaa tätä keskustelua, joten se ei voi jatkua täällä.</string>
+    <string name="h1_err_cron_read_only_title">Tämä keskustelu kuuluu ajastettuun tehtävään</string>
+    <string name="h1_err_cron_read_only_body">Täällä ajetaan vain sen tehtävä. Jatka uudessa keskustelussa.</string>
+    <string name="h1_err_read_only_title">Tämä keskustelu on vain luettavissa</string>
+    <string name="h1_err_read_only_body">Tätä keskustelua voi lukea, mutta sitä ei voi jatkaa.</string>
+    <string name="h1_err_workspace_missing_title">Keskustelun kansio on poissa</string>
+    <string name="h1_err_workspace_missing_body">Kansio, jossa tämä keskustelu toimii, on siirretty tai poistettu.</string>
+    <string name="h1_err_credentials_changed_title">Avain on vaihtunut</string>
+    <string name="h1_err_credentials_changed_body">Avain, jolla tämä keskustelu aloitettiin, on vaihtunut. Uusi keskustelu käyttää nykyistä.</string>
+    <string name="h1_err_local_runtime_down_title">Paikallinen malli ei ole käynnissä</string>
+    <string name="h1_err_local_runtime_down_body">Tämän koneen malli on pysäytetty tai käynnistyy vielä.</string>
+    <string name="h1_err_agent_init_title">Agentti ei käynnistynyt</string>
+    <string name="h1_err_agent_init_body">Hermes ei voinut käynnistää agenttia tälle vuorolle.</string>
+    <string name="h1_err_disk_full_title">Levy on täynnä</string>
+    <string name="h1_err_disk_full_body">Koneelta, jolla Hermes toimii, on tila lopussa.</string>
+    <string name="h1_err_no_reply_title">Vastausta ei tullut</string>
+    <string name="h1_err_no_reply_body">Vuoro päättyi, eikä vastaus tullut tähän puhelimeen.</string>
+    <string name="h1_err_unknown_title">Jokin meni vikaan</string>
+    <string name="h1_err_unknown_body">Tämä vuoro ei valmistunut.</string>
+    <string name="h1_fix_compress">Tiivistä</string>
+    <string name="h1_fix_continue">Jatka</string>
+    <string name="h1_fix_retry">Yritä uudelleen</string>
+    <string name="h1_fix_new_chat">Uusi keskustelu</string>
+    <string name="h1_fix_sign_in">Kirjaudu</string>
+    <string name="h1_fix_choose_model">Valitse malli</string>
+    <string name="h1_fix_wait_until">Yritä uudelleen klo %1$s</string>
+    <string name="h1_details">Tiedot</string>
+    <string name="h1_refused_notice">Turvasuodatin hylkäsi tämän viestin, joten malli ei koskaan nähnyt sitä.</string>
+    <string name="h1_approval_access">Kansion käyttö</string>
+    <string name="h1_approval_network">Sivuston käyttö</string>
+    <string name="h1_approval_access_read">Agentti haluaa lukea tämän kansion tiedostot.</string>
+    <string name="h1_approval_access_read_write">Agentti haluaa lukea ja muuttaa tämän kansion tiedostoja.</string>
+    <string name="h1_approval_network_body">Agentti haluaa avata tämän sivuston.</string>
+    <string name="h1_approval_reason_hint">Miksi ei? (valinnainen)</string>
+    <string name="h1_queue_paused">Jonossa olevat viestit tauolla</string>
+    <string name="h1_queue_resume">Jatka</string>
+    <string name="h1_queue_resume_failed">Jonoa ei voitu jatkaa: %1$s</string>
+    <string name="h1_cron_bar">Tämä keskustelu kuuluu ajastettuun tehtävään.</string>
+    <string name="h1_cron_continue">Jatka uudessa keskustelussa</string>
+    <string name="h1_cron_sheet_body">Uusi keskustelu alkaa tämän ajon raportilla.</string>
+    <string name="h1_cron_note_hint">Lisää huomautus (valinnainen)</string>
+    <string name="h1_cron_go">Jatka</string>
+    <string name="h1_cron_failed">Uutta keskustelua ei voitu aloittaa: %1$s</string>
+    <string name="h1_fold_open">Näytä vaiheet</string>
+    <string name="h1_fold_close">Piilota vaiheet</string>
+    <string name="h1_config_error">Virhe</string>
+    <string name="h1_config_warning">Varoitus</string>
+    <plurals name="h1_worked_seconds">
+        <item quantity="one">Työskenteli %d s</item>
+        <item quantity="other">Työskenteli %d s</item>
+    </plurals>
+    <plurals name="h1_worked_minutes">
+        <item quantity="one">Työskenteli %d min</item>
+        <item quantity="other">Työskenteli %d min</item>
+    </plurals>
+    <plurals name="h1_worked_steps">
+        <item quantity="one">Kävi läpi %d vaiheen</item>
+        <item quantity="other">Kävi läpi %d vaihetta</item>
+    </plurals>
+    <plurals name="h1_config_problems">
+        <item quantity="one">config.yaml-tiedostossa on %d ongelma</item>
+        <item quantity="other">config.yaml-tiedostossa on %d ongelmaa</item>
+    </plurals>
+    <plurals name="h1_config_errors">
+        <item quantity="one">%d virhe</item>
+        <item quantity="other">%d virhettä</item>
+    </plurals>
+    <plurals name="h1_config_warnings">
+        <item quantity="one">%d varoitus</item>
+        <item quantity="other">%d varoitusta</item>
+    </plurals>
+</resources>

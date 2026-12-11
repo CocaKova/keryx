@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="h1_err_context_full_title">Dieser Chat ist zu lang</string>
+    <string name="h1_err_context_full_body">Dieser Chat ist zu lang für das Modell. Verdichte ihn, um weiterzumachen, oder starte einen neuen Chat.</string>
+    <string name="h1_err_truncated_title">Die Antwort wurde abgeschnitten</string>
+    <string name="h1_err_truncated_body">Die Antwort hat die Längengrenze des Modells erreicht und mittendrin aufgehört.</string>
+    <string name="h1_err_rate_limited_title">Zu viele Anfragen</string>
+    <string name="h1_err_rate_limited_body">Der Anbieter des Modells bittet um eine Pause. Versuch es gleich noch einmal.</string>
+    <string name="h1_err_provider_down_title">Das Modell ist ausgelastet</string>
+    <string name="h1_err_provider_down_body">Der Server des Modells antwortet gerade nicht.</string>
+    <string name="h1_err_network_title">Die Verbindung ist abgebrochen</string>
+    <string name="h1_err_network_body">Hermes hat mittendrin die Verbindung zum Modell verloren.</string>
+    <string name="h1_err_tls_title">Die Verbindung ist nicht vertrauenswürdig</string>
+    <string name="h1_err_tls_body">Hermes konnte das Zertifikat des Modellservers nicht prüfen und hat sich deshalb nicht verbunden.</string>
+    <string name="h1_err_auth_title">Erneut anmelden</string>
+    <string name="h1_err_auth_body">Der Anbieter des Modells hat die Anmeldung oder den Schlüssel nicht akzeptiert.</string>
+    <string name="h1_err_billing_title">Kein Guthaben mehr</string>
+    <string name="h1_err_billing_body">Dieses Konto hat kein Guthaben mehr für dieses Modell.</string>
+    <string name="h1_err_usage_window_title">Nutzungslimit erreicht</string>
+    <string name="h1_err_usage_window_body">Das aktuelle Limit dieses Tarifs ist aufgebraucht. Es setzt sich von selbst zurück.</string>
+    <string name="h1_err_free_tier_title">Die kostenlose Stufe konnte nicht helfen</string>
+    <string name="h1_err_free_tier_body">Die kostenlose Stufe konnte diese Anfrage nicht annehmen.</string>
+    <string name="h1_err_model_unavailable_title">Dieses Modell ist nicht verfügbar</string>
+    <string name="h1_err_model_unavailable_body">Der Modellname ist falsch, oder dieses Konto darf es nicht nutzen.</string>
+    <string name="h1_err_policy_blocked_title">Die Anfrage wurde blockiert</string>
+    <string name="h1_err_policy_blocked_body">Eine Richtlinie auf dem Weg zum Modell hat diese Anfrage abgelehnt.</string>
+    <string name="h1_err_bad_response_title">Die Antwort ergab keinen Sinn</string>
+    <string name="h1_err_bad_response_body">Das Modell hat etwas zurückgeschickt, mit dem Hermes nichts anfangen konnte.</string>
+    <string name="h1_err_session_busy_title">Noch beschäftigt</string>
+    <string name="h1_err_session_busy_body">Dieser Chat war noch mit etwas anderem beschäftigt.</string>
+    <string name="h1_err_session_unconfirmed_title">Nicht sicher, ob sie angekommen ist</string>
+    <string name="h1_err_session_unconfirmed_body">Deine Nachricht wartet vielleicht schon in der Schlange. Warte einen Moment, bevor du sie erneut sendest.</string>
+    <string name="h1_err_session_not_owned_title">Dieser Chat läuft woanders</string>
+    <string name="h1_err_session_not_owned_body">Ein anderes Hermes führt diesen Chat, deshalb kann er hier nicht weitergehen.</string>
+    <string name="h1_err_cron_read_only_title">Dieser Chat gehört zu einem geplanten Job</string>
+    <string name="h1_err_cron_read_only_body">Hier läuft nur sein Job. Mach in einem neuen Chat weiter.</string>
+    <string name="h1_err_read_only_title">Dieser Chat ist schreibgeschützt</string>
+    <string name="h1_err_read_only_body">Dieser Chat kann gelesen, aber nicht fortgesetzt werden.</string>
+    <string name="h1_err_workspace_missing_title">Der Ordner des Chats ist weg</string>
+    <string name="h1_err_workspace_missing_body">Der Ordner, in dem dieser Chat arbeitet, wurde verschoben oder gelöscht.</string>
+    <string name="h1_err_credentials_changed_title">Der Schlüssel hat sich geändert</string>
+    <string name="h1_err_credentials_changed_body">Der Schlüssel, mit dem dieser Chat begonnen hat, hat sich geändert. Ein neuer Chat nutzt den aktuellen.</string>
+    <string name="h1_err_local_runtime_down_title">Das lokale Modell läuft nicht</string>
+    <string name="h1_err_local_runtime_down_body">Das Modell auf diesem Rechner ist gestoppt oder startet noch.</string>
+    <string name="h1_err_agent_init_title">Der Agent konnte nicht starten</string>
+    <string name="h1_err_agent_init_body">Hermes konnte den Agenten für diese Runde nicht starten.</string>
+    <string name="h1_err_disk_full_title">Der Speicher ist voll</string>
+    <string name="h1_err_disk_full_body">Auf dem Rechner, auf dem Hermes läuft, ist kein Platz mehr.</string>
+    <string name="h1_err_no_reply_title">Keine Antwort angekommen</string>
+    <string name="h1_err_no_reply_body">Die Runde endete, ohne dass eine Antwort dieses Telefon erreicht hat.</string>
+    <string name="h1_err_unknown_title">Etwas ist schiefgelaufen</string>
+    <string name="h1_err_unknown_body">Diese Runde wurde nicht abgeschlossen.</string>
+    <string name="h1_fix_compress">Verdichten</string>
+    <string name="h1_fix_continue">Weiter</string>
+    <string name="h1_fix_retry">Erneut versuchen</string>
+    <string name="h1_fix_new_chat">Neuer Chat</string>
+    <string name="h1_fix_sign_in">Anmelden</string>
+    <string name="h1_fix_choose_model">Modell wählen</string>
+    <string name="h1_fix_wait_until">Erneut versuchen um %1$s</string>
+    <string name="h1_details">Details</string>
+    <string name="h1_refused_notice">Der Sicherheitsfilter hat diese Nachricht abgelehnt, das Modell hat sie also nie gesehen.</string>
+    <string name="h1_approval_access">Ordnerzugriff</string>
+    <string name="h1_approval_network">Websitezugriff</string>
+    <string name="h1_approval_access_read">Der Agent möchte die Dateien in diesem Ordner lesen.</string>
+    <string name="h1_approval_access_read_write">Der Agent möchte die Dateien in diesem Ordner lesen und ändern.</string>
+    <string name="h1_approval_network_body">Der Agent möchte diese Website aufrufen.</string>
+    <string name="h1_approval_reason_hint">Warum nicht? (optional)</string>
+    <string name="h1_queue_paused">Wartende Nachrichten pausiert</string>
+    <string name="h1_queue_resume">Fortsetzen</string>
+    <string name="h1_queue_resume_failed">Warteschlange konnte nicht fortgesetzt werden: %1$s</string>
+    <string name="h1_cron_bar">Dieser Chat gehört zu einem geplanten Job.</string>
+    <string name="h1_cron_continue">In neuem Chat weitermachen</string>
+    <string name="h1_cron_sheet_body">Der neue Chat beginnt mit dem Bericht dieses Laufs.</string>
+    <string name="h1_cron_note_hint">Notiz hinzufügen (optional)</string>
+    <string name="h1_cron_go">Weiter</string>
+    <string name="h1_cron_failed">Neuer Chat konnte nicht gestartet werden: %1$s</string>
+    <string name="h1_fold_open">Schritte anzeigen</string>
+    <string name="h1_fold_close">Schritte ausblenden</string>
+    <string name="h1_config_error">Fehler</string>
+    <string name="h1_config_warning">Warnung</string>
+    <plurals name="h1_worked_seconds">
+        <item quantity="one">%d s gearbeitet</item>
+        <item quantity="other">%d s gearbeitet</item>
+    </plurals>
+    <plurals name="h1_worked_minutes">
+        <item quantity="one">%d min gearbeitet</item>
+        <item quantity="other">%d min gearbeitet</item>
+    </plurals>
+    <plurals name="h1_worked_steps">
+        <item quantity="one">%d Schritt durchgearbeitet</item>
+        <item quantity="other">%d Schritte durchgearbeitet</item>
+    </plurals>
+    <plurals name="h1_config_problems">
+        <item quantity="one">config.yaml hat %d Problem</item>
+        <item quantity="other">config.yaml hat %d Probleme</item>
+    </plurals>
+    <plurals name="h1_config_errors">
+        <item quantity="one">%d Fehler</item>
+        <item quantity="other">%d Fehler</item>
+    </plurals>
+    <plurals name="h1_config_warnings">
+        <item quantity="one">%d Warnung</item>
+        <item quantity="other">%d Warnungen</item>
+    </plurals>
+</resources>

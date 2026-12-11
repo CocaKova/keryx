@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 3.2 Hermes 1.0 screens: recovery cards, refused prompts, folder and site approvals, the held
+     queue, scheduled-job chats, the "Worked for" fold and config problems on Connection. -->
+<resources>
+    <!-- Recovery card: a title and one plain sentence per kind of failure. -->
+    <string name="h1_err_context_full_title">This chat is too long</string>
+    <string name="h1_err_context_full_body">This chat is too long for the model. Compress it to keep going, or start a new chat.</string>
+    <string name="h1_err_truncated_title">The reply was cut short</string>
+    <string name="h1_err_truncated_body">The reply hit the model\'s length limit and stopped part way.</string>
+    <string name="h1_err_rate_limited_title">Too many requests</string>
+    <string name="h1_err_rate_limited_body">The model\'s provider asked for a pause. Try again in a moment.</string>
+    <string name="h1_err_provider_down_title">The model is busy</string>
+    <string name="h1_err_provider_down_body">The model\'s server isn\'t answering right now.</string>
+    <string name="h1_err_network_title">The connection dropped</string>
+    <string name="h1_err_network_body">Hermes lost its connection to the model part way through.</string>
+    <string name="h1_err_tls_title">The connection isn\'t trusted</string>
+    <string name="h1_err_tls_body">Hermes couldn\'t verify the model server\'s certificate, so it didn\'t connect.</string>
+    <string name="h1_err_auth_title">Sign in again</string>
+    <string name="h1_err_auth_body">The model\'s provider didn\'t accept the sign-in or key.</string>
+    <string name="h1_err_billing_title">Out of credit</string>
+    <string name="h1_err_billing_body">This account has run out of credit for this model.</string>
+    <string name="h1_err_usage_window_title">Usage limit reached</string>
+    <string name="h1_err_usage_window_body">This plan\'s limit for now is used up. It resets on its own.</string>
+    <string name="h1_err_free_tier_title">The free tier couldn\'t help</string>
+    <string name="h1_err_free_tier_body">The free tier couldn\'t take this request.</string>
+    <string name="h1_err_model_unavailable_title">This model isn\'t available</string>
+    <string name="h1_err_model_unavailable_body">The model name is wrong, or this account can\'t use it.</string>
+    <string name="h1_err_policy_blocked_title">The request was blocked</string>
+    <string name="h1_err_policy_blocked_body">A policy on the way to the model refused this request.</string>
+    <string name="h1_err_bad_response_title">The reply didn\'t make sense</string>
+    <string name="h1_err_bad_response_body">The model sent back something Hermes couldn\'t use.</string>
+    <string name="h1_err_session_busy_title">Still busy</string>
+    <string name="h1_err_session_busy_body">This chat was still working on something else.</string>
+    <string name="h1_err_session_unconfirmed_title">Not sure it went through</string>
+    <string name="h1_err_session_unconfirmed_body">Your message may already be waiting in line. Give it a moment before sending again.</string>
+    <string name="h1_err_session_not_owned_title">This chat lives elsewhere</string>
+    <string name="h1_err_session_not_owned_body">Another Hermes runs this chat, so it can\'t continue here.</string>
+    <string name="h1_err_cron_read_only_title">This chat belongs to a scheduled job</string>
+    <string name="h1_err_cron_read_only_body">Only its job runs here. Carry on in a new chat.</string>
+    <string name="h1_err_read_only_title">This chat is read only</string>
+    <string name="h1_err_read_only_body">This chat can be read but not continued.</string>
+    <string name="h1_err_workspace_missing_title">The chat\'s folder is gone</string>
+    <string name="h1_err_workspace_missing_body">The folder this chat works in was moved or deleted.</string>
+    <string name="h1_err_credentials_changed_title">The key changed</string>
+    <string name="h1_err_credentials_changed_body">The key this chat started with has changed. A new chat uses the current one.</string>
+    <string name="h1_err_local_runtime_down_title">The local model isn\'t running</string>
+    <string name="h1_err_local_runtime_down_body">The model on this machine is stopped or still starting.</string>
+    <string name="h1_err_agent_init_title">The agent couldn\'t start</string>
+    <string name="h1_err_agent_init_body">Hermes couldn\'t start the agent for this turn.</string>
+    <string name="h1_err_disk_full_title">The disk is full</string>
+    <string name="h1_err_disk_full_body">The machine Hermes runs on is out of space.</string>
+    <string name="h1_err_no_reply_title">No reply arrived</string>
+    <string name="h1_err_no_reply_body">The turn ended without a reply reaching this phone.</string>
+    <string name="h1_err_unknown_title">Something went wrong</string>
+    <string name="h1_err_unknown_body">This turn didn\'t finish.</string>
+
+    <!-- Recovery card: the one fix, and the quiet second option. -->
+    <string name="h1_fix_compress">Compress</string>
+    <string name="h1_fix_continue">Continue</string>
+    <string name="h1_fix_retry">Try again</string>
+    <string name="h1_fix_new_chat">New chat</string>
+    <string name="h1_fix_sign_in">Sign in</string>
+    <string name="h1_fix_choose_model">Choose a model</string>
+    <!-- %1$s = a time of day in the phone's own format, e.g. 4:12 PM -->
+    <string name="h1_fix_wait_until">Try again at %1$s</string>
+    <!-- The disclosure that holds the raw failure: layer, code, provider, model. -->
+    <string name="h1_details">Details</string>
+
+    <!-- A message of yours the model's safety filter refused (shown under it when the gateway gives no words). -->
+    <string name="h1_refused_notice">The safety filter refused this message, so the model never saw it.</string>
+
+    <!-- Approval cards for a folder or a site. -->
+    <string name="h1_approval_access">Folder access</string>
+    <string name="h1_approval_network">Site access</string>
+    <string name="h1_approval_access_read">The agent wants to read the files in this folder.</string>
+    <string name="h1_approval_access_read_write">The agent wants to read and change the files in this folder.</string>
+    <string name="h1_approval_network_body">The agent wants to reach this site.</string>
+    <string name="h1_approval_reason_hint">Why not? (optional)</string>
+
+    <!-- After Stop: the messages queued behind the turn wait. -->
+    <string name="h1_queue_paused">Queued messages paused</string>
+    <string name="h1_queue_resume">Resume</string>
+    <!-- %1$s = why it failed, in plain words -->
+    <string name="h1_queue_resume_failed">Couldn\'t resume the queue: %1$s</string>
+
+    <!-- A scheduled job's chat: no composer, a way on instead. -->
+    <string name="h1_cron_bar">This chat belongs to a scheduled job.</string>
+    <string name="h1_cron_continue">Continue in a new chat</string>
+    <string name="h1_cron_sheet_body">The new chat starts with this run\'s report.</string>
+    <string name="h1_cron_note_hint">Add a note (optional)</string>
+    <string name="h1_cron_go">Continue</string>
+    <!-- %1$s = why it failed, in plain words -->
+    <string name="h1_cron_failed">Couldn\'t start the new chat: %1$s</string>
+
+    <!-- "Worked for" fold: one line above a settled answer that opens the steps. -->
+    <plurals name="h1_worked_seconds">
+        <item quantity="one">Worked for %d s</item>
+        <item quantity="other">Worked for %d s</item>
+    </plurals>
+    <plurals name="h1_worked_minutes">
+        <item quantity="one">Worked for %d min</item>
+        <item quantity="other">Worked for %d min</item>
+    </plurals>
+    <!-- When the time isn't known: how many steps the turn took. -->
+    <plurals name="h1_worked_steps">
+        <item quantity="one">Worked through %d step</item>
+        <item quantity="other">Worked through %d steps</item>
+    </plurals>
+    <string name="h1_fold_open">Show the steps</string>
+    <string name="h1_fold_close">Hide the steps</string>
+
+    <!-- Config problems on the Connection page. "config.yaml" is a file name: keep it. -->
+    <plurals name="h1_config_problems">
+        <item quantity="one">config.yaml has %d problem</item>
+        <item quantity="other">config.yaml has %d problems</item>
+    </plurals>
+    <plurals name="h1_config_errors">
+        <item quantity="one">%d error</item>
+        <item quantity="other">%d errors</item>
+    </plurals>
+    <plurals name="h1_config_warnings">
+        <item quantity="one">%d warning</item>
+        <item quantity="other">%d warnings</item>
+    </plurals>
+    <string name="h1_config_error">Error</string>
+    <string name="h1_config_warning">Warning</string>
+</resources>

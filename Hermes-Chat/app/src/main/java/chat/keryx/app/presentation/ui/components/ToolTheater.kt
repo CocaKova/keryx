@@ -737,7 +737,7 @@ fun ToolTheaterRun(
  * frame's layout. A restored open run starts open, without a reveal.
  */
 @Composable
-private fun RunReveal(expanded: Boolean, onGrow: (Float) -> Unit, content: @Composable () -> Unit) {
+internal fun RunReveal(expanded: Boolean, onGrow: (Float) -> Unit, content: @Composable () -> Unit) {
     val reduced by rememberReducedMotion()
     val fraction = remember { androidx.compose.animation.core.Animatable(if (expanded) 1f else 0f) }
     // The body's natural height, written while measuring: a plain holder, not state, so writing
