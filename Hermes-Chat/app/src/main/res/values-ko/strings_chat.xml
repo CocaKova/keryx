@@ -533,7 +533,7 @@
 
     <string name="chat_folder_hint">게이트웨이의 폴더(예: ~/workspace/keryx)</string>
     <string name="chat_folder_found">✓ 폴더 찾음</string>
-    <string name="chat_folder_missing">아직 그 위치에 폴더가 없어요</string>
+    <string name="chat_folder_missing">새 폴더: 프로젝트와 함께 만들어져요</string>
     <string name="chat_known_workspaces">알려진 작업 공간</string>
     <string name="chat_folder_truncated">폴더가 30개를 넘어요 — 계속 입력해서 좁혀 보세요</string>
     <string name="chat_folder_more">%1$d개 더 — 계속 입력해서 좁혀 보세요</string>
@@ -602,4 +602,5 @@
     <string name="chat_agent_tab_blurb">채팅은 해당 에이전트와 계속 연결됩니다. 다른 에이전트를 고르면 그 에이전트와 새 채팅을 시작합니다.</string>
     <string name="chat_photo_stack">사진 %1$d/%2$d. 탭하여 열기.</string>
     <string name="chat_photo_next">다음 사진</string>
+    <string name="chat_compressing_now">이 채팅을 압축하는 중…</string>
 </resources>

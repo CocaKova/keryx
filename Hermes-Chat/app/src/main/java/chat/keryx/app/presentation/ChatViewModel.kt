@@ -209,6 +209,11 @@ class ChatViewModel(
     private val _currentRoom = MutableStateFlow<RoomProfile?>(null)
     val currentRoom: StateFlow<RoomProfile?> = _currentRoom.asStateFlow()
 
+    /** Each chat chosen for the floor ([selectRoom], whatever the door). Not a compaction's
+     *  continuation nor a cold restore: those keep the conversation that was already open. */
+    private val _roomPicks = kotlinx.coroutines.flow.MutableSharedFlow<Unit>(extraBufferCapacity = 8)
+    val roomPicks: kotlinx.coroutines.flow.SharedFlow<Unit> = _roomPicks
+
     /** The ONE writer of the open room: the hook hears it in the same frame the flow does. */
     private fun setCurrentRoom(room: RoomProfile?) {
         _currentRoom.value = room
@@ -1770,6 +1775,7 @@ class ChatViewModel(
 
     fun selectRoom(room: RoomProfile) {
         setCurrentRoom(room)
+        _roomPicks.tryEmit(Unit)
         limitDecayJob?.cancel()
         limitDecayJob = null
         _timelineLimit.value = INITIAL_LIMIT

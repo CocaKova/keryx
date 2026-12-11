@@ -593,7 +593,7 @@
 
     <string name="chat_folder_hint">Folder na bramce (np. ~/workspace/keryx)</string>
     <string name="chat_folder_found">✓ folder znaleziony</string>
-    <string name="chat_folder_missing">nie ma tam jeszcze folderu</string>
+    <string name="chat_folder_missing">nowy folder: zostanie utworzony z projektem</string>
     <string name="chat_known_workspaces">Znane przestrzenie robocze</string>
     <string name="chat_folder_truncated">ponad 30 folderów — pisz dalej, aby zawęzić</string>
     <string name="chat_folder_more">+%1$d więcej — pisz dalej, aby zawęzić</string>
@@ -671,4 +671,5 @@
     <string name="chat_agent_tab_blurb">Czat zostaje przy swoim agencie. Wybierz innego, aby zacząć z nim nowy czat.</string>
     <string name="chat_photo_stack">Zdjęcie %1$d z %2$d. Dotknij, aby otworzyć.</string>
     <string name="chat_photo_next">Następne zdjęcie</string>
+    <string name="chat_compressing_now">Kompresowanie tego czatu…</string>
 </resources>

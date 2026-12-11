@@ -533,7 +533,7 @@
 
     <string name="chat_folder_hint">Thư mục trên cổng (vd. ~/workspace/keryx)</string>
     <string name="chat_folder_found">✓ đã tìm thấy thư mục</string>
-    <string name="chat_folder_missing">chưa có thư mục ở đó</string>
+    <string name="chat_folder_missing">thư mục mới: sẽ được tạo cùng dự án</string>
     <string name="chat_known_workspaces">Không gian làm việc đã biết</string>
     <string name="chat_folder_truncated">hơn 30 thư mục ở đây — nhập tiếp để thu hẹp</string>
     <string name="chat_folder_more">+%1$d nữa — nhập tiếp để thu hẹp</string>
@@ -602,4 +602,5 @@
     <string name="chat_agent_tab_blurb">Cuộc trò chuyện luôn đi cùng tác tử của nó. Chọn tác tử khác để bắt đầu cuộc trò chuyện mới với tác tử đó.</string>
     <string name="chat_photo_stack">Ảnh %1$d/%2$d. Nhấn để mở.</string>
     <string name="chat_photo_next">Ảnh tiếp theo</string>
+    <string name="chat_compressing_now">Đang nén cuộc trò chuyện này…</string>
 </resources>

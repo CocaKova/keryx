@@ -523,7 +523,7 @@
     <string name="chat_ring_next">%1$s, পরের উত্তর সারাংশ শুরু করবে</string>
     <string name="chat_folder_hint">গেটওয়েতে ফোল্ডার (যেমন ~/workspace/keryx)</string>
     <string name="chat_folder_found">✓ ফোল্ডার পাওয়া গেছে</string>
-    <string name="chat_folder_missing">ওখানে এখনও কোনো ফোল্ডার নেই</string>
+    <string name="chat_folder_missing">নতুন ফোল্ডার: প্রজেক্টের সঙ্গে তৈরি হবে</string>
     <string name="chat_known_workspaces">পরিচিত ওয়ার্কস্পেস</string>
     <string name="chat_folder_truncated">এখানে 30টির বেশি ফোল্ডার — ছোট করতে লিখতে থাকুন</string>
     <string name="chat_folder_more">আরও +%1$dটি — ছোট করতে লিখতে থাকুন</string>
@@ -590,4 +590,5 @@
     <string name="chat_agent_tab_blurb">একটি চ্যাট তার এজেন্টের সঙ্গেই থাকে। অন্য একজনকে বেছে নিলে তার সঙ্গে নতুন চ্যাট শুরু হবে।</string>
     <string name="chat_photo_stack">ছবি %1$d / %2$d। খুলতে ট্যাপ করুন।</string>
     <string name="chat_photo_next">পরের ছবি</string>
+    <string name="chat_compressing_now">এই চ্যাট কমপ্রেস করা হচ্ছে…</string>
 </resources>

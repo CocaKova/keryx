@@ -553,7 +553,7 @@
 
     <string name="chat_folder_hint">Kansio yhdyskäytävällä (esim. ~/workspace/keryx)</string>
     <string name="chat_folder_found">✓ kansio löytyi</string>
-    <string name="chat_folder_missing">kansiota ei vielä ole</string>
+    <string name="chat_folder_missing">uusi kansio: luodaan projektin mukana</string>
     <string name="chat_known_workspaces">Tunnetut työtilat</string>
     <string name="chat_folder_truncated">yli 30 kansiota – rajaa jatkamalla kirjoittamista</string>
     <string name="chat_folder_more">+%1$d lisää – rajaa jatkamalla kirjoittamista</string>
@@ -625,4 +625,5 @@
     <string name="chat_agent_tab_blurb">Keskustelu pysyy agenttinsa luona. Valitse toinen aloittaaksesi uuden keskustelun sen kanssa.</string>
     <string name="chat_photo_stack">Kuva %1$d/%2$d. Avaa napauttamalla.</string>
     <string name="chat_photo_next">Seuraava kuva</string>
+    <string name="chat_compressing_now">Tiivistetään tätä keskustelua…</string>
 </resources>

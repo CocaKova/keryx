@@ -189,6 +189,8 @@ interface GatewayCapabilities {
     /** Child folders of [query] on the gateway (`complete.path`, `@folder:` mode). */
     suspend fun listFolders(query: String): Result<chat.keryx.core.model.FolderPage>
     suspend fun folderExists(path: String): Result<Boolean>
+    /** Create the folder [path] (and its parents) on the gateway's machine, for a new project. */
+    suspend fun makeFolder(path: String): Result<Unit> = Result.failure(UnsupportedOperationException("this connection can't create folders"))
     suspend fun moveSessionToProject(sessionId: String, cwd: String): Result<Unit>
     /** A session born inside [cwd]; returns its stored id. */
     suspend fun createSessionIn(title: String?, cwd: String): Result<String>

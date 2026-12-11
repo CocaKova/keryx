@@ -593,7 +593,7 @@
 
     <string name="chat_folder_hint">Složka na bráně (např. ~/workspace/keryx)</string>
     <string name="chat_folder_found">✓ složka nalezena</string>
-    <string name="chat_folder_missing">zatím tam žádná složka není</string>
+    <string name="chat_folder_missing">nová složka: vytvoří se s projektem</string>
     <string name="chat_known_workspaces">Známé pracovní prostory</string>
     <string name="chat_folder_truncated">víc než 30 složek — piš dál pro zúžení</string>
     <string name="chat_folder_more">+%1$d dalších — piš dál pro zúžení</string>
@@ -671,4 +671,5 @@
     <string name="chat_agent_tab_blurb">Chat zůstává u svého agenta. Vyberte jiného a začnete s ním nový chat.</string>
     <string name="chat_photo_stack">Fotka %1$d z %2$d. Klepnutím otevřete.</string>
     <string name="chat_photo_next">Další fotka</string>
+    <string name="chat_compressing_now">Komprimuji tento chat…</string>
 </resources>

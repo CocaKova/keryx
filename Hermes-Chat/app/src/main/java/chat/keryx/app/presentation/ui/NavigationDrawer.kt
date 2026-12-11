@@ -584,8 +584,8 @@ fun NavigationDrawerContent(
             }
             val lensed = lens != null && query.isBlank()
             // 3.2 navigation: "All" is every session again. A session a project claimed used to
-            // live only under the Projects door (the Desktop's recents rule); that door is the
-            // project chips now, so the flat list keeps everything and a chip narrows it.
+            // live only under the Projects door (the Desktop's recents rule); the flat list keeps
+            // everything now, and the Projects door opens the place rather than hiding rows.
             val pinned = if (lensed) emptyList() else filtered.filter { it.id in pinnedRoomIds }
             // Scheduled work at the top of the list, Quick-Room style: a pinned JOB is a tile
             // that follows its newest run; a run kept on the gateway is a tile that IS that
@@ -1210,8 +1210,8 @@ fun NavigationDrawerContent(
             }
 
             // 3.2 edges: the dock. Four doors along the bottom edge, always in reach of the
-            // thumb: Bots, Tasks, Schedule, Settings (3.2 navigation). The Archive, Projects and
-            // Shipyard doors became the search, the project chips and the Code row; the status
+            // thumb: Bots, Tasks, Schedule, Projects, Settings (3.2 navigation). The Archive and
+            // Shipyard doors became the search; Projects came back as a door; the status
             // strip that sat on top became the head's status line. It steps aside while the
             // keyboard is up (you are searching, not travelling).
             val imeUp = WindowInsets.ime.getBottom(androidx.compose.ui.platform.LocalDensity.current) > 0
@@ -1264,6 +1264,14 @@ fun NavigationDrawerContent(
                         badge = cronBoard.data?.unread?.total ?: 0,
                     ) {
                         onOpenSpace(chat.keryx.app.presentation.ui.nav.KeryxDest.Runs)
+                    }
+                    // Projects: the place, never the auto-found folders (beta.7 took those
+                    // chips away). Gated on [hasProjects], the same gate the search offers it by.
+                    if (hasProjects) DrawerDoor(
+                        KeryxGlyphs.Folder, stringResource(R.string.chat_place_projects), Modifier.weight(1f),
+                        docked = true,
+                    ) {
+                        onOpenSpace(chat.keryx.app.presentation.ui.nav.KeryxDest.Projects)
                     }
                     // Settings: was the status strip's glyph, now a door of its own.
                     DrawerDoor(

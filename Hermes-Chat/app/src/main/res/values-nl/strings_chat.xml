@@ -523,7 +523,7 @@
     <string name="chat_ring_next">%1$s, het volgende antwoord start een samenvatting</string>
     <string name="chat_folder_hint">Map op de gateway (bijv. ~/workspace/keryx)</string>
     <string name="chat_folder_found">✓ map gevonden</string>
-    <string name="chat_folder_missing">daar is nog geen map</string>
+    <string name="chat_folder_missing">nieuwe map: wordt met het project aangemaakt</string>
     <string name="chat_known_workspaces">Bekende werkruimtes</string>
     <string name="chat_folder_truncated">meer dan 30 mappen hier — typ verder om te verfijnen</string>
     <string name="chat_folder_more">+%1$d meer — typ verder om te verfijnen</string>
@@ -590,4 +590,5 @@
     <string name="chat_agent_tab_blurb">Een chat blijft bij zijn agent. Kies een andere om een nieuwe chat met die agent te beginnen.</string>
     <string name="chat_photo_stack">Foto %1$d van %2$d. Tik om te openen.</string>
     <string name="chat_photo_next">Volgende foto</string>
+    <string name="chat_compressing_now">Deze chat wordt gecomprimeerd…</string>
 </resources>

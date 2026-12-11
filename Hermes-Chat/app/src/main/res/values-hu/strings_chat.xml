@@ -553,7 +553,7 @@
 
     <string name="chat_folder_hint">Mappa az átjárón (pl. ~/workspace/keryx)</string>
     <string name="chat_folder_found">✓ mappa megtalálva</string>
-    <string name="chat_folder_missing">ott még nincs mappa</string>
+    <string name="chat_folder_missing">új mappa: a projekttel együtt jön létre</string>
     <string name="chat_known_workspaces">Ismert munkaterületek</string>
     <string name="chat_folder_truncated">több mint 30 mappa van itt – gépelj tovább a szűkítéshez</string>
     <string name="chat_folder_more">+%1$d további – gépelj tovább a szűkítéshez</string>
@@ -625,4 +625,5 @@
     <string name="chat_agent_tab_blurb">A csevegés az ügynökénél marad. Válassz másikat, hogy új csevegést indíts vele.</string>
     <string name="chat_photo_stack">%1$d. fotó / %2$d. Koppints a megnyitáshoz.</string>
     <string name="chat_photo_next">Következő fotó</string>
+    <string name="chat_compressing_now">A csevegés tömörítése…</string>
 </resources>

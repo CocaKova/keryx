@@ -533,7 +533,7 @@
 
     <string name="chat_folder_hint">โฟลเดอร์บนเกตเวย์ (เช่น ~/workspace/keryx)</string>
     <string name="chat_folder_found">✓ พบโฟลเดอร์</string>
-    <string name="chat_folder_missing">ยังไม่มีโฟลเดอร์ที่นั่น</string>
+    <string name="chat_folder_missing">โฟลเดอร์ใหม่: จะสร้างพร้อมกับโปรเจกต์</string>
     <string name="chat_known_workspaces">พื้นที่ทำงานที่รู้จัก</string>
     <string name="chat_folder_truncated">มีมากกว่า 30 โฟลเดอร์ — พิมพ์ต่อเพื่อกรอง</string>
     <string name="chat_folder_more">+อีก %1$d — พิมพ์ต่อเพื่อกรอง</string>
@@ -602,4 +602,5 @@
     <string name="chat_agent_tab_blurb">แชทจะอยู่กับเอเจนต์ของมันเสมอ เลือกเอเจนต์อื่นเพื่อเริ่มแชทใหม่กับเอเจนต์นั้น</string>
     <string name="chat_photo_stack">รูปที่ %1$d จาก %2$d แตะเพื่อเปิด</string>
     <string name="chat_photo_next">รูปถัดไป</string>
+    <string name="chat_compressing_now">กำลังบีบอัดแชทนี้…</string>
 </resources>

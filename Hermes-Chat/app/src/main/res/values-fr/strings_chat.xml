@@ -543,7 +543,7 @@
     <string name="chat_ring_next">%1$s, la prochaine réponse lance un résumé</string>
     <string name="chat_folder_hint">Dossier sur la passerelle (ex. ~/workspace/keryx)</string>
     <string name="chat_folder_found">✓ dossier trouvé</string>
-    <string name="chat_folder_missing">pas encore de dossier ici</string>
+    <string name="chat_folder_missing">nouveau dossier : créé avec le projet</string>
     <string name="chat_known_workspaces">Espaces de travail connus</string>
     <string name="chat_folder_truncated">plus de 30 dossiers ici — continuez à taper pour affiner</string>
     <string name="chat_folder_more">+%1$d de plus — continuez à taper pour affiner</string>
@@ -613,4 +613,5 @@
     <string name="chat_agent_tab_blurb">Une discussion reste avec son agent. Choisissez-en un autre pour démarrer une nouvelle discussion avec lui.</string>
     <string name="chat_photo_stack">Photo %1$d sur %2$d. Touchez pour ouvrir.</string>
     <string name="chat_photo_next">Photo suivante</string>
+    <string name="chat_compressing_now">Compression de cette discussion…</string>
 </resources>

@@ -533,7 +533,7 @@
 
     <string name="chat_folder_hint">网关上的文件夹（例如 ~/workspace/keryx）</string>
     <string name="chat_folder_found">✓ 找到文件夹</string>
-    <string name="chat_folder_missing">那里还没有文件夹</string>
+    <string name="chat_folder_missing">新文件夹：将随项目一起创建</string>
     <string name="chat_known_workspaces">已知工作区</string>
     <string name="chat_folder_truncated">这里有 30 多个文件夹 — 继续输入以缩小范围</string>
     <string name="chat_folder_more">还有 %1$d 个 — 继续输入以缩小范围</string>
@@ -602,4 +602,5 @@
     <string name="chat_agent_tab_blurb">对话始终属于它的智能体。选另一个，就会和它开始新对话。</string>
     <string name="chat_photo_stack">第 %1$d 张，共 %2$d 张。点按打开。</string>
     <string name="chat_photo_next">下一张</string>
+    <string name="chat_compressing_now">正在压缩此聊天…</string>
 </resources>

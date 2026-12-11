@@ -553,7 +553,7 @@
 
     <string name="chat_folder_hint">Pasta no gateway (p. ex. ~/workspace/keryx)</string>
     <string name="chat_folder_found">✓ pasta encontrada</string>
-    <string name="chat_folder_missing">ainda não há pasta aí</string>
+    <string name="chat_folder_missing">pasta nova: criada com o projeto</string>
     <string name="chat_known_workspaces">Espaços de trabalho conhecidos</string>
     <string name="chat_folder_truncated">mais de 30 pastas aqui — continua a escrever para filtrar</string>
     <string name="chat_folder_more">+%1$d mais — continua a escrever para filtrar</string>
@@ -625,4 +625,5 @@
     <string name="chat_agent_tab_blurb">Uma conversa fica com o seu agente. Escolha outro para começar uma nova conversa com ele.</string>
     <string name="chat_photo_stack">Fotografia %1$d de %2$d. Toque para abrir.</string>
     <string name="chat_photo_next">Fotografia seguinte</string>
+    <string name="chat_compressing_now">A comprimir esta conversa…</string>
 </resources>

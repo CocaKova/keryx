@@ -764,7 +764,7 @@
     <!-- Keep the example path as is. -->
     <string name="chat_folder_hint">Carpeta en la pasarela (p. ej., ~/workspace/keryx)</string>
     <string name="chat_folder_found">✓ carpeta encontrada</string>
-    <string name="chat_folder_missing">aún no hay ninguna carpeta ahí</string>
+    <string name="chat_folder_missing">carpeta nueva: se crea con el proyecto</string>
     <string name="chat_known_workspaces">Espacios de trabajo conocidos</string>
     <string name="chat_folder_truncated">hay más de 30 carpetas — sigue escribiendo para acotar</string>
     <string name="chat_folder_more">+%1$d más — sigue escribiendo para acotar</string>
@@ -856,4 +856,5 @@
     <string name="chat_agent_tab_blurb">Un chat se queda con su agente. Elige otro para empezar un chat nuevo con él.</string>
     <string name="chat_photo_stack">Foto %1$d de %2$d. Toca para abrir.</string>
     <string name="chat_photo_next">Foto siguiente</string>
+    <string name="chat_compressing_now">Comprimiendo este chat…</string>
 </resources>

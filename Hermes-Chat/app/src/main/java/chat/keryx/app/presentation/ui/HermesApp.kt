@@ -180,6 +180,13 @@ fun HermesApp(viewModel: ChatViewModel) {
         }
     }
 
+    // The way back is the handed chat's alone (3.2): any chat picked after it ends the trail,
+    // whatever door it came through. Collected after the place's own stepAside runs (the pick
+    // is dispatched, never delivered inside the tap), so the handed chat counts as the first.
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        viewModel.roomPicks.collect { nav.chatPicked() }
+    }
+
     // The drawer can be opened by swipe, not just the menu button — the moment the gesture commits
     // (targetValue flips to Open) drop focus and hide the IME so the keyboard never sits on top of
     // the drawer blocking the room list.
@@ -915,6 +922,12 @@ fun HermesApp(viewModel: ChatViewModel) {
                         containerColor = Color.Transparent,
                         scrolledContainerColor = Color.Transparent
                     )
+                )
+                // The chat is compressing: a moving line on the bar's bottom edge for the whole
+                // run, from the open chat's own status, so it is back the moment you return.
+                val barStatus by viewModel.sessionStatus.collectAsState()
+                chat.keryx.app.presentation.ui.components.CompressingLine(
+                    active = currentRoom != null && barStatus?.isCompacting == true,
                 )
                 // The demo says so, and the way out to a real gateway is always one tap.
                 if (viewModel.isDemo) DemoStrip(onConnect = ::leaveDemo)

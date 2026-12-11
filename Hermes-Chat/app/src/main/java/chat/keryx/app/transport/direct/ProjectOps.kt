@@ -17,6 +17,8 @@ import kotlinx.serialization.json.buildJsonObject
  */
 internal class ProjectOps(
     private val gw: GatewayCalls,
+    /** Any saved chat id: Hermes 1.0 lists folders only from a chat's own workspace. */
+    private val anchorSession: () -> String?,
     private val onMoved: suspend () -> Unit,
 ) {
     suspend fun tree(): Result<ProjectsTree> = runCatching {
@@ -66,7 +68,12 @@ internal class ProjectOps(
     // so the caller keeps the prefix. Hard 30-item cap, unannounced (FolderPage.truncated).
     suspend fun listFolders(query: String): Result<FolderPage> = runCatching {
         FolderCompletionParser.parse(
-            gw.request("complete.path", buildJsonObject { put("word", JsonPrimitive("@folder:$query")) })
+            gw.request("complete.path", buildJsonObject {
+                put("word", JsonPrimitive("@folder:$query"))
+                // Hermes 1.0 answers an empty list without one (gateway/session_complete_path.py);
+                // absolute and ~ paths still resolve from any chat, so which one doesn't matter.
+                anchorSession()?.let { put("session_id", JsonPrimitive(it)) }
+            })
         )
     }
 

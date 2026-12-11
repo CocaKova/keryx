@@ -146,8 +146,9 @@ class ProjectsDelegate(
             return KeryxText.get(R.string.work_proj_full_folder)
         }
         val probe = gw.folderExists(path)
-        if (probe.isFailure) return null
-        return if (probe.getOrDefault(true)) null
+        if (probe.isFailure || probe.getOrDefault(true)) return null
+        // A new project usually means a new folder: make it on the gateway's machine.
+        return if (gw.makeFolder(path).isSuccess) null
         else KeryxText.get(R.string.work_proj_no_folder, path)
     }
 

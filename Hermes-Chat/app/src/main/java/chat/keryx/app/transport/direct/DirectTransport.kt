@@ -40,6 +40,7 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onCompletion
 import kotlinx.coroutines.flow.onStart
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
@@ -97,6 +98,11 @@ class DirectTransport(
 
     companion object {
         const val GATEWAY_ROOM_ID = "gateway"
+
+        /** What [sessionStatus] says while our own compression request runs unnarrated. */
+        private val OWN_COMPRESSION = chat.keryx.core.model.SessionStatus(
+            "compacting", chat.keryx.core.model.SessionStatus.COMPACTING_LINE,
+        )
 
         /** How often the open room re-reads its usage while a turn runs there (2.13.11). */
         private const val USAGE_POLL_MS = 15_000L
@@ -199,7 +205,13 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
     private var rpc: GatewayRpc? = null
     private var rest: GatewayRest? = null
     private val gatewayCalls = GatewayCalls { rpc }
-    private val projects = ProjectOps(gatewayCalls) { refreshSessions() }
+    private val projects = ProjectOps(
+        gatewayCalls,
+        anchorSession = {
+            _sessionRows.value.firstOrNull { !chat.keryx.core.model.CronContinuation.isCronSource(it.source) }?.id
+                ?: storedToLive.keys.firstOrNull()
+        },
+    ) { refreshSessions() }
     private val groupOps = GroupOps(gatewayCalls)
     private val profileOps = ProfileOps(gatewayCalls)
     private val asks = PendingAsks { rpc }
@@ -2830,6 +2842,14 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
     override suspend fun archiveProject(projectId: String, restore: Boolean) = projects.archive(projectId, restore)
     override suspend fun listFolders(query: String) = projects.listFolders(query)
     override suspend fun folderExists(path: String) = projects.folderExists(path)
+
+    /** Stock `POST /api/files/mkdir` (parents too; an existing folder is fine). */
+    override suspend fun makeFolder(path: String): Result<Unit> = runCatching {
+        val client = rest ?: error("gateway not connected")
+        val body = buildJsonObject { put("path", JsonPrimitive(path.trim())) }.toString()
+        client.call("POST", "/api/files/mkdir", body).getOrThrow()
+        Unit
+    }
     override suspend fun moveSessionToProject(sessionId: String, cwd: String): Result<Unit> =
         projects.moveSession(sessionId, cwd).recoverCatching { e ->
             // Hermes 1.0 removed session.workspace.move: the move is a fenced workspace edit.
@@ -3654,7 +3674,23 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
         removed
     }
 
+    /**
+     * The chat reads as compacting for as long as THIS request runs. Hermes 1.0's
+     * `session.mutate {compress}` blocks for minutes and need not narrate a thing on the way (and
+     * a line it does send can be cleared by a reclaim or a turn's end long before the request
+     * returns), so the only sure sign was the turn banner — which a room switch settles. Keyed by
+     * the id the screen opens the chat under, so leaving and coming back finds the line still drawn.
+     */
     private suspend fun compressSession(sessionId: String, focusTopic: String): String {
+        ownCompressions.update { it + sessionId }
+        try {
+            return compressRequest(sessionId, focusTopic)
+        } finally {
+            ownCompressions.update { it - sessionId }
+        }
+    }
+
+    private suspend fun compressRequest(sessionId: String, focusTopic: String): String {
         val rpc = rpc ?: error("gateway not connected")
         val live = attach(sessionId)
         val res = try {
@@ -3706,8 +3742,19 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
     private fun statusFlow(storedId: String) =
         statusFlows.getOrPut(storedId) { MutableStateFlow(null) }
 
+    /** Chats this client is compressing right now ([compressSession]), by the id it was asked under. */
+    private val ownCompressions = MutableStateFlow<Set<String>>(emptySet())
+
+    /**
+     * The gateway's line, or — while our own compression request is out and the gateway has said
+     * nothing about it — a compacting line of our own. The gateway's own compacting line (an
+     * auto-compaction it started itself) wins, and its other lines (a heartbeat, a `ready`) can't
+     * clear a request that is still running.
+     */
     fun sessionStatus(sessionId: String): Flow<chat.keryx.core.model.SessionStatus?> =
-        statusFlow(sessionId)
+        combine(statusFlow(sessionId), ownCompressions) { status, own ->
+            if (sessionId in own && status?.isCompacting != true) OWN_COMPRESSION else status
+        }.distinctUntilChanged()
 
     // --- approvals and blocking questions: see [PendingAsks] -------------------------------
     override fun pendingApproval(sessionId: String): Flow<chat.keryx.core.model.ApprovalRequest?> = asks.approval(sessionId)

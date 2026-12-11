@@ -553,7 +553,7 @@
 
     <string name="chat_folder_hint">Ordner auf dem Gateway (z. B. ~/workspace/keryx)</string>
     <string name="chat_folder_found">✓ Ordner gefunden</string>
-    <string name="chat_folder_missing">dort noch kein Ordner</string>
+    <string name="chat_folder_missing">neuer Ordner: wird mit dem Projekt angelegt</string>
     <string name="chat_known_workspaces">Bekannte Arbeitsbereiche</string>
     <string name="chat_folder_truncated">mehr als 30 Ordner hier – weitertippen zum Eingrenzen</string>
     <string name="chat_folder_more">+%1$d weitere – weitertippen zum Eingrenzen</string>
@@ -625,4 +625,5 @@
     <string name="chat_agent_tab_blurb">Ein Chat bleibt bei seinem Agenten. Wähle einen anderen, um mit ihm einen neuen Chat zu beginnen.</string>
     <string name="chat_photo_stack">Foto %1$d von %2$d. Zum Öffnen tippen.</string>
     <string name="chat_photo_next">Nächstes Foto</string>
+    <string name="chat_compressing_now">Dieser Chat wird verdichtet…</string>
 </resources>

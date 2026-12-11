@@ -533,7 +533,7 @@
 
     <string name="chat_folder_hint">ゲートウェイ上のフォルダ（例：~/workspace/keryx）</string>
     <string name="chat_folder_found">✓ フォルダが見つかりました</string>
-    <string name="chat_folder_missing">そこにはまだフォルダがありません</string>
+    <string name="chat_folder_missing">新しいフォルダ：プロジェクトと一緒に作成されます</string>
     <string name="chat_known_workspaces">既知のワークスペース</string>
     <string name="chat_folder_truncated">ここには 30 個以上のフォルダがあります — 続けて入力して絞り込んでください</string>
     <string name="chat_folder_more">ほか %1$d 件 — 続けて入力して絞り込んでください</string>
@@ -602,4 +602,5 @@
     <string name="chat_agent_tab_blurb">チャットはそのエージェントとつながったままです。別のエージェントを選ぶと、そのエージェントと新しいチャットを始めます。</string>
     <string name="chat_photo_stack">写真 %1$d/%2$d。タップして開く。</string>
     <string name="chat_photo_next">次の写真</string>
+    <string name="chat_compressing_now">このチャットを圧縮中…</string>
 </resources>

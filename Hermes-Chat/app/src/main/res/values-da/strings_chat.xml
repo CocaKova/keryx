@@ -553,7 +553,7 @@
 
     <string name="chat_folder_hint">Mappe på gatewayen (f.eks. ~/workspace/keryx)</string>
     <string name="chat_folder_found">✓ mappe fundet</string>
-    <string name="chat_folder_missing">ingen mappe der endnu</string>
+    <string name="chat_folder_missing">ny mappe: oprettes med projektet</string>
     <string name="chat_known_workspaces">Kendte arbejdsområder</string>
     <string name="chat_folder_truncated">mere end 30 mapper her — skriv videre for at indsnævre</string>
     <string name="chat_folder_more">+%1$d mere — skriv videre for at indsnævre</string>
@@ -625,4 +625,5 @@
     <string name="chat_agent_tab_blurb">En chat bliver hos sin agent. Vælg en anden for at starte en ny chat med den.</string>
     <string name="chat_photo_stack">Billede %1$d af %2$d. Tryk for at åbne.</string>
     <string name="chat_photo_next">Næste billede</string>
+    <string name="chat_compressing_now">Komprimerer denne chat…</string>
 </resources>

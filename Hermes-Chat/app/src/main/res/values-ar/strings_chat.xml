@@ -633,7 +633,7 @@
 
     <string name="chat_folder_hint">مجلد على البوابة (مثلًا ~/workspace/keryx)</string>
     <string name="chat_folder_found">✓ عُثر على المجلد</string>
-    <string name="chat_folder_missing">لا يوجد مجلد هناك بعد</string>
+    <string name="chat_folder_missing">مجلد جديد: يُنشأ مع المشروع</string>
     <string name="chat_known_workspaces">مساحات العمل المعروفة</string>
     <string name="chat_folder_truncated">أكثر من 30 مجلدًا هنا — تابع الكتابة للتضييق</string>
     <string name="chat_folder_more">+%1$d أخرى — تابع الكتابة للتضييق</string>
@@ -717,4 +717,5 @@
     <string name="chat_agent_tab_blurb">تبقى المحادثة مع وكيلها. اختر وكيلاً آخر لبدء محادثة جديدة معه.</string>
     <string name="chat_photo_stack">الصورة %1$d من %2$d. انقر للفتح.</string>
     <string name="chat_photo_next">الصورة التالية</string>
+    <string name="chat_compressing_now">جارٍ ضغط هذه الدردشة…</string>
 </resources>

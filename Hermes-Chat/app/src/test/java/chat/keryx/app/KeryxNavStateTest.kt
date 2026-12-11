@@ -46,6 +46,22 @@ class KeryxNavStateTest {
         assertNull(nav.returnTarget)
     }
 
+    @Test fun theWayBackBelongsToTheHandedChatAlone() {
+        val nav = nav(KeryxDest.Runs)
+        nav.stepAside()
+        nav.chatPicked()
+        assertEquals("the handed chat keeps the way back", KeryxDest.Runs, nav.returnTarget)
+        nav.chatPicked()
+        assertNull("any other chat picked after it ends the trail", nav.returnTarget)
+    }
+
+    @Test fun aRestoredTrailEndsAtTheNextPick() {
+        val nav = KeryxNavState(emptyList(), listOf(KeryxDest.Runs))
+        assertEquals(KeryxDest.Runs, nav.returnTarget)
+        nav.chatPicked()
+        assertNull(nav.returnTarget)
+    }
+
     @Test fun openingATrailPlaceByItsDoorIsTheWayBack() {
         val nav = nav(KeryxDest.Gateway, KeryxDest.Runs)
         nav.stepAside()

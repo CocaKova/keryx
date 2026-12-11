@@ -573,7 +573,7 @@
 
     <string name="chat_folder_hint">תיקייה בשער (למשל ~/workspace/keryx)</string>
     <string name="chat_folder_found">✓ התיקייה נמצאה</string>
-    <string name="chat_folder_missing">עדיין אין שם תיקייה</string>
+    <string name="chat_folder_missing">תיקייה חדשה: תיווצר יחד עם הפרויקט</string>
     <string name="chat_known_workspaces">סביבות עבודה מוכרות</string>
     <string name="chat_folder_truncated">יש כאן יותר מ־30 תיקיות — אפשר להמשיך להקליד כדי לצמצם</string>
     <string name="chat_folder_more">+%1$d נוספות — אפשר להמשיך להקליד כדי לצמצם</string>
@@ -648,4 +648,5 @@
     <string name="chat_agent_tab_blurb">צ׳אט נשאר עם הסוכן שלו. בחרו סוכן אחר כדי לפתוח איתו צ׳אט חדש.</string>
     <string name="chat_photo_stack">תמונה %1$d מתוך %2$d. הקש כדי לפתוח.</string>
     <string name="chat_photo_next">התמונה הבאה</string>
+    <string name="chat_compressing_now">דוחס את הצ׳אט הזה…</string>
 </resources>

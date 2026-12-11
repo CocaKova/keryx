@@ -5,6 +5,17 @@ each entry's facts cross-checked against the shipped source. Some versions never
 marked, and their numbers come from the version header in their own plan doc plus the commit that names
 them.
 
+## 3.2.0-beta.32 · versionCode 200 (pre-release)
+
+- **Projects is in the drawer's dock**, beside Schedule and Settings.
+- **New project works on Hermes 1.0.** The folder list was empty and every folder read as
+  missing (1.0 lists folders only from a chat's workspace). Naming a folder that doesn't exist
+  yet now creates it on the machine with the project.
+- **Compressing shows a line along the bottom of the top bar** for as long as it runs, also after
+  leaving the chat and coming back. Reduce motion shows it still.
+- **The way back to Schedule (or Tasks, Projects, Bots) stays with the chat it opened**, and is
+  gone once another chat opens.
+
 ## 3.2.0-beta.31 · versionCode 199 (pre-release)
 
 - **A message sent from another app shows up in an open chat.** Typed on the desktop app or the

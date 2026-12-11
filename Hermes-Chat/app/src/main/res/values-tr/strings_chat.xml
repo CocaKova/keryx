@@ -553,7 +553,7 @@
 
     <string name="chat_folder_hint">Ağ geçidindeki klasör (ör. ~/workspace/keryx)</string>
     <string name="chat_folder_found">✓ klasör bulundu</string>
-    <string name="chat_folder_missing">orada henüz klasör yok</string>
+    <string name="chat_folder_missing">yeni klasör: projeyle birlikte oluşturulur</string>
     <string name="chat_known_workspaces">Bilinen çalışma alanları</string>
     <string name="chat_folder_truncated">burada 30\'dan fazla klasör var — daraltmak için yazmaya devam et</string>
     <string name="chat_folder_more">+%1$d tane daha — daraltmak için yazmaya devam et</string>
@@ -625,4 +625,5 @@
     <string name="chat_agent_tab_blurb">Bir sohbet kendi ajanında kalır. Onunla yeni bir sohbet başlatmak için başka birini seç.</string>
     <string name="chat_photo_stack">Fotoğraf %1$d/%2$d. Açmak için dokunun.</string>
     <string name="chat_photo_next">Sonraki fotoğraf</string>
+    <string name="chat_compressing_now">Bu sohbet sıkıştırılıyor…</string>
 </resources>

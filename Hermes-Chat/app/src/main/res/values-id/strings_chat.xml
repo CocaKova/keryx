@@ -533,7 +533,7 @@
 
     <string name="chat_folder_hint">Folder di gateway (mis. ~/workspace/keryx)</string>
     <string name="chat_folder_found">✓ folder ditemukan</string>
-    <string name="chat_folder_missing">belum ada folder di sana</string>
+    <string name="chat_folder_missing">folder baru: dibuat bersama proyek</string>
     <string name="chat_known_workspaces">Ruang kerja yang dikenal</string>
     <string name="chat_folder_truncated">lebih dari 30 folder di sini — terus ketik untuk mempersempit</string>
     <string name="chat_folder_more">+%1$d lagi — terus ketik untuk mempersempit</string>
@@ -602,4 +602,5 @@
     <string name="chat_agent_tab_blurb">Obrolan tetap bersama agennya. Pilih agen lain untuk memulai obrolan baru dengannya.</string>
     <string name="chat_photo_stack">Foto %1$d dari %2$d. Ketuk untuk membuka.</string>
     <string name="chat_photo_next">Foto berikutnya</string>
+    <string name="chat_compressing_now">Memadatkan obrolan ini…</string>
 </resources>

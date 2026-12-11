@@ -764,7 +764,7 @@
     <!-- Keep the example path as is. -->
     <string name="chat_folder_hint">Folder on the gateway (e.g. ~/workspace/keryx)</string>
     <string name="chat_folder_found">✓ folder found</string>
-    <string name="chat_folder_missing">no folder there yet</string>
+    <string name="chat_folder_missing">new folder: created with the project</string>
     <string name="chat_known_workspaces">Known workspaces</string>
     <string name="chat_folder_truncated">more than 30 folders here — keep typing to narrow</string>
     <string name="chat_folder_more">+%1$d more — keep typing to narrow</string>
@@ -862,4 +862,6 @@
     <!-- TalkBack: the photo stack in the chat, and its action that brings the next photo to the top. -->
     <string name="chat_photo_stack">Photo %1$d of %2$d. Tap to open.</string>
     <string name="chat_photo_next">Next photo</string>
+    <!-- TalkBack: the moving line under the chat's top bar while the chat is being compressed. -->
+    <string name="chat_compressing_now">Compressing this chat…</string>
 </resources>

@@ -563,7 +563,7 @@
     <string name="chat_ring_next">%1$s, следующий ответ запустит пересказ</string>
     <string name="chat_folder_hint">Папка на шлюзе (например, ~/workspace/keryx)</string>
     <string name="chat_folder_found">✓ папка найдена</string>
-    <string name="chat_folder_missing">такой папки пока нет</string>
+    <string name="chat_folder_missing">новая папка: создастся вместе с проектом</string>
     <string name="chat_known_workspaces">Известные рабочие папки</string>
     <string name="chat_folder_truncated">здесь больше 30 папок — продолжайте ввод, чтобы сузить</string>
     <string name="chat_folder_more">ещё +%1$d — продолжайте ввод, чтобы сузить</string>
@@ -636,4 +636,5 @@
     <string name="chat_agent_tab_blurb">Чат остаётся со своим агентом. Выберите другого, чтобы начать с ним новый чат.</string>
     <string name="chat_photo_stack">Фото %1$d из %2$d. Нажмите, чтобы открыть.</string>
     <string name="chat_photo_next">Следующее фото</string>
+    <string name="chat_compressing_now">Сжатие этого чата…</string>
 </resources>

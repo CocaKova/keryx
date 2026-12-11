@@ -573,7 +573,7 @@
 
     <string name="chat_folder_hint">Dosar pe gateway (de ex. ~/workspace/keryx)</string>
     <string name="chat_folder_found">✓ dosar găsit</string>
-    <string name="chat_folder_missing">încă niciun dosar acolo</string>
+    <string name="chat_folder_missing">dosar nou: creat odată cu proiectul</string>
     <string name="chat_known_workspaces">Spații de lucru cunoscute</string>
     <string name="chat_folder_truncated">peste 30 de dosare aici — continuă să scrii pentru a restrânge</string>
     <string name="chat_folder_more">încă %1$d — continuă să scrii pentru a restrânge</string>
@@ -648,4 +648,5 @@
     <string name="chat_agent_tab_blurb">Un chat rămâne la agentul său. Alege altul ca să începi un chat nou cu el.</string>
     <string name="chat_photo_stack">Fotografia %1$d din %2$d. Atinge pentru a deschide.</string>
     <string name="chat_photo_next">Fotografia următoare</string>
+    <string name="chat_compressing_now">Se comprimă această conversație…</string>
 </resources>

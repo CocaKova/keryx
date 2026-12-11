@@ -563,7 +563,7 @@
     <string name="chat_ring_next">%1$s, наступна відповідь запустить переказ</string>
     <string name="chat_folder_hint">Тека на шлюзі (наприклад, ~/workspace/keryx)</string>
     <string name="chat_folder_found">✓ теку знайдено</string>
-    <string name="chat_folder_missing">такої теки ще немає</string>
+    <string name="chat_folder_missing">нова тека: створиться разом із проєктом</string>
     <string name="chat_known_workspaces">Відомі робочі теки</string>
     <string name="chat_folder_truncated">тут понад 30 тек — вводьте далі, щоб звузити</string>
     <string name="chat_folder_more">ще +%1$d — вводьте далі, щоб звузити</string>
@@ -636,4 +636,5 @@
     <string name="chat_agent_tab_blurb">Чат лишається зі своїм агентом. Виберіть іншого, щоб почати з ним новий чат.</string>
     <string name="chat_photo_stack">Фото %1$d з %2$d. Торкніться, щоб відкрити.</string>
     <string name="chat_photo_next">Наступне фото</string>
+    <string name="chat_compressing_now">Стиснення цього чату…</string>
 </resources>

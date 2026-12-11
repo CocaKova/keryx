@@ -533,7 +533,7 @@
 
     <string name="chat_folder_hint">閘道上的資料夾（例如 ~/workspace/keryx）</string>
     <string name="chat_folder_found">✓ 找到資料夾</string>
-    <string name="chat_folder_missing">那裡還沒有資料夾</string>
+    <string name="chat_folder_missing">新資料夾：將隨專案一起建立</string>
     <string name="chat_known_workspaces">已知的工作區</string>
     <string name="chat_folder_truncated">這裡有超過 30 個資料夾 — 繼續輸入以縮小範圍</string>
     <string name="chat_folder_more">還有 %1$d 個 — 繼續輸入以縮小範圍</string>
@@ -602,4 +602,5 @@
     <string name="chat_agent_tab_blurb">對話始終屬於它的代理。選另一個，就會和它開始新對話。</string>
     <string name="chat_photo_stack">第 %1$d 張，共 %2$d 張。輕觸開啟。</string>
     <string name="chat_photo_next">下一張</string>
+    <string name="chat_compressing_now">正在壓縮此聊天…</string>
 </resources>

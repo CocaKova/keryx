@@ -167,6 +167,10 @@ class KeryxNavState internal constructor(initial: List<KeryxDest>, trail: List<K
     /** The places a [stepAside] lowered, bottom first. Empty = no way back to offer. */
     internal val trail = mutableStateListOf<KeryxDest>().apply { addAll(trail) }
 
+    /** The chat the [trail] handed over is on the floor: the next chat picked is another one.
+     *  A restored trail's chat is already open (a cold restore is not a pick). */
+    private var handedChatShown = trail.isNotEmpty()
+
     /** Nothing layered over the floor — the chat is the screen. */
     val atFloor: Boolean get() = stack.isEmpty()
 
@@ -204,6 +208,17 @@ class KeryxNavState internal constructor(initial: List<KeryxDest>, trail: List<K
         trail.clear()
         trail.addAll(stack)
         stack.clear()
+        handedChatShown = false
+    }
+
+    /**
+     * A chat was put on the floor (any door: the drawer, a notification, a new chat, the cron
+     * chat's "continue"). The first one after a [stepAside] is the chat the place handed over;
+     * any later one is somewhere else, and the way back belongs to the chat it was laid for.
+     */
+    fun chatPicked() {
+        if (trail.isEmpty()) return
+        if (handedChatShown) forgetTrail() else handedChatShown = true
     }
 
     /** Back along the trail: every place it holds rises again, as it was. */

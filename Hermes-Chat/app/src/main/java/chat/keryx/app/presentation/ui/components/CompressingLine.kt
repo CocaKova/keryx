@@ -1,0 +1,77 @@
+package chat.keryx.app.presentation.ui.components
+
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+import chat.keryx.app.R
+
+/** One pass of the segment across the bar, edge to edge. */
+private const val SWEEP_MS = 1_400
+
+/** The segment's share of the bar's width. */
+private const val SEGMENT = 0.3f
+
+/**
+ * The chat is being compressed: a 2 dp ink hairline along the top bar's bottom edge, with one
+ * solid accent segment sliding across it again and again for as long as the work runs. The
+ * banner's words can be settled or scrolled past; this stays on the frame of the chat until the
+ * compression is over, whoever started it (your `/compress`, or a compaction the gateway began
+ * by itself).
+ *
+ * Zero layout height: it is drawn over the bar's bottom edge, so it never nudges the chat down
+ * when it comes and goes. Reduce motion holds it still, the full width in the accent, which
+ * keeps the meaning without the movement.
+ */
+@Composable
+fun CompressingLine(active: Boolean, modifier: Modifier = Modifier) {
+    if (!active) return
+    val reduced by rememberReducedMotion()
+    val accent = MaterialTheme.colorScheme.primary
+    val track = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f)
+    val label = stringResource(R.string.chat_compressing_now)
+    val line = modifier
+        .fillMaxWidth()
+        .layout { measurable, constraints ->
+            val placeable = measurable.measure(constraints)
+            layout(placeable.width, 0) { placeable.place(0, -placeable.height) }
+        }
+        .height(2.dp)
+        .semantics { contentDescription = label }
+    if (reduced) {
+        Canvas(line) { drawRect(accent) }
+        return
+    }
+    val sweep by rememberInfiniteTransition(label = "compressing").animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(tween(SWEEP_MS, easing = LinearEasing), RepeatMode.Restart),
+        label = "compressingSweep",
+    )
+    // Read in the draw phase only: the sweep redraws the line, it never recomposes the bar.
+    Canvas(line) {
+        drawRect(track)
+        val segment = size.width * SEGMENT
+        drawRect(
+            accent,
+            topLeft = Offset(-segment + (size.width + segment) * sweep, 0f),
+            size = Size(segment, size.height),
+        )
+    }
+}
