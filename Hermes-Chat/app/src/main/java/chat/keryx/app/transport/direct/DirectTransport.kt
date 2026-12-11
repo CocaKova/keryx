@@ -35,6 +35,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onCompletion
@@ -134,6 +135,8 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
          * syntax-highlight work, and tool-card construction before anything paints.
          */
         private const val HISTORY_PAGE = 120
+        /** Pages one scroll-back may walk looking for a message to draw (12 × 120 rows). */
+        private const val SCROLL_BACK_MAX_PAGES = 12
         /** How long a profile's `compression` config is trusted before it is read again. */
         private const val COMPRESSION_CONFIG_TTL_MS = 10 * 60_000L
                 /** `session.create` refusals that can mean "unknown key `client`" on an older owner. */
@@ -1477,6 +1480,29 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
         st.prependHistory(page.rows, more = pageHasMore(page, HISTORY_PAGE))
         // An offset page's cursor is just as good: from here on the walk goes by cursor.
         st.notePage(page)
+    }
+
+    /**
+     * Scroll-back (3.2.0-beta.27): page into the past until the chat DRAWS at least one more
+     * message, or the start is reached. One page is not enough to judge by: in a chat that is one
+     * long agent run, an older page of tool rows folds into the run already on screen and adds no
+     * message, and the timeline read that as "the start" and stopped, short of the first prompt.
+     * Returns whether more history may remain — the server's word, not a timer's.
+     */
+    suspend fun loadEarlierUntilDrawn(sessionId: String): Boolean {
+        val st = store(sessionId)
+        val before = st.drawnCount()
+        var pages = 0
+        while (st.history.value.hasMore && st.drawnCount() <= before && pages < SCROLL_BACK_MAX_PAGES) {
+            // A page another caller already asked for: wait for it rather than skip it.
+            if (st.history.value.loading) {
+                withTimeoutOrNull(15_000L) { st.history.first { !it.loading } } ?: return true
+                continue
+            }
+            pages++
+            if (loadEarlier(sessionId).isFailure) return true
+        }
+        return st.history.value.hasMore || st.drawnCount() > before
     }
 
     /** More history behind [page]? The server's `has_more` when it pages by cursor and still

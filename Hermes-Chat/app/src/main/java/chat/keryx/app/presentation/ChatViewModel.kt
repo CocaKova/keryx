@@ -1819,6 +1819,19 @@ class ChatViewModel(
         _isLoadingMore.value = true
         val before = messages.value.size
         _timelineLimit.value += PAGE
+        val d = direct
+        val roomId = _currentRoom.value?.id
+        if (d != null && roomId != null) {
+            // Hermes: ask for the past outright and take the server's word on whether any is
+            // left. The message count can't tell: an older page can fold into the run already
+            // drawn, and the limit never trims what is held, so "didn't grow" was not "the start".
+            viewModelScope.launch {
+                val more = runCatching { d.loadEarlierUntilDrawn(roomId) }.getOrDefault(true)
+                if (!more) _hasMoreHistory.value = false
+                _isLoadingMore.value = false
+            }
+            return
+        }
         viewModelScope.launch {
             // Wait for the bigger page to actually resolve (the count grows). If it doesn't within a
             // few seconds, we've hit the start of the room's history.

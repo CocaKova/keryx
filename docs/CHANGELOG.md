@@ -12,6 +12,10 @@ them.
   history. Keryx drew that row only as the "context compacted" divider, so scrolling up to the top
   of a long compacted chat ended on a tool card with your opening message nowhere. It now shows
   your words, as yours, under the divider.
+- **Scrolling up no longer stops short in long agent runs.** An older page of tool steps folds into
+  the run already on screen and adds no new message, and Keryx took "nothing new appeared" to mean
+  "this is the start" and stopped for good. Scrolling back now keeps reading pages until something
+  new is drawn, and stops only when Hermes says the history has ended.
 
 ## 3.2.0-beta.26 · versionCode 194 (pre-release)
 
