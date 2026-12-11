@@ -1773,6 +1773,12 @@ class ChatViewModel(
      *  field, not state — it is read inside a draw layer, and must not recompose anything. */
     @Volatile var cloudBounds: androidx.compose.ui.geometry.Rect? = null
 
+    /** What the open chat is doing, for the top bar (3.2, the working cloud's successor): the
+     *  words, the running tool's tint, and whether it is a compaction. Written by the chat
+     *  screen, which knows the turn; null while nothing runs. */
+    data class BarWork(val label: String, val tint: androidx.compose.ui.graphics.Color?, val compacting: Boolean)
+    val barWork = MutableStateFlow<BarWork?>(null)
+
     fun selectRoom(room: RoomProfile) {
         setCurrentRoom(room)
         _roomPicks.tryEmit(Unit)

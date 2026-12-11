@@ -416,11 +416,18 @@ class GatewayRpc(
      * IllegalState when the socket can't carry it. `prompt.submit` acks fast (`status:
      * streaming`) — the turn itself arrives via [events], so the default timeout is fine.
      */
+    /** The profile a live session belongs to, or null for the default one. Hermes 1.0 serves
+     *  each profile's chats on its own lane of a shared socket: a request that doesn't name the
+     *  profile lands on the default one, which has never heard of another bot's chat, and a send
+     *  there was refused `permission_denied` ("resume required"). */
+    @Volatile var profileOfSession: (String) -> String? = { null }
+
     suspend fun request(
         method: String,
-        params: JsonObject = JsonObject(emptyMap()),
+        params0: JsonObject = JsonObject(emptyMap()),
         timeoutMs: Long = 30_000,
     ): JsonObject {
+        val params = scopedToProfile(method, params0)
         // Hermes 1.0 admits a turn into a chat it created only with a `submission_id` (the
         // admission's own request id); without one the send is refused 4001 invalid_params and
         // nothing is written, so a new chat stayed empty. Older gateways close their params and
@@ -444,6 +451,13 @@ class GatewayRpc(
     }
 
     @Volatile private var submitTakesId = true
+
+    private fun scopedToProfile(method: String, params: JsonObject): JsonObject {
+        if (method !in PROFILE_SCOPED || "profile" in params) return params
+        val sid = params["session_id"]?.jsonPrimitive?.contentOrNull ?: return params
+        val profile = profileOfSession(sid)?.takeIf { it.isNotBlank() } ?: return params
+        return JsonObject(params + ("profile" to JsonPrimitive(profile)))
+    }
 
     /** The submission ids this connection sent (newest 200). Hermes 1.0 lists every admitted
      *  input in `session.info.pending` with its `input_id`: one not in here came from another
@@ -487,6 +501,12 @@ class GatewayRpc(
     }
 
     companion object {
+        /** The chat verbs Hermes 1.0 routes by an explicit `profile` (and accepts it on). */
+        internal val PROFILE_SCOPED = setOf(
+            "session.info", "session.resume", "prompt.submit", "prompt.resume_queue", "session.interrupt",
+            "session.events.since", "session.mutate", "session.stats", "approval.respond", "clarify.respond",
+        )
+
         /** A socket up this long counts as having worked: the next drop retries promptly. */
         private const val STABLE_MS = 30_000L
         /** The retry ceiling while the app is in the background. */

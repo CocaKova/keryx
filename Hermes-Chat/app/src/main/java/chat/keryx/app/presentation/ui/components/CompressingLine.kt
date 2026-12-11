@@ -40,12 +40,21 @@ private const val SEGMENT = 0.3f
  * keeps the meaning without the movement.
  */
 @Composable
-fun CompressingLine(active: Boolean, modifier: Modifier = Modifier) {
+fun CompressingLine(
+    active: Boolean,
+    modifier: Modifier = Modifier,
+    /** The segment's colour: the running tool's tint (3.2); null = the accent. */
+    color: androidx.compose.ui.graphics.Color? = null,
+    /** A compression, said aloud; otherwise the bar's own line already says what runs. */
+    compressing: Boolean = true,
+) {
     if (!active) return
     val reduced by rememberReducedMotion()
-    val accent = MaterialTheme.colorScheme.primary
+    val accent by androidx.compose.animation.animateColorAsState(
+        color ?: MaterialTheme.colorScheme.primary, label = "workLineTint",
+    )
     val track = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f)
-    val label = stringResource(R.string.chat_compressing_now)
+    val label = if (compressing) stringResource(R.string.chat_compressing_now) else ""
     val line = modifier
         .fillMaxWidth()
         .layout { measurable, constraints ->
@@ -53,7 +62,7 @@ fun CompressingLine(active: Boolean, modifier: Modifier = Modifier) {
             layout(placeable.width, 0) { placeable.place(0, -placeable.height) }
         }
         .height(2.dp)
-        .semantics { contentDescription = label }
+        .semantics { if (label.isNotEmpty()) contentDescription = label }
     if (reduced) {
         Canvas(line) { drawRect(accent) }
         return

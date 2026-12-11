@@ -633,6 +633,8 @@ fun ChatScreen(
     val voiceRecorder = remember { chat.keryx.app.audio.VoiceRecorder(context) }
     var dictation by remember { mutableStateOf(DictationPhase.IDLE) }
     DisposableEffect(Unit) { onDispose { voiceRecorder.cancel() } }
+    // The bar's working line belongs to this screen's turn: gone with the screen.
+    DisposableEffect(Unit) { onDispose { viewModel.barWork.value = null } }
 
     fun insertTranscript(transcript: String) {
         val t = transcript.trim()
@@ -1791,23 +1793,18 @@ fun ChatScreen(
                     chat.keryx.app.presentation.ui.components.GoalStrip(control, onAction = viewModel.turns::goalAction)
                 }
             }
-            ReadRate(liveRateState) { topRate -> WorkingStatusBar(
-                visible = awaitingReply || (topRate?.cps ?: 0f) > 0f || compacting != null,
-                label = compacting?.headline(
+            // The working cloud's job moved to the top bar (3.2): its second line says what is
+            // happening, and a line in the tool's colour slides along its edge. The chat itself
+            // keeps all its room. Tap-In now opens from the bar.
+            ReadRate(liveRateState) { topRate ->
+                val shows = awaitingReply || (topRate?.cps ?: 0f) > 0f || compacting != null
+                val label = compacting?.headline(
                     fallbackTokens = contextUsageNow?.takeIf { it.roomId == currentRoom?.id }?.used,
                     typicalSeconds = compactionTypical,
-                ) ?: workLabel,
-                compacting = compacting != null,
-                startedAt = workStartedAt,
-                rate = topRate,
-                toolTint = toolTint,
-                typingAgentIds = typingAgentIds,
-                // Where Tap-In grows out of (2.16): the cloud's bounds, kept while it shows.
-                modifier = Modifier
-                    .padding(top = 6.dp)
-                    .onGloballyPositioned { viewModel.cloudBounds = it.boundsInRoot() },
-                onTapIn = { openTapIn() },
-            ) }
+                ) ?: workLabel
+                val work = if (shows) ChatViewModel.BarWork(label, toolTint, compacting != null) else null
+                LaunchedEffect(work) { viewModel.barWork.value = work }
+            }
         }
     }
 

@@ -1,5 +1,6 @@
 package chat.keryx.app.presentation.ui
 
+import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import chat.keryx.app.R
@@ -573,8 +574,24 @@ fun HermesApp(viewModel: ChatViewModel) {
                             val agentPageLabel = stringResource(R.string.nav32_open_agent)
                             val connectionLabel = stringResource(R.string.chat_open_gateway)
                             val caps by viewModel.hub.reasoningCaps.collectAsState()
-                            val workLabel by viewModel.workLabel.collectAsState()
-                            val working = awaitingReply && workLabel.isNotBlank()
+                            val barWork by viewModel.barWork.collectAsState()
+                            val working = barWork?.label?.isNotBlank() == true
+                            // The clock and the speed the cloud used to carry, on the same line.
+                            val startedAt by viewModel.workStartedAt.collectAsState()
+                            val rate by viewModel.liveRate.collectAsState()
+                            var now by remember { mutableStateOf(System.currentTimeMillis()) }
+                            if (working) LaunchedEffect(startedAt) {
+                                while (true) { now = System.currentTimeMillis(); kotlinx.coroutines.delay(1000) }
+                            }
+                            val workLine = barWork?.let { w ->
+                                val secs = startedAt?.let { ((now - it).coerceAtLeast(0L)) / 1000 } ?: 0L
+                                buildString {
+                                    append(w.label)
+                                    append(" · ").append(secs / 60).append(':').append("%02d".format(secs % 60))
+                                    rate?.label(now)?.let { append(" · ").append(it) }
+                                }
+                            }.orEmpty()
+                            val tapInLabel = stringResource(R.string.chat_tap_in_turn)
                             // Who answers, in words: a bot's chat says it is one; a session on a
                             // routed profile names the profile ("default" is the unnamed home
                             // profile, and naming it was noise); otherwise the agent, else the model.
@@ -591,7 +608,13 @@ fun HermesApp(viewModel: ChatViewModel) {
                             Column(
                                 modifier = Modifier
                                     .clip(RoundedCornerShape(chat.keryx.app.presentation.ui.components.KeryxRadius.chip))
-                                    .clickable(onClickLabel = agentPageLabel) { openAgentPage(room.id) },
+                                    // Tap-In grows out of this line now, as it once grew out of the cloud.
+                                    .onGloballyPositioned { viewModel.cloudBounds = it.boundsInRoot() }
+                                    // While a turn runs the line is the door onto it (Tap-In, once
+                                    // the cloud's tap); otherwise the agent's page.
+                                    .clickable(onClickLabel = if (working) tapInLabel else agentPageLabel) {
+                                        if (working) viewModel.requestTapIn(room.id) else openAgentPage(room.id)
+                                    },
                             ) {
                                 Text(
                                     text = if (botHere != null) botHere.label else shownRoomName(roomName),
@@ -624,7 +647,9 @@ fun HermesApp(viewModel: ChatViewModel) {
                                     }
                                     Spacer(Modifier.width(chat.keryx.app.presentation.ui.components.KeryxSpacing.xs))
                                     androidx.compose.animation.AnimatedContent(
-                                        targetState = if (working) workLabel else who,
+                                        // Keyed by the words, not the ticking clock: the line
+                                        // changes in place each second and pops only on new work.
+                                        targetState = if (working) barWork?.label.orEmpty() else who,
                                         // Yields to the chevron: a long line ellipsises before it.
                                         modifier = Modifier.weight(1f, fill = false),
                                         transitionSpec = {
@@ -634,7 +659,7 @@ fun HermesApp(viewModel: ChatViewModel) {
                                         label = "barSubtitle",
                                     ) { line ->
                                         Text(
-                                            text = line,
+                                            text = if (working && line == barWork?.label) workLine else line,
                                             color = if (working) chat.keryx.app.presentation.ui.components.keryxAccentInk()
                                                 else MaterialTheme.colorScheme.onSurfaceVariant,
                                             fontSize = KeryxType.caption,
@@ -930,9 +955,14 @@ fun HermesApp(viewModel: ChatViewModel) {
                 )
                 // The chat is compressing: a moving line on the bar's bottom edge for the whole
                 // run, from the open chat's own status, so it is back the moment you return.
+                // And while it works at all (3.2): the same line, in the running tool's colour.
                 val barStatus by viewModel.sessionStatus.collectAsState()
+                val lineWork by viewModel.barWork.collectAsState()
+                val lineCompacting = barStatus?.isCompacting == true || lineWork?.compacting == true
                 chat.keryx.app.presentation.ui.components.CompressingLine(
-                    active = currentRoom != null && barStatus?.isCompacting == true,
+                    active = currentRoom != null && (lineCompacting || lineWork != null),
+                    color = if (lineCompacting) null else lineWork?.tint,
+                    compressing = lineCompacting,
                 )
                 // The demo says so, and the way out to a real gateway is always one tap.
                 if (viewModel.isDemo) DemoStrip(onConnect = ::leaveDemo)

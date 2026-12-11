@@ -300,6 +300,7 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
             // Hermes 1.0: say who we are (attribution only; it grants nothing).
             clientIdentity = chat.keryx.core.protocol.ClientHandshake.identity(chat.keryx.app.BuildConfig.VERSION_NAME),
         ).also { r ->
+            r.profileOfSession = { live -> profileFor(liveToStored[live] ?: live) }
             r.connect(scope)
             pumpJob = scope.launch { r.events.collect(::onEvent) }
             requestJob = scope.launch { r.serverRequests.collect(::onServerRequest) }
@@ -3026,11 +3027,18 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
         if (kickoff || titled.isFailure) {
             // A newborn introduces itself; and on a gateway without the eager title the
             // prompt is what persists the row at all.
-            store(stored).localUserMessage(chat.keryx.core.model.BotRoster.KICKOFF)
-            rpc.request("prompt.submit", buildJsonObject {
-                put("session_id", JsonPrimitive(live))
-                put("text", JsonPrimitive(chat.keryx.core.model.BotRoster.KICKOFF))
-            })
+            // A refused hello takes its bubble with it: left behind, it read as the bot
+            // working on an answer that was never coming.
+            val echo = store(stored).localUserMessage(chat.keryx.core.model.BotRoster.KICKOFF)
+            runCatching {
+                rpc.request("prompt.submit", buildJsonObject {
+                    put("session_id", JsonPrimitive(live))
+                    put("text", JsonPrimitive(chat.keryx.core.model.BotRoster.KICKOFF))
+                })
+            }.onFailure { e ->
+                if (e is kotlinx.coroutines.CancellationException) throw e
+                store(stored).dropLocal(echo)
+            }
         }
         chat.keryx.core.model.BotChatRef(id = stored, resolvedId = stored, lastActive = System.currentTimeMillis())
     }

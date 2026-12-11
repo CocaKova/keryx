@@ -5,6 +5,17 @@ each entry's facts cross-checked against the shipped source. Some versions never
 marked, and their numbers come from the version header in their own plan doc plus the commit that names
 them.
 
+## 3.2.0-beta.35 · versionCode 203 (pre-release)
+
+- **The working cloud is gone; the top bar does its job.** While the agent works, the bar's second
+  line reads what it's doing, the clock and the speed ("Reading files · 0:42 · ≈41 tok/s"), and a
+  thin line slides along the bar's bottom edge in the running tool's colour (the compression line,
+  now for all work). Tap the bar to open the turn. The chat keeps all its room.
+- **Bot chats send again on Hermes 1.0.** Hermes serves each bot's chats on its own lane and only
+  answers requests that name the bot; Keryx joined and created bot chats with the name but sent
+  without it, so a message (or a new bot's hello) was refused "permission denied" and the chat sat
+  "working". Every chat request now names its bot, and a refused hello takes its bubble with it.
+
 ## 3.2.0-beta.34 · versionCode 202 (pre-release)
 
 - **A chat whose folder was deleted says so.** Compress, branch, undo and project moves answered

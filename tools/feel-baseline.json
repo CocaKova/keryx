@@ -27,7 +27,7 @@
   "chat/keryx/app/presentation/artifact/ArtifactSpace.kt": 1,
   "chat/keryx/app/presentation/tapin/SteerBar.kt": 2,
   "chat/keryx/app/presentation/tapin/TapInScreen.kt": 10,
-  "chat/keryx/app/presentation/ui/ChatScreen.kt": 17,
+  "chat/keryx/app/presentation/ui/ChatScreen.kt": 16,
   "chat/keryx/app/presentation/ui/CommandPalette.kt": 1,
   "chat/keryx/app/presentation/ui/Composer.kt": 6,
   "chat/keryx/app/presentation/ui/HermesApp.kt": 2,
