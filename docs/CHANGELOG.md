@@ -5,6 +5,19 @@ each entry's facts cross-checked against the shipped source. Some versions never
 marked, and their numbers come from the version header in their own plan doc plus the commit that names
 them.
 
+## 3.2.0-beta.30 · versionCode 198 (pre-release)
+
+Hermes 1.0 removed several requests Keryx used. Each now falls back to the 1.0 way, and an older
+Hermes keeps the old one.
+
+- **Branch works again** (from a message, and `/branch`).
+- **Undo the last exchange works again.** It takes back your last message and everything after it.
+- **Compress works again** (the button and `/compress`). Hermes 1.0 compacts in place, so the chat
+  keeps its place in the list.
+- **Moving a chat to a project works again.**
+- **The token ring updates during a turn again.**
+- **A bare `/model` says which model the chat uses** instead of an error.
+
 ## 3.2.0-beta.29 · versionCode 197 (pre-release)
 
 - **The model picker works on Hermes 1.0.** Hermes 1.0 refuses the old way of switching a chat's

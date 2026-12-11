@@ -1992,12 +1992,35 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
     private suspend fun pollUsage(storedId: String) {
         val live = storedToLive[storedId] ?: return
         val rpc = rpc ?: return
-        val usage = runCatching {
+        val usage = (if (usageViaStats) statsAsUsage(rpc, live) else runCatching {
             rpc.request("session.usage", buildJsonObject {
                 put("session_id", JsonPrimitive(live))
             }, timeoutMs = 10_000)
-        }.getOrNull() ?: return
+        }.getOrElse { e ->
+            // Hermes 1.0 removed session.usage; session.stats carries the same numbers.
+            if (!e.methodGone) return
+            usageViaStats = true
+            statsAsUsage(rpc, live)
+        }) ?: return
         applyMeta(liveToStored[live] ?: storedId, buildJsonObject { put("usage", usage) })
+    }
+
+    @Volatile private var usageViaStats = false
+
+    /** `session.stats` (Hermes 1.0) in the usage shape the ring reads; null when it has no reading. */
+    private suspend fun statsAsUsage(rpc: GatewayRpc, live: String): kotlinx.serialization.json.JsonObject? {
+        val s = runCatching {
+            rpc.request("session.stats", buildJsonObject { put("session_id", JsonPrimitive(live)) }, timeoutMs = 10_000)
+        }.getOrNull() ?: return null
+        val used = s["context_tokens"]?.primitiveOrNull?.longOrNull ?: 0L
+        val max = s["context_length"]?.primitiveOrNull?.longOrNull ?: 0L
+        if (used <= 0L || max <= 0L) return null
+        return buildJsonObject {
+            put("context_used", JsonPrimitive(used))
+            put("context_max", JsonPrimitive(max))
+            put("context_percent", JsonPrimitive(((used * 100) / max).toInt()))
+            s.strOrNull("model")?.let { put("model", JsonPrimitive(it)) }
+        }
     }
 
     /** The REST client while the door is open — the Archive's producer reads through it. */
@@ -2143,6 +2166,13 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
                     put("command", JsonPrimitive(trimmed))
                 }, timeoutMs = slashTimeout)
             } catch (e: GatewayRpc.RpcException) {
+                // Hermes 1.0 doesn't run a bare `/model` for a client: say what this chat uses.
+                if (trimmed == "/model" && "unsupported_command" in e.message.orEmpty()) {
+                    val now = meta(liveToStored[live] ?: sessionId).value.model.ifBlank { "the profile's default model" }
+                    store(liveToStored[live] ?: sessionId).localSystemMessage(
+                        "This chat uses $now.\n\nSwitch with /model <name> [--provider <name>], /model reset, or the model picker.")
+                    return
+                }
                 // Skills and skill bundles never run in the slash worker: Hermes answers 4018
                 // "use command.dispatch", which returns what to do with the command instead.
                 if (e.code != 4018 || "command.dispatch" !in e.message.orEmpty()) throw e
@@ -2676,6 +2706,46 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
         out
     }
 
+    /**
+     * Hermes 1.0 history and settings edits: one fenced `session.mutate` (branch, rewind,
+     * compress, workspace). The fence is read over REST first; one revision conflict is answered
+     * with a fresh read. Used where 1.0 removed the old method (-32601 unknown_method).
+     */
+    private suspend fun fencedMutate(
+        sessionId: String,
+        operation: String,
+        payload: kotlinx.serialization.json.JsonObject,
+        timeoutMs: Long = 60_000,
+    ): kotlinx.serialization.json.JsonObject {
+        val rpc = rpc ?: error("gateway not connected")
+        val client = rest ?: error("gateway not connected")
+        val stored = forwarded(sessionId)
+        val live = attach(stored)
+        var attempt = 0
+        while (true) {
+            val id = client.mutationIdentity(stored, profileFor(stored)).getOrThrow()
+                ?: error("this Hermes gave no fence for session.mutate")
+            try {
+                return rpc.request("session.mutate", buildJsonObject {
+                    put("session_id", JsonPrimitive(live))
+                    put("request_id", JsonPrimitive(id.requestId))
+                    put("expected_revision", JsonPrimitive(id.revision))
+                    id.generation?.let { put("expected_generation", JsonPrimitive(it)) }
+                    put("operation", JsonPrimitive(operation))
+                    put("payload", payload)
+                }, timeoutMs = timeoutMs)
+            } catch (e: GatewayRpc.RpcException) {
+                val m = e.message.orEmpty()
+                if (attempt++ == 0 && ("revision_conflict" in m || "stale_generation" in m)) continue
+                throw e
+            }
+        }
+    }
+
+    /** Hermes 1.0 removed this method: answer it with the 1.0 way instead. */
+    private val Throwable.methodGone: Boolean
+        get() = this is GatewayRpc.RpcException && code == -32601
+
     /** Hermes 1.0's confirm tokens for an expensive pick, keyed by chat, model and provider. */
     private val modelConfirmTokens = java.util.concurrent.ConcurrentHashMap<String, String>()
 
@@ -2759,7 +2829,13 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
     override suspend fun archiveProject(projectId: String, restore: Boolean) = projects.archive(projectId, restore)
     override suspend fun listFolders(query: String) = projects.listFolders(query)
     override suspend fun folderExists(path: String) = projects.folderExists(path)
-    override suspend fun moveSessionToProject(sessionId: String, cwd: String) = projects.moveSession(sessionId, cwd)
+    override suspend fun moveSessionToProject(sessionId: String, cwd: String): Result<Unit> =
+        projects.moveSession(sessionId, cwd).recoverCatching { e ->
+            // Hermes 1.0 removed session.workspace.move: the move is a fenced workspace edit.
+            if (!e.methodGone) throw e
+            fencedMutate(sessionId, "workspace", buildJsonObject { put("cwd", JsonPrimitive(cwd)) })
+            refreshSessions()
+        }
 
     override suspend fun createSessionIn(title: String?, cwd: String): Result<String> =
         createSession(title?.ifBlank { null }, cwd)
@@ -3325,10 +3401,20 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
         }
         count ?: error("that message isn't saved yet — try again in a moment")
         val live = attach(storedId)
-        val res = rpc.request("session.branch", buildJsonObject {
-            put("session_id", JsonPrimitive(live))
-            put("count", JsonPrimitive(count))
-        })
+        val res = try {
+            rpc.request("session.branch", buildJsonObject {
+                put("session_id", JsonPrimitive(live))
+                put("count", JsonPrimitive(count))
+            })
+        } catch (e: GatewayRpc.RpcException) {
+            if (!e.methodGone) throw e
+            // Hermes 1.0: a branch names the last row it keeps, not a count.
+            val through = st.rowsSnapshot().filter(chat.keryx.core.model.BranchPoint::visible)
+                .getOrNull(count - 1)?.id ?: error("that message isn't saved yet — try again in a moment")
+            return@runCatching branchMutated(storedId, buildJsonObject {
+                put("through_message_id", JsonPrimitive(through))
+            })
+        }
         val newLive = res.strOrNull("session_id") ?: error("branch returned no session")
         val newStored = res.strOrNull("stored_session_id") ?: error("branch returned no stored id")
         storedToLive[newStored] = newLive
@@ -3342,16 +3428,31 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
     suspend fun branchWhole(sessionId: String, name: String): Result<Pair<String, String>> = runCatching {
         val rpc = rpc ?: error("gateway not connected")
         val live = attach(forwarded(sessionId))
-        val res = rpc.request("session.branch", buildJsonObject {
-            put("session_id", JsonPrimitive(live))
-            if (name.isNotBlank()) put("name", JsonPrimitive(name))
-        })
+        val res = try {
+            rpc.request("session.branch", buildJsonObject {
+                put("session_id", JsonPrimitive(live))
+                if (name.isNotBlank()) put("name", JsonPrimitive(name))
+            })
+        } catch (e: GatewayRpc.RpcException) {
+            if (!e.methodGone) throw e
+            return@runCatching branchMutated(forwarded(sessionId), buildJsonObject {
+                if (name.isNotBlank()) put("title", JsonPrimitive(name))
+            })
+        }
         val newLive = res.strOrNull("session_id") ?: error("branch returned no session")
         val newStored = res.strOrNull("stored_session_id") ?: error("branch returned no stored id")
         storedToLive[newStored] = newLive
         liveToStored[newLive] = newStored
         showReasoningOn(newLive)
         newStored to (res.strOrNull("title") ?: "Branch")
+    }
+
+    /** A Hermes 1.0 branch (`session.mutate {operation: branch}`): (new stored id, title). */
+    private suspend fun branchMutated(storedId: String, payload: kotlinx.serialization.json.JsonObject): Pair<String, String> {
+        val res = fencedMutate(storedId, "branch", payload)
+        val newId = res.strOrNull("branched_session_id") ?: error("branch returned no session")
+        listRefresh.poke()
+        return newId to (payload.strOrNull("title") ?: "Branch")
     }
 
     // ---- Honest tok/s (2.16) ---------------------------------------------------------------
@@ -3533,11 +3634,20 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
     suspend fun undoLastTurn(sessionId: String): Result<Int> = runCatching {
         val rpc = rpc ?: error("gateway not connected")
         val live = attach(sessionId)
-        val res = rpc.request("session.undo", buildJsonObject {
-            put("session_id", JsonPrimitive(live))
-        })
-        val removed = res["removed"]?.primitiveOrNull?.intOrNull ?: 0
         val st = store(sessionId)
+        val removed = try {
+            rpc.request("session.undo", buildJsonObject {
+                put("session_id", JsonPrimitive(live))
+            })["removed"]?.primitiveOrNull?.intOrNull ?: 0
+        } catch (e: GatewayRpc.RpcException) {
+            if (!e.methodGone) throw e
+            // Hermes 1.0: rewind to the last message of yours (it and everything after go).
+            val lastMine = st.rowsSnapshot().lastOrNull { it.role == "user" }?.id
+                ?: error("nothing to take back yet")
+            fencedMutate(sessionId, "rewind", buildJsonObject {
+                put("target_message_id", JsonPrimitive(lastMine))
+            })["rewound_count"]?.primitiveOrNull?.intOrNull ?: 0
+        }
         st.clearLocal()
         rehydrate(sessionId, st)
         removed
@@ -3546,10 +3656,15 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
     private suspend fun compressSession(sessionId: String, focusTopic: String): String {
         val rpc = rpc ?: error("gateway not connected")
         val live = attach(sessionId)
-        val res = rpc.request("session.compress", buildJsonObject {
-            put("session_id", JsonPrimitive(live))
-            if (focusTopic.isNotBlank()) put("focus_topic", JsonPrimitive(focusTopic))
-        }, timeoutMs = 600_000)
+        val res = try {
+            rpc.request("session.compress", buildJsonObject {
+                put("session_id", JsonPrimitive(live))
+                if (focusTopic.isNotBlank()) put("focus_topic", JsonPrimitive(focusTopic))
+            }, timeoutMs = 600_000)
+        } catch (e: GatewayRpc.RpcException) {
+            if (!e.methodGone) throw e
+            return compressMutated(sessionId, focusTopic)
+        }
         (res["info"] as? kotlinx.serialization.json.JsonObject)
             ?.strOrNull("stored_session_id")
             ?.takeIf { it.isNotBlank() }
@@ -3565,6 +3680,22 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
                 "Compacted $removed messages · ~${before / 1000}k → ~${after / 1000}k tokens."
             else -> "Compacted $removed messages."
         }
+    }
+
+    /** Hermes 1.0 compaction (`session.mutate {operation: compress}`): in place, same chat. */
+    private suspend fun compressMutated(sessionId: String, focusTopic: String): String {
+        val res = fencedMutate(sessionId, "compress", buildJsonObject {
+            if (focusTopic.isNotBlank()) put("focus", JsonPrimitive(focusTopic))
+        }, timeoutMs = 600_000)
+        val summary = res["summary"] as? kotlinx.serialization.json.JsonObject
+        val status = res.strOrNull("status").orEmpty()
+        if (status == "noop" || summary?.get("noop")?.primitiveOrNull?.booleanOrNull == true) return "Nothing to compress yet."
+        if (summary?.get("aborted")?.primitiveOrNull?.booleanOrNull == true) return "Compression aborted — history unchanged."
+        val st = store(forwarded(sessionId))
+        st.clearLocal()
+        rehydrate(forwarded(sessionId), st)
+        return listOfNotNull(summary?.strOrNull("headline"), summary?.strOrNull("token_line"))
+            .joinToString(" · ").ifBlank { "Compacted." }
     }
 
     // --- lifecycle status (compaction progress) ---------------------------------------
