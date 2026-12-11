@@ -121,7 +121,7 @@
         <item quantity="other">%d mesaj</item>
     </plurals>
     <string name="work_proj_name">Proje adı</string>
-    <string name="work_proj_new_body">İşi bu klasörde olan oturumlar projeye aittir; “Projeye taşı” bir oturumu buraya taşır. Klasör ağ geçidinde zaten var olmalı — önce orada oluştur.</string>
+    <string name="work_proj_new_body">İşi bu klasörde olan oturumlar projeye aittir; “Projeye taşı” bir oturumu buraya taşır. Henüz var olmayan bir klasör projeyle birlikte oluşturulur.</string>
 
     <string name="work_save">Kaydet</string>
     <string name="work_back">Geri</string>

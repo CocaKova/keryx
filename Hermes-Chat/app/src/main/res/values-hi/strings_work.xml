@@ -116,7 +116,7 @@
         <item quantity="other">%d मैसेज</item>
     </plurals>
     <string name="work_proj_name">प्रोजेक्ट का नाम</string>
-    <string name="work_proj_new_body">जिन सेशन का काम इस फ़ोल्डर में है, वे इस प्रोजेक्ट के हैं; “प्रोजेक्ट में ले जाएँ” किसी सेशन को इसमें ले आता है। फ़ोल्डर गेटवे पर पहले से होना चाहिए — पहले उसे वहाँ बनाएँ।</string>
+    <string name="work_proj_new_body">जिन सेशन का काम इस फ़ोल्डर में है, वे इस प्रोजेक्ट के हैं; “प्रोजेक्ट में ले जाएँ” किसी सेशन को इसमें ले आता है। जो फ़ोल्डर अभी मौजूद नहीं है, वह प्रोजेक्ट के साथ बन जाता है।</string>
     <string name="work_save">सेव करें</string>
     <string name="work_back">पीछे</string>
     <string name="work_ago_now">अभी</string>

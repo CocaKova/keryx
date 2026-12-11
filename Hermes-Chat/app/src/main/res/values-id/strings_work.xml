@@ -117,7 +117,7 @@
         <item quantity="other">%d pesan</item>
     </plurals>
     <string name="work_proj_name">Nama proyek</string>
-    <string name="work_proj_new_body">Sesi yang pekerjaannya ada di folder ini menjadi bagian proyek; “Pindahkan ke proyek” memindahkan sesi ke dalamnya. Folder harus sudah ada di gateway — buat di sana dulu.</string>
+    <string name="work_proj_new_body">Sesi yang pekerjaannya ada di folder ini menjadi bagian proyek; “Pindahkan ke proyek” memindahkan sesi ke dalamnya. Folder yang belum ada akan dibuat bersama proyek.</string>
 
     <string name="work_save">Simpan</string>
     <string name="work_back">Kembali</string>

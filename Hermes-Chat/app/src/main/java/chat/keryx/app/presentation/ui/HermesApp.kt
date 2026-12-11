@@ -565,6 +565,11 @@ fun HermesApp(viewModel: ChatViewModel) {
                         } else {
                             val botHere = viewModel.bots.botForSession(room.id)
                             val agentHere = botHere ?: viewModel.bots.agentOf(room.id)
+                            // The open room is the row as it was when picked; its name is the
+                            // roster's, as it is now — a new chat's placeholder gives way to the
+                            // title the gateway writes after its first message, a rename shows.
+                            val liveRooms by viewModel.rooms.collectAsState()
+                            val roomName = liveRooms.firstOrNull { it.id == room.id }?.name ?: room.name
                             val agentPageLabel = stringResource(R.string.nav32_open_agent)
                             val connectionLabel = stringResource(R.string.chat_open_gateway)
                             val caps by viewModel.hub.reasoningCaps.collectAsState()
@@ -589,7 +594,7 @@ fun HermesApp(viewModel: ChatViewModel) {
                                     .clickable(onClickLabel = agentPageLabel) { openAgentPage(room.id) },
                             ) {
                                 Text(
-                                    text = if (botHere != null) botHere.label else shownRoomName(room.name),
+                                    text = if (botHere != null) botHere.label else shownRoomName(roomName),
                                     color = MaterialTheme.colorScheme.onSurface,
                                     fontSize = KeryxType.titleLarge,
                                     fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold,

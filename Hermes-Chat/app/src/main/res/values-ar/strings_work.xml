@@ -137,7 +137,7 @@
         <item quantity="other">%d رسالة</item>
     </plurals>
     <string name="work_proj_name">اسم المشروع</string>
-    <string name="work_proj_new_body">الجلسات التي يجري عملها في هذا المجلد تنتمي إلى المشروع؛ و“نقل إلى مشروع” ينقل جلسة إليه. يجب أن يكون المجلد موجودًا على البوابة مسبقًا — أنشئه هناك أولًا.</string>
+    <string name="work_proj_new_body">الجلسات التي يجري عملها في هذا المجلد تنتمي إلى المشروع؛ و“نقل إلى مشروع” ينقل جلسة إليه. إذا لم يكن المجلد موجودًا بعد، فسيُنشأ مع المشروع.</string>
 
     <string name="work_save">حفظ</string>
     <string name="work_back">رجوع</string>

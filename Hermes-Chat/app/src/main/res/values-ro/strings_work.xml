@@ -125,7 +125,7 @@
         <item quantity="other">%d de mesaje</item>
     </plurals>
     <string name="work_proj_name">Numele proiectului</string>
-    <string name="work_proj_new_body">Sesiunile a căror muncă stă în acest dosar aparțin proiectului; „Mută în proiect” mută o sesiune în el. Dosarul trebuie să existe deja pe gateway — creează-l mai întâi acolo.</string>
+    <string name="work_proj_new_body">Sesiunile a căror muncă stă în acest dosar aparțin proiectului; „Mută în proiect” mută o sesiune în el. Un dosar care nu există încă este creat odată cu proiectul.</string>
 
     <string name="work_save">Salvează</string>
     <string name="work_back">Înapoi</string>

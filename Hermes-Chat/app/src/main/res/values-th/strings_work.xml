@@ -117,7 +117,7 @@
         <item quantity="other">%d ข้อความ</item>
     </plurals>
     <string name="work_proj_name">ชื่อโปรเจกต์</string>
-    <string name="work_proj_new_body">เซสชันที่ทำงานอยู่ในโฟลเดอร์นี้เป็นของโปรเจกต์ “ย้ายไปโปรเจกต์” จะย้ายเซสชันเข้ามา โฟลเดอร์ต้องมีอยู่บนเกตเวย์แล้ว — สร้างที่นั่นก่อน</string>
+    <string name="work_proj_new_body">เซสชันที่ทำงานอยู่ในโฟลเดอร์นี้เป็นของโปรเจกต์ “ย้ายไปโปรเจกต์” จะย้ายเซสชันเข้ามา โฟลเดอร์ที่ยังไม่มีจะถูกสร้างพร้อมกับโปรเจกต์</string>
 
     <string name="work_save">บันทึก</string>
     <string name="work_back">ย้อนกลับ</string>

@@ -124,7 +124,7 @@
         <item quantity="other">%d повід.</item>
     </plurals>
     <string name="work_proj_name">Назва проєкту</string>
-    <string name="work_proj_new_body">Сесії, чия робота йде в цій теці, належать до проєкту; «До проєкту…» переносить сесію в нього. Тека вже має існувати на шлюзі — спершу створіть її там.</string>
+    <string name="work_proj_new_body">Сесії, чия робота йде в цій теці, належать до проєкту; «До проєкту…» переносить сесію в нього. Якщо теки ще немає, її буде створено разом із проєктом.</string>
     <string name="work_save">Зберегти</string>
     <string name="work_back">Назад</string>
     <string name="work_ago_now">зараз</string>

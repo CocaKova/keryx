@@ -116,7 +116,7 @@
         <item quantity="other">%dটি মেসেজ</item>
     </plurals>
     <string name="work_proj_name">প্রজেক্টের নাম</string>
-    <string name="work_proj_new_body">যেসব সেশনের কাজ এই ফোল্ডারে, সেগুলো এই প্রজেক্টের; “প্রজেক্টে সরান” কোনো সেশনকে এখানে নিয়ে আসে। ফোল্ডারটি আগে থেকেই গেটওয়েতে থাকতে হবে — আগে সেখানে তৈরি করুন।</string>
+    <string name="work_proj_new_body">যেসব সেশনের কাজ এই ফোল্ডারে, সেগুলো এই প্রজেক্টের; “প্রজেক্টে সরান” কোনো সেশনকে এখানে নিয়ে আসে। ফোল্ডারটি এখনো না থাকলে প্রজেক্টের সঙ্গেই তৈরি হয়ে যাবে।</string>
     <string name="work_save">সেভ করুন</string>
     <string name="work_back">পেছনে</string>
     <string name="work_ago_now">এখন</string>

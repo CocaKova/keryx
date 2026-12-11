@@ -1249,7 +1249,7 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
 
     private fun toProfile(r: GatewayRest.SessionRow) = RoomProfile(
         id = r.id,
-        name = r.title.ifBlank { r.preview.ifBlank { r.id } },
+        name = rowName(r),
         type = RoomType.DIRECT_MESSAGE,
         timestamp = r.lastActive,
         messageCount = r.messageCount,
@@ -3721,12 +3721,22 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
 
     /** Hermes 1.0 compaction (`session.mutate {operation: compress}`): in place, same chat. */
     private suspend fun compressMutated(sessionId: String, focusTopic: String): String {
+        val args = chat.keryx.core.model.CompressArgs.parse(focusTopic)
         val res = fencedMutate(sessionId, "compress", buildJsonObject {
-            if (focusTopic.isNotBlank()) put("focus", JsonPrimitive(focusTopic))
+            if (args.focus.isNotBlank()) put("focus", JsonPrimitive(args.focus))
+            if (args.preview) put("preview", JsonPrimitive(true))
+            if (args.partial) put("partial", JsonPrimitive(true))
+            args.keepLast?.let { put("keep_last", JsonPrimitive(it)) }
         }, timeoutMs = 600_000)
         val summary = res["summary"] as? kotlinx.serialization.json.JsonObject
         val status = res.strOrNull("status").orEmpty()
-        if (status == "noop" || summary?.get("noop")?.primitiveOrNull?.booleanOrNull == true) return "Nothing to compress yet."
+        if (status == "preview") {
+            return (res["lines"] as? kotlinx.serialization.json.JsonArray)
+                ?.mapNotNull { it.primitiveOrNull?.contentOrNull }?.joinToString("\n")
+                ?.ifBlank { null } ?: "Preview: nothing would change."
+        }
+        if (status == "noop" || summary?.get("noop")?.primitiveOrNull?.booleanOrNull == true)
+            return "Nothing to compress yet: Hermes keeps the start of a chat and its most recent messages as they are, so a short chat has nothing to fold."
         if (summary?.get("aborted")?.primitiveOrNull?.booleanOrNull == true) return "Compression aborted — history unchanged."
         val st = store(forwarded(sessionId))
         st.clearLocal()

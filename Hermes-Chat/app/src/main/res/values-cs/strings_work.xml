@@ -129,7 +129,7 @@
         <item quantity="other">%d zpr.</item>
     </plurals>
     <string name="work_proj_name">Název projektu</string>
-    <string name="work_proj_new_body">Relace, jejichž práce probíhá v této složce, patří k projektu; „Přesunout do projektu“ do něj relaci přestěhuje. Složka už musí na bráně existovat — nejdřív ji tam vytvoř.</string>
+    <string name="work_proj_new_body">Relace, jejichž práce probíhá v této složce, patří k projektu; „Přesunout do projektu“ do něj relaci přestěhuje. Složka, která ještě neexistuje, se vytvoří spolu s projektem.</string>
 
     <string name="work_save">Uložit</string>
     <string name="work_back">Zpět</string>

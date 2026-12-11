@@ -129,7 +129,7 @@
         <item quantity="other">%d wiad.</item>
     </plurals>
     <string name="work_proj_name">Nazwa projektu</string>
-    <string name="work_proj_new_body">Sesje, których praca toczy się w tym folderze, należą do projektu; „Przenieś do projektu” przenosi do niego sesję. Folder musi już istnieć na bramce — najpierw go tam utwórz.</string>
+    <string name="work_proj_new_body">Sesje, których praca toczy się w tym folderze, należą do projektu; „Przenieś do projektu” przenosi do niego sesję. Folder, który jeszcze nie istnieje, zostanie utworzony razem z projektem.</string>
 
     <string name="work_save">Zapisz</string>
     <string name="work_back">Wstecz</string>

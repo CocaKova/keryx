@@ -121,7 +121,7 @@
         <item quantity="other">%d üzenet</item>
     </plurals>
     <string name="work_proj_name">Projekt neve</string>
-    <string name="work_proj_new_body">Azok a munkamenetek, amelyek munkája ebben a mappában van, a projekthez tartoznak; az „Áthelyezés projektbe” átköltöztet ide egy munkamenetet. A mappának már léteznie kell az átjárón – előbb ott hozd létre.</string>
+    <string name="work_proj_new_body">Azok a munkamenetek, amelyek munkája ebben a mappában van, a projekthez tartoznak; az „Áthelyezés projektbe” átköltöztet ide egy munkamenetet. A még nem létező mappa a projekttel együtt jön létre.</string>
 
     <string name="work_save">Mentés</string>
     <string name="work_back">Vissza</string>

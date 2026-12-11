@@ -121,7 +121,7 @@
         <item quantity="other">%d meldinger</item>
     </plurals>
     <string name="work_proj_name">Prosjektnavn</string>
-    <string name="work_proj_new_body">Økter der arbeidet ligger i denne mappen, hører til prosjektet; «Flytt til prosjekt» flytter en økt inn i det. Mappen må allerede finnes på gatewayen — lag den der først.</string>
+    <string name="work_proj_new_body">Økter der arbeidet ligger i denne mappen, hører til prosjektet; «Flytt til prosjekt» flytter en økt inn i det. En mappe som ikke finnes ennå, opprettes sammen med prosjektet.</string>
 
     <string name="work_save">Lagre</string>
     <string name="work_back">Tilbake</string>

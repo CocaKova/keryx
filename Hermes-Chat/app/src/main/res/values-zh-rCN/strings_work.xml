@@ -117,7 +117,7 @@
         <item quantity="other">%d 条消息</item>
     </plurals>
     <string name="work_proj_name">项目名称</string>
-    <string name="work_proj_new_body">工作内容位于此文件夹的会话属于该项目；“移至项目”可以把会话移入其中。文件夹必须已存在于网关上 — 请先在那里创建。</string>
+    <string name="work_proj_new_body">工作内容位于此文件夹的会话属于该项目；“移至项目”可以把会话移入其中。尚不存在的文件夹会随项目一起创建。</string>
 
     <string name="work_save">保存</string>
     <string name="work_back">返回</string>

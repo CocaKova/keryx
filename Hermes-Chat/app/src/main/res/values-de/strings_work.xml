@@ -121,7 +121,7 @@
         <item quantity="other">%d Nachr.</item>
     </plurals>
     <string name="work_proj_name">Projektname</string>
-    <string name="work_proj_new_body">Sitzungen, deren Arbeit in diesem Ordner liegt, gehören zum Projekt; „In Projekt verschieben“ zieht eine Sitzung hinein. Der Ordner muss auf dem Gateway schon existieren – leg ihn zuerst dort an.</string>
+    <string name="work_proj_new_body">Sitzungen, deren Arbeit in diesem Ordner liegt, gehören zum Projekt; „In Projekt verschieben“ zieht eine Sitzung hinein. Ein Ordner, der noch nicht existiert, wird mit dem Projekt angelegt.</string>
 
     <string name="work_save">Speichern</string>
     <string name="work_back">Zurück</string>

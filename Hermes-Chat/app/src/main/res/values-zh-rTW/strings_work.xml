@@ -117,7 +117,7 @@
         <item quantity="other">%d 則訊息</item>
     </plurals>
     <string name="work_proj_name">專案名稱</string>
-    <string name="work_proj_new_body">工作內容位於這個資料夾的工作階段屬於這個專案；「移至專案」可以把工作階段移進來。資料夾必須已經存在於閘道上 — 請先在那裡建立。</string>
+    <string name="work_proj_new_body">工作內容位於這個資料夾的工作階段屬於這個專案；「移至專案」可以把工作階段移進來。尚未存在的資料夾會隨專案一起建立。</string>
 
     <string name="work_save">儲存</string>
     <string name="work_back">返回</string>

@@ -121,7 +121,7 @@
         <item quantity="other">%d msg</item>
     </plurals>
     <string name="work_proj_name">Nome del progetto</string>
-    <string name="work_proj_new_body">Le sessioni il cui lavoro vive in questa cartella appartengono al progetto; “Sposta nel progetto” vi trasferisce una sessione. La cartella deve già esistere sul gateway — creala lì prima.</string>
+    <string name="work_proj_new_body">Le sessioni il cui lavoro vive in questa cartella appartengono al progetto; “Sposta nel progetto” vi trasferisce una sessione. Una cartella che non esiste ancora viene creata con il progetto.</string>
 
     <string name="work_save">Salva</string>
     <string name="work_back">Indietro</string>

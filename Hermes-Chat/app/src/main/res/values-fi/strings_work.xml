@@ -121,7 +121,7 @@
         <item quantity="other">%d viestiä</item>
     </plurals>
     <string name="work_proj_name">Projektin nimi</string>
-    <string name="work_proj_new_body">Istunnot, joiden työ on tässä kansiossa, kuuluvat projektiin; ”Siirrä projektiin” siirtää istunnon sinne. Kansion täytyy olla jo olemassa yhdyskäytävällä – luo se ensin sinne.</string>
+    <string name="work_proj_new_body">Istunnot, joiden työ on tässä kansiossa, kuuluvat projektiin; ”Siirrä projektiin” siirtää istunnon sinne. Kansio, jota ei vielä ole, luodaan projektin mukana.</string>
 
     <string name="work_save">Tallenna</string>
     <string name="work_back">Takaisin</string>

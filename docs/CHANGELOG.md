@@ -5,6 +5,16 @@ each entry's facts cross-checked against the shipped source. Some versions never
 marked, and their numbers come from the version header in their own plan doc plus the commit that names
 them.
 
+## 3.2.0-beta.33 · versionCode 201 (pre-release)
+
+- **`/compress here 2` and `/compress --preview` work on Hermes 1.0.** They were sent as a focus
+  topic, so a short chat always answered "nothing to compress". `here N` now keeps only the
+  newest N turns; `--preview` says what would change.
+- **A new chat's title follows Hermes.** A chat started inside a project showed its raw id, and
+  every new chat kept its placeholder until reopened; the top bar now reads the live title.
+- **New project's folder note is quiet, not red**, and the dialog no longer says the folder must
+  exist first.
+
 ## 3.2.0-beta.32 · versionCode 200 (pre-release)
 
 - **Projects is in the drawer's dock**, beside Schedule and Settings.

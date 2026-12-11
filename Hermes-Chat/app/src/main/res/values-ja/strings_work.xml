@@ -117,7 +117,7 @@
         <item quantity="other">%d 件</item>
     </plurals>
     <string name="work_proj_name">プロジェクト名</string>
-    <string name="work_proj_new_body">このフォルダで作業するセッションがプロジェクトに属します。「プロジェクトに移動」でセッションを移せます。フォルダはゲートウェイ上にすでに存在している必要があります — 先にそこで作成してください。</string>
+    <string name="work_proj_new_body">このフォルダで作業するセッションがプロジェクトに属します。「プロジェクトに移動」でセッションを移せます。まだ存在しないフォルダはプロジェクトと一緒に作成されます。</string>
 
     <string name="work_save">保存</string>
     <string name="work_back">戻る</string>

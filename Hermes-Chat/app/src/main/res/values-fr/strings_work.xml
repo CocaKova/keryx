@@ -120,7 +120,7 @@
         <item quantity="other">%d msg</item>
     </plurals>
     <string name="work_proj_name">Nom du projet</string>
-    <string name="work_proj_new_body">Les sessions dont le travail se trouve dans ce dossier appartiennent au projet ; « Déplacer vers un projet » y range une session. Le dossier doit déjà exister sur la passerelle — créez-le d\'abord là-bas.</string>
+    <string name="work_proj_new_body">Les sessions dont le travail se trouve dans ce dossier appartiennent au projet ; « Déplacer vers un projet » y range une session. Un dossier qui n\'existe pas encore est créé avec le projet.</string>
     <string name="work_save">Enregistrer</string>
     <string name="work_back">Retour</string>
     <string name="work_ago_now">maint.</string>

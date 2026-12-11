@@ -121,7 +121,7 @@
         <item quantity="other">%d medd.</item>
     </plurals>
     <string name="work_proj_name">Projektnamn</string>
-    <string name="work_proj_new_body">Sessioner vars arbete ligger i den här mappen hör till projektet; ”Flytta till projekt” flyttar in en session i det. Mappen måste redan finnas på gatewayen – skapa den där först.</string>
+    <string name="work_proj_new_body">Sessioner vars arbete ligger i den här mappen hör till projektet; ”Flytta till projekt” flyttar in en session i det. En mapp som inte finns än skapas tillsammans med projektet.</string>
 
     <string name="work_save">Spara</string>
     <string name="work_back">Tillbaka</string>

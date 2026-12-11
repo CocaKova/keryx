@@ -143,7 +143,7 @@
         <item quantity="other">%d msgs</item>
     </plurals>
     <string name="work_proj_name">Project name</string>
-    <string name="work_proj_new_body">Sessions whose work lives in this folder belong to the project; “Move to project” re-homes a session into it. The folder has to exist on the gateway already — make it there first.</string>
+    <string name="work_proj_new_body">Sessions whose work lives in this folder belong to the project; “Move to project” re-homes a session into it. A folder that doesn\'t exist yet is created with the project.</string>
 
     <string name="work_save">Save</string>
     <string name="work_back">Back</string>

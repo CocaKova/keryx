@@ -90,7 +90,8 @@ fun GatewayFolderField(
         val verdict = when {
             value.isBlank() -> null
             exists == true -> stringResource(R.string.chat_folder_found) to MaterialTheme.colorScheme.secondary
-            exists == false -> stringResource(R.string.chat_folder_missing) to MaterialTheme.colorScheme.error
+            // Not an error: a new project makes its folder (ProjectsDelegate.folderComplaint).
+            exists == false -> stringResource(R.string.chat_folder_missing) to chat.keryx.app.theme.quietInk(alpha = 0.75f)
             else -> null
         }
         verdict?.let { (word, tint) ->

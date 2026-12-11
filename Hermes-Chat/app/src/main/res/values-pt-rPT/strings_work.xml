@@ -121,7 +121,7 @@
         <item quantity="other">%d msgs</item>
     </plurals>
     <string name="work_proj_name">Nome do projeto</string>
-    <string name="work_proj_new_body">As sessões cujo trabalho vive nesta pasta pertencem ao projeto; “Mover para projeto” muda uma sessão para cá. A pasta tem de existir já no gateway — cria-a lá primeiro.</string>
+    <string name="work_proj_new_body">As sessões cujo trabalho vive nesta pasta pertencem ao projeto; “Mover para projeto” muda uma sessão para cá. Uma pasta que ainda não exista é criada com o projeto.</string>
 
     <string name="work_save">Guardar</string>
     <string name="work_back">Voltar</string>

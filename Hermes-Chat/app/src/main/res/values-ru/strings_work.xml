@@ -124,7 +124,7 @@
         <item quantity="other">%d сообщ.</item>
     </plurals>
     <string name="work_proj_name">Название проекта</string>
-    <string name="work_proj_new_body">Сессии, чья работа идёт в этой папке, относятся к проекту; «В проект…» переносит сессию в него. Папка уже должна существовать на шлюзе — сначала создайте её там.</string>
+    <string name="work_proj_new_body">Сессии, чья работа идёт в этой папке, относятся к проекту; «В проект…» переносит сессию в него. Если папки ещё нет, она будет создана вместе с проектом.</string>
     <string name="work_save">Сохранить</string>
     <string name="work_back">Назад</string>
     <string name="work_ago_now">сейчас</string>

@@ -116,7 +116,7 @@
         <item quantity="other">%d ber.</item>
     </plurals>
     <string name="work_proj_name">Projectnaam</string>
-    <string name="work_proj_new_body">Sessies waarvan het werk in deze map staat, horen bij het project; “Naar project verplaatsen” zet een sessie erin. De map moet al op de gateway bestaan — maak hem daar eerst aan.</string>
+    <string name="work_proj_new_body">Sessies waarvan het werk in deze map staat, horen bij het project; “Naar project verplaatsen” zet een sessie erin. Een map die nog niet bestaat, wordt samen met het project aangemaakt.</string>
     <string name="work_save">Opslaan</string>
     <string name="work_back">Terug</string>
     <string name="work_ago_now">nu</string>

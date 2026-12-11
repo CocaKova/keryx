@@ -117,7 +117,7 @@
         <item quantity="other">%d tin</item>
     </plurals>
     <string name="work_proj_name">Tên dự án</string>
-    <string name="work_proj_new_body">Các phiên làm việc trong thư mục này thuộc về dự án; “Chuyển vào dự án” đưa một phiên vào đây. Thư mục phải có sẵn trên cổng — hãy tạo ở đó trước.</string>
+    <string name="work_proj_new_body">Các phiên làm việc trong thư mục này thuộc về dự án; “Chuyển vào dự án” đưa một phiên vào đây. Thư mục chưa có sẽ được tạo cùng với dự án.</string>
 
     <string name="work_save">Lưu</string>
     <string name="work_back">Quay lại</string>

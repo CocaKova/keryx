@@ -125,7 +125,7 @@
         <item quantity="other">%d הודעות</item>
     </plurals>
     <string name="work_proj_name">שם הפרויקט</string>
-    <string name="work_proj_new_body">סשנים שהעבודה שלהם נמצאת בתיקייה הזו שייכים לפרויקט; „העברה לפרויקט” מעביר סשן אליו. התיקייה צריכה כבר להיות קיימת בשער — יש ליצור אותה שם קודם.</string>
+    <string name="work_proj_new_body">סשנים שהעבודה שלהם נמצאת בתיקייה הזו שייכים לפרויקט; „העברה לפרויקט” מעביר סשן אליו. תיקייה שעדיין לא קיימת נוצרת יחד עם הפרויקט.</string>
 
     <string name="work_save">שמירה</string>
     <string name="work_back">חזרה</string>

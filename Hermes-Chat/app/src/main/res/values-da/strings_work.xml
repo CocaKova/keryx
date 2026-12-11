@@ -121,7 +121,7 @@
         <item quantity="other">%d beskeder</item>
     </plurals>
     <string name="work_proj_name">Projektnavn</string>
-    <string name="work_proj_new_body">Sessioner, hvis arbejde ligger i denne mappe, hører til projektet; »Flyt til projekt« flytter en session ind i det. Mappen skal allerede findes på gatewayen — opret den der først.</string>
+    <string name="work_proj_new_body">Sessioner, hvis arbejde ligger i denne mappe, hører til projektet; »Flyt til projekt« flytter en session ind i det. En mappe, der ikke findes endnu, oprettes sammen med projektet.</string>
 
     <string name="work_save">Gem</string>
     <string name="work_back">Tilbage</string>
