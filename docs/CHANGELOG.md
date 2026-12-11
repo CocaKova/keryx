@@ -5,6 +5,33 @@ each entry's facts cross-checked against the shipped source. Some versions never
 marked, and their numbers come from the version header in their own plan doc plus the commit that names
 them.
 
+## 3.2.0-beta.26 · versionCode 194 (pre-release)
+
+Made for Hermes 1.0. Everything falls back to the old behaviour on an older Hermes.
+
+- **Errors say what happened and offer the fix.** A failed turn now shows a plain sentence and one
+  button: Compress, Continue, Try again, New chat, Sign in, Choose a model, or "Try again at 4:12 PM"
+  when a limit resets. The codes and the gateway's own words sit under Details, with Copy. A turn
+  that may already be queued offers no Try again, so nothing runs twice.
+- **Reopened chats show failures as failures.** A failed turn no longer comes back looking like
+  something the agent said. A message the safety filter refused is greyed with its notice, and
+  steered or withheld messages show the text you actually typed.
+- **Scheduled job chats lead somewhere.** Instead of a composer that can't send, a job's chat offers
+  "Continue in a new chat", which opens a chat quoting the report, with your note if you add one.
+- **"Worked for 33 s".** Once a turn settles, its steps fold into one line above the answer; tap to
+  open them.
+- **Stop holds the queue.** After Stop, queued messages wait under a "Queued messages paused" bar
+  until you tap Resume.
+- **New approval kinds.** Requests to read or change a folder, or to reach a site, say so plainly,
+  and a Deny can carry a reason.
+- **Config problems on Connection.** When the agent's config.yaml has problems, Connection says how
+  many and shows each with its hint.
+- **Under the hood.** Keryx tells Hermes it is a phone app, reconnects with one call instead of one
+  per chat, refreshes only the chats that changed, pages history by cursor, and keeps the compaction
+  mark on the context ring on Hermes 1.0.
+- **Pages fold back onto their row.** A page closing from Settings or a place now folds all the way
+  down onto the row it came from instead of fading out halfway.
+
 ## 3.2.0-beta.25 · versionCode 193 (pre-release)
 
 The animation pass. Everything below goes still under Reduce motion.
