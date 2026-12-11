@@ -5,6 +5,12 @@ each entry's facts cross-checked against the shipped source. Some versions never
 marked, and their numbers come from the version header in their own plan doc plus the commit that names
 them.
 
+## 3.2.0-beta.34 · versionCode 202 (pre-release)
+
+- **A chat whose folder was deleted says so.** Compress, branch, undo and project moves answered
+  Hermes' bare "workspace unavailable"; they now say the chat's folder is gone, as a failed turn
+  does, and `/compress` answers in the chat instead of a pop-up.
+
 ## 3.2.0-beta.33 · versionCode 201 (pre-release)
 
 - **`/compress here 2` and `/compress --preview` work on Hermes 1.0.** They were sent as a focus

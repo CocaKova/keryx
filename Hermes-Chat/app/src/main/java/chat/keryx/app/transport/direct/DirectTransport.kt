@@ -2133,7 +2133,9 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
         val compressVerb = trimmed.substringBefore(' ')
         if (compressVerb == "/compress" || compressVerb == "/compact") {
             store(liveToStored[live] ?: sessionId).localUserMessage(content)
-            val note = compressSession(sessionId, trimmed.substringAfter(' ', "").trim())
+            // A refusal (busy, folder gone) is an answer to the command, said in the chat.
+            val note = runCatching { compressSession(sessionId, trimmed.substringAfter(' ', "").trim()) }
+                .getOrElse { if (it is kotlinx.coroutines.CancellationException) throw it; it.message ?: it.toString() }
             store(liveToStored[live] ?: sessionId).localSystemMessage(note)
             return
         }
@@ -2750,6 +2752,10 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
             } catch (e: GatewayRpc.RpcException) {
                 val m = e.message.orEmpty()
                 if (attempt++ == 0 && ("revision_conflict" in m || "stale_generation" in m)) continue
+                // The chat's folder was moved or deleted: say so in the words a failed turn uses.
+                if ("workspace_unavailable" in m) error(
+                    chat.keryx.app.KeryxText.get(chat.keryx.app.R.string.h1_err_workspace_missing_title) + ". " +
+                        chat.keryx.app.KeryxText.get(chat.keryx.app.R.string.h1_err_workspace_missing_body))
                 throw e
             }
         }
