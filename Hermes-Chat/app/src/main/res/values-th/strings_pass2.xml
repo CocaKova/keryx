@@ -151,7 +151,7 @@
     <string name="p2_core_effort_ultra">อัลตรา</string>
     <string name="p2_core_err_generic">เกิดข้อผิดพลาดขณะติดต่อกับเกตเวย์</string>
     <string name="p2_core_err_404">เกตเวย์ไม่รองรับสิ่งนี้ (HTTP 404) ต้องใช้ปลั๊กอิน keryx-stream ตรวจสอบว่าเปิดใช้งานอยู่และ URL ของ Hermes Link ชี้ไปที่มัน</string>
-    <string name="p2_core_err_auth">เกตเวย์ปฏิเสธการลงชื่อเข้าใช้ (HTTP %1$d) ลงชื่อเข้าใช้อีกครั้งจาก การตั้งค่า → เกตเวย์</string>
+    <string name="p2_core_err_auth">เกตเวย์ปฏิเสธการลงชื่อเข้าใช้ (HTTP %1$d) ลงชื่อเข้าใช้อีกครั้งจาก การตั้งค่า → การเชื่อมต่อ</string>
     <string name="p2_core_err_server">เกตเวย์เกิดข้อผิดพลาด (HTTP %1$d) บันทึกของเกตเวย์จะบอกว่าเกิดอะไรขึ้น</string>
     <string name="p2_core_err_no_host">หาเกตเวย์ไม่พบ ตรวจสอบการเชื่อมต่อของคุณ (และ Tailscale ถ้าใช้อยู่)</string>
     <string name="p2_core_err_refused">เกตเวย์ไม่ตอบสนอง Hermes ทำงานอยู่หรือเปล่า</string>

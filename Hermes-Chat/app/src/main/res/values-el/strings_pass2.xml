@@ -151,7 +151,7 @@
     <string name="p2_core_effort_ultra">Ultra</string>
     <string name="p2_core_err_generic">Κάτι πήγε στραβά στην επικοινωνία με την πύλη.</string>
     <string name="p2_core_err_404">Η πύλη δεν το προσφέρει αυτό (HTTP 404). Χρειάζεται το πρόσθετο keryx-stream· ελέγξτε ότι είναι ενεργό και ότι το URL του Hermes Link δείχνει σε αυτό.</string>
-    <string name="p2_core_err_auth">Η πύλη απέρριψε τη σύνδεση (HTTP %1$d). Συνδεθείτε ξανά από Ρυθμίσεις → Πύλες.</string>
+    <string name="p2_core_err_auth">Η πύλη απέρριψε τη σύνδεση (HTTP %1$d). Συνδεθείτε ξανά από Ρυθμίσεις → Σύνδεση.</string>
     <string name="p2_core_err_server">Η πύλη αντιμετώπισε σφάλμα (HTTP %1$d). Το αρχείο καταγραφής της λέει τι συνέβη.</string>
     <string name="p2_core_err_no_host">Η πύλη δεν βρέθηκε. Ελέγξτε τη σύνδεσή σας (και το Tailscale, αν το χρησιμοποιείτε).</string>
     <string name="p2_core_err_refused">Η πύλη δεν απαντά. Εκτελείται το Hermes;</string>

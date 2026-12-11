@@ -153,7 +153,7 @@
     <string name="p2_core_effort_ultra">Ultra</string>
     <string name="p2_core_err_generic">Bei der Verbindung zum Gateway ist etwas schiefgegangen.</string>
     <string name="p2_core_err_404">Das Gateway bietet das nicht an (HTTP 404). Es braucht das Plugin keryx-stream; prüf, ob es aktiviert ist und deine Hermes-Link-URL darauf zeigt.</string>
-    <string name="p2_core_err_auth">Das Gateway hat die Anmeldung abgewiesen (HTTP %1$d). Melde dich unter Einstellungen → Gateways neu an.</string>
+    <string name="p2_core_err_auth">Das Gateway hat die Anmeldung abgewiesen (HTTP %1$d). Melde dich unter Einstellungen → Verbindung neu an.</string>
     <string name="p2_core_err_server">Das Gateway hatte einen Fehler (HTTP %1$d). Sein Log sagt, was passiert ist.</string>
     <string name="p2_core_err_no_host">Gateway nicht gefunden. Prüf deine Verbindung (und Tailscale, falls du es nutzt).</string>
     <string name="p2_core_err_refused">Das Gateway antwortet nicht. Läuft Hermes?</string>

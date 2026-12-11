@@ -230,7 +230,7 @@
     <string name="app_tour_bots_text">你的智能体的其他配置档。每个都有自己的记忆、技能和聊天。</string>
     <string name="app_tour_archive_title">搜索</string>
     <string name="app_tour_archive_text">说过的一切都在这里，可在手机上搜索，网关离线时也可以。</string>
-    <string name="app_tour_gateway_title">你的网关</string>
+    <string name="app_tour_gateway_title">你的连接</string>
     <string name="app_tour_gateway_text_demo">连接你自己的 Hermes 后，这里会显示连接、模型和版本。你刚才看到的一切在真实网关上都一样：连上你的网关就能用。</string>
     <string name="app_tour_gateway_text">你的智能体及其连接。点这里打开它的页面；设置在底部栏里，本导览也在那里。</string>
     <string name="app_tour_gateway_text_direct">连接、模型和 Hermes 版本。点按进入连接；齿轮打开设置，导览也在那里。有不止一个 Hermes？添加后可在这里切换。</string>
@@ -249,7 +249,7 @@
     <string name="app_whatsnew_cards_title">通俗易懂的卡片</string>
     <string name="app_whatsnew_cards_text">任务卡片现在一打开就显示进展和下一步要做的事。技术细节仍在“详情”下面。</string>
     <string name="app_whatsnew_look_title">外观与更新</string>
-    <string name="app_whatsnew_look_text_direct">设置 › 外观 里有新的思考样式，以及五种切换聊天的动画。使用较新的 keryx-stream 时，网关的“更新”面板可以选择 Stable 或 Edge 版本。要添加另一个 Hermes，请在它上面运行 hermes keryx pair 并扫描配对码。</string>
+    <string name="app_whatsnew_look_text_direct">设置 › 外观 里有新的思考样式，以及五种切换聊天的动画。使用较新的 keryx-stream 时，连接中的“更新”面板可以选择 Stable 或 Edge 版本。要添加另一个 Hermes，请在它上面运行 hermes keryx pair 并扫描配对码。</string>
     <string name="app_whatsnew_look_text">设置 › 外观 里有新的思考样式，以及五种切换聊天的动画。导览和各处提示在 设置 › 关于 中。</string>
     <string name="app_whatsnew_more_text">各个页面会记住你看到哪里，绕到别处后有个小标签带你回去。锁定技能后，智能体就无法修改它。浅色和深色模式各自保留自己的颜色。</string>
     <string name="app_whatsnew_more_title">小改进</string>
@@ -264,7 +264,7 @@
     <string name="app_hint_runs_text">按计划执行的工作，比如晨间简报或夜间检查。每次运行的结果都会出现在这里。告诉智能体，它就能帮你设置一个。</string>
     <string name="app_hint_bots_title">机器人</string>
     <string name="app_hint_bots_text">每个机器人都是你的 Hermes 的一个配置档，有自己的记忆、技能和聊天。打开一个与它对话，或把几个放进群聊。</string>
-    <string name="app_hint_gateway_title">你的网关</string>
+    <string name="app_hint_gateway_title">你的连接</string>
     <string name="app_hint_gateway_text">你连接的 Hermes 运行状况如何，以及它背后有什么：模型和设置、定时、技能、记忆和工具。</string>
     <string name="app_hint_tapin_title">观看工作过程</string>
     <string name="app_hint_tapin_text">全屏查看智能体工作：它在想什么、运行了哪些工具、派出了哪些助手。你也可以在这里引导它。</string>

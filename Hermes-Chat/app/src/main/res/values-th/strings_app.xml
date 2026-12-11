@@ -230,7 +230,7 @@
     <string name="app_tour_bots_text">โปรไฟล์อื่นๆ ของเอเจนต์ แต่ละตัวมีความจำ ทักษะ และแชทเป็นของตัวเอง</string>
     <string name="app_tour_archive_title">ค้นหา</string>
     <string name="app_tour_archive_text">ทุกอย่างที่เคยพูด ค้นหาได้บนโทรศัพท์ แม้เกตเวย์จะล่ม</string>
-    <string name="app_tour_gateway_title">เกตเวย์ของคุณ</string>
+    <string name="app_tour_gateway_title">การเชื่อมต่อของคุณ</string>
     <string name="app_tour_gateway_text_demo">เมื่อใช้ Hermes ของคุณเอง ส่วนนี้จะแสดงการเชื่อมต่อ โมเดล และเวอร์ชัน ทุกอย่างที่เพิ่งเห็นทำงานเหมือนกันบนเกตเวย์จริง: เชื่อมต่อของคุณแล้วใช้ได้ทันที</string>
     <string name="app_tour_gateway_text">เอเจนต์ของคุณและการเชื่อมต่อ แตะที่นี่เพื่อเปิดหน้าของเอเจนต์ ส่วนการตั้งค่าอยู่ในแถบด้านล่าง ซึ่งมีทัวร์นี้ด้วย</string>
     <string name="app_tour_gateway_text_direct">การเชื่อมต่อ โมเดล และเวอร์ชันของ Hermes แตะเพื่อเปิดการเชื่อมต่อ ส่วนรูปเฟืองเปิดการตั้งค่า ซึ่งมีทัวร์นี้อยู่ด้วย มี Hermes มากกว่าหนึ่งตัวไหม เพิ่มแล้วสลับไปมาได้ที่นี่</string>
@@ -249,7 +249,7 @@
     <string name="app_whatsnew_cards_title">การ์ดด้วยภาษาง่ายๆ</string>
     <string name="app_whatsnew_cards_text">การ์ดงานตอนนี้เปิดมาพร้อมสถานการณ์ปัจจุบันและสิ่งเดียวที่ต้องทำต่อ รายละเอียดทางเทคนิคยังอยู่ในส่วนรายละเอียด</string>
     <string name="app_whatsnew_look_title">หน้าตาและการอัปเดต</string>
-    <string name="app_whatsnew_look_text_direct">การตั้งค่า › รูปลักษณ์ มีสไตล์การคิดแบบใหม่และห้าวิธีในการเปลี่ยนแชท ถ้าใช้ keryx-stream รุ่นล่าสุด แผงอัปเดตของเกตเวย์ให้คุณเลือกรุ่น Stable หรือ Edge หากต้องการเพิ่ม Hermes อีกตัว ให้รัน hermes keryx pair บนเครื่องนั้นแล้วสแกนโค้ด</string>
+    <string name="app_whatsnew_look_text_direct">การตั้งค่า › รูปลักษณ์ มีสไตล์การคิดแบบใหม่และห้าวิธีในการเปลี่ยนแชท ถ้าใช้ keryx-stream รุ่นล่าสุด แผงอัปเดตในการเชื่อมต่อให้คุณเลือกรุ่น Stable หรือ Edge หากต้องการเพิ่ม Hermes อีกตัว ให้รัน hermes keryx pair บนเครื่องนั้นแล้วสแกนโค้ด</string>
     <string name="app_whatsnew_look_text">การตั้งค่า › รูปลักษณ์ มีสไตล์การคิดแบบใหม่และห้าวิธีในการเปลี่ยนแชท ทัวร์และคำแนะนำต่างๆ อยู่ใน การตั้งค่า › เกี่ยวกับ</string>
     <string name="app_whatsnew_more_text">แต่ละพื้นที่จำได้ว่าคุณอยู่ตรงไหน และชิปจะพาคุณกลับหลังแวะไปที่อื่น ล็อกสกิลเพื่อไม่ให้เอเจนต์เปลี่ยนแปลงได้ โหมดสว่างและโหมดมืดเก็บสีของตัวเองแยกกัน</string>
     <string name="app_whatsnew_more_title">เรื่องเล็ก ๆ</string>
@@ -264,7 +264,7 @@
     <string name="app_hint_runs_text">รายการที่ตั้งเวลาไว้ เช่น สรุปข่าวตอนเช้าหรือการตรวจทุกคืน ผลของการรันแต่ละครั้งจะมาที่นี่ ขอเอเจนต์ให้ตั้งให้ได้</string>
     <string name="app_hint_bots_title">บอท</string>
     <string name="app_hint_bots_text">บอทแต่ละตัวคือโปรไฟล์ของ Hermes มีความจำ ทักษะ และแชทของตัวเอง เปิดตัวหนึ่งเพื่อคุย หรือรวมหลายตัวไว้ในแชทกลุ่ม</string>
-    <string name="app_hint_gateway_title">เกตเวย์ของคุณ</string>
+    <string name="app_hint_gateway_title">การเชื่อมต่อของคุณ</string>
     <string name="app_hint_gateway_text">สถานะของ Hermes ที่คุณเชื่อมต่ออยู่ และสิ่งที่อยู่เบื้องหลัง: โมเดลและการตั้งค่า ตารางเวลา ทักษะ ความจำ และเครื่องมือ</string>
     <string name="app_hint_tapin_title">ดูมันทำงาน</string>
     <string name="app_hint_tapin_text">เอเจนต์ขณะทำงาน แบบเต็มจอ: กำลังคิดอะไร เครื่องมือที่ใช้ และผู้ช่วยที่ส่งออกไป คุณกำกับมันจากที่นี่ได้ด้วย</string>

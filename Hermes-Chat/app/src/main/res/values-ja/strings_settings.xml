@@ -400,7 +400,7 @@
     <string name="settings_pair_from_command">ゲートウェイで %1$s を実行して取得するか、下に入力してください。</string>
     <string name="settings_pair_pairing_with">%1$s とペアリング中</string>
     <string name="settings_pair_unencrypted">暗号化されていません：インターネット上のアドレスへの平文 http です。できればホームネットワークか Tailscale 経由でペアリングしてください。</string>
-    <string name="settings_pair_sign_in_next">ゲートウェイにサインインページがあれば、次に開きます。その後このスマートフォンには専用の Link トークンが発行され、ゲートウェイのキーが外に出ることはありません。</string>
+    <string name="settings_pair_sign_in_next">Hermes にサインインページがあれば、次に開きます。その後このスマートフォンには専用のサインインが発行され、Hermes のキーが外に出ることはありません。</string>
 
     <string name="settings_senses_battery">バッテリー</string>
     <string name="settings_senses_battery_sub">充電残量と充電中かどうか</string>

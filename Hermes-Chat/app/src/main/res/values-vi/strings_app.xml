@@ -230,7 +230,7 @@
     <string name="app_tour_bots_text">Các hồ sơ khác của tác tử. Mỗi hồ sơ có bộ nhớ, kỹ năng và cuộc trò chuyện riêng.</string>
     <string name="app_tour_archive_title">Tìm kiếm</string>
     <string name="app_tour_archive_text">Mọi điều từng nói, tìm được ngay trên điện thoại, kể cả khi cổng ngừng hoạt động.</string>
-    <string name="app_tour_gateway_title">Cổng của bạn</string>
+    <string name="app_tour_gateway_title">Kết nối của bạn</string>
     <string name="app_tour_gateway_text_demo">Với Hermes của riêng bạn, phần này hiện kết nối, mô hình và phiên bản. Mọi thứ bạn vừa thấy đều hoạt động y hệt trên cổng thật: kết nối cổng của bạn là dùng được ngay.</string>
     <string name="app_tour_gateway_text">Tác tử của bạn và kết nối của nó. Chạm vào đây để mở trang của nó; Cài đặt nằm ở thanh dưới, nơi có cả chuyến tham quan này.</string>
     <string name="app_tour_gateway_text_direct">Kết nối, mô hình và phiên bản Hermes. Chạm để mở Kết nối; biểu tượng bánh răng mở Cài đặt, nơi cũng có phần hướng dẫn này. Chạy nhiều Hermes? Thêm vào và chuyển qua lại ở đây.</string>
@@ -249,7 +249,7 @@
     <string name="app_whatsnew_cards_title">Thẻ bằng lời thường</string>
     <string name="app_whatsnew_cards_text">Thẻ nhiệm vụ giờ mở ra với tình hình hiện tại và một việc cần làm tiếp theo. Chi tiết kỹ thuật vẫn còn đó, trong mục Chi tiết.</string>
     <string name="app_whatsnew_look_title">Giao diện và cập nhật</string>
-    <string name="app_whatsnew_look_text_direct">Cài đặt › Giao diện có thêm kiểu hiển thị suy nghĩ mới và năm cách chuyển giữa các cuộc trò chuyện. Với keryx-stream mới, bảng Cập nhật của Cổng cho phép chọn bản Stable hoặc Edge. Để thêm Hermes khác, chạy hermes keryx pair trên đó và quét mã.</string>
+    <string name="app_whatsnew_look_text_direct">Cài đặt › Giao diện có thêm kiểu hiển thị suy nghĩ mới và năm cách chuyển giữa các cuộc trò chuyện. Với keryx-stream mới, bảng Cập nhật trong Kết nối cho phép chọn bản Stable hoặc Edge. Để thêm Hermes khác, chạy hermes keryx pair trên đó và quét mã.</string>
     <string name="app_whatsnew_look_text">Cài đặt › Giao diện có thêm kiểu hiển thị suy nghĩ mới và năm cách chuyển giữa các cuộc trò chuyện. Phần hướng dẫn và các gợi ý nằm trong Cài đặt › Giới thiệu.</string>
     <string name="app_whatsnew_more_text">Mỗi khu vực nhớ bạn đang ở đâu, và một thẻ nhỏ đưa bạn quay lại sau khi rẽ sang chỗ khác. Khóa một kỹ năng để tác tử không thể thay đổi nó. Chế độ sáng và tối giữ màu riêng.</string>
     <string name="app_whatsnew_more_title">Những điều nhỏ</string>
@@ -264,7 +264,7 @@
     <string name="app_hint_runs_text">Các việc theo lịch, như bản tin buổi sáng hay kiểm tra hằng đêm. Kết quả mỗi lượt chạy sẽ về đây. Nhờ tác tử và nó có thể thiết lập giúp bạn.</string>
     <string name="app_hint_bots_title">Bot</string>
     <string name="app_hint_bots_text">Mỗi bot là một hồ sơ của Hermes, có bộ nhớ, kỹ năng và cuộc trò chuyện riêng. Mở một bot để trò chuyện, hoặc cho vài bot vào nhóm trò chuyện.</string>
-    <string name="app_hint_gateway_title">Cổng của bạn</string>
+    <string name="app_hint_gateway_title">Kết nối của bạn</string>
     <string name="app_hint_gateway_text">Tình trạng của Hermes bạn đang kết nối và những gì phía sau: mô hình và cài đặt, lịch trình, kỹ năng, bộ nhớ và công cụ.</string>
     <string name="app_hint_tapin_title">Xem nó làm việc</string>
     <string name="app_hint_tapin_text">Tác tử làm việc, toàn màn hình: nó đang nghĩ gì, các công cụ nó chạy và các trợ lý phụ nó cử đi. Bạn cũng có thể định hướng nó từ đây.</string>

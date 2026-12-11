@@ -232,7 +232,7 @@
     <string name="app_tour_bots_text">Az ügynököd további profiljai. Mindegyiknek saját memóriája, képességei és csevegései vannak.</string>
     <string name="app_tour_archive_title">Keresés</string>
     <string name="app_tour_archive_text">Minden, ami valaha elhangzott, kereshetően a telefonon, akkor is, ha az átjáró nem elérhető.</string>
-    <string name="app_tour_gateway_title">Az átjáród</string>
+    <string name="app_tour_gateway_title">A kapcsolatod</string>
     <string name="app_tour_gateway_text_demo">A saját Hermeseddel itt a kapcsolat, a modell és a verzió látszik. Minden, amit most láttál, ugyanígy működik egy valódi átjárón: csatlakoztasd a sajátodat, és élesben megy.</string>
     <string name="app_tour_gateway_text">Az ügynököd és a kapcsolata. Koppints ide az oldaláért; a Beállítások lent a dokkban vannak, ott van ez a bemutató is.</string>
     <string name="app_tour_gateway_text_direct">A kapcsolat, a modell és a Hermes verziója. Koppints rá a Kapcsolatért; a fogaskerék a Beállításokat nyitja meg, ott is megtalálod ezt a bemutatót. Több Hermest futtatsz? Add hozzá, és itt válthatsz köztük.</string>
@@ -251,7 +251,7 @@
     <string name="app_whatsnew_cards_title">Kártyák érthető nyelven</string>
     <string name="app_whatsnew_cards_text">Egy feladatkártya most azzal nyílik, ami épp zajlik, és azzal az egy dologgal, amit tenni kell. A technikai részletek továbbra is ott vannak, a Részletek alatt.</string>
     <string name="app_whatsnew_look_title">Megjelenés és frissítések</string>
-    <string name="app_whatsnew_look_text_direct">A Beállítások › Megjelenés alatt új gondolkodási stílusok és öt módja van a csevegések közti váltásnak. Friss keryx-streammel az Átjáró Frissítés paneljén választhatsz Stable kiadások vagy Edge között. Másik Hermes hozzáadásához futtasd rajta a hermes keryx pair parancsot, és olvasd be a kódot.</string>
+    <string name="app_whatsnew_look_text_direct">A Beállítások › Megjelenés alatt új gondolkodási stílusok és öt módja van a csevegések közti váltásnak. Friss keryx-streammel a Kapcsolat Frissítés paneljén választhatsz Stable kiadások vagy Edge között. Másik Hermes hozzáadásához futtasd rajta a hermes keryx pair parancsot, és olvasd be a kódot.</string>
     <string name="app_whatsnew_look_text">A Beállítások › Megjelenés alatt új gondolkodási stílusok és öt módja van a csevegések közti váltásnak. A bemutató és a tippek a Beállítások › Névjegy alatt vannak.</string>
     <string name="app_whatsnew_more_text">A helyek emlékeznek, hol jártál, és egy kitérő után egy címke visszavisz. Zárolj egy képességet, hogy az ügynököd ne módosíthassa. A világos és a sötét mód saját színeket tart.</string>
     <string name="app_whatsnew_more_title">Apróságok</string>
@@ -266,7 +266,7 @@
     <string name="app_hint_runs_text">Ütemezett munkák, például reggeli összefoglaló vagy éjszakai ellenőrzés. Minden futás eredménye ide érkezik. Kérd meg az ügynöködet, és beállít neked egyet.</string>
     <string name="app_hint_bots_title">Botok</string>
     <string name="app_hint_bots_text">Minden bot a Hermesed egy profilja, saját memóriával, képességekkel és csevegésekkel. Nyiss meg egyet, hogy beszélgess vele, vagy tegyél néhányat egy csoportos csevegésbe.</string>
-    <string name="app_hint_gateway_title">Az átjáród</string>
+    <string name="app_hint_gateway_title">A kapcsolatod</string>
     <string name="app_hint_gateway_text">Hogy áll a Hermes, amelyhez kapcsolódsz, és mi van mögötte: a modellje és beállításai, ütemezése, képességei, memóriája és eszközei.</string>
     <string name="app_hint_tapin_title">Nézd, ahogy dolgozik</string>
     <string name="app_hint_tapin_text">Az ügynököd munka közben, teljes képernyőn: mit gondol, milyen eszközöket futtat, és milyen segítőket küld ki. Innen terelni is tudod.</string>

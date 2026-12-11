@@ -155,7 +155,7 @@
     <string name="p2_core_effort_ultra">Ultra</string>
     <string name="p2_core_err_generic">Un problème est survenu en parlant à la passerelle.</string>
     <string name="p2_core_err_404">La passerelle ne propose pas ceci (HTTP 404). Il faut le plugin keryx-stream ; vérifiez qu\'il est activé et que votre URL Hermes Link pointe dessus.</string>
-    <string name="p2_core_err_auth">La passerelle a refusé la connexion (HTTP %1$d). Reconnectez-vous depuis Paramètres → Passerelles.</string>
+    <string name="p2_core_err_auth">La passerelle a refusé la connexion (HTTP %1$d). Reconnectez-vous depuis Paramètres → Connexion.</string>
     <string name="p2_core_err_server">La passerelle a rencontré une erreur (HTTP %1$d). Son journal explique ce qui s\'est passé.</string>
     <string name="p2_core_err_no_host">Passerelle introuvable. Vérifiez votre connexion (et Tailscale, si vous l\'utilisez).</string>
     <string name="p2_core_err_refused">La passerelle ne répond pas. Hermes est-il lancé ?</string>

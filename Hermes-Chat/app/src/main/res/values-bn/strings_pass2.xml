@@ -151,7 +151,7 @@
     <string name="p2_core_effort_ultra">আল্ট্রা</string>
     <string name="p2_core_err_generic">গেটওয়ের সাথে যোগাযোগে কিছু একটা গোলমাল হয়েছে।</string>
     <string name="p2_core_err_404">গেটওয়ে এটি দেয় না (HTTP 404)। এর জন্য keryx-stream প্লাগইন লাগে; দেখুন সেটি চালু আছে কি না আর আপনার Hermes Link URL সেটির দিকেই নির্দেশ করে কি না।</string>
-    <string name="p2_core_err_auth">গেটওয়ে সাইন-ইন ফিরিয়ে দিয়েছে (HTTP %1$d)। সেটিংস → গেটওয়ে থেকে আবার সাইন ইন করুন।</string>
+    <string name="p2_core_err_auth">গেটওয়ে সাইন-ইন ফিরিয়ে দিয়েছে (HTTP %1$d)। সেটিংস → সংযোগ থেকে আবার সাইন ইন করুন।</string>
     <string name="p2_core_err_server">গেটওয়েতে একটি ত্রুটি হয়েছে (HTTP %1$d)। কী হয়েছে তা এর লগে লেখা আছে।</string>
     <string name="p2_core_err_no_host">গেটওয়ে খুঁজে পাওয়া যাচ্ছে না। আপনার সংযোগ যাচাই করুন (আর Tailscale, যদি ব্যবহার করেন)।</string>
     <string name="p2_core_err_refused">গেটওয়ে সাড়া দিচ্ছে না। Hermes কি চলছে?</string>

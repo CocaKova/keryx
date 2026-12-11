@@ -392,7 +392,7 @@
     <string name="app_tour_archive_title">Search</string>
     <string name="app_tour_archive_text">Everything ever said, searchable on the phone, even with the gateway down.</string>
     <!-- The gateway is the Hermes server the app talks to. -->
-    <string name="app_tour_gateway_title">Your gateway</string>
+    <string name="app_tour_gateway_title">Your connection</string>
     <string name="app_tour_gateway_text_demo">With your own Hermes, this shows the link, the model and the version. Everything you just saw works the same on a real gateway: connect yours and it\'s live.</string>
     <string name="app_tour_gateway_text">Your agent and its link. Tap here for its page; Settings sits in the dock below, where this tour lives too.</string>
     <string name="app_tour_gateway_text_direct">The link, the model and the Hermes version. Tap it for Connection; the gear opens Settings, where this tour lives too. Run more than one Hermes? Add it and switch between them here.</string>
@@ -418,7 +418,7 @@
     <string name="app_whatsnew_cards_text">A task card now opens on what\'s going on and the one thing to do next. The technical details are still there, under Details.</string>
     <string name="app_whatsnew_look_title">Look and updates</string>
     <!-- Keep "keryx-stream" and the command "hermes keryx pair" as is. "Stable" and "Edge" are release channel names. -->
-    <string name="app_whatsnew_look_text_direct">Settings › Appearance has new thinking styles and five ways to move between chats. With a recent keryx-stream, the Gateway\'s Update panel lets you pick Stable releases or Edge. To add another Hermes, run hermes keryx pair on it and scan the code.</string>
+    <string name="app_whatsnew_look_text_direct">Settings › Appearance has new thinking styles and five ways to move between chats. With a recent keryx-stream, the Update panel in Connection lets you pick Stable releases or Edge. To add another Hermes, run hermes keryx pair on it and scan the code.</string>
     <string name="app_whatsnew_look_text">Settings › Appearance has new thinking styles and five ways to move between chats. The tour and the space hints live in Settings › About.</string>
     <string name="app_whatsnew_more_text">Places remember where you were, and a chip takes you back after a detour. Lock a skill so your agent can\'t change it. Light and dark mode keep their own colours.</string>
     <string name="app_whatsnew_more_title">Small things</string>
@@ -434,7 +434,7 @@
     <string name="app_hint_runs_text">Jobs on a schedule, like a morning brief or a nightly check. Each run\'s result lands here. Ask your agent and it can set one up for you.</string>
     <string name="app_hint_bots_title">Bots</string>
     <string name="app_hint_bots_text">Each bot is a profile of your Hermes, with its own memory, skills and chats. Open one to talk to it, or put a few in a group chat.</string>
-    <string name="app_hint_gateway_title">Your gateway</string>
+    <string name="app_hint_gateway_title">Your connection</string>
     <string name="app_hint_gateway_text">How the Hermes you\'re connected to is doing, and what\'s behind it: its model and settings, schedule, skills, memory and tools.</string>
     <!-- Name of a full-screen view of the agent at work. -->
     <string name="app_hint_tapin_title">Watch it work</string>

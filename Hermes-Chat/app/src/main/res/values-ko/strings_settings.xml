@@ -400,7 +400,7 @@
     <string name="settings_pair_from_command">게이트웨이에서 %1$s을(를) 실행해 받거나, 아래에 입력하세요.</string>
     <string name="settings_pair_pairing_with">%1$s와(과) 페어링 중</string>
     <string name="settings_pair_unencrypted">암호화되지 않음: 인터넷 주소로 가는 일반 http예요. 가능하면 집 네트워크나 Tailscale로 페어링하세요.</string>
-    <string name="settings_pair_sign_in_next">게이트웨이에 로그인 페이지가 있으면 다음에 열려요. 그러면 이 휴대폰은 자체 Link 토큰을 받고, 게이트웨이의 키는 밖으로 나가지 않아요.</string>
+    <string name="settings_pair_sign_in_next">Hermes에 로그인 페이지가 있으면 다음에 열려요. 그러면 이 휴대폰은 자체 로그인을 받고, Hermes의 키는 밖으로 나가지 않아요.</string>
 
     <string name="settings_senses_battery">배터리</string>
     <string name="settings_senses_battery_sub">충전량과 충전 중인지 여부</string>

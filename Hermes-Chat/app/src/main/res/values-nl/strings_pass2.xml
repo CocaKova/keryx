@@ -153,7 +153,7 @@
     <string name="p2_core_effort_ultra">Ultra</string>
     <string name="p2_core_err_generic">Er ging iets mis in het contact met de gateway.</string>
     <string name="p2_core_err_404">De gateway biedt dit niet aan (HTTP 404). Hij heeft de keryx-stream-plug-in nodig; controleer of die aanstaat en of je Hermes Link-URL ernaar wijst.</string>
-    <string name="p2_core_err_auth">De gateway weigerde de aanmelding (HTTP %1$d). Meld je opnieuw aan via Instellingen → Gateways.</string>
+    <string name="p2_core_err_auth">De gateway weigerde de aanmelding (HTTP %1$d). Meld je opnieuw aan via Instellingen → Verbinding.</string>
     <string name="p2_core_err_server">De gateway kreeg een fout (HTTP %1$d). Het log vertelt wat er gebeurde.</string>
     <string name="p2_core_err_no_host">Kan de gateway niet vinden. Controleer je verbinding (en Tailscale, als je dat gebruikt).</string>
     <string name="p2_core_err_refused">De gateway antwoordt niet. Draait Hermes?</string>

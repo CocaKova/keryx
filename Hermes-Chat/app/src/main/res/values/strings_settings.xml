@@ -497,7 +497,7 @@
     <!-- %1$s = the gateway's name. -->
     <string name="settings_pair_pairing_with">Pairing with %1$s</string>
     <string name="settings_pair_unencrypted">Not encrypted: this is plain http to an internet address. Pair over your home network or Tailscale instead if you can.</string>
-    <string name="settings_pair_sign_in_next">If your gateway has a sign-in page, it opens next. This phone then gets a Link token of its own; the gateway\'s key never leaves it.</string>
+    <string name="settings_pair_sign_in_next">If your Hermes has a sign-in page, it opens next. This phone then gets a sign-in of its own; your Hermes key never leaves it.</string>
 
     <!-- Settings › Privacy › Senses: phone context the agent may receive with your messages. -->
     <string name="settings_senses_battery">Battery</string>

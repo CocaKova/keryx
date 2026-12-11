@@ -412,7 +412,7 @@
     <string name="settings_pair_from_command">Din %1$s pe gateway sau introdu-l mai jos.</string>
     <string name="settings_pair_pairing_with">Asociere cu %1$s</string>
     <string name="settings_pair_unencrypted">Necriptat: e http simplu către o adresă de internet. Dacă poți, asociază prin rețeaua de acasă sau Tailscale.</string>
-    <string name="settings_pair_sign_in_next">Dacă gateway-ul are o pagină de autentificare, se deschide imediat. Telefonul primește apoi propriul token Link; cheia gateway-ului nu pleacă niciodată de acolo.</string>
+    <string name="settings_pair_sign_in_next">Dacă Hermes-ul tău are o pagină de autentificare, se deschide imediat. Telefonul primește apoi propria autentificare; cheia Hermes-ului tău nu pleacă niciodată de acolo.</string>
 
     <string name="settings_senses_battery">Baterie</string>
     <string name="settings_senses_battery_sub">Nivelul de încărcare și dacă ești la priză</string>

@@ -426,8 +426,13 @@ class GatewayRpc(
         // nothing is written, so a new chat stayed empty. Older gateways close their params and
         // refuse the unknown key (4000, naming it): that send is made again without it, and this
         // connection stops sending it. A refused send admitted nothing, so the retry never doubles.
+        if (method == "prompt.submit") {
+            (params["submission_id"] ?: params["input_id"])?.jsonPrimitive?.contentOrNull?.let(::markOwn)
+        }
         if (method == "prompt.submit" && submitTakesId && "submission_id" !in params) {
-            val withId = JsonObject(params + ("submission_id" to JsonPrimitive(java.util.UUID.randomUUID().toString())))
+            val sid = java.util.UUID.randomUUID().toString()
+            markOwn(sid)
+            val withId = JsonObject(params + ("submission_id" to JsonPrimitive(sid)))
             try {
                 return exchange(method, withId, timeoutMs)
             } catch (e: RpcException) {
@@ -439,6 +444,19 @@ class GatewayRpc(
     }
 
     @Volatile private var submitTakesId = true
+
+    /** The submission ids this connection sent (newest 200). Hermes 1.0 lists every admitted
+     *  input in `session.info.pending` with its `input_id`: one not in here came from another
+     *  client, the way Hermes' own viewer tells its turns from another surface's. */
+    private val ownInputs = java.util.Collections.synchronizedMap(
+        object : LinkedHashMap<String, Unit>() {
+            override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, Unit>?) = size > 200
+        })
+
+    private fun markOwn(id: String) { ownInputs[id] = Unit }
+
+    /** Did this connection send the input [inputId]? */
+    fun sentHere(inputId: String): Boolean = ownInputs.containsKey(inputId)
 
     private suspend fun exchange(method: String, params: JsonObject, timeoutMs: Long): JsonObject {
         val ws = socket ?: throw IllegalStateException("gateway socket not connected")

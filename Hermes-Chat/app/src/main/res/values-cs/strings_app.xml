@@ -236,7 +236,7 @@
     <string name="app_tour_bots_text">Další profily tvého agenta. Každý má vlastní paměť, dovednosti a chaty.</string>
     <string name="app_tour_archive_title">Hledání</string>
     <string name="app_tour_archive_text">Všechno, co kdy padlo, prohledatelné v telefonu, i když brána neběží.</string>
-    <string name="app_tour_gateway_title">Tvá brána</string>
+    <string name="app_tour_gateway_title">Tvé připojení</string>
     <string name="app_tour_gateway_text_demo">S vlastním Hermesem tu uvidíš spojení, model a verzi. Všechno, co jsi právě viděl, funguje stejně na skutečné bráně: připoj svou a je to naživo.</string>
     <string name="app_tour_gateway_text">Váš agent a jeho spojení. Klepnutím otevřete jeho stránku; Nastavení najdete v liště dole, je tam i tato prohlídka.</string>
     <string name="app_tour_gateway_text_direct">Spojení, model a verze Hermesu. Klepnutím otevřeš Připojení; ozubené kolo otevře Nastavení, kde najdeš i tuto prohlídku. Máš víc než jeden Hermes? Přidej ho a přepínej mezi nimi tady.</string>
@@ -255,7 +255,7 @@
     <string name="app_whatsnew_cards_title">Karty srozumitelně</string>
     <string name="app_whatsnew_cards_text">Karta úkolu se teď otevře tím, co se děje, a jedinou věcí, kterou je třeba udělat. Technické detaily jsou pořád v sekci Podrobnosti.</string>
     <string name="app_whatsnew_look_title">Vzhled a aktualizace</string>
-    <string name="app_whatsnew_look_text_direct">Nastavení › Vzhled má nové styly přemýšlení a pět způsobů přechodu mezi chaty. S novějším keryx-stream si v panelu Aktualizace na Bráně vybereš vydání Stable nebo Edge. Chceš přidat další Hermes? Spusť na něm hermes keryx pair a naskenuj kód.</string>
+    <string name="app_whatsnew_look_text_direct">Nastavení › Vzhled má nové styly přemýšlení a pět způsobů přechodu mezi chaty. S novějším keryx-stream si v panelu Aktualizace v Připojení vybereš vydání Stable nebo Edge. Chceš přidat další Hermes? Spusť na něm hermes keryx pair a naskenuj kód.</string>
     <string name="app_whatsnew_look_text">Nastavení › Vzhled má nové styly přemýšlení a pět způsobů přechodu mezi chaty. Prohlídka a nápovědy jsou v Nastavení › O aplikaci.</string>
     <string name="app_whatsnew_more_text">Místa si pamatují, kde jste byli, a po odbočce vás štítek vrátí zpět. Zamkněte dovednost, aby ji agent nemohl měnit. Světlý a tmavý režim mají každý své barvy.</string>
     <string name="app_whatsnew_more_title">Drobnosti</string>
@@ -270,7 +270,7 @@
     <string name="app_hint_runs_text">Úlohy podle plánu, třeba ranní přehled nebo noční kontrola. Výsledek každého běhu přistane tady. Požádej agenta a nastaví ti ji.</string>
     <string name="app_hint_bots_title">Boti</string>
     <string name="app_hint_bots_text">Každý bot je profil tvého Hermesu s vlastní pamětí, dovednostmi a chaty. Otevři jednoho a mluv s ním, nebo jich pár dej do skupinového chatu.</string>
-    <string name="app_hint_gateway_title">Tvá brána</string>
+    <string name="app_hint_gateway_title">Tvé připojení</string>
     <string name="app_hint_gateway_text">Jak se daří Hermesu, ke kterému jsi připojený, a co je za ním: model a nastavení, plán, dovednosti, paměť a nástroje.</string>
     <string name="app_hint_tapin_title">Sledovat práci</string>
     <string name="app_hint_tapin_text">Agent při práci na celé obrazovce: co si myslí, jaké nástroje spouští a jaké pomocníky vysílá. I odsud ho můžeš směrovat.</string>

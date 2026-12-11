@@ -406,7 +406,7 @@
     <string name="settings_pair_from_command">Yhdyskäytävän komennosta %1$s, tai kirjoita se alle.</string>
     <string name="settings_pair_pairing_with">Paritetaan: %1$s</string>
     <string name="settings_pair_unencrypted">Salaamaton: tämä on pelkkää http:tä internet-osoitteeseen. Tee paritus mieluummin kotiverkon tai Tailscalen kautta, jos voit.</string>
-    <string name="settings_pair_sign_in_next">Jos yhdyskäytävälläsi on kirjautumissivu, se avautuu seuraavaksi. Tämä puhelin saa sitten oman Link-tunnisteensa; yhdyskäytävän avain ei koskaan poistu sieltä.</string>
+    <string name="settings_pair_sign_in_next">Jos Hermesilläsi on kirjautumissivu, se avautuu seuraavaksi. Tämä puhelin saa sitten oman kirjautumisensa; Hermesisi avain ei koskaan poistu sieltä.</string>
 
     <string name="settings_senses_battery">Akku</string>
     <string name="settings_senses_battery_sub">Varaustaso ja onko laturi kytketty</string>

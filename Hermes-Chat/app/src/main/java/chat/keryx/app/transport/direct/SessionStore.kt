@@ -607,6 +607,14 @@ internal class SessionStore(
         return id
     }
 
+    /** Is [text] already this chat's newest user message: an echo of mine from the last two
+     *  minutes, or the last saved user row (a reattach replays a turn the history already has)? */
+    fun alreadyShowsUserText(text: String): Boolean {
+        val now = System.currentTimeMillis()
+        if (local.any { it.sender == SenderType.ME && it.content.trim() == text && now - it.timestamp < 120_000 }) return true
+        return hydratedRows.lastOrNull { it.role == "user" }?.content?.trim() == text
+    }
+
     fun dropLocal(id: String) {
         if (local.none { it.id == id }) return
         local = local.filterNot { it.id == id }

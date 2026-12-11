@@ -406,7 +406,7 @@
     <string name="settings_pair_from_command">Az átjáródon futtatott parancsból (%1$s), vagy írd be lent.</string>
     <string name="settings_pair_pairing_with">Párosítás: %1$s</string>
     <string name="settings_pair_unencrypted">Nincs titkosítva: ez sima http egy internetes címre. Ha teheted, párosíts inkább az otthoni hálózaton vagy Tailscale-en át.</string>
-    <string name="settings_pair_sign_in_next">Ha az átjárónak van bejelentkezési oldala, az nyílik meg következőként. Ez a telefon ezután saját Link-tokent kap; az átjáró kulcsa sosem hagyja el azt.</string>
+    <string name="settings_pair_sign_in_next">Ha a Hermesednek van bejelentkezési oldala, az nyílik meg következőként. Ez a telefon ezután saját bejelentkezést kap; a Hermesed kulcsa sosem hagyja el azt.</string>
 
     <string name="settings_senses_battery">Akkumulátor</string>
     <string name="settings_senses_battery_sub">Töltöttségi szint, és hogy töltőn vagy-e</string>

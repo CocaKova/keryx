@@ -155,7 +155,7 @@
     <string name="p2_core_effort_ultra">Ultra</string>
     <string name="p2_core_err_generic">Při komunikaci s bránou se něco pokazilo.</string>
     <string name="p2_core_err_404">Brána tohle nenabízí (HTTP 404). Potřebuje plugin keryx-stream; zkontroluj, že je zapnutý a že na něj míří tvá URL Hermes Link.</string>
-    <string name="p2_core_err_auth">Brána odmítla přihlášení (HTTP %1$d). Přihlas se znovu v Nastavení → Brány.</string>
+    <string name="p2_core_err_auth">Brána odmítla přihlášení (HTTP %1$d). Přihlas se znovu v Nastavení → Připojení.</string>
     <string name="p2_core_err_server">Brána narazila na chybu (HTTP %1$d). Co se stalo, najdeš v jejím logu.</string>
     <string name="p2_core_err_no_host">Bránu nelze najít. Zkontroluj připojení (a Tailscale, pokud ho používáš).</string>
     <string name="p2_core_err_refused">Brána neodpovídá. Běží Hermes?</string>

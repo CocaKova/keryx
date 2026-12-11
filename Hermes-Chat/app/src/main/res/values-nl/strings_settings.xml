@@ -388,7 +388,7 @@
     <string name="settings_pair_from_command">Van %1$s op je gateway, of typ het hieronder in.</string>
     <string name="settings_pair_pairing_with">Koppelen met %1$s</string>
     <string name="settings_pair_unencrypted">Niet versleuteld: dit is gewone http naar een internetadres. Koppel als het kan liever via je thuisnetwerk of Tailscale.</string>
-    <string name="settings_pair_sign_in_next">Als je gateway een aanmeldpagina heeft, opent die hierna. Deze telefoon krijgt dan een eigen Link-token; de sleutel van de gateway verlaat hem nooit.</string>
+    <string name="settings_pair_sign_in_next">Als je Hermes een aanmeldpagina heeft, opent die hierna. Deze telefoon krijgt dan een eigen aanmelding; de sleutel van je Hermes verlaat hem nooit.</string>
     <string name="settings_senses_battery">Batterij</string>
     <string name="settings_senses_battery_sub">Laadniveau en of je aan de oplader hangt</string>
     <string name="settings_senses_time">Lokale tijd</string>

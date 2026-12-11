@@ -400,7 +400,7 @@
     <string name="settings_pair_from_command">Dari %1$s di gateway-mu, atau ketik di bawah.</string>
     <string name="settings_pair_pairing_with">Memasangkan dengan %1$s</string>
     <string name="settings_pair_unencrypted">Tidak terenkripsi: ini http biasa ke alamat internet. Jika bisa, pasangkan lewat jaringan rumah atau Tailscale.</string>
-    <string name="settings_pair_sign_in_next">Jika gateway-mu punya halaman login, halaman itu terbuka berikutnya. Ponsel ini lalu mendapat token Link sendiri; kunci gateway tidak pernah keluar darinya.</string>
+    <string name="settings_pair_sign_in_next">Jika Hermes-mu punya halaman login, halaman itu terbuka berikutnya. Ponsel ini lalu mendapat login sendiri; kunci Hermes-mu tidak pernah keluar darinya.</string>
 
     <string name="settings_senses_battery">Baterai</string>
     <string name="settings_senses_battery_sub">Tingkat daya dan apakah sedang diisi</string>

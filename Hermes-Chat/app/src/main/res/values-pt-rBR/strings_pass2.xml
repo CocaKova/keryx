@@ -153,7 +153,7 @@
     <string name="p2_core_effort_ultra">Ultra</string>
     <string name="p2_core_err_generic">Algo deu errado na conversa com o gateway.</string>
     <string name="p2_core_err_404">O gateway não oferece isso (HTTP 404). Ele precisa do plugin keryx-stream; confira se está ativado e se sua URL do Hermes Link aponta para ele.</string>
-    <string name="p2_core_err_auth">O gateway recusou o login (HTTP %1$d). Entre de novo em Configurações → Gateways.</string>
+    <string name="p2_core_err_auth">O gateway recusou o login (HTTP %1$d). Entre de novo em Configurações → Conexão.</string>
     <string name="p2_core_err_server">O gateway teve um erro (HTTP %1$d). O log dele diz o que aconteceu.</string>
     <string name="p2_core_err_no_host">Não foi possível encontrar o gateway. Confira sua conexão (e o Tailscale, se você usa).</string>
     <string name="p2_core_err_refused">O gateway não está respondendo. O Hermes está rodando?</string>

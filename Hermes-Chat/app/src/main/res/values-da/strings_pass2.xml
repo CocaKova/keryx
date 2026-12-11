@@ -151,7 +151,7 @@
     <string name="p2_core_effort_ultra">Ultra</string>
     <string name="p2_core_err_generic">Noget gik galt i kommunikationen med gatewayen.</string>
     <string name="p2_core_err_404">Gatewayen tilbyder ikke dette (HTTP 404). Det kræver keryx-stream-pluginet; tjek, at det er slået til, og at din Hermes Link-URL peger på det.</string>
-    <string name="p2_core_err_auth">Gatewayen afviste login (HTTP %1$d). Log ind igen fra Indstillinger → Gateways.</string>
+    <string name="p2_core_err_auth">Gatewayen afviste login (HTTP %1$d). Log ind igen fra Indstillinger → Forbindelse.</string>
     <string name="p2_core_err_server">Gatewayen ramte en fejl (HTTP %1$d). Dens log fortæller, hvad der skete.</string>
     <string name="p2_core_err_no_host">Kan ikke finde gatewayen. Tjek din forbindelse (og Tailscale, hvis du bruger det).</string>
     <string name="p2_core_err_refused">Gatewayen svarer ikke. Kører Hermes?</string>

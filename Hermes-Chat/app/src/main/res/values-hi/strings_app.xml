@@ -214,7 +214,7 @@
     <string name="app_tour_bots_text">आपके एजेंट की दूसरी प्रोफ़ाइल। हर एक की अपनी मेमोरी, स्किल और चैट होती हैं।</string>
     <string name="app_tour_archive_title">खोज</string>
     <string name="app_tour_archive_text">अब तक कहा गया सब कुछ, फ़ोन पर खोजने लायक, गेटवे बंद होने पर भी।</string>
-    <string name="app_tour_gateway_title">आपका गेटवे</string>
+    <string name="app_tour_gateway_title">आपका कनेक्शन</string>
     <string name="app_tour_gateway_text_demo">आपके अपने Hermes के साथ, यहाँ कनेक्शन, मॉडल और वर्ज़न दिखते हैं। अभी जो कुछ देखा, वह असली गेटवे पर भी वैसे ही काम करता है: अपना कनेक्ट करें और यह लाइव हो जाएगा।</string>
     <string name="app_tour_gateway_text">आपका एजेंट और उसका कनेक्शन। उसका पेज खोलने के लिए यहाँ टैप करें; सेटिंग्स नीचे डॉक में है, यह टूर भी वहीं है।</string>
     <string name="app_tour_gateway_text_direct">कनेक्शन, मॉडल और Hermes वर्ज़न। कनेक्शन के लिए टैप करें; गियर से सेटिंग्स खुलती हैं, जहाँ यह टूर भी है। एक से ज़्यादा Hermes चलाते हैं? उसे जोड़ें और यहाँ उनके बीच स्विच करें।</string>
@@ -232,7 +232,7 @@
     <string name="app_whatsnew_cards_title">आसान शब्दों में कार्ड</string>
     <string name="app_whatsnew_cards_text">टास्क कार्ड अब इस पर खुलता है कि क्या चल रहा है और आगे करने की एक चीज़ क्या है। तकनीकी जानकारी अब भी वहीं है, विवरण के नीचे।</string>
     <string name="app_whatsnew_look_title">लुक और अपडेट</string>
-    <string name="app_whatsnew_look_text_direct">सेटिंग्स › दिखावट में नई थिंकिंग स्टाइल और चैट के बीच जाने के पाँच तरीके हैं। हाल के keryx-stream के साथ, गेटवे के अपडेट पैनल में आप Stable रिलीज़ या Edge चुन सकते हैं। एक और Hermes जोड़ने के लिए, उस पर hermes keryx pair चलाएँ और कोड स्कैन करें।</string>
+    <string name="app_whatsnew_look_text_direct">सेटिंग्स › दिखावट में नई थिंकिंग स्टाइल और चैट के बीच जाने के पाँच तरीके हैं। हाल के keryx-stream के साथ, कनेक्शन के अपडेट पैनल में आप Stable रिलीज़ या Edge चुन सकते हैं। एक और Hermes जोड़ने के लिए, उस पर hermes keryx pair चलाएँ और कोड स्कैन करें।</string>
     <string name="app_whatsnew_look_text">सेटिंग्स › दिखावट में नई थिंकिंग स्टाइल और चैट के बीच जाने के पाँच तरीके हैं। टूर और जगहों के संकेत सेटिंग्स › परिचय में हैं।</string>
     <string name="app_whatsnew_more_text">जगहें याद रखती हैं कि आप कहाँ थे, और कहीं और जाने के बाद एक चिप आपको वापस ले आती है। किसी स्किल को लॉक करें ताकि आपका एजेंट उसे बदल न सके। लाइट और डार्क मोड अपने-अपने रंग रखते हैं।</string>
     <string name="app_whatsnew_more_title">छोटी-छोटी बातें</string>
@@ -246,7 +246,7 @@
     <string name="app_hint_runs_text">शेड्यूल पर चलने वाले जॉब, जैसे सुबह की ब्रीफ़ या रात की जाँच। हर रन का नतीजा यहाँ आता है। अपने एजेंट से कहें, वह आपके लिए एक सेट कर सकता है।</string>
     <string name="app_hint_bots_title">बॉट</string>
     <string name="app_hint_bots_text">हर बॉट आपके Hermes की एक प्रोफ़ाइल है, जिसकी अपनी मेमोरी, स्किल और चैट हैं। बात करने के लिए एक खोलें, या कुछ को ग्रुप चैट में डालें।</string>
-    <string name="app_hint_gateway_title">आपका गेटवे</string>
+    <string name="app_hint_gateway_title">आपका कनेक्शन</string>
     <string name="app_hint_gateway_text">जिस Hermes से आप कनेक्ट हैं उसका हाल, और उसके पीछे क्या है: उसका मॉडल और सेटिंग्स, शेड्यूल, स्किल, मेमोरी और टूल।</string>
     <string name="app_hint_tapin_title">काम करते देखें</string>
     <string name="app_hint_tapin_text">काम करता आपका एजेंट, फ़ुल स्क्रीन: वह क्या सोच रहा है, कौन-से टूल चला रहा है और कौन-से हेल्पर भेज रहा है। आप यहाँ से उसे दिशा भी दे सकते हैं।</string>

@@ -149,7 +149,7 @@
     <string name="p2_core_effort_ultra">Ultra</string>
     <string name="p2_core_err_generic">Terjadi kesalahan saat berkomunikasi dengan gateway.</string>
     <string name="p2_core_err_404">Gateway tidak menyediakan ini (HTTP 404). Butuh plugin keryx-stream; pastikan plugin aktif dan URL Hermes Link-mu mengarah ke sana.</string>
-    <string name="p2_core_err_auth">Gateway menolak login (HTTP %1$d). Login lagi dari Setelan → Gateway.</string>
+    <string name="p2_core_err_auth">Gateway menolak login (HTTP %1$d). Login lagi dari Setelan → Koneksi.</string>
     <string name="p2_core_err_server">Gateway mengalami kesalahan (HTTP %1$d). Log-nya menjelaskan apa yang terjadi.</string>
     <string name="p2_core_err_no_host">Gateway tidak ditemukan. Periksa koneksimu (dan Tailscale, jika kamu memakainya).</string>
     <string name="p2_core_err_refused">Gateway tidak menjawab. Apakah Hermes berjalan?</string>

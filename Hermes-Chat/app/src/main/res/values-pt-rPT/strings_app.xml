@@ -232,7 +232,7 @@
     <string name="app_tour_bots_text">Os outros perfis do teu agente. Cada um tem a sua memória, competências e conversas.</string>
     <string name="app_tour_archive_title">Pesquisa</string>
     <string name="app_tour_archive_text">Tudo o que alguma vez foi dito, pesquisável no telemóvel, mesmo com o gateway em baixo.</string>
-    <string name="app_tour_gateway_title">O teu gateway</string>
+    <string name="app_tour_gateway_title">A tua ligação</string>
     <string name="app_tour_gateway_text_demo">Com o teu próprio Hermes, isto mostra a ligação, o modelo e a versão. Tudo o que acabaste de ver funciona igual num gateway real: liga o teu e fica ativo.</string>
     <string name="app_tour_gateway_text">O seu agente e a ligação dele. Toque aqui para a página dele; as Definições estão na barra de baixo, onde também está esta visita.</string>
     <string name="app_tour_gateway_text_direct">A ligação, o modelo e a versão do Hermes. Toca para abrir a Ligação; a roda dentada abre as Definições, onde também está esta visita. Tens mais de um Hermes? Adiciona-o e alterna entre eles aqui.</string>
@@ -251,7 +251,7 @@
     <string name="app_whatsnew_cards_title">Cartões em palavras simples</string>
     <string name="app_whatsnew_cards_text">Um cartão de tarefa abre agora no que se passa e na próxima coisa a fazer. Os detalhes técnicos continuam lá, em Detalhes.</string>
     <string name="app_whatsnew_look_title">Aspeto e atualizações</string>
-    <string name="app_whatsnew_look_text_direct">Definições › Aspeto tem novos estilos de raciocínio e cinco formas de passar entre conversas. Com um keryx-stream recente, o painel Atualizar do Gateway deixa-te escolher versões Stable ou Edge. Para adicionar outro Hermes, executa hermes keryx pair nele e lê o código.</string>
+    <string name="app_whatsnew_look_text_direct">Definições › Aspeto tem novos estilos de raciocínio e cinco formas de passar entre conversas. Com um keryx-stream recente, o painel Atualizar da Ligação deixa-te escolher versões Stable ou Edge. Para adicionar outro Hermes, executa hermes keryx pair nele e lê o código.</string>
     <string name="app_whatsnew_look_text">Definições › Aspeto tem novos estilos de raciocínio e cinco formas de passar entre conversas. A visita e as dicas de cada espaço estão em Definições › Acerca.</string>
     <string name="app_whatsnew_more_text">Os espaços lembram-se de onde estava, e um chip leva-o de volta depois de um desvio. Bloqueie uma skill para que o seu agente não a possa alterar. Os modos claro e escuro guardam as suas próprias cores.</string>
     <string name="app_whatsnew_more_title">Pequenos detalhes</string>
@@ -266,7 +266,7 @@
     <string name="app_hint_runs_text">Trabalhos agendados, como um resumo matinal ou uma verificação noturna. O resultado de cada execução aparece aqui. Pede ao teu agente e ele configura um por ti.</string>
     <string name="app_hint_bots_title">Bots</string>
     <string name="app_hint_bots_text">Cada bot é um perfil do teu Hermes, com a sua memória, competências e conversas. Abre um para falar com ele, ou junta vários numa conversa de grupo.</string>
-    <string name="app_hint_gateway_title">O teu gateway</string>
+    <string name="app_hint_gateway_title">A tua ligação</string>
     <string name="app_hint_gateway_text">Como está o Hermes a que estás ligado e o que está por trás: o modelo e as definições, agenda, competências, memória e ferramentas.</string>
     <string name="app_hint_tapin_title">Ver a trabalhar</string>
     <string name="app_hint_tapin_text">O teu agente a trabalhar, em ecrã inteiro: o que está a pensar, as ferramentas que executa e os ajudantes que envia. Também o podes orientar daqui.</string>

@@ -230,7 +230,7 @@
     <string name="app_tour_bots_text">에이전트의 다른 프로필이에요. 각자 고유한 메모리, 스킬, 채팅을 가지고 있어요.</string>
     <string name="app_tour_archive_title">검색</string>
     <string name="app_tour_archive_text">지금까지 나눈 모든 말을 휴대폰에서 검색할 수 있어요. 게이트웨이가 꺼져 있어도요.</string>
-    <string name="app_tour_gateway_title">내 게이트웨이</string>
+    <string name="app_tour_gateway_title">내 연결</string>
     <string name="app_tour_gateway_text_demo">내 Hermes라면 여기에 연결, 모델, 버전이 표시돼요. 방금 본 모든 것이 실제 게이트웨이에서도 똑같이 동작해요. 연결하면 바로 사용할 수 있어요.</string>
     <string name="app_tour_gateway_text">에이전트와 연결 상태입니다. 탭하면 에이전트 페이지가 열립니다. 설정은 아래 독에 있고, 이 둘러보기도 거기 있습니다.</string>
     <string name="app_tour_gateway_text_direct">연결, 모델, Hermes 버전. 탭하면 연결로 가요. 톱니바퀴는 설정을 열고, 이 둘러보기도 거기 있어요. Hermes를 여러 개 쓰나요? 추가하면 여기서 전환할 수 있어요.</string>
@@ -249,7 +249,7 @@
     <string name="app_whatsnew_cards_title">쉬운 말로 된 카드</string>
     <string name="app_whatsnew_cards_text">작업 카드를 열면 지금 상황과 다음에 할 일 하나가 먼저 보여요. 기술적인 내용은 여전히 \"세부 정보\"에 있어요.</string>
     <string name="app_whatsnew_look_title">모양과 업데이트</string>
-    <string name="app_whatsnew_look_text_direct">설정 › 모양에 새로운 생각 표시 스타일과 채팅 간 이동 방식 5가지가 추가됐어요. 최신 keryx-stream이라면 게이트웨이의 업데이트 패널에서 Stable 또는 Edge를 고를 수 있어요. 다른 Hermes를 추가하려면 거기서 hermes keryx pair를 실행하고 코드를 스캔하세요.</string>
+    <string name="app_whatsnew_look_text_direct">설정 › 모양에 새로운 생각 표시 스타일과 채팅 간 이동 방식 5가지가 추가됐어요. 최신 keryx-stream이라면 연결의 업데이트 패널에서 Stable 또는 Edge를 고를 수 있어요. 다른 Hermes를 추가하려면 거기서 hermes keryx pair를 실행하고 코드를 스캔하세요.</string>
     <string name="app_whatsnew_look_text">설정 › 모양에 새로운 생각 표시 스타일과 채팅 간 이동 방식 5가지가 추가됐어요. 둘러보기와 화면별 힌트는 설정 › 정보에 있어요.</string>
     <string name="app_whatsnew_more_text">각 공간은 보던 위치를 기억하고, 잠깐 다른 곳에 다녀오면 칩이 원래 자리로 돌려보내요. 스킬을 잠그면 에이전트가 바꿀 수 없어요. 라이트 모드와 다크 모드는 각자 색을 따로 가져요.</string>
     <string name="app_whatsnew_more_title">작은 변화들</string>
@@ -264,7 +264,7 @@
     <string name="app_hint_runs_text">아침 브리핑이나 야간 점검처럼 정해진 일정에 실행되는 예약이에요. 각 실행의 결과가 여기에 도착해요. 에이전트에게 부탁하면 설정해 줘요.</string>
     <string name="app_hint_bots_title">봇</string>
     <string name="app_hint_bots_text">각 봇은 Hermes의 프로필로, 고유한 메모리, 스킬, 채팅을 가지고 있어요. 하나를 열어 대화하거나, 여러 봇을 그룹 채팅에 넣어 보세요.</string>
-    <string name="app_hint_gateway_title">내 게이트웨이</string>
+    <string name="app_hint_gateway_title">내 연결</string>
     <string name="app_hint_gateway_text">연결된 Hermes의 상태와 그 뒤에 있는 것: 모델과 설정, 일정, 스킬, 메모리, 도구.</string>
     <string name="app_hint_tapin_title">일하는 모습 보기</string>
     <string name="app_hint_tapin_text">일하는 에이전트를 전체 화면으로: 무슨 생각을 하는지, 어떤 도구를 실행하는지, 어떤 도우미를 보냈는지. 여기서 방향을 조정할 수도 있어요.</string>

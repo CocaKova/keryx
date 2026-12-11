@@ -232,7 +232,7 @@
     <string name="app_tour_bots_text">Gli altri profili del tuo agente. Ognuno ha la sua memoria, le sue competenze e le sue chat.</string>
     <string name="app_tour_archive_title">Ricerca</string>
     <string name="app_tour_archive_text">Tutto ciò che è stato detto, ricercabile sul telefono, anche con il gateway spento.</string>
-    <string name="app_tour_gateway_title">Il tuo gateway</string>
+    <string name="app_tour_gateway_title">La tua connessione</string>
     <string name="app_tour_gateway_text_demo">Con il tuo Hermes, qui vedi il collegamento, il modello e la versione. Tutto quello che hai appena visto funziona allo stesso modo su un gateway reale: collega il tuo ed è attivo.</string>
     <string name="app_tour_gateway_text">Il tuo agente e la sua connessione. Tocca qui per la sua pagina; Impostazioni è nella barra in basso, dove trovi anche questo tour.</string>
     <string name="app_tour_gateway_text_direct">Il collegamento, il modello e la versione di Hermes. Toccalo per Connessione; l\'ingranaggio apre le Impostazioni, dove trovi anche questo giro. Usi più di un Hermes? Aggiungilo e passa dall\'uno all\'altro qui.</string>
@@ -251,7 +251,7 @@
     <string name="app_whatsnew_cards_title">Schede in parole semplici</string>
     <string name="app_whatsnew_cards_text">Una scheda attività ora si apre su cosa sta succedendo e sull\'unica cosa da fare dopo. I dettagli tecnici ci sono ancora, sotto Dettagli.</string>
     <string name="app_whatsnew_look_title">Aspetto e aggiornamenti</string>
-    <string name="app_whatsnew_look_text_direct">Impostazioni › Aspetto ha nuovi stili di ragionamento e cinque modi per passare da una chat all\'altra. Con un keryx-stream recente, il pannello Aggiorna del Gateway ti fa scegliere tra le release Stable o Edge. Per aggiungere un altro Hermes, esegui hermes keryx pair su di esso e scansiona il codice.</string>
+    <string name="app_whatsnew_look_text_direct">Impostazioni › Aspetto ha nuovi stili di ragionamento e cinque modi per passare da una chat all\'altra. Con un keryx-stream recente, il pannello Aggiorna in Connessione ti fa scegliere tra le release Stable o Edge. Per aggiungere un altro Hermes, esegui hermes keryx pair su di esso e scansiona il codice.</string>
     <string name="app_whatsnew_look_text">Impostazioni › Aspetto ha nuovi stili di ragionamento e cinque modi per passare da una chat all\'altra. Il giro e i suggerimenti delle sezioni sono in Impostazioni › Info.</string>
     <string name="app_whatsnew_more_text">I luoghi ricordano dov\'eri e, dopo una deviazione, un chip ti riporta indietro. Blocca una skill così il tuo agente non può modificarla. Le modalità chiara e scura hanno ciascuna i propri colori.</string>
     <string name="app_whatsnew_more_title">Piccole cose</string>
@@ -266,7 +266,7 @@
     <string name="app_hint_runs_text">Job pianificati, come un riepilogo mattutino o un controllo notturno. Il risultato di ogni esecuzione arriva qui. Chiedi al tuo agente e può impostarne uno per te.</string>
     <string name="app_hint_bots_title">Bot</string>
     <string name="app_hint_bots_text">Ogni bot è un profilo del tuo Hermes, con la sua memoria, le sue competenze e le sue chat. Aprine uno per parlarci, o mettine alcuni in una chat di gruppo.</string>
-    <string name="app_hint_gateway_title">Il tuo gateway</string>
+    <string name="app_hint_gateway_title">La tua connessione</string>
     <string name="app_hint_gateway_text">Come sta l\'Hermes a cui sei collegato e cosa c\'è dietro: modello e impostazioni, pianificazione, competenze, memoria e strumenti.</string>
     <string name="app_hint_tapin_title">Guardalo lavorare</string>
     <string name="app_hint_tapin_text">Il tuo agente al lavoro, a schermo intero: cosa sta pensando, gli strumenti che usa e gli aiutanti che manda. Puoi anche guidarlo da qui.</string>

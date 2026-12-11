@@ -151,7 +151,7 @@
     <string name="p2_core_effort_ultra">Ultra</string>
     <string name="p2_core_err_generic">Hiba történt az átjáróval való kommunikációban.</string>
     <string name="p2_core_err_404">Az átjáró ezt nem kínálja (HTTP 404). A keryx-stream bővítmény kell hozzá; ellenőrizd, hogy be van-e kapcsolva, és hogy a Hermes Link URL-je rá mutat-e.</string>
-    <string name="p2_core_err_auth">Az átjáró elutasította a bejelentkezést (HTTP %1$d). Jelentkezz be újra itt: Beállítások → Átjárók.</string>
+    <string name="p2_core_err_auth">Az átjáró elutasította a bejelentkezést (HTTP %1$d). Jelentkezz be újra itt: Beállítások → Kapcsolat.</string>
     <string name="p2_core_err_server">Hiba történt az átjárón (HTTP %1$d). A naplójából kiderül, mi történt.</string>
     <string name="p2_core_err_no_host">Az átjáró nem található. Ellenőrizd a kapcsolatot (és a Tailscale-t, ha használod).</string>
     <string name="p2_core_err_refused">Az átjáró nem válaszol. Fut a Hermes?</string>

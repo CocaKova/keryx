@@ -155,7 +155,7 @@
     <string name="p2_core_effort_ultra">Ультра</string>
     <string name="p2_core_err_generic">Щось пішло не так під час звернення до шлюзу.</string>
     <string name="p2_core_err_404">Шлюз цього не підтримує (HTTP 404). Потрібен плагін keryx-stream: перевірте, що його ввімкнено і URL Hermes Link указує на нього.</string>
-    <string name="p2_core_err_auth">Шлюз відхилив вхід (HTTP %1$d). Увійдіть знову в Налаштування → Шлюзи.</string>
+    <string name="p2_core_err_auth">Шлюз відхилив вхід (HTTP %1$d). Увійдіть знову в Налаштування → Під’єднання.</string>
     <string name="p2_core_err_server">На шлюзі сталася помилка (HTTP %1$d). Подробиці — у його журналі.</string>
     <string name="p2_core_err_no_host">Не вдається знайти шлюз. Перевірте з’єднання (і Tailscale, якщо користуєтеся).</string>
     <string name="p2_core_err_refused">Шлюз не відповідає. Hermes запущено?</string>

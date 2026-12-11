@@ -151,7 +151,7 @@
     <string name="p2_core_effort_ultra">Ultra</string>
     <string name="p2_core_err_generic">Ağ geçidiyle konuşurken bir şeyler ters gitti.</string>
     <string name="p2_core_err_404">Ağ geçidi bunu sunmuyor (HTTP 404). keryx-stream eklentisi gerekir; etkin olduğunu ve Hermes Link URL\'nin ona yönlendiğini kontrol et.</string>
-    <string name="p2_core_err_auth">Ağ geçidi oturum açmayı reddetti (HTTP %1$d). Ayarlar → Ağ geçitleri\'nden yeniden oturum aç.</string>
+    <string name="p2_core_err_auth">Ağ geçidi oturum açmayı reddetti (HTTP %1$d). Ayarlar → Bağlantı\'dan yeniden oturum aç.</string>
     <string name="p2_core_err_server">Ağ geçidi bir hatayla karşılaştı (HTTP %1$d). Ne olduğu günlüğünde yazıyor.</string>
     <string name="p2_core_err_no_host">Ağ geçidi bulunamıyor. Bağlantını (ve kullanıyorsan Tailscale\'i) kontrol et.</string>
     <string name="p2_core_err_refused">Ağ geçidi yanıt vermiyor. Hermes çalışıyor mu?</string>

@@ -406,7 +406,7 @@
     <string name="settings_pair_from_command">Ağ geçidindeki %1$s komutundan al ya da aşağıya yaz.</string>
     <string name="settings_pair_pairing_with">Eşleştiriliyor: %1$s</string>
     <string name="settings_pair_unencrypted">Şifreli değil: bu, bir internet adresine düz http. Mümkünse ev ağın veya Tailscale üzerinden eşleştir.</string>
-    <string name="settings_pair_sign_in_next">Ağ geçidinin bir oturum açma sayfası varsa, sıradaki o açılır. Sonra bu telefon kendine ait bir Link token\'ı alır; ağ geçidinin anahtarı oradan hiç çıkmaz.</string>
+    <string name="settings_pair_sign_in_next">Hermes\'inin bir oturum açma sayfası varsa, sıradaki o açılır. Sonra bu telefon kendine ait bir oturum açma alır; Hermes\'inin anahtarı oradan hiç çıkmaz.</string>
 
     <string name="settings_senses_battery">Pil</string>
     <string name="settings_senses_battery_sub">Şarj seviyesi ve prize takılı olup olmadığın</string>

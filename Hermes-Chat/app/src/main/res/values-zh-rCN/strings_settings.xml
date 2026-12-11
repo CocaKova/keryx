@@ -400,7 +400,7 @@
     <string name="settings_pair_from_command">来自你网关上的 %1$s，或在下方输入。</string>
     <string name="settings_pair_pairing_with">正在与 %1$s 配对</string>
     <string name="settings_pair_unencrypted">未加密：这是通往互联网地址的明文 http。如有可能，请改为通过家庭网络或 Tailscale 配对。</string>
-    <string name="settings_pair_sign_in_next">如果你的网关有登录页，接下来会打开它。之后这部手机会获得自己的 Link 令牌；网关的密钥不会离开网关。</string>
+    <string name="settings_pair_sign_in_next">如果你的 Hermes 有登录页，接下来会打开它。之后这部手机会获得自己的登录凭据；你的 Hermes 密钥不会离开 Hermes。</string>
 
     <string name="settings_senses_battery">电池</string>
     <string name="settings_senses_battery_sub">电量以及是否正在充电</string>

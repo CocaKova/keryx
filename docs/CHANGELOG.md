@@ -5,6 +5,15 @@ each entry's facts cross-checked against the shipped source. Some versions never
 marked, and their numbers come from the version header in their own plan doc plus the commit that names
 them.
 
+## 3.2.0-beta.31 · versionCode 199 (pre-release)
+
+- **A message sent from another app shows up in an open chat.** Typed on the desktop app or the
+  terminal into a chat Keryx has open, it used to appear only after reopening, with its reply
+  marked "unprompted". Hermes 1.0 lists each message it accepts; Keryx now shows one it didn't
+  send as soon as its turn starts.
+- **Last "gateway" place names renamed to Connection**: the tour and hint titles, the pairing
+  note, the sign-in error and the What's new text, in every language.
+
 ## 3.2.0-beta.30 · versionCode 198 (pre-release)
 
 Hermes 1.0 removed several requests Keryx used. Each now falls back to the 1.0 way, and an older

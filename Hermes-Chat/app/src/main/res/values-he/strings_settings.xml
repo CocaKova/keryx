@@ -412,7 +412,7 @@
     <string name="settings_pair_from_command">מ־%1$s בשער שלך, או להקליד אותה למטה.</string>
     <string name="settings_pair_pairing_with">צימוד עם %1$s</string>
     <string name="settings_pair_unencrypted">לא מוצפן: זה http רגיל לכתובת באינטרנט. אם אפשר, עדיף לצמד דרך הרשת הביתית או Tailscale.</string>
-    <string name="settings_pair_sign_in_next">אם לשער שלך יש דף התחברות, הוא ייפתח עכשיו. אחר כך הטלפון יקבל טוקן Link משלו; המפתח של השער אף פעם לא יוצא ממנו.</string>
+    <string name="settings_pair_sign_in_next">אם ל-Hermes שלך יש דף התחברות, הוא ייפתח עכשיו. אחר כך הטלפון יקבל התחברות משלו; המפתח של ה-Hermes שלך אף פעם לא יוצא ממנו.</string>
 
     <string name="settings_senses_battery">סוללה</string>
     <string name="settings_senses_battery_sub">רמת הטעינה והאם המכשיר מחובר לחשמל</string>

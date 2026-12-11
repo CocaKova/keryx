@@ -149,7 +149,7 @@
     <string name="p2_core_effort_ultra">ウルトラ</string>
     <string name="p2_core_err_generic">ゲートウェイとの通信中に問題が発生しました。</string>
     <string name="p2_core_err_404">ゲートウェイはこの機能を提供していません（HTTP 404）。keryx-stream プラグインが必要です。有効になっているか、Hermes Link の URL がそれを指しているか確認してください。</string>
-    <string name="p2_core_err_auth">ゲートウェイがサインインを拒否しました（HTTP %1$d）。設定 → ゲートウェイ からもう一度サインインしてください。</string>
+    <string name="p2_core_err_auth">ゲートウェイがサインインを拒否しました（HTTP %1$d）。設定 → 接続 からもう一度サインインしてください。</string>
     <string name="p2_core_err_server">ゲートウェイでエラーが発生しました（HTTP %1$d）。詳細はゲートウェイのログにあります。</string>
     <string name="p2_core_err_no_host">ゲートウェイが見つかりません。接続（Tailscale を使っているならそれも）を確認してください。</string>
     <string name="p2_core_err_refused">ゲートウェイが応答しません。Hermes は起動していますか？</string>

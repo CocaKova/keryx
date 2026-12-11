@@ -218,7 +218,7 @@
     <string name="app_tour_bots_text">Інші профілі вашого агента. Кожен має власну пам’ять, навички та чати.</string>
     <string name="app_tour_archive_title">Пошук</string>
     <string name="app_tour_archive_text">Усе, що будь-коли було сказано, з пошуком просто на телефоні — навіть коли шлюз недоступний.</string>
-    <string name="app_tour_gateway_title">Ваш шлюз</string>
+    <string name="app_tour_gateway_title">Ваше під’єднання</string>
     <string name="app_tour_gateway_text_demo">З вашим власним Hermes тут видно зв’язок, модель і версію. Усе, що ви щойно бачили, так само працює на справжньому шлюзі: під’єднайте свій — і все оживе.</string>
     <string name="app_tour_gateway_text">Ваш агент і його з’єднання. Торкніться, щоб відкрити його сторінку; Налаштування — на панелі внизу, там і цей тур.</string>
     <string name="app_tour_gateway_text_direct">Зв’язок, модель і версія Hermes. Торкніться, щоб відкрити Під’єднання; шестерня відкриває Налаштування, де живе й цей тур. Маєте кілька Hermes? Додайте їх і перемикайтеся тут.</string>
@@ -236,7 +236,7 @@
     <string name="app_whatsnew_cards_title">Картки простими словами</string>
     <string name="app_whatsnew_cards_text">Картка завдання тепер відкривається з того, що відбувається, і одного наступного кроку. Технічні подробиці нікуди не ділися — у розділі «Подробиці».</string>
     <string name="app_whatsnew_look_title">Вигляд і оновлення</string>
-    <string name="app_whatsnew_look_text_direct">У Налаштування › Оформлення — нові стилі міркувань і п’ять способів переходити між чатами. Зі свіжим keryx-stream панель Оновлення на Шлюзі дає змогу вибрати релізи Stable або Edge. Щоб додати ще один Hermes, запустіть на ньому hermes keryx pair і відскануйте код.</string>
+    <string name="app_whatsnew_look_text_direct">У Налаштування › Оформлення — нові стилі міркувань і п’ять способів переходити між чатами. Зі свіжим keryx-stream панель Оновлення в розділі Під’єднання дає змогу вибрати релізи Stable або Edge. Щоб додати ще один Hermes, запустіть на ньому hermes keryx pair і відскануйте код.</string>
     <string name="app_whatsnew_look_text">У Налаштування › Оформлення — нові стилі міркувань і п’ять способів переходити між чатами. Тур і підказки розділів — у Налаштування › Про застосунок.</string>
     <string name="app_whatsnew_more_text">Розділи пам\'ятають, де ви були, а після відлучення значок поверне вас назад. Заблокуйте навичку, щоб агент не міг її змінити. Світла й темна теми мають власні кольори.</string>
     <string name="app_whatsnew_more_title">Дрібниці</string>
@@ -250,7 +250,7 @@
     <string name="app_hint_runs_text">Роботи за розкладом — наприклад, ранкове зведення чи нічна перевірка. Результат кожного запуску з’являється тут. Попросіть агента — і він налаштує таку роботу.</string>
     <string name="app_hint_bots_title">Боти</string>
     <string name="app_hint_bots_text">Кожен бот — це профіль вашого Hermes із власною пам’яттю, навичками й чатами. Відкрийте бота, щоб поговорити з ним, або зберіть кількох у груповий чат.</string>
-    <string name="app_hint_gateway_title">Ваш шлюз</string>
+    <string name="app_hint_gateway_title">Ваше під’єднання</string>
     <string name="app_hint_gateway_text">Як почувається Hermes, до якого ви під’єднані, і що за ним стоїть: модель і налаштування, розклад, навички, пам’ять та інструменти.</string>
     <string name="app_hint_tapin_title">Стежити за роботою</string>
     <string name="app_hint_tapin_text">Агент за роботою на весь екран: про що він думає, які інструменти запускає й яких помічників відправляє. Звідси його теж можна скеровувати.</string>

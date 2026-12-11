@@ -234,7 +234,7 @@
     <string name="app_tour_bots_text">Celelalte profiluri ale agentului tău. Fiecare are propria memorie, abilități și chaturi.</string>
     <string name="app_tour_archive_title">Căutare</string>
     <string name="app_tour_archive_text">Tot ce s-a spus vreodată, căutabil pe telefon, chiar și când gateway-ul e oprit.</string>
-    <string name="app_tour_gateway_title">Gateway-ul tău</string>
+    <string name="app_tour_gateway_title">Conexiunea ta</string>
     <string name="app_tour_gateway_text_demo">Cu propriul Hermes, aici apar legătura, modelul și versiunea. Tot ce ai văzut funcționează la fel pe un gateway real: conectează-l pe al tău și e live.</string>
     <string name="app_tour_gateway_text">Agentul tău și conexiunea lui. Atinge aici pentru pagina lui; Setările sunt în bara de jos, unde se află și acest tur.</string>
     <string name="app_tour_gateway_text_direct">Legătura, modelul și versiunea Hermes. Atinge pentru Conexiune; rotița deschide Setările, unde se află și acest tur. Ai mai multe Hermes? Adaugă-le și comută între ele aici.</string>
@@ -253,7 +253,7 @@
     <string name="app_whatsnew_cards_title">Carduri pe înțeles</string>
     <string name="app_whatsnew_cards_text">Un card de sarcină se deschide acum cu ce se întâmplă și următorul lucru de făcut. Detaliile tehnice sunt tot acolo, la Detalii.</string>
     <string name="app_whatsnew_look_title">Aspect și actualizări</string>
-    <string name="app_whatsnew_look_text_direct">Setări › Aspect are stiluri noi de gândire și cinci moduri de a trece între chaturi. Cu un keryx-stream recent, panoul Actualizare al Gateway-ului îți permite să alegi versiunile Stable sau Edge. Ca să adaugi alt Hermes, rulează hermes keryx pair pe el și scanează codul.</string>
+    <string name="app_whatsnew_look_text_direct">Setări › Aspect are stiluri noi de gândire și cinci moduri de a trece între chaturi. Cu un keryx-stream recent, panoul Actualizare din Conexiune îți permite să alegi versiunile Stable sau Edge. Ca să adaugi alt Hermes, rulează hermes keryx pair pe el și scanează codul.</string>
     <string name="app_whatsnew_look_text">Setări › Aspect are stiluri noi de gândire și cinci moduri de a trece între chaturi. Turul și sugestiile locurilor se află în Setări › Despre.</string>
     <string name="app_whatsnew_more_text">Locurile își amintesc unde ai rămas, iar după un ocol un cip te duce înapoi. Blochează o abilitate ca agentul să n-o poată schimba. Modul luminos și cel întunecat își păstrează propriile culori.</string>
     <string name="app_whatsnew_more_title">Lucruri mărunte</string>
@@ -268,7 +268,7 @@
     <string name="app_hint_runs_text">Joburi programate, cum ar fi un rezumat de dimineață sau o verificare nocturnă. Rezultatul fiecărei rulări ajunge aici. Cere-i agentului și ți-l poate configura.</string>
     <string name="app_hint_bots_title">Boți</string>
     <string name="app_hint_bots_text">Fiecare bot e un profil al Hermes-ului tău, cu propria memorie, abilități și chaturi. Deschide unul ca să vorbești cu el sau pune câțiva într-un chat de grup.</string>
-    <string name="app_hint_gateway_title">Gateway-ul tău</string>
+    <string name="app_hint_gateway_title">Conexiunea ta</string>
     <string name="app_hint_gateway_text">Cum se descurcă Hermes-ul la care ești conectat și ce e în spatele lui: modelul și setările, programul, abilitățile, memoria și uneltele.</string>
     <string name="app_hint_tapin_title">Urmărește-l lucrând</string>
     <string name="app_hint_tapin_text">Agentul tău la lucru, pe tot ecranul: ce gândește, uneltele pe care le rulează și ajutoarele pe care le trimite. Îl poți direcționa și de aici.</string>

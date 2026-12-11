@@ -415,6 +415,7 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
         noteGeneration(storedId, ev.payload)
         if (ev.type == "session.info") noteQueueHeld(storedId, ev.payload)
         val store = stores[storedId] ?: return
+        if (ev.type == "session.info") echoForeignInputs(store, ev.payload)
         // Every handled frame is proof the turn is still alive. The janitor seals a run that
         // stops producing frames with no tool out (RUN_IDLE_SEAL_MS) — reasoning deltas count,
         // so a long silent think keeps refreshing this and is never mistaken for a dead turn.
@@ -3929,6 +3930,31 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
     private val queueHoldSupported: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
     private val queueHeldFlows = java.util.concurrent.ConcurrentHashMap<String, MutableStateFlow<Boolean>>()
     private fun queueHeldFlow(storedId: String) = queueHeldFlows.getOrPut(storedId) { MutableStateFlow(false) }
+
+    private val echoedAdmissions: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
+
+    /**
+     * A message another client sent into a chat this phone has open (Hermes 1.0). No frame
+     * carries the user's words, so the chat showed only the reply, marked "unprompted", until it
+     * was reopened. `session.info.pending` lists each admitted input with its text; when one this
+     * connection didn't send starts its turn, its words are echoed above the reply. Automation
+     * inputs (jobs, tasks) are not someone typing and stay out.
+     */
+    private fun echoForeignInputs(store: SessionStore, o: kotlinx.serialization.json.JsonObject?) {
+        val rows = o?.get("pending") as? kotlinx.serialization.json.JsonArray ?: return
+        val rpc = rpc ?: return
+        for (r in rows) {
+            val row = r as? kotlinx.serialization.json.JsonObject ?: continue
+            if (row.strOrNull("status") != "started") continue
+            if (row["automation"]?.primitiveOrNull?.booleanOrNull == true) continue
+            val admission = row.strOrNull("admission_id") ?: continue
+            val text = row.strOrNull("text")?.trim()?.takeIf { it.isNotEmpty() } ?: continue
+            if (row.strOrNull("input_id")?.let(rpc::sentHere) == true) continue
+            if (!echoedAdmissions.add(admission)) continue
+            if (store.alreadyShowsUserText(text)) continue
+            store.localUserMessage(text)
+        }
+    }
 
     private fun noteQueueHeld(storedId: String, o: kotlinx.serialization.json.JsonObject?) {
         val p = o?.get("queue_held") as? JsonPrimitive ?: return

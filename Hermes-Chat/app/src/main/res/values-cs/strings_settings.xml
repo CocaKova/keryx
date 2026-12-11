@@ -418,7 +418,7 @@
     <string name="settings_pair_from_command">Z příkazu %1$s na bráně, nebo ji zadej níže.</string>
     <string name="settings_pair_pairing_with">Párování: %1$s</string>
     <string name="settings_pair_unencrypted">Nešifrováno: jde o prosté http na internetovou adresu. Pokud můžeš, spáruj raději přes domácí síť nebo Tailscale.</string>
-    <string name="settings_pair_sign_in_next">Pokud má brána přihlašovací stránku, otevře se teď. Telefon pak dostane vlastní token Link; klíč brány ji nikdy neopustí.</string>
+    <string name="settings_pair_sign_in_next">Pokud má tvůj Hermes přihlašovací stránku, otevře se teď. Telefon pak dostane vlastní přihlášení; klíč tvého Hermesu ho nikdy neopustí.</string>
 
     <string name="settings_senses_battery">Baterie</string>
     <string name="settings_senses_battery_sub">Úroveň nabití a zda je telefon připojený k nabíječce</string>

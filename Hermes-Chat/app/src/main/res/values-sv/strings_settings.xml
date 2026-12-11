@@ -406,7 +406,7 @@
     <string name="settings_pair_from_command">Från %1$s på din gateway, eller skriv in den nedan.</string>
     <string name="settings_pair_pairing_with">Parkopplar med %1$s</string>
     <string name="settings_pair_unencrypted">Inte krypterat: det här är vanlig http till en internetadress. Parkoppla hellre via ditt hemnätverk eller Tailscale om du kan.</string>
-    <string name="settings_pair_sign_in_next">Om din gateway har en inloggningssida öppnas den härnäst. Telefonen får sedan en egen Link-token; gatewayens nyckel lämnar den aldrig.</string>
+    <string name="settings_pair_sign_in_next">Om din Hermes har en inloggningssida öppnas den härnäst. Telefonen får sedan en egen inloggning; din Hermes-nyckel lämnar den aldrig.</string>
 
     <string name="settings_senses_battery">Batteri</string>
     <string name="settings_senses_battery_sub">Laddningsnivå och om du är inkopplad</string>

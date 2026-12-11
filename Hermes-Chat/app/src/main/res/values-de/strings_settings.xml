@@ -406,7 +406,7 @@
     <string name="settings_pair_from_command">Von %1$s auf deinem Gateway, oder gib sie unten ein.</string>
     <string name="settings_pair_pairing_with">Kopple mit %1$s</string>
     <string name="settings_pair_unencrypted">Nicht verschlüsselt: Das ist einfaches http zu einer Internetadresse. Kopple wenn möglich lieber über dein Heimnetz oder Tailscale.</string>
-    <string name="settings_pair_sign_in_next">Hat dein Gateway eine Anmeldeseite, öffnet sie sich als Nächstes. Dieses Handy bekommt dann ein eigenes Link-Token; der Schlüssel des Gateways verlässt es nie.</string>
+    <string name="settings_pair_sign_in_next">Hat dein Hermes eine Anmeldeseite, öffnet sie sich als Nächstes. Dieses Handy bekommt dann eine eigene Anmeldung; dein Hermes-Schlüssel verlässt ihn nie.</string>
 
     <string name="settings_senses_battery">Akku</string>
     <string name="settings_senses_battery_sub">Ladestand und ob du am Strom hängst</string>

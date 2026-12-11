@@ -155,7 +155,7 @@
     <string name="p2_core_effort_ultra">Ultra</string>
     <string name="p2_core_err_generic">Coś poszło nie tak w komunikacji z bramką.</string>
     <string name="p2_core_err_404">Bramka tego nie oferuje (HTTP 404). Potrzebna jest wtyczka keryx-stream; sprawdź, czy jest włączona i czy URL Hermes Link na nią wskazuje.</string>
-    <string name="p2_core_err_auth">Bramka odrzuciła logowanie (HTTP %1$d). Zaloguj się ponownie w Ustawienia → Bramki.</string>
+    <string name="p2_core_err_auth">Bramka odrzuciła logowanie (HTTP %1$d). Zaloguj się ponownie w Ustawienia → Połączenie.</string>
     <string name="p2_core_err_server">Bramka napotkała błąd (HTTP %1$d). Jej dziennik mówi, co się stało.</string>
     <string name="p2_core_err_no_host">Nie można znaleźć bramki. Sprawdź połączenie (i Tailscale, jeśli go używasz).</string>
     <string name="p2_core_err_refused">Bramka nie odpowiada. Czy Hermes działa?</string>

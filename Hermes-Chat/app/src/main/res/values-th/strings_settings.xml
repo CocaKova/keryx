@@ -400,7 +400,7 @@
     <string name="settings_pair_from_command">จาก %1$s บนเกตเวย์ของคุณ หรือพิมพ์ด้านล่าง</string>
     <string name="settings_pair_pairing_with">กำลังจับคู่กับ %1$s</string>
     <string name="settings_pair_unencrypted">ไม่ได้เข้ารหัส: นี่คือ http ธรรมดาไปยังที่อยู่บนอินเทอร์เน็ต ถ้าทำได้ ให้จับคู่ผ่านเครือข่ายในบ้านหรือ Tailscale แทน</string>
-    <string name="settings_pair_sign_in_next">ถ้าเกตเวย์ของคุณมีหน้าลงชื่อเข้าใช้ หน้านั้นจะเปิดถัดไป จากนั้นโทรศัพท์นี้จะได้โทเค็น Link ของตัวเอง คีย์ของเกตเวย์จะไม่ออกจากเกตเวย์</string>
+    <string name="settings_pair_sign_in_next">ถ้า Hermes ของคุณมีหน้าลงชื่อเข้าใช้ หน้านั้นจะเปิดถัดไป จากนั้นโทรศัพท์นี้จะได้การลงชื่อเข้าใช้ของตัวเอง คีย์ของ Hermes จะไม่ออกจาก Hermes</string>
 
     <string name="settings_senses_battery">แบตเตอรี่</string>
     <string name="settings_senses_battery_sub">ระดับแบตเตอรี่และการเสียบชาร์จอยู่หรือไม่</string>

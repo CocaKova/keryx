@@ -153,7 +153,7 @@
     <string name="p2_core_effort_ultra">Ultra</string>
     <string name="p2_core_err_generic">Algo salió mal al hablar con la pasarela.</string>
     <string name="p2_core_err_404">La pasarela no ofrece esto (HTTP 404). Necesita el plugin keryx-stream; comprueba que esté activado y que tu URL de Hermes Link apunte a él.</string>
-    <string name="p2_core_err_auth">La pasarela rechazó el inicio de sesión (HTTP %1$d). Vuelve a iniciar sesión desde Ajustes → Pasarelas.</string>
+    <string name="p2_core_err_auth">La pasarela rechazó el inicio de sesión (HTTP %1$d). Vuelve a iniciar sesión desde Ajustes → Conexión.</string>
     <string name="p2_core_err_server">La pasarela tuvo un error (HTTP %1$d). Su registro dice qué pasó.</string>
     <string name="p2_core_err_no_host">No se encuentra la pasarela. Revisa tu conexión (y Tailscale, si lo usas).</string>
     <string name="p2_core_err_refused">La pasarela no responde. ¿Está Hermes en marcha?</string>

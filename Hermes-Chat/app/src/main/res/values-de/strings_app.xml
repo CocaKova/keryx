@@ -232,7 +232,7 @@
     <string name="app_tour_bots_text">Die anderen Profile deines Agenten. Jedes hat sein eigenes Gedächtnis, eigene Skills und Chats.</string>
     <string name="app_tour_archive_title">Suche</string>
     <string name="app_tour_archive_text">Alles, was je gesagt wurde, durchsuchbar auf dem Handy, auch wenn das Gateway nicht läuft.</string>
-    <string name="app_tour_gateway_title">Dein Gateway</string>
+    <string name="app_tour_gateway_title">Deine Verbindung</string>
     <string name="app_tour_gateway_text_demo">Mit deinem eigenen Hermes zeigt das die Verbindung, das Modell und die Version. Alles, was du gerade gesehen hast, funktioniert genauso mit einem echten Gateway: Verbinde deins, und es ist live.</string>
     <string name="app_tour_gateway_text">Dein Agent und seine Verbindung. Tippe hier für seine Seite; die Einstellungen sind unten im Dock, dort ist auch diese Tour.</string>
     <string name="app_tour_gateway_text_direct">Die Verbindung, das Modell und die Hermes-Version. Tipp darauf für die Verbindung; das Zahnrad öffnet die Einstellungen, wo auch dieser Rundgang zu finden ist. Mehr als ein Hermes? Füg es hinzu und wechsle hier zwischen ihnen.</string>
@@ -251,7 +251,7 @@
     <string name="app_whatsnew_cards_title">Karten in einfachen Worten</string>
     <string name="app_whatsnew_cards_text">Eine Aufgabenkarte zeigt jetzt zuerst, was los ist und was als Nächstes zu tun ist. Die technischen Details gibt es weiterhin unter Details.</string>
     <string name="app_whatsnew_look_title">Aussehen und Updates</string>
-    <string name="app_whatsnew_look_text_direct">Unter Einstellungen › Darstellung gibt es neue Denkstile und fünf Arten, zwischen Chats zu wechseln. Mit einem aktuellen keryx-stream kannst du im Update-Bereich des Gateways Stable- oder Edge-Releases wählen. Um ein weiteres Hermes hinzuzufügen, führ dort hermes keryx pair aus und scanne den Code.</string>
+    <string name="app_whatsnew_look_text_direct">Unter Einstellungen › Darstellung gibt es neue Denkstile und fünf Arten, zwischen Chats zu wechseln. Mit einem aktuellen keryx-stream kannst du im Update-Bereich unter Verbindung Stable- oder Edge-Releases wählen. Um ein weiteres Hermes hinzuzufügen, führ dort hermes keryx pair aus und scanne den Code.</string>
     <string name="app_whatsnew_look_text">Unter Einstellungen › Darstellung gibt es neue Denkstile und fünf Arten, zwischen Chats zu wechseln. Der Rundgang und die Hinweise findest du unter Einstellungen › Info.</string>
     <string name="app_whatsnew_more_text">Orte merken sich, wo du warst, und nach einem Abstecher bringt dich ein Chip zurück. Sperre einen Skill, damit dein Agent ihn nicht ändern kann. Heller und dunkler Modus behalten eigene Farben.</string>
     <string name="app_whatsnew_more_title">Kleinigkeiten</string>
@@ -266,7 +266,7 @@
     <string name="app_hint_runs_text">Jobs nach Zeitplan, etwa ein Morgenbriefing oder ein nächtlicher Check. Das Ergebnis jedes Laufs landet hier. Frag deinen Agenten, er kann einen für dich einrichten.</string>
     <string name="app_hint_bots_title">Bots</string>
     <string name="app_hint_bots_text">Jeder Bot ist ein Profil deines Hermes, mit eigenem Gedächtnis, eigenen Skills und Chats. Öffne einen, um mit ihm zu reden, oder steck mehrere in einen Gruppenchat.</string>
-    <string name="app_hint_gateway_title">Dein Gateway</string>
+    <string name="app_hint_gateway_title">Deine Verbindung</string>
     <string name="app_hint_gateway_text">Wie es dem verbundenen Hermes geht und was dahintersteckt: Modell und Einstellungen, Zeitplan, Skills, Gedächtnis und Tools.</string>
     <string name="app_hint_tapin_title">Bei der Arbeit zusehen</string>
     <string name="app_hint_tapin_text">Dein Agent bei der Arbeit, im Vollbild: was er denkt, welche Tools er nutzt und welche Helfer er losschickt. Du kannst ihn auch von hier lenken.</string>

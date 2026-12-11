@@ -400,7 +400,7 @@
     <string name="settings_pair_from_command">Từ %1$s trên cổng của bạn, hoặc nhập bên dưới.</string>
     <string name="settings_pair_pairing_with">Đang ghép nối với %1$s</string>
     <string name="settings_pair_unencrypted">Không mã hóa: đây là http thường tới một địa chỉ internet. Nếu được, hãy ghép nối qua mạng nhà hoặc Tailscale.</string>
-    <string name="settings_pair_sign_in_next">Nếu cổng có trang đăng nhập, nó sẽ mở tiếp theo. Sau đó điện thoại này nhận token Link riêng; khóa của cổng không bao giờ rời khỏi cổng.</string>
+    <string name="settings_pair_sign_in_next">Nếu Hermes của bạn có trang đăng nhập, nó sẽ mở tiếp theo. Sau đó điện thoại này nhận một phiên đăng nhập riêng; khóa Hermes của bạn không bao giờ rời khỏi nó.</string>
 
     <string name="settings_senses_battery">Pin</string>
     <string name="settings_senses_battery_sub">Mức pin và việc bạn có đang cắm sạc không</string>

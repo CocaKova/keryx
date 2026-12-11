@@ -388,7 +388,7 @@
     <string name="settings_pair_from_command">আপনার গেটওয়েতে %1$s থেকে, বা নিচে টাইপ করুন।</string>
     <string name="settings_pair_pairing_with">%1$s-এর সাথে পেয়ার হচ্ছে</string>
     <string name="settings_pair_unencrypted">এনক্রিপ্ট করা নয়: এটি ইন্টারনেট ঠিকানায় সাধারণ http। সম্ভব হলে বাড়ির নেটওয়ার্ক বা Tailscale দিয়ে পেয়ার করুন।</string>
-    <string name="settings_pair_sign_in_next">আপনার গেটওয়ের সাইন-ইন পেজ থাকলে, সেটি এরপর খুলবে। তারপর এই ফোন নিজস্ব একটি Link টোকেন পাবে; গেটওয়ের কী কখনও বাইরে যায় না।</string>
+    <string name="settings_pair_sign_in_next">আপনার Hermes-এর সাইন-ইন পেজ থাকলে, সেটি এরপর খুলবে। তারপর এই ফোন নিজস্ব একটি সাইন-ইন পাবে; আপনার Hermes-এর কী কখনও সেখান থেকে বাইরে যায় না।</string>
     <string name="settings_senses_battery">ব্যাটারি</string>
     <string name="settings_senses_battery_sub">চার্জের মাত্রা আর চার্জারে লাগানো কি না</string>
     <string name="settings_senses_time">স্থানীয় সময়</string>

@@ -394,7 +394,7 @@
     <string name="settings_pair_from_command">Depuis %1$s sur votre passerelle, ou saisissez-la ci-dessous.</string>
     <string name="settings_pair_pairing_with">Appairage avec %1$s</string>
     <string name="settings_pair_unencrypted">Non chiffré : c\'est du http simple vers une adresse Internet. Appairez plutôt via votre réseau domestique ou Tailscale si possible.</string>
-    <string name="settings_pair_sign_in_next">Si votre passerelle a une page de connexion, elle s\'ouvre ensuite. Ce téléphone obtient alors son propre jeton Link ; la clé de la passerelle ne la quitte jamais.</string>
+    <string name="settings_pair_sign_in_next">Si votre Hermes a une page de connexion, elle s\'ouvre ensuite. Ce téléphone obtient alors sa propre connexion ; la clé de votre Hermes ne le quitte jamais.</string>
     <string name="settings_senses_battery">Batterie</string>
     <string name="settings_senses_battery_sub">Niveau de charge et branchement au secteur</string>
     <string name="settings_senses_time">Heure locale</string>

@@ -216,7 +216,7 @@
     <string name="app_tour_bots_text">Les autres profils de votre agent. Chacun a sa propre mémoire, ses compétences et ses discussions.</string>
     <string name="app_tour_archive_title">Recherche</string>
     <string name="app_tour_archive_text">Tout ce qui a été dit, consultable sur le téléphone, même passerelle hors ligne.</string>
-    <string name="app_tour_gateway_title">Votre passerelle</string>
+    <string name="app_tour_gateway_title">Votre connexion</string>
     <string name="app_tour_gateway_text_demo">Avec votre propre Hermes, on voit ici la connexion, le modèle et la version. Tout ce que vous venez de voir fonctionne pareil sur une vraie passerelle : connectez la vôtre et c\'est parti.</string>
     <string name="app_tour_gateway_text">Votre agent et sa connexion. Touchez ici pour sa page ; les Réglages sont dans la barre du bas, avec cette visite.</string>
     <string name="app_tour_gateway_text_direct">La connexion, le modèle et la version de Hermes. Touchez pour ouvrir Connexion ; l\'engrenage ouvre les Paramètres, où se trouve aussi cette visite. Plusieurs Hermes ? Ajoutez-les et passez de l\'un à l\'autre ici.</string>
@@ -234,7 +234,7 @@
     <string name="app_whatsnew_cards_title">Des cartes en langage clair</string>
     <string name="app_whatsnew_cards_text">Une carte de tâche s\'ouvre désormais sur ce qui se passe et la prochaine chose à faire. Les détails techniques sont toujours là, sous Détails.</string>
     <string name="app_whatsnew_look_title">Apparence et mises à jour</string>
-    <string name="app_whatsnew_look_text_direct">Paramètres › Apparence propose de nouveaux styles de réflexion et cinq façons de passer d\'une discussion à l\'autre. Avec un keryx-stream récent, le panneau Mise à jour de la Passerelle permet de choisir les versions Stable ou Edge. Pour ajouter un autre Hermes, lancez hermes keryx pair dessus et scannez le code.</string>
+    <string name="app_whatsnew_look_text_direct">Paramètres › Apparence propose de nouveaux styles de réflexion et cinq façons de passer d\'une discussion à l\'autre. Avec un keryx-stream récent, le panneau Mise à jour de Connexion permet de choisir les versions Stable ou Edge. Pour ajouter un autre Hermes, lancez hermes keryx pair dessus et scannez le code.</string>
     <string name="app_whatsnew_look_text">Paramètres › Apparence propose de nouveaux styles de réflexion et cinq façons de passer d\'une discussion à l\'autre. La visite et les astuces se trouvent dans Paramètres › À propos.</string>
     <string name="app_whatsnew_more_text">Les espaces se souviennent d\'où vous étiez, et une puce vous ramène après un détour. Verrouillez une compétence pour que votre agent ne puisse pas la modifier. Les modes clair et sombre gardent chacun leurs couleurs.</string>
     <string name="app_whatsnew_more_title">Petites choses</string>
@@ -248,7 +248,7 @@
     <string name="app_hint_runs_text">Des jobs planifiés, comme un brief du matin ou une vérification nocturne. Le résultat de chaque exécution arrive ici. Demandez à votre agent : il peut en créer un pour vous.</string>
     <string name="app_hint_bots_title">Bots</string>
     <string name="app_hint_bots_text">Chaque bot est un profil de votre Hermes, avec sa propre mémoire, ses compétences et ses discussions. Ouvrez-en un pour lui parler, ou réunissez-en plusieurs dans une discussion de groupe.</string>
-    <string name="app_hint_gateway_title">Votre passerelle</string>
+    <string name="app_hint_gateway_title">Votre connexion</string>
     <string name="app_hint_gateway_text">L\'état du Hermes auquel vous êtes connecté, et ce qu\'il y a derrière : son modèle et ses réglages, sa planification, ses compétences, sa mémoire et ses outils.</string>
     <string name="app_hint_tapin_title">Le regarder travailler</string>
     <string name="app_hint_tapin_text">Votre agent au travail, en plein écran : ce qu\'il pense, les outils qu\'il lance et les assistants qu\'il envoie. Vous pouvez aussi le guider d\'ici.</string>

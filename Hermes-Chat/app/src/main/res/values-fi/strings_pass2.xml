@@ -151,7 +151,7 @@
     <string name="p2_core_effort_ultra">Ultra</string>
     <string name="p2_core_err_generic">Jokin meni vikaan yhteydessä yhdyskäytävään.</string>
     <string name="p2_core_err_404">Yhdyskäytävä ei tarjoa tätä (HTTP 404). Se tarvitsee keryx-stream-lisäosan; tarkista, että se on käytössä ja että Hermes Link -URL osoittaa siihen.</string>
-    <string name="p2_core_err_auth">Yhdyskäytävä hylkäsi kirjautumisen (HTTP %1$d). Kirjaudu uudelleen kohdassa Asetukset → Yhdyskäytävät.</string>
+    <string name="p2_core_err_auth">Yhdyskäytävä hylkäsi kirjautumisen (HTTP %1$d). Kirjaudu uudelleen kohdassa Asetukset → Yhteys.</string>
     <string name="p2_core_err_server">Yhdyskäytävässä tapahtui virhe (HTTP %1$d). Sen lokista näkee, mitä tapahtui.</string>
     <string name="p2_core_err_no_host">Yhdyskäytävää ei löydy. Tarkista yhteytesi (ja Tailscale, jos käytät sitä).</string>
     <string name="p2_core_err_refused">Yhdyskäytävä ei vastaa. Onko Hermes käynnissä?</string>

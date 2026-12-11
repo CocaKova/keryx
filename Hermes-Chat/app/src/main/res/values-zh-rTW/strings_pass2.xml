@@ -149,7 +149,7 @@
     <string name="p2_core_effort_ultra">極限</string>
     <string name="p2_core_err_generic">與閘道通訊時發生問題。</string>
     <string name="p2_core_err_404">閘道不提供這項功能（HTTP 404）。它需要 keryx-stream 外掛；請確認外掛已啟用，且你的 Hermes Link 網址指向它。</string>
-    <string name="p2_core_err_auth">閘道拒絕了登入（HTTP %1$d）。請到「設定 → 閘道」重新登入。</string>
+    <string name="p2_core_err_auth">閘道拒絕了登入（HTTP %1$d）。請到「設定 → 連線」重新登入。</string>
     <string name="p2_core_err_server">閘道發生錯誤（HTTP %1$d）。它的記錄檔裡有詳細資訊。</string>
     <string name="p2_core_err_no_host">找不到閘道。請檢查你的網路連線（如果有使用 Tailscale，也請一併檢查）。</string>
     <string name="p2_core_err_refused">閘道沒有回應。Hermes 有在執行嗎？</string>

@@ -406,7 +406,7 @@
     <string name="settings_pair_from_command">Fra %1$s på gatewayen din, eller skriv den inn nedenfor.</string>
     <string name="settings_pair_pairing_with">Parer med %1$s</string>
     <string name="settings_pair_unencrypted">Ikke kryptert: dette er vanlig http til en internettadresse. Par heller over hjemmenettverket eller Tailscale hvis du kan.</string>
-    <string name="settings_pair_sign_in_next">Hvis gatewayen har en påloggingsside, åpnes den nå. Telefonen får deretter sin egen Link-token; gatewayens nøkkel forlater den aldri.</string>
+    <string name="settings_pair_sign_in_next">Hvis Hermes-en din har en påloggingsside, åpnes den nå. Telefonen får deretter sin egen pålogging; Hermes-nøkkelen din forlater den aldri.</string>
 
     <string name="settings_senses_battery">Batteri</string>
     <string name="settings_senses_battery_sub">Ladenivå, og om du er koblet til strøm</string>

@@ -232,7 +232,7 @@
     <string name="app_tour_bots_text">Agenttisi muut profiilit. Kullakin on oma muisti, taidot ja keskustelut.</string>
     <string name="app_tour_archive_title">Haku</string>
     <string name="app_tour_archive_text">Kaikki koskaan sanottu, haettavissa puhelimessa, vaikka yhdyskäytävä olisi alhaalla.</string>
-    <string name="app_tour_gateway_title">Yhdyskäytäväsi</string>
+    <string name="app_tour_gateway_title">Yhteytesi</string>
     <string name="app_tour_gateway_text_demo">Omalla Hermesilläsi tässä näkyvät yhteys, malli ja versio. Kaikki juuri näkemäsi toimii samoin oikealla yhdyskäytävällä: yhdistä omasi, niin se on käytössä.</string>
     <string name="app_tour_gateway_text">Agenttisi ja sen yhteys. Napauta tästä sen sivulle; Asetukset ovat alhaalla telakassa, ja siellä on myös tämä esittely.</string>
     <string name="app_tour_gateway_text_direct">Yhteys, malli ja Hermesin versio. Napauta avataksesi Yhteyden; ratas avaa Asetukset, josta löytyy myös tämä kierros. Onko sinulla useampi Hermes? Lisää se ja vaihda niiden välillä täällä.</string>
@@ -251,7 +251,7 @@
     <string name="app_whatsnew_cards_title">Kortit selkokielellä</string>
     <string name="app_whatsnew_cards_text">Tehtäväkortti avautuu nyt siihen, mitä on meneillään, ja yhteen seuraavaan asiaan. Tekniset tiedot ovat yhä tallella kohdassa Lisätiedot.</string>
     <string name="app_whatsnew_look_title">Ulkoasu ja päivitykset</string>
-    <string name="app_whatsnew_look_text_direct">Kohdassa Asetukset › Ulkoasu on uusia ajattelutyylejä ja viisi tapaa siirtyä keskustelujen välillä. Tuoreella keryx-streamilla Yhdyskäytävän päivityspaneelista voi valita Stable- tai Edge-julkaisut. Lisätäksesi toisen Hermesin aja siinä hermes keryx pair ja skannaa koodi.</string>
+    <string name="app_whatsnew_look_text_direct">Kohdassa Asetukset › Ulkoasu on uusia ajattelutyylejä ja viisi tapaa siirtyä keskustelujen välillä. Tuoreella keryx-streamilla Yhteys-kohdan päivityspaneelista voi valita Stable- tai Edge-julkaisut. Lisätäksesi toisen Hermesin aja siinä hermes keryx pair ja skannaa koodi.</string>
     <string name="app_whatsnew_look_text">Kohdassa Asetukset › Ulkoasu on uusia ajattelutyylejä ja viisi tapaa siirtyä keskustelujen välillä. Kierros ja vinkit löytyvät kohdasta Asetukset › Tietoja.</string>
     <string name="app_whatsnew_more_text">Paikat muistavat, missä olit, ja sivupolun jälkeen siru vie sinut takaisin. Lukitse taito, jottei agenttisi voi muuttaa sitä. Vaalealla ja tummalla tilalla on omat värinsä.</string>
     <string name="app_whatsnew_more_title">Pieniä asioita</string>
@@ -266,7 +266,7 @@
     <string name="app_hint_runs_text">Ajastetut työt, kuten aamukatsaus tai yöllinen tarkistus. Kunkin ajon tulos tulee tänne. Pyydä agenttiasi, niin se voi luoda sellaisen puolestasi.</string>
     <string name="app_hint_bots_title">Botit</string>
     <string name="app_hint_bots_text">Jokainen botti on Hermesisi profiili, jolla on oma muisti, taidot ja keskustelut. Avaa yksi jutellaksesi sen kanssa tai laita muutama ryhmäkeskusteluun.</string>
-    <string name="app_hint_gateway_title">Yhdyskäytäväsi</string>
+    <string name="app_hint_gateway_title">Yhteytesi</string>
     <string name="app_hint_gateway_text">Miten yhdistetyllä Hermesilläsi menee ja mitä sen takana on: sen malli ja asetukset, aikataulu, taidot, muisti ja työkalut.</string>
     <string name="app_hint_tapin_title">Katso työskentelyä</string>
     <string name="app_hint_tapin_text">Agenttisi työssä koko näytöllä: mitä se ajattelee, mitä työkaluja se ajaa ja mitä apureita se lähettää. Voit myös ohjata sitä täältä.</string>

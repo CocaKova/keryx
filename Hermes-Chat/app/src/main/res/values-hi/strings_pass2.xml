@@ -151,7 +151,7 @@
     <string name="p2_core_effort_ultra">अल्ट्रा</string>
     <string name="p2_core_err_generic">गेटवे से बात करते समय कुछ गड़बड़ हो गई।</string>
     <string name="p2_core_err_404">गेटवे यह सुविधा नहीं देता (HTTP 404)। इसके लिए keryx-stream प्लगइन चाहिए; जाँचें कि वह चालू है और आपका Hermes Link URL उसी की ओर है।</string>
-    <string name="p2_core_err_auth">गेटवे ने साइन-इन लौटा दिया (HTTP %1$d)। सेटिंग्स → गेटवे से फिर से साइन इन करें।</string>
+    <string name="p2_core_err_auth">गेटवे ने साइन-इन लौटा दिया (HTTP %1$d)। सेटिंग्स → कनेक्शन से फिर से साइन इन करें।</string>
     <string name="p2_core_err_server">गेटवे में त्रुटि आई (HTTP %1$d)। उसके लॉग में लिखा है कि क्या हुआ।</string>
     <string name="p2_core_err_no_host">गेटवे नहीं मिल रहा। अपना कनेक्शन जाँचें (और Tailscale, अगर इस्तेमाल करते हैं)।</string>
     <string name="p2_core_err_refused">गेटवे जवाब नहीं दे रहा। क्या Hermes चल रहा है?</string>

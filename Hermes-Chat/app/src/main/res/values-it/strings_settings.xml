@@ -406,7 +406,7 @@
     <string name="settings_pair_from_command">Da %1$s sul tuo gateway, o digitalo qui sotto.</string>
     <string name="settings_pair_pairing_with">Abbinamento con %1$s</string>
     <string name="settings_pair_unencrypted">Non crittografato: è http semplice verso un indirizzo internet. Se puoi, abbina tramite la rete di casa o Tailscale.</string>
-    <string name="settings_pair_sign_in_next">Se il tuo gateway ha una pagina di accesso, si apre subito dopo. Questo telefono riceve poi un suo token Link; la chiave del gateway non lascia mai il gateway.</string>
+    <string name="settings_pair_sign_in_next">Se il tuo Hermes ha una pagina di accesso, si apre subito dopo. Questo telefono riceve poi un accesso tutto suo; la chiave del tuo Hermes non esce mai da lì.</string>
 
     <string name="settings_senses_battery">Batteria</string>
     <string name="settings_senses_battery_sub">Livello di carica e se sei in carica</string>

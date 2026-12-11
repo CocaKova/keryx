@@ -406,7 +406,7 @@
     <string name="settings_pair_from_command">De %1$s no teu gateway, ou escreve-o abaixo.</string>
     <string name="settings_pair_pairing_with">A emparelhar com %1$s</string>
     <string name="settings_pair_unencrypted">Não encriptado: isto é http simples para um endereço na internet. Se puderes, emparelha pela tua rede doméstica ou pelo Tailscale.</string>
-    <string name="settings_pair_sign_in_next">Se o teu gateway tiver uma página de início de sessão, abre a seguir. Este telemóvel recebe então um token Link próprio; a chave do gateway nunca sai dele.</string>
+    <string name="settings_pair_sign_in_next">Se o teu Hermes tiver uma página de início de sessão, abre a seguir. Este telemóvel recebe então um início de sessão próprio; a chave do teu Hermes nunca sai dele.</string>
 
     <string name="settings_senses_battery">Bateria</string>
     <string name="settings_senses_battery_sub">Nível de carga e se estás ligado à corrente</string>

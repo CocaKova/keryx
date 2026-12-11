@@ -406,7 +406,7 @@
     <string name="settings_pair_from_command">Από το %1$s στην πύλη σας, ή πληκτρολογήστε το παρακάτω.</string>
     <string name="settings_pair_pairing_with">Σύζευξη με %1$s</string>
     <string name="settings_pair_unencrypted">Χωρίς κρυπτογράφηση: είναι σκέτο http προς διεύθυνση στο διαδίκτυο. Αν μπορείτε, κάντε σύζευξη μέσω του οικιακού σας δικτύου ή του Tailscale.</string>
-    <string name="settings_pair_sign_in_next">Αν η πύλη σας έχει σελίδα σύνδεσης, ανοίγει αμέσως μετά. Το τηλέφωνο παίρνει τότε δικό του token Link· το κλειδί της πύλης δεν φεύγει ποτέ από αυτήν.</string>
+    <string name="settings_pair_sign_in_next">Αν το Hermes σας έχει σελίδα σύνδεσης, ανοίγει αμέσως μετά. Το τηλέφωνο παίρνει τότε δική του σύνδεση· το κλειδί του Hermes σας δεν φεύγει ποτέ από αυτό.</string>
 
     <string name="settings_senses_battery">Μπαταρία</string>
     <string name="settings_senses_battery_sub">Επίπεδο φόρτισης και αν είστε στην πρίζα</string>

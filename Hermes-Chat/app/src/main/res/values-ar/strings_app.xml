@@ -240,7 +240,7 @@
     <string name="app_tour_bots_text">ملفات وكيلك الشخصية الأخرى. لكل منها ذاكرته ومهاراته ومحادثاته.</string>
     <string name="app_tour_archive_title">البحث</string>
     <string name="app_tour_archive_text">كل ما قيل على الإطلاق، قابل للبحث على الهاتف، حتى عندما تكون البوابة متوقفة.</string>
-    <string name="app_tour_gateway_title">بوابتك</string>
+    <string name="app_tour_gateway_title">اتصالك</string>
     <string name="app_tour_gateway_text_demo">مع Hermes الخاص بك، يعرض هذا الاتصال والنموذج والإصدار. كل ما رأيته للتو يعمل بالطريقة نفسها على بوابة حقيقية: اربط بوابتك وستعمل فورًا.</string>
     <string name="app_tour_gateway_text">وكيلك واتصاله. اضغط هنا لفتح صفحته؛ الإعدادات في الشريط بالأسفل، وفيها هذه الجولة أيضًا.</string>
     <string name="app_tour_gateway_text_direct">الاتصال والنموذج وإصدار Hermes. انقر عليه لفتح الاتصال؛ والترس يفتح الإعدادات، حيث توجد هذه الجولة أيضًا. تشغّل أكثر من Hermes؟ أضفه وبدّل بينها من هنا.</string>
@@ -259,7 +259,7 @@
     <string name="app_whatsnew_cards_title">بطاقات بكلمات بسيطة</string>
     <string name="app_whatsnew_cards_text">تُفتح بطاقة المهمة الآن على ما يجري والخطوة التالية الوحيدة. التفاصيل التقنية ما زالت هناك، تحت التفاصيل.</string>
     <string name="app_whatsnew_look_title">المظهر والتحديثات</string>
-    <string name="app_whatsnew_look_text_direct">في الإعدادات › المظهر أنماط تفكير جديدة وخمس طرق للتنقل بين المحادثات. مع إصدار حديث من keryx-stream، تتيح لوحة التحديث في البوابة اختيار إصدارات Stable أو Edge. لإضافة Hermes آخر، شغّل hermes keryx pair عليه وامسح الرمز.</string>
+    <string name="app_whatsnew_look_text_direct">في الإعدادات › المظهر أنماط تفكير جديدة وخمس طرق للتنقل بين المحادثات. مع إصدار حديث من keryx-stream، تتيح لوحة التحديث في الاتصال اختيار إصدارات Stable أو Edge. لإضافة Hermes آخر، شغّل hermes keryx pair عليه وامسح الرمز.</string>
     <string name="app_whatsnew_look_text">في الإعدادات › المظهر أنماط تفكير جديدة وخمس طرق للتنقل بين المحادثات. الجولة وتلميحات الأقسام موجودة في الإعدادات › حول.</string>
     <string name="app_whatsnew_more_text">تتذكر الأماكن أين كنت، وتعيدك شارة صغيرة بعد أي تحويلة. اقفل مهارة كي لا يغيّرها وكيلك. ويحتفظ الوضعان الفاتح والداكن بألوانهما الخاصة.</string>
     <string name="app_whatsnew_more_title">أشياء صغيرة</string>
@@ -274,7 +274,7 @@
     <string name="app_hint_runs_text">وظائف مجدولة، مثل موجز صباحي أو فحص ليلي. تصل نتيجة كل تشغيل إلى هنا. اطلب من وكيلك ويمكنه إعداد واحدة لك.</string>
     <string name="app_hint_bots_title">البوتات</string>
     <string name="app_hint_bots_text">كل بوت هو ملف شخصي لـ Hermes الخاص بك، بذاكرته ومهاراته ومحادثاته. افتح واحدًا لتتحدث إليه، أو ضع بضعة منها في محادثة جماعية.</string>
-    <string name="app_hint_gateway_title">بوابتك</string>
+    <string name="app_hint_gateway_title">اتصالك</string>
     <string name="app_hint_gateway_text">حال Hermes الذي تتصل به، وما وراءه: نموذجه وإعداداته، وجدولته، ومهاراته، وذاكرته، وأدواته.</string>
     <string name="app_hint_tapin_title">شاهده يعمل</string>
     <string name="app_hint_tapin_text">وكيلك أثناء العمل، بملء الشاشة: بماذا يفكر، والأدوات التي يشغّلها، والمساعدون الذين يرسلهم. يمكنك توجيهه من هنا أيضًا.</string>

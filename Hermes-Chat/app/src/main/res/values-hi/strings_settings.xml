@@ -388,7 +388,7 @@
     <string name="settings_pair_from_command">अपने गेटवे पर %1$s से, या नीचे टाइप करें।</string>
     <string name="settings_pair_pairing_with">%1$s के साथ पेयर हो रहा है</string>
     <string name="settings_pair_unencrypted">एन्क्रिप्टेड नहीं: यह इंटरनेट पते पर सादा http है। हो सके तो अपने होम नेटवर्क या Tailscale से पेयर करें।</string>
-    <string name="settings_pair_sign_in_next">अगर आपके गेटवे का साइन-इन पेज है, तो वह आगे खुलेगा। फिर इस फ़ोन को अपना Link टोकन मिलेगा; गेटवे की की कभी बाहर नहीं जाती।</string>
+    <string name="settings_pair_sign_in_next">अगर आपके Hermes का साइन-इन पेज है, तो वह आगे खुलेगा। फिर इस फ़ोन को अपना अलग साइन-इन मिलेगा; आपके Hermes की की कभी उससे बाहर नहीं जाती।</string>
     <string name="settings_senses_battery">बैटरी</string>
     <string name="settings_senses_battery_sub">चार्ज लेवल और चार्जर लगा है या नहीं</string>
     <string name="settings_senses_time">लोकल समय</string>

@@ -181,7 +181,7 @@
     <!-- Errors talking to the gateway. Keep HTTP codes, "keryx-stream", "Hermes Link", "Tailscale". -->
     <string name="p2_core_err_generic">Something went wrong talking to the gateway.</string>
     <string name="p2_core_err_404">The gateway doesn\'t offer this (HTTP 404). It needs the keryx-stream plugin; check it is enabled and your Hermes Link URL points at it.</string>
-    <string name="p2_core_err_auth">The gateway turned the sign-in away (HTTP %1$d). Sign in again from Settings → Gateways.</string>
+    <string name="p2_core_err_auth">The gateway turned the sign-in away (HTTP %1$d). Sign in again from Settings → Connection.</string>
     <string name="p2_core_err_server">The gateway hit an error (HTTP %1$d). Its log says what happened.</string>
     <string name="p2_core_err_no_host">Can\'t find the gateway. Check your connection (and Tailscale, if you use it).</string>
     <string name="p2_core_err_refused">The gateway isn\'t answering. Is Hermes running?</string>

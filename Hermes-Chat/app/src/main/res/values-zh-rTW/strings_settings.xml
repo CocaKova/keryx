@@ -400,7 +400,7 @@
     <string name="settings_pair_from_command">來自你閘道上的 %1$s，或在下方輸入。</string>
     <string name="settings_pair_pairing_with">正在與 %1$s 配對</string>
     <string name="settings_pair_unencrypted">未加密：這是連到網際網路位址的明文 http。可以的話，請改用家用網路或 Tailscale 配對。</string>
-    <string name="settings_pair_sign_in_next">如果你的閘道有登入頁面，接下來會開啟它。之後這支手機會取得自己的 Link 權杖；閘道的金鑰不會離開閘道。</string>
+    <string name="settings_pair_sign_in_next">如果你的 Hermes 有登入頁面，接下來會開啟它。之後這支手機會取得自己的登入憑證；你的 Hermes 金鑰不會離開 Hermes。</string>
 
     <string name="settings_senses_battery">電池</string>
     <string name="settings_senses_battery_sub">電量以及是否正在充電</string>

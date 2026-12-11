@@ -214,7 +214,7 @@
     <string name="app_tour_bots_text">De andere profielen van je agent. Elk heeft een eigen geheugen, vaardigheden en chats.</string>
     <string name="app_tour_archive_title">Zoeken</string>
     <string name="app_tour_archive_text">Alles wat ooit gezegd is, doorzoekbaar op de telefoon, zelfs als de gateway plat ligt.</string>
-    <string name="app_tour_gateway_title">Je gateway</string>
+    <string name="app_tour_gateway_title">Je verbinding</string>
     <string name="app_tour_gateway_text_demo">Met je eigen Hermes zie je hier de verbinding, het model en de versie. Alles wat je net zag werkt hetzelfde op een echte gateway: verbind de jouwe en het is live.</string>
     <string name="app_tour_gateway_text">Je agent en zijn verbinding. Tik hier voor zijn pagina; Instellingen staat in het dock onderaan, waar ook deze rondleiding staat.</string>
     <string name="app_tour_gateway_text_direct">De verbinding, het model en de Hermes-versie. Tik voor Verbinding; het tandwiel opent Instellingen, waar ook deze rondleiding staat. Meer dan één Hermes? Voeg hem toe en wissel hier tussen ze.</string>
@@ -232,7 +232,7 @@
     <string name="app_whatsnew_cards_title">Kaarten in gewone taal</string>
     <string name="app_whatsnew_cards_text">Een taakkaart opent nu met wat er gebeurt en het ene dat je nu moet doen. De technische details staan er nog, onder Details.</string>
     <string name="app_whatsnew_look_title">Uiterlijk en updates</string>
-    <string name="app_whatsnew_look_text_direct">Instellingen › Uiterlijk heeft nieuwe denkstijlen en vijf manieren om tussen chats te wisselen. Met een recente keryx-stream laat het Update-paneel van de Gateway je kiezen tussen Stable-releases en Edge. Om nog een Hermes toe te voegen, voer je daar hermes keryx pair uit en scan je de code.</string>
+    <string name="app_whatsnew_look_text_direct">Instellingen › Uiterlijk heeft nieuwe denkstijlen en vijf manieren om tussen chats te wisselen. Met een recente keryx-stream laat het Update-paneel bij Verbinding je kiezen tussen Stable-releases en Edge. Om nog een Hermes toe te voegen, voer je daar hermes keryx pair uit en scan je de code.</string>
     <string name="app_whatsnew_look_text">Instellingen › Uiterlijk heeft nieuwe denkstijlen en vijf manieren om tussen chats te wisselen. De rondleiding en de tips staan in Instellingen › Over.</string>
     <string name="app_whatsnew_more_text">Plekken onthouden waar je was, en na een omweg brengt een chip je terug. Vergrendel een vaardigheid zodat je agent hem niet kan wijzigen. Lichte en donkere modus houden elk hun eigen kleuren.</string>
     <string name="app_whatsnew_more_title">Kleine dingen</string>
@@ -246,7 +246,7 @@
     <string name="app_hint_runs_text">Jobs op een schema, zoals een ochtendbriefing of een nachtelijke controle. Het resultaat van elke uitvoering komt hier. Vraag het je agent en hij zet er een voor je op.</string>
     <string name="app_hint_bots_title">Bots</string>
     <string name="app_hint_bots_text">Elke bot is een profiel van je Hermes, met een eigen geheugen, vaardigheden en chats. Open er een om ermee te praten, of zet er een paar in een groepschat.</string>
-    <string name="app_hint_gateway_title">Je gateway</string>
+    <string name="app_hint_gateway_title">Je verbinding</string>
     <string name="app_hint_gateway_text">Hoe het gaat met de Hermes waarmee je verbonden bent, en wat erachter zit: model en instellingen, planning, vaardigheden, geheugen en tools.</string>
     <string name="app_hint_tapin_title">Kijk hoe hij werkt</string>
     <string name="app_hint_tapin_text">Je agent aan het werk, schermvullend: wat hij denkt, welke tools hij gebruikt en welke helpers hij erop uitstuurt. Je kunt hem ook van hieruit bijsturen.</string>

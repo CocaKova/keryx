@@ -232,7 +232,7 @@
     <string name="app_tour_bots_text">Ajanının diğer profilleri. Her birinin kendi belleği, becerileri ve sohbetleri var.</string>
     <string name="app_tour_archive_title">Arama</string>
     <string name="app_tour_archive_text">Söylenmiş her şey, ağ geçidi kapalıyken bile telefonda aranabilir.</string>
-    <string name="app_tour_gateway_title">Ağ geçidin</string>
+    <string name="app_tour_gateway_title">Bağlantın</string>
     <string name="app_tour_gateway_text_demo">Kendi Hermes\'inle burada bağlantı, model ve sürüm görünür. Az önce gördüğün her şey gerçek bir ağ geçidinde de aynı çalışır: kendininkini bağla, hemen canlıya geçsin.</string>
     <string name="app_tour_gateway_text">Ajanın ve bağlantısı. Sayfası için buraya dokun; Ayarlar alttaki çubukta, bu tur da orada.</string>
     <string name="app_tour_gateway_text_direct">Bağlantı, model ve Hermes sürümü. Bağlantı için dokun; dişli Ayarlar\'ı açar, bu tur da orada. Birden fazla Hermes mi çalıştırıyorsun? Ekle ve buradan aralarında geçiş yap.</string>
@@ -251,7 +251,7 @@
     <string name="app_whatsnew_cards_title">Sade dilde kartlar</string>
     <string name="app_whatsnew_cards_text">Bir görev kartı artık neler olduğu ve sıradaki tek adımla açılıyor. Teknik ayrıntılar hâlâ Ayrıntılar altında.</string>
     <string name="app_whatsnew_look_title">Görünüm ve güncellemeler</string>
-    <string name="app_whatsnew_look_text_direct">Ayarlar › Görünüm\'de yeni düşünme stilleri ve sohbetler arasında geçmenin beş yolu var. Yeni bir keryx-stream ile Ağ Geçidi\'nin Güncelleme panelinden Stable sürümleri veya Edge sürümlerini seçebilirsin. Başka bir Hermes eklemek için onda hermes keryx pair komutunu çalıştır ve kodu tara.</string>
+    <string name="app_whatsnew_look_text_direct">Ayarlar › Görünüm\'de yeni düşünme stilleri ve sohbetler arasında geçmenin beş yolu var. Yeni bir keryx-stream ile Bağlantı\'daki Güncelleme panelinden Stable sürümleri veya Edge sürümlerini seçebilirsin. Başka bir Hermes eklemek için onda hermes keryx pair komutunu çalıştır ve kodu tara.</string>
     <string name="app_whatsnew_look_text">Ayarlar › Görünüm\'de yeni düşünme stilleri ve sohbetler arasında geçmenin beş yolu var. Tur ve alan ipuçları Ayarlar › Hakkında\'da.</string>
     <string name="app_whatsnew_more_text">Alanlar nerede kaldığını hatırlar, bir sapmadan sonra bir çip seni geri götürür. Ajanının değiştiremeyeceği şekilde bir beceriyi kilitle. Açık ve koyu mod kendi renklerini korur.</string>
     <string name="app_whatsnew_more_title">Küçük şeyler</string>
@@ -266,7 +266,7 @@
     <string name="app_hint_runs_text">Sabah özeti ya da gece kontrolü gibi zamanlanmış işler. Her çalıştırmanın sonucu buraya düşer. Ajanına sor, senin için bir tane kurabilir.</string>
     <string name="app_hint_bots_title">Botlar</string>
     <string name="app_hint_bots_text">Her bot, Hermes\'inin kendi belleği, becerileri ve sohbetleri olan bir profilidir. Konuşmak için birini aç ya da birkaçını bir grup sohbetine koy.</string>
-    <string name="app_hint_gateway_title">Ağ geçidin</string>
+    <string name="app_hint_gateway_title">Bağlantın</string>
     <string name="app_hint_gateway_text">Bağlı olduğun Hermes nasıl, arkasında ne var: modeli ve ayarları, zamanlaması, becerileri, belleği ve araçları.</string>
     <string name="app_hint_tapin_title">Çalışırken izle</string>
     <string name="app_hint_tapin_text">Ajanın iş başında, tam ekran: ne düşündüğü, çalıştırdığı araçlar ve gönderdiği yardımcılar. Buradan yönlendirebilirsin de.</string>

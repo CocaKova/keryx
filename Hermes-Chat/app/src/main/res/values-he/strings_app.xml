@@ -234,7 +234,7 @@
     <string name="app_tour_bots_text">הפרופילים האחרים של הסוכן שלך. לכל אחד זיכרון, מיומנויות ושיחות משלו.</string>
     <string name="app_tour_archive_title">חיפוש</string>
     <string name="app_tour_archive_text">כל מה שנאמר אי פעם, עם חיפוש בטלפון, גם כשהשער למטה.</string>
-    <string name="app_tour_gateway_title">השער שלך</string>
+    <string name="app_tour_gateway_title">החיבור שלך</string>
     <string name="app_tour_gateway_text_demo">עם Hermes משלך, כאן יוצגו החיבור, המודל והגרסה. כל מה שראית עכשיו עובד אותו דבר בשער אמיתי: מחברים את שלך והוא פעיל.</string>
     <string name="app_tour_gateway_text">הסוכן שלך והחיבור שלו. הקש כאן לעמוד שלו; ההגדרות נמצאות בסרגל למטה, ושם גם הסיור הזה.</string>
     <string name="app_tour_gateway_text_direct">החיבור, המודל וגרסת Hermes. הקשה כאן פותחת את החיבור; גלגל השיניים פותח את ההגדרות, ושם נמצא גם הסיור הזה. יש לך יותר מ־Hermes אחד? אפשר להוסיף אותו ולעבור ביניהם מכאן.</string>
@@ -253,7 +253,7 @@
     <string name="app_whatsnew_cards_title">כרטיסים במילים פשוטות</string>
     <string name="app_whatsnew_cards_text">כרטיס משימה נפתח עכשיו על מה שקורה ועל הדבר האחד שצריך לעשות הלאה. הפרטים הטכניים עדיין שם, תחת פרטים.</string>
     <string name="app_whatsnew_look_title">מראה ועדכונים</string>
-    <string name="app_whatsnew_look_text_direct">בהגדרות › מראה יש סגנונות חשיבה חדשים וחמש דרכים לעבור בין שיחות. עם keryx-stream עדכני, לוח העדכון של השער מאפשר לבחור גרסאות Stable או Edge. כדי להוסיף Hermes נוסף, מריצים עליו hermes keryx pair וסורקים את הקוד.</string>
+    <string name="app_whatsnew_look_text_direct">בהגדרות › מראה יש סגנונות חשיבה חדשים וחמש דרכים לעבור בין שיחות. עם keryx-stream עדכני, לוח העדכון בחיבור מאפשר לבחור גרסאות Stable או Edge. כדי להוסיף Hermes נוסף, מריצים עליו hermes keryx pair וסורקים את הקוד.</string>
     <string name="app_whatsnew_look_text">בהגדרות › מראה יש סגנונות חשיבה חדשים וחמש דרכים לעבור בין שיחות. הסיור וההסברים על כל אזור נמצאים בהגדרות › מידע.</string>
     <string name="app_whatsnew_more_text">המקומות זוכרים איפה הייתם, ושבב קטן מחזיר אתכם אחרי עיקוף. נעלו מיומנות כדי שהסוכן לא יוכל לשנות אותה. למצב בהיר ולמצב כהה יש צבעים משלהם.</string>
     <string name="app_whatsnew_more_title">דברים קטנים</string>
@@ -268,7 +268,7 @@
     <string name="app_hint_runs_text">עבודות לפי לוח זמנים, כמו תדריך בוקר או בדיקה לילית. התוצאה של כל הרצה מגיעה לכאן. אפשר לבקש מהסוכן והוא יגדיר אחת בשבילך.</string>
     <string name="app_hint_bots_title">בוטים</string>
     <string name="app_hint_bots_text">כל בוט הוא פרופיל של Hermes שלך, עם זיכרון, מיומנויות ושיחות משלו. אפשר לפתוח אחד כדי לדבר איתו, או לשים כמה בשיחה קבוצתית.</string>
-    <string name="app_hint_gateway_title">השער שלך</string>
+    <string name="app_hint_gateway_title">החיבור שלך</string>
     <string name="app_hint_gateway_text">מה מצבו של Hermes שאליו התחברת, ומה מאחוריו: המודל וההגדרות, התזמון, המיומנויות, הזיכרון והכלים.</string>
     <string name="app_hint_tapin_title">לצפות בעבודה</string>
     <string name="app_hint_tapin_text">הסוכן שלך בעבודה, במסך מלא: על מה הוא חושב, אילו כלים הוא מריץ ואילו עוזרים הוא שולח. אפשר גם להכווין אותו מכאן.</string>

@@ -497,7 +497,7 @@
     <!-- %1$s = the gateway's name. -->
     <string name="settings_pair_pairing_with">Emparejando con %1$s</string>
     <string name="settings_pair_unencrypted">Sin cifrar: es http simple a una dirección de internet. Si puedes, empareja por tu red doméstica o Tailscale.</string>
-    <string name="settings_pair_sign_in_next">Si tu pasarela tiene una página de inicio de sesión, se abrirá a continuación. Este teléfono recibirá su propio token de Link; la clave de la pasarela nunca sale de ella.</string>
+    <string name="settings_pair_sign_in_next">Si tu Hermes tiene una página de inicio de sesión, se abrirá a continuación. Este teléfono recibirá su propio inicio de sesión; la clave de tu Hermes nunca sale de él.</string>
 
     <!-- Settings › Privacy › Senses: phone context the agent may receive with your messages. -->
     <string name="settings_senses_battery">Batería</string>

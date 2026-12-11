@@ -153,7 +153,7 @@
     <string name="p2_core_effort_ultra">Ultra</string>
     <string name="p2_core_err_generic">Ceva n-a mers în comunicarea cu gateway-ul.</string>
     <string name="p2_core_err_404">Gateway-ul nu oferă asta (HTTP 404). Are nevoie de pluginul keryx-stream; verifică dacă e activat și dacă URL-ul Hermes Link indică spre el.</string>
-    <string name="p2_core_err_auth">Gateway-ul a refuzat autentificarea (HTTP %1$d). Autentifică-te din nou din Setări → Gateway-uri.</string>
+    <string name="p2_core_err_auth">Gateway-ul a refuzat autentificarea (HTTP %1$d). Autentifică-te din nou din Setări → Conexiune.</string>
     <string name="p2_core_err_server">Gateway-ul a întâmpinat o eroare (HTTP %1$d). Jurnalul lui spune ce s-a întâmplat.</string>
     <string name="p2_core_err_no_host">Gateway-ul nu poate fi găsit. Verifică conexiunea (și Tailscale, dacă îl folosești).</string>
     <string name="p2_core_err_refused">Gateway-ul nu răspunde. Rulează Hermes?</string>

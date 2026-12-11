@@ -418,7 +418,7 @@
     <string name="settings_pair_from_command">Z polecenia %1$s na bramce albo wpisz go poniżej.</string>
     <string name="settings_pair_pairing_with">Parowanie: %1$s</string>
     <string name="settings_pair_unencrypted">Bez szyfrowania: to zwykłe http do adresu w internecie. Jeśli możesz, sparuj przez sieć domową lub Tailscale.</string>
-    <string name="settings_pair_sign_in_next">Jeśli bramka ma stronę logowania, otworzy się teraz. Ten telefon dostanie własny token Link; klucz bramki nigdy jej nie opuszcza.</string>
+    <string name="settings_pair_sign_in_next">Jeśli twój Hermes ma stronę logowania, otworzy się teraz. Ten telefon dostanie wtedy własne logowanie; klucz twojego Hermesa nigdy go nie opuszcza.</string>
 
     <string name="settings_senses_battery">Bateria</string>
     <string name="settings_senses_battery_sub">Poziom naładowania i czy telefon jest podłączony</string>

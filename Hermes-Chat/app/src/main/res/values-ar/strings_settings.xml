@@ -430,7 +430,7 @@
     <string name="settings_pair_from_command">من %1$s على بوابتك، أو اكتبه أدناه.</string>
     <string name="settings_pair_pairing_with">الإقران مع %1$s</string>
     <string name="settings_pair_unencrypted">غير مشفّر: هذا اتصال http عادي بعنوان على الإنترنت. أقرن عبر شبكتك المنزلية أو Tailscale بدلًا من ذلك إن أمكن.</string>
-    <string name="settings_pair_sign_in_next">إن كانت لبوابتك صفحة تسجيل دخول، فستُفتح بعد ذلك. ثم يحصل هذا الهاتف على رمز Link خاص به؛ ولا يغادر مفتاح البوابة مكانه أبدًا.</string>
+    <string name="settings_pair_sign_in_next">إن كانت لدى Hermes الخاص بك صفحة تسجيل دخول، فستُفتح بعد ذلك. ثم يحصل هذا الهاتف على تسجيل دخول خاص به؛ ولا يغادر مفتاح Hermes مكانه أبدًا.</string>
 
     <string name="settings_senses_battery">البطارية</string>
     <string name="settings_senses_battery_sub">مستوى الشحن وما إذا كان الجهاز موصولًا بالشاحن</string>

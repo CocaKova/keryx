@@ -232,7 +232,7 @@
     <string name="app_tour_bots_text">Din agents andre profiler. Hver har sin egen hukommelse, færdigheder og chats.</string>
     <string name="app_tour_archive_title">Søgning</string>
     <string name="app_tour_archive_text">Alt, der nogensinde er sagt, søgbart på telefonen, selv når gatewayen er nede.</string>
-    <string name="app_tour_gateway_title">Din gateway</string>
+    <string name="app_tour_gateway_title">Din forbindelse</string>
     <string name="app_tour_gateway_text_demo">Med din egen Hermes viser dette forbindelsen, modellen og versionen. Alt, hvad du lige har set, virker på samme måde på en rigtig gateway: forbind din, så er den live.</string>
     <string name="app_tour_gateway_text">Din agent og dens forbindelse. Tryk her for dens side; Indstillinger ligger i docken nederst, hvor denne rundvisning også bor.</string>
     <string name="app_tour_gateway_text_direct">Forbindelsen, modellen og Hermes-versionen. Tryk for at åbne Forbindelse; tandhjulet åbner Indstillinger, hvor denne rundvisning også bor. Kører du mere end én Hermes? Tilføj den, og skift mellem dem her.</string>
@@ -251,7 +251,7 @@
     <string name="app_whatsnew_cards_title">Kort i almindelige ord</string>
     <string name="app_whatsnew_cards_text">Et opgavekort åbner nu med, hvad der sker, og den ene ting, der skal gøres som det næste. De tekniske detaljer er der stadig under Detaljer.</string>
     <string name="app_whatsnew_look_title">Udseende og opdateringer</string>
-    <string name="app_whatsnew_look_text_direct">Indstillinger › Udseende har nye tænkestile og fem måder at skifte mellem chats på. Med en nyere keryx-stream kan du i Gatewayens Opdater-panel vælge Stabil eller Edge. For at tilføje en anden Hermes skal du køre hermes keryx pair på den og scanne koden.</string>
+    <string name="app_whatsnew_look_text_direct">Indstillinger › Udseende har nye tænkestile og fem måder at skifte mellem chats på. Med en nyere keryx-stream kan du i Opdater-panelet under Forbindelse vælge Stabil eller Edge. For at tilføje en anden Hermes skal du køre hermes keryx pair på den og scanne koden.</string>
     <string name="app_whatsnew_look_text">Indstillinger › Udseende har nye tænkestile og fem måder at skifte mellem chats på. Rundvisningen og tipsene til hvert område ligger i Indstillinger › Om.</string>
     <string name="app_whatsnew_more_text">Steder husker, hvor du var, og en chip fører dig tilbage efter en omvej. Lås en færdighed, så din agent ikke kan ændre den. Lys og mørk tilstand har hver deres farver.</string>
     <string name="app_whatsnew_more_title">Små ting</string>
@@ -266,7 +266,7 @@
     <string name="app_hint_runs_text">Jobs efter en tidsplan, som en morgenbriefing eller et natligt tjek. Resultatet af hver kørsel lander her. Spørg din agent, så kan den sætte et op for dig.</string>
     <string name="app_hint_bots_title">Bots</string>
     <string name="app_hint_bots_text">Hver bot er en profil i din Hermes med sin egen hukommelse, færdigheder og chats. Åbn en for at tale med den, eller saml et par stykker i en gruppechat.</string>
-    <string name="app_hint_gateway_title">Din gateway</string>
+    <string name="app_hint_gateway_title">Din forbindelse</string>
     <string name="app_hint_gateway_text">Hvordan det går med den Hermes, du er forbundet til, og hvad der ligger bag: dens model og indstillinger, tidsplan, færdigheder, hukommelse og værktøjer.</string>
     <string name="app_hint_tapin_title">Se den arbejde</string>
     <string name="app_hint_tapin_text">Din agent i arbejde, i fuld skærm: hvad den tænker, de værktøjer den kører, og de hjælpere den sender ud. Du kan også styre den herfra.</string>

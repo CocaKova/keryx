@@ -230,7 +230,7 @@
     <string name="app_tour_bots_text">你的代理的其他設定檔。每個都有自己的記憶、技能和聊天。</string>
     <string name="app_tour_archive_title">搜尋</string>
     <string name="app_tour_archive_text">說過的一切都在這裡，可以在手機上搜尋，即使閘道離線也沒問題。</string>
-    <string name="app_tour_gateway_title">你的閘道</string>
+    <string name="app_tour_gateway_title">你的連線</string>
     <string name="app_tour_gateway_text_demo">連上你自己的 Hermes 後，這裡會顯示連線、模型和版本。你剛才看到的一切在真正的閘道上都一樣：連線你的閘道就能開始使用。</string>
     <string name="app_tour_gateway_text">你的代理及其連線。點這裡開啟它的頁面；設定在底部欄中，本導覽也在那裡。</string>
     <string name="app_tour_gateway_text_direct">連線、模型和 Hermes 版本。輕觸即可前往連線；齒輪會開啟設定，導覽也在那裡。有不只一個 Hermes 嗎？新增後就能在這裡切換。</string>
@@ -249,7 +249,7 @@
     <string name="app_whatsnew_cards_title">淺顯易懂的卡片</string>
     <string name="app_whatsnew_cards_text">任務卡片現在一打開就會顯示目前的進展和下一步要做的事。技術細節仍在「詳細資料」底下。</string>
     <string name="app_whatsnew_look_title">外觀與更新</string>
-    <string name="app_whatsnew_look_text_direct">設定 › 外觀 中有新的思考樣式，以及五種切換聊天的方式。搭配較新的 keryx-stream，閘道的「更新」面板可以選擇 Stable 或 Edge 版本。要新增另一個 Hermes，請在它上面執行 hermes keryx pair 並掃描配對碼。</string>
+    <string name="app_whatsnew_look_text_direct">設定 › 外觀 中有新的思考樣式，以及五種切換聊天的方式。搭配較新的 keryx-stream，連線中的「更新」面板可以選擇 Stable 或 Edge 版本。要新增另一個 Hermes，請在它上面執行 hermes keryx pair 並掃描配對碼。</string>
     <string name="app_whatsnew_look_text">設定 › 外觀 中有新的思考樣式，以及五種切換聊天的方式。導覽和各頁面的提示都在 設定 › 關於 中。</string>
     <string name="app_whatsnew_more_text">各個頁面會記住你看到哪裡，繞到別處後有個小標籤帶你回去。鎖定技能後，代理就無法修改它。淺色和深色模式各自保留自己的顏色。</string>
     <string name="app_whatsnew_more_title">小改進</string>
@@ -264,7 +264,7 @@
     <string name="app_hint_runs_text">按排程進行的工作，例如晨間簡報或夜間檢查。每次執行的結果都會出現在這裡。跟代理說一聲，它就能幫你設定。</string>
     <string name="app_hint_bots_title">機器人</string>
     <string name="app_hint_bots_text">每個機器人都是你的 Hermes 的一個設定檔，有自己的記憶、技能和聊天。開啟一個來跟它對話，或把幾個放進群組聊天。</string>
-    <string name="app_hint_gateway_title">你的閘道</string>
+    <string name="app_hint_gateway_title">你的連線</string>
     <string name="app_hint_gateway_text">你連線的 Hermes 運作狀況如何，以及它背後有什麼：模型與設定、排程、技能、記憶和工具。</string>
     <string name="app_hint_tapin_title">觀看工作過程</string>
     <string name="app_hint_tapin_text">全螢幕觀看代理工作：它在想什麼、執行了哪些工具、派出了哪些幫手。你也可以在這裡引導它。</string>

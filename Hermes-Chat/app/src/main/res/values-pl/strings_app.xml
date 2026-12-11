@@ -236,7 +236,7 @@
     <string name="app_tour_bots_text">Inne profile twojego agenta. Każdy ma własną pamięć, umiejętności i czaty.</string>
     <string name="app_tour_archive_title">Wyszukiwanie</string>
     <string name="app_tour_archive_text">Wszystko, co kiedykolwiek padło, do przeszukania na telefonie — nawet gdy bramka nie działa.</string>
-    <string name="app_tour_gateway_title">Twoja bramka</string>
+    <string name="app_tour_gateway_title">Twoje połączenie</string>
     <string name="app_tour_gateway_text_demo">Z własnym Hermesem pokazuje to połączenie, model i wersję. Wszystko, co tu widać, działa tak samo na prawdziwej bramce: połącz swoją i gotowe.</string>
     <string name="app_tour_gateway_text">Twój agent i jego połączenie. Stuknij tutaj, aby otworzyć jego stronę; Ustawienia są w pasku na dole, tam też jest ten przewodnik.</string>
     <string name="app_tour_gateway_text_direct">Połączenie, model i wersja Hermesa. Stuknij, aby otworzyć Połączenie; zębatka otwiera Ustawienia, gdzie też znajdziesz ten przewodnik. Masz więcej niż jednego Hermesa? Dodaj go i przełączaj się tutaj.</string>
@@ -255,7 +255,7 @@
     <string name="app_whatsnew_cards_title">Karty prostym językiem</string>
     <string name="app_whatsnew_cards_text">Karta zadania otwiera się teraz na tym, co się dzieje, i na jednej rzeczy do zrobienia. Szczegóły techniczne wciąż są pod Szczegółami.</string>
     <string name="app_whatsnew_look_title">Wygląd i aktualizacje</string>
-    <string name="app_whatsnew_look_text_direct">Ustawienia › Wygląd mają nowe style myślenia i pięć sposobów przechodzenia między czatami. Z nowym keryx-stream panel Aktualizacji w Bramce pozwala wybrać wydania Stable albo Edge. Aby dodać kolejnego Hermesa, uruchom na nim hermes keryx pair i zeskanuj kod.</string>
+    <string name="app_whatsnew_look_text_direct">Ustawienia › Wygląd mają nowe style myślenia i pięć sposobów przechodzenia między czatami. Z nowym keryx-stream panel Aktualizacji w Połączeniu pozwala wybrać wydania Stable albo Edge. Aby dodać kolejnego Hermesa, uruchom na nim hermes keryx pair i zeskanuj kod.</string>
     <string name="app_whatsnew_look_text">Ustawienia › Wygląd mają nowe style myślenia i pięć sposobów przechodzenia między czatami. Przewodnik i podpowiedzi są w Ustawienia › O aplikacji.</string>
     <string name="app_whatsnew_more_text">Miejsca pamiętają, gdzie byłeś, a po zboczeniu z drogi żeton zabierze cię z powrotem. Zablokuj umiejętność, aby agent nie mógł jej zmienić. Tryb jasny i ciemny mają własne kolory.</string>
     <string name="app_whatsnew_more_title">Drobiazgi</string>
@@ -270,7 +270,7 @@
     <string name="app_hint_runs_text">Zlecenia według harmonogramu, np. poranne podsumowanie albo nocna kontrola. Wynik każdego uruchomienia trafia tutaj. Poproś agenta, a sam je ustawi.</string>
     <string name="app_hint_bots_title">Boty</string>
     <string name="app_hint_bots_text">Każdy bot to profil twojego Hermesa z własną pamięcią, umiejętnościami i czatami. Otwórz jednego, aby z nim porozmawiać, albo zbierz kilka w czacie grupowym.</string>
-    <string name="app_hint_gateway_title">Twoja bramka</string>
+    <string name="app_hint_gateway_title">Twoje połączenie</string>
     <string name="app_hint_gateway_text">Jak się ma Hermes, z którym masz połączenie, i co za nim stoi: model i ustawienia, harmonogram, umiejętności, pamięć i narzędzia.</string>
     <string name="app_hint_tapin_title">Obserwuj pracę</string>
     <string name="app_hint_tapin_text">Agent przy pracy, na pełnym ekranie: co myśli, jakich narzędzi używa i jakich pomocników wysyła. Stąd też możesz nim kierować.</string>

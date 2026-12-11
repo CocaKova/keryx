@@ -400,7 +400,7 @@
     <string name="settings_pair_from_command">З %1$s на вашому шлюзі — або введіть нижче.</string>
     <string name="settings_pair_pairing_with">Сполучення: %1$s</string>
     <string name="settings_pair_unencrypted">Без шифрування: це звичайний http на адресу в інтернеті. За змоги виконайте сполучення через домашню мережу чи Tailscale.</string>
-    <string name="settings_pair_sign_in_next">Якщо шлюз має сторінку входу, вона відкриється далі. Потім телефон отримає власний токен Link; ключ шлюзу ніколи його не залишає.</string>
+    <string name="settings_pair_sign_in_next">Якщо ваш Hermes має сторінку входу, вона відкриється далі. Потім телефон отримає власний вхід; ключ вашого Hermes ніколи його не залишає.</string>
     <string name="settings_senses_battery">Батарея</string>
     <string name="settings_senses_battery_sub">Рівень заряду та чи під’єднано зарядку</string>
     <string name="settings_senses_time">Місцевий час</string>

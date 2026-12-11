@@ -392,7 +392,7 @@
     <string name="app_tour_archive_title">Búsqueda</string>
     <string name="app_tour_archive_text">Todo lo que se ha dicho, con búsqueda en el teléfono, incluso con la pasarela caída.</string>
     <!-- The gateway is the Hermes server the app talks to. -->
-    <string name="app_tour_gateway_title">Tu pasarela</string>
+    <string name="app_tour_gateway_title">Tu conexión</string>
     <string name="app_tour_gateway_text_demo">Con tu propio Hermes, aquí verás la conexión, el modelo y la versión. Todo lo que acabas de ver funciona igual en una pasarela real: conecta la tuya y estará en marcha.</string>
     <string name="app_tour_gateway_text">Tu agente y su conexión. Toca aquí para ver su página; Ajustes está en la barra de abajo, donde también vive esta guía.</string>
     <string name="app_tour_gateway_text_direct">La conexión, el modelo y la versión de Hermes. Tócalo para ir a Conexión; el engranaje abre Ajustes, donde también está este recorrido. ¿Tienes más de un Hermes? Añádelo y cambia entre ellos aquí.</string>
@@ -418,7 +418,7 @@
     <string name="app_whatsnew_cards_text">Una tarjeta de tarea ahora se abre con lo que está pasando y lo siguiente que hay que hacer. Los detalles técnicos siguen ahí, en Detalles.</string>
     <string name="app_whatsnew_look_title">Aspecto y actualizaciones</string>
     <!-- Keep "keryx-stream" and the command "hermes keryx pair" as is. "Stable" and "Edge" are release channel names. -->
-    <string name="app_whatsnew_look_text_direct">Ajustes › Apariencia tiene nuevos estilos de razonamiento y cinco formas de pasar de un chat a otro. Con un keryx-stream reciente, el panel Actualizar de la Pasarela te deja elegir versiones Stable o Edge. Para añadir otro Hermes, ejecuta hermes keryx pair en él y escanea el código.</string>
+    <string name="app_whatsnew_look_text_direct">Ajustes › Apariencia tiene nuevos estilos de razonamiento y cinco formas de pasar de un chat a otro. Con un keryx-stream reciente, el panel Actualizar de Conexión te deja elegir versiones Stable o Edge. Para añadir otro Hermes, ejecuta hermes keryx pair en él y escanea el código.</string>
     <string name="app_whatsnew_look_text">Ajustes › Apariencia tiene nuevos estilos de razonamiento y cinco formas de pasar de un chat a otro. El recorrido y las pistas de cada sección están en Ajustes › Acerca de.</string>
     <string name="app_whatsnew_more_text">Los espacios recuerdan dónde estabas y una etiqueta te devuelve tras un desvío. Bloquea una habilidad para que tu agente no pueda cambiarla. Los modos claro y oscuro guardan sus propios colores.</string>
     <string name="app_whatsnew_more_title">Pequeños detalles</string>
@@ -434,7 +434,7 @@
     <string name="app_hint_runs_text">Trabajos programados, como un resumen matutino o una revisión nocturna. El resultado de cada ejecución llega aquí. Pídeselo a tu agente y puede configurarte uno.</string>
     <string name="app_hint_bots_title">Bots</string>
     <string name="app_hint_bots_text">Cada bot es un perfil de tu Hermes, con su propia memoria, habilidades y chats. Abre uno para hablarle o junta varios en un chat de grupo.</string>
-    <string name="app_hint_gateway_title">Tu pasarela</string>
+    <string name="app_hint_gateway_title">Tu conexión</string>
     <string name="app_hint_gateway_text">Cómo está el Hermes al que estás conectado y qué hay detrás: su modelo y ajustes, programación, habilidades, memoria y herramientas.</string>
     <!-- Name of a full-screen view of the agent at work. -->
     <string name="app_hint_tapin_title">Míralo trabajar</string>
