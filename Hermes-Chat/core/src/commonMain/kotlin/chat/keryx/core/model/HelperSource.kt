@@ -100,9 +100,37 @@ data class HelperSummary(
 
 object HelperTree {
 
-    /** Above this many helpers in one place, a view should lead with the [summarize] line and
-     *  show [visible] rather than every row. */
-    const val BIG_FAN_OUT = 6
+    /** At this many helpers in one batch they braid into one strand with the [summarize] line
+     *  (owner, 12-11: "5 or more"); fewer each get their own thread. */
+    const val BRAID_AT = 5
+
+    /** How many rows a list leads with when it can't show every helper ([visible]). */
+    const val BIG_FAN_OUT = BRAID_AT
+
+    /** Whether a batch of [count] helpers is drawn as one braided strand. */
+    fun braids(count: Int): Boolean = count >= BRAID_AT
+
+    /**
+     * Each helper's palette slot ([palette] = 6 herald slots), stable and distinct within a group:
+     * a helper takes its hashed slot unless one before it already holds it, then the next free
+     * one — the herald rule ([Heralds.assignSlots]). Order matters, so a helper keeps its colour
+     * as later ones join; the same group (a batch in the chat, a chat's crew) gets the same
+     * colours wherever it is drawn. Past [palette] helpers, slots repeat.
+     */
+    fun hueSlots(keys: List<String>, palette: Int = 6): Map<String, Int> {
+        val taken = HashSet<Int>()
+        val out = LinkedHashMap<String, Int>()
+        for (k in keys) {
+            if (k in out) continue
+            var slot = Heralds.stableHash(k) % palette
+            var tries = 0
+            while (slot in taken && tries < palette) { slot = (slot + 1) % palette; tries++ }
+            if (taken.size >= palette) taken.clear()
+            taken += slot
+            out[k] = slot
+        }
+        return out
+    }
 
     /**
      * Hang each helper under the helper that sent it ([Delegation.parentId]). A helper whose

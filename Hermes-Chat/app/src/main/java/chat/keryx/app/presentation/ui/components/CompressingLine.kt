@@ -47,8 +47,19 @@ fun CompressingLine(
     color: androidx.compose.ui.graphics.Color? = null,
     /** A compression, said aloud; otherwise the bar's own line already says what runs. */
     compressing: Boolean = true,
+    /**
+     * Helpers in flight (3.2, design B): the line splits into one 1.5 dp strand per helper, in
+     * its colour, each sweeping on its own phase; a strand leaves when its helper lands. Up to
+     * four; five or more braid in the chat and the bar keeps one strand in [color]. A
+     * compression always wins: it is the single line, as before.
+     */
+    strands: List<androidx.compose.ui.graphics.Color> = emptyList(),
 ) {
     if (!active) return
+    if (!compressing && strands.isNotEmpty() && strands.size < chat.keryx.core.model.HelperTree.BRAID_AT) {
+        HelperStrands(strands, modifier)
+        return
+    }
     val reduced by rememberReducedMotion()
     val accent by androidx.compose.animation.animateColorAsState(
         color ?: MaterialTheme.colorScheme.primary, label = "workLineTint",
@@ -82,5 +93,43 @@ fun CompressingLine(
             topLeft = Offset(-segment + (size.width + segment) * sweep, 0f),
             size = Size(segment, size.height),
         )
+    }
+}
+
+/** One strand per helper along the bar's foot, each its own sweep, drawn over the bar's edge. */
+@Composable
+private fun HelperStrands(strands: List<androidx.compose.ui.graphics.Color>, modifier: Modifier) {
+    val reduced by rememberReducedMotion()
+    val gap = 1.dp
+    val each = 1.5.dp
+    val total = each * strands.size + gap * (strands.size - 1)
+    val line = modifier
+        .fillMaxWidth()
+        .layout { measurable, constraints ->
+            val placeable = measurable.measure(constraints)
+            layout(placeable.width, 0) { placeable.place(0, -placeable.height) }
+        }
+        .height(total)
+    val sweep = if (reduced) null else rememberInfiniteTransition(label = "strands").animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(tween(SWEEP_MS * 3 / 2, easing = LinearEasing), RepeatMode.Restart),
+        label = "strandSweep",
+    )
+    Canvas(line) {
+        val h = each.toPx()
+        val g = gap.toPx()
+        strands.forEachIndexed { i, c ->
+            val top = i * (h + g)
+            drawRect(c.copy(alpha = 0.18f), topLeft = Offset(0f, top), size = Size(size.width, h))
+            if (sweep == null) {
+                drawRect(c, topLeft = Offset(0f, top), size = Size(size.width, h))
+            } else {
+                // Each strand on its own phase, so they read as separate threads, not one band.
+                val t = (sweep.value + i * 0.23f) % 1f
+                val segment = size.width * SEGMENT
+                drawRect(c, topLeft = Offset(-segment + (size.width + segment) * t, top), size = Size(segment, h))
+            }
+        }
     }
 }

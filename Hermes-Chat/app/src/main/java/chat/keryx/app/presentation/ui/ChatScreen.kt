@@ -634,7 +634,19 @@ fun ChatScreen(
     var dictation by remember { mutableStateOf(DictationPhase.IDLE) }
     DisposableEffect(Unit) { onDispose { voiceRecorder.cancel() } }
     // The bar's working line belongs to this screen's turn: gone with the screen.
-    DisposableEffect(Unit) { onDispose { viewModel.barWork.value = null } }
+    DisposableEffect(Unit) { onDispose { viewModel.barWork.value = null; viewModel.barHelpers.value = emptyList() } }
+    // The helpers in flight here, for the top bar's strands (3.2).
+    val flyingHelpers = remember(renderItems) {
+        renderItems.asSequence()
+            .filterIsInstance<ChatRenderItem.ToolRun>()
+            .flatMap { it.entries.asSequence() }
+            .filterIsInstance<chat.keryx.app.presentation.ui.components.ToolRunEntry.Delegated>()
+            .map { it.run }
+            .filter { it.running }
+            .distinctBy { it.key }
+            .toList()
+    }
+    LaunchedEffect(flyingHelpers) { viewModel.barHelpers.value = flyingHelpers }
 
     fun insertTranscript(transcript: String) {
         val t = transcript.trim()
@@ -973,6 +985,7 @@ fun ChatScreen(
         val listening = mascotStyle && drafting && !awaitingReply && !streamShown &&
             typingHumans.isEmpty() && currentRoom != null
         val heardDraft: () -> Int = remember(composerField) { { composerField.text.length } }
+        val openCrew: (() -> Unit)? = if (viewModel.transportIsDirect) remember { { viewModel.requestSpace("crew") } } else null
         androidx.compose.runtime.CompositionLocalProvider(
             chat.keryx.app.presentation.ui.components.LocalTurnRates provides turnRates,
             chat.keryx.app.presentation.ui.components.LocalSandPour provides sandPour,
@@ -982,6 +995,8 @@ fun ChatScreen(
             chat.keryx.app.presentation.ui.components.LocalToolShotLoader provides toolShotLoader,
             // Files the turn's tools wrote, at the end of the turn (3.2).
             chat.keryx.app.presentation.ui.components.LocalOutputAccess provides outputAccess,
+            // The helper trunk's way into Crew (3.2); direct door only, where Crew has data.
+            chat.keryx.app.presentation.ui.components.LocalOpenCrew provides openCrew,
             // The Mascot loading style wears this chat's agent (3.2).
             chat.keryx.app.presentation.ui.components.LocalWorkingFace provides workingFace,
         ) {
@@ -1821,11 +1836,18 @@ fun ChatScreen(
             .map { it.run }
             .firstOrNull { it.key == picked.key }
             ?: picked
+        // The colour it wears in its batch (3.2): the sheet is the thread it grew from.
+        val batch = renderItems.asSequence()
+            .filterIsInstance<ChatRenderItem.ToolRun>()
+            .map { run -> run.entries.filterIsInstance<chat.keryx.app.presentation.ui.components.ToolRunEntry.Delegated>().map { it.run.key } }
+            .firstOrNull { picked.key in it } ?: listOf(picked.key)
+        val hue = chat.keryx.app.presentation.ui.components.rememberHelperHues(batch)[picked.key]
         chat.keryx.app.presentation.ui.components.SubagentSessionSheet(
             run = live,
             fetch = { id -> viewModel.hub.sessionMessages(id) },
             onDismiss = { openSubagent = null },
             crew = viewModel.turns.crewControls(openSubagentRoom),
+            hue = hue,
         )
     }
 }

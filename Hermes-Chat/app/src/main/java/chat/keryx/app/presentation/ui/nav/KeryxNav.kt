@@ -64,6 +64,9 @@ sealed interface KeryxDest {
     /** Bot Mode (2.8): the roster of profiles, each one tap from its forever-chat. Direct door only. */
     data object Bots : KeryxDest { override val route = "bots" }
 
+    /** Crew (3.2): every helper out right now, by the chat that sent it; pause, stop. */
+    data object Crew : KeryxDest { override val route = "crew" }
+
     /** The machine (2.10): status on the landing, then spokes — controls, jobs, sessions,
      *  skills, tools. Was two doors, Gateway and Workshop, from 2.5 to 2.9. */
     data object Gateway : KeryxDest { override val route = "gateway" }
@@ -131,7 +134,7 @@ sealed interface KeryxDest {
     }
 
     companion object {
-        private val all = listOf(Archive, Missions, Projects, Shipyard, Runs, Bots, Gateway, Settings, TapIn)
+        private val all = listOf(Archive, Missions, Projects, Shipyard, Runs, Bots, Crew, Gateway, Settings, TapIn)
 
         /**
          * Legacy route names that must keep resolving. A saved back stack written by 2.4 — or an

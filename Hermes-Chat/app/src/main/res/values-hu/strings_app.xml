@@ -293,4 +293,30 @@
     </plurals>
     <string name="app_crew_landed_failed">%1$s · %2$d sikertelen</string>
     <string name="app_helper_refine_goal">Memória és készségek finomítása</string>
+    <plurals name="h37_helpers">
+        <item quantity="one">%d segítő</item>
+        <item quantity="other">%d segítő</item>
+    </plurals>
+    <plurals name="h37_helpers_working">
+        <item quantity="one">%d segítő dolgozik</item>
+        <item quantity="other">%d segítő dolgozik</item>
+    </plurals>
+    <plurals name="h37_steps">
+        <item quantity="one">%d lépés</item>
+        <item quantity="other">%d lépés</item>
+    </plurals>
+    <string name="h37_done">%d kész</string>
+    <string name="h37_review">ÁTNÉZÉS</string>
+    <string name="h37_fan_out">Koppints a szétterítéshez</string>
+    <string name="h37_braid_again">Fond össze újra</string>
+    <string name="h37_picked_up">Újra felvéve</string>
+    <string name="h37_crew">Csapat</string>
+    <string name="h37_unfold">Koppints a kinyitáshoz</string>
+    <string name="h37_ask_more">Kérdezd tovább</string>
+    <string name="h37_asked">Kérdés ide: %1$s: %2$s</string>
+    <string name="h37_asked_helper">egy segítő</string>
+    <string name="h37_crew_pause">Új segítők szüneteltetése</string>
+    <string name="h37_crew_pause_sub">A futók befejezik a munkájukat</string>
+    <string name="h37_crew_empty">Most egy segítő sem dolgozik.</string>
+    <string name="h37_crew_untitled">Egy csevegés</string>
 </resources>

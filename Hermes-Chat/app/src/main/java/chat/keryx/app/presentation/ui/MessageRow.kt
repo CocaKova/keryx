@@ -139,6 +139,15 @@ internal fun MessageRow(
         )
         return
     }
+    // A follow-up Keryx asked a finished helper (3.2): the prompt is written for the agent, so
+    // the chat shows what you asked, as a small note on the page — "Asked <goal>: <text>".
+    if (message.sender == SenderType.ME) {
+        val followUp = remember(message.content) { chat.keryx.core.protocol.CrewWire.parseFollowUp(message.content) }
+        if (followUp != null) {
+            chat.keryx.app.presentation.ui.components.FollowUpNote(followUp)
+            return
+        }
+    }
     // Automated telemetry never gets a chat bubble: it renders as a quiet, low-contrast block (or
     // nothing at all when telemetry is hidden).
     val isTelem = remember(message.content, message.sender) {

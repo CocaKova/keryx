@@ -132,7 +132,23 @@ class HelperSourceTest {
         assertFalse(s.allLanded)
         val shown = HelperTree.visible(many)
         assertEquals(HelperTree.BIG_FAN_OUT, shown.size)
-        assertEquals(listOf("t5", "t10", "t15", "t20", "t7", "t14"), shown.map { it.key })
+        assertEquals(listOf("t5", "t10", "t15", "t20", "t7"), shown.map { it.key })
         assertEquals(3, HelperTree.visible(many.take(3)).size)
+    }
+
+    @Test
+    fun five_helpers_braid_four_do_not() {
+        assertEquals(false, HelperTree.braids(4))
+        assertEquals(true, HelperTree.braids(5))
+        assertEquals(5, HelperTree.BRAID_AT)
+    }
+
+    @Test
+    fun a_group_of_up_to_six_never_shares_a_colour_and_keeps_it_as_others_join() {
+        val keys = listOf("sa-1", "sa-2", "sa-3", "sa-4", "sa-5", "sa-6")
+        val slots = HelperTree.hueSlots(keys)
+        assertEquals(6, slots.values.toSet().size)
+        val firstThree = HelperTree.hueSlots(keys.take(3))
+        for (k in keys.take(3)) assertEquals(firstThree[k], slots[k])
     }
 }

@@ -293,4 +293,30 @@
     </plurals>
     <string name="app_crew_landed_failed">%1$s · %2$d απέτυχαν</string>
     <string name="app_helper_refine_goal">Βελτίωση μνήμης και δεξιοτήτων</string>
+    <plurals name="h37_helpers">
+        <item quantity="one">%d βοηθός</item>
+        <item quantity="other">%d βοηθοί</item>
+    </plurals>
+    <plurals name="h37_helpers_working">
+        <item quantity="one">%d βοηθός δουλεύει</item>
+        <item quantity="other">%d βοηθοί δουλεύουν</item>
+    </plurals>
+    <plurals name="h37_steps">
+        <item quantity="one">%d βήμα</item>
+        <item quantity="other">%d βήματα</item>
+    </plurals>
+    <string name="h37_done">%d ολοκληρώθηκαν</string>
+    <string name="h37_review">ΕΛΕΓΧΟΣ</string>
+    <string name="h37_fan_out">Πατήστε για ανάπτυξη</string>
+    <string name="h37_braid_again">Πλέξτε τα ξανά</string>
+    <string name="h37_picked_up">Συνεχίστηκε ξανά</string>
+    <string name="h37_crew">Πλήρωμα</string>
+    <string name="h37_unfold">Πατήστε για ανάπτυξη</string>
+    <string name="h37_ask_more">Ρωτήστε κι άλλο</string>
+    <string name="h37_asked">Ερώτηση στο %1$s: %2$s</string>
+    <string name="h37_asked_helper">έναν βοηθό</string>
+    <string name="h37_crew_pause">Παύση νέων βοηθών</string>
+    <string name="h37_crew_pause_sub">Όσοι τρέχουν ολοκληρώνουν τη δουλειά τους</string>
+    <string name="h37_crew_empty">Κανένας βοηθός δεν δουλεύει τώρα.</string>
+    <string name="h37_crew_untitled">Μια συνομιλία</string>
 </resources>

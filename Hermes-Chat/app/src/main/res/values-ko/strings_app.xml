@@ -290,4 +290,27 @@
     </plurals>
     <string name="app_crew_landed_failed">%1$s · %2$d명 실패</string>
     <string name="app_helper_refine_goal">기억과 스킬을 다듬는 중</string>
+    <plurals name="h37_helpers">
+        <item quantity="other">도우미 %d명</item>
+    </plurals>
+    <plurals name="h37_helpers_working">
+        <item quantity="other">도우미 %d명 작업 중</item>
+    </plurals>
+    <plurals name="h37_steps">
+        <item quantity="other">%d단계</item>
+    </plurals>
+    <string name="h37_done">%d개 완료</string>
+    <string name="h37_review">검토</string>
+    <string name="h37_fan_out">탭하여 펼치기</string>
+    <string name="h37_braid_again">다시 엮기</string>
+    <string name="h37_picked_up">다시 이어받음</string>
+    <string name="h37_crew">크루</string>
+    <string name="h37_unfold">탭하여 펼치기</string>
+    <string name="h37_ask_more">더 물어보기</string>
+    <string name="h37_asked">%1$s에게 질문: %2$s</string>
+    <string name="h37_asked_helper">도우미</string>
+    <string name="h37_crew_pause">새 도우미 일시정지</string>
+    <string name="h37_crew_pause_sub">실행 중인 도우미는 작업을 마칩니다</string>
+    <string name="h37_crew_empty">지금 일하는 도우미가 없습니다.</string>
+    <string name="h37_crew_untitled">채팅</string>
 </resources>

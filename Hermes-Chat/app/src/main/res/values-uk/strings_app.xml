@@ -278,4 +278,36 @@
     </plurals>
     <string name="app_crew_landed_failed">%1$s · не вдалося: %2$d</string>
     <string name="app_helper_refine_goal">Уточнення пам’яті та навичок</string>
+    <plurals name="h37_helpers">
+        <item quantity="one">%d помічник</item>
+        <item quantity="few">%d помічники</item>
+        <item quantity="many">%d помічників</item>
+        <item quantity="other">%d помічника</item>
+    </plurals>
+    <plurals name="h37_helpers_working">
+        <item quantity="one">Працює %d помічник</item>
+        <item quantity="few">Працюють %d помічники</item>
+        <item quantity="many">Працюють %d помічників</item>
+        <item quantity="other">Працюють %d помічника</item>
+    </plurals>
+    <plurals name="h37_steps">
+        <item quantity="one">%d крок</item>
+        <item quantity="few">%d кроки</item>
+        <item quantity="many">%d кроків</item>
+        <item quantity="other">%d кроку</item>
+    </plurals>
+    <string name="h37_done">Готово: %d</string>
+    <string name="h37_review">ПЕРЕВІРКА</string>
+    <string name="h37_fan_out">Торкніться, щоб розгорнути</string>
+    <string name="h37_braid_again">Сплести знову</string>
+    <string name="h37_picked_up">Знову в роботі</string>
+    <string name="h37_crew">Команда</string>
+    <string name="h37_unfold">Торкніться, щоб розкрити</string>
+    <string name="h37_ask_more">Запитати ще</string>
+    <string name="h37_asked">Питання для %1$s: %2$s</string>
+    <string name="h37_asked_helper">помічника</string>
+    <string name="h37_crew_pause">Призупинити нових помічників</string>
+    <string name="h37_crew_pause_sub">Ті, що працюють, завершать роботу</string>
+    <string name="h37_crew_empty">Зараз помічники не працюють.</string>
+    <string name="h37_crew_untitled">Чат</string>
 </resources>

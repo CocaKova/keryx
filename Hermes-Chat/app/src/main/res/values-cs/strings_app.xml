@@ -299,4 +299,36 @@
     </plurals>
     <string name="app_crew_landed_failed">%1$s · %2$d selhalo</string>
     <string name="app_helper_refine_goal">Zpřesňování paměti a dovedností</string>
+    <plurals name="h37_helpers">
+        <item quantity="one">%d pomocník</item>
+        <item quantity="few">%d pomocníci</item>
+        <item quantity="many">%d pomocníka</item>
+        <item quantity="other">%d pomocníků</item>
+    </plurals>
+    <plurals name="h37_helpers_working">
+        <item quantity="one">Pracuje %d pomocník</item>
+        <item quantity="few">Pracují %d pomocníci</item>
+        <item quantity="many">Pracuje %d pomocníka</item>
+        <item quantity="other">Pracuje %d pomocníků</item>
+    </plurals>
+    <plurals name="h37_steps">
+        <item quantity="one">%d krok</item>
+        <item quantity="few">%d kroky</item>
+        <item quantity="many">%d kroku</item>
+        <item quantity="other">%d kroků</item>
+    </plurals>
+    <string name="h37_done">%d hotovo</string>
+    <string name="h37_review">KONTROLA</string>
+    <string name="h37_fan_out">Klepnutím je rozvinete</string>
+    <string name="h37_braid_again">Znovu je splést</string>
+    <string name="h37_picked_up">Znovu převzato</string>
+    <string name="h37_crew">Posádka</string>
+    <string name="h37_unfold">Klepnutím rozbalíte</string>
+    <string name="h37_ask_more">Zeptat se dál</string>
+    <string name="h37_asked">Dotaz pro %1$s: %2$s</string>
+    <string name="h37_asked_helper">pomocníka</string>
+    <string name="h37_crew_pause">Pozastavit nové pomocníky</string>
+    <string name="h37_crew_pause_sub">Běžící svou práci dokončí</string>
+    <string name="h37_crew_empty">Právě teď nepracuje žádný pomocník.</string>
+    <string name="h37_crew_untitled">Chat</string>
 </resources>

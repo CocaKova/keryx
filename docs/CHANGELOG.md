@@ -5,6 +5,43 @@ each entry's facts cross-checked against the shipped source. Some versions never
 marked, and their numbers come from the version header in their own plan doc plus the commit that names
 them.
 
+## 3.2.0-beta.37 · versionCode 205 (pre-release)
+
+- **Helpers are threads now.** When the agent sends out helpers, each one hangs off a fine line
+  under the reply in its own colour, with no box around it. While it works, a small light travels
+  along under its goal and its newest step shows below. When it finishes, the light stops as a knot
+  that pops once with a small ring, and its answer appears in its place. The phone buzzes once when
+  the whole batch is back, not once per helper. Light and dark look the same; only the colours change.
+- **Five or more helpers braid into one strand.** It reads "7 helpers · 3 done", with a dot for
+  each: filled when done, breathing while working, red if it failed. Tap to fan them out into
+  separate threads, and "Braid them again" to fold them back.
+- **You can see how each helper ended.** A failed helper's thread turns red and says why. A
+  stopped one ends dashed. One the agent picked up again is dashed amber and says "Picked up
+  again". Helpers sent by `/review` carry a small REVIEW label, and a helper's own helpers hang
+  one step in under it.
+- **The top bar shows helpers too.** While helpers work, the bar's bottom line splits into one
+  thin strand per helper, in their colours (one strand if there are five or more), and each strand
+  leaves as its helper lands. With no turn running, the bar's second line reads "3 helpers
+  working · 1:12".
+- **A helper's page is its thread, continued.** Tap a helper to see its goal, steps, time and
+  tokens, its steps as beads you can tap to unfold, and its answer on the knot. Its own
+  conversation reads like a chat: what it said is on the page, what it was asked is in a bubble.
+  The bar at the bottom steers it while it works, and once it's done it asks it a follow-up. The
+  page drags away.
+- **Follow-ups read as notes.** A follow-up you send a finished helper shows in the chat as
+  "Asked <its goal>: <your words>", not as the long instruction Keryx sends the agent.
+- **Crew: every helper out, in one place.** Open it from the drawer, or from "Crew ›" over a
+  chat's helpers. Helpers are grouped by the chat that sent them, under that agent's face, each
+  with a Stop button (it asks first). One switch pauses new helpers on every agent; the running
+  ones finish their work. Chats with helpers out show a small thread mark and a count in the
+  drawer, and the drawer's top row says how many are working.
+- **Helpers come back after a restart.** Close Keryx mid-batch and reopen it: the helpers still
+  working are back under their reply, read from Hermes.
+- **Every kind of helper shows up.** Helpers from `/review`, `/bg`, `/moa` and `/refine` all
+  appear as threads, the same as helpers the agent sends during a turn.
+- **Helpers in bot chats go to the right place.** Steering, stopping and following up on a helper
+  in a bot's chat now reaches that bot, not the default agent.
+
 ## 3.2.0-beta.36 · versionCode 204 (pre-release)
 
 - **Tapping a bot only opens its chat.** A bot with no chat yet got one made and a hello sent in

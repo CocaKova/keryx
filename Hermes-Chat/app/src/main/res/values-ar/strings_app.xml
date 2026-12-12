@@ -305,4 +305,42 @@
     </plurals>
     <string name="app_crew_landed_failed">%1$s · فشل %2$d</string>
     <string name="app_helper_refine_goal">تحسين الذاكرة والمهارات</string>
+    <plurals name="h37_helpers">
+        <item quantity="zero">%d مساعد</item>
+        <item quantity="one">مساعد واحد</item>
+        <item quantity="two">مساعدان</item>
+        <item quantity="few">%d مساعدين</item>
+        <item quantity="many">%d مساعدًا</item>
+        <item quantity="other">%d مساعد</item>
+    </plurals>
+    <plurals name="h37_helpers_working">
+        <item quantity="zero">%d مساعد يعمل</item>
+        <item quantity="one">مساعد واحد يعمل</item>
+        <item quantity="two">مساعدان يعملان</item>
+        <item quantity="few">%d مساعدين يعملون</item>
+        <item quantity="many">%d مساعدًا يعملون</item>
+        <item quantity="other">%d مساعد يعملون</item>
+    </plurals>
+    <plurals name="h37_steps">
+        <item quantity="zero">%d خطوة</item>
+        <item quantity="one">خطوة واحدة</item>
+        <item quantity="two">خطوتان</item>
+        <item quantity="few">%d خطوات</item>
+        <item quantity="many">%d خطوة</item>
+        <item quantity="other">%d خطوة</item>
+    </plurals>
+    <string name="h37_done">اكتمل %d</string>
+    <string name="h37_review">مراجعة</string>
+    <string name="h37_fan_out">انقر لفردها</string>
+    <string name="h37_braid_again">اجدلها مجددًا</string>
+    <string name="h37_picked_up">استُؤنف</string>
+    <string name="h37_crew">الطاقم</string>
+    <string name="h37_unfold">انقر للفتح</string>
+    <string name="h37_ask_more">اسأله المزيد</string>
+    <string name="h37_asked">سُئل %1$s: %2$s</string>
+    <string name="h37_asked_helper">مساعد</string>
+    <string name="h37_crew_pause">أوقف المساعدين الجدد</string>
+    <string name="h37_crew_pause_sub">الجارية تُكمل عملها</string>
+    <string name="h37_crew_empty">لا مساعدين يعملون الآن.</string>
+    <string name="h37_crew_untitled">محادثة</string>
 </resources>

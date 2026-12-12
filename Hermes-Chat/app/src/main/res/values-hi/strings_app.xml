@@ -272,4 +272,30 @@
     </plurals>
     <string name="app_crew_landed_failed">%1$s · %2$d विफल</string>
     <string name="app_helper_refine_goal">स्मृति और कौशल निखारे जा रहे हैं</string>
+    <plurals name="h37_helpers">
+        <item quantity="one">%d सहायक</item>
+        <item quantity="other">%d सहायक</item>
+    </plurals>
+    <plurals name="h37_helpers_working">
+        <item quantity="one">%d सहायक काम कर रहा है</item>
+        <item quantity="other">%d सहायक काम कर रहे हैं</item>
+    </plurals>
+    <plurals name="h37_steps">
+        <item quantity="one">%d चरण</item>
+        <item quantity="other">%d चरण</item>
+    </plurals>
+    <string name="h37_done">%d पूरे</string>
+    <string name="h37_review">समीक्षा</string>
+    <string name="h37_fan_out">फैलाने के लिए टैप करें</string>
+    <string name="h37_braid_again">फिर से गूँथें</string>
+    <string name="h37_picked_up">फिर से शुरू</string>
+    <string name="h37_crew">टीम</string>
+    <string name="h37_unfold">खोलने के लिए टैप करें</string>
+    <string name="h37_ask_more">और पूछें</string>
+    <string name="h37_asked">%1$s से पूछा: %2$s</string>
+    <string name="h37_asked_helper">एक सहायक</string>
+    <string name="h37_crew_pause">नए सहायक रोकें</string>
+    <string name="h37_crew_pause_sub">चल रहे सहायक अपना काम पूरा करेंगे</string>
+    <string name="h37_crew_empty">अभी कोई सहायक काम नहीं कर रहा।</string>
+    <string name="h37_crew_untitled">एक चैट</string>
 </resources>

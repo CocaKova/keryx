@@ -520,6 +520,17 @@ fun ToolTheaterRun(
     val added = enriched.values.sumOf { it.added }
     val removed = enriched.values.sumOf { it.removed }
 
+    // Helpers are written on the page (3.2, design B): a run that is nothing but helpers (the
+    // flying row, a landed helper, a background report) is just their threads, no header pill;
+    // a run that also called tools keeps its header and hangs the threads under it, folded or
+    // not, the way bot-to-bot deliveries stay on the page.
+    if (wings.isNotEmpty() && run.entries.all { it is ToolRunEntry.Delegated }) {
+        Column(Modifier.widthIn(max = 340.dp)) {
+            DelegationWings(wings, live = active || wings.any { it.running }, baseColor = baseColor, onOpen = onOpenSubagent)
+        }
+        return
+    }
+
     Column(
         horizontalAlignment = Alignment.Start,
         // No animateContentSize here (3.0): the body's own reveal already animates the height,
@@ -613,6 +624,12 @@ fun ToolTheaterRun(
             }
         }
 
+        if (wings.isNotEmpty()) {
+            Column(Modifier.padding(top = 4.dp, start = 8.dp)) {
+                DelegationWings(wings, live = active || wings.any { it.running }, baseColor = baseColor, onOpen = onOpenSubagent)
+            }
+        }
+
         // Folded, the run still shows its newest screenshot under the header (3.1): a run of
         // clicks and captures is mostly "what's on the screen now", and that shouldn't need a
         // tap. Open, each step shows its own instead.
@@ -656,17 +673,10 @@ fun ToolTheaterRun(
                 }
                 val stepRows = remember(run.entries, consumed, deliveryIdx) {
                     buildList {
-                        var inWings = false
                         run.entries.forEachIndexed { i, entry ->
                             if (i in consumed || i in deliveryIdx) return@forEachIndexed
-                            if (entry is ToolRunEntry.Delegated) {
-                                // Consecutive wings are one dispatch — one rail, not one header per wing.
-                                if (!inWings) add(i)
-                                inWings = true
-                            } else {
-                                inWings = false
-                                add(i)
-                            }
+                            // Helpers are drawn on the page under the header (3.2), not in the steps.
+                            if (entry !is ToolRunEntry.Delegated) add(i)
                         }
                     }
                 }
@@ -679,13 +689,6 @@ fun ToolTheaterRun(
                     items(stepRows.size, key = { stepRows[it] }) { row ->
                         val i = stepRows[row]
                         val entry = run.entries[i]
-                        if (entry is ToolRunEntry.Delegated) {
-                            val group = run.entries.drop(i)
-                                .takeWhile { it is ToolRunEntry.Delegated }
-                                .map { (it as ToolRunEntry.Delegated).run }
-                            DelegationWings(group, live = active, baseColor = baseColor, onOpen = onOpenSubagent)
-                            return@items
-                        }
                         when (entry) {
                             is ToolRunEntry.Call -> ToolTheaterRow(
                                 entry.call,

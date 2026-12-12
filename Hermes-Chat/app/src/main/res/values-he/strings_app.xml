@@ -296,4 +296,33 @@
     </plurals>
     <string name="app_crew_landed_failed">%1$s · %2$d נכשלו</string>
     <string name="app_helper_refine_goal">מחדד זיכרון ומיומנויות</string>
+    <plurals name="h37_helpers">
+        <item quantity="one">עוזר %d</item>
+        <item quantity="two">%d עוזרים</item>
+        <item quantity="other">%d עוזרים</item>
+    </plurals>
+    <plurals name="h37_helpers_working">
+        <item quantity="one">עוזר %d עובד</item>
+        <item quantity="two">%d עוזרים עובדים</item>
+        <item quantity="other">%d עוזרים עובדים</item>
+    </plurals>
+    <plurals name="h37_steps">
+        <item quantity="one">צעד %d</item>
+        <item quantity="two">%d צעדים</item>
+        <item quantity="other">%d צעדים</item>
+    </plurals>
+    <string name="h37_done">%d הושלמו</string>
+    <string name="h37_review">סקירה</string>
+    <string name="h37_fan_out">הקישו כדי לפרוש</string>
+    <string name="h37_braid_again">לקלוע אותם שוב</string>
+    <string name="h37_picked_up">חודש שוב</string>
+    <string name="h37_crew">צוות</string>
+    <string name="h37_unfold">הקישו כדי לפתוח</string>
+    <string name="h37_ask_more">לשאול עוד</string>
+    <string name="h37_asked">נשאל %1$s: %2$s</string>
+    <string name="h37_asked_helper">עוזר</string>
+    <string name="h37_crew_pause">השהיית עוזרים חדשים</string>
+    <string name="h37_crew_pause_sub">הפועלים יסיימו את עבודתם</string>
+    <string name="h37_crew_empty">אין עוזרים פעילים כרגע.</string>
+    <string name="h37_crew_untitled">צ׳אט</string>
 </resources>

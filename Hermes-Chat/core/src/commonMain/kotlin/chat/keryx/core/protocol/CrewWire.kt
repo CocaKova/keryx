@@ -163,4 +163,21 @@ object CrewWire {
             "delegate_task(action='continue', subagent_id='$subagentId', message=...) with this message, " +
             "then tell me what it says.\n\n${message.trim()}"
     }
+
+    /** A follow-up Keryx sent, read back out of the chat: who it went to and what was asked. */
+    data class FollowUp(val subagentId: String, val goal: String, val message: String)
+
+    private val FOLLOW_UP = Regex(
+        """^Follow up with your finished helper (\S+?)(?: \("(.*?)"\))?: call delegate_task\(action='continue'.*?then tell me what it says\.\s*\n\n(.*)$""",
+        RegexOption.DOT_MATCHES_ALL,
+    )
+
+    /**
+     * The inverse of [followUpPrompt], so the chat can show the request as a small note
+     * ("Asked … : …") rather than as model-facing text in your voice. Null for anything else.
+     */
+    fun parseFollowUp(text: String): FollowUp? {
+        val m = FOLLOW_UP.find(text.trim()) ?: return null
+        return FollowUp(m.groupValues[1], m.groupValues[2], m.groupValues[3].trim())
+    }
 }

@@ -150,4 +150,17 @@ class CrewWireTest {
         assertEquals(listOf("d#1", "d#2"), since.map { it.key })
         assertEquals(1, since.count { it.state == DelegationState.FAILED })
     }
+
+    @Test
+    fun a_follow_up_reads_back_out_of_the_chat() {
+        val p = CrewWire.followUpPrompt("sa-1", "read the logs", "does it\nretry?")
+        val f = CrewWire.parseFollowUp(p)!!
+        assertEquals("sa-1", f.subagentId)
+        assertEquals("read the logs", f.goal)
+        assertEquals("does it\nretry?", f.message)
+        val bare = CrewWire.parseFollowUp(CrewWire.followUpPrompt("sa-2", "", "x"))!!
+        assertEquals("", bare.goal)
+        assertEquals("x", bare.message)
+        assertEquals(null, CrewWire.parseFollowUp("Follow up with me later"))
+    }
 }

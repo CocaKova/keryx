@@ -290,4 +290,27 @@
     </plurals>
     <string name="app_crew_landed_failed">%1$s · ล้มเหลว %2$d ราย</string>
     <string name="app_helper_refine_goal">กำลังปรับปรุงความจำและทักษะ</string>
+    <plurals name="h37_helpers">
+        <item quantity="other">ผู้ช่วย %d ตัว</item>
+    </plurals>
+    <plurals name="h37_helpers_working">
+        <item quantity="other">ผู้ช่วย %d ตัวกำลังทำงาน</item>
+    </plurals>
+    <plurals name="h37_steps">
+        <item quantity="other">%d ขั้นตอน</item>
+    </plurals>
+    <string name="h37_done">เสร็จ %d</string>
+    <string name="h37_review">รีวิว</string>
+    <string name="h37_fan_out">แตะเพื่อกางออก</string>
+    <string name="h37_braid_again">ถักรวมอีกครั้ง</string>
+    <string name="h37_picked_up">กลับมาทำต่อ</string>
+    <string name="h37_crew">ทีม</string>
+    <string name="h37_unfold">แตะเพื่อกาง</string>
+    <string name="h37_ask_more">ถามเพิ่ม</string>
+    <string name="h37_asked">ถาม %1$s: %2$s</string>
+    <string name="h37_asked_helper">ผู้ช่วย</string>
+    <string name="h37_crew_pause">หยุดผู้ช่วยใหม่ชั่วคราว</string>
+    <string name="h37_crew_pause_sub">ตัวที่ทำงานอยู่จะทำงานให้เสร็จ</string>
+    <string name="h37_crew_empty">ตอนนี้ไม่มีผู้ช่วยทำงานอยู่</string>
+    <string name="h37_crew_untitled">แชต</string>
 </resources>

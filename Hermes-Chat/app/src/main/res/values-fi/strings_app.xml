@@ -293,4 +293,30 @@
     </plurals>
     <string name="app_crew_landed_failed">%1$s · %2$d epäonnistui</string>
     <string name="app_helper_refine_goal">Hiotaan muistia ja taitoja</string>
+    <plurals name="h37_helpers">
+        <item quantity="one">%d apuri</item>
+        <item quantity="other">%d apuria</item>
+    </plurals>
+    <plurals name="h37_helpers_working">
+        <item quantity="one">%d apuri töissä</item>
+        <item quantity="other">%d apuria töissä</item>
+    </plurals>
+    <plurals name="h37_steps">
+        <item quantity="one">%d vaihe</item>
+        <item quantity="other">%d vaihetta</item>
+    </plurals>
+    <string name="h37_done">%d valmis</string>
+    <string name="h37_review">TARKISTUS</string>
+    <string name="h37_fan_out">Napauta levittääksesi</string>
+    <string name="h37_braid_again">Punaise ne uudelleen</string>
+    <string name="h37_picked_up">Jatkettu uudelleen</string>
+    <string name="h37_crew">Miehistö</string>
+    <string name="h37_unfold">Napauta avataksesi</string>
+    <string name="h37_ask_more">Kysy lisää</string>
+    <string name="h37_asked">Kysytty %1$s: %2$s</string>
+    <string name="h37_asked_helper">apurilta</string>
+    <string name="h37_crew_pause">Keskeytä uudet apurit</string>
+    <string name="h37_crew_pause_sub">Käynnissä olevat tekevät työnsä loppuun</string>
+    <string name="h37_crew_empty">Yksikään apuri ei ole nyt töissä.</string>
+    <string name="h37_crew_untitled">Keskustelu</string>
 </resources>

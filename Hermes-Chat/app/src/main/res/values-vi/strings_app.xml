@@ -290,4 +290,27 @@
     </plurals>
     <string name="app_crew_landed_failed">%1$s · %2$d thất bại</string>
     <string name="app_helper_refine_goal">Đang tinh chỉnh bộ nhớ và kỹ năng</string>
+    <plurals name="h37_helpers">
+        <item quantity="other">%d trợ thủ</item>
+    </plurals>
+    <plurals name="h37_helpers_working">
+        <item quantity="other">%d trợ thủ đang làm</item>
+    </plurals>
+    <plurals name="h37_steps">
+        <item quantity="other">%d bước</item>
+    </plurals>
+    <string name="h37_done">%d xong</string>
+    <string name="h37_review">ĐÁNH GIÁ</string>
+    <string name="h37_fan_out">Chạm để trải ra</string>
+    <string name="h37_braid_again">Bện lại</string>
+    <string name="h37_picked_up">Đã tiếp tục lại</string>
+    <string name="h37_crew">Đội</string>
+    <string name="h37_unfold">Chạm để mở</string>
+    <string name="h37_ask_more">Hỏi thêm</string>
+    <string name="h37_asked">Đã hỏi %1$s: %2$s</string>
+    <string name="h37_asked_helper">một trợ thủ</string>
+    <string name="h37_crew_pause">Tạm dừng trợ thủ mới</string>
+    <string name="h37_crew_pause_sub">Những trợ thủ đang chạy sẽ làm xong</string>
+    <string name="h37_crew_empty">Hiện không có trợ thủ nào đang làm.</string>
+    <string name="h37_crew_untitled">Một cuộc trò chuyện</string>
 </resources>

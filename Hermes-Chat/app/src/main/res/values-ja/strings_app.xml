@@ -290,4 +290,27 @@
     </plurals>
     <string name="app_crew_landed_failed">%1$s · %2$d 個が失敗</string>
     <string name="app_helper_refine_goal">記憶とスキルを磨いています</string>
+    <plurals name="h37_helpers">
+        <item quantity="other">ヘルパー %d 個</item>
+    </plurals>
+    <plurals name="h37_helpers_working">
+        <item quantity="other">ヘルパー %d 個が作業中</item>
+    </plurals>
+    <plurals name="h37_steps">
+        <item quantity="other">%d ステップ</item>
+    </plurals>
+    <string name="h37_done">%d 件完了</string>
+    <string name="h37_review">レビュー</string>
+    <string name="h37_fan_out">タップして広げる</string>
+    <string name="h37_braid_again">もう一度束ねる</string>
+    <string name="h37_picked_up">再開しました</string>
+    <string name="h37_crew">クルー</string>
+    <string name="h37_unfold">タップして展開</string>
+    <string name="h37_ask_more">さらに聞く</string>
+    <string name="h37_asked">%1$s に質問: %2$s</string>
+    <string name="h37_asked_helper">ヘルパー</string>
+    <string name="h37_crew_pause">新しいヘルパーを一時停止</string>
+    <string name="h37_crew_pause_sub">実行中のものは作業を終えます</string>
+    <string name="h37_crew_empty">今動いているヘルパーはいません。</string>
+    <string name="h37_crew_untitled">チャット</string>
 </resources>

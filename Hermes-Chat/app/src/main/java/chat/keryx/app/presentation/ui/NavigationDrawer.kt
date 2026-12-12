@@ -547,6 +547,10 @@ fun NavigationDrawerContent(
             var lens by rememberSaveable { mutableStateOf<String?>(null) }
             val needsYou by viewModel.sessions.needsYouIds.collectAsState()
             val busy by viewModel.sessions.busySessionIds.collectAsState()
+            // Helpers out per chat (3.2): a count on the rows that have some, and a way to Crew.
+            val crewRoster by viewModel.crew.roster.collectAsState()
+            LaunchedEffect(drawerVisible) { if (drawerVisible && direct) viewModel.crew.refreshRoster() }
+            val helpersOut = crewRoster.values.sumOf { it.helpers }
             val archivedRooms by viewModel.sessions.archivedRooms.collectAsState()
             LaunchedEffect(lens, drawerVisible) {
                 if (lens == LENS_ARCHIVED && drawerVisible) viewModel.sessions.loadArchivedSessions()
@@ -652,6 +656,7 @@ fun NavigationDrawerContent(
             val placeArchive = stringResource(R.string.chat_place_archive)
             val placeGateway = stringResource(R.string.chat_place_gateway)
             val placeSettings = stringResource(R.string.chat_place_settings)
+            val placeCrew = stringResource(R.string.h37_crew)
             // The palette (2.10): the one field reaches everything. Places and commands answer
             // first because there are few of them and they are exact; the rooms follow. Every
             // place is here by name, the three whose doors left the dock (3.2) included.
@@ -660,6 +665,7 @@ fun NavigationDrawerContent(
                 add(Triple(placeMissions, KeryxGlyphs.Board, chat.keryx.app.presentation.ui.nav.KeryxDest.Missions))
                 if (hasRuns) add(Triple(placeRuns, KeryxGlyphs.Watch, chat.keryx.app.presentation.ui.nav.KeryxDest.Runs))
                 if (direct) add(Triple(placeBots, KeryxGlyphs.Robot, chat.keryx.app.presentation.ui.nav.KeryxDest.Bots))
+                if (direct) add(Triple(placeCrew, KeryxGlyphs.GitBranch, chat.keryx.app.presentation.ui.nav.KeryxDest.Crew))
                 if (hasProjects) add(Triple(placeProjects, KeryxGlyphs.Folder, chat.keryx.app.presentation.ui.nav.KeryxDest.Projects))
                 if (caps?.git == true) add(Triple(placeShipyard, KeryxGlyphs.GitBranch, chat.keryx.app.presentation.ui.nav.KeryxDest.Shipyard))
                 add(Triple(placeArchive, KeryxGlyphs.Archive, chat.keryx.app.presentation.ui.nav.KeryxDest.Archive))
@@ -896,6 +902,11 @@ fun NavigationDrawerContent(
                     item { Spacer(modifier = Modifier.height(KeryxSpacing.l)) }
                 }
 
+                if (sessionsShown && helpersOut > 0 && query.isBlank()) item(key = "crew-out") {
+                    CrewOutRow(helpersOut, modifier = keryxItem(listReduced)) {
+                        onOpenSpace(chat.keryx.app.presentation.ui.nav.KeryxDest.Crew)
+                    }
+                }
                 if (sessionsShown && deck.isNotEmpty() && query.isBlank()) {
                     item(key = "deck-head") { Box(keryxItem(listReduced)) { DrawerSectionHeader(lexicon.pinnedHeader) } }
                     item(key = "deck") {
@@ -1027,6 +1038,7 @@ fun NavigationDrawerContent(
                             { AgentRowBadge(badgeBot, viewModel) }
                         },
                         running = room.id in busy,
+                        helpers = crewRoster[room.id]?.helpers ?: 0,
                         breathe = drawerVisible,
                         isSelected = currentRoom?.id == room.id,
                         isPinned = room.id in pinnedRoomIds,
@@ -1625,6 +1637,8 @@ fun RoomRow(
     agentBadge: (@Composable () -> Unit)? = null,
     /** The lettered plate even when the row carries heralds (the direct door: see [agentBadge]). */
     plainPlate: Boolean = false,
+    /** Helpers out for this chat right now (3.2): a tiny thread glyph and the count; 0 = none. */
+    helpers: Int = 0,
     modifier: Modifier = Modifier,
 ) {
     val haptics = chat.keryx.app.presentation.ui.components.LocalKeryxHaptics.current
@@ -1800,6 +1814,26 @@ fun RoomRow(
                         contentDescription = stringResource(R.string.chat_room_pinned),
                         tint = MaterialTheme.colorScheme.primary.copy(alpha = 0.7f),
                         modifier = Modifier.size(12.dp),
+                    )
+                }
+                if (helpers > 0) {
+                    Spacer(modifier = Modifier.width(KeryxSpacing.s))
+                    val ink = MaterialTheme.colorScheme.primary
+                    val helpersSaid = pluralStringResource(R.plurals.h37_helpers_working, helpers, helpers)
+                    androidx.compose.foundation.Canvas(Modifier.size(10.dp)) {
+                        val y = size.height * 0.7f
+                        drawLine(ink, androidx.compose.ui.geometry.Offset(1f, 0f), androidx.compose.ui.geometry.Offset(1f, y), strokeWidth = 1.5.dp.toPx())
+                        drawLine(ink, androidx.compose.ui.geometry.Offset(1f, y), androidx.compose.ui.geometry.Offset(size.width * 0.75f, y), strokeWidth = 1.5.dp.toPx())
+                        drawCircle(ink, 1.6.dp.toPx(), androidx.compose.ui.geometry.Offset(size.width * 0.75f, y))
+                    }
+                    Text(
+                        "$helpers",
+                        color = ink,
+                        fontSize = KeryxType.micro,
+                        fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace,
+                        modifier = Modifier
+                            .padding(start = 2.dp)
+                            .semantics { contentDescription = helpersSaid },
                     )
                 }
             }
@@ -2584,5 +2618,31 @@ private fun SessionPickBar(
                 )
             }
         }
+    }
+}
+
+/** "3 helpers working ›" at the top of the drawer while any are out (3.2): the way to Crew. */
+@Composable
+private fun CrewOutRow(count: Int, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    val ink = chat.keryx.app.presentation.ui.components.keryxAccentInk()
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = modifier
+            .fillMaxWidth()
+            .heightIn(min = KeryxSpacing.rowMin)
+            .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onClick)
+            .padding(horizontal = KeryxSpacing.gutter),
+    ) {
+        val reduced by chat.keryx.app.presentation.ui.components.rememberReducedMotion()
+        chat.keryx.app.presentation.ui.components.KeryxBreathingDot(color = ink, alive = !reduced)
+        Spacer(Modifier.width(KeryxSpacing.m))
+        Text(
+            pluralStringResource(R.plurals.h37_helpers_working, count, count),
+            color = ink,
+            fontSize = KeryxType.body,
+            fontWeight = FontWeight.Medium,
+            modifier = Modifier.weight(1f),
+        )
+        Text("›", color = ink, fontSize = KeryxType.title)
     }
 }

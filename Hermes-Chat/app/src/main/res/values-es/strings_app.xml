@@ -470,4 +470,30 @@
     </plurals>
     <string name="app_crew_landed_failed">%1$s · %2$d fallaron</string>
     <string name="app_helper_refine_goal">Afinando la memoria y las habilidades</string>
+    <plurals name="h37_helpers">
+        <item quantity="one">%d ayudante</item>
+        <item quantity="other">%d ayudantes</item>
+    </plurals>
+    <plurals name="h37_helpers_working">
+        <item quantity="one">%d ayudante trabajando</item>
+        <item quantity="other">%d ayudantes trabajando</item>
+    </plurals>
+    <plurals name="h37_steps">
+        <item quantity="one">%d paso</item>
+        <item quantity="other">%d pasos</item>
+    </plurals>
+    <string name="h37_done">%d listos</string>
+    <string name="h37_review">REVISIÓN</string>
+    <string name="h37_fan_out">Toca para desplegarlos</string>
+    <string name="h37_braid_again">Trenzarlos de nuevo</string>
+    <string name="h37_picked_up">Retomado</string>
+    <string name="h37_crew">Equipo</string>
+    <string name="h37_unfold">Toca para desplegar</string>
+    <string name="h37_ask_more">Pregúntale más</string>
+    <string name="h37_asked">Preguntado a %1$s: %2$s</string>
+    <string name="h37_asked_helper">un ayudante</string>
+    <string name="h37_crew_pause">Pausar nuevos ayudantes</string>
+    <string name="h37_crew_pause_sub">Los que están en marcha terminan su trabajo</string>
+    <string name="h37_crew_empty">Ahora no hay ayudantes trabajando.</string>
+    <string name="h37_crew_untitled">Un chat</string>
 </resources>

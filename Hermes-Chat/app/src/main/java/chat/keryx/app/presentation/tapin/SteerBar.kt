@@ -62,14 +62,19 @@ fun SteerBar(
     onStop: (() -> Unit)?,
     onQueue: ((String) -> Unit)? = null,
     modifier: Modifier = Modifier,
+    /** The send button's ground (3.2): a helper's sheet tints it in that helper's colour. */
+    tint: Color? = null,
+    /** What the armed button does and says (3.2): steer by default; "Ask" for a follow-up. */
+    sendLabel: String? = null,
 ) {
     var text by rememberSaveable { mutableStateOf("") }
     val armed = text.isNotBlank()
     val stopping = !armed && onStop != null
     val ink = MaterialTheme.colorScheme.onSurface
-    val ground = if (armed || stopping) MaterialTheme.colorScheme.primary
-        else MaterialTheme.colorScheme.primary.copy(alpha = 0.55f).compositeOver(MaterialTheme.colorScheme.surfaceVariant)
-    val glyphInk = if (armed || stopping) Color.White else contrastColorFor(ground)
+    val base = tint ?: MaterialTheme.colorScheme.primary
+    val ground = if (armed || stopping) base
+        else base.copy(alpha = 0.55f).compositeOver(MaterialTheme.colorScheme.surfaceVariant)
+    val glyphInk = if ((armed || stopping) && tint == null) Color.White else contrastColorFor(ground)
     val commit = {
         val t = text.trim()
         if (t.isNotEmpty()) { onSteer(t); text = "" }
@@ -109,7 +114,7 @@ fun SteerBar(
             else -> KeryxGlyphs.Steer
         }
         val label = when {
-            armed -> stringResource(R.string.settings_tapin_steer)
+            armed -> sendLabel ?: stringResource(R.string.settings_tapin_steer)
             stopping -> stringResource(R.string.settings_tapin_stop)
             else -> stringResource(R.string.settings_tapin_type_to_steer)
         }

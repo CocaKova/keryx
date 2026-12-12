@@ -296,4 +296,33 @@
     </plurals>
     <string name="app_crew_landed_failed">%1$s · %2$d eșuate</string>
     <string name="app_helper_refine_goal">Se rafinează memoria și abilitățile</string>
+    <plurals name="h37_helpers">
+        <item quantity="one">%d ajutor</item>
+        <item quantity="few">%d ajutoare</item>
+        <item quantity="other">%d de ajutoare</item>
+    </plurals>
+    <plurals name="h37_helpers_working">
+        <item quantity="one">%d ajutor lucrează</item>
+        <item quantity="few">%d ajutoare lucrează</item>
+        <item quantity="other">%d de ajutoare lucrează</item>
+    </plurals>
+    <plurals name="h37_steps">
+        <item quantity="one">%d pas</item>
+        <item quantity="few">%d pași</item>
+        <item quantity="other">%d de pași</item>
+    </plurals>
+    <string name="h37_done">%d gata</string>
+    <string name="h37_review">REVIZUIRE</string>
+    <string name="h37_fan_out">Atinge pentru a le desface</string>
+    <string name="h37_braid_again">Împletește-le din nou</string>
+    <string name="h37_picked_up">Reluat</string>
+    <string name="h37_crew">Echipaj</string>
+    <string name="h37_unfold">Atinge pentru a desfășura</string>
+    <string name="h37_ask_more">Întreabă-l mai mult</string>
+    <string name="h37_asked">Întrebat %1$s: %2$s</string>
+    <string name="h37_asked_helper">un ajutor</string>
+    <string name="h37_crew_pause">Pune pe pauză ajutoarele noi</string>
+    <string name="h37_crew_pause_sub">Cele pornite își termină treaba</string>
+    <string name="h37_crew_empty">Niciun ajutor nu lucrează acum.</string>
+    <string name="h37_crew_untitled">O conversație</string>
 </resources>

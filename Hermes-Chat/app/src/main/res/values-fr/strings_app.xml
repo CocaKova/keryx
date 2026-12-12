@@ -275,4 +275,33 @@
     </plurals>
     <string name="app_crew_landed_failed">%1$s · %2$d en échec</string>
     <string name="app_helper_refine_goal">Affinage de la mémoire et des compétences</string>
+    <plurals name="h37_helpers">
+        <item quantity="one">%d assistant</item>
+        <item quantity="many">%d assistants</item>
+        <item quantity="other">%d assistants</item>
+    </plurals>
+    <plurals name="h37_helpers_working">
+        <item quantity="one">%d assistant au travail</item>
+        <item quantity="many">%d assistants au travail</item>
+        <item quantity="other">%d assistants au travail</item>
+    </plurals>
+    <plurals name="h37_steps">
+        <item quantity="one">%d étape</item>
+        <item quantity="many">%d étapes</item>
+        <item quantity="other">%d étapes</item>
+    </plurals>
+    <string name="h37_done">%d terminés</string>
+    <string name="h37_review">REVUE</string>
+    <string name="h37_fan_out">Touchez pour les déployer</string>
+    <string name="h37_braid_again">Les tresser à nouveau</string>
+    <string name="h37_picked_up">Repris</string>
+    <string name="h37_crew">Équipage</string>
+    <string name="h37_unfold">Touchez pour déplier</string>
+    <string name="h37_ask_more">Lui demander plus</string>
+    <string name="h37_asked">Demandé à %1$s : %2$s</string>
+    <string name="h37_asked_helper">un assistant</string>
+    <string name="h37_crew_pause">Suspendre les nouveaux assistants</string>
+    <string name="h37_crew_pause_sub">Ceux en cours finissent leur travail</string>
+    <string name="h37_crew_empty">Aucun assistant n\'est au travail.</string>
+    <string name="h37_crew_untitled">Une conversation</string>
 </resources>

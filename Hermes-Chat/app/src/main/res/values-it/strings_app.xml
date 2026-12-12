@@ -293,4 +293,30 @@
     </plurals>
     <string name="app_crew_landed_failed">%1$s · %2$d non riusciti</string>
     <string name="app_helper_refine_goal">Affinamento di memoria e abilità</string>
+    <plurals name="h37_helpers">
+        <item quantity="one">%d assistente</item>
+        <item quantity="other">%d assistenti</item>
+    </plurals>
+    <plurals name="h37_helpers_working">
+        <item quantity="one">%d assistente al lavoro</item>
+        <item quantity="other">%d assistenti al lavoro</item>
+    </plurals>
+    <plurals name="h37_steps">
+        <item quantity="one">%d passaggio</item>
+        <item quantity="other">%d passaggi</item>
+    </plurals>
+    <string name="h37_done">%d completati</string>
+    <string name="h37_review">REVISIONE</string>
+    <string name="h37_fan_out">Tocca per aprirli a ventaglio</string>
+    <string name="h37_braid_again">Intrecciali di nuovo</string>
+    <string name="h37_picked_up">Ripreso</string>
+    <string name="h37_crew">Squadra</string>
+    <string name="h37_unfold">Tocca per espandere</string>
+    <string name="h37_ask_more">Chiedigli altro</string>
+    <string name="h37_asked">Chiesto a %1$s: %2$s</string>
+    <string name="h37_asked_helper">un assistente</string>
+    <string name="h37_crew_pause">Metti in pausa i nuovi assistenti</string>
+    <string name="h37_crew_pause_sub">Quelli in corso finiscono il lavoro</string>
+    <string name="h37_crew_empty">Nessun assistente è al lavoro ora.</string>
+    <string name="h37_crew_untitled">Una chat</string>
 </resources>

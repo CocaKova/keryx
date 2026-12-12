@@ -159,6 +159,7 @@ fun HermesApp(viewModel: ChatViewModel) {
             val dest = when (route) {
                 "missions" -> KeryxDest.Missions
                 "runs" -> KeryxDest.Runs
+                "crew" -> KeryxDest.Crew
                 "archive" -> KeryxDest.Archive
                 "projects" -> KeryxDest.Projects
                 "bots" -> KeryxDest.Bots
@@ -574,7 +575,14 @@ fun HermesApp(viewModel: ChatViewModel) {
                             val agentPageLabel = stringResource(R.string.nav32_open_agent)
                             val connectionLabel = stringResource(R.string.chat_open_gateway)
                             val caps by viewModel.hub.reasoningCaps.collectAsState()
-                            val barWork by viewModel.barWork.collectAsState()
+                            val barWorkTurn by viewModel.barWork.collectAsState()
+                            // No turn running but helpers still out (3.2): the line counts them, with
+                            // the clock from the first one out.
+                            val barHelpersNow by viewModel.barHelpers.collectAsState()
+                            val helperLine = if (barHelpersNow.isNotEmpty())
+                                pluralStringResource(R.plurals.h37_helpers_working, barHelpersNow.size, barHelpersNow.size) else ""
+                            val barWork = barWorkTurn ?: if (barHelpersNow.isNotEmpty())
+                                ChatViewModel.BarWork(helperLine, null, false) else null
                             val working = barWork?.label?.isNotBlank() == true
                             // The clock and the speed the cloud used to carry, on the same line.
                             val startedAt by viewModel.workStartedAt.collectAsState()
@@ -584,7 +592,9 @@ fun HermesApp(viewModel: ChatViewModel) {
                                 while (true) { now = System.currentTimeMillis(); kotlinx.coroutines.delay(1000) }
                             }
                             val workLine = barWork?.let { w ->
-                                val secs = startedAt?.let { ((now - it).coerceAtLeast(0L)) / 1000 } ?: 0L
+                                val helperStart = barHelpersNow.mapNotNull { it.startedAtMs.takeIf { t -> t > 0L } }.minOrNull()
+                                val from = if (barWorkTurn == null) helperStart else startedAt
+                                val secs = from?.let { ((now - it).coerceAtLeast(0L)) / 1000 } ?: 0L
                                 buildString {
                                     append(w.label)
                                     append(" · ").append(secs / 60).append(':').append("%02d".format(secs % 60))
@@ -959,10 +969,15 @@ fun HermesApp(viewModel: ChatViewModel) {
                 val barStatus by viewModel.sessionStatus.collectAsState()
                 val lineWork by viewModel.barWork.collectAsState()
                 val lineCompacting = barStatus?.isCompacting == true || lineWork?.compacting == true
+                // Helpers in flight split the line into strands, one per helper, in their colours (3.2).
+                val lineHelpers by viewModel.barHelpers.collectAsState()
+                val strandHues = chat.keryx.app.presentation.ui.components.rememberHelperHues(lineHelpers.map { it.key })
+                val strands = lineHelpers.map { strandHues[it.key] ?: MaterialTheme.colorScheme.primary }
                 chat.keryx.app.presentation.ui.components.CompressingLine(
-                    active = currentRoom != null && (lineCompacting || lineWork != null),
+                    active = currentRoom != null && (lineCompacting || lineWork != null || strands.isNotEmpty()),
                     color = if (lineCompacting) null else lineWork?.tint,
                     compressing = lineCompacting,
+                    strands = strands,
                 )
                 // The demo says so, and the way out to a real gateway is always one tap.
                 if (viewModel.isDemo) DemoStrip(onConnect = ::leaveDemo)
@@ -1028,6 +1043,11 @@ fun HermesApp(viewModel: ChatViewModel) {
                     viewModel = viewModel,
                     // A cron run lives outside every roster — the title travels so the floor
                     // can name the room it adopts (direct door; Matrix reads in-space).
+                    onOpenSession = { id, name -> viewModel.openSessionById(id, name); nav.stepAside() },
+                    onClose = nav::back,
+                )
+                KeryxDest.Crew -> chat.keryx.app.presentation.ui.components.CrewSpace(
+                    viewModel = viewModel,
                     onOpenSession = { id, name -> viewModel.openSessionById(id, name); nav.stepAside() },
                     onClose = nav::back,
                 )
@@ -1353,6 +1373,7 @@ private fun placeName(dest: KeryxDest): String = when (dest) {
     KeryxDest.Projects -> stringResource(R.string.chat_place_projects)
     KeryxDest.Shipyard -> stringResource(R.string.chat_place_shipyard)
     KeryxDest.Runs -> stringResource(R.string.chat_place_runs)
+    KeryxDest.Crew -> stringResource(R.string.h37_crew)
     KeryxDest.Bots -> stringResource(R.string.chat_place_bots)
     KeryxDest.Gateway -> stringResource(R.string.chat_place_gateway)
     KeryxDest.Settings -> stringResource(R.string.chat_place_settings)

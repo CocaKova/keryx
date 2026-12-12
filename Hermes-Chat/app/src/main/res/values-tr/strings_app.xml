@@ -293,4 +293,30 @@
     </plurals>
     <string name="app_crew_landed_failed">%1$s · %2$d başarısız</string>
     <string name="app_helper_refine_goal">Bellek ve beceriler iyileştiriliyor</string>
+    <plurals name="h37_helpers">
+        <item quantity="one">%d yardımcı</item>
+        <item quantity="other">%d yardımcı</item>
+    </plurals>
+    <plurals name="h37_helpers_working">
+        <item quantity="one">%d yardımcı çalışıyor</item>
+        <item quantity="other">%d yardımcı çalışıyor</item>
+    </plurals>
+    <plurals name="h37_steps">
+        <item quantity="one">%d adım</item>
+        <item quantity="other">%d adım</item>
+    </plurals>
+    <string name="h37_done">%d bitti</string>
+    <string name="h37_review">İNCELEME</string>
+    <string name="h37_fan_out">Açmak için dokun</string>
+    <string name="h37_braid_again">Yeniden ör</string>
+    <string name="h37_picked_up">Yeniden ele alındı</string>
+    <string name="h37_crew">Ekip</string>
+    <string name="h37_unfold">Açmak için dokun</string>
+    <string name="h37_ask_more">Daha fazla sor</string>
+    <string name="h37_asked">%1$s soruldu: %2$s</string>
+    <string name="h37_asked_helper">bir yardımcı</string>
+    <string name="h37_crew_pause">Yeni yardımcıları duraklat</string>
+    <string name="h37_crew_pause_sub">Çalışanlar işini bitirir</string>
+    <string name="h37_crew_empty">Şu an çalışan yardımcı yok.</string>
+    <string name="h37_crew_untitled">Bir sohbet</string>
 </resources>

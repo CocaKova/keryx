@@ -272,4 +272,30 @@
     </plurals>
     <string name="app_crew_landed_failed">%1$s · %2$d mislukt</string>
     <string name="app_helper_refine_goal">Geheugen en vaardigheden verfijnen</string>
+    <plurals name="h37_helpers">
+        <item quantity="one">%d helper</item>
+        <item quantity="other">%d helpers</item>
+    </plurals>
+    <plurals name="h37_helpers_working">
+        <item quantity="one">%d helper aan het werk</item>
+        <item quantity="other">%d helpers aan het werk</item>
+    </plurals>
+    <plurals name="h37_steps">
+        <item quantity="one">%d stap</item>
+        <item quantity="other">%d stappen</item>
+    </plurals>
+    <string name="h37_done">%d klaar</string>
+    <string name="h37_review">REVIEW</string>
+    <string name="h37_fan_out">Tik om ze uit te waaieren</string>
+    <string name="h37_braid_again">Weer samenvlechten</string>
+    <string name="h37_picked_up">Weer opgepakt</string>
+    <string name="h37_crew">Crew</string>
+    <string name="h37_unfold">Tik om uit te vouwen</string>
+    <string name="h37_ask_more">Vraag meer</string>
+    <string name="h37_asked">Gevraagd aan %1$s: %2$s</string>
+    <string name="h37_asked_helper">een helper</string>
+    <string name="h37_crew_pause">Nieuwe helpers pauzeren</string>
+    <string name="h37_crew_pause_sub">Lopende helpers maken hun werk af</string>
+    <string name="h37_crew_empty">Er zijn nu geen helpers aan het werk.</string>
+    <string name="h37_crew_untitled">Een chat</string>
 </resources>

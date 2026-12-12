@@ -293,4 +293,30 @@
     </plurals>
     <string name="app_crew_landed_failed">%1$s · %2$d mislykkedes</string>
     <string name="app_helper_refine_goal">Forfiner hukommelse og færdigheder</string>
+    <plurals name="h37_helpers">
+        <item quantity="one">%d hjælper</item>
+        <item quantity="other">%d hjælpere</item>
+    </plurals>
+    <plurals name="h37_helpers_working">
+        <item quantity="one">%d hjælper arbejder</item>
+        <item quantity="other">%d hjælpere arbejder</item>
+    </plurals>
+    <plurals name="h37_steps">
+        <item quantity="one">%d trin</item>
+        <item quantity="other">%d trin</item>
+    </plurals>
+    <string name="h37_done">%d færdige</string>
+    <string name="h37_review">GENNEMGANG</string>
+    <string name="h37_fan_out">Tryk for at folde dem ud</string>
+    <string name="h37_braid_again">Flet dem igen</string>
+    <string name="h37_picked_up">Genoptaget</string>
+    <string name="h37_crew">Hold</string>
+    <string name="h37_unfold">Tryk for at folde ud</string>
+    <string name="h37_ask_more">Spørg den mere</string>
+    <string name="h37_asked">Spurgte %1$s: %2$s</string>
+    <string name="h37_asked_helper">en hjælper</string>
+    <string name="h37_crew_pause">Sæt nye hjælpere på pause</string>
+    <string name="h37_crew_pause_sub">Kørende hjælpere gør deres arbejde færdigt</string>
+    <string name="h37_crew_empty">Ingen hjælpere er ude lige nu.</string>
+    <string name="h37_crew_untitled">En chat</string>
 </resources>

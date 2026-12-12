@@ -1781,6 +1781,9 @@ class ChatViewModel(
      *  screen, which knows the turn; null while nothing runs. */
     data class BarWork(val label: String, val tint: androidx.compose.ui.graphics.Color?, val compacting: Boolean)
     val barWork = MutableStateFlow<BarWork?>(null)
+    /** The open chat's helpers in flight, newest batch last (3.2): the top bar's line splits
+     *  into one strand per helper while they work, and its subtitle counts them. */
+    val barHelpers = MutableStateFlow<List<chat.keryx.core.model.Delegation>>(emptyList())
 
     fun selectRoom(room: RoomProfile) {
         setCurrentRoom(room)

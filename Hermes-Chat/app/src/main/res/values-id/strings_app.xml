@@ -290,4 +290,27 @@
     </plurals>
     <string name="app_crew_landed_failed">%1$s · %2$d gagal</string>
     <string name="app_helper_refine_goal">Menyempurnakan memori dan keterampilan</string>
+    <plurals name="h37_helpers">
+        <item quantity="other">%d pembantu</item>
+    </plurals>
+    <plurals name="h37_helpers_working">
+        <item quantity="other">%d pembantu bekerja</item>
+    </plurals>
+    <plurals name="h37_steps">
+        <item quantity="other">%d langkah</item>
+    </plurals>
+    <string name="h37_done">%d selesai</string>
+    <string name="h37_review">TINJAUAN</string>
+    <string name="h37_fan_out">Ketuk untuk membentangkan</string>
+    <string name="h37_braid_again">Jalin lagi</string>
+    <string name="h37_picked_up">Dilanjutkan lagi</string>
+    <string name="h37_crew">Kru</string>
+    <string name="h37_unfold">Ketuk untuk membuka</string>
+    <string name="h37_ask_more">Tanya lagi</string>
+    <string name="h37_asked">Ditanyakan ke %1$s: %2$s</string>
+    <string name="h37_asked_helper">seorang pembantu</string>
+    <string name="h37_crew_pause">Jeda pembantu baru</string>
+    <string name="h37_crew_pause_sub">Yang berjalan menyelesaikan tugasnya</string>
+    <string name="h37_crew_empty">Tidak ada pembantu yang bekerja sekarang.</string>
+    <string name="h37_crew_untitled">Sebuah obrolan</string>
 </resources>

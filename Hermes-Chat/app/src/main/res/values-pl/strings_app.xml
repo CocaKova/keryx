@@ -299,4 +299,36 @@
     </plurals>
     <string name="app_crew_landed_failed">%1$s · %2$d nieudanych</string>
     <string name="app_helper_refine_goal">Dopracowywanie pamięci i umiejętności</string>
+    <plurals name="h37_helpers">
+        <item quantity="one">%d pomocnik</item>
+        <item quantity="few">%d pomocników</item>
+        <item quantity="many">%d pomocników</item>
+        <item quantity="other">%d pomocnika</item>
+    </plurals>
+    <plurals name="h37_helpers_working">
+        <item quantity="one">Pracuje %d pomocnik</item>
+        <item quantity="few">Pracuje %d pomocników</item>
+        <item quantity="many">Pracuje %d pomocników</item>
+        <item quantity="other">Pracuje %d pomocnika</item>
+    </plurals>
+    <plurals name="h37_steps">
+        <item quantity="one">%d krok</item>
+        <item quantity="few">%d kroki</item>
+        <item quantity="many">%d kroków</item>
+        <item quantity="other">%d kroku</item>
+    </plurals>
+    <string name="h37_done">Gotowe: %d</string>
+    <string name="h37_review">PRZEGLĄD</string>
+    <string name="h37_fan_out">Dotknij, aby rozwinąć</string>
+    <string name="h37_braid_again">Splećmy je znowu</string>
+    <string name="h37_picked_up">Wznowiony</string>
+    <string name="h37_crew">Załoga</string>
+    <string name="h37_unfold">Dotknij, aby rozwinąć</string>
+    <string name="h37_ask_more">Zapytaj dalej</string>
+    <string name="h37_asked">Pytanie do %1$s: %2$s</string>
+    <string name="h37_asked_helper">pomocnika</string>
+    <string name="h37_crew_pause">Wstrzymaj nowych pomocników</string>
+    <string name="h37_crew_pause_sub">Działający dokończą pracę</string>
+    <string name="h37_crew_empty">Teraz nie pracuje żaden pomocnik.</string>
+    <string name="h37_crew_untitled">Czat</string>
 </resources>

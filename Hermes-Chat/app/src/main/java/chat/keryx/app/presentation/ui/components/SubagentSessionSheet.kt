@@ -8,6 +8,10 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -38,6 +42,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -99,22 +104,16 @@ fun SubagentSessionSheet(
     fetch: suspend (String) -> Result<List<HubMessage>>,
     onDismiss: () -> Unit,
     crew: CrewControls? = null,
+    /** The helper's colour in its batch (3.2), so the sheet wears the thread it grew from. */
+    hue: androidx.compose.ui.graphics.Color? = null,
 ) {
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
-        Column(Modifier.fillMaxWidth().padding(horizontal = KeryxSpacing.gutter).padding(bottom = 24.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("⑂", fontSize = KeryxType.title, color = MaterialTheme.colorScheme.tertiary)
-                Spacer(Modifier.width(8.dp))
-                Text(
-                    run.goal.ifBlank { stringResource(R.string.agent_sub_delegated_task) },
-                    fontSize = KeryxType.title,
-                    fontWeight = FontWeight.SemiBold,
-                    color = MaterialTheme.colorScheme.onSurface,
-                )
-            }
-            // The sheet keeps its own clock while the child is flying, for the same reason the
-            // wing does: a running subagent with no elapsed reads the same at 5s and at 4min.
+    // The thread continued (3.2, design B): the helper's knot and goal at the top, its own thread
+    // down the left in its colour, its steps folded into beads, its answer on the knot, and the
+    // bottom edge for the one thing you can do — steer it while it works, ask it more once done.
+    val ink = helperInk(run, hue)
+    KeryxSheet(onDismiss = onDismiss) {
+        Column(Modifier.fillMaxWidth().padding(horizontal = KeryxSpacing.gutter).padding(bottom = KeryxSpacing.xl)) {
+            // The sheet keeps its own clock while the child is flying, as the thread does.
             val now by produceState(0L, run.running) {
                 value = if (run.running) System.currentTimeMillis() else 0L
                 while (run.running && isActive) {
@@ -122,162 +121,251 @@ fun SubagentSessionSheet(
                     value = System.currentTimeMillis()
                 }
             }
-            val meta = buildList {
-                if (run.taskCount > 1) add(stringResource(R.string.agent_sub_task_n_of_m, run.taskIndex + 1, run.taskCount))
-                if (run.model.isNotBlank()) add(run.model)
-                if (run.toolCount > 0) add(pluralStringResource(R.plurals.agent_session_tools, run.toolCount, run.toolCount))
-                run.elapsedSeconds(now)?.takeIf { it > 0 }?.let { add(stringResource(R.string.agent_sub_seconds, it.toInt())) }
-                if (run.running) add(stringResource(R.string.agent_sub_running))
-                if (run.totalTokens > 0) add(stringResource(R.string.agent_sub_ktok, (run.totalTokens / 1000).toInt()))
-                if (run.apiCalls > 0) add(pluralStringResource(R.plurals.agent_session_calls, run.apiCalls.toInt(), run.apiCalls.toInt()))
-                if (run.filesReadN > 0) add(stringResource(R.string.agent_sub_files_read, run.filesReadN.toInt()))
-                if (run.filesWrittenN > 0) add(stringResource(R.string.agent_sub_files_written, run.filesWrittenN.toInt()))
-                if (run.state == DelegationState.FAILED) add(stringResource(R.string.agent_sub_failed))
-                if (run.state == DelegationState.INTERRUPTED) add(stringResource(R.string.agent_sub_interrupted))
-            }
-            if (meta.isNotEmpty()) {
-                Text(
-                    meta.joinToString(" · "),
-                    fontSize = KeryxType.micro,
-                    fontFamily = FontFamily.Monospace,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(top = 4.dp, start = KeryxSpacing.xl),
-                )
+            Row(verticalAlignment = Alignment.Top) {
+                Box(Modifier.padding(top = KeryxSpacing.xs)) { KeryxBreathingDot(color = ink, alive = run.running, size = KeryxSpacing.m) }
+                Spacer(Modifier.width(KeryxSpacing.m))
+                Column(Modifier.weight(1f)) {
+                    if (chat.keryx.core.model.HelperSources.classify(run) == chat.keryx.core.model.HelperSource.REVIEW) {
+                        Text(
+                            stringResource(R.string.h37_review),
+                            color = ink,
+                            fontSize = KeryxType.micro,
+                            fontWeight = FontWeight.Medium,
+                            letterSpacing = 0.8.sp,
+                        )
+                    }
+                    Text(
+                        run.goal.ifBlank { stringResource(R.string.agent_sub_delegated_task) },
+                        fontSize = KeryxType.title,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.onSurface,
+                    )
+                    val steps = if (run.trail.isNotEmpty()) run.trail.size else run.toolCount
+                    val meta = buildList {
+                        if (steps > 0) add(pluralStringResource(R.plurals.h37_steps, steps, steps))
+                        run.elapsedSeconds(now)?.takeIf { it > 0 }?.let { secs ->
+                            add("${(secs / 60).toInt()}:${"%02d".format((secs % 60).toInt())}")
+                        }
+                        if (run.totalTokens > 0) add(stringResource(R.string.agent_sub_ktok, (run.totalTokens / 1000).toInt()))
+                        if (run.model.isNotBlank()) add(run.model)
+                        if (run.state == DelegationState.FAILED) add(stringResource(R.string.agent_sub_failed))
+                        if (run.state == DelegationState.INTERRUPTED) add(stringResource(R.string.agent_sub_interrupted))
+                    }
+                    if (meta.isNotEmpty()) {
+                        Text(
+                            monoNumbers(meta.joinToString(" · ")),
+                            fontSize = KeryxType.caption,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(top = 2.dp),
+                        )
+                    }
+                    if (run.resumed) {
+                        Text(
+                            stringResource(R.string.h37_picked_up),
+                            fontSize = KeryxType.caption,
+                            color = androidx.compose.ui.graphics.Color(helperPalette()[5].first.toInt()),
+                        )
+                    }
+                }
             }
             Spacer(Modifier.padding(top = KeryxSpacing.m))
 
-            if (run.running) {
-                // The direct door can open the child's own session while it flies (2.13): the
-                // gateway's watch window mirrors its thinking, words and tools as native
-                // deltas on that sid. Until anything has come through, the trail the parent
-                // wire gave us is still the truer thing to show than a blank.
-                val watch = crew?.takeIf { run.sessionId.isNotBlank() }
-                if (watch == null) {
-                    TrailList(run.trail, live = true)
-                    return@Column
-                }
-                val role = remember(run.goal) { chat.keryx.app.presentation.tapin.TapIn.roleOf(run.goal) }
-                val childMessages by remember(run.sessionId) { watch.messages(run.sessionId) }
-                    .collectAsState(initial = emptyList())
-                // Steer, stop and the tail all address the helper by the gateway's own id; a wing
-                // that arrived without one can still be watched, just not spoken to.
-                val addressable = run.hasGatewayId
-                val earlier by produceState("", run.key) { if (addressable) value = watch.tail(run.key) }
-                val mind = remember(childMessages, earlier) { CrewMind.of(childMessages, earlier) }
-                var confirmStop by remember { mutableStateOf(false) }
-                // Hoisted: the helper's name rides into notices sent from callbacks.
-                val theHelper = stringResource(R.string.agent_sub_the_helper)
-                val shownRole = role.ifBlank { stringResource(R.string.agent_sub_this_helper) }
-                Column(Modifier.fillMaxWidth().heightIn(max = 460.dp)) {
-                    if (mind.empty) {
-                        TrailList(run.trail, live = true)
-                    } else {
-                        CrewMindView(mind, trail = run.trail, modifier = Modifier.weight(1f, fill = false))
+            // Everything below hangs from the helper's own thread.
+            Column(
+                Modifier
+                    .fillMaxWidth()
+                    .padding(start = 4.dp)
+                    .drawBehind {
+                        drawLine(ink, androidx.compose.ui.geometry.Offset(0f, 0f), androidx.compose.ui.geometry.Offset(0f, size.height), strokeWidth = 1.5.dp.toPx())
                     }
+                    .padding(start = KeryxSpacing.l),
+            ) {
+                Beads(run.trail, ink, live = run.running)
+                if (run.running) {
+                    FlyingBody(run, crew)
+                } else {
+                    LandedBody(run, fetch, ink)
                 }
-                if (!addressable) return@Column
+            }
+
+            // The bottom edge: steer while it works, ask it more once it has landed.
+            val role = remember(run.goal) { chat.keryx.app.presentation.tapin.TapIn.roleOf(run.goal) }
+            val theHelper = stringResource(R.string.agent_sub_the_helper)
+            val shownRole = role.ifBlank { stringResource(R.string.agent_sub_this_helper) }
+            if (crew != null && run.hasGatewayId) {
+                var confirmStop by remember { mutableStateOf(false) }
                 Spacer(Modifier.padding(top = KeryxSpacing.m))
-                chat.keryx.app.presentation.tapin.SteerBar(
-                    placeholder = stringResource(R.string.agent_sub_steer_hint, shownRole),
-                    onSteer = { text -> watch.steer(run.key, role.ifBlank { theHelper }, text) },
-                    onStop = { confirmStop = true },
-                )
+                if (run.running) {
+                    chat.keryx.app.presentation.tapin.SteerBar(
+                        placeholder = stringResource(R.string.agent_sub_steer_hint, shownRole),
+                        onSteer = { text -> crew.steer(run.key, role.ifBlank { theHelper }, text) },
+                        onStop = { confirmStop = true },
+                        tint = ink,
+                    )
+                } else crew.followUp?.let { followUp ->
+                    var asked by remember(run.key) { mutableStateOf(listOf<String>()) }
+                    asked.forEach { q ->
+                        Text(
+                            q,
+                            fontSize = KeryxType.bodyLarge,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            modifier = Modifier
+                                .align(Alignment.End)
+                                .padding(bottom = KeryxSpacing.s)
+                                .clip(RoundedCornerShape(KeryxRadius.card))
+                                .background(MaterialTheme.colorScheme.surfaceVariant)
+                                .padding(horizontal = KeryxSpacing.m, vertical = KeryxSpacing.s),
+                        )
+                    }
+                    chat.keryx.app.presentation.tapin.SteerBar(
+                        placeholder = stringResource(R.string.h37_ask_more),
+                        onSteer = { text ->
+                            followUp(run.key, run.goal, role.ifBlank { theHelper }, text)
+                            asked = asked + text
+                        },
+                        onStop = null,
+                        tint = ink,
+                        sendLabel = stringResource(R.string.h37_ask_more),
+                    )
+                }
                 if (confirmStop) {
                     AlertDialog(
                         onDismissRequest = { confirmStop = false },
                         title = { Text(stringResource(R.string.agent_sub_stop_title, shownRole)) },
                         text = { Text(stringResource(R.string.agent_sub_stop_body)) },
                         confirmButton = {
-                            TextButton(onClick = { confirmStop = false; watch.stop(run.key, role.ifBlank { theHelper }) }) { Text(stringResource(R.string.agent_sub_stop_it)) }
+                            TextButton(onClick = { confirmStop = false; crew.stop(run.key, role.ifBlank { theHelper }) }) { Text(stringResource(R.string.agent_sub_stop_it)) }
                         },
                         dismissButton = { TextButton(onClick = { confirmStop = false }) { Text(stringResource(R.string.agent_sub_keep_going)) } },
                     )
                 }
-                return@Column
-            }
-
-            // Re-keyed on `running` as well as the id, so a sheet opened over a flying wing
-            // fetches the real transcript the moment that wing settles underneath it.
-            // Hoisted: the produce block is a coroutine, where stringResource can't be called.
-            val noSessionId = stringResource(R.string.agent_sub_no_session_id)
-            val state by produceState<Result<List<HubMessage>>?>(initialValue = null, run.sessionId, run.running) {
-                value = if (run.sessionId.isBlank()) {
-                    Result.failure(IllegalStateException(noSessionId))
-                } else {
-                    fetch(run.sessionId)
-                }
-            }
-            when (val result = state) {
-                null -> Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.padding(vertical = 12.dp),
-                ) {
-                    CircularProgressIndicator(
-                        strokeWidth = 2.dp,
-                        modifier = Modifier.width(16.dp).heightIn(min = 16.dp, max = 16.dp),
-                    )
-                    Spacer(Modifier.width(KeryxSpacing.m))
-                    Text(stringResource(R.string.agent_sub_opening), fontSize = KeryxType.caption)
-                }
-
-                else -> result.fold(
-                    onSuccess = { messages ->
-                        if (messages.isEmpty()) {
-                            // A child that ran entirely inside its parent's turn may never have
-                            // been written out — say that, rather than showing an empty box that
-                            // looks like a failed load. If we WATCHED it, though, say that
-                            // instead and show what we saw: a second-hand record beats none,
-                            // as long as it is labelled as the one we kept rather than the one
-                            // the gateway holds.
-                            Text(
-                                if (run.trail.isNotEmpty())
-                                    stringResource(R.string.agent_sub_no_transcript_seen)
-                                else
-                                    stringResource(R.string.agent_sub_no_transcript),
-                                fontSize = KeryxType.caption,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                            if (run.trail.isNotEmpty()) {
-                                Spacer(Modifier.padding(top = 8.dp))
-                                TrailList(run.trail, live = false)
-                            }
-                            if (run.summary.isNotBlank()) {
-                                Text(
-                                    run.summary,
-                                    fontSize = KeryxType.body,
-                                    lineHeight = 17.sp,
-                                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.85f),
-                                    modifier = Modifier.padding(top = KeryxSpacing.m),
-                                )
-                            }
-                        } else {
-                            LazyColumn(
-                                modifier = Modifier.fillMaxWidth().heightIn(max = 460.dp),
-                                verticalArrangement = Arrangement.spacedBy(8.dp),
-                            ) {
-                                items(messages) { m -> ChildTurn(m) }
-                            }
-                        }
-                    },
-                    onFailure = { e ->
-                        Text(
-                            stringResource(R.string.agent_sub_open_failed, e.message?.take(120) ?: stringResource(R.string.agent_unknown_error)),
-                            fontSize = KeryxType.caption,
-                            color = MaterialTheme.colorScheme.error,
-                        )
-                        if (run.summary.isNotBlank()) {
-                            Text(
-                                run.summary,
-                                fontSize = KeryxType.body,
-                                lineHeight = 17.sp,
-                                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.85f),
-                                modifier = Modifier.padding(top = KeryxSpacing.m),
-                            )
-                        }
-                    },
-                )
             }
         }
+    }
+}
+
+/** Numbers in monospace, words in the reading face: "7 steps · 1:12 · 18k tokens". */
+private fun monoNumbers(text: String): androidx.compose.ui.text.AnnotatedString =
+    androidx.compose.ui.text.buildAnnotatedString {
+        var i = 0
+        Regex("""\d[\d:.,k]*""").findAll(text).forEach { m ->
+            append(text.substring(i, m.range.first))
+            withStyle(androidx.compose.ui.text.SpanStyle(fontFamily = FontFamily.Monospace)) { append(m.value) }
+            i = m.range.last + 1
+        }
+        append(text.substring(i))
+    }
+
+/** The helper's steps folded into beads on its thread; a tap unrolls them. */
+@Composable
+private fun Beads(trail: List<DelegationBeat>, ink: androidx.compose.ui.graphics.Color, live: Boolean) {
+    if (trail.isEmpty()) return
+    var open by remember { mutableStateOf(false) }
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = KeryxSpacing.rowMin)
+            .clickable(role = androidx.compose.ui.semantics.Role.Button) { open = !open },
+    ) {
+        trail.take(MAX_BEADS).forEach { _ ->
+            androidx.compose.foundation.Canvas(Modifier.size(7.dp)) {
+                drawCircle(ink, style = androidx.compose.ui.graphics.drawscope.Stroke(1.5.dp.toPx()))
+            }
+            Spacer(Modifier.width(KeryxSpacing.xs))
+        }
+        Spacer(Modifier.width(KeryxSpacing.xs))
+        Text(
+            pluralStringResource(R.plurals.h37_steps, trail.size, trail.size) +
+                if (!open) " · " + stringResource(R.string.h37_unfold) else "",
+            fontSize = KeryxType.caption,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+    androidx.compose.animation.AnimatedVisibility(visible = open, enter = keryxReveal(), exit = keryxConceal()) {
+        TrailList(trail, live = live)
+    }
+}
+
+private const val MAX_BEADS = 12
+
+/** A flying helper: its mind through the gateway's watch window, else the trail we heard. */
+@Composable
+private fun FlyingBody(run: Delegation, crew: CrewControls?) {
+    val watch = crew?.takeIf { run.sessionId.isNotBlank() }
+    if (watch == null) {
+        if (run.trail.isEmpty()) TrailList(run.trail, live = true)
+        return
+    }
+    val childMessages by remember(run.sessionId) { watch.messages(run.sessionId) }
+        .collectAsState(initial = emptyList())
+    val addressable = run.hasGatewayId
+    val earlier by produceState("", run.key) { if (addressable) value = watch.tail(run.key) }
+    val mind = remember(childMessages, earlier) { CrewMind.of(childMessages, earlier) }
+    Column(Modifier.fillMaxWidth().heightIn(max = 460.dp)) {
+        if (mind.empty) {
+            if (run.trail.isEmpty()) TrailList(run.trail, live = true)
+        } else {
+            CrewMindView(mind, trail = run.trail, modifier = Modifier.weight(1f, fill = false))
+        }
+    }
+}
+
+/** A landed helper: its answer on the knot, then its own stored conversation. */
+@Composable
+private fun LandedBody(run: Delegation, fetch: suspend (String) -> Result<List<HubMessage>>, ink: androidx.compose.ui.graphics.Color) {
+    if (run.summary.isNotBlank()) {
+        Box(Modifier.fillMaxWidth().padding(vertical = KeryxSpacing.s)) {
+            androidx.compose.foundation.Canvas(Modifier.padding(top = KeryxSpacing.s).offset(x = -(KeryxSpacing.l + KeryxSpacing.xs)).size(KeryxSpacing.s)) { drawCircle(ink) }
+            Text(
+                run.summary,
+                fontSize = KeryxType.bodyLarge,
+                lineHeight = 21.sp,
+                color = if (run.state == DelegationState.FAILED) MaterialTheme.colorScheme.error
+                    else MaterialTheme.colorScheme.onSurface,
+            )
+        }
+    }
+    // Re-keyed on `running` as well as the id, so a sheet opened over a flying wing fetches
+    // the real transcript the moment that wing settles underneath it.
+    val noSessionId = stringResource(R.string.agent_sub_no_session_id)
+    val state by produceState<Result<List<HubMessage>>?>(initialValue = null, run.sessionId, run.running) {
+        value = if (run.sessionId.isBlank()) Result.failure(IllegalStateException(noSessionId)) else fetch(run.sessionId)
+    }
+    when (val result = state) {
+        null -> Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(vertical = KeryxSpacing.m)) {
+            CircularProgressIndicator(strokeWidth = 2.dp, modifier = Modifier.width(16.dp).heightIn(min = 16.dp, max = 16.dp))
+            Spacer(Modifier.width(KeryxSpacing.m))
+            Text(stringResource(R.string.agent_sub_opening), fontSize = KeryxType.caption)
+        }
+        else -> result.fold(
+            onSuccess = { messages ->
+                // The answer is already on the knot; the conversation is the rest of the story.
+                val shown = messages.filterNot { it.role == "assistant" && it.content.trim() == run.summary.trim() }
+                if (shown.isNotEmpty()) {
+                    LazyColumn(
+                        modifier = Modifier.fillMaxWidth().heightIn(max = 420.dp),
+                        verticalArrangement = Arrangement.spacedBy(KeryxSpacing.s),
+                    ) {
+                        items(shown) { m -> ChildTurn(m) }
+                    }
+                } else if (run.summary.isBlank()) {
+                    Text(
+                        if (run.trail.isNotEmpty()) stringResource(R.string.agent_sub_no_transcript_seen)
+                        else stringResource(R.string.agent_sub_no_transcript),
+                        fontSize = KeryxType.caption,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            },
+            onFailure = { e ->
+                if (run.summary.isBlank()) Text(
+                    stringResource(R.string.agent_sub_open_failed, e.message?.take(120) ?: stringResource(R.string.agent_unknown_error)),
+                    fontSize = KeryxType.caption,
+                    color = MaterialTheme.colorScheme.error,
+                )
+            },
+        )
     }
 }
 
@@ -472,52 +560,43 @@ private fun TrailList(trail: List<DelegationBeat>, live: Boolean) {
 private fun ChildTurn(m: HubMessage) {
     val base = MaterialTheme.colorScheme.onSurface
     val isTool = m.toolName.isNotBlank()
-    val label = when {
-        isTool -> ToolGrammar.title(m.toolName, "", running = false)
-        m.role == "assistant" -> stringResource(R.string.agent_sub_said)
-        m.role == "user" -> stringResource(R.string.agent_sub_was_asked)
-        else -> m.role
-    }
-    Column(
-        Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(KeryxRadius.chip))
-            .background(base.copy(alpha = 0.05f))
-            .padding(horizontal = KeryxSpacing.m, vertical = KeryxSpacing.s),
-    ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            // Same glyph vocabulary as everywhere else — a child's tool call is still a tool call.
-            Text(
-                if (isTool) ToolGrammar.glyphOf(m.toolName) else "·",
-                fontSize = KeryxType.micro,
-                color = base.copy(alpha = 0.5f),
-            )
+    when {
+        // A tool call is machinery: one quiet line in the shared glyph vocabulary.
+        isTool -> Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(ToolGrammar.glyphOf(m.toolName), fontSize = KeryxType.micro, color = base.copy(alpha = 0.5f))
             Spacer(Modifier.width(KeryxSpacing.s))
             Text(
-                label,
-                fontSize = KeryxType.micro,
-                fontWeight = FontWeight.Medium,
+                ToolGrammar.title(m.toolName, "", running = false) +
+                    if (m.toolCallCount > 1) " ×${m.toolCallCount}" else "",
+                fontSize = KeryxType.caption,
                 color = base.copy(alpha = 0.6f),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
             )
-            if (m.toolCallCount > 1) {
-                Spacer(Modifier.width(KeryxSpacing.s))
-                Text(
-                    "×${m.toolCallCount}",
-                    fontSize = KeryxType.micro,
-                    fontFamily = FontFamily.Monospace,
-                    color = base.copy(alpha = 0.4f),
-                )
-            }
         }
-        if (m.content.isNotBlank()) {
+        // What it was asked sits in a bubble, as your words do in a chat.
+        m.role == "user" -> Row(Modifier.fillMaxWidth()) {
+            Spacer(Modifier.weight(1f, fill = false).width(KeryxSpacing.xxl))
             Text(
                 m.content,
-                fontSize = KeryxType.caption,
-                lineHeight = 17.sp,
-                color = base.copy(alpha = 0.85f),
-                modifier = Modifier.padding(top = 4.dp),
+                fontSize = KeryxType.body,
+                lineHeight = 18.sp,
+                color = base.copy(alpha = 0.9f),
+                maxLines = 12,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier
+                    .clip(RoundedCornerShape(KeryxRadius.card))
+                    .background(MaterialTheme.colorScheme.surfaceVariant)
+                    .padding(horizontal = KeryxSpacing.m, vertical = KeryxSpacing.s),
             )
         }
+        // The agent writes on the page.
+        m.content.isNotBlank() -> Text(
+            m.content,
+            fontSize = KeryxType.body,
+            lineHeight = 19.sp,
+            color = base.copy(alpha = 0.88f),
+        )
     }
 }
 
