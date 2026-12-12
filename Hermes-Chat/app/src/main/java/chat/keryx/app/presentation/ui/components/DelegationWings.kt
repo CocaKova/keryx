@@ -16,6 +16,7 @@ import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -270,7 +271,13 @@ private fun ThreadRow(
             .then(if (canOpen) Modifier.clickable(role = Role.Button) { onOpen!!(d) } else Modifier)
             .padding(vertical = KeryxSpacing.xs),
     ) {
-        Branch(ink, dashed = stopped || (d.resumed && d.running), modifier = Modifier.width(20.dp).height(18.dp))
+        Branch(
+            ink,
+            trunk = baseColor.copy(alpha = 0.18f),
+            dashed = stopped || (d.resumed && d.running),
+            rise = KeryxSpacing.xs,
+            modifier = Modifier.width(20.dp).height(18.dp),
+        )
         Column(Modifier.weight(1f).padding(start = KeryxSpacing.s)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (source == HelperSource.REVIEW) {
@@ -325,9 +332,20 @@ private fun ThreadRow(
             } else {
                 var expanded by rememberSaveable(d.key) { mutableStateOf(false) }
                 val answer = d.summary.trim()
-                if (answer.isNotBlank()) {
+                if (answer.isNotBlank() && expanded) {
+                    Box(
+                        Modifier
+                            .padding(top = KeryxSpacing.xs)
+                            .clickable(role = Role.Button) { expanded = false },
+                    ) {
+                        MessageContent(
+                            content = answer,
+                            textColor = if (failed) MaterialTheme.colorScheme.error else baseColor.copy(alpha = 0.75f),
+                        )
+                    }
+                } else if (answer.isNotBlank()) {
                     Text(
-                        answer,
+                        plainPreview(answer),
                         color = if (failed) MaterialTheme.colorScheme.error else baseColor.copy(alpha = 0.75f),
                         fontSize = KeryxType.caption,
                         lineHeight = 17.sp,
@@ -369,21 +387,50 @@ private fun ThreadRow(
 
 /** The branch off the trunk: down, a soft corner, then along to the goal. A soft glow under it. */
 @Composable
-private fun Branch(ink: Color, dashed: Boolean, modifier: Modifier) {
+private fun Branch(
+    ink: Color,
+    dashed: Boolean,
+    modifier: Modifier,
+    trunk: Color = ink,
+    rise: androidx.compose.ui.unit.Dp = 0.dp,
+) {
+    // Grown out of the trunk, not laid on it (device, beta.41: "a bit detached"): the branch
+    // starts [rise] above its row so it meets the trunk with no gap, keeps the trunk's x and
+    // stroke, and turns from the trunk's grey into the helper's colour as it bends away. The
+    // halo rides only the part that has left the trunk, so the two lines never double up.
     Canvas(modifier) {
+        val stroke = 1.5.dp.toPx()
         val r = 8.dp.toPx()
+        val top = -rise.toPx()
         val y = size.height - 2.dp.toPx()
         val p = Path().apply {
-            moveTo(0f, 0f)
+            moveTo(0f, top)
             lineTo(0f, y - r)
             quadraticTo(0f, y, r, y)
             lineTo(size.width, y)
         }
+        val fade = androidx.compose.ui.graphics.Brush.verticalGradient(
+            0f to trunk, 0.55f to trunk, 1f to ink,
+            startY = top, endY = y,
+        )
         val effect = if (dashed) PathEffect.dashPathEffect(floatArrayOf(4.dp.toPx(), 3.dp.toPx())) else null
-        drawPath(p, ink.copy(alpha = 0.22f), style = Stroke(width = 4.dp.toPx(), cap = StrokeCap.Round, pathEffect = effect))
-        drawPath(p, ink, style = Stroke(width = 1.5.dp.toPx(), cap = StrokeCap.Round, pathEffect = effect))
+        val limb = Path().apply {
+            moveTo(0f, y - r)
+            quadraticTo(0f, y, r, y)
+            lineTo(size.width, y)
+        }
+        drawPath(limb, ink.copy(alpha = 0.18f), style = Stroke(width = 4.dp.toPx(), cap = StrokeCap.Round, pathEffect = effect))
+        drawPath(p, fade, style = Stroke(width = stroke, cap = StrokeCap.Butt, pathEffect = effect))
     }
 }
+
+/** A collapsed answer reads as words: no stray `**`, `#` or link syntax in two lines. */
+private fun plainPreview(md: String): String = md
+    .replace(Regex("""!?\[([^\]]*)]\([^)]*\)"""), "$1")
+    .replace(Regex("""(\*\*|__|~~|`)"""), "")
+    .replace(Regex("""(?m)^\s{0,3}(#{1,6}\s+|>\s?|[-*+]\s+)"""), "")
+    .replace(Regex("""\s*\n+\s*"""), " ")
+    .trim()
 
 /** The line under a working helper's goal, with a mote of light travelling along it. */
 @Composable
@@ -458,7 +505,13 @@ private fun Braid(runs: List<Delegation>, hues: Map<String, Color>, baseColor: C
             .clickable(role = Role.Button, onClick = onFan)
             .padding(vertical = KeryxSpacing.xs),
     ) {
-        Branch(strandColors.firstOrNull() ?: baseColor, dashed = false, modifier = Modifier.width(20.dp).height(18.dp))
+        Branch(
+            strandColors.firstOrNull() ?: baseColor,
+            dashed = false,
+            modifier = Modifier.width(20.dp).height(18.dp),
+            trunk = baseColor.copy(alpha = 0.18f),
+            rise = KeryxSpacing.xs,
+        )
         Column(Modifier.weight(1f).padding(start = KeryxSpacing.s)) {
             Canvas(Modifier.fillMaxWidth().height(24.dp)) {
                 strandColors.forEachIndexed { i, c -> drawWave(c, offset = i / 3f) }
