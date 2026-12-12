@@ -63,6 +63,19 @@ object DelegationReport {
         }
     }
 
+    /**
+     * The helpers that reported back since the last thing you said, from the report rows
+     * after your newest message. What a "3 helpers finished" notice counts: a background batch
+     * lands minutes after the turn that sent it, often with the app closed, and the agent's
+     * reply to it reads as an unprompted message unless something says what came back.
+     */
+    fun reportedSinceLastAsk(messages: List<Message>): List<Delegation> {
+        val lastMine = messages.indexOfLast { it.sender == SenderType.ME }
+        return messages.drop(lastMine + 1)
+            .filter { it.id.startsWith(ROW_ID_PREFIX) }
+            .flatMap { it.delegations }
+    }
+
     /** True for either completion block. Cheap, and deliberately the only attribution test. */
     fun isReport(content: String): Boolean {
         val head = content.trimStart()

@@ -284,4 +284,13 @@
     <string name="app_bulk_restored">Επαναφέρθηκαν: %1$d</string>
     <string name="app_bulk_deleted">Διαγράφηκαν: %1$d</string>
     <string name="app_bulk_failed">%1$d δεν ολοκληρώθηκαν. %2$s</string>
+    <string name="app_crew_followed_up">Ζητήθηκαν περισσότερα από %1$s — η απάντηση έρχεται σε αυτή τη συνομιλία</string>
+    <string name="app_crew_paused">Οι νέοι βοηθοί περιμένουν. Όσοι δουλεύουν τώρα ολοκληρώνουν τη δουλειά τους.</string>
+    <string name="app_crew_unpaused">Οι νέοι βοηθοί μπορούν να ξεκινήσουν ξανά</string>
+    <plurals name="app_crew_landed">
+        <item quantity="one">%d βοηθός ολοκλήρωσε</item>
+        <item quantity="other">%d βοηθοί ολοκλήρωσαν</item>
+    </plurals>
+    <string name="app_crew_landed_failed">%1$s · %2$d απέτυχαν</string>
+    <string name="app_helper_refine_goal">Βελτίωση μνήμης και δεξιοτήτων</string>
 </resources>

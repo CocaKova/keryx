@@ -282,4 +282,12 @@
     <string name="app_bulk_restored">復元: %1$d</string>
     <string name="app_bulk_deleted">削除: %1$d</string>
     <string name="app_bulk_failed">%1$d 件は完了しませんでした。%2$s</string>
+    <string name="app_crew_followed_up">%1$s に追加で依頼しました — 返事はこのチャットに届きます</string>
+    <string name="app_crew_paused">新しいヘルパーは待機中です。作業中のヘルパーはそのまま仕事を終えます。</string>
+    <string name="app_crew_unpaused">新しいヘルパーをまた送り出せます</string>
+    <plurals name="app_crew_landed">
+        <item quantity="other">ヘルパー %d 個が完了</item>
+    </plurals>
+    <string name="app_crew_landed_failed">%1$s · %2$d 個が失敗</string>
+    <string name="app_helper_refine_goal">記憶とスキルを磨いています</string>
 </resources>

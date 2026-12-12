@@ -354,7 +354,10 @@ class KeryxApp : Application() {
                 val latest = withTimeoutOrNull(4_000L) { direct.peekLatest(ev.sessionId, 12) }
                 val last = latest?.lastOrNull() ?: return@collect
                 val trigger = latest.dropLast(1).lastOrNull { it.sender != SenderType.HERMES }
-                alertFor(room, last, failed = ev.error, turnOver = true, trigger = trigger)
+                // A background batch of helpers landing wakes the agent with nobody asking: say
+                // what came back, so the reply isn't an unexplained message (3.2).
+                val landed = runCatching { direct.crewReportedSinceLastAsk(ev.sessionId) }.getOrDefault(emptyList())
+                alertFor(room, last, failed = ev.error, turnOver = true, trigger = trigger, crewLine = crewLandedLine(landed))
             }
         }
     }
@@ -364,9 +367,19 @@ class KeryxApp : Application() {
      * [turnOver] is the End path's knowledge that the busy mark (cleared in the same breath, on
      * another thread's clock) no longer applies.
      */
+    /** "3 helpers finished · 1 failed", or null when none reported back. */
+    private fun crewLandedLine(landed: List<chat.keryx.core.model.Delegation>): String? {
+        if (landed.isEmpty()) return null
+        val done = KeryxText.plural(R.plurals.app_crew_landed, landed.size, landed.size)
+        val failed = landed.count { it.state == chat.keryx.core.model.DelegationState.FAILED }
+        return if (failed > 0) KeryxText.get(R.string.app_crew_landed_failed, done, failed) else done
+    }
+
     private fun alertFor(
         room: chat.keryx.core.model.RoomProfile, last: Message, failed: Boolean = false,
         turnOver: Boolean = false, trigger: Message? = null,
+        /** Helpers that reported back before this reply ([crewLandedLine]); leads the line. */
+        crewLine: String? = null,
     ) {
         val direct = transport as? DirectTransport
         val verdict = chat.keryx.core.model.AlertPolicy.decide(
@@ -399,7 +412,9 @@ class KeryxApp : Application() {
             conversation = room.name,
             botLabel = if (isBotChat) room.name else null,
             botHandle = if (isBotChat) (room.heraldIds.firstOrNull() ?: room.id) else agent?.handle,
-        )
+        ).let { n ->
+            if (crewLine == null) n else n.copy(line = if (n.line.isBlank()) crewLine else "$crewLine\n${n.line}")
+        }
         android.util.Log.i("KeryxNotify", "new activity in ${room.id} (${room.name}); notifying as ${notice.title}")
         KeryxNotifications.notifyMessage(
             context = applicationContext,

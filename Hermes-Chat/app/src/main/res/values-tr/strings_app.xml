@@ -284,4 +284,13 @@
     <string name="app_bulk_restored">Geri yüklendi: %1$d</string>
     <string name="app_bulk_deleted">Silindi: %1$d</string>
     <string name="app_bulk_failed">%1$d tamamlanamadı. %2$s</string>
+    <string name="app_crew_followed_up">%1$s için ek soru gönderildi — yanıt bu sohbete gelecek</string>
+    <string name="app_crew_paused">Yeni yardımcılar bekletiliyor. Şu an çalışanlar işlerini bitirecek.</string>
+    <string name="app_crew_unpaused">Yeni yardımcılar yeniden gönderilebilir</string>
+    <plurals name="app_crew_landed">
+        <item quantity="one">%d yardımcı bitirdi</item>
+        <item quantity="other">%d yardımcı bitirdi</item>
+    </plurals>
+    <string name="app_crew_landed_failed">%1$s · %2$d başarısız</string>
+    <string name="app_helper_refine_goal">Bellek ve beceriler iyileştiriliyor</string>
 </resources>

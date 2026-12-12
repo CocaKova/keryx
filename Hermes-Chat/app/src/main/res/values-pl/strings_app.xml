@@ -288,4 +288,15 @@
     <string name="app_bulk_restored">Przywrócono: %1$d</string>
     <string name="app_bulk_deleted">Usunięto: %1$d</string>
     <string name="app_bulk_failed">Nie powiodło się: %1$d. %2$s</string>
+    <string name="app_crew_followed_up">Poproszono %1$s o więcej — odpowiedź przyjdzie w tym czacie</string>
+    <string name="app_crew_paused">Nowi pomocnicy czekają. Ci, którzy już pracują, dokończą swoje zadania.</string>
+    <string name="app_crew_unpaused">Nowi pomocnicy mogą znów ruszyć</string>
+    <plurals name="app_crew_landed">
+        <item quantity="one">%d pomocnik skończył</item>
+        <item quantity="few">%d pomocnicy skończyli</item>
+        <item quantity="many">%d pomocników skończyło</item>
+        <item quantity="other">%d pomocnika skończyło</item>
+    </plurals>
+    <string name="app_crew_landed_failed">%1$s · %2$d nieudanych</string>
+    <string name="app_helper_refine_goal">Dopracowywanie pamięci i umiejętności</string>
 </resources>

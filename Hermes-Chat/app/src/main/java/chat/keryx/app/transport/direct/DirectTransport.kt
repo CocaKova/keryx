@@ -97,6 +97,10 @@ class DirectTransport(
     override val gateway: GatewayCapabilities get() = this
 
     companion object {
+        /** One roster read this long after a helper goes out or lands, however many frames say so. */
+        private const val CREW_NUDGE_MS = 1_500L
+        /** Roster re-read while helpers are out and Keryx is on screen. */
+        private const val CREW_POLL_MS = 30_000L
         const val GATEWAY_ROOM_ID = "gateway"
 
         /** What [sessionStatus] says while our own compression request runs unnarrated. */
@@ -312,6 +316,14 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
                 combine(r.capabilities, foreground) { caps, _ -> caps.clientActivity }
                     .collect { allowed -> if (allowed) reportActivity() }
             }
+            // The crew roster (3.2): read once the socket is up and on every return to the
+            // screen; while helpers are out it re-reads itself (see [scheduleCrewPoll]).
+            crewJob?.cancel()
+            crewJob = scope.launch {
+                combine(r.state, foreground) { st, fg -> st is GatewayRpc.ConnState.Ready && fg }
+                    .distinctUntilChanged()
+                    .collect { up -> if (up) refreshCrewRoster() }
+            }
             stateJob = scope.launch {
                 r.state.collect { st ->
                     _linkState.value = when (st) {
@@ -350,6 +362,21 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
 
     private var stateJob: Job? = null
     private var activityJob: Job? = null
+    // The crew roster (3.2) — declared up here, ahead of anything construction may run.
+    private val _crewRoster = MutableStateFlow<Map<String, chat.keryx.core.model.CrewRosterEntry>>(emptyMap())
+    @Volatile private var crewJob: Job? = null
+    @Volatile private var crewPollJob: Job? = null
+    private val crewNudged = java.util.concurrent.atomic.AtomicBoolean(false)
+    /** `/bg` side agents in flight: task id → the chat that asked and what it asked, so the
+     *  answer (`background.complete`) lands on the right wing even after a reconnect. */
+    private val sideTasks = java.util.concurrent.ConcurrentHashMap<String, Pair<String, String>>()
+    /** The current Mixture-of-Agents turn per chat (stored id → its first reference's time),
+     *  so each turn's reference models are their own wings. Cleared when the turn ends. */
+    private val moaRuns = java.util.concurrent.ConcurrentHashMap<String, Long>()
+    private val _crewChanged = kotlinx.coroutines.flow.MutableSharedFlow<Unit>(extraBufferCapacity = 1)
+    /** Something just changed who is out or whether new helpers may start (`/stop`, `/pause`,
+     *  `/review`…): a Crew view that has read [crewStatus] should read it again. */
+    val crewChanged: kotlinx.coroutines.flow.SharedFlow<Unit> = _crewChanged
     private val _linkState = MutableStateFlow(chat.keryx.core.model.LinkState.DISCONNECTED)
     fun linkState(): Flow<chat.keryx.core.model.LinkState> = _linkState
 
@@ -502,6 +529,7 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
             "message.complete" -> {
                 // The turn is over — anything it was waiting on is answered, expired or moot.
                 markBusy(storedId, false)
+                moaRuns.remove(storedId)
                 asks.setBlocking(storedId, null)
                 // Status lines are transient and only `ready` used to clear them, so one that
                 // never got its `ready` (a heartbeat, a goal verdict, a done edge) outlived the
@@ -550,6 +578,42 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
             // Standing orders changed (2.16): goal / loop / heartbeat, the exact snapshot.
             "session.control.update" ->
                 controlFlow(storedId).value = chat.keryx.core.model.SessionControls.parse(p?.get("control"))
+            // A `/bg` side agent answered: its wing lands with the answer as what it came back
+            // with. Hermes reports a failure as text starting "error: " (`_spawn_side_agent`).
+            "background.complete" -> pStr("task_id")?.takeIf { it.isNotBlank() }?.let { taskId ->
+                val (owner, asked) = sideTasks.remove(taskId) ?: (storedId to "")
+                val text = pStr("text").orEmpty().trim()
+                store(owner).delegation("bg-$taskId") {
+                    it.copy(
+                        goal = it.goal.ifBlank { asked.take(160) },
+                        origin = chat.keryx.core.model.HelperOrigin.BACKGROUND,
+                        state = if (text.startsWith("error:")) chat.keryx.core.model.DelegationState.FAILED
+                        else chat.keryx.core.model.DelegationState.DONE,
+                        summary = text.removePrefix("error:").trim(),
+                        durationSeconds = it.startedAtMs.takeIf { t -> t > 0 }
+                            ?.let { t -> (System.currentTimeMillis() - t) / 1000.0 },
+                    )
+                }
+            }
+            // One Mixture-of-Agents reference model answered (`/moa`, or a MoA model): each is a
+            // landed helper under the turn, named by its slot label. Hermes only sends these
+            // with reasoning shown (`tool_progress._progress_moa_reference`).
+            "moa.reference" -> pStr("label")?.takeIf { it.isNotBlank() }?.let { label ->
+                val run = moaRuns.getOrPut(storedId) { System.currentTimeMillis() }
+                val index = (p?.get("index") as? JsonPrimitive)?.contentOrNull?.toIntOrNull()
+                val count = (p?.get("count") as? JsonPrimitive)?.contentOrNull?.toIntOrNull()
+                store.delegation("moa-$run-${index ?: label}") {
+                    it.copy(
+                        goal = label,
+                        model = label,
+                        origin = chat.keryx.core.model.HelperOrigin.MOA,
+                        state = chat.keryx.core.model.DelegationState.DONE,
+                        summary = pStr("text").orEmpty().trim(),
+                        taskIndex = index ?: it.taskIndex,
+                        taskCount = count ?: it.taskCount,
+                    )
+                }
+            }
             // An aside answered (2.16 prompt.btw): never part of the transcript.
             "btw.complete" -> _asideAnswers.tryEmit(
                 AsideAnswer(storedId, pStr("task_id").orEmpty(), pStr("question").orEmpty(), pStr("text").orEmpty())
@@ -616,7 +680,11 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
             // at all). Desktop strips its own leading glyph because its row draws a fresh one;
             // copying that here would silently demote the review to plain prose.
             "review.summary" -> pStr("text")?.trim()?.takeIf { it.isNotEmpty() }
-                ?.let { store.localReviewSummary(it) }
+                ?.let {
+                    store.localReviewSummary(it)
+                    // A `/refine` we started has answered: the summary row is its result.
+                    store.standDown { d -> d.origin == chat.keryx.core.model.HelperOrigin.REFINE }
+                }
             // The plan as application data (tui_gateway/tool_progress.py): a full snapshot
             // whatever the todo tool is called this month, so it outlives the next rename.
             "todo.updated" -> chat.keryx.core.model.TodoPlanParser.parse(p?.toString().orEmpty())
@@ -698,9 +766,12 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
                 store.delegation(chat.keryx.core.protocol.DelegationFrames.key(p)) { prev ->
                     chat.keryx.core.protocol.DelegationFrames.fold(prev, ev.type, p, System.currentTimeMillis())
                 }
+                // A helper going out or coming back changes the counts the session list shows.
+                if (ev.type == "subagent.spawn_requested" || ev.type == "subagent.complete") nudgeCrewRoster()
             }
             "error" -> {
                 markBusy(storedId, false)
+                moaRuns.remove(storedId)
                 val text = pStr("message") ?: ""
                 // The turn ended, however it ended: a listener that only hears `message.complete`
                 // waits forever on the turns that die (the Call's channel never closes).
@@ -1346,6 +1417,9 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
             // counts the transcript — so the ring must not also wait out the model lookup first.
             scope.launch { seedModelFromActiveList(live, current) }
             scope.launch { seedGaugeFromBreakdown(live, current) }
+            // Its helpers, from the gateway's own roster (3.2): what brings flying wings back
+            // after a reconnect or a restart, and shows a background failure we never heard.
+            scope.launch { rehydrateCrew(live, current) }
             live
         }
     }
@@ -2095,6 +2169,27 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
     }
 
     /**
+     * The helpers that reported back since you last spoke in [sessionId] — what a turn-end
+     * notice counts as "3 helpers finished · 1 failed" (3.2). A background batch report lands
+     * as a row the live store never sees (it is written straight to the transcript and wakes
+     * the agent), so the held transcript can't answer alone: when this chat has had helpers out
+     * lately, one small transcript read settles it. A chat with no helpers costs nothing.
+     */
+    suspend fun crewReportedSinceLastAsk(sessionId: String): List<chat.keryx.core.model.Delegation> {
+        val held = stores[sessionId]?.takeIf { it.hydrated }?.messages?.value.orEmpty()
+        chat.keryx.core.model.DelegationReport.reportedSinceLastAsk(held).takeIf { it.isNotEmpty() }?.let { return it }
+        val hadHelpers = held.takeLast(40).any { it.delegations.isNotEmpty() } ||
+            stores[sessionId]?.hasFlyingWings == true ||
+            (_crewRoster.value[sessionId]?.helpers ?: 0) > 0
+        if (!hadHelpers) return emptyList()
+        val client = rest ?: return emptyList()
+        val rows = client.messages(sessionId, limit = 24, profile = profileFor(sessionId)).getOrNull() ?: return emptyList()
+        return chat.keryx.core.model.DelegationReport.reportedSinceLastAsk(
+            chat.keryx.core.protocol.TranscriptBuilder.build(sessionId, rows),
+        )
+    }
+
+    /**
      * The Archive's context view: the transcript around one row. Pages newest-first until the
      * row is in hand with [before] rows of ground beneath it, builds the whole stretch through
      * [TranscriptBuilder] so calls re-pair with their results across page seams, then cuts the
@@ -2168,6 +2263,41 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
             )
             return
         }
+        // `/bg <prompt>`: Hermes runs a side agent on a fresh session and answers on THIS
+        // session with `background.complete`. Through slash.exec the console worker would start
+        // it on its own session and print the answer where no phone reads it, so it goes
+        // straight to `prompt.background`, and the task follows as a helper until it answers.
+        val bgPrompt = trimmed.substringAfter(' ', "").trim()
+            .takeIf { compressVerb == "/bg" || compressVerb == "/background" }.orEmpty()
+        if (bgPrompt.isNotEmpty()) {
+            val rpc = rpc ?: error("gateway not connected")
+            val stored = liveToStored[live] ?: sessionId
+            val echo = store(stored).localUserMessage(content)
+            val res = try {
+                rpc.request("prompt.background", buildJsonObject {
+                    put("session_id", JsonPrimitive(live))
+                    put("text", JsonPrimitive(bgPrompt))
+                }, timeoutMs = 30_000)
+            } catch (e: Exception) {
+                store(stored).dropLocal(echo)
+                throw e
+            }
+            val taskId = (res["task_id"] as? JsonPrimitive)?.contentOrNull.orEmpty()
+            if (taskId.isNotBlank()) {
+                sideTasks[taskId] = stored to bgPrompt
+                synchronized(pumpLock) {
+                    store(stored).delegation("bg-$taskId") {
+                        it.copy(
+                            goal = bgPrompt.take(160),
+                            state = chat.keryx.core.model.DelegationState.RUNNING,
+                            origin = chat.keryx.core.model.HelperOrigin.BACKGROUND,
+                            startedAtMs = System.currentTimeMillis(),
+                        )
+                    }
+                }
+            }
+            return
+        }
         if (trimmed.startsWith("/") && trimmed.length > 1 && !trimmed.startsWith("//")) {
             val rpc = rpc ?: error("gateway not connected")
             store(liveToStored[live] ?: sessionId).localUserMessage(content)
@@ -2225,6 +2355,7 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
                 )
                 else -> target.localSystemMessage(field("output").ifBlank { "✓ $trimmed" })
             }
+            afterCrewCommand(compressVerb.removePrefix("/").lowercase(), live, liveToStored[live] ?: sessionId, field("output"))
             return
         }
         // The live session's stored id, not the one the room asked with: attach may have just
@@ -3233,6 +3364,167 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
             put("subagent_id", JsonPrimitive(subagentId))
         })
         if (res["available"]?.primitiveOrNull?.booleanOrNull == true) res.strOrNull("text").orEmpty() else ""
+    }
+
+    // --- the crew, read from the gateway (3.2) --------------------------------------------
+    // Until 3.2 a helper existed on this phone only if its `subagent.*` frames arrived here.
+    // Hermes 1.0 answers for itself: `subagent.list` (one attached chat), `subagent.roster`
+    // (every conversation of a profile, nothing attached) and `delegation.status` (a profile's
+    // whole crew, the spawn pause and the limits).
+
+    /** Fold the gateway's account of [storedId]'s helpers into its store. Quiet on failure:
+     *  an older gateway without `subagent.list`, or a chat another door holds, just keeps the
+     *  wings the frames built. */
+    private suspend fun rehydrateCrew(live: String, storedId: String) {
+        val rpc = rpc ?: return
+        val res = runCatching {
+            rpc.request("subagent.list", buildJsonObject { put("session_id", JsonPrimitive(live)) }, timeoutMs = 10_000)
+        }.getOrElse { e ->
+            android.util.Log.i("KeryxGw", "subagent.list skipped for ${storedId.take(8)}: ${e.message?.take(80)}")
+            return
+        }
+        val snap = chat.keryx.core.protocol.CrewWire.snapshot(res)
+        if (snap.live.isEmpty() && snap.failed.isEmpty() && stores[storedId]?.hasFlyingWings != true) return
+        synchronized(pumpLock) { store(storedId).rehydrateCrew(snap.live, snap.failed) }
+        if (snap.live.isNotEmpty()) scheduleCrewPoll()
+    }
+
+    /** Live helpers per conversation, keyed by STORED session id; only conversations with
+     *  something out appear. Across every profile this install knows. */
+    fun crewRoster(): StateFlow<Map<String, chat.keryx.core.model.CrewRosterEntry>> = _crewRoster
+
+    /** The launch profile (null) plus every other profile a known session or bot lives on. */
+    private fun crewProfiles(): Set<String?> = buildSet {
+        add(null)
+        addAll(profileOf.values)
+        _agents.value.filterNot { it.isDefault }.forEach { add(it.name) }
+    }
+
+
+    /**
+     * Re-read the roster for every profile. One small read per profile; a profile that refuses
+     * (an older gateway, a profile this socket may not see) is skipped, not fatal. While any
+     * helper is out it schedules the next read itself — and only then, so a quiet install
+     * polls nothing at all.
+     */
+    suspend fun refreshCrewRoster(): Result<Map<String, chat.keryx.core.model.CrewRosterEntry>> = runCatching {
+        val rpc = rpc ?: error("gateway not connected")
+        val merged = HashMap<String, chat.keryx.core.model.CrewRosterEntry>()
+        var answered = false
+        for (profile in crewProfiles()) {
+            val res = runCatching {
+                rpc.request("subagent.roster", buildJsonObject {
+                    profile?.let { put("profile", JsonPrimitive(it)) }
+                }, timeoutMs = 10_000)
+            }.getOrNull() ?: continue
+            answered = true
+            chat.keryx.core.protocol.CrewWire.roster(res).values.forEach { e ->
+                val id = forwarded(e.sessionId)
+                merged[id] = e.copy(sessionId = id)
+            }
+        }
+        if (answered) _crewRoster.value = merged
+        if (merged.values.any { it.helpers > 0 } || stores.values.any { it.hasFlyingWings }) scheduleCrewPoll()
+        merged
+    }
+
+    /** A helper went out or came back: one roster read shortly, however many frames said so. */
+    private fun nudgeCrewRoster() {
+        if (!foreground.value || !crewNudged.compareAndSet(false, true)) return
+        scope.launch {
+            delay(CREW_NUDGE_MS)
+            crewNudged.set(false)
+            refreshCrewRoster()
+        }
+    }
+
+    /** The next roster read while helpers are out: every [CREW_POLL_MS], on screen only. Off
+     *  screen it waits for the user to come back rather than reading for nobody. */
+    private fun scheduleCrewPoll() {
+        if (crewPollJob?.isActive == true) return
+        crewPollJob = scope.launch {
+            delay(CREW_POLL_MS)
+            foreground.first { it }
+            crewPollJob = null
+            refreshCrewRoster()
+        }
+    }
+
+    /** A profile's whole crew (`delegation.status`): who is out, the pause, the limits.
+     *  [profile] null = the launch profile. */
+    suspend fun crewStatus(profile: String?): Result<chat.keryx.core.model.CrewState> = runCatching {
+        val rpc = rpc ?: error("gateway not connected")
+        val res = rpc.request("delegation.status", buildJsonObject {
+            profile?.let { put("profile", JsonPrimitive(it)) }
+        }, timeoutMs = 10_000)
+        chat.keryx.core.protocol.CrewWire.status(res, profile)
+    }
+
+    /** Hold (or release) NEW helpers for a profile; the running ones finish their work. The
+     *  gateway's answer is the new state. */
+    suspend fun pauseCrew(profile: String?, paused: Boolean): Result<Boolean> = runCatching {
+        val rpc = rpc ?: error("gateway not connected")
+        val res = rpc.request("delegation.pause", buildJsonObject {
+            put("paused", JsonPrimitive(paused))
+            profile?.let { put("profile", JsonPrimitive(it)) }
+        }, timeoutMs = 10_000)
+        res["paused"]?.primitiveOrNull?.booleanOrNull ?: paused
+    }
+
+    /**
+     * Follow up a FINISHED helper. Hermes has no gateway verb for it — continuing is the
+     * agent's own `delegate_task(action='continue')` — so the parent chat is asked in words
+     * ([chat.keryx.core.protocol.CrewWire.followUpPrompt]) and the helper reruns on its own
+     * conversation, landing again under its own id. Queued, so a turn already running there is
+     * never interrupted by it; like any queued message it shows in the chat when it runs.
+     */
+    suspend fun continueCrew(
+        sessionId: String, subagentId: String, goal: String, message: String,
+    ): Result<Unit> =
+        queuePrompt(sessionId, chat.keryx.core.protocol.CrewWire.followUpPrompt(subagentId, goal, message))
+            .onSuccess {
+                val stored = liveToStored[sessionId] ?: sessionId
+                synchronized(pumpLock) { store(stored).markFollowUp(subagentId) }
+            }
+
+    /**
+     * What a console verb means for the crew, after slash.exec has answered it.
+     *
+     * Live `subagent.*` frames reach this session off-turn too (`tool_progress._progress_subagent`
+     * emits on the parent sid with or without a turn), so a `/review` reviewer flies on its own.
+     * This is the insurance and the bookkeeping around that:
+     * - `review`: read the chat's helpers back once (the reviewer is owner-bound, so
+     *   `subagent.list` names it) and the roster, in case a frame was missed.
+     * - `stop`: Hermes stopped this chat's background helpers — the list says who is left.
+     * - `pause`: Hermes' global emergency stop (`agent.estop`), NOT `delegation.pause`: it holds
+     *   new turns everywhere, so the counts are re-read and the Crew view is told.
+     * - `agents`: its text already printed; the counts are refreshed so the views agree with it.
+     * - `refine`: the background memory/skills review — followed as a helper until its
+     *   `review.summary` arrives (unless Hermes refused to start it).
+     */
+    private fun afterCrewCommand(verb: String, live: String, storedId: String, output: String) {
+        when (verb) {
+            "refine" -> {
+                // Started is the one answer that begins "⚗ Reviewing this conversation in the
+                // background" (`methods_slash._format_live_refine_output`); every refusal is
+                // plain words. A compute-host session's answer is passed through as is.
+                if (output.trimStart().startsWith("⚗")) synchronized(pumpLock) {
+                    store(storedId).delegation("refine-${System.currentTimeMillis()}") {
+                        it.copy(
+                            goal = chat.keryx.app.KeryxText.get(chat.keryx.app.R.string.app_helper_refine_goal),
+                            state = chat.keryx.core.model.DelegationState.RUNNING,
+                            origin = chat.keryx.core.model.HelperOrigin.REFINE,
+                            startedAtMs = System.currentTimeMillis(),
+                        )
+                    }
+                }
+            }
+            "review", "stop", "pause", "agents" -> scope.launch {
+                if (verb != "pause") rehydrateCrew(live, storedId)
+                refreshCrewRoster()
+                _crewChanged.tryEmit(Unit)
+            }
+        }
     }
 
     /**

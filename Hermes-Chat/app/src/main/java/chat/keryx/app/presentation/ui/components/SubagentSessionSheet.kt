@@ -87,6 +87,9 @@ class CrewControls(
     val tail: suspend (subagentId: String) -> String,
     val steer: (subagentId: String, role: String, text: String) -> Unit,
     val stop: (subagentId: String, role: String) -> Unit,
+    /** Ask a FINISHED helper more (3.2): it reruns on its own conversation via the parent
+     *  agent. Not wired into the sheet yet — the look is still being chosen. */
+    val followUp: ((subagentId: String, goal: String, role: String, text: String) -> Unit)? = null,
 )
 
 @OptIn(ExperimentalMaterial3Api::class)

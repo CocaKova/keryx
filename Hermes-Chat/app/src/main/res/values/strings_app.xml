@@ -461,4 +461,15 @@
     <string name="app_bulk_restored">Restored: %1$d</string>
     <string name="app_bulk_deleted">Deleted: %1$d</string>
     <string name="app_bulk_failed">%1$d didn\'t go through. %2$s</string>
+    <!-- Helpers (3.2): %1$s = a helper agent's role. -->
+    <string name="app_crew_followed_up">Asked %1$s for more — the answer comes back in this chat</string>
+    <string name="app_crew_paused">New helpers are on hold. The ones out now finish their work.</string>
+    <string name="app_crew_unpaused">New helpers can go out again</string>
+    <!-- Notification when a background batch of helpers lands: "3 helpers finished" + " · 1 failed". -->
+    <plurals name="app_crew_landed">
+        <item quantity="one">%d helper finished</item>
+        <item quantity="other">%d helpers finished</item>
+    </plurals>
+    <string name="app_crew_landed_failed">%1$s · %2$d failed</string>
+    <string name="app_helper_refine_goal">Refining memory and skills</string>
 </resources>

@@ -661,12 +661,15 @@ class ChatViewModel(
     val runsEditor = RunsEditorDelegate(deps, hub) { direct?.restClient }
     /** The "/" palette, recent commands, drafts, the typing notice (3.0 split). */
     val composer = ComposerDelegate(deps, transport, currentRoom)
+    /** Every helper the agent has out, read from the gateway: roster, crews, pause, follow-up (3.2). */
+    val crew = CrewDelegate(deps, transport)
     /** Steer, queue, stop, redirect, branch, asides, standing orders, the crew (3.0 split). */
     val turns = TurnControlDelegate(
         deps, transport, currentRoom,
         sendMessage = { sendMessage(it) },
         recordCommandUse = { composer.recordCommandUse(it) },
         openSessionById = { id, title -> openSessionById(id, title) },
+        followUpCrew = crew::followUp,
     )
     /** The fleet and both sign-in doors (3.0 split). */
     val doors = FleetDelegate(deps, transport, purgeGatewayFiles, onLinkCommitted = { reloadLink() })

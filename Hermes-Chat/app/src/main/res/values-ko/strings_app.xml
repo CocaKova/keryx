@@ -282,4 +282,12 @@
     <string name="app_bulk_restored">복원됨: %1$d</string>
     <string name="app_bulk_deleted">삭제됨: %1$d</string>
     <string name="app_bulk_failed">%1$d개가 처리되지 않았습니다. %2$s</string>
+    <string name="app_crew_followed_up">%1$s에게 더 물었어요 — 답은 이 채팅으로 와요</string>
+    <string name="app_crew_paused">새 도우미는 대기 중이에요. 지금 일하는 도우미는 하던 일을 마쳐요.</string>
+    <string name="app_crew_unpaused">새 도우미를 다시 보낼 수 있어요</string>
+    <plurals name="app_crew_landed">
+        <item quantity="other">도우미 %d명 완료</item>
+    </plurals>
+    <string name="app_crew_landed_failed">%1$s · %2$d명 실패</string>
+    <string name="app_helper_refine_goal">기억과 스킬을 다듬는 중</string>
 </resources>

@@ -286,4 +286,14 @@
     <string name="app_bulk_restored">Restaurate: %1$d</string>
     <string name="app_bulk_deleted">Șterse: %1$d</string>
     <string name="app_bulk_failed">%1$d nu au reușit. %2$s</string>
+    <string name="app_crew_followed_up">Ai cerut mai mult: %1$s — răspunsul vine în acest chat</string>
+    <string name="app_crew_paused">Ajutoarele noi sunt în așteptare. Cele care lucrează acum își termină treaba.</string>
+    <string name="app_crew_unpaused">Ajutoarele noi pot porni din nou</string>
+    <plurals name="app_crew_landed">
+        <item quantity="one">%d ajutor a terminat</item>
+        <item quantity="few">%d ajutoare au terminat</item>
+        <item quantity="other">%d de ajutoare au terminat</item>
+    </plurals>
+    <string name="app_crew_landed_failed">%1$s · %2$d eșuate</string>
+    <string name="app_helper_refine_goal">Se rafinează memoria și abilitățile</string>
 </resources>

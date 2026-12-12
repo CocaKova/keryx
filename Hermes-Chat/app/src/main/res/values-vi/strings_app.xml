@@ -282,4 +282,12 @@
     <string name="app_bulk_restored">Đã khôi phục: %1$d</string>
     <string name="app_bulk_deleted">Đã xóa: %1$d</string>
     <string name="app_bulk_failed">%1$d mục không thành công. %2$s</string>
+    <string name="app_crew_followed_up">Đã hỏi thêm %1$s — câu trả lời sẽ về cuộc trò chuyện này</string>
+    <string name="app_crew_paused">Trợ lý phụ mới đang chờ. Những trợ lý đang làm sẽ hoàn thành công việc.</string>
+    <string name="app_crew_unpaused">Có thể gửi trợ lý phụ mới đi lại</string>
+    <plurals name="app_crew_landed">
+        <item quantity="other">%d trợ lý phụ đã xong</item>
+    </plurals>
+    <string name="app_crew_landed_failed">%1$s · %2$d thất bại</string>
+    <string name="app_helper_refine_goal">Đang tinh chỉnh bộ nhớ và kỹ năng</string>
 </resources>

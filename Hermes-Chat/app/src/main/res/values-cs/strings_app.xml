@@ -288,4 +288,15 @@
     <string name="app_bulk_restored">Obnoveno: %1$d</string>
     <string name="app_bulk_deleted">Smazáno: %1$d</string>
     <string name="app_bulk_failed">Neprošlo: %1$d. %2$s</string>
+    <string name="app_crew_followed_up">%1$s dostal doplňující otázku — odpověď přijde do tohoto chatu</string>
+    <string name="app_crew_paused">Noví pomocníci čekají. Ti, kteří už běží, svou práci dokončí.</string>
+    <string name="app_crew_unpaused">Noví pomocníci mohou zase vyrazit</string>
+    <plurals name="app_crew_landed">
+        <item quantity="one">Dokončil %d pomocník</item>
+        <item quantity="few">Dokončili %d pomocníci</item>
+        <item quantity="many">Dokončilo %d pomocníka</item>
+        <item quantity="other">Dokončilo %d pomocníků</item>
+    </plurals>
+    <string name="app_crew_landed_failed">%1$s · %2$d selhalo</string>
+    <string name="app_helper_refine_goal">Zpřesňování paměti a dovedností</string>
 </resources>

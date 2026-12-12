@@ -267,4 +267,15 @@
     <string name="app_bulk_restored">Відновлено: %1$d</string>
     <string name="app_bulk_deleted">Видалено: %1$d</string>
     <string name="app_bulk_failed">Не вдалося: %1$d. %2$s</string>
+    <string name="app_crew_followed_up">Запитано більше в: %1$s — відповідь прийде в цей чат</string>
+    <string name="app_crew_paused">Нові помічники чекають. Ті, що вже працюють, завершать свою роботу.</string>
+    <string name="app_crew_unpaused">Нових помічників знову можна відправляти</string>
+    <plurals name="app_crew_landed">
+        <item quantity="one">%d помічник завершив</item>
+        <item quantity="few">%d помічники завершили</item>
+        <item quantity="many">%d помічників завершили</item>
+        <item quantity="other">%d помічника завершили</item>
+    </plurals>
+    <string name="app_crew_landed_failed">%1$s · не вдалося: %2$d</string>
+    <string name="app_helper_refine_goal">Уточнення пам’яті та навичок</string>
 </resources>

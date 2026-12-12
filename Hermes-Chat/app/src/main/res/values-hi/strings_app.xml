@@ -263,4 +263,13 @@
     <string name="app_bulk_restored">वापस लाए गए: %1$d</string>
     <string name="app_bulk_deleted">हटाए गए: %1$d</string>
     <string name="app_bulk_failed">%1$d पूरे नहीं हुए। %2$s</string>
+    <string name="app_crew_followed_up">%1$s से और पूछा गया — जवाब इसी चैट में आएगा</string>
+    <string name="app_crew_paused">नए हेल्पर रुके हुए हैं। जो अभी काम कर रहे हैं, वे अपना काम पूरा करेंगे।</string>
+    <string name="app_crew_unpaused">नए हेल्पर फिर से भेजे जा सकते हैं</string>
+    <plurals name="app_crew_landed">
+        <item quantity="one">%d हेल्पर ने काम पूरा किया</item>
+        <item quantity="other">%d हेल्पर ने काम पूरा किया</item>
+    </plurals>
+    <string name="app_crew_landed_failed">%1$s · %2$d विफल</string>
+    <string name="app_helper_refine_goal">स्मृति और कौशल निखारे जा रहे हैं</string>
 </resources>

@@ -282,4 +282,12 @@
     <string name="app_bulk_restored">กู้คืนแล้ว: %1$d</string>
     <string name="app_bulk_deleted">ลบแล้ว: %1$d</string>
     <string name="app_bulk_failed">%1$d รายการไม่สำเร็จ %2$s</string>
+    <string name="app_crew_followed_up">ขอเพิ่มเติมจาก %1$s แล้ว — คำตอบจะมาในแชตนี้</string>
+    <string name="app_crew_paused">ผู้ช่วยใหม่ถูกพักไว้ ผู้ช่วยที่ทำงานอยู่จะทำงานให้เสร็จ</string>
+    <string name="app_crew_unpaused">ส่งผู้ช่วยใหม่ออกไปได้อีกครั้ง</string>
+    <plurals name="app_crew_landed">
+        <item quantity="other">ผู้ช่วย %d รายทำเสร็จแล้ว</item>
+    </plurals>
+    <string name="app_crew_landed_failed">%1$s · ล้มเหลว %2$d ราย</string>
+    <string name="app_helper_refine_goal">กำลังปรับปรุงความจำและทักษะ</string>
 </resources>

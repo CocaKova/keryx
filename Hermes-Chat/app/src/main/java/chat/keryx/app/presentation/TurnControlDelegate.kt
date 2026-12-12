@@ -29,6 +29,9 @@ class TurnControlDelegate(
     private val sendMessage: (String) -> Unit,
     private val recordCommandUse: (String) -> Unit,
     private val openSessionById: (id: String, title: String) -> Unit,
+    /** Ask a finished helper more ([CrewDelegate.followUp]): parent session, helper id, its
+     *  goal, its role, the words. */
+    private val followUpCrew: (String, String, String, String, String) -> Unit = { _, _, _, _, _ -> },
 ) {
     private val scope = deps.scope
     private val toast = deps.toast
@@ -274,6 +277,7 @@ class TurnControlDelegate(
             tail = { id -> crewTail(parentSessionId, id) },
             steer = { id, role, text -> steerCrew(parentSessionId, id, role, text) },
             stop = { id, role -> stopCrew(parentSessionId, id, role) },
+            followUp = { id, goal, role, text -> followUpCrew(parentSessionId, id, goal, role, text) },
         )
     }
 

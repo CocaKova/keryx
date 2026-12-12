@@ -267,4 +267,15 @@
     <string name="app_bulk_restored">Восстановлено: %1$d</string>
     <string name="app_bulk_deleted">Удалено: %1$d</string>
     <string name="app_bulk_failed">Не удалось: %1$d. %2$s</string>
+    <string name="app_crew_followed_up">Запрошено больше у: %1$s — ответ придёт в этот чат</string>
+    <string name="app_crew_paused">Новые помощники ждут. Те, что уже работают, закончат свою работу.</string>
+    <string name="app_crew_unpaused">Новых помощников снова можно отправлять</string>
+    <plurals name="app_crew_landed">
+        <item quantity="one">%d помощник закончил</item>
+        <item quantity="few">%d помощника закончили</item>
+        <item quantity="many">%d помощников закончили</item>
+        <item quantity="other">%d помощника закончили</item>
+    </plurals>
+    <string name="app_crew_landed_failed">%1$s · не удалось: %2$d</string>
+    <string name="app_helper_refine_goal">Уточнение памяти и навыков</string>
 </resources>

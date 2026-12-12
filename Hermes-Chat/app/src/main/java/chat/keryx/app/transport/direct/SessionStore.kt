@@ -482,14 +482,17 @@ internal class SessionStore(
         update: (chat.keryx.core.model.Delegation) -> chat.keryx.core.model.Delegation,
     ) {
         val prev = flying[key] ?: chat.keryx.core.model.Delegation(key = key)
-        val next = update(prev)
+        var next = update(prev)
+        if (next.running && key !in flying) next = flyingAgain(key, next)
         if (next.running) {
             flying[key] = next
         } else {
             // Record every landing, including one whose flight we missed (a reconnect
-            // mid-delegation still gets the completion, and it is still news).
+            // mid-delegation still gets the completion, and it is still news). One row per
+            // helper: a helper that flew again lands again under the same id, and two rows
+            // with one key are one list item too many.
             flying.remove(key)
-            local = local + Message(
+            local = local.filterNot { it.id == "wing-$key" } + Message(
                 id = "wing-$key",
                 roomId = storedId,
                 sender = SenderType.HERMES,
@@ -500,6 +503,106 @@ internal class SessionStore(
         }
         publish()
     }
+
+    /**
+     * A helper we saw land is flying again: Hermes picked it back up (a restart, a provider
+     * limit) or the agent gave it a follow-up — it keeps its `subagent_id` either way. Its
+     * landed row gives way to the flying card, which carries the trail it already had and one
+     * more [chat.keryx.core.model.Delegation.resumedTimes]. A key we never saw land is just new.
+     */
+    private fun flyingAgain(
+        key: String,
+        next: chat.keryx.core.model.Delegation,
+    ): chat.keryx.core.model.Delegation {
+        val landed = local.lastOrNull { it.id == "wing-$key" }
+            ?.delegations?.firstOrNull { it.key == key } ?: return next
+        local = local.filterNot { it.id == "wing-$key" }
+        // Asked for here (a follow-up) or not (Hermes picking it back up): same fact on the
+        // wire, told apart only by whether this phone just asked.
+        val asked = askedFollowUp.remove(key)
+        return next.copy(
+            trail = if (next.trail.isEmpty()) landed.trail else next.trail,
+            taskIndex = landed.taskIndex,
+            taskCount = landed.taskCount,
+            goal = next.goal.ifBlank { landed.goal },
+            resumedTimes = landed.resumedTimes + if (asked) 0 else 1,
+            followUps = landed.followUps + if (asked) 1 else 0,
+            parentId = next.parentId.ifBlank { landed.parentId },
+            delegationId = next.delegationId.ifBlank { landed.delegationId },
+            origin = landed.origin,
+            summary = "",
+            durationSeconds = null,
+        )
+    }
+
+    /** Helpers this phone just asked a follow-up of; their next flight is that answer. */
+    private val askedFollowUp = HashSet<String>()
+
+    /** Keryx sent [key] a follow-up: when it flies again, count it as one, not as a resume. */
+    fun markFollowUp(key: String) {
+        askedFollowUp += key
+    }
+
+    /** Stand down flying helpers [which] picks, without a landing row — for client-started
+     *  work whose answer arrives as its own row (`/refine` → the review summary). */
+    fun standDown(which: (chat.keryx.core.model.Delegation) -> Boolean) {
+        val gone = flying.filterValues(which).keys
+        if (gone.isEmpty()) return
+        gone.forEach { flying.remove(it) }
+        publish()
+    }
+
+    /**
+     * The gateway's own account of this chat's helpers (`subagent.list`), read when the chat is
+     * attached — a cold open, a reconnect, a restart of this process. Until now a wing existed
+     * only if this phone heard its frames, so every reconnect stood the flying ones down for
+     * good and a background failure that landed while we were away was never seen at all.
+     *
+     * [live] is authoritative for what runs NOW: each is folded into the wing we hold (its
+     * trail kept) or added, and a gateway-named wing it no longer lists has finished somewhere
+     * we couldn't hear — it stands down, and its landing or the batch report says how. [failed]
+     * become landed red wings, unless a row already describes the same task (by goal, the one
+     * vocabulary a report, a live landing and the failed store share).
+     */
+    fun rehydrateCrew(
+        live: List<chat.keryx.core.model.Delegation>,
+        failed: List<chat.keryx.core.model.CrewFailure>,
+    ) {
+        val listed = live.mapTo(HashSet()) { it.key }
+        var changed = false
+        flying.keys.filter { k -> flying[k]?.hasGatewayId == true && k !in listed }
+            .forEach { flying.remove(it); changed = true }
+        for (d in live) {
+            val held = flying[d.key]
+            val merged = chat.keryx.core.protocol.CrewWire.mergeLive(held, d)
+                .let { if (held == null) flyingAgain(d.key, it) else it }
+            if (merged != held) { flying[d.key] = merged; changed = true }
+        }
+        if (failed.isNotEmpty()) {
+            val shown = (hydratedMessages + local).asSequence()
+                .flatMap { it.delegations.asSequence() }
+                .map { it.goal.trim() }.filter { it.isNotBlank() }.toHashSet()
+            val ids = local.mapTo(HashSet()) { it.id }
+            for (f in failed.reversed()) { // the store is newest first; the transcript reads down
+                val id = "wing-${f.delegation.key}"
+                val goal = f.delegation.goal.trim()
+                if (id in ids || (goal.isNotBlank() && goal in shown)) continue
+                local = local + Message(
+                    id = id,
+                    roomId = storedId,
+                    sender = SenderType.HERMES,
+                    content = "",
+                    timestamp = f.atMs.takeIf { it > 0 } ?: System.currentTimeMillis(),
+                    delegations = listOf(f.delegation),
+                )
+                changed = true
+            }
+        }
+        if (changed) publish()
+    }
+
+    /** Whether any helper is flying here — the roster poll's reason to keep going. */
+    val hasFlyingWings: Boolean get() = flying.isNotEmpty()
 
     fun streamComplete(
         finalText: String,

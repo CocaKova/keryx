@@ -282,4 +282,12 @@
     <string name="app_bulk_restored">已恢复：%1$d</string>
     <string name="app_bulk_deleted">已删除：%1$d</string>
     <string name="app_bulk_failed">%1$d 个未完成。%2$s</string>
+    <string name="app_crew_followed_up">已向%1$s追问——回答会出现在这个聊天里</string>
+    <string name="app_crew_paused">新助手暂停派出。正在工作的助手会完成手头的任务。</string>
+    <string name="app_crew_unpaused">可以再次派出新助手</string>
+    <plurals name="app_crew_landed">
+        <item quantity="other">%d 个助手已完成</item>
+    </plurals>
+    <string name="app_crew_landed_failed">%1$s · %2$d 个失败</string>
+    <string name="app_helper_refine_goal">正在完善记忆和技能</string>
 </resources>

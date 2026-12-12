@@ -284,4 +284,13 @@
     <string name="app_bulk_restored">Palautettu: %1$d</string>
     <string name="app_bulk_deleted">Poistettu: %1$d</string>
     <string name="app_bulk_failed">%1$d ei onnistunut. %2$s</string>
+    <string name="app_crew_followed_up">Pyysit lisää: %1$s — vastaus tulee tähän keskusteluun</string>
+    <string name="app_crew_paused">Uudet apurit odottavat. Nyt työssä olevat tekevät työnsä loppuun.</string>
+    <string name="app_crew_unpaused">Uudet apurit voivat taas lähteä</string>
+    <plurals name="app_crew_landed">
+        <item quantity="one">%d apuri valmis</item>
+        <item quantity="other">%d apuria valmiina</item>
+    </plurals>
+    <string name="app_crew_landed_failed">%1$s · %2$d epäonnistui</string>
+    <string name="app_helper_refine_goal">Hiotaan muistia ja taitoja</string>
 </resources>

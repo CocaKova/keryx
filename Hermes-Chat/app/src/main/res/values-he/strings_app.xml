@@ -286,4 +286,14 @@
     <string name="app_bulk_restored">שוחזרו: %1$d</string>
     <string name="app_bulk_deleted">נמחקו: %1$d</string>
     <string name="app_bulk_failed">%1$d לא הושלמו. %2$s</string>
+    <string name="app_crew_followed_up">ביקשת עוד מ-%1$s — התשובה תגיע לצ׳אט הזה</string>
+    <string name="app_crew_paused">עוזרים חדשים ממתינים. אלה שכבר עובדים יסיימו את עבודתם.</string>
+    <string name="app_crew_unpaused">עוזרים חדשים יכולים לצאת שוב</string>
+    <plurals name="app_crew_landed">
+        <item quantity="one">%d עוזר סיים</item>
+        <item quantity="two">%d עוזרים סיימו</item>
+        <item quantity="other">%d עוזרים סיימו</item>
+    </plurals>
+    <string name="app_crew_landed_failed">%1$s · %2$d נכשלו</string>
+    <string name="app_helper_refine_goal">מחדד זיכרון ומיומנויות</string>
 </resources>

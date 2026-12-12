@@ -282,4 +282,12 @@
     <string name="app_bulk_restored">Dipulihkan: %1$d</string>
     <string name="app_bulk_deleted">Dihapus: %1$d</string>
     <string name="app_bulk_failed">%1$d tidak berhasil. %2$s</string>
+    <string name="app_crew_followed_up">Meminta lebih dari %1$s — jawabannya muncul di obrolan ini</string>
+    <string name="app_crew_paused">Pembantu baru ditahan. Yang sedang bekerja akan menyelesaikan tugasnya.</string>
+    <string name="app_crew_unpaused">Pembantu baru bisa dikirim lagi</string>
+    <plurals name="app_crew_landed">
+        <item quantity="other">%d pembantu selesai</item>
+    </plurals>
+    <string name="app_crew_landed_failed">%1$s · %2$d gagal</string>
+    <string name="app_helper_refine_goal">Menyempurnakan memori dan keterampilan</string>
 </resources>

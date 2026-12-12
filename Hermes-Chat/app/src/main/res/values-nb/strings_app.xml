@@ -284,4 +284,13 @@
     <string name="app_bulk_restored">Gjenopprettet: %1$d</string>
     <string name="app_bulk_deleted">Slettet: %1$d</string>
     <string name="app_bulk_failed">%1$d gikk ikke gjennom. %2$s</string>
+    <string name="app_crew_followed_up">Ba %1$s om mer – svaret kommer i denne chatten</string>
+    <string name="app_crew_paused">Nye hjelpere er satt på vent. De som jobber nå, gjør ferdig arbeidet sitt.</string>
+    <string name="app_crew_unpaused">Nye hjelpere kan sendes ut igjen</string>
+    <plurals name="app_crew_landed">
+        <item quantity="one">%d hjelper er ferdig</item>
+        <item quantity="other">%d hjelpere er ferdige</item>
+    </plurals>
+    <string name="app_crew_landed_failed">%1$s · %2$d mislyktes</string>
+    <string name="app_helper_refine_goal">Finpusser minne og ferdigheter</string>
 </resources>

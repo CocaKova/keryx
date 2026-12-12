@@ -505,6 +505,12 @@ class GatewayRpc(
         internal val PROFILE_SCOPED = setOf(
             "session.info", "session.resume", "prompt.submit", "prompt.resume_queue", "session.interrupt",
             "session.events.since", "session.mutate", "session.stats", "approval.respond", "clarify.respond",
+            // The helper verbs take `SessionParams`, which accept `profile`: a Bot Chat's helpers
+            // live in its profile's controls, and the default ones answer "session not found".
+            "subagent.list", "subagent.steer", "subagent.interrupt", "subagent.tail",
+            // Console verbs and side agents too: `/review`, `/bg`, an aside or a skill run in a
+            // Bot Chat must reach that profile's live session, or they answer "no session".
+            "slash.exec", "command.dispatch", "prompt.btw", "prompt.background",
         )
 
         /** A socket up this long counts as having worked: the next drop retries promptly. */

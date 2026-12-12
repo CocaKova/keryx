@@ -461,4 +461,13 @@
     <string name="app_bulk_restored">Restauradas: %1$d</string>
     <string name="app_bulk_deleted">Excluídas: %1$d</string>
     <string name="app_bulk_failed">%1$d não foram concluídas. %2$s</string>
+    <string name="app_crew_followed_up">Você pediu mais a %1$s — a resposta chega neste chat</string>
+    <string name="app_crew_paused">Novos ajudantes estão em espera. Os que já estão trabalhando terminam a tarefa.</string>
+    <string name="app_crew_unpaused">Novos ajudantes podem sair de novo</string>
+    <plurals name="app_crew_landed">
+        <item quantity="one">%d ajudante terminou</item>
+        <item quantity="other">%d ajudantes terminaram</item>
+    </plurals>
+    <string name="app_crew_landed_failed">%1$s · %2$d falharam</string>
+    <string name="app_helper_refine_goal">Refinando memória e habilidades</string>
 </resources>

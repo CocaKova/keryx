@@ -292,4 +292,17 @@
     <string name="app_bulk_restored">تمت الاستعادة: %1$d</string>
     <string name="app_bulk_deleted">تم الحذف: %1$d</string>
     <string name="app_bulk_failed">لم يكتمل %1$d. %2$s</string>
+    <string name="app_crew_followed_up">طلبت المزيد من %1$s — يصل الرد إلى هذه المحادثة</string>
+    <string name="app_crew_paused">المساعدون الجدد في الانتظار. من يعمل الآن يُكمل عمله.</string>
+    <string name="app_crew_unpaused">يمكن للمساعدين الجدد الانطلاق مجددًا</string>
+    <plurals name="app_crew_landed">
+        <item quantity="zero">انتهى %d مساعد</item>
+        <item quantity="one">انتهى %d مساعد</item>
+        <item quantity="two">انتهى %d مساعدان</item>
+        <item quantity="few">انتهى %d مساعدين</item>
+        <item quantity="many">انتهى %d مساعدًا</item>
+        <item quantity="other">انتهى %d مساعد</item>
+    </plurals>
+    <string name="app_crew_landed_failed">%1$s · فشل %2$d</string>
+    <string name="app_helper_refine_goal">تحسين الذاكرة والمهارات</string>
 </resources>

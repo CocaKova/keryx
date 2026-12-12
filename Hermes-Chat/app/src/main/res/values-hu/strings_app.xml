@@ -284,4 +284,13 @@
     <string name="app_bulk_restored">Visszaállítva: %1$d</string>
     <string name="app_bulk_deleted">Törölve: %1$d</string>
     <string name="app_bulk_failed">%1$d nem sikerült. %2$s</string>
+    <string name="app_crew_followed_up">Többet kértél tőle: %1$s — a válasz ebbe a csevegésbe érkezik</string>
+    <string name="app_crew_paused">Az új segítők várakoznak. A már dolgozók befejezik a munkájukat.</string>
+    <string name="app_crew_unpaused">Új segítők ismét indulhatnak</string>
+    <plurals name="app_crew_landed">
+        <item quantity="one">%d segítő végzett</item>
+        <item quantity="other">%d segítő végzett</item>
+    </plurals>
+    <string name="app_crew_landed_failed">%1$s · %2$d sikertelen</string>
+    <string name="app_helper_refine_goal">Memória és készségek finomítása</string>
 </resources>
