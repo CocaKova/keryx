@@ -5,6 +5,12 @@ each entry's facts cross-checked against the shipped source. Some versions never
 marked, and their numbers come from the version header in their own plan doc plus the commit that names
 them.
 
+## 3.2.0-beta.39 · versionCode 207 (pre-release)
+
+- Coming back to a chat no longer loses its helpers' own chats. A helper rebuilt from Hermes'
+  saved report now finds its real id from the original dispatch, and its sheet opens onto
+  what it did, as it did before you left.
+
 ## 3.2.0-beta.38 · versionCode 206 (pre-release)
 
 - A helper's sheet renders its answer, its live writing and its conversation the way the chat

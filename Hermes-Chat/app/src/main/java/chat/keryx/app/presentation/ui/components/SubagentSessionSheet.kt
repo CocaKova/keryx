@@ -106,6 +106,9 @@ fun SubagentSessionSheet(
     crew: CrewControls? = null,
     /** The helper's colour in its batch (3.2), so the sheet wears the thread it grew from. */
     hue: androidx.compose.ui.graphics.Color? = null,
+    /** Finds a landed helper's own saved chat by its id when the row doesn't name it (a helper
+     *  rebuilt from the background report after the chat was reopened). */
+    resolveChild: (suspend (Delegation) -> String?)? = null,
 ) {
     // The thread continued (3.2, design B): the helper's knot and goal at the top, its own thread
     // down the left in its colour, its steps folded into beads, its answer on the knot, and the
@@ -184,7 +187,7 @@ fun SubagentSessionSheet(
                 if (run.running) {
                     FlyingBody(run, crew)
                 } else {
-                    LandedBody(run, fetch, ink)
+                    LandedBody(run, fetch, ink, resolveChild)
                 }
             }
 
@@ -313,7 +316,12 @@ private fun FlyingBody(run: Delegation, crew: CrewControls?) {
 
 /** A landed helper: its answer on the knot, then its own stored conversation. */
 @Composable
-private fun LandedBody(run: Delegation, fetch: suspend (String) -> Result<List<HubMessage>>, ink: androidx.compose.ui.graphics.Color) {
+private fun LandedBody(
+    run: Delegation,
+    fetch: suspend (String) -> Result<List<HubMessage>>,
+    ink: androidx.compose.ui.graphics.Color,
+    resolveChild: (suspend (Delegation) -> String?)?,
+) {
     if (run.summary.isNotBlank()) {
         Box(Modifier.fillMaxWidth().padding(vertical = KeryxSpacing.s)) {
             androidx.compose.foundation.Canvas(Modifier.padding(top = KeryxSpacing.s).offset(x = -(KeryxSpacing.l + KeryxSpacing.xs)).size(KeryxSpacing.s)) { drawCircle(ink) }
@@ -330,7 +338,8 @@ private fun LandedBody(run: Delegation, fetch: suspend (String) -> Result<List<H
     // the real transcript the moment that wing settles underneath it.
     val noSessionId = stringResource(R.string.agent_sub_no_session_id)
     val state by produceState<Result<List<HubMessage>>?>(initialValue = null, run.sessionId, run.running) {
-        value = if (run.sessionId.isBlank()) Result.failure(IllegalStateException(noSessionId)) else fetch(run.sessionId)
+        val id = run.sessionId.ifBlank { resolveChild?.invoke(run).orEmpty() }
+        value = if (id.isBlank()) Result.failure(IllegalStateException(noSessionId)) else fetch(id)
     }
     when (val result = state) {
         null -> Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(vertical = KeryxSpacing.m)) {

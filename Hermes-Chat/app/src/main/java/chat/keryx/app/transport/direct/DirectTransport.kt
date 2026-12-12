@@ -3328,6 +3328,22 @@ private const val RUN_IDLE_SWEEP_MS = 20_000L
     // a phone that resumed the parent holds it; a helper spawned by a turn another door
     // still owns answers `rejected`, and the UI says so rather than pretending.
 
+    /**
+     * The stored session a helper wrote, found through its parent: `session.transcript` with the
+     * helper's `subagent_id` answers its `child_session_id` (Hermes 1.0). A helper rebuilt from
+     * the background report after the chat was reopened carries its id but not its session, and
+     * this is how its sheet still opens onto what it did (device, beta.38).
+     */
+    suspend fun childSessionOf(parentStoredId: String, subagentId: String): String? = runCatching {
+        val rpc = rpc ?: return null
+        val res = rpc.request("session.transcript", buildJsonObject {
+            put("session_id", JsonPrimitive(parentStoredId))
+            put("subagent_id", JsonPrimitive(subagentId))
+            put("limit", JsonPrimitive(1))
+        }, timeoutMs = 20_000)
+        (res["child_session_id"] as? JsonPrimitive)?.contentOrNull?.takeIf { it.isNotBlank() }
+    }.getOrNull()
+
     /** Queue a note into one flying helper. `true` = queued (not "delivered": a child past
      *  its last tool batch never reads it — the gateway flags `missed_steer` on the parent). */
     suspend fun steerCrew(sessionId: String, subagentId: String, text: String): Result<Boolean> = runCatching {

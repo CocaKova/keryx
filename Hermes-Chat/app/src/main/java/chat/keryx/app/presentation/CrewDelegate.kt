@@ -92,6 +92,10 @@ class CrewDelegate(
      * helper reruns on its own conversation and lands again under the same id, so its wing
      * comes back as "picked up again".
      */
+    /** A landed helper's own saved chat, looked up by its id through the chat that sent it. */
+    suspend fun childSessionOf(parentSessionId: String, subagentId: String): String? =
+        direct?.childSessionOf(parentSessionId, subagentId)
+
     fun followUp(parentSessionId: String, subagentId: String, goal: String, role: String, message: String) {
         val d = direct ?: return
         if (parentSessionId.isBlank() || subagentId.isBlank() || message.isBlank()) return

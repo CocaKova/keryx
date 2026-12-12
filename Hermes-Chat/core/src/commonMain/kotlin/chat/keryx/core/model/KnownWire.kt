@@ -76,7 +76,7 @@ object KnownWire {
         "prompt.background", "prompt.btw", "prompt.resume_queue", "prompt.submit", "session.active_list", "session.branch", "session.close",
         "session.compress", "session.context_breakdown", "session.control",
         "session.control.read", "session.create", "session.events.since", "session.interrupt",
-        "session.list", "session.mutate", "session.redirect", "session.resume", "session.stats", "session.steer", "session.title",
+        "session.list", "session.mutate", "session.transcript", "session.redirect", "session.resume", "session.stats", "session.steer", "session.title",
         "session.undo", "session.usage", "session.workspace.move", "slash.exec",
         "subagent.interrupt", "subagent.list", "subagent.roster", "subagent.steer", "subagent.tail",
         "delegation.pause", "delegation.status",

@@ -27,6 +27,41 @@ import kotlinx.serialization.json.jsonPrimitive
  */
 object TranscriptBuilder {
 
+    /**
+     * `delegation_id` → the helpers' `subagent_id`s in task order, read off the `delegate_task`
+     * dispatch results (Hermes 1.0 answers `{"delegation_id": …, "subagent_ids": [...]}`).
+     *
+     * The background report that lands later names its delegation but not its helpers, so a
+     * chat rebuilt from history had threads that could no longer open the helper's own chat
+     * (device, beta.38: "I came back to it and it's gone"). Joining the two gives each landed
+     * thread its real id back, and the sheet looks the chat up by it.
+     */
+    internal fun dispatchedHelpers(rows: List<MessageRow>): Map<String, List<String>> {
+        val out = HashMap<String, List<String>>()
+        for (r in rows) {
+            if (r.role != "tool" || r.toolName != "delegate_task" || !r.content.contains("subagent_ids")) continue
+            val obj = runCatching { lenient.parseToJsonElement(r.content.trim()) as? JsonObject }.getOrNull() ?: continue
+            val id = (obj["delegation_id"] as? JsonPrimitive)?.content?.takeIf { it.isNotBlank() } ?: continue
+            val ids = (obj["subagent_ids"] as? kotlinx.serialization.json.JsonArray)
+                ?.mapNotNull { (it as? JsonPrimitive)?.content?.takeIf { s -> s.isNotBlank() } }
+                ?.takeIf { it.isNotEmpty() } ?: continue
+            out[id] = ids
+        }
+        return out
+    }
+
+    /** A report's helpers, re-keyed by their real `subagent_id` where the dispatch named it. */
+    internal fun withHelperIds(
+        wings: List<chat.keryx.core.model.Delegation>,
+        dispatched: Map<String, List<String>>,
+    ): List<chat.keryx.core.model.Delegation> = if (dispatched.isEmpty()) wings else wings.map { d ->
+        val delegation = d.key.substringBefore('#')
+        val real = dispatched[delegation]?.getOrNull(d.taskIndex) ?: return@map d
+        d.copy(key = real, delegationId = d.delegationId.ifBlank { delegation })
+    }
+
+    private val lenient = Json { ignoreUnknownKeys = true; isLenient = true }
+
     fun build(roomId: String, rows: List<MessageRow>): List<Message> {
         // Results first: tool rows indexed by the call they answer.
         val resultsByCallId = HashMap<String, MessageRow>()
@@ -35,6 +70,7 @@ object TranscriptBuilder {
         }
         val consumed = HashSet<Long>()
         val resumed = InterruptSentinel.resumedIn(rows)
+        val dispatched = dispatchedHelpers(rows)
         val out = ArrayList<Message>(rows.size)
         for (row in rows) {
             when (row.role) {
@@ -50,7 +86,7 @@ object TranscriptBuilder {
                     val carry = isCompactionCarryOver(row.content)
                     val shownText = if (!carry) row.displayContent?.takeIf { it.isNotBlank() } ?: row.content else row.content
                     val wings = if (DelegationReport.isReport(row.content))
-                        DelegationReport.parse(row.content) else emptyList()
+                        withHelperIds(DelegationReport.parse(row.content), dispatched) else emptyList()
                     // Another AGENT talking to this one ("bot mode", upstream 08-14) — or, 2.18,
                     // a teammate's REPLY coming back into the sender's chat as the completion of
                     // its message_agent delivery. Both arrive on the user role because alternation
