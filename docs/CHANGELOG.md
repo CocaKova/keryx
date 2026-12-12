@@ -5,6 +5,11 @@ each entry's facts cross-checked against the shipped source. Some versions never
 marked, and their numbers come from the version header in their own plan doc plus the commit that names
 them.
 
+## 3.2.0-beta.38 · versionCode 206 (pre-release)
+
+- A helper's sheet renders its answer, its live writing and its conversation the way the chat
+  does: markdown, code blocks, tables and links, instead of plain text.
+
 ## 3.2.0-beta.37 · versionCode 205 (pre-release)
 
 - **Helpers are threads now.** When the agent sends out helpers, each one hangs off a fine line

@@ -317,11 +317,11 @@ private fun LandedBody(run: Delegation, fetch: suspend (String) -> Result<List<H
     if (run.summary.isNotBlank()) {
         Box(Modifier.fillMaxWidth().padding(vertical = KeryxSpacing.s)) {
             androidx.compose.foundation.Canvas(Modifier.padding(top = KeryxSpacing.s).offset(x = -(KeryxSpacing.l + KeryxSpacing.xs)).size(KeryxSpacing.s)) { drawCircle(ink) }
-            Text(
-                run.summary,
-                fontSize = KeryxType.bodyLarge,
-                lineHeight = 21.sp,
-                color = if (run.state == DelegationState.FAILED) MaterialTheme.colorScheme.error
+            // The answer is agent prose: the chat's own renderer, so markdown, code, tables and
+            // links read here as they do in the reply (device, beta.37: "rendering isn't supported").
+            MessageContent(
+                content = run.summary,
+                textColor = if (run.state == DelegationState.FAILED) MaterialTheme.colorScheme.error
                     else MaterialTheme.colorScheme.onSurface,
             )
         }
@@ -474,11 +474,10 @@ private fun CrewMindView(mind: CrewMind, trail: List<DelegationBeat>, modifier: 
         if (mind.saying.isNotBlank()) item(key = "saying") {
             Column(Modifier.fillMaxWidth().padding(horizontal = 2.dp)) {
                 Text(stringResource(R.string.agent_sub_said_heading), fontSize = KeryxType.micro, fontWeight = FontWeight.Medium, color = base.copy(alpha = 0.55f))
-                Text(
-                    mind.saying,
-                    fontSize = KeryxType.body,
-                    lineHeight = 17.sp,
-                    color = base.copy(alpha = 0.85f),
+                MessageContent(
+                    content = mind.saying,
+                    textColor = base.copy(alpha = 0.88f),
+                    isStreaming = mind.streaming,
                     modifier = Modifier.padding(top = KeryxSpacing.xs),
                 )
             }
@@ -591,11 +590,9 @@ private fun ChildTurn(m: HubMessage) {
             )
         }
         // The agent writes on the page.
-        m.content.isNotBlank() -> Text(
-            m.content,
-            fontSize = KeryxType.body,
-            lineHeight = 19.sp,
-            color = base.copy(alpha = 0.88f),
+        m.content.isNotBlank() -> MessageContent(
+            content = m.content,
+            textColor = base.copy(alpha = 0.88f),
         )
     }
 }
