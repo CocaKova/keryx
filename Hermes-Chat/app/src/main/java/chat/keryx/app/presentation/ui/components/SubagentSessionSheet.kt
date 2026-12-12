@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
@@ -173,9 +174,13 @@ fun SubagentSessionSheet(
             }
             Spacer(Modifier.padding(top = KeryxSpacing.m))
 
-            // Everything below hangs from the helper's own thread.
+            // Everything below hangs from the helper's own thread, and scrolls: a landed answer
+            // plus its chat runs longer than any sheet (device, beta.40: "I can't scroll down").
+            // The steer / ask-more edge below stays pinned outside it.
             Column(
                 Modifier
+                    .weight(1f, fill = false)
+                    .verticalScroll(androidx.compose.foundation.rememberScrollState())
                     .fillMaxWidth()
                     .padding(start = 4.dp)
                     .drawBehind {
@@ -352,11 +357,13 @@ private fun LandedBody(
                 // The answer is already on the knot; the conversation is the rest of the story.
                 val shown = messages.filterNot { it.role == "assistant" && it.content.trim() == run.summary.trim() }
                 if (shown.isNotEmpty()) {
-                    LazyColumn(
-                        modifier = Modifier.fillMaxWidth().heightIn(max = 420.dp),
+                    // A plain column: the whole thread scrolls as one (beta.41). A capped list of
+                    // its own under a long answer left the answer's tail and the chat out of reach.
+                    Column(
+                        modifier = Modifier.fillMaxWidth(),
                         verticalArrangement = Arrangement.spacedBy(KeryxSpacing.s),
                     ) {
-                        items(shown) { m -> ChildTurn(m) }
+                        shown.forEach { m -> ChildTurn(m) }
                     }
                 } else if (run.summary.isBlank()) {
                     Text(
