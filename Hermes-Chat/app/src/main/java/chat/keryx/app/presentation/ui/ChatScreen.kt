@@ -1852,7 +1852,7 @@ fun ChatScreen(
                 val room = openSubagentRoom
                 // A report row's key is the helper's own id once the dispatch named it; the
                 // "<delegation>#<n>" fallback key names nothing Hermes can look up.
-                if (room == null || '#' in d.key || d.key.startsWith(chat.keryx.core.model.Delegation.FALLBACK_PREFIX)) null
+                if (room == null || !d.canLookUp) null
                 else viewModel.crew.childSessionOf(room, d.key)
             },
         )

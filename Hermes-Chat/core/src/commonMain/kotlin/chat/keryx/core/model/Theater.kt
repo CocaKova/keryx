@@ -148,8 +148,16 @@ data class Delegation(
         else -> durationSeconds
     }
 
-    /** Whether there is anything to show for it — a stored session, or the live record. */
-    val hasRecord: Boolean get() = sessionId.isNotBlank() || trail.isNotEmpty()
+    /** A helper id Hermes can look its stored chat up by (`session.transcript`): not our
+     *  "task-n" fallback, nor a report's "<delegation>#<n>" key the dispatch never named. */
+    val canLookUp: Boolean get() =
+        key.isNotBlank() && '#' !in key && !key.startsWith(FALLBACK_PREFIX)
+
+    /** Whether there is anything to show for it — a stored session, the live record, or, once
+     *  it has landed, its answer or a chat Hermes can find by its id. A thread rebuilt from the
+     *  saved report has no live record; without the last clause it was a dead end. */
+    val hasRecord: Boolean get() = sessionId.isNotBlank() || trail.isNotEmpty() ||
+        (!running && (summary.isNotBlank() || canLookUp))
 }
 
 /** Gateway `status` on `subagent.complete`, plus the two states inferred from the lifecycle. */
