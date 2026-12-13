@@ -225,4 +225,51 @@ class DelegationReportTest {
         val kept = DelegationReport.withoutSupersededLandings(listOf(mine, reportRow()))
         assertEquals(2, kept.size)
     }
+
+    // Built to `_format_task_failure_notice` (agent/completion_notices/rendering.py).
+    private val earlyFailure = """
+        [ASYNC DELEGATION TASK FAILED — deleg_7, task 2/2]
+        One subagent in a background fan-out you dispatched has failed while its siblings are still running. The batch's consolidated results will still arrive when the last sibling finishes; this is an early warning so you can re-dispatch or investigate now instead of then.
+        Task: check the payment webhooks
+        Status: error   Duration: 12.5s
+        Error: tool budget exhausted
+    """.trimIndent()
+
+    @Test
+    fun `an early task failure is a report, red, keyed like its batch task`() {
+        assertTrue(DelegationReport.isReport(earlyFailure))
+        assertTrue(DelegationReport.isEarlyFailure(earlyFailure))
+        val d = DelegationReport.parse(earlyFailure).single()
+        assertEquals("deleg_7#2", d.key)
+        assertEquals(1, d.taskIndex)
+        assertEquals(2, d.taskCount)
+        assertEquals("check the payment webhooks", d.goal)
+        assertEquals(DelegationState.FAILED, d.state)
+        assertEquals(12.5, d.durationSeconds!!, 0.001)
+        assertEquals("tool budget exhausted", d.summary)
+    }
+
+    @Test
+    fun `the batch report replaces the early failure it covers`() {
+        val early = Message(
+            id = "${DelegationReport.EARLY_ROW_ID_PREFIX}40",
+            roomId = "s", sender = SenderType.HERMES, content = "", timestamp = 0L,
+            delegations = DelegationReport.parse(earlyFailure),
+        )
+        assertEquals(1, DelegationReport.withoutSupersededLandings(listOf(early)).size)
+        val kept = DelegationReport.withoutSupersededLandings(listOf(early, reportRow()))
+        assertEquals(listOf("${DelegationReport.ROW_ID_PREFIX}42"), kept.map { it.id })
+        // An early warning is not a landing: it never counts as "helpers finished".
+        assertTrue(DelegationReport.reportedSinceLastAsk(listOf(early)).isEmpty())
+    }
+
+    @Test
+    fun `a dispatch result names its helpers, even clipped`() {
+        val rows = listOf(
+            """{"delegation_id": "deleg_1", "subagent_ids": ["sa-0-aa"]}""",
+            """{"status": "dispatched", "delegation_id": "deleg_7", "subagent_ids": ["sa-0-198e5cfa", "sa-1-77"], "note": "runs in the backgr""",
+        )
+        assertEquals(listOf("sa-0-198e5cfa", "sa-1-77"), chat.keryx.core.protocol.DispatchRows.helperIds(rows, "deleg_7"))
+        assertEquals(null, chat.keryx.core.protocol.DispatchRows.helperIds(rows, "deleg_9"))
+    }
 }

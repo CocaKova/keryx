@@ -126,7 +126,8 @@ object TranscriptBuilder {
                         wings.isNotEmpty() -> Message(
                             // Marked id: the store uses it to drop the live landing rows this
                             // consolidated report supersedes (see DelegationReport).
-                            id = "${DelegationReport.ROW_ID_PREFIX}${row.id}",
+                            id = (if (DelegationReport.isEarlyFailure(row.content)) DelegationReport.EARLY_ROW_ID_PREFIX
+                                else DelegationReport.ROW_ID_PREFIX) + row.id,
                             roomId = roomId,
                             sender = SenderType.HERMES,
                             content = "",

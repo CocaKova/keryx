@@ -1229,6 +1229,31 @@ class HermesStreamClient(
     suspend fun sessionMessages(sessionId: String): Result<List<HubMessage>> =
         runCatching { HubJson.messages(apiCall("/api/sessions/$sessionId/messages")) }
 
+    /**
+     * The helper ids a `delegate_task` dispatch named, found by reading [sessionId] from its
+     * start. For a background report whose dispatch row sits outside the loaded transcript:
+     * the report names its delegation but not its helpers, and only the dispatch result
+     * (`{"delegation_id", "subagent_ids"}`) joins the two. Pages oldest-first, compacted rows
+     * included, and stops at the first match or after [maxPages] pages.
+     */
+    suspend fun dispatchedHelperIds(sessionId: String, delegationId: String, maxPages: Int = 8): Result<List<String>> =
+        runCatching {
+            val page = 500
+            for (n in 0 until maxPages) {
+                val rows = HubJson.messages(apiCall(
+                    "/api/sessions/$sessionId/messages?order=oldest&include_compacted=true&limit=$page&offset=${n * page}",
+                    snapshot = false,
+                    readTimeoutSeconds = 20,
+                ))
+                chat.keryx.core.protocol.DispatchRows.helperIds(
+                    rows.filter { it.role == "tool" && it.toolName == "delegate_task" }.map { it.content },
+                    delegationId,
+                )?.let { return@runCatching it }
+                if (rows.size < page) break
+            }
+            emptyList()
+        }
+
     suspend fun skills(): Result<List<HubSkill>> =
         runCatching { HubJson.skills(apiCall("/v1/skills")) }
 

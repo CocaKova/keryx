@@ -1852,8 +1852,15 @@ fun ChatScreen(
                 val room = openSubagentRoom
                 // A report row's key is the helper's own id once the dispatch named it; the
                 // "<delegation>#<n>" fallback key names nothing Hermes can look up.
-                if (room == null || !d.canLookUp) null
-                else viewModel.crew.childSessionOf(room, d.key)
+                when {
+                    room == null -> null
+                    d.canLookUp -> viewModel.crew.childSessionOf(room, d.key)
+                    // The dispatch that named it was outside the loaded page (a long chat): read
+                    // the chat from its start for it, then look the helper up as usual.
+                    '#' in d.key -> viewModel.hub.dispatchedHelperId(room, d.key.substringBefore('#'), d.taskIndex)
+                        ?.let { viewModel.crew.childSessionOf(room, it) }
+                    else -> null
+                }
             },
         )
     }

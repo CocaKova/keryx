@@ -782,6 +782,10 @@ class HubDelegate(
         client()?.sessionMessages(sessionId)
             ?: Result.failure(IllegalStateException(KeryxText.get(R.string.agent_link_off_short)))
 
+    /** A report helper's real id, when its dispatch row is outside the loaded transcript. */
+    suspend fun dispatchedHelperId(sessionId: String, delegationId: String, taskIndex: Int): String? =
+        client()?.dispatchedHelperIds(sessionId, delegationId)?.getOrNull()?.getOrNull(taskIndex)
+
     // --- Sessions: actionable verbs (1.20) -------------------------------------------------------
 
     fun sessionRename(sessionId: String, title: String, onDone: (Boolean) -> Unit = {}) {

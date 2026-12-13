@@ -27,6 +27,13 @@ object DelegationReport {
 
     private const val BATCH_MARK = "[ASYNC DELEGATION BATCH COMPLETE"
     private const val SINGLE_MARK = "[ASYNC DELEGATION COMPLETE"
+    /** One child of a fan-out failed while its siblings still run (`_format_task_failure_notice`):
+     *  an early warning; the batch's own report still follows and supersedes it. */
+    private const val FAILED_MARK = "[ASYNC DELEGATION TASK FAILED"
+
+    /** Message-id prefix for an early-failure row. Not [ROW_ID_PREFIX]: it is not a landing,
+     *  so it must not count as "helpers finished", and the batch report replaces it. */
+    const val EARLY_ROW_ID_PREFIX = "deleg-early-"
 
     /** Message-id prefix for a parsed report row, so landings it supersedes can be found. */
     const val ROW_ID_PREFIX = "deleg-report-"
@@ -48,7 +55,23 @@ object DelegationReport {
      * too; the live key (`subagent_id`) and the report's (`<delegation>#<n>`) have no shared
      * vocabulary to join on.
      */
-    fun withoutSupersededLandings(messages: List<Message>): List<Message> {
+    fun withoutSupersededLandings(messages: List<Message>): List<Message> =
+        withoutSupersededEarlyFailures(withoutSupersededLiveLandings(messages))
+
+    /** An early "task failed" row, once the batch's own report names the same helper. */
+    private fun withoutSupersededEarlyFailures(messages: List<Message>): List<Message> {
+        val reported = messages
+            .filter { it.id.startsWith(ROW_ID_PREFIX) }
+            .flatMap { m -> m.delegations.map { it.key } }
+            .toHashSet()
+        if (reported.isEmpty()) return messages
+        return messages.filterNot { m ->
+            m.id.startsWith(EARLY_ROW_ID_PREFIX) && m.delegations.isNotEmpty() &&
+                m.delegations.all { it.key in reported }
+        }
+    }
+
+    private fun withoutSupersededLiveLandings(messages: List<Message>): List<Message> {
         val reported = messages
             .filter { it.id.startsWith(ROW_ID_PREFIX) }
             .flatMap { m -> m.delegations.map { it.goal.trim() } }
@@ -79,8 +102,11 @@ object DelegationReport {
     /** True for either completion block. Cheap, and deliberately the only attribution test. */
     fun isReport(content: String): Boolean {
         val head = content.trimStart()
-        return head.startsWith(BATCH_MARK) || head.startsWith(SINGLE_MARK)
+        return head.startsWith(BATCH_MARK) || head.startsWith(SINGLE_MARK) || head.startsWith(FAILED_MARK)
     }
+
+    /** The early-warning variant: one helper down, the rest of its batch still working. */
+    fun isEarlyFailure(content: String): Boolean = content.trimStart().startsWith(FAILED_MARK)
 
     /** `--- ✓ TASK 2/3: refactor the parser  (status=completed, api_calls=4, 12.3s) ---` */
     private val TASK_HEADER = Regex(
@@ -105,17 +131,48 @@ object DelegationReport {
         return when {
             text.startsWith(BATCH_MARK) -> parseBatch(text, id)
             text.startsWith(SINGLE_MARK) -> parseSingle(text, id)
+            text.startsWith(FAILED_MARK) -> parseTaskFailure(text, id)
             else -> emptyList()
         }
     }
 
-    /** `[ASYNC DELEGATION BATCH COMPLETE — deleg_7]` → `deleg_7`. */
+    /** `[ASYNC DELEGATION BATCH COMPLETE — deleg_7]` → `deleg_7`; the failure notice's
+     *  `[… — deleg_7, task 2/3]` → `deleg_7`. */
     private fun delegationId(text: String): String =
         text.lineSequence().firstOrNull()
             ?.substringAfter('—', "")
-            ?.trim()?.removeSuffix("]")?.trim()
+            ?.trim()?.removeSuffix("]")?.substringBefore(',')?.trim()
             .orEmpty()
             .ifBlank { "delegation" }
+
+    private val FAILED_TASK = Regex(""",\s*task\s+(\d+)\s*/\s*(\d+)\s*]""")
+    private val FAILED_STATUS = Regex("""^Status:\s*(?<status>\S+)\s+Duration:\s*(?<dur>[\d.]+|\?)s\s*$""")
+
+    /**
+     * `[ASYNC DELEGATION TASK FAILED — deleg_7, task 2/3]`, then a paragraph for the model,
+     * `Task: <goal>`, `Status: failed   Duration: 12.3s`, optionally `Error: …`. Keyed like the
+     * batch report's task (`deleg_7#2`), so the report that follows replaces it.
+     */
+    private fun parseTaskFailure(text: String, id: String): List<Delegation> {
+        val lines = text.lines().map { it.trim() }
+        val task = FAILED_TASK.find(lines.firstOrNull().orEmpty()) ?: return emptyList()
+        val n = task.groupValues[1].toIntOrNull() ?: return emptyList()
+        val status = lines.firstNotNullOfOrNull { FAILED_STATUS.find(it) }
+        val word = status?.groups?.get("status")?.value
+        // It is a failure notice: a status word we can't read still means it failed.
+        val state = DelegationState.fromWire(word).let { if (it == DelegationState.DONE) DelegationState.FAILED else it }
+        return listOf(
+            Delegation(
+                key = "$id#$n",
+                goal = lines.firstOrNull { it.startsWith("Task:") }?.removePrefix("Task:")?.trim().orEmpty(),
+                taskIndex = (n - 1).coerceAtLeast(0),
+                taskCount = task.groupValues[2].toIntOrNull() ?: 1,
+                state = state,
+                durationSeconds = status?.groups?.get("dur")?.value?.toDoubleOrNull(),
+                summary = lines.firstOrNull { it.startsWith("Error:") }?.removePrefix("Error:")?.trim().orEmpty(),
+            )
+        )
+    }
 
     private fun parseBatch(text: String, id: String): List<Delegation> {
         val lines = text.lines()
@@ -182,7 +239,8 @@ object DelegationReport {
 
         return listOf(
             Delegation(
-                key = id,
+                // Same shape as a batch task's key, so the helper-id join reads it the same way.
+                key = "$id#1",
                 goal = field("Original goal:"),
                 taskIndex = 0,
                 taskCount = 1,
