@@ -311,14 +311,14 @@ The animation pass. Everything below goes still under Reduce motion.
 
 ## 3.2.0-beta.11 · versionCode 179 (pre-release)
 
-- **What Sy makes shows up by itself.** When a turn writes a picture, a video, a song, a web page,
+- **What the agent makes shows up by itself.** When a turn writes a picture, a video, a song, a web page,
   a PDF or a 3D model, it appears under the reply without asking. No more "send a screenshot".
   Keryx reads what the tools actually wrote, so it works whatever the model says.
 - **3D models you can spin.** STL, OBJ and 3MF files show a preview with their size in millimetres
   and triangle count. Tap to open a full-screen viewer: drag to turn, pinch to zoom, double-tap to
   reset, and share straight to your slicer.
-- **Buttons that run without Sy thinking.** Long-press a request Sy has handled and choose Button.
-  Keryx saves the exact command Sy ran as a button. Tap it in the drawer, or in the "Run a button"
+- **Buttons that run without the agent thinking.** Long-press a request the agent has handled and choose Button.
+  Keryx saves the exact command the agent ran as a button. Tap it in the drawer, or in the "Run a button"
   quick settings tile, and it runs in a second with no model call. Commands that delete, shut down
   or push ask first, every time.
 

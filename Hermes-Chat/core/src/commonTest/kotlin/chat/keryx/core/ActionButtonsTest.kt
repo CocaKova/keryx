@@ -48,7 +48,7 @@ class ActionButtonsTest {
         "64 bytes from 100.64.0.12: icmp_seq=1 ttl=128 time=82.0 ms\n64 bytes from 100.64.0.12: icmp_seq=2 ttl=128 time=1.41 ms\n" +
         "64 bytes from 100.64.0.12: icmp_seq=3 ttl=128 time=1.29 ms\n\n--- 100.64.0.12 ping statistics ---\n" +
         "3 packets transmitted, 3 received, 0% packet loss, time 2003ms\nrtt min/avg/max/mdev = 1.289/28.221/81.967/38.003 ms\n---\n" +
-        "100.64.0.12   office-pc        owner@  windows  active; direct 192.168.50.88:41641, tx 668 rx 572"
+        "100.64.0.12   office-pc        owner@  windows  active; direct 192.168.1.88:41641, tx 668 rx 572"
     private val gpu = "ssh -i ~/.ssh/pc_key -o BatchMode=yes -o ConnectTimeout=8 owner@100.64.0.12 \"nvidia-smi --query-gpu=utilization.gpu,memory.used,memory.total --format=csv,noheader\""
     private val comfy = "ssh -i ~/.ssh/pc_key -o BatchMode=yes -o ConnectTimeout=8 owner@100.64.0.12 'powershell -NoProfile -Command \"try { (Invoke-WebRequest -Uri http://127.0.0.1:8188/system_stats -TimeoutSec 3 -UseBasicParsing).StatusCode } catch { (+\\\"no-comfy\\\") }\"'"
     private val comfyOut = "<untrusted_tool_result source=\"terminal (remote fetch)\">\nThe following content was retrieved from an external source. " +
