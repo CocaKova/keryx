@@ -626,7 +626,7 @@ fun ToolTheaterRun(
 
         if (wings.isNotEmpty()) {
             Column(Modifier.padding(top = 4.dp, start = 8.dp)) {
-                DelegationWings(wings, live = active || wings.any { it.running }, baseColor = baseColor, onOpen = onOpenSubagent)
+                DelegationWings(wings, live = active || wings.any { it.running }, baseColor = baseColor, onOpen = onOpenSubagent, attachTop = 4.dp)
             }
         }
 

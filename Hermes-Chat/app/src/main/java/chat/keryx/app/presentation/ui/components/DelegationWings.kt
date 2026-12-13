@@ -41,6 +41,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
@@ -135,6 +137,9 @@ internal fun DelegationWings(
     live: Boolean,
     baseColor: Color,
     onOpen: ((Delegation) -> Unit)?,
+    /** How far above this block the thing it hangs from ends (the tool card's bottom edge),
+     *  so the trunk can start at that edge instead of a gap under it. 0 = nothing above. */
+    attachTop: androidx.compose.ui.unit.Dp = 0.dp,
 ) {
     val hues = rememberHelperHues(runs.map { it.key })
     val flying = runs.count { it.running }
@@ -151,7 +156,8 @@ internal fun DelegationWings(
     val openCrew = LocalOpenCrew.current
     Column(Modifier.fillMaxWidth().padding(top = KeryxSpacing.xs)) {
         // A lone landed helper (the store gives each landed one its own row) needs no count over it.
-        if (runs.size > 1 || flying > 0) Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.heightIn(min = 24.dp)) {
+        val counted = runs.size > 1 || flying > 0
+        if (counted) Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.heightIn(min = 24.dp)) {
             Text(
                 if (flying > 0) pluralStringResource(R.plurals.h37_helpers_working, flying, flying)
                 else pluralStringResource(R.plurals.h37_helpers, runs.size, runs.size),
@@ -174,18 +180,25 @@ internal fun DelegationWings(
                 )
             }
         }
-        // The trunk: one hairline the whole batch hangs from.
+        // The trunk: one hairline the whole batch hangs from. It runs from the card above (when
+        // nothing sits between) down to the bend of the LAST branch and no further, so the last
+        // helper reads as the trunk turning (└), not a hook hung on a pole (device, beta.42).
         val trunk = baseColor.copy(alpha = 0.18f)
+        val braidKey = runs.firstOrNull()?.key.orEmpty()
+        var fanned by rememberSaveable(braidKey) { mutableStateOf(false) }
+        val rows = remember(runs.map { it.key }, fanned) { TrunkRows() }
+        val lift = if (counted || attachTop == 0.dp) 0.dp else attachTop + KeryxSpacing.xs
         Column(
             Modifier
                 .fillMaxWidth()
                 .padding(start = KeryxSpacing.xs)
+                .onGloballyPositioned { rows.top = it.positionInRoot().y }
                 .drawBehind {
-                    drawLine(trunk, Offset(0f, 0f), Offset(0f, size.height - 18.dp.toPx()), strokeWidth = 1.5.dp.toPx())
+                    val elbow = rows.lastElbow()
+                    val end = if (elbow != null) elbow + ELBOW.toPx() else size.height - 18.dp.toPx()
+                    drawLine(trunk, Offset(0f, -lift.toPx()), Offset(0f, end), strokeWidth = 1.5.dp.toPx())
                 },
-        ) {
-            val braidKey = runs.firstOrNull()?.key.orEmpty()
-            var fanned by rememberSaveable(braidKey) { mutableStateOf(false) }
+        ) { androidx.compose.runtime.CompositionLocalProvider(LocalTrunkRows provides rows) {
             if (HelperTree.braids(runs.size) && !fanned) {
                 Braid(runs, hues, baseColor) { fanned = true }
             } else {
@@ -205,7 +218,7 @@ internal fun DelegationWings(
                     )
                 }
             }
-        }
+        } }
     }
 }
 
@@ -268,6 +281,7 @@ private fun ThreadRow(
             .fillMaxWidth()
             .heightIn(min = KeryxSpacing.rowMin)
             .padding(start = if (depth > 0) KeryxSpacing.l else 0.dp)
+            .then(if (depth == 0) Modifier.trunkRow(d.key) else Modifier)
             .then(if (canOpen) Modifier.clickable(role = Role.Button) { onOpen!!(d) } else Modifier)
             .padding(vertical = KeryxSpacing.xs),
     ) {
@@ -275,7 +289,9 @@ private fun ThreadRow(
             ink,
             trunk = baseColor.copy(alpha = 0.18f),
             dashed = stopped || (d.resumed && d.running),
-            rise = KeryxSpacing.xs,
+            // On the trunk the trunk is the stem; a nested helper hangs from no trunk, so it
+            // keeps a short stem of its own.
+            stem = depth > 0,
             modifier = Modifier.width(20.dp).height(18.dp),
         )
         Column(Modifier.weight(1f).padding(start = KeryxSpacing.s)) {
@@ -392,36 +408,53 @@ private fun Branch(
     dashed: Boolean,
     modifier: Modifier,
     trunk: Color = ink,
-    rise: androidx.compose.ui.unit.Dp = 0.dp,
+    stem: Boolean = true,
 ) {
-    // Grown out of the trunk, not laid on it (device, beta.41: "a bit detached"): the branch
-    // starts [rise] above its row so it meets the trunk with no gap, keeps the trunk's x and
-    // stroke, and turns from the trunk's grey into the helper's colour as it bends away. The
-    // halo rides only the part that has left the trunk, so the two lines never double up.
+    // Grown out of the trunk, not laid on it (device, beta.41/42: "a bit detached"). On the
+    // trunk the branch draws no upright of its own: it leaves the trunk's line at the bend,
+    // tangent to it, in the trunk's own grey and stroke, and colours into the helper's ink as
+    // it turns. The halo fades in the same way, so there is no cap or blob at the joint.
     Canvas(modifier) {
         val stroke = 1.5.dp.toPx()
         val r = 8.dp.toPx()
-        val top = -rise.toPx()
         val y = size.height - 2.dp.toPx()
-        val p = Path().apply {
-            moveTo(0f, top)
+        val effect = if (dashed) PathEffect.dashPathEffect(floatArrayOf(4.dp.toPx(), 3.dp.toPx())) else null
+        val limb = Path().apply {
+            moveTo(0f, if (stem) 0f else y - r)
             lineTo(0f, y - r)
             quadraticTo(0f, y, r, y)
             lineTo(size.width, y)
         }
-        val fade = androidx.compose.ui.graphics.Brush.verticalGradient(
-            0f to trunk, 0.55f to trunk, 1f to ink,
-            startY = top, endY = y,
+        val into = androidx.compose.ui.graphics.Brush.horizontalGradient(
+            0f to trunk, 1f to ink, startX = 0f, endX = r * 1.6f,
         )
-        val effect = if (dashed) PathEffect.dashPathEffect(floatArrayOf(4.dp.toPx(), 3.dp.toPx())) else null
-        val limb = Path().apply {
-            moveTo(0f, y - r)
-            quadraticTo(0f, y, r, y)
-            lineTo(size.width, y)
-        }
-        drawPath(limb, ink.copy(alpha = 0.18f), style = Stroke(width = 4.dp.toPx(), cap = StrokeCap.Round, pathEffect = effect))
-        drawPath(p, fade, style = Stroke(width = stroke, cap = StrokeCap.Butt, pathEffect = effect))
+        val glow = androidx.compose.ui.graphics.Brush.horizontalGradient(
+            0f to Color.Transparent, 1f to ink.copy(alpha = 0.18f), startX = r * 0.4f, endX = r * 1.8f,
+        )
+        drawPath(limb, glow, style = Stroke(width = 4.dp.toPx(), cap = StrokeCap.Round, pathEffect = effect))
+        drawPath(limb, if (stem) androidx.compose.ui.graphics.SolidColor(ink) else into,
+            style = Stroke(width = stroke, cap = StrokeCap.Butt, pathEffect = effect))
     }
+}
+
+/** Where the trunk's branches sit, so it can stop at the last one's bend. */
+private class TrunkRows {
+    var top by mutableStateOf(0f)
+    val rows = androidx.compose.runtime.mutableStateMapOf<String, Float>()
+    fun lastElbow(): Float? = rows.values.maxOrNull()?.minus(top)
+}
+
+private val LocalTrunkRows = androidx.compose.runtime.staticCompositionLocalOf<TrunkRows?> { null }
+
+/** A row's branch leaves the trunk [ELBOW] below the row's top: its top padding plus the
+ *  branch's height less the bend radius and the baseline inset (18 - 8 - 2). */
+private val ELBOW = KeryxSpacing.xs + 8.dp
+
+@Composable
+private fun Modifier.trunkRow(key: String): Modifier {
+    val rows = LocalTrunkRows.current ?: return this
+    androidx.compose.runtime.DisposableEffect(rows, key) { onDispose { rows.rows.remove(key) } }
+    return this.onGloballyPositioned { rows.rows[key] = it.positionInRoot().y }
 }
 
 /** A collapsed answer reads as words: no stray `**`, `#` or link syntax in two lines. */
@@ -502,6 +535,7 @@ private fun Braid(runs: List<Delegation>, hues: Map<String, Color>, baseColor: C
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = KeryxSpacing.rowMin)
+            .trunkRow("braid")
             .clickable(role = Role.Button, onClick = onFan)
             .padding(vertical = KeryxSpacing.xs),
     ) {
@@ -510,7 +544,7 @@ private fun Braid(runs: List<Delegation>, hues: Map<String, Color>, baseColor: C
             dashed = false,
             modifier = Modifier.width(20.dp).height(18.dp),
             trunk = baseColor.copy(alpha = 0.18f),
-            rise = KeryxSpacing.xs,
+            stem = false,
         )
         Column(Modifier.weight(1f).padding(start = KeryxSpacing.s)) {
             Canvas(Modifier.fillMaxWidth().height(24.dp)) {
