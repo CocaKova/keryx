@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sched32_pane_today">Tänään</string>
+    <string name="sched32_pane_jobs">Työt</string>
+    <string name="sched32_next_up">Seuraavaksi</string>
+    <string name="sched32_run_now">Aja %1$s nyt</string>
+    <string name="sched32_new">Uusi</string>
+    <string name="sched32_today">Tänään</string>
+    <string name="sched32_on">Päällä</string>
+    <string name="sched32_off">Pois</string>
+    <string name="sched32_unit_min">min</string>
+    <string name="sched32_unit_hour">h</string>
+    <string name="sched32_unit_day">pv</string>
+    <string name="sched32_didnt_finish">%1$s ei valmistunut</string>
+    <string name="sched32_didnt_finish_short">Ei valmistunut</string>
+    <string name="sched32_fix">Korjaa</string>
+    <string name="sched32_ran">Ajettu</string>
+    <string name="sched32_running">Käynnissä nyt</string>
+    <string name="sched32_more">Näytä %d lisää</string>
+    <string name="sched32_quiet_day">Tänään ei ole vielä ajettu mitään, eikä muuta ole tulossa.</string>
+    <string name="sched32_from_jobs">Uutta töistäsi</string>
+    <string name="sched32_see_all">Näytä kaikki</string>
+</resources>

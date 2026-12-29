@@ -168,4 +168,26 @@ class ArchiveQueryTest {
         val bodies = ArchiveIndexer.indexableEntries(block).map { it.body }
         assertEquals(2, bodies.size)
     }
+
+    // --- who said it: the direct door names nobody, so search showed a blank face and " · chat" ---
+
+    @Test
+    fun `a direct door's messages are filed with their speaker`() {
+        fun direct(id: String, me: Boolean, name: String = "") = msg(id, "hello $id", me).copy(senderId = "", senderName = name)
+        val by = ArchiveIndexer.indexableEntries(
+            listOf(direct("e3", me = false, name = "Quill"), direct("e2", me = false), direct("e1", me = true)),
+        ).associate { it.eventId to it.sender }
+        assertEquals(mapOf("e1" to ArchiveStore.SELF, "e2" to ArchiveStore.AGENT, "e3" to "Quill"), by)
+    }
+
+    @Test
+    fun `a matrix message keeps its own id`() {
+        assertEquals("@hermes:x", ArchiveStore.speakerOf(msg("e1", "hello")))
+    }
+
+    @Test
+    fun `every speaker has a name to show`() {
+        fun label(s: String) = chat.keryx.app.presentation.ui.components.senderLabel(s, "@sam:x", "You", "Agent")
+        assertEquals(listOf("You", "You", "Agent", "Quill", "bob"), listOf("@sam:x", ArchiveStore.SELF, ArchiveStore.AGENT, "Quill", "@bob:x").map(::label))
+    }
 }

@@ -21,14 +21,14 @@ class AgentMemoryTest {
     private val graph = """
         {"nodes": [
           {"id": "deploy-flow", "label": "deploy-flow", "kind": "skill", "category": "ops"},
-          {"id": "memory:memory:0:aaaaaaaaaaaa", "label": "Spark 1 runs the brain", "kind": "memory", "memorySource": "memory"},
-          {"id": "memory:memory:1:bbbbbbbbbbbb", "label": "Never gradle on Spark 1", "kind": "memory", "memorySource": "memory"},
+          {"id": "memory:memory:0:aaaaaaaaaaaa", "label": "node-1 runs the brain", "kind": "memory", "memorySource": "memory"},
+          {"id": "memory:memory:1:bbbbbbbbbbbb", "label": "Never gradle on node-1", "kind": "memory", "memorySource": "memory"},
           {"id": "memory:profile:2:cccccccccccc", "label": "Ada, Europe/London", "kind": "memory", "memorySource": "profile"}
         ],
         "edges": [],
         "memory": [
-          {"source": "memory", "timestamp": 1727000000, "title": "Spark 1 runs the brain", "body": "Spark 1 runs the brain\nvLLM on :8000", "fingerprint": "aaaaaaaaaaaa"},
-          {"source": "memory", "timestamp": 1727000001, "title": "Never gradle on Spark 1", "body": "Never gradle on Spark 1\nbuild on the ci-runner", "fingerprint": "bbbbbbbbbbbb"},
+          {"source": "memory", "timestamp": 1727000000, "title": "node-1 runs the brain", "body": "node-1 runs the brain\nvLLM on :8000", "fingerprint": "aaaaaaaaaaaa"},
+          {"source": "memory", "timestamp": 1727000001, "title": "Never gradle on node-1", "body": "Never gradle on node-1\nbuild on the ci-runner", "fingerprint": "bbbbbbbbbbbb"},
           {"source": "profile", "timestamp": 1727000500, "title": "Ada, Europe/London", "body": "Ada, Europe/London\nprefers short answers", "fingerprint": "cccccccccccc"}
         ],
         "stats": {"memory_nodes": 3}}
@@ -102,9 +102,9 @@ class AgentMemoryTest {
     fun search_needsEveryTermInAnyCase() {
         val e = MemoryParser.entries(j(graph))!!
         assertEquals(3, MemorySearch.filter(e, "  ").size)
-        assertEquals(listOf("Never gradle on Spark 1"), MemorySearch.filter(e, "spark runner").map { it.title })
-        assertEquals(2, MemorySearch.filter(e, "spark").size)
-        assertTrue(MemorySearch.filter(e, "spark chicago").isEmpty())
+        assertEquals(listOf("Never gradle on node-1"), MemorySearch.filter(e, "node runner").map { it.title })
+        assertEquals(2, MemorySearch.filter(e, "node").size)
+        assertTrue(MemorySearch.filter(e, "node chicago").isEmpty())
         // The body counts, not only the title.
         assertEquals(listOf("Ada, Europe/London"), MemorySearch.filter(e, "SHORT answers").map { it.title })
     }

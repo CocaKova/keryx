@@ -643,6 +643,73 @@ object KeryxGlyphs {
         )
     }
 
+    // --- Action buttons (3.2): the line icons a button can wear, and the ring's own marks ---
+
+    /** Power — a broken ring with its stroke through the gap. */
+    val Power: ImageVector by lazy {
+        draw("power", listOf("M12,4 V11.5", "M7.6,7.2 A6.6,6.6 0 1 0 16.4,7.2"))
+    }
+
+    /** A light bulb. */
+    val Bulb: ImageVector by lazy {
+        draw(
+            "bulb",
+            listOf(
+                "M9.5,17.5 h5", "M10.4,20 h3.2",
+                "M12,4 a5.6,5.6 0 0 0 -3.7,9.8 c0.75,0.7 0.95,1.4 0.95,2.2 h5.5 c0,-0.8 0.2,-1.5 0.95,-2.2 A5.6,5.6 0 0 0 12,4 z",
+            ),
+        )
+    }
+
+    val Upload: ImageVector by lazy {
+        draw("upload", listOf("M12,14.5 V4.5", "M7.5,9 L12,4.5 L16.5,9", "M5,19.25 H19"))
+    }
+
+    /** A broom — clean up. */
+    val Broom: ImageVector by lazy {
+        draw(
+            "broom",
+            listOf("M19.5,4.5 L12.6,11.4", "M9.4,11.2 l3.4,3.4 c-0.6,2.6 -2.4,4.5 -5,5.1 l-3.2,-3.2 c0.6,-2.6 2.5,-4.4 4.8,-5.3 z", "M7,16.2 l1.3,1.3"),
+        )
+    }
+
+    /** A gauge — a status reading. */
+    val Gauge: ImageVector by lazy {
+        draw("gauge", listOf("M4.6,16.5 A8,8 0 1 1 19.4,16.5", "M12,13.6 L15.4,9.4", "M12,13.6 a0.2,0.2 0 1 0 0.01,0"))
+    }
+
+    /** A prompt — the plain button, a command and nothing more said. */
+    val Terminal: ImageVector by lazy {
+        draw("terminal", listOf("M5,7.5 L9.5,12 L5,16.5", "M12,17 H19"))
+    }
+
+    /** A screen on a stand — what a button acts on. */
+    val Screen: ImageVector by lazy {
+        draw(
+            "screen",
+            listOf(
+                "M5,4.75 h14 a1.75,1.75 0 0 1 1.75,1.75 v8.5 a1.75,1.75 0 0 1 -1.75,1.75 h-14 a1.75,1.75 0 0 1 -1.75,-1.75 v-8.5 a1.75,1.75 0 0 1 1.75,-1.75 z",
+                "M8.5,20 H15.5", "M12,16.75 V20",
+            ),
+        )
+    }
+
+    /** Two arrows passing — a button that turns into its opposite. */
+    val Swap: ImageVector by lazy {
+        draw("swap", listOf("M6.5,8 H17.5 L14.5,5", "M17.5,16 H6.5 L9.5,19"))
+    }
+
+    /** Three by three dots — every button, beyond the ring. */
+    val DotGrid: ImageVector by lazy {
+        draw(
+            "dotGrid",
+            strokes = emptyList(),
+            fills = listOf(6f, 12f, 18f).flatMap { y ->
+                listOf(6f, 12f, 18f).map { x -> "M$x,${y - 1.6f} a1.6,1.6 0 1 1 -0.001,0 z" }
+            },
+        )
+    }
+
     /** Model routes — a plane stack was Talaria's; Keryx keeps it under its own name. */
     val Routes: ImageVector get() = Stack
 }

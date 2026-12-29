@@ -56,6 +56,25 @@ class RefreshCoalescerTest {
     }
 
     @Test
+    fun `a refresh that throws does not end the loop or swallow later pokes`() = runTest {
+        var calls = 0
+        val c = RefreshCoalescer(backgroundScope, MutableStateFlow(true), 2_000, 30_000) {
+            calls++
+            if (calls == 1) error("list read failed")
+        }
+        c.poke(); runCurrent()
+        assertEquals(1, calls)
+        // Poked during the floor after the failure: still served on the trailing edge.
+        c.poke()
+        advanceTimeBy(2_001); runCurrent()
+        assertEquals(2, calls)
+        // And after the loop went quiet, a fresh poke starts it again.
+        advanceTimeBy(5_000); runCurrent()
+        c.poke(); runCurrent()
+        assertEquals(3, calls)
+    }
+
+    @Test
     fun `a poke after the job finished starts a fresh refresh immediately`() = runTest {
         var calls = 0
         val c = RefreshCoalescer(backgroundScope, MutableStateFlow(true), 2_000, 30_000) { calls++ }

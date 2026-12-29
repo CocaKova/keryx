@@ -2,7 +2,6 @@ package chat.keryx.app.presentation.ui.components
 
 import chat.keryx.app.R
 import androidx.compose.ui.res.stringResource
-import androidx.compose.animation.core.animateFloat
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -16,7 +15,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 
 /**
- * Hermes Link health, whispered: a tiny dot that breathes while tokens flow, dims when idle,
+ * Hermes Link health, whispered: a tiny dot that beats while tokens flow, dims when idle,
  * warms red when the gateway is unreachable. Lived in HermesApp until 2.10; the drawer's status
  * strip wears the same dot now, so it is one composable in one place.
  */
@@ -30,30 +29,18 @@ internal fun LinkHealthDot(
 ) {
     if (health == chat.keryx.app.presentation.LinkHealth.OFF && !compact) return
     val accent = MaterialTheme.colorScheme.primary
-    val accent2 = MaterialTheme.colorScheme.tertiary
-    // Stilled, LIVE holds the top of its breath — full-strength accent, still a step clear of OK's
-    // 75% — so "tokens are flowing" survives Battery Saver as a state you can read at a glance.
-    val reduced by chat.keryx.app.presentation.ui.components.rememberReducedMotion()
-    val alpha = if (health == chat.keryx.app.presentation.LinkHealth.LIVE && !reduced) {
-        val t = androidx.compose.animation.core.rememberInfiniteTransition(label = "linkBreath")
-        t.animateFloat(
-            initialValue = 0.35f,
-            targetValue = 1f,
-            animationSpec = androidx.compose.animation.core.infiniteRepeatable(
-                androidx.compose.animation.core.tween(900),
-                androidx.compose.animation.core.RepeatMode.Reverse,
-            ),
-            label = "linkBreathAlpha",
-        ).value
-    } else 1f
+    // 3.2 (docs/FEEL.md, Connection): the link's health as a heartbeat, not a breath. This dot
+    // lives in the top bar and the drawer, which stay composed for as long as the app runs, so
+    // it beats only while tokens flow (a turn's length) and holds still otherwise; the full
+    // vocabulary (even, uneven, still) plays where the connection is the subject: the Settings
+    // row, the Gateway's header and its Status page. Still under Reduce motion, colour kept.
     val color = when (health) {
-        // Tokens flowing: the dot breathes BETWEEN the two accents, not just in alpha.
-        chat.keryx.app.presentation.LinkHealth.LIVE ->
-            androidx.compose.ui.graphics.lerp(accent2, accent, alpha).copy(alpha = 0.5f + 0.5f * alpha)
+        chat.keryx.app.presentation.LinkHealth.LIVE -> accent
         chat.keryx.app.presentation.LinkHealth.OK -> accent.copy(alpha = 0.75f)
         chat.keryx.app.presentation.LinkHealth.UNKNOWN -> MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.35f)
         else -> chat.keryx.app.presentation.ui.components.KeryxStatus.bad.copy(alpha = 0.85f)
     }
+    val beating = health == chat.keryx.app.presentation.LinkHealth.LIVE
     val snack = LocalKeryxSnack.current
     val label = when (health) {
         chat.keryx.app.presentation.LinkHealth.LIVE -> stringResource(R.string.agent_dot_live)
@@ -67,15 +54,13 @@ internal fun LinkHealthDot(
     // opening the Gateway from here was a coin toss. The target is the 44dp box; the dot inside
     // it stays exactly the size it was.
     if (compact) {
-        Box(
-            modifier = Modifier
-                .size(7.dp)
-                .clip(CircleShape)
-                .background(
-                    if (health == chat.keryx.app.presentation.LinkHealth.OFF)
-                        MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.35f)
-                    else color
-                ),
+        LinkHeartDot(
+            health = health,
+            color = if (health == chat.keryx.app.presentation.LinkHealth.OFF)
+                MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.35f)
+            else color,
+            size = 7.dp,
+            beating = beating,
         )
         return
     }
@@ -95,11 +80,6 @@ internal fun LinkHealthDot(
                     ?: snack.show(label)
             },
     ) {
-        Box(
-            modifier = Modifier
-                .size(7.dp)
-                .clip(CircleShape)
-                .background(color),
-        )
+        LinkHeartDot(health = health, color = color, size = 7.dp, beating = beating)
     }
 }

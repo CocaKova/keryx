@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="place32_group_knows">它知道什麼</string>
+    <string name="place32_group_uses">它能用什麼</string>
+    <string name="place32_group_runs">它如何運作</string>
+    <string name="place32_agent_settings">代理設定</string>
+    <string name="place32_agent_settings_sub">遙測、建議、上次的聊天</string>
+    <string name="place32_new_chat">新聊天</string>
+    <string name="place32_idle">閒置</string>
+    <string name="place32_working">工作中</string>
+    <string name="place32_notifications">通知</string>
+    <string name="place32_alerts">提醒</string>
+    <string name="place32_alerts_off">沒有額外提醒</string>
+    <string name="place32_privacy_lock">隱私與鎖定</string>
+    <string name="place32_connection_matrix">%1$s · Matrix</string>
+    <string name="place32_phone_shared">已分享 %1$d/%2$d 項</string>
+    <string name="place32_phone_none">未分享任何內容</string>
+    <string name="place32_settings_footer">關於代理本身的一切（模型、記憶、技能、靈魂）都在它的頁面上。設定只管應用程式本身。</string>
+    <string name="place32_link_title">Hermes Link（即時串流）</string>
+    <string name="place32_hermes_agent">Hermes 代理</string>
+</resources>

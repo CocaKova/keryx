@@ -15,6 +15,23 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
+/** How long a first message waits for its new session to take the model you picked. */
+private const val MODEL_PIN_WAIT_MS = 8_000L
+
+/** Two taps on New chat closer than this are one. */
+private const val NEW_CHAT_TAP_GAP_MS = 1_500L
+
+/** Lets one tap through, then none until [gapMs] after it. */
+internal class TapGate(private val gapMs: Long) {
+    private var last: Long? = null
+    fun tap(nowMs: Long): Boolean {
+        val since = last?.let { nowMs - it }
+        if (since != null && since in 0 until gapMs) return false
+        last = nowMs
+        return true
+    }
+}
+
 /**
  * The session list's verbs (split out of [ChatViewModel] in 3.0): pin, mark unread, create
  * (temporary, sticky model), rename, archive and restore, delete, older pages, search, and
@@ -128,13 +145,15 @@ class SessionsDelegate(
         if (settings.lastRoomId in doomed) settings.lastRoomId = null
         scope.launch {
             val gw = gateway ?: return@launch
-            val remaining = doomed.filterNotTo(mutableSetOf()) { id ->
-                gw.deleteSession(id).isSuccess
+            // Off the ledger: deleted now, or the gateway says it is already gone. Not "missing
+            // from the roster": the roster is one page, and a failed delete of an older temp
+            // dropped off it was forgotten, never swept.
+            val done = doomed.filterTo(mutableSetOf()) { id ->
+                val r = gw.deleteSession(id)
+                r.isSuccess || deleteSaysGone(r.exceptionOrNull())
             }
-            // Self-heal: whatever the roster no longer carries is gone however it went.
-            val known = runCatching { rooms.value.mapTo(HashSet()) { it.id } }.getOrNull()
-            settings.temporarySessionIds =
-                if (known.isNullOrEmpty()) remaining else remaining.intersect(known)
+            // Minus what was swept, not overwritten: a temp marked while the sweep ran stays.
+            settings.temporarySessionIds = settings.temporarySessionIds - done
             _temporarySessionIds.value = settings.temporarySessionIds
         }
     }
@@ -152,12 +171,12 @@ class SessionsDelegate(
      * Keryx". Applies straight to the session, never to the profile default; the pick that
      * needs confirming (an expensive model) is left to the picker, with a word.
      */
-    fun applyStickyModel(sessionId: String) {
-        if (!settings.stickyModel) return
+    fun applyStickyModel(sessionId: String): kotlinx.coroutines.Job? {
+        if (!settings.stickyModel) return null
         val recents = settings.recentModels
-        if (recents.isEmpty()) return
-        val gw = gateway ?: return
-        scope.launch {
+        if (recents.isEmpty()) return null
+        val gw = gateway ?: return null
+        return scope.launch {
             // Resolve the ledger against what the gateway serves NOW. A remembered route the
             // brain no longer carries (the local model was swapped under the same endpoint)
             // is skipped, not pinned: the gateway accepts any name for a custom endpoint and the
@@ -204,6 +223,16 @@ class SessionsDelegate(
         }
     }
 
+    private val newChatTaps = TapGate(NEW_CHAT_TAP_GAP_MS)
+
+    /** Whether a tap on a New chat button counts: the second half of a double tap doesn't. Asked in
+     *  the tap itself, because a button drawn disabled is only disabled from the next frame on. */
+    fun newChatTap(): Boolean = newChatTaps.tap(android.os.SystemClock.uptimeMillis())
+
+    private val _creating = MutableStateFlow(false)
+    /** A new session is on its way from the gateway. */
+    val creating: StateFlow<Boolean> = _creating.asStateFlow()
+
     /**
      * A fresh gateway session, opened. [profile] picks the agent it runs as (2.17.3); null or
      * the launch profile is the gateway's own. Another agent's session runs on that agent's
@@ -213,14 +242,25 @@ class SessionsDelegate(
         title: String,
         temporary: Boolean = false,
         profile: chat.keryx.core.model.BotProfile? = null,
+        /** The new session's id once its model is settled, so a first message sent from here runs
+         *  on the model you picked. Its room may not be on screen yet. */
+        onReady: (String) -> Unit = {},
         onDone: (String?) -> Unit,
     ) {
         scope.launch {
-            gateway?.createSession(title.trim().ifBlank { null }, profile)
+            _creating.value = true
+            val made = try {
+                gateway?.createSession(title.trim().ifBlank { null }, profile)
+            } finally {
+                _creating.value = false
+            }
+            made
                 ?.onSuccess { sessionId ->
                     if (temporary) markTemporary(sessionId)
-                    if (profile == null || profile.isDefault) applyStickyModel(sessionId)
+                    val pin = if (profile == null || profile.isDefault) applyStickyModel(sessionId) else null
                     openRoomById(sessionId); onDone(null)
+                    kotlinx.coroutines.withTimeoutOrNull(MODEL_PIN_WAIT_MS) { pin?.join() }
+                    onReady(sessionId)
                 }
                 ?.onFailure { onDone(it.message?.take(120) ?: KeryxText.get(R.string.app_create_session_failed)) }
         }
@@ -392,4 +432,14 @@ class SessionsDelegate(
     /** Server-side transcript search (drawer deep search). Empty off the direct door. */
     suspend fun searchGatewaySessions(query: String): List<chat.keryx.core.transport.SessionSearchHit> =
         gateway?.searchSessions(query)?.getOrNull() ?: emptyList()
+}
+
+/**
+ * A delete that failed because the session is already gone (deleted elsewhere, or by an earlier
+ * sweep whose answer was lost): the gateway's "session not found" fence, or a 404/410 on the
+ * delete itself. Anything else (offline, a 5xx) is worth another try at the next launch.
+ */
+internal fun deleteSaysGone(error: Throwable?): Boolean {
+    val m = error?.message ?: return false
+    return m.startsWith("session not found") || m.startsWith("HTTP 404 ") || m.startsWith("HTTP 410 ")
 }

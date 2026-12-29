@@ -84,10 +84,20 @@ class MissionsDelegate(
      * while it loads, and the needs-you orb follows the board on screen.
      */
     fun boardSwitched() {
+        // A read still in flight was asked of the board left: drop it on arrival.
+        boardReads.incrementAndGet()
+        subsReads.incrementAndGet()
         _kanbanBoard.value = null
         _kanbanError.value = null
+        _kanbanSubs.value = emptyMap()
         refreshKanban()
     }
+
+    /** Bumped by every board read (and by [boardSwitched]): only the newest one lands. Reads
+     *  overlap (the screen's poll, the pulse, a switch) and finish in any order; an older one
+     *  landing last drew the board left, or a board from before the last move. */
+    private val boardReads = java.util.concurrent.atomic.AtomicLong()
+    private val subsReads = java.util.concurrent.atomic.AtomicLong()
 
     fun refreshKanban() {
         val client = client() ?: run {
@@ -96,10 +106,11 @@ class MissionsDelegate(
             return
         }
         _kanbanRefreshing.value = true
+        val gen = boardReads.incrementAndGet()
         scope.launch {
             client.kanbanBoard()
-                .onSuccess { _kanbanBoard.value = it; _kanbanError.value = null }
-                .onFailure { _kanbanError.value = it.message?.take(120) ?: KeryxText.get(R.string.work_board_unavailable) }
+                .onSuccess { if (gen == boardReads.get()) { _kanbanBoard.value = it; _kanbanError.value = null } }
+                .onFailure { if (gen == boardReads.get()) _kanbanError.value = it.message?.take(120) ?: KeryxText.get(R.string.work_board_unavailable) }
             _kanbanRefreshing.value = false
         }
         refreshKanbanSubs()
@@ -117,8 +128,9 @@ class MissionsDelegate(
             if (demo) _kanbanBoard.value = chat.keryx.app.transport.demo.DemoBoard.board(System.currentTimeMillis())
             return
         }
+        val gen = boardReads.incrementAndGet()
         scope.launch {
-            client.kanbanBoard().onSuccess { _kanbanBoard.value = it; _kanbanError.value = null }
+            client.kanbanBoard().onSuccess { if (gen == boardReads.get()) { _kanbanBoard.value = it; _kanbanError.value = null } }
         }
     }
 
@@ -248,9 +260,10 @@ class MissionsDelegate(
 
     private fun refreshKanbanSubs() {
         val client = client() ?: return
+        val gen = subsReads.incrementAndGet()
         scope.launch {
             // Failure keeps the last known map: stale bells beat a board-wide flicker-off.
-            client.kanbanSubs().onSuccess { subs -> _kanbanSubs.value = subs.groupBy { it.taskId } }
+            client.kanbanSubs().onSuccess { subs -> if (gen == subsReads.get()) _kanbanSubs.value = subs.groupBy { it.taskId } }
         }
     }
 
@@ -313,7 +326,8 @@ class MissionsDelegate(
                     return@launch
                 }
                 client.kanbanSubscribe(taskId, room, alertPlatform())
-                    .onFailure { toast(KeryxText.get(R.string.work_alert_failed, it.message?.take(80).orEmpty())) }
+                    // A stock Hermes reports into no chat; the phone's own watcher rings for every card.
+                    .onFailure { if (!((it as? HermesStreamClient.GatewayError)?.httpStatus == 404 && settings.missionAlertsEnabled)) toast(KeryxText.get(R.string.work_alert_failed, it.message?.take(80).orEmpty())) }
             } else {
                 _kanbanSubs.value[taskId].orEmpty().forEach { sub ->
                     client.kanbanUnsubscribe(taskId, sub.chatId, sub.platform.ifBlank { "matrix" })
@@ -429,7 +443,8 @@ class MissionsDelegate(
     /** A 404 on a verdict route is a gateway plugin older than 2.14, not a missing card. */
     private fun verdictFailure(what: String, e: Throwable): String =
         if ((e as? chat.keryx.app.data.remote.HermesStreamClient.GatewayError)?.httpStatus == 404 &&
-            e.message?.contains("unknown task") != true
+            // The plugin's words, and a stock Hermes's, for a card that is gone.
+            e.message?.let { "unknown task" in it || "not found" in it } != true
         ) KeryxText.get(R.string.work_verdict_needs_plugin, what)
         else KeryxText.get(R.string.work_verdict_failed, what, e.message?.take(80).orEmpty())
 

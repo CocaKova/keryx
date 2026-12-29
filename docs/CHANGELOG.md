@@ -5,6 +5,685 @@ each entry's facts cross-checked against the shipped source. Some versions never
 marked, and their numbers come from the version header in their own plan doc plus the commit that names
 them.
 
+## 3.2.0 · versionCode 223
+
+Keryx 3.2. The betas below have the detail; this is the whole release in one place.
+
+**Works with today's Hermes**
+
+- **Hermes 1.0.** New chats, sending, stop, steer, answering the agent, switching models, branch,
+  undo, compress and moving a chat to a project all work on Hermes 1.0. Older versions keep
+  working too.
+- **Nothing to add for most places.** Sign in to your Hermes and Schedule, Tasks, sessions, skills,
+  tools, logs and pets are there, with no plugin. The keryx-stream plugin is now only for extras:
+  Code, phone texts, pairing by QR code, the agent pointing at things in the app, live text over
+  Matrix, and a few settings.
+- **Errors say what happened** and offer one fix, such as Try again, Compress or Sign in.
+
+**Finding your way**
+
+- **New names.** Runs is Schedule, Missions is Tasks, Archive is Search, Shipyard is Code, and
+  Gateway is Connection.
+- **The drawer is the map.** Bots, Tasks, Schedule, Projects and Settings sit along the bottom. One
+  search field finds chats, messages, files and places.
+- **Hold a row for its menu.** Lists are calmer, and what else a row can do is a long press away.
+- **Schedule opens on Today:** what runs next, what already ran, and the reports you haven't read.
+  Unread reports also show at the top of the drawer.
+- **The agent has a page of its own.** Tap its face in the drawer. Settings is now only about the app.
+
+**In the chat**
+
+- **Replies sit on the page,** with no bubble, and the agent's own face shows while it works. Both
+  are new defaults. If you had picked a bubble style or a loading animation, it stays; all of them
+  are in Settings › Appearance.
+- **What the agent makes shows up by itself.** Pictures, video, audio, web pages, PDFs and 3D models
+  appear under the reply. STL, OBJ and 3MF files open in a viewer you can turn and zoom.
+- **Helpers you can follow.** Helpers the agent sends out show under its reply. Tap one to see its
+  work, steer it or ask it more. Crew lists everyone who is out, with a way to stop one or all.
+- **Your own buttons.** Hold something you asked for and choose Button, and the agent turns it into
+  a button that runs without it. Hold the small face by the message box to reach your buttons.
+  There is a Quick Settings tile for them too.
+- **Photos sent together form a stack.** Photos, GIFs and videos open from where they sit and close
+  with a drag down.
+- **A calmer fresh page.** A new chat offers two things to ask and, at most, one reminder. Turn
+  them off in Settings if you want it blank.
+- **Steadier streaming.** Text arrives at an even pace, finished steps fold into one "Worked for"
+  line, and scrolling up reaches the start of long chats.
+
+**Look and feel**
+
+- Pages open from what you tapped and fold back into it. The glows and gradients are gone. The call
+  screen is redrawn. Reduce motion stills all of it.
+
+**Fixed since the last beta**
+
+- In a bot's chat on Hermes 1.0, photos, files, steering, the model picker and the chat's settings
+  work. They were refused.
+- Stopping a helper only says it stopped when it did. If some had already finished, Keryx says how
+  many it stopped.
+- Run now no longer reports a failure when the job simply takes long.
+- Task alerts still arrive after the phone has slept for hours.
+- When Hermes can't be reached, Keryx says so instead of "Hermes Link is off".
+- A call ends when the sign-in is refused, instead of listening to nothing.
+- Notices show during a call, and no longer cover its buttons.
+- A call held sideways shows Mute and End.
+- The keyboard no longer covers the address you type when you sign in.
+- With Hermes down, the first screen says so, and New session tells you instead of waiting.
+- A finished answer could stay cut off partway until the app was restarted.
+- Steering while the agent writes its last words no longer makes that answer vanish from the chat.
+- A file you sent shows as a file when you reopen the chat, not as its raw text.
+- New chat from the drawer opens sooner: the drawer closes as you tap, not after Hermes answers.
+- Your own message always comes into view when you send it with the keyboard up.
+- Sending from the first screen, with no chat open, starts a chat. It used to lose what you typed.
+- The top bar no longer stays on "Working · 0:00" after a turn has ended.
+
+## 3.2.0-beta.54 · versionCode 222 (pre-release)
+
+- **A quote or a warning box looks right from its first word.** While it was still being written it
+  showed as plain text with its marks, until the next paragraph began.
+
+## 3.2.0-beta.53 · versionCode 221 (pre-release)
+
+- **A finished helper stays in view.** "Worked for" folded helpers away with the other steps, so
+  what one found disappeared as soon as the agent summed up. Helpers now sit between that line and
+  the answer.
+- A note Hermes adds under a helpers' report no longer reads as the last helper's words.
+
+## 3.2.0-beta.52 · versionCode 220 (pre-release)
+
+- **Schedule, Tasks and the rest work on a Hermes with nothing added.** Someone who only signed in
+  had no Schedule and several empty pages, because Keryx asked the keryx-stream plugin or Hermes'
+  API server for them. It now asks the gateway you signed in to. That covers Schedule, Tasks,
+  sessions, skills, tools, logs and pets. Where the plugin knows more, Keryx still asks it first.
+- Task alerts follow the sign-in too, and the agent's page shows the address you signed in to.
+
+## 3.2.0-beta.51 · versionCode 219 (pre-release)
+
+- **Crew is easier to read.** It opens on how many helpers there are and how they stand, then one
+  short row each under the chat they came from. A helper that sent helpers of its own holds them
+  folded.
+- **Finished helpers stay for a while.** Tap one to read what it found.
+- **Stop all helpers,** at the end of the page. It asks first.
+- **Fixes.** On a gateway with several bots, a helper was listed once per bot. Stopping a helper's
+  own helper didn't reach it.
+
+## 3.2.0-beta.50 · versionCode 218 (pre-release)
+
+- **Smoother streaming with some models.** Words that just missed a screen update waited for the
+  next ones to arrive, so some models drew at half their speed. They now show at the next update.
+
+## 3.2.0-beta.49 · versionCode 217 (pre-release)
+
+- **Thinking no longer shows twice** in a chat the agent is working on from somewhere else.
+- **Prices no longer turn a line bold.** Two dollar amounts in one line were read as a formula, and
+  the bold marks between them were lost.
+
+## 3.2.0-beta.48 · versionCode 216 (pre-release)
+
+What a walk through every page on an emulator turned up.
+
+- Search says who wrote each message again. On a direct gateway connection the speaker was never
+  kept, so every row had an empty circle and its second line began with a stray dot. The first
+  search after updating reads your chats once more to fill it in; saved messages are untouched.
+- Schedule with Hermes Link off, or in the demo, says what the page is for and offers Connect,
+  instead of a red line on an empty page.
+- Projects says why it couldn't load. When the first try failed it stayed on "Loading projects…".
+- Phone context no longer says it is end-to-end encrypted. It travels inside your messages, so it is
+  as private as the connection they use. The note is also dark enough to read now.
+- The last text box in a settings group keeps its corners.
+- The connection dot under a chat's title has a name for screen readers, and the demo's line there
+  is no longer blank.
+- At large text sizes the unread counts, the task and schedule tabs and the search faces are no
+  longer cut off.
+
+## 3.2.0-beta.47 · versionCode 215 (pre-release)
+
+The last glows are gone. Keryx draws in ink and hairlines, not light.
+
+- The KERYX wordmark is one solid accent, with no sheen.
+- The light that swept across arriving messages, task cards and the drawer is now a thin ink line
+  that draws itself along the bottom edge and fades.
+- An unread pinned chat shows a breathing hairline ring instead of a halo.
+- Group lights, bot avatars, the new-task and new-job buttons, and the tool-card border are flat
+  colour instead of gradients.
+- Schedule's "Next up" card and its dot lost their shadow; the dot gets a hairline ring.
+- The sheet handle, the jump-to-latest button and the reasoning menu use plain borders.
+- A new theme or palette now spreads over the whole app from what you pressed, not just over the
+  Appearance page.
+- The call is no longer a separate window. It opens over the whole app from the call button,
+  back ends it, and the screen stays on while it shows.
+
+## 3.2.0-beta.46 · versionCode 214 (pre-release)
+
+A bug sweep across the whole app: 77 fixes, no new features.
+
+- **Privacy.** With the app lock on, message text no longer shows on the lock screen, in the
+  home-screen widget or in the Recents thumbnail. When the agent drafts a text to a person, a
+  group whose name contains that person's name is no longer the default choice.
+- **Calls keep listening.** The microphone no longer goes deaf once the screen turns off: the
+  screen stays on during a call and the call holds the microphone for its whole length.
+- **Messages land where they belong.** Photos staged in one chat no longer send in the next one,
+  and a dictation that finishes after you switch chats is dropped instead of landing in the new
+  one. Sending while a reply streams can no longer leave a "sent" message that never went out.
+  Stopping a turn and quickly sending again no longer cuts the new reply short or shows it twice.
+  After a reconnect, a chat can no longer go quiet with its replies stuck out of sight.
+- **Gestures settle.** A job row flicked on Schedule springs home instead of sticking. A back swipe
+  you change your mind about returns the page to full size. The call screen, photo stack, pairing
+  scanner and photo pinch no longer get stuck or lag behind the finger. Swipe to reply works in
+  right-to-left languages without taking over the drawer swipe.
+- **Smoother chats.** Streaming and typing no longer redraw the whole chat screen on every word
+  and keystroke, and a streaming reply is no longer re-read from the top every frame.
+- **Remembered.** Light or dark mode survives a restart. A bot chat stays read after you watch the
+  reply arrive. Menus in Bots and Projects act on the row you pressed even if the list re-sorts.
+  Adding a second gateway no longer switches the app over before sign-in finishes.
+- **Schedule tells the truth.** A failed run no longer shows as fine with a separate empty failure
+  next to it. A failed pause no longer leaves the switch in the wrong position. Today and the
+  drawer's day groups are right on daylight-saving days.
+- **Safer buttons.** Commands wrapped in `sudo -u`, `timeout -s`, `nice -n`, `xargs` or
+  `find -delete` now count as risky and ask before they run.
+- **Smaller things.** Remove animations in Android's settings now counts as Reduce motion.
+  Approvals no longer buzz twice, and their other buttons can't be tapped once one is chosen.
+  Videos pause when you leave the app. Built-in push stops when you leave the Matrix connection.
+
+## 3.2.0-beta.45 · versionCode 213 (pre-release)
+
+- **New chats get the agent's full formatting again.** Since Hermes 1.0, a chat Keryx started was
+  recorded as a terminal chat, so the agent was told markdown doesn't show and files can't be
+  sent. It answered in plain text, handed over file paths instead of files, and didn't know about
+  Keryx's cards, progress bars or Texts. Keryx now says the chat is a phone chat when it creates
+  one. Chats made before this update keep the old setup; start a new one to see the difference.
+
+## 3.2.0-beta.44 · versionCode 212 (pre-release)
+
+- **A helper that fails early says so.** Its line turns red as soon as Hermes reports it, instead of
+  when the whole batch is back.
+- In a long chat, a helper's sheet finds its conversation even when the message that sent it is far
+  up and not loaded yet.
+
+## 3.2.0-beta.43 · versionCode 211 (pre-release)
+
+- The line that helpers hang from ends at the last one, so a single helper reads as one line turning.
+
+## 3.2.0-beta.42 · versionCode 210 (pre-release)
+
+- Helper lines join with no gap. A folded answer previews as plain words, with no stray `**`.
+
+## 3.2.0-beta.41 · versionCode 209 (pre-release)
+
+- A helper's sheet scrolls as one page. A long answer used to push its conversation out of reach.
+
+## 3.2.0-beta.40 · versionCode 208 (pre-release)
+
+- Finished helpers in a reopened chat can be tapped again.
+
+## 3.2.0-beta.39 · versionCode 207 (pre-release)
+
+- Coming back to a chat no longer loses its helpers' own chats. A helper rebuilt from Hermes'
+  saved report now finds its real id from the original dispatch, and its sheet opens onto
+  what it did, as it did before you left.
+
+## 3.2.0-beta.38 · versionCode 206 (pre-release)
+
+- A helper's sheet renders its answer, its live writing and its conversation the way the chat
+  does: markdown, code blocks, tables and links, instead of plain text.
+
+## 3.2.0-beta.37 · versionCode 205 (pre-release)
+
+- **Helpers are threads now.** When the agent sends out helpers, each one hangs off a fine line
+  under the reply in its own colour, with no box around it. While it works, a small light travels
+  along under its goal and its newest step shows below. When it finishes, the light stops as a knot
+  that pops once with a small ring, and its answer appears in its place. The phone buzzes once when
+  the whole batch is back, not once per helper. Light and dark look the same; only the colours change.
+- **Five or more helpers braid into one strand.** It reads "7 helpers · 3 done", with a dot for
+  each: filled when done, breathing while working, red if it failed. Tap to fan them out into
+  separate threads, and "Braid them again" to fold them back.
+- **You can see how each helper ended.** A failed helper's thread turns red and says why. A
+  stopped one ends dashed. One the agent picked up again is dashed amber and says "Picked up
+  again". Helpers sent by `/review` carry a small REVIEW label, and a helper's own helpers hang
+  one step in under it.
+- **The top bar shows helpers too.** While helpers work, the bar's bottom line splits into one
+  thin strand per helper, in their colours (one strand if there are five or more), and each strand
+  leaves as its helper lands. With no turn running, the bar's second line reads "3 helpers
+  working · 1:12".
+- **A helper's page is its thread, continued.** Tap a helper to see its goal, steps, time and
+  tokens, its steps as beads you can tap to unfold, and its answer on the knot. Its own
+  conversation reads like a chat: what it said is on the page, what it was asked is in a bubble.
+  The bar at the bottom steers it while it works, and once it's done it asks it a follow-up. The
+  page drags away.
+- **Follow-ups read as notes.** A follow-up you send a finished helper shows in the chat as
+  "Asked <its goal>: <your words>", not as the long instruction Keryx sends the agent.
+- **Crew: every helper out, in one place.** Open it from the drawer, or from "Crew ›" over a
+  chat's helpers. Helpers are grouped by the chat that sent them, under that agent's face, each
+  with a Stop button (it asks first). One switch pauses new helpers on every agent; the running
+  ones finish their work. Chats with helpers out show a small thread mark and a count in the
+  drawer, and the drawer's top row says how many are working.
+- **Helpers come back after a restart.** Close Keryx mid-batch and reopen it: the helpers still
+  working are back under their reply, read from Hermes.
+- **Every kind of helper shows up.** Helpers from `/review`, `/bg`, `/moa` and `/refine` all
+  appear as threads, the same as helpers the agent sends during a turn.
+- **Helpers in bot chats go to the right place.** Steering, stopping and following up on a helper
+  in a bot's chat now reaches that bot, not the default agent.
+
+## 3.2.0-beta.36 · versionCode 204 (pre-release)
+
+- **Tapping a bot only opens its chat.** A bot with no chat yet got one made and a hello sent in
+  your name; now the chat opens empty and nothing is sent. Only a bot you just created says hello.
+
+## 3.2.0-beta.35 · versionCode 203 (pre-release)
+
+- **The working cloud is gone; the top bar does its job.** While the agent works, the bar's second
+  line reads what it's doing, the clock and the speed ("Reading files · 0:42 · ≈41 tok/s"), and a
+  thin line slides along the bar's bottom edge in the running tool's colour (the compression line,
+  now for all work). Tap the bar to open the turn. The chat keeps all its room.
+- **Bot chats send again on Hermes 1.0.** Hermes serves each bot's chats on its own lane and only
+  answers requests that name the bot; Keryx joined and created bot chats with the name but sent
+  without it, so a message (or a new bot's hello) was refused "permission denied" and the chat sat
+  "working". Sending a message now names the bot, and a refused hello takes its bubble with it.
+  (Photos, files, steering, the model picker and a chat's settings still left the name out; those
+  are fixed in 3.2.0.)
+
+## 3.2.0-beta.34 · versionCode 202 (pre-release)
+
+- **A chat whose folder was deleted says so.** Compress, branch, undo and project moves answered
+  Hermes' bare "workspace unavailable"; they now say the chat's folder is gone, as a failed turn
+  does, and `/compress` answers in the chat instead of a pop-up.
+
+## 3.2.0-beta.33 · versionCode 201 (pre-release)
+
+- **`/compress here 2` and `/compress --preview` work on Hermes 1.0.** They were sent as a focus
+  topic, so a short chat always answered "nothing to compress". `here N` now keeps only the
+  newest N turns; `--preview` says what would change.
+- **A new chat's title follows Hermes.** A chat started inside a project showed its raw id, and
+  every new chat kept its placeholder until reopened; the top bar now reads the live title.
+- **New project's folder note is quiet, not red**, and the dialog no longer says the folder must
+  exist first.
+
+## 3.2.0-beta.32 · versionCode 200 (pre-release)
+
+- **Projects is in the drawer's dock**, beside Schedule and Settings.
+- **New project works on Hermes 1.0.** The folder list was empty and every folder read as
+  missing (1.0 lists folders only from a chat's workspace). Naming a folder that doesn't exist
+  yet now creates it on the machine with the project.
+- **Compressing shows a line along the bottom of the top bar** for as long as it runs, also after
+  leaving the chat and coming back. Reduce motion shows it still.
+- **The way back to Schedule (or Tasks, Projects, Bots) stays with the chat it opened**, and is
+  gone once another chat opens.
+
+## 3.2.0-beta.31 · versionCode 199 (pre-release)
+
+- **A message sent from another app shows up in an open chat.** Typed on the desktop app or the
+  terminal into a chat Keryx has open, it used to appear only after reopening, with its reply
+  marked "unprompted". Hermes 1.0 lists each message it accepts; Keryx now shows one it didn't
+  send as soon as its turn starts.
+- **Last "gateway" place names renamed to Connection**: the tour and hint titles, the pairing
+  note, the sign-in error and the What's new text, in every language.
+
+## 3.2.0-beta.30 · versionCode 198 (pre-release)
+
+Hermes 1.0 removed several requests Keryx used. Each now falls back to the 1.0 way, and an older
+Hermes keeps the old one.
+
+- **Branch works again** (from a message, and `/branch`).
+- **Undo the last exchange works again.** It takes back your last message and everything after it.
+- **Compress works again** (the button and `/compress`). Hermes 1.0 compacts in place, so the chat
+  keeps its place in the list.
+- **Moving a chat to a project works again.**
+- **The token ring updates during a turn again.**
+- **A bare `/model` says which model the chat uses** instead of an error.
+
+## 3.2.0-beta.29 · versionCode 197 (pre-release)
+
+- **The model picker works on Hermes 1.0.** Hermes 1.0 refuses the old way of switching a chat's
+  model ("Switch refused"). Keryx now switches it the 1.0 way, for that chat only. It asks first
+  only when the chat is already long enough that the new model must re-read all of it (past
+  Hermes's `model.switch_context_confirm_tokens`); cost notes no longer stop a switch you picked.
+  An older Hermes gets the old switch.
+- **Typing `/model <name>` or `/model reset` in a chat works on Hermes 1.0 too.** Hermes 1.0 no
+  longer runs that command itself, so Keryx switches the chat the same way the picker does.
+
+## 3.2.0-beta.28 · versionCode 196 (pre-release)
+
+- **New chats work on Hermes 1.0.** A chat Keryx made stayed empty with "invalid_params": Hermes 1.0
+  refuses two old fields on a new chat, and takes a message into a chat it made only when the
+  message carries its own send id. Keryx now sends that id with every message (an older Hermes,
+  which refuses it, gets the message again without it) and no longer sends the old fields. This
+  fixes plain New chat and "Continue in a new chat".
+- **"Continue in a new chat" makes a new chat every time.** On Hermes 1.0 a chat's starting title
+  is its identity: the same title handed back the chat already made under it. The chat now starts
+  untitled and takes its "Re: …" name after its first message.
+- **One explanation in a job's chat.** The refused-message card no longer repeats what the job-chat
+  bar already says.
+- **Errors name the fields Hermes refused**, so "invalid_params" says which one.
+
+## 3.2.0-beta.27 · versionCode 195 (pre-release)
+
+- **Compacted chats open on their first request again.** On Hermes 1.0, compaction folds the request
+  it summarised into the summary row itself (its display text), and the request's own row leaves the
+  history. Keryx drew that row only as the "context compacted" divider, so scrolling up to the top
+  of a long compacted chat ended on a tool card with your opening message nowhere. It now shows
+  your words, as yours, under the divider.
+- **Scrolling up no longer stops short in long agent runs.** An older page of tool steps folds into
+  the run already on screen and adds no new message, and Keryx took "nothing new appeared" to mean
+  "this is the start" and stopped for good. Scrolling back now keeps reading pages until something
+  new is drawn, and stops only when Hermes says the history has ended.
+
+## 3.2.0-beta.26 · versionCode 194 (pre-release)
+
+Made for Hermes 1.0. Everything falls back to the old behaviour on an older Hermes.
+
+- **Errors say what happened and offer the fix.** A failed turn now shows a plain sentence and one
+  button: Compress, Continue, Try again, New chat, Sign in, Choose a model, or "Try again at 4:12 PM"
+  when a limit resets. The codes and the gateway's own words sit under Details, with Copy. A turn
+  that may already be queued offers no Try again, so nothing runs twice.
+- **Reopened chats show failures as failures.** A failed turn no longer comes back looking like
+  something the agent said. A message the safety filter refused is greyed with its notice, and
+  steered or withheld messages show the text you actually typed.
+- **Scheduled job chats lead somewhere.** Instead of a composer that can't send, a job's chat offers
+  "Continue in a new chat", which opens a chat quoting the report, with your note if you add one.
+- **"Worked for 33 s".** Once a turn settles, its steps fold into one line above the answer; tap to
+  open them.
+- **Stop holds the queue.** After Stop, queued messages wait under a "Queued messages paused" bar
+  until you tap Resume.
+- **New approval kinds.** Requests to read or change a folder, or to reach a site, say so plainly,
+  and a Deny can carry a reason.
+- **Config problems on Connection.** When the agent's config.yaml has problems, Connection says how
+  many and shows each with its hint.
+- **Under the hood.** Keryx tells Hermes it is a phone app, reconnects with one call instead of one
+  per chat, refreshes only the chats that changed, pages history by cursor, and keeps the compaction
+  mark on the context ring on Hermes 1.0.
+- **Pages fold back onto their row.** A page closing from Settings or a place now folds all the way
+  down onto the row it came from instead of fading out halfway.
+
+## 3.2.0-beta.25 · versionCode 193 (pre-release)
+
+The animation pass. Everything below goes still under Reduce motion.
+
+- **Welcome and pairing.** The mascot inks itself in dot by dot, blinks awake, and takes a seal
+  press when the link completes. The QR scanner opens from its button, can be dragged away, and
+  its corner ticks close on a code when one is read.
+- **Chat.** A new reply rises into place once; history never moves. The send button and mic change
+  shape instead of swapping, the composer grows smoothly with the draft, and dividers draw their
+  line outward. The long-press menu grows from the message.
+- **GIFs and videos open like photos.** They grow out of the thumbnail and leave by a drag down.
+  The photo stack now follows the finger exactly.
+- **The call screen is redrawn.** The agent's face sits in a dial: your voice lifts the outer
+  ticks, the agent's voice reaches inward, and a small star orbits while it thinks. The call now
+  follows the app's theme. Dragging the screen down ends the call.
+- **What the agent writes.** Charts draw, progress bars fill and totals count up, once, when first
+  seen. A tool's tick writes itself when it finishes. A chosen answer presses like a stamp.
+  Notices can be flicked away.
+- **Drawer, Tasks, Bots, Projects.** Rows glide when the list changes. Task cards are dealt in and
+  slide to their new lane. A bot's face hops when pressed.
+- **Settings, Schedule, Connection.** Switches spring. On the Appearance page a change of theme,
+  palette or accent spreads from your finger. A running job pulses, and a job row flicked sideways
+  pauses or resumes it. Link health shows as a heartbeat.
+- **Tidier spacing.** Most gaps and corners now sit on the shared scales, so some rows are a few
+  pixels taller or shorter. Gradients are gone from decision tiles, citation chips and notices.
+- **The button row is gone from the drawer.** Buttons live in the ring by the composer and on the
+  Schedule page.
+
+## 3.2.0-beta.24 · versionCode 192 (pre-release)
+
+- **A finished run no longer keeps counting in the notification shade.** If a turn ended while the
+  phone still believed one of its tools was running, the "agent running" notice stayed up for good,
+  timer counting, Stop button and all. Keryx only checked on quiet runs that had nothing out. It
+  now asks the gateway about any run that has been silent for four minutes, and takes the notice
+  down when the gateway says that session is idle. A long tool call the gateway still reports as
+  working is left alone, as before.
+
+## 3.2.0-beta.23 · versionCode 191 (pre-release)
+
+- **Pages that fill the screen show up.** Some pages the agent builds, like a 3D scene, stayed black
+  under their title in Keryx while working in Chrome. The page viewer had no fixed size, so the page
+  was told the screen was 0 pixels tall and anything sized to the screen disappeared. The viewer now
+  fills its card, and pages see the real screen height.
+- A page that fails in its script now leaves its error in the device log (`adb logcat -s KeryxPage`),
+  so a blank page can be diagnosed instead of guessed at.
+
+## 3.2.0-beta.22 · versionCode 190 (pre-release)
+
+- **Stop, steer and answering the agent work again on Hermes 1.0.** Hermes 1.0 asks every control
+  on a running turn to name that turn, and Keryx did not: Stop failed with "stale generation" and a
+  reply to the agent's question failed with "invalid_params", which left a running chat with no way
+  to stop it from the phone. Stop, steer, redirect, question replies and command approvals now all
+  name the turn, and a question still waiting comes back when you reopen the chat.
+
+(3.2.0-beta.21 was a diagnostic build and was not released.)
+
+## 3.2.0-beta.20 · versionCode 188 (pre-release)
+
+- **3D pages the agent builds open in Keryx.** Some single-file pages, like a three.js scene, came up
+  blank in Keryx while working in Chrome: they measured the screen before Keryx had laid the viewer
+  out, read a size of zero and drew into nothing. Keryx now loads a page only once the viewer has a
+  real size, and tells the page to re-measure when it finishes loading.
+
+## 3.2.0-beta.19 · versionCode 187 (pre-release)
+
+- **Scrolling up reaches the start of long working chats.** In a chat full of tool steps, scrolling
+  to the top could stop partway, as if the chat began there, and never load the earlier part or
+  your first message. Keryx now keeps loading older history until it reaches the beginning.
+
+## 3.2.0-beta.18 · versionCode 186 (pre-release)
+
+- **Long tasks keep their question.** When a long-running task got compacted partway through, the
+  chat could open on a tool step with nothing above it, because the original request was no longer
+  in the history the gateway sends. Keryx now shows that request at the top again, as your message,
+  under the compaction divider. It never shows the same request twice.
+
+## 3.2.0-beta.17 · versionCode 185 (pre-release)
+
+- **See what the agent is looking at.** When the agent checks a picture it made itself, such as a
+  render, a video frame or a test of its own work, that picture now shows in the tool step, the
+  same way browser screenshots already do. Your own photos are still left out, since they are
+  already in the chat. The phone fetches the picture by itself; nothing extra is sent to the model.
+
+## 3.2.0-beta.16 · versionCode 184 (pre-release)
+
+- **Silky streaming.** Text used to appear the moment it arrived, so whenever the connection
+  delivered a burst (often near the end of an answer) a whole block popped in at once. Keryx now
+  reveals the answer at the pace it has been arriving and eases any backlog in over about half a
+  second, and the finished message carries on from where the live one was instead of dropping
+  the rest in at the swap. Live thinking is paced the same way.
+
+## 3.2.0-beta.15 · versionCode 183 (pre-release)
+
+- **A softer ring.** The ring's readout no longer draws two screen-sized stars over the button's
+  name. The buttons now fan out centred over the agent's face instead of bunching on the left.
+  The ruler ticks are gone: a faint dotted arc and a few twinkling stars take their place, the
+  buttons float up out of the face and drift gently while the ring is open, the line to the one
+  you aim at is a trail of dots in your accent, and the outlines are lighter.
+
+## 3.2.0-beta.14 · versionCode 182 (pre-release)
+
+- **Thinking shows again on Hermes 1.0.** Hermes 1.0 only streams a chat's thinking when the chat
+  asks for it, so Keryx chats showed "Working" with nothing under it while the agent thought. Keryx
+  now turns thinking on for every chat it opens (the same as typing /reasoning show), so you see
+  it as it's written again.
+
+## 3.2.0-beta.13 · versionCode 181 (pre-release)
+
+- **The button ring.** Long-press the agent's small face next to the model name in a chat and
+  your buttons fan out on an ink dial. Slide toward one and let go to run it: it turns into a wax
+  seal and stamps. The last slot, More, opens every button, grouped by what it acts on, with
+  search. Long-press a button there to keep it on the ring. You can also let go first and tap.
+- **Buttons that know the state.** When an action has an opposite, like sleep and wake or on and
+  off, the agent makes the button a toggle with a quick status check. It reads as what a tap will
+  do ("Wake office-pc") with how old that knowledge is, and checks again before it acts.
+- Closing the "Make this a button" sheet no longer stops it: the agent keeps writing, and the
+  draft waits in the drawer with Review and Discard.
+
+## 3.2.0-beta.12 · versionCode 180 (pre-release)
+
+- **The agent writes your button.** Making a button no longer asks you to pick shell commands.
+  Keryx asks the agent once, in a hidden chat that is deleted afterwards, to turn what it did into
+  one script that does the job, checks it worked, and ends with a plain result like "office-pc is
+  asleep". You see a name, one sentence of what it does, and the script under Show command. If
+  the task can't be a fixed script, the agent says why instead.
+- A failed run now shows the script's own last line ("office-pc is still awake") instead of an
+  exit code.
+
+## 3.2.0-beta.11 · versionCode 179 (pre-release)
+
+- **What the agent makes shows up by itself.** When a turn writes a picture, a video, a song, a web page,
+  a PDF or a 3D model, it appears under the reply without asking. No more "send a screenshot".
+  Keryx reads what the tools actually wrote, so it works whatever the model says.
+- **3D models you can spin.** STL, OBJ and 3MF files show a preview with their size in millimetres
+  and triangle count. Tap to open a full-screen viewer: drag to turn, pinch to zoom, double-tap to
+  reset, and share straight to your slicer.
+- **Buttons that run without the agent thinking.** Long-press a request the agent has handled and choose Button.
+  Keryx saves the exact command the agent ran as a button. Tap it in the drawer, or in the "Run a button"
+  quick settings tile, and it runs in a second with no model call. Commands that delete, shut down
+  or push ask first, every time.
+
+## 3.2.0-beta.10 · versionCode 178 (pre-release)
+
+- **Reports read on one app are read everywhere.** On Hermes 1.0, a scheduled report's read state
+  now comes from the gateway, the same mark the Desktop and Web app use. Open a report on the
+  phone and it is read on the desktop. Read it on the desktop and the phone's badge clears at the
+  next refresh. Reports the gateway doesn't track (older Hermes, the Link connection, runs nobody
+  has opened yet) still use the phone's own record, so new ones keep showing as new.
+
+## 3.2.0-beta.9 · versionCode 177 (pre-release)
+
+- **A chat that kept coming back unread stays read.** Hermes refuses the read mark on a kanban chat
+  that was compressed into a second part (it answers 409 `admission_conflict`), so the chat turned
+  unread again after every open. When the gateway refuses a read mark, Keryx now keeps it on the
+  phone. The chat stays read until something new happens in it.
+- **The full name on long press.** A chat's menu now opens with its whole title, up to six lines,
+  and you can select and copy it.
+
+## 3.2.0-beta.8 · versionCode 176 (pre-release)
+
+- **Schedule opens on Today.** A "Next up" card counts down to the job that fires soonest (a ring
+  that fills as the wait passes, and a Run now button). Below it, unread reports are cards you can
+  read without opening: job, time, headline and first line; a failed run says so in red with a Fix
+  button. Then today in order on one rail: what already ran (its headline), what is running, and
+  what is still due. Jobs is the second pane: what's on, then what's off. The Active / Paused /
+  Failing tabs are gone; Jobs carries the failing count.
+- **New reports come to you.** The drawer shows "New from your jobs" above your chats while any
+  report is unread: up to three, one line each, with See all. Opening one marks it read.
+- **Fixes.** Remove from Saved works for a message from any chat. Files in this chat looks through
+  the whole chat, not only the newest 600 files. In several languages a scheduled job and the Tasks
+  board shared a word; each now has its own, and the door and page names agree.
+
+## 3.2.0-beta.7 · versionCode 175 (pre-release)
+
+- **The filters sit under the search.** Needs you, Running, Unread and Archived are now the first
+  row under the drawer's search field. The project chips that sat there are gone: they were the
+  gateway's auto-found working folders, which read as unexplained names. Projects and Code are still
+  one search away (type their name in the drawer), and the Projects page is unchanged.
+
+## 3.2.0-beta.6 · versionCode 174 (pre-release)
+
+Getting around: one map, plain names, one way into each thing.
+
+- **The drawer is the map.** Your agent's live face, "Chats", the link in one line and a round
+  new-chat button at the top; tap the face for the agent's page. The dock holds four doors:
+  Bots, Tasks, Schedule, Settings.
+- **Search finds everything.** The drawer's search field finds chats, messages and files from
+  the on-phone index (the old Archive), with Saved and Media as filters. A hit opens in place.
+- **Projects are chips.** All, then each project in its colour, filters your chats; the last
+  chip opens Projects itself. A project with a repo shows a Code row.
+- **Plain names.** Runs and Jobs are Schedule, Missions are Tasks, Archive is Search, Shipyard is
+  Code, Tap-In is Watch it work, Companion is Mascot, Senses is Phone context. Bots and Soul stay.
+- **The chat's top bar.** Tap the name line for the agent's page; tap the dot for Connection. ⋯
+  holds Find in chat, Watch it work, Call, Files in this chat, Pin, Connection and Delete chat.
+- **Settings is the app.** Connection is one page (Gateway, Connection and Hermes Link merged),
+  then Appearance (now with the Mascot and Language), Voice, Notifications, Phone context,
+  Privacy and lock, Advanced, About. Settings about the agent live on its page.
+- **The agent's page.** Its face (tap it, it hops), a status line, New chat / Call / Model, and
+  three groups: What it knows, What it can use, How it runs.
+
+## 3.2.0-beta.5 · versionCode 173 (pre-release)
+
+The chat reads like a page.
+
+- **Open, the new default bubble style.** The agent's words sit on the page at full width, with
+  no bubble round them; what you said is a soft pill on the right. Files, audio and pictures in
+  a reply sit in it as cards of their own instead of each in its own bubble. A reply streams in
+  at the width it settles at, so nothing jumps when it finishes. Gilded, Solid, Gradient and
+  Glass are still in Appearance.
+- **One clock per turn.** A reply that comes in pieces (its words, then two tracks) shows the
+  time once, under the last piece, in every bubble style.
+
+## 3.2.0-beta.4 · versionCode 172 (pre-release)
+
+The layout pass, finished: the remaining places get the same edges, and the agent keeps you company.
+
+- **The agent, listening.** With the Mascot style, the chat's own agent sits under the newest
+  message while you write, leaning in and nodding as you type. Send, and the same mascot gets to
+  work in place; when the turn shows its first sign of life it hops and is gone. Reduce motion
+  keeps it there and still, with no lean, nods or hop.
+- **Runs.** Active, Paused and Failing are one segmented control in a bar along the bottom edge,
+  with counts, beside a round + for a new job. Jobs sit in inset groups (needs attention,
+  running, up next); each row is a face in the job's colour, the name, one line saying how it
+  went and what's next, and the pause switch. Long-press a job for run now, fix with agent,
+  pause, edit, pin, open newest run, details or delete. Search opens from a glyph; "mark read"
+  is under ⋯.
+- **Projects.** Calm rows in one group with "New project" in a bar on the bottom edge (inside a
+  project, "New chat here"). Archive, hide and delete are a long-press away; show hidden is
+  under ⋯. A project's sessions are grouped by lane.
+- **Archive.** Search, Saved and Media are a segmented control on the bottom edge. Messages are
+  grouped by day; jump to date is under ⋯; remove from Saved is a long-press.
+- **Shipyard.** Repos are one group of rows. In a repo, Commit (or Push) is the bar's one
+  button, Stage all and Refresh are under ⋯, and files are a group with a long-press menu.
+- **Under the hood.** KeryxMenu and KeryxMenuRow are the one menu for long-presses and filters.
+  The feel ratchet fell to 560 off-grid gaps and 120 ad-hoc radii.
+
+## 3.2.0-beta.3 · versionCode 171 (pre-release)
+
+The layout pass: every main screen reorganised around one idea, chrome lives on the edges.
+
+- **Chat top bar.** It names the conversation, not the app. One quiet line under the name
+  says who answers and how the link is, and while a reply is on its way it says what the agent
+  is doing. New chat is the one button; find, call, pin and the connection are under ⋯. Older
+  messages fade as they slide under the bar.
+- **Drawer.** The places are a dock along the bottom edge, under the status line, instead of
+  six tiles at the top. Your sessions get the middle. The dock steps aside while you search.
+- **Bots.** Calm rows: face, name, one status line, one mark. Everything else a bot can do is
+  a long-press away. "New agent" sits in a bar along the bottom edge; new group chat and hidden
+  bots are under ⋯.
+- **Missions.** One bar along the bottom edge holds the lane switcher and the + for a new
+  mission, and becomes the toolbar while you select. Search opens from a glyph, the owner
+  filter is one control, and refresh, switch board, select and clear done are under ⋯. Cards
+  show a title, one meta line and at most one status; long-press for open, select or archive.
+- **Settings.** Detail pages use the same inset groups as the main page, previews stand
+  between groups, search results look like the main page's rows, and pruning and the crash
+  log moved under a new "Advanced" row. Texts and Senses are groups like the rest.
+- **Under the hood.** KeryxEdgeBar, KeryxMoreMenu and keryxEdgeFade (KeryxEdges.kt), and a
+  bottom-bar slot on every place. The feel ratchet fell to 641 off-grid gaps and 124 ad-hoc
+  radii.
+
+## 3.2.0-beta.2 · versionCode 170 (pre-release)
+
+The feel pass goes on, and takes in layout.
+
+- **The agent is the loading animation.** While a reply is on its way, the chat's own agent
+  (its dot mascot, in its colours) pops in and sways as it thinks, instead of a spinner. It is
+  the new default; the old animations are still in Settings → Appearance.
+- **Everything lines up.** Place headers put the back and close buttons on the same line as
+  the content below them. Archive, group chats, New chat and the fleet sheets use the same
+  margin as everywhere else. Grouped rows are at least a finger tall, and their labels line
+  up with their icons.
+- **Switches.** A settings switch now flips from anywhere on its row.
+- **One heading style.** The drawer and the pet picker use the same section headings as the
+  rest of the app.
+- **Under the hood.** docs/FEEL.md gains a sixth rule, Ordered (one grid, one margin, grouped
+  rows, one primary action), and the gate counts gaps off the 4 dp grid and corner radii
+  picked on the spot.
+
+## 3.2.0-beta.1 · versionCode 169 (pre-release)
+
+The first step of the 3.2 feel pass (docs/FEEL.md).
+
+- **Photo stacks.** Photos sent together become one stack of prints in the chat. Flick the top
+  photo either way and it tucks in at the back; the others step forward. Tap to open.
+- **A new photo viewer.** A photo grows out of the spot you tapped. Swipe between the photos it
+  came with, pinch or double-tap to zoom, and drag down (or swipe back) to put it away: it
+  shrinks back into its place. Tap to hide the buttons.
+- **Under the hood.** docs/FEEL.md is the standard every screen is held to, and the ship gate
+  now counts what breaks it, so the app can only get better at it.
+
 ## 3.1.0 · versionCode 168
 
 Keryx 3.1. The betas below have the detail; this is the whole release in one place.

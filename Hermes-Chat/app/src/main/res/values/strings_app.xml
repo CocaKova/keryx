@@ -53,7 +53,7 @@
     <!-- Fills in for an error with no message, inside another sentence. -->
     <string name="app_connection_error">connection error</string>
     <!-- Keep API_SERVER_ENABLED=true, API_SERVER_KEY and ~/.hermes/.env exactly as written. -->
-    <string name="app_link_up_api_down">Hermes Link is up, but Hermes\'s API server behind it isn\'t running, so Missions and Runs won\'t load. Set API_SERVER_ENABLED=true and an API_SERVER_KEY in ~/.hermes/.env, then restart the gateway.</string>
+    <string name="app_link_up_api_down">Hermes Link is up, but Hermes\'s API server behind it isn\'t running, so Tasks and Schedule won\'t load. Set API_SERVER_ENABLED=true and an API_SERVER_KEY in ~/.hermes/.env, then restart the gateway.</string>
 
     <!-- Sessions -->
     <!-- A session was pinned to the top of the list. -->
@@ -233,7 +233,7 @@
 
     <!-- Saved messages and pets -->
     <string name="app_unsaved">Removed from Saved</string>
-    <string name="app_saved">Kept — find it in the Archive</string>
+    <string name="app_saved">Kept — find it in Search</string>
     <!-- %1$s = a pet's name. -->
     <string name="app_pet_adopt_failed">could not adopt %1$s</string>
 
@@ -242,6 +242,10 @@
     <string name="app_channel_messages">Messages</string>
     <!-- Notification channel description. -->
     <string name="app_channel_messages_desc">New messages from your Hermes agents and rooms</string>
+    <!-- Notification channel name: messages while the app lock is on (their text stays off the lock screen). -->
+    <string name="app_channel_messages_locked">Messages (app lock on)</string>
+    <!-- Notification channel description. -->
+    <string name="app_channel_messages_locked_desc">New messages while the app lock is on. The lock screen shows who wrote, not what.</string>
     <!-- The phone's owner, as a speaker in a notification conversation. -->
     <string name="app_notify_you">You</string>
     <!-- Notification title when the agent's turn failed. %1$s = the usual title (who spoke). -->
@@ -270,9 +274,9 @@
     <!-- Notification button: stop the agent's running turn. -->
     <string name="app_notify_stop">Stop</string>
     <!-- Notification channel name. -->
-    <string name="app_channel_missions">Missions</string>
+    <string name="app_channel_missions">Tasks</string>
     <!-- Notification channel description. -->
-    <string name="app_channel_missions_desc">Missions completing, blocking, or giving up on the agent\'s board</string>
+    <string name="app_channel_missions_desc">Tasks completing, blocking, or giving up on the agent\'s board</string>
 
     <!-- Background work shown in the shade -->
     <string name="app_push_checking">Checking for messages…</string>
@@ -380,64 +384,57 @@
     <string name="app_tour_lenses_title">What needs you</string>
     <string name="app_tour_lenses_text">Narrow the list to sessions waiting on you, running right now, or unread.</string>
     <!-- Name of a place in the app: a board of longer jobs. -->
-    <string name="app_tour_missions_title">Missions</string>
+    <string name="app_tour_missions_title">Tasks</string>
     <string name="app_tour_missions_text">Hand your agent longer jobs as cards on a board. It works through them and asks when it needs you.</string>
     <!-- Name of a place in the app: scheduled jobs. -->
-    <string name="app_tour_runs_title">Runs</string>
+    <string name="app_tour_runs_title">Schedule</string>
     <string name="app_tour_runs_text">Scheduled jobs, and what each run turned up.</string>
     <!-- Name of a place in the app: the agent's profiles. -->
     <string name="app_tour_bots_title">Bots</string>
     <string name="app_tour_bots_text">Your agent\'s other profiles. Each keeps its own memory, skills and chats.</string>
     <!-- Name of a place in the app: the searchable history. -->
-    <string name="app_tour_archive_title">Archive</string>
+    <string name="app_tour_archive_title">Search</string>
     <string name="app_tour_archive_text">Everything ever said, searchable on the phone, even with the gateway down.</string>
     <!-- The gateway is the Hermes server the app talks to. -->
-    <string name="app_tour_gateway_title">Your gateway</string>
-    <string name="app_tour_gateway_text_demo">With your own Hermes, this shows the link, the model and the version. Everything you just saw works the same on a real gateway: connect yours and it\'s live.</string>
-    <string name="app_tour_gateway_text">The link, the model and the Hermes version. Tap it for the Gateway; the gear opens Settings, where this tour lives too.</string>
-    <string name="app_tour_gateway_text_direct">The link, the model and the Hermes version. Tap it for the Gateway; the gear opens Settings, where this tour lives too. Run more than one Hermes? Add it and switch between them here.</string>
+    <string name="app_tour_gateway_title">Your connection</string>
+    <string name="app_tour_gateway_text_demo">With your own Hermes, this shows the link and the model. Everything you just saw works the same on a real gateway: connect yours and it\'s live.</string>
+    <string name="app_tour_gateway_text">Your agent and its link. Tap here for its page; Settings sits in the dock below, where this tour lives too.</string>
+    <string name="app_tour_gateway_text_direct">The link and the model. Tap here for your agent\'s page; Settings sits in the dock below, where this tour lives too. Run more than one Hermes? Add it and switch between them here.</string>
     <!-- Button ending the demo's tour. -->
     <string name="app_tour_cta_connect">Connect your gateway</string>
     <!-- Button ending the tour. -->
     <string name="app_tour_cta_add_gateway">Add a gateway</string>
 
-    <!-- What's new in 3.0 (a short tour shown once after updating) -->
-    <string name="app_whatsnew_title">What\'s new in Keryx 3.0</string>
+    <!-- What's new in 3.2 (a short tour shown once after updating) -->
+    <string name="app_whatsnew_title">What\'s new in Keryx 3.2</string>
     <string name="app_whatsnew_text">A quick look at what changed. Skip it if you like: it stays in Settings › About.</string>
-    <string name="app_whatsnew_point_title">Ask where something is</string>
-    <!-- Keep "keryx-stream 0.6" as is (a plugin name and version). -->
-    <string name="app_whatsnew_point_text">Ask your agent \"where are my scheduled jobs?\" and it can point at the place, right here on the phone. Your gateway needs keryx-stream 0.6 or newer.</string>
-    <string name="app_whatsnew_memory_title">Chat memory</string>
-    <string name="app_whatsnew_memory_text">The ring beside the model now says how many replies this chat has room for, and only once it matters. Tap it to see what\'s using the room.</string>
-    <!-- The drawer = the side menu. -->
-    <string name="app_whatsnew_drawer_title">A redrawn drawer</string>
-    <string name="app_whatsnew_drawer_text_direct">Each chat has its own colour and mark, a ring shows the ones at work, and these filters narrow the list to what needs you.</string>
-    <string name="app_whatsnew_drawer_text">Each chat has its own colour and mark, and a ring shows the ones at work.</string>
-    <string name="app_whatsnew_cards_title">Cards in plain words</string>
-    <!-- "Details" names a section on the card. -->
-    <string name="app_whatsnew_cards_text">A mission card now opens on what\'s going on and the one thing to do next. The technical details are still there, under Details.</string>
-    <string name="app_whatsnew_look_title">Look and updates</string>
-    <!-- Keep "keryx-stream" and the command "hermes keryx pair" as is. "Stable" and "Edge" are release channel names. -->
-    <string name="app_whatsnew_look_text_direct">Settings › Appearance has new thinking styles and five ways to move between chats. With a recent keryx-stream, the Gateway\'s Update panel lets you pick Stable releases or Edge. To add another Hermes, run hermes keryx pair on it and scan the code.</string>
-    <string name="app_whatsnew_look_text">Settings › Appearance has new thinking styles and five ways to move between chats. The tour and the space hints live in Settings › About.</string>
-    <string name="app_whatsnew_more_text">Places remember where you were, and a chip takes you back after a detour. Lock a skill so your agent can\'t change it. Light and dark mode keep their own colours.</string>
-    <string name="app_whatsnew_more_title">Small things</string>
-    <string name="app_whatsnew_board_text">Cards now sit in lanes you swipe between, and you can keep more than one board.</string>
-    <string name="app_whatsnew_board_title">Missions on a board</string>
-    <string name="app_tour_bot_lights_text">Tap a bot to open its chat, or hold it to manage it. A breathing ring means it\'s working.</string>
+    <!-- Shown instead of app_whatsnew_text when signed in straight to a gateway. "it" = Hermes. -->
+    <string name="app_whatsnew_text_direct">Keryx works with Hermes 1.0, and most places no longer need anything added to it. Here\'s a quick look at the rest. It stays in Settings › About.</string>
+    <string name="app_whatsnew_open_title">Replies on the page</string>
+    <string name="app_whatsnew_open_text">If you never picked a style, replies now sit on the page with no bubble, and your agent\'s own face shows while it works. A style you picked stays. Settings › Appearance has them all: Bubble style and Loading animation.</string>
+    <string name="app_whatsnew_under_title">Files and helpers</string>
+    <!-- "Crew" is the page that lists helpers (h37_crew). -->
+    <string name="app_whatsnew_under_text">Pictures, pages and 3D models your agent makes show up under its reply by themselves. Helpers it sends out show there too: tap one to see what it\'s doing. Crew lists them all, and is in the drawer while any are out.</string>
+    <string name="app_whatsnew_buttons_title">Your own buttons</string>
+    <!-- "Button" is the action under a held message (btn32_action). The small face is the agent's, by the message box. -->
+    <string name="app_whatsnew_buttons_text">Hold something you asked for and tap Button, and you can run it again without the agent. To reach your buttons, hold the small face next to the model name.</string>
+    <string name="app_whatsnew_names_title">New names</string>
+    <!-- Old place names, then the ones in use now. Where a language kept its word for Tasks, that pair is left out. -->
+    <string name="app_whatsnew_names_text">Runs is now Schedule, Missions is Tasks, Archive is Search, Shipyard is Code and Gateway is Connection. Hold a row in a list to see what else you can do with it.</string>
+    <string name="app_tour_bot_lights_text">Tap a bot to open its chat, or hold it to manage it. The ones at work come first.</string>
     <string name="app_tour_bot_lights_title">Your bots</string>
 
     <!-- First-visit hints: one card the first time a place opens -->
-    <string name="app_hint_missions_title">Missions</string>
+    <string name="app_hint_missions_title">Tasks</string>
     <string name="app_hint_missions_text">Longer jobs live here as cards. Your agents pick them up and work through them, and a card that needs you moves to the top. Tap + to hand one out.</string>
-    <string name="app_hint_runs_title">Runs</string>
+    <string name="app_hint_runs_title">Schedule</string>
     <string name="app_hint_runs_text">Jobs on a schedule, like a morning brief or a nightly check. Each run\'s result lands here. Ask your agent and it can set one up for you.</string>
     <string name="app_hint_bots_title">Bots</string>
     <string name="app_hint_bots_text">Each bot is a profile of your Hermes, with its own memory, skills and chats. Open one to talk to it, or put a few in a group chat.</string>
-    <string name="app_hint_gateway_title">Your gateway</string>
-    <string name="app_hint_gateway_text">How the Hermes you\'re connected to is doing, and what\'s behind it: its model and settings, jobs, skills, memory and tools.</string>
+    <string name="app_hint_gateway_title">Your connection</string>
+    <string name="app_hint_gateway_text">How the Hermes you\'re connected to is doing, and what\'s behind it: its model and settings, schedule, skills, memory and tools.</string>
     <!-- Name of a full-screen view of the agent at work. -->
-    <string name="app_hint_tapin_title">Tap-In</string>
+    <string name="app_hint_tapin_title">Watch it work</string>
     <string name="app_hint_tapin_text">Your agent at work, full screen: what it\'s thinking, the tools it runs and the helpers it sends out. You can steer it from here too.</string>
     <string name="app_hint_artifact_title">A page your agent made</string>
     <string name="app_hint_artifact_text">Reports, mock-ups and pages your agent writes open here, on the phone. Save one or share it with the buttons up top.</string>
@@ -461,4 +458,66 @@
     <string name="app_bulk_restored">Restored: %1$d</string>
     <string name="app_bulk_deleted">Deleted: %1$d</string>
     <string name="app_bulk_failed">%1$d didn\'t go through. %2$s</string>
+    <!-- Helpers (3.2): %1$s = a helper agent's role. -->
+    <string name="app_crew_followed_up">Asked %1$s for more — the answer comes back in this chat</string>
+    <string name="app_crew_paused">New helpers are on hold. The ones out now finish their work.</string>
+    <string name="app_crew_unpaused">New helpers can go out again</string>
+    <!-- Notification when a background batch of helpers lands: "3 helpers finished" + " · 1 failed". -->
+    <plurals name="app_crew_landed">
+        <item quantity="one">%d helper finished</item>
+        <item quantity="other">%d helpers finished</item>
+    </plurals>
+    <string name="app_crew_landed_failed">%1$s · %2$d failed</string>
+    <string name="app_helper_refine_goal">Refining memory and skills</string>
+    <plurals name="h37_helpers">
+        <item quantity="one">%d helper</item>
+        <item quantity="other">%d helpers</item>
+    </plurals>
+    <plurals name="h37_helpers_working">
+        <item quantity="one">%d helper working</item>
+        <item quantity="other">%d helpers working</item>
+    </plurals>
+    <plurals name="h37_steps">
+        <item quantity="one">%d step</item>
+        <item quantity="other">%d steps</item>
+    </plurals>
+    <string name="h37_done">%d done</string>
+    <string name="h37_review">REVIEW</string>
+    <string name="h37_fan_out">Tap to fan them out</string>
+    <string name="h37_braid_again">Braid them again</string>
+    <string name="h37_picked_up">Picked up again</string>
+    <string name="h37_crew">Crew</string>
+    <string name="h37_unfold">Tap to unfold</string>
+    <string name="h37_ask_more">Ask it more</string>
+    <string name="h37_asked">Asked %1$s: %2$s</string>
+    <string name="h37_asked_helper">a helper</string>
+    <string name="h37_crew_pause">Pause new helpers</string>
+    <string name="h37_crew_pause_sub">Running ones finish their work</string>
+    <string name="h37_crew_empty">No helpers are out right now.</string>
+    <string name="h37_crew_untitled">A chat</string>
+    <!-- The Crew page (beta.51): how the helpers stand, then what a row says. "%d working" sits in a line: "6 working · 2 waiting · 1 done". -->
+    <string name="h37_crew_working">%d working</string>
+    <string name="h37_crew_waiting">%d waiting</string>
+    <string name="h37_crew_waits">Waiting for its helpers</string>
+    <string name="h37_crew_stop_all">Stop all helpers</string>
+    <string name="h37_crew_stop_all_sub">Asks first</string>
+    <string name="h37_crew_stop_all_body">Each one stops where it is. The chats that sent them keep going with what they have so far.</string>
+    <string name="h37_crew_stopped_all">Stopped all helpers</string>
+    <string name="h37_crew_read">Read</string>
+    <!-- %1$s = a short time, e.g. "23m". -->
+    <string name="h37_crew_done_in">Done in %1$s</string>
+    <string name="h37_crew_open_chat">Open its full chat</string>
+    <string name="h37_crew_no_answer">It left no written answer.</string>
+    <!-- The question before every helper is stopped. -->
+    <string name="h37_crew_stop_all_title">Stop all helpers?</string>
+    <!-- %1$d = how many stopped, %2$d = how many were asked. -->
+    <string name="h37_crew_stopped_some">Stopped %1$d of %2$d helpers. The rest had finished or answer to another app.</string>
+    <!-- Notification titles for a task (a card on the board). -->
+    <string name="app_mission_done">Task complete</string>
+    <string name="app_mission_blocked">Task blocked, needs you</string>
+    <string name="app_mission_paused">Task paused</string>
+    <string name="app_mission_gave_up">Task gave up</string>
+    <string name="app_mission_blocked_ask">Task blocked, it needs something from you</string>
+    <!-- The home-screen widget with the app lock on. -->
+    <string name="widget_locked_open">Locked · open Keryx to read</string>
 </resources>

@@ -13,6 +13,7 @@ import chat.keryx.core.transport.ChatTransport
 import chat.keryx.app.domain.repository.SettingsRepository
 import chat.keryx.core.protocol.MessageParser
 import chat.keryx.core.protocol.StreamTailTracker
+import chat.keryx.app.transport.direct.plainHermes
 import kotlinx.coroutines.Deferred
 import kotlinx.serialization.json.jsonObject
 import kotlinx.coroutines.Dispatchers
@@ -60,6 +61,10 @@ class ChatViewModel(
     // The fleet (2.11): what to do with a removed gateway's files on disk (KeryxApp owns the
     // paths). No-op in plain-JVM tests.
     private val purgeGatewayFiles: (String) -> Unit = {},
+    // Built-in push (Matrix only) needs a Context to stop or re-register; KeryxApp lends these.
+    // No-ops in plain-JVM tests.
+    private val disablePush: () -> Unit = {},
+    private val restartPush: () -> Unit = {},
 ) : ViewModel() {
 
     // The two capability surfaces, if this transport has them. Affordances only one side offers
@@ -70,6 +75,8 @@ class ChatViewModel(
     private val gateway get() = transport.gateway
 
     companion object {
+        /** What the recovery card's Continue says to the model (Hermes reads it, not a person). */
+        private const val CONTINUE_PROMPT = "Continue from where you stopped."
         private const val INITIAL_LIMIT = 50
         private const val PAGE = 50
         // Soft ceiling + decay for the loaded window (see loadOlderMessages/onViewportAtBottom):
@@ -128,6 +135,9 @@ class ChatViewModel(
         // Optimistic send bubble safety timeout: if the echo never matches (edited en route,
         // network hiccup), stop double-rendering after this long — the real event wins.
         private const val PENDING_SEND_TIMEOUT_MS = 12_000L
+
+        /** How long a session started by Send may take to come on screen before Send gives up. */
+        private const val SESSION_OPEN_MS = 15_000L
         // How long to keep partial text + the alert after a mid-stream drop before giving the
         // timeline back to plain Matrix rendering.
         private const val STREAM_INTERRUPT_HOLD_MS = 60_000L
@@ -151,12 +161,27 @@ class ChatViewModel(
             return s.isNotEmpty() && (e == s || e.endsWith(s))
         }
 
+        /**
+         * [pending] is in [msgs] as a real row: my newest message says it, and it isn't the one
+         * that was newest when I sent. Not only when it is the LAST row: in a chat opened by the
+         * send itself, the answer can already be under it in the first list that arrives, and the
+         * second copy then sat below the answer until the safety timeout (12-28).
+         */
+        fun pendingLanded(msgs: List<Message>, pending: PendingSend): Boolean {
+            val mine = msgs.lastOrNull { it.sender == SenderType.ME } ?: return false
+            return mine.roomId == pending.roomId && mine.id != pending.afterId &&
+                pendingEchoMatches(mine.content, pending.text)
+        }
+
         /** One-line drawer preview of a message: dialogue prose only (reasoning/tool chrome and
          *  markers stripped), "You:" prefix for own sends, sensible stand-ins for media and for
          *  agent messages that have no prose at all (pure tool runs, telemetry heartbeats). */
         fun previewOf(m: Message): String {
             val who = if (m.sender == SenderType.ME) "You: " else ""
             val body = when {
+                // A turn's files (3.2): the first by name, the rest counted.
+                m.outputs.isNotEmpty() -> "📎 " + m.outputs.first().name +
+                    (if (m.outputs.size > 1) " +${m.outputs.size - 1}" else "")
                 m.mediaKind == chat.keryx.core.model.MediaKind.IMAGE ->
                     "🖼 " + (m.content.takeIf { it.isNotBlank() && it != m.fileName } ?: "Photo")
                 m.mediaKind != null -> "📎 ${m.fileName.ifBlank { "Attachment" }}"
@@ -203,6 +228,11 @@ class ChatViewModel(
 
     private val _currentRoom = MutableStateFlow<RoomProfile?>(null)
     val currentRoom: StateFlow<RoomProfile?> = _currentRoom.asStateFlow()
+
+    /** Each chat chosen for the floor ([selectRoom], whatever the door). Not a compaction's
+     *  continuation nor a cold restore: those keep the conversation that was already open. */
+    private val _roomPicks = kotlinx.coroutines.flow.MutableSharedFlow<Unit>(extraBufferCapacity = 8)
+    val roomPicks: kotlinx.coroutines.flow.SharedFlow<Unit> = _roomPicks
 
     /** The ONE writer of the open room: the hook hears it in the same frame the flow does. */
     private fun setCurrentRoom(room: RoomProfile?) {
@@ -310,11 +340,22 @@ class ChatViewModel(
 
     /** An optimistic own-message bubble shown the instant Send is tapped, retired when the
      *  homeserver echo appears in the timeline (or after a safety timeout). */
-    data class PendingSend(val roomId: String, val text: String, val sentAt: Long)
+    data class PendingSend(
+        val roomId: String,
+        val text: String,
+        val sentAt: Long,
+        /** My newest message when this was sent: the same words said twice are two messages. */
+        val afterId: String? = null,
+    )
 
     private val _pendingSend = MutableStateFlow<PendingSend?>(null)
     val pendingSend: StateFlow<PendingSend?> = _pendingSend.asStateFlow()
     private var pendingSendClearJob: kotlinx.coroutines.Job? = null
+
+    /** Counts what I send from the chat. Never reset: the screen follows on the change, and the
+     *  pending copy can come and go between two of its frames. */
+    private val _ownSends = MutableStateFlow(0)
+    val ownSends: StateFlow<Int> = _ownSends.asStateFlow()
 
     private fun clearPendingSend() {
         pendingSendClearJob?.cancel()
@@ -367,9 +408,10 @@ class ChatViewModel(
      *  so a reopened chat shows its ring at once and the live answer just corrects it. */
     val contextUsage: StateFlow<ContextUsage?> =
         combine(liveContextUsage, _currentRoom) { live, room ->
+            // Never another room's live reading: the side channel's last `usage` stays put
+            // across a switch, and a room with no memory of its own wore the one left.
             live?.takeIf { room != null && it.roomId == room.id }
                 ?: room?.let { gaugeMemory.get(it.id) }
-                ?: live
         }.stateIn(viewModelScope, SharingStarted.Lazily, null)
 
     /** The open session's prefix-cache hit rate (2.16, `usage.cache_hit_pct`); null = unknown. */
@@ -424,15 +466,20 @@ class ChatViewModel(
 
     // --- Gateway plumbing shared with the delegates ---
 
-    /** A configured gateway client, or null when Hermes Link is off/unconfigured. */
+    /** A gateway client: over the signed-in connection, Hermes Link, or both. Null with neither. */
     private fun gatewayClient(): chat.keryx.app.data.remote.HermesStreamClient? {
         val url = _gatewayUrl.value.trim()
-        if (!_sideChannelEnabled.value || url.isBlank()) return null
+        val linkOn = _sideChannelEnabled.value && url.isNotBlank()
+        // Signed in, the gateway itself answers most of what the Link does (3.2).
+        val plain = direct?.plainHermes()
+        if (!linkOn && plain == null) return null
         return chat.keryx.app.data.remote.HermesStreamClient(
             url, _gatewayApiKey.value, settingsRepository.allowInsecure,
             snapshotStore = settingsRepository::putHubSnapshot,
             // The Missions board this install chose on this gateway (3.0).
             kanbanBoardSlug = { settingsRepository.missionBoard },
+            plain = plain,
+            linkOn = linkOn,
         )
     }
 
@@ -445,9 +492,7 @@ class ChatViewModel(
         settings = settingsRepository,
         client = ::gatewayClient,
         bareClient = {
-            val url = _gatewayUrl.value.trim()
-            if (!_sideChannelEnabled.value || url.isBlank()) null
-            else chat.keryx.app.data.remote.HermesStreamClient(url, _gatewayApiKey.value, settingsRepository.allowInsecure)
+            gatewayClient()
         },
         toast = { _toasts.tryEmit(it) },
         notice = { _notices.tryEmit(it) },
@@ -474,7 +519,9 @@ class ChatViewModel(
      * (a `ready` frame clears it, so does any sign of the turn moving on), and the direct
      * transport's `status.update` flow, keyed to the open session.
      */
-    private val _matrixStatus = MutableStateFlow<chat.keryx.core.model.SessionStatus?>(null)
+    /** The side channel's status, with the room its turn runs in: the stream outlives a room
+     *  switch, and its "compacting" must not stand over another room. */
+    private val _matrixStatus = MutableStateFlow<Pair<String, chat.keryx.core.model.SessionStatus>?>(null)
     val sessionStatus: StateFlow<chat.keryx.core.model.SessionStatus?> =
         combine(
             _matrixStatus,
@@ -482,7 +529,8 @@ class ChatViewModel(
                 val d = direct
                 if (r == null || d == null) flowOf(null) else d.sessionStatus(r.id)
             },
-        ) { matrix, direct -> matrix ?: direct }
+            _currentRoom,
+        ) { matrix, direct, room -> matrix?.takeIf { it.first == room?.id }?.second ?: direct }
             .stateIn(viewModelScope, SharingStarted.Lazily, null)
 
     /**
@@ -542,6 +590,8 @@ class ChatViewModel(
         if (compactionRoomId == old) compactionRoomId = new
         setCurrentRoom(next)
         settingsRepository.lastRoomId = new
+        // The Keep marks are read by session id: the continuation's are its own.
+        archive.onRoomOpened()
     }
 
     /** The agent is stopped on a question / sudo / secret in the open room (direct path only). */
@@ -558,10 +608,11 @@ class ChatViewModel(
             if (r == null || d == null) flowOf(null) else d.todoPlan(r.id)
         }.stateIn(viewModelScope, SharingStarted.Lazily, null)
 
-    fun respondApproval(choice: String) {
+    /** [reason]: why a folder or site card was denied (Hermes 1.0); null everywhere else. */
+    fun respondApproval(choice: String, reason: String? = null) {
         val room = _currentRoom.value ?: return
         viewModelScope.launch {
-            instruments?.respondApproval(room.id, choice)
+            instruments?.respondApproval(room.id, choice, reason = reason?.trim()?.takeIf { it.isNotEmpty() })
                 ?.onSuccess { resolved -> if (!resolved) _toasts.tryEmit(KeryxText.get(R.string.app_approval_expired)) }
                 ?.onFailure { _toasts.tryEmit(KeryxText.get(R.string.app_approval_failed, it.message?.take(80).orEmpty())) }
         }
@@ -575,22 +626,93 @@ class ChatViewModel(
         }
     }
 
+    // --- Hermes 1.0 surfaces (3.2): a held queue, scheduled-job chats, the recovery card's fixes ---
+
+    /** A Stop is holding the open chat's queued messages (direct door, gateways that hold). */
+    val queueHeld: StateFlow<Boolean> =
+        _currentRoom.flatMapLatest { r ->
+            val d = direct
+            if (r == null || d == null) flowOf(false) else d.queueHeld(r.id)
+        }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
+
+    /** Let the messages a Stop held run. */
+    fun resumeQueue() {
+        val room = _currentRoom.value ?: return
+        val d = direct ?: return
+        viewModelScope.launch {
+            d.resumeQueue(room.id).onFailure {
+                _toasts.tryEmit(KeryxText.get(R.string.h1_queue_resume_failed, chat.keryx.core.model.FriendlyError.of(it.message)))
+            }
+        }
+    }
+
+    /** The open chat is a scheduled job's run: it only runs that job, so it gets no composer. */
+    val cronChat: StateFlow<Boolean> =
+        _currentRoom.flatMapLatest { r ->
+            val d = direct
+            if (r == null || d == null) flowOf(false) else d.cronChat(r.id)
+        }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
+
+    /** A new chat that quotes this run's report (and [note]); opens it. [onDone] gets the error, or null. */
+    fun continueCronInNewChat(note: String?, onDone: (String?) -> Unit) {
+        val room = _currentRoom.value ?: return
+        val d = direct ?: return
+        viewModelScope.launch {
+            d.continueCronInNewChat(room.id, note?.trim()?.takeIf { it.isNotEmpty() })
+                .onSuccess { id -> selectOrPark(id); onDone(null) } // just minted, see [sessions]
+                .onFailure { onDone(chat.keryx.core.model.FriendlyError.of(it.message)) }
+        }
+    }
+
+    /** The recovery card's Continue: a reply cut off at the output limit carries on. */
+    fun continueTurn() = sendMessage(CONTINUE_PROMPT)
+
+    /** The recovery card's Compress: the chat's own `/compress`, then the person sends again. */
+    fun compressChat() = sendMessage("/compress")
+
+    /** The recovery card's New chat: a fresh chat with the same agent. */
+    fun newChatLikeThis() {
+        val profile = bots.agentOf(_currentRoom.value?.id)?.takeIf { !it.isDefault }
+        sessions.createSession("", profile = profile) { err ->
+            if (err != null) _toasts.tryEmit(KeryxText.get(R.string.chat_new_session_failed, chat.keryx.core.model.FriendlyError.of(err)))
+        }
+    }
+
+    /** The recovery card's Sign in: Settings, on the Connection page. */
+    fun openConnection() {
+        jumpToSetting(chat.keryx.app.presentation.ui.components.SettingsRow.CONNECTION_GATEWAY.id)
+        requestSpace(chat.keryx.app.presentation.ui.nav.KeryxDest.Settings.route)
+    }
+
+    /** config.yaml's problems on the connected gateway (Hermes 1.0); null off the direct door. */
+    suspend fun configIssues(): chat.keryx.core.model.Routed<List<chat.keryx.core.model.ConfigIssue>>? =
+        direct?.configIssues()
+
+    /** The recovery card's Choose a model: the composer opens its model picker. */
+    private val _modelPickerAsked = MutableStateFlow(false)
+    val modelPickerAsked: StateFlow<Boolean> = _modelPickerAsked.asStateFlow()
+    fun askModelPicker() { _modelPickerAsked.value = true }
+    fun modelPickerAskHandled() { _modelPickerAsked.value = false }
+
     /** Theme, accents, bubbles, motion, lock, E2EE, telemetry, Matrix fields (3.0 split). */
     val prefs = PreferencesDelegate(settingsRepository)
-    val hub = HubDelegate(deps) { direct?.restClient }
+    val hub = HubDelegate(deps, rest = { direct?.restClient }, directDoor = { direct })
     /** Create and edit scheduled jobs (2.16) — the Runs page and the Hub's Jobs spoke share it. */
     val runsEditor = RunsEditorDelegate(deps, hub) { direct?.restClient }
     /** The "/" palette, recent commands, drafts, the typing notice (3.0 split). */
     val composer = ComposerDelegate(deps, transport, currentRoom)
+    /** Every helper the agent has out, read from the gateway: roster, crews, pause, follow-up (3.2). */
+    val crew = CrewDelegate(deps, transport)
     /** Steer, queue, stop, redirect, branch, asides, standing orders, the crew (3.0 split). */
     val turns = TurnControlDelegate(
         deps, transport, currentRoom,
         sendMessage = { sendMessage(it) },
         recordCommandUse = { composer.recordCommandUse(it) },
         openSessionById = { id, title -> openSessionById(id, title) },
+        followUpCrew = crew::followUp,
     )
     /** The fleet and both sign-in doors (3.0 split). */
-    val doors = FleetDelegate(deps, transport, purgeGatewayFiles, onLinkCommitted = { reloadLink() })
+    val doors = FleetDelegate(deps, transport, purgeGatewayFiles, onLinkCommitted = { reloadLink() }, disablePush = disablePush)
     val models = ModelDelegate(
         deps, transport, { _currentRoom.value?.id },
         sendRoomCommand = { sendMessage(it) },
@@ -602,7 +724,9 @@ class ChatViewModel(
     /** The session list's verbs: pins, temporary, sticky model, archive, delete, paging (3.0 split). */
     val sessions = SessionsDelegate(
         deps, transport, rooms, models,
-        openRoomById = { openRoomById(it) },
+        // A session just minted: its row is on its way, so wait for it — never the gateway
+        // check [openRoomById] makes, which a zero-message session can fail.
+        openRoomById = { selectOrPark(it) },
         moveOffRoom = { moveOffRoom(it) },
     )
     /** Matrix invites answered, rooms started/joined/left, redaction (3.0 split). */
@@ -659,9 +783,19 @@ class ChatViewModel(
         _pushEnabled.value = enabled
     }
 
+    private var pushRestartJob: kotlinx.coroutines.Job? = null
+
     fun setPushGatewayUrl(url: String) {
         settingsRepository.pushGatewayUrl = url
         _pushGatewayUrl.value = url
+        // The field reports every keystroke: re-register once the address has stopped changing.
+        pushRestartJob?.cancel()
+        if (settingsRepository.pushEnabled) {
+            pushRestartJob = viewModelScope.launch {
+                kotlinx.coroutines.delay(1_500)
+                restartPush()
+            }
+        }
     }
 
     fun toast(message: String) { _toasts.tryEmit(message) }
@@ -681,6 +815,9 @@ class ChatViewModel(
     private var streamJob: Job? = null
     private var streamClearJob: Job? = null
     private var limitDecayJob: Job? = null
+    /** The older-page load in flight, for the room it was asked in; a room switch cancels it,
+     *  so its answer never lands on the next room's "more history" flags. */
+    private var loadMoreJob: Job? = null
 
     // Set by openSideChannel for the lifetime of one SSE turn. Hermes commits each text segment
     // of a multi-segment turn (text → tool → text) as its OWN Matrix message mid-run; when one of
@@ -868,6 +1005,12 @@ class ChatViewModel(
             // The toast lane has no replay: give the screen time to start listening.
             viewModelScope.launch { kotlinx.coroutines.delay(1_500); toast(notice) }
         }
+        // A refused sign-in takes the screen to the login page, the call's own buttons with it:
+        // the call ends there, or the microphone would stay open with nothing left to close it.
+        viewModelScope.launch {
+            // `call` first: this runs inside init, where the fields declared below are still unset.
+            isLoggedIn.collect { ok -> if (!ok && call != null) { endCall(); callShown.value = false } }
+        }
         viewModelScope.launch {
             transport.getRooms().collectLatest { roomList ->
                 _rooms.value = roomList
@@ -888,8 +1031,10 @@ class ChatViewModel(
                     // A conversation compacted since it was last open continues under its tip.
                     val wanted = lastId?.let { direct?.forwarded(it) ?: it }
                     val room = roomList.firstOrNull { it.id == wanted }
-                    if (room != null) setCurrentRoom(room)
-                    else if (wanted != null && roomList.isNotEmpty()) reopenUnlisted(wanted)
+                    if (room != null) {
+                        setCurrentRoom(room)
+                        onRoomEntered(room)
+                    } else if (wanted != null && roomList.isNotEmpty()) reopenUnlisted(wanted)
                 }
             }
         }
@@ -1014,17 +1159,15 @@ class ChatViewModel(
                 // still be the one that carried the committed answer into the list.
                 maybeHandOffStream(msgs, last, isNewMsg)
 
+                // My message is in the list: retire the optimistic bubble the same frame its real
+                // row renders — that's the seamless swap. Reply echoes may carry a quote-fallback
+                // prefix, so suffix match is accepted too.
+                _pendingSend.value?.let { if (pendingLanded(msgs, it)) clearPendingSend() }
+
                 if (last.sender == SenderType.ME) {
                     // A fresh prompt of ours starts a turn with no signs yet — quips may speak
                     // until the agent shows something (3.1 §C3).
                     _liveTurnSigns.value = false
-                    // Our echo is back from the homeserver: retire the optimistic send bubble the
-                    // same frame its real timeline event renders — that's the seamless swap. Reply
-                    // echoes may carry a quote-fallback prefix, so suffix match is accepted too.
-                    val pending = _pendingSend.value
-                    if (pending != null && last.roomId == pending.roomId &&
-                        pendingEchoMatches(last.content, pending.text)
-                    ) clearPendingSend()
                     return@collect
                 }
                 if (last.sender == SenderType.OTHER) {
@@ -1081,6 +1224,11 @@ class ChatViewModel(
                 ) {
                     lastAutoSpokenId = last.id
                     _speakRequests.tryEmit(last)
+                }
+                // A bot's reply landing in its chat while you watch is read the moment it lands:
+                // without this its roster row re-lit unread under your eyes.
+                if (isNewMsg && last.sender == SenderType.HERMES && last.roomId == _currentRoom.value?.id) {
+                    bots.touchOpenSession(last.roomId)
                 }
                 // Live activity = a brand-new message or a streamed edit growing the current one.
                 val liveActivity = isNewMsg || grew
@@ -1216,9 +1364,11 @@ class ChatViewModel(
      * transport has always emitted and nothing has ever read. Without it the Call transcribed,
      * sent, and then sat in silence until its watchdog gave up, on the one door the app ships on.
      *
-     * The bridge is scoped to the session the tap was set for: `turnEvents` carries every live
-     * session on this gateway (a cron run, another bot answering), and the Call must voice the
-     * conversation it is in and nothing else.
+     * The bridge is scoped to the open conversation: `turnEvents` carries every live session on
+     * this gateway (a cron run, another bot answering), and the Call must voice the conversation
+     * it is in and nothing else. Read at event time, not at the tap: a compaction moves the
+     * conversation onto its continuation ([followRotation]) mid-call, and a filter on the id
+     * captured at the tap went silent from that turn on.
      */
     var callTurnTap: CallTurnTap?
         get() = _callTurnTap
@@ -1227,11 +1377,11 @@ class ChatViewModel(
             callBridgeJob?.cancel()
             callBridgeJob = null
             val d = direct ?: return
-            val sessionId = _currentRoom.value?.id ?: return
+            if (_currentRoom.value == null) return
             if (value == null) return
             callBridgeJob = viewModelScope.launch {
                 d.turnEvents().collect { ev ->
-                    if (ev.sessionId != sessionId) return@collect
+                    if (ev.sessionId != _currentRoom.value?.id) return@collect
                     val tap = _callTurnTap ?: return@collect
                     when (ev) {
                         is chat.keryx.core.model.TurnEvent.Delta -> tap.onDelta(ev.text)
@@ -1374,7 +1524,7 @@ class ChatViewModel(
                         _contextUsage.value = ContextUsage(roomId, ev.used, ev.max, ev.model)
                     }
                     is chat.keryx.app.data.remote.HermesStreamClient.Event.Status -> {
-                        _matrixStatus.value = ev.status
+                        _matrixStatus.value = ev.status?.let { roomId to it }
                         // Compaction is the turn WORKING, for as long as the summary model
                         // takes; the no-reply timer must not read it as the agent gone quiet.
                         // Arming a fixed window here was the bug: the gateway says "compacting"
@@ -1600,7 +1750,8 @@ class ChatViewModel(
             onOpenRoomChanged?.invoke(sessionId)
             transport.gateway?.adoptSession(sessionId, title)
         }
-        openRoomById(sessionId)
+        // Adopted (or listed) already: select it, or wait for the adopted row's emission.
+        selectOrPark(sessionId)
     }
 
     /**
@@ -1622,11 +1773,39 @@ class ChatViewModel(
     }
 
     fun openRoomById(requestedId: String) {
+        val roomId = selectOrPark(requestedId) ?: return
+        // Direct door with the list already loaded: a session that isn't on it won't arrive by
+        // waiting (an old chat, another machine's run). Ask the gateway once, the way the cold
+        // restore does ([reopenUnlisted]): gone = forget the request, so it never yanks you to
+        // that room on some later emission; there = adopt it, and its row's emission opens it.
+        val d = direct ?: return
+        if (_rooms.value.isEmpty()) return
+        viewModelScope.launch {
+            val exists = d.sessionExists(roomId)
+            if (pendingOpenRoomId != roomId) return@launch // opened, or something else picked
+            if (!exists) {
+                pendingOpenRoomId = null
+                return@launch
+            }
+            if (_rooms.value.none { it.id == roomId }) {
+                onOpenRoomChanged?.invoke(roomId)
+                transport.gateway?.adoptSession(roomId, "")
+            }
+        }
+    }
+
+    /** Open [requestedId] if it is listed, else park it for the room list. The parked id, or
+     *  null when it opened. */
+    private fun selectOrPark(requestedId: String): String? {
         // A notification for a session that has since compacted opens its continuation.
         val roomId = direct?.forwarded(requestedId) ?: requestedId
         val room = _rooms.value.firstOrNull { it.id == roomId }
-        if (room != null) selectRoom(room)
-        else pendingOpenRoomId = roomId
+        if (room != null) {
+            selectRoom(room)
+            return null
+        }
+        pendingOpenRoomId = roomId
+        return roomId
     }
 
     /**
@@ -1694,10 +1873,22 @@ class ChatViewModel(
      *  field, not state — it is read inside a draw layer, and must not recompose anything. */
     @Volatile var cloudBounds: androidx.compose.ui.geometry.Rect? = null
 
+    /** What the open chat is doing, for the top bar (3.2, the working cloud's successor): the
+     *  words, the running tool's tint, and whether it is a compaction. Written by the chat
+     *  screen, which knows the turn; null while nothing runs. */
+    data class BarWork(val label: String, val tint: androidx.compose.ui.graphics.Color?, val compacting: Boolean)
+    val barWork = MutableStateFlow<BarWork?>(null)
+    /** The open chat's helpers in flight, newest batch last (3.2): the top bar's line splits
+     *  into one strand per helper while they work, and its subtitle counts them. */
+    val barHelpers = MutableStateFlow<List<chat.keryx.core.model.Delegation>>(emptyList())
+
     fun selectRoom(room: RoomProfile) {
         setCurrentRoom(room)
+        _roomPicks.tryEmit(Unit)
         limitDecayJob?.cancel()
         limitDecayJob = null
+        loadMoreJob?.cancel()
+        loadMoreJob = null
         _timelineLimit.value = INITIAL_LIMIT
         _hasMoreHistory.value = true
         _isLoadingMore.value = false
@@ -1722,9 +1913,21 @@ class ChatViewModel(
         lastSeenId = null
         lastSeenLen = -1
         media.onRoomSwitched()
+        _typingHumans.value = emptyList()
+        // A pick supersedes any open asked for before the list loaded: left parked, it yanked
+        // you to that room on a later roster emission.
+        pendingOpenRoomId = null
+        onRoomEntered(room)
+    }
+
+    /**
+     * What every room arriving on the floor needs, however it came: a pick ([selectRoom]) or
+     * the cold-start restore. The restore used to skip these, so a relaunched chat showed no
+     * Keep marks, kept its bot's news dot, and never warmed its member names.
+     */
+    private fun onRoomEntered(room: RoomProfile) {
         settingsRepository.lastRoomId = room.id
         settingsRepository.lastRoomTitle = room.name
-        _typingHumans.value = emptyList()
         // Warm the member store so sender display names resolve in cold group rooms.
         viewModelScope.launch { matrix?.ensureMembersLoaded(room.id) }
         archive.onRoomOpened()
@@ -1745,13 +1948,28 @@ class ChatViewModel(
         _isLoadingMore.value = true
         val before = messages.value.size
         _timelineLimit.value += PAGE
-        viewModelScope.launch {
+        val d = direct
+        val roomId = _currentRoom.value?.id
+        if (d != null && roomId != null) {
+            // Hermes: ask for the past outright and take the server's word on whether any is
+            // left. The message count can't tell: an older page can fold into the run already
+            // drawn, and the limit never trims what is held, so "didn't grow" was not "the start".
+            loadMoreJob = viewModelScope.launch {
+                val more = runCatching { d.loadEarlierUntilDrawn(roomId) }.getOrDefault(true)
+                if (_currentRoom.value?.id != roomId) return@launch
+                if (!more) _hasMoreHistory.value = false
+                _isLoadingMore.value = false
+            }
+            return
+        }
+        loadMoreJob = viewModelScope.launch {
             // Wait for the bigger page to actually resolve (the count grows). If it doesn't within a
             // few seconds, we've hit the start of the room's history.
             val grew = withTimeoutOrNull(8_000L) {
                 messages.first { it.size > before }
                 true
             } ?: false
+            if (_currentRoom.value?.id != roomId) return@launch
             if (!grew) _hasMoreHistory.value = false
             _isLoadingMore.value = false
         }
@@ -1820,6 +2038,7 @@ class ChatViewModel(
     fun sendAttachments(files: List<OutgoingFile>, caption: String?) {
         val session = _currentRoom.value ?: return
         if (files.isEmpty()) return
+        _ownSends.value++
         val d = direct
         viewModelScope.launch {
             runCatching {
@@ -1892,6 +2111,30 @@ class ChatViewModel(
         }
     }
 
+    private var startingSession = false
+
+    /**
+     * Send with no chat open: start one, and hand over to [send] once it is on screen. Until
+     * then the composer keeps its words, so a refused or slow start loses nothing.
+     */
+    fun startSessionAndSend(send: (roomId: String) -> Unit) {
+        if (startingSession) return
+        if (transport.gateway == null) { toast(KeryxText.get(R.string.p2_core_lex_open_session)); return }
+        startingSession = true
+        fun failed(why: String?) {
+            startingSession = false
+            toast(KeryxText.get(R.string.chat_new_session_failed, chat.keryx.core.model.FriendlyError.of(why)))
+        }
+        sessions.createSession("", onReady = { id ->
+            viewModelScope.launch {
+                val opened = kotlinx.coroutines.withTimeoutOrNull(SESSION_OPEN_MS) { _currentRoom.first { it?.id == id } }
+                if (opened == null) { failed(null); return@launch }
+                startingSession = false
+                send(id)
+            }
+        }) { err -> if (err != null) failed(err) }
+    }
+
     fun sendMessage(rawContent: String) {
         val session = _currentRoom.value ?: return
         val replyTo = _replyTarget.value
@@ -1934,6 +2177,7 @@ class ChatViewModel(
             rawContent
         }
         if (inBotChat) bots.touchOpenSession(session.id)
+        _ownSends.value++
         _awaitingReply.value = true
         _workStartedAt.value = System.currentTimeMillis()
         // This phone's turn owns the banner from here; the follower stops naming foreign work
@@ -1957,6 +2201,7 @@ class ChatViewModel(
             session.id,
             chat.keryx.app.senses.KeryxSenses.stripMarker(content),
             System.currentTimeMillis(),
+            afterId = timeline.value.of(session.id)?.lastOrNull { it.sender == SenderType.ME }?.id,
         )
         pendingSendClearJob = viewModelScope.launch {
             delay(PENDING_SEND_TIMEOUT_MS)

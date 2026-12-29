@@ -101,7 +101,7 @@ internal fun UpdateTab(viewModel: ChatViewModel) {
         val now = System.currentTimeMillis()
         LazyColumn(
             contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 20.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
+            verticalArrangement = Arrangement.spacedBy(KeryxSpacing.m),
         ) {
             // Stable / Edge (3.0): only where keryx-stream can switch it; an older plugin hides it.
             b.channel?.let { ch ->
@@ -181,7 +181,7 @@ internal fun UpdateTab(viewModel: ChatViewModel) {
                     plugin?.checkError?.takeIf { it.isNotBlank() }?.let {
                         Text(stringResource(R.string.settings_update_fetch_failed, it), fontSize = KeryxType.micro, color = MaterialTheme.colorScheme.error)
                     }
-                    Spacer(Modifier.height(6.dp))
+                    Spacer(Modifier.height(KeryxSpacing.s))
                     OutlinedButton(enabled = !b.checking, onClick = { viewModel.hermesUpdate.checkNow() }) {
                         Text(if (b.checking) stringResource(R.string.settings_update_checking) else stringResource(R.string.settings_update_check), fontSize = KeryxType.caption)
                     }
@@ -321,7 +321,7 @@ private fun ChannelCard(ch: UpdateChannel, busy: Boolean, onPick: (String) -> Un
             fontWeight = FontWeight.SemiBold,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        Spacer(Modifier.height(6.dp))
+        Spacer(Modifier.height(KeryxSpacing.s))
         if (!ch.canSet) {
             Text(ch.message ?: stringResource(R.string.settings_update_managed_outside), fontSize = KeryxType.caption)
             return@KeryxCard
@@ -374,7 +374,7 @@ private fun ChannelChoiceSheet(
     KeryxSheet(onDismiss = onDismiss, title = stringResource(R.string.settings_update_to_stable)) {
         Column(
             Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 4.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
+            verticalArrangement = Arrangement.spacedBy(KeryxSpacing.m),
         ) {
             Text(stringResource(R.string.settings_update_newer_than, release), fontSize = KeryxType.body)
             KeryxCard(onClick = onStay, tint = MaterialTheme.colorScheme.primary) {
@@ -420,7 +420,7 @@ private fun RunCard(rv: HermesUpdateDelegate.RunView, onDismiss: () -> Unit) {
                         else -> 0
                     },
                 )
-                Spacer(Modifier.height(10.dp))
+                Spacer(Modifier.height(KeryxSpacing.m))
                 Text(
                     if (phase.restarting) stringResource(R.string.settings_update_restarting_title) else stringResource(R.string.settings_update_updating_with, rv.run.plan.command),
                     fontSize = KeryxType.body,
@@ -550,7 +550,7 @@ private fun UpdateStages(stage: Int) {
                         )
                     }
                 }
-                Spacer(Modifier.width(5.dp))
+                Spacer(Modifier.width(KeryxSpacing.xs))
                 Text(
                     label,
                     fontSize = KeryxType.micro,
@@ -562,7 +562,7 @@ private fun UpdateStages(stage: Int) {
                 androidx.compose.foundation.layout.Box(
                     Modifier
                         .weight(1f)
-                        .padding(horizontal = 6.dp)
+                        .padding(horizontal = KeryxSpacing.s)
                         .height(1.5.dp)
                         .background(if (done) KeryxStatus.good else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.2f)),
                 )
@@ -574,12 +574,12 @@ private fun UpdateStages(stage: Int) {
         androidx.compose.material3.LinearProgressIndicator(
             progress = { (stage + 0.5f) / labels.size },
             color = accent,
-            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(2.dp)),
+            modifier = Modifier.fillMaxWidth().clip(CircleShape),
         )
     } else {
         androidx.compose.material3.LinearProgressIndicator(
             color = accent,
-            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(2.dp)),
+            modifier = Modifier.fillMaxWidth().clip(CircleShape),
         )
     }
 }
@@ -592,7 +592,7 @@ private fun SuccessMark(color: Color) {
     LaunchedEffect(Unit) {
         if (!reduced) scale.animateTo(
             1f,
-            androidx.compose.animation.core.spring(dampingRatio = 0.45f, stiffness = 380f),
+            KeryxMotion.float,
         )
     }
     androidx.compose.foundation.layout.Box(
@@ -616,7 +616,7 @@ private fun LogTail(lines: List<String>) {
         fontSize = KeryxType.micro,
         fontFamily = FontFamily.Monospace,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = Modifier.padding(top = 6.dp),
+        modifier = Modifier.padding(top = KeryxSpacing.s),
     )
 }
 

@@ -3,16 +3,38 @@
 What the Hermes side needs so Keryx has something to talk to. App-only steps are in
 [getting-started.md](getting-started.md); wire details are in [architecture.md](architecture.md).
 
-## Chat alone
+## What works with nothing added
 
-Chat works against a stock Hermes gateway with nothing installed. The app speaks JSON-RPC 2.0 to the
-gateway's `WS /api/ws` and plain HTTP to its API server, on the API-server port (`8642` by default,
-`api_server.port` in `config.yaml`). That is enough to send prompts, read transcripts, pick models, and
-answer approvals.
+Sign in straight to a stock Hermes and you get:
 
-What you do not have without the plugin is live token streaming and the hub panels (the reasoning dial,
-Missions, the Shipyard, the config editor, skills, pets, the update feed). The app shows committed turns
-instead and hides any panel whose route answers 404.
+- chat, with live text, tools and thinking as they happen
+- Schedule, Tasks, Projects, bots and Crew
+- the agent's page: sessions, skills, tools, memory, usage, logs and updates
+- pets, and models to pick from
+- files and 3D models the agent makes, shown under its reply
+
+Keryx uses one address for all of it: Hermes' own web server, on port `9119` by default. It is the
+address Hermes Desktop and the web app use. No plugin and no separate API server are needed. This was
+tested on Hermes 1.0.0; an older Hermes may be missing some of the routes.
+
+## What the keryx-stream plugin adds
+
+| With keryx-stream | Without it |
+|---|---|
+| Live text when you connect over Matrix | The whole reply arrives at once |
+| Pairing by QR code | Type the address and sign in |
+| Code: review, stage, commit and push | No Code |
+| Your phone's text messages, if you turn them on | No Texts |
+| The agent pointing at things in the app | The built-in tour still works |
+| Suggestions written from your own topics | General suggestions |
+| The exact thinking levels your model takes | The general list of levels |
+| Switching between local models the gateway can start | The normal model picker |
+| Gateway settings and the raw config editor on the agent's page | Change them on the gateway |
+| A skill's side files, and bringing back deleted skills | The skill's own text can be read, edited and created |
+| Choosing which updates Hermes follows | Updating still works, on the channel it is set to |
+| Alerts for one task, sent into a chat | Keryx's own task alerts, for every task |
+
+Over Matrix, Tasks and Schedule also go through the plugin, since there is no sign-in to the gateway.
 
 ## Install keryx-stream
 
@@ -47,7 +69,7 @@ It is not published on PyPI.
 The live-stream half depends on the core's shipped stream observer hooks (`on_stream_start`,
 `on_stream_delta`, `on_stream_end`, `on_interim_message`, plus `pre_tool_call` / `post_tool_call`). On a
 core that predates them the plugin still loads and still serves toolsets, and live streaming stays
-inactive with a one-line notice in the log. Chat keeps working, on committed turns.
+inactive with a one-line notice in the log. Chat keeps working.
 
 `Hermes-Chat/hermes-plugin/keryx-stream/` in this repo is the older in-tree copy. It patches the core
 tree in place and no longer applies cleanly to a current hermes-agent; use the standalone plugin.
@@ -72,17 +94,20 @@ api_server. The bearer token is a secret, so it comes from the environment: set 
 reuse your existing `API_SERVER_KEY`. Every route except the health one requires the
 `Authorization: Bearer <token>` header.
 
-That is what you type into the app. Settings → **Hermes Link**:
+`hermes keryx pair` prints a QR code that fills all of this in on the phone. To type it in by hand
+instead, open Settings › Connection › **Hermes Link (live stream)**:
 
 | Field | Value |
 |---|---|
 | Gateway URL | the plugin's server, `http://<gateway-host>:8646` |
-| API key | the same token the plugin is configured with |
-| Live token streaming | on, once the plugin is installed |
+| Gateway API key | the same token the plugin is configured with |
+| The switch | on |
 
-The app also probes `GET /health` on the stored URL for its **Test link** button, which is the gateway's
-own liveness route on the API server; the plugin's own is `/keryx/health`. If your Test link probe goes
-red while streaming works, that is the two servers, not a bad key. The verdict says what it checked.
+The **Test link** button asks for the gateway's health with those values and says what it found.
+
+Over Matrix, Tasks and Schedule are relayed by the plugin to Hermes' own API server, and a fresh Hermes
+doesn't run one. Set `API_SERVER_ENABLED=true` and an `API_SERVER_KEY` in `~/.hermes/.env`, then restart
+the gateway.
 
 ## Reaching the gateway from a phone
 
@@ -94,7 +119,9 @@ fronted hostname.
   so the app dials `https://your-host.your-tailnet.ts.net`. A raw port on a LAN address
   (`192.168.x.x`) works on the same network when the host firewall accepts it, which is the usual reason
   a phone "cannot reach" a port that `curl` answers locally.
-- On a gated gateway the WebSocket needs a ticket rather than the raw token: the app mints one per
+- Hermes asks for a sign-in on any address other than its own machine, so set one up before you open
+  the port.
+- On a gateway with a sign-in, the WebSocket needs a ticket rather than the raw token: the app mints one per
   attempt at `POST /api/auth/ws-ticket`. Sign-in itself follows RFC 8252, the loopback browser flow, the
   same as the desktop app.
 
@@ -111,7 +138,7 @@ The first is a liveness answer. The second opens the side-channel: `200` with `t
 frames every 20 seconds, and `delta` frames while that room's agent turn runs. Pings only, with no turn
 in flight, is the normal between-turns state.
 
-## Hub and forward mode
+## Turns from outside the gateway
 
 A turn driven from *outside* the gateway process (a `hermes chat` one-shot, a cron run, any CLI process)
 fires the same hooks in its own process, where no subscriber is attached. The plugin handles this with

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="agent_gateway_title">গেটওয়ে</string>
+    <string name="agent_gateway_title">সংযোগ</string>
     <string name="agent_spoke_controls">নিয়ন্ত্রণ</string>
     <string name="agent_spoke_update">আপডেট</string>
-    <string name="agent_spoke_jobs">কাজ</string>
+    <string name="agent_spoke_jobs">সময়সূচি</string>
     <string name="agent_spoke_sessions">সেশন</string>
     <string name="agent_spoke_skills">স্কিল</string>
     <string name="agent_spoke_memory">মেমরি</string>
@@ -294,7 +294,7 @@
     <string name="agent_bot_routines_title">%1$s · রুটিন</string>
     <string name="agent_routines_empty">এখনও কোনো রুটিন নেই। %1$s-কে তার চ্যাটে একটি নির্ধারণ করতে বলুন — \"%2$s …\" নামের কাজ এখানে দেখা যাবে আর নিজের চ্যাট ইতিহাসে চলবে।</string>
     <string name="agent_next_at">পরেরটি %1$s</string>
-    <string name="agent_open_runs">রান খুলুন</string>
+    <string name="agent_open_runs">সময়সূচি খুলুন</string>
     <string name="agent_room_stop">রুম থামান</string>
     <string name="agent_room_options">রুমের অপশন</string>
     <string name="agent_room_disband">ভেঙে দিন</string>

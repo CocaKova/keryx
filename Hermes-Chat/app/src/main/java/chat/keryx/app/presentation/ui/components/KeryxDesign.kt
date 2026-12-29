@@ -33,6 +33,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -125,6 +127,29 @@ object KeryxRadius {
     val field: Dp = 12.dp
     val card: Dp = 14.dp
     val sheet: Dp = 20.dp
+}
+
+/**
+ * The one spacing grid (3.2, docs/FEEL.md "Ordered"). Every gap is a multiple of 4 dp; the
+ * feel ratchet counts the ones that are not. Pick by role where a role exists ([gutter],
+ * [group], [rowPad]); otherwise take the step.
+ */
+object KeryxSpacing {
+    val xs: Dp = 4.dp
+    val s: Dp = 8.dp
+    val m: Dp = 12.dp
+    val l: Dp = 16.dp
+    val xl: Dp = 24.dp
+    val xxl: Dp = 32.dp
+
+    /** Content's distance from the screen's edge, on every place, sheet and dialog. */
+    val gutter: Dp = 16.dp
+    /** Between two groups of rows on one page. */
+    val group: Dp = 24.dp
+    /** Inside a grouped card, around each row. */
+    val rowPad: Dp = 12.dp
+    /** A tappable row is never shorter than this. */
+    val rowMin: Dp = 48.dp
 }
 
 /**
@@ -364,6 +389,9 @@ object KeryxMotion {
     /** Arrivals and gesture releases: soft, with just enough overshoot to feel like mass. */
     val settle = androidx.compose.animation.core.spring<Float>(dampingRatio = 0.85f, stiffness = 380f)
 
+    /** Things rising out of somewhere (the ring's coins out of the face): slower, with a little give. */
+    val float = androidx.compose.animation.core.spring<Float>(dampingRatio = 0.62f, stiffness = 260f)
+
     /** Departures: quick and sure — leaving must never feel slower than arriving. */
     val leave = androidx.compose.animation.core.spring<Float>(dampingRatio = 1f, stiffness = 1200f)
 
@@ -574,39 +602,18 @@ fun Modifier.keryxLightSweep(
     progress: () -> Float,
 ): Modifier = drawWithContent {
     drawContent()
+    // 3.2 glow retirement: the gleam is gone. The same progress now draws one ink hairline along
+    // the foot, left to right (mirrored in RTL), fading out as it finishes. Ink that draws
+    // itself, not light crossing glass. `accent2` and `core` stay in the signature for callers.
     val p = progress()
     if (p > 0.02f && p < 0.98f) {
-        val glow = kotlin.math.sin(p * Math.PI).toFloat()
-        val cx = size.width * (p * 1.6f - 0.3f)
-        fun band(centre: Float, halfWidth: Float, stops: Array<Pair<Float, Color>>) = drawRect(
-            Brush.linearGradient(
-                colorStops = stops,
-                start = Offset(centre - halfWidth, size.height),
-                end = Offset(centre + halfWidth, 0f),
-            ),
-        )
-        // A halo, so the gleam has somewhere to sit and no hard edge — dim enough that on its own
-        // it would not be noticed.
-        band(
-            cx, size.width * 0.26f,
-            arrayOf(
-                0f to Color.Transparent,
-                0.5f to accent.copy(alpha = 0.07f * glow),
-                1f to Color.Transparent,
-            ),
-        )
-        // The gleam: ONE narrow specular pass, accent at its shoulders and near-white at its core.
-        // A sheen across glass, not a body of colour crossing the page.
-        band(
-            cx, size.width * 0.075f,
-            arrayOf(
-                0f to Color.Transparent,
-                0.34f to accent.copy(alpha = 0.16f * glow),
-                0.5f to core.copy(alpha = 0.17f * glow),
-                0.66f to accent2.copy(alpha = 0.14f * glow),
-                1f to Color.Transparent,
-            ),
-        )
+        val stroke = 1.dp.toPx()
+        val fade = if (p < 0.7f) 1f else (1f - (p - 0.7f) / 0.28f).coerceIn(0f, 1f)
+        val reach = size.width * (p / 0.7f).coerceAtMost(1f)
+        val y = size.height - stroke / 2f
+        val rtl = layoutDirection == androidx.compose.ui.unit.LayoutDirection.Rtl
+        val (x0, x1) = if (rtl) size.width to size.width - reach else 0f to reach
+        drawLine(accent.copy(alpha = 0.6f * fade), Offset(x0, y), Offset(x1, y), strokeWidth = stroke)
     }
 }
 
@@ -768,6 +775,13 @@ fun KeryxSpace(
     onBack: (() -> Unit)? = null,
     /** The first-visit hint the header wears (3.0, [chat.keryx.app.presentation.tour.KeryxHints]). */
     hint: String? = null,
+    /** A bar along the bottom edge (3.2 edges, usually a [KeryxEdgeBar]): drawn to the screen's
+     *  true edge, below the content, padding for the navigation bar itself. */
+    bottomBar: (@Composable () -> Unit)? = null,
+    /** The content draws its own bar on the bottom edge (one that needs the content's state,
+     *  like Missions' lane switcher): the space stops padding the bottom, and the bar pads for
+     *  the navigation bar itself ([KeryxEdgeBar] does). */
+    ownsBottomEdge: Boolean = false,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     if (standalone) {
@@ -778,11 +792,11 @@ fun KeryxSpace(
             // Its own window, so its own notice layer: a notice raised in here (Tap-In's
             // "steered") is drawn in here, not under the dialog in the activity.
             KeryxSnackLayer(Modifier.fillMaxSize()) {
-                KeryxSpaceBody(title, onClose, modifier, liveSlot, actions, floating, onBack, hint, content)
+                KeryxSpaceBody(title, onClose, modifier, liveSlot, actions, floating, onBack, hint, bottomBar, ownsBottomEdge, content)
             }
         }
     } else {
-        KeryxSpaceBody(title, onClose, modifier, liveSlot, actions, floating, onBack, hint, content)
+        KeryxSpaceBody(title, onClose, modifier, liveSlot, actions, floating, onBack, hint, bottomBar, ownsBottomEdge, content)
     }
 }
 
@@ -899,14 +913,15 @@ fun KeryxHubRow(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .fillMaxWidth()
-            .let { if (grouped) it else it.padding(vertical = 4.dp) }
+            .let { if (grouped) it else it.padding(vertical = KeryxSpacing.xs) }
             .keryxPressScale(source, scale = if (grouped) GROUPED_PRESS_SCALE else KeryxMotion.PRESS_SCALE)
             .let {
                 if (grouped) it.clip(RoundedCornerShape(KeryxRadius.field))
                 else it.keryxRaised(RoundedCornerShape(KeryxRadius.card))
             }
             .clickable(interactionSource = source, indication = androidx.compose.material3.ripple(), onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = if (grouped) 12.dp else 14.dp),
+            .heightIn(min = KeryxSpacing.rowMin)
+            .padding(horizontal = KeryxSpacing.m, vertical = if (grouped) KeryxSpacing.m else KeryxSpacing.l),
     ) {
         Box(modifier = Modifier.size(22.dp)) {
             Icon(
@@ -934,7 +949,7 @@ fun KeryxHubRow(
                 )
             }
         }
-        Spacer(Modifier.width(14.dp))
+        Spacer(Modifier.width(KeryxSpacing.l))
         Column(modifier = Modifier.weight(1f)) {
             Text(title, fontWeight = FontWeight.SemiBold, fontSize = KeryxType.title, color = MaterialTheme.colorScheme.onSurface)
             if (subtitle.isNotBlank()) Text(
@@ -944,14 +959,14 @@ fun KeryxHubRow(
             )
         }
         if (!trailing.isNullOrBlank()) {
-            Spacer(Modifier.width(10.dp))
+            Spacer(Modifier.width(KeryxSpacing.s))
             Text(
                 trailing, fontSize = KeryxType.body,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
             )
         }
-        Spacer(Modifier.width(6.dp))
+        Spacer(Modifier.width(KeryxSpacing.xs))
         Icon(
             KeryxGlyphs.ChevronRight, contentDescription = null,
             tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
@@ -977,8 +992,9 @@ fun KeryxHubGroup(
     modifier: Modifier = Modifier,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    Column(modifier = modifier.fillMaxWidth().padding(top = if (label != null) 16.dp else 12.dp)) {
-        if (label != null) KeryxSectionHeader(label, modifier = Modifier.padding(start = 6.dp, bottom = 8.dp))
+    Column(modifier = modifier.fillMaxWidth().padding(top = if (label != null) KeryxSpacing.xl else KeryxSpacing.m)) {
+        // The label starts where the rows' icons start, so the group reads as one column.
+        if (label != null) KeryxSectionHeader(label, modifier = Modifier.padding(start = KeryxSpacing.l, bottom = KeryxSpacing.s))
         val shape = RoundedCornerShape(KeryxRadius.sheet)
         Column(
             modifier = Modifier
@@ -997,7 +1013,8 @@ fun KeryxHubDivider() {
     androidx.compose.material3.HorizontalDivider(
         thickness = 0.5.dp,
         color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f),
-        modifier = Modifier.padding(start = 50.dp, end = 14.dp),
+        // Starts under the titles: group inset + row inset + icon + gap.
+        modifier = Modifier.padding(start = KeryxSpacing.xs + KeryxSpacing.m + 22.dp + KeryxSpacing.l, end = KeryxSpacing.m),
     )
 }
 
@@ -1011,8 +1028,14 @@ private fun KeryxSpaceBody(
     floating: (@Composable () -> Unit)? = null,
     onBack: (() -> Unit)? = null,
     hint: String? = null,
+    bottomBar: (@Composable () -> Unit)? = null,
+    ownsBottomEdge: Boolean = false,
     content: @Composable ColumnScope.() -> Unit,
 ) {
+    // The bottom bar steps aside while the keyboard is up: the keyboard is the bottom edge then.
+    val imeUp = WindowInsets.ime.getBottom(androidx.compose.ui.platform.LocalDensity.current) > 0
+    val bar = bottomBar?.takeIf { !imeUp }
+    val edge = (bar != null || ownsBottomEdge) && !imeUp
     // Arrival breath (2.0): the space's contents rise the last few dp into place just behind the
     // nav transition — a trailing second layer of the same motion, so arriving reads as depth.
     val reduced by rememberReducedMotion()
@@ -1024,9 +1047,12 @@ private fun KeryxSpaceBody(
         Column(
             modifier = modifier
                 .fillMaxSize()
-                .padding(bottom = 12.dp)
-                // The keyboard counts as a bar: a search field's results end above it, not under it.
-                .windowInsetsPadding(WindowInsets.systemBars.union(WindowInsets.ime))
+                .then(
+                    // The keyboard counts as a bar: a search field's results end above it, not under it.
+                    if (!edge) Modifier.padding(bottom = 12.dp).windowInsetsPadding(WindowInsets.systemBars.union(WindowInsets.ime))
+                    // With a bottom bar the bar owns the bottom edge and its inset.
+                    else Modifier.windowInsetsPadding(WindowInsets.systemBars.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))
+                )
                 .graphicsLayer {
                     alpha = 0.4f + 0.6f * arrival.value
                     translationY = (1f - arrival.value) * 10.dp.toPx()
@@ -1034,9 +1060,11 @@ private fun KeryxSpaceBody(
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.padding(start = 20.dp, end = 8.dp, top = 6.dp),
+                // 3.2 "Ordered": the seat's icon and the close button's icon both sit on the
+                // gutter, in line with the content's edge below them.
+                modifier = Modifier.padding(start = KeryxSpacing.xs, end = KeryxSpacing.xs, top = KeryxSpacing.s),
             ) {
-                // The emblem's seat: the snake on a hub, the way back on a spoke. Same 44dp,
+                // The emblem's seat: the snake on a hub, the way back on a spoke. Same 48dp,
                 // so the title does not shift when you step in or out.
                 if (onBack != null) {
                     IconButton(onClick = onBack, modifier = Modifier.size(48.dp)) {
@@ -1057,7 +1085,7 @@ private fun KeryxSpaceBody(
                     )
                 }
                 Column(
-                    modifier = Modifier.padding(start = 14.dp).weight(1f)
+                    modifier = Modifier.padding(start = KeryxSpacing.m).weight(1f)
                         .then(if (hint != null) Modifier.tourTarget(hint) else Modifier),
                 ) {
                     // One line, shrinking to fit: a space with a full row of actions (the artifact
@@ -1088,14 +1116,18 @@ private fun KeryxSpaceBody(
                     )
                 }
             }
-            content()
+            if (bar == null) content()
+            else {
+                Column(Modifier.weight(1f).fillMaxWidth(), content = content)
+                bar()
+            }
         }
         if (floating != null) {
             Box(
                 Modifier
                     .align(Alignment.BottomEnd)
                     .windowInsetsPadding(WindowInsets.systemBars)
-                    .padding(20.dp),
+                    .padding(KeryxSpacing.gutter),
             ) { floating() }
         }
     }
@@ -1205,7 +1237,7 @@ fun KeryxSheet(
             Box(Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 6.dp), contentAlignment = Alignment.Center) {
                 Box(
                     Modifier.width(36.dp).size(width = 36.dp, height = 3.dp).clip(CircleShape)
-                        .background(Brush.horizontalGradient(listOf(accent.copy(alpha = 0.7f), accent2.copy(alpha = 0.55f)))),
+                        .background(accent.copy(alpha = 0.7f)),
                 )
             }
         },
@@ -1224,7 +1256,7 @@ fun KeryxSheet(
             if (title != null) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.padding(horizontal = 18.dp),
+                    modifier = Modifier.padding(horizontal = KeryxSpacing.gutter),
                 ) {
                     KeryxSectionHeader(title)
                 }

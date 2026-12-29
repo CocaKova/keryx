@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="btn32_worked_out">智能体还弄清了</string>
+    <string name="btn32_acts_on">作用于</string>
+    <string name="btn32_knows">知道它是%1$s还是%2$s</string>
+    <string name="btn32_turns_into">%2$s时变为“%1$s”</string>
+    <string name="btn32_while">%1$s时</string>
+    <string name="btn32_how_checks">如何检查状态</string>
+    <string name="ring32_open">你的按钮</string>
+    <string name="ring32_more">更多</string>
+    <string name="ring32_more_all">你的全部按钮</string>
+    <string name="ring32_hint_drag">滑到一个按钮后松开</string>
+    <string name="ring32_hint_tap">点按按钮即可运行</string>
+    <string name="ring32_let_go">松开即运行</string>
+    <string name="ring32_let_go_more">松开查看全部</string>
+    <string name="ring32_running">正在运行…</string>
+    <string name="ring32_tap_close">点按任意处关闭</string>
+    <string name="ring32_checking">检查中…</string>
+    <string name="ring32_age_now">刚刚</string>
+    <string name="ring32_age_min">%1$d 分钟前</string>
+    <string name="ring32_age_h">%1$d 小时前</string>
+    <string name="ring32_age_d">%1$d 天前</string>
+    <string name="ring32_find">查找按钮</string>
+    <string name="ring32_back">返回圆环</string>
+    <string name="ring32_other">其他</string>
+    <string name="ring32_on_ring">在你的圆环上</string>
+    <string name="ring32_footer">在你的圆环上。长按按钮即可把它留在圆环上。</string>
+    <string name="ring32_keep">留在圆环上</string>
+    <string name="ring32_unkeep">从圆环移除</string>
+    <string name="ring32_edit">重命名或删除</string>
+    <string name="ring32_becomes">%2$s时变为“%1$s”</string>
+    <string name="ring32_no_match">没有匹配的按钮</string>
+</resources>

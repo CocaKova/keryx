@@ -9,7 +9,6 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -27,6 +26,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -35,8 +35,8 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -44,7 +44,7 @@ import androidx.compose.ui.unit.sp
 import chat.keryx.core.protocol.MessageParser
 
 /**
- * Ethereal context citations: a row of glowing numbered chips (the ⁽ⁿ⁾ superscripts in the answer
+ * Context citations: a row of inked numbered chips (the ⁽ⁿ⁾ superscripts in the answer
  * point here). Tap a chip to reveal where Hermes pulled that fact from (memory, file, web …). Only
  * shown when the bundled `keryx` plugin emits citation markers — absent ⇒ this never renders.
  */
@@ -52,10 +52,10 @@ import chat.keryx.core.protocol.MessageParser
 fun CitationsBar(items: List<MessageParser.Citation>, baseColor: Color) {
     val accent = MaterialTheme.colorScheme.primary
     var selected by remember { mutableStateOf<Int?>(null) }
-    Column(modifier = Modifier.padding(top = 7.dp)) {
+    Column(modifier = Modifier.padding(top = KeryxSpacing.s)) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            horizontalArrangement = Arrangement.spacedBy(KeryxSpacing.s),
             modifier = Modifier.horizontalScroll(rememberScrollState()),
         ) {
             // The accent is a light, not an ink: on parchment it caps at 3.50:1 before any
@@ -69,14 +69,11 @@ fun CitationsBar(items: List<MessageParser.Citation>, baseColor: Color) {
                     contentAlignment = Alignment.Center,
                     modifier = Modifier
                         .clip(CircleShape)
-                        .background(
-                            Brush.linearGradient(
-                                listOf(accent.copy(alpha = if (sel) 0.55f else 0.24f), accent.copy(alpha = 0.08f))
-                            )
-                        )
+                        // Solid ink, a hairline round it: the page's look, not a glow.
+                        .background(accent.copy(alpha = if (sel) 0.30f else 0.12f))
                         .border(1.dp, accent.copy(alpha = if (sel) 0.6f else 0.3f), CircleShape)
-                        .clickable { selected = if (sel) null else c.n }
-                        .padding(horizontal = 9.dp, vertical = 3.dp),
+                        .keryxPressable { selected = if (sel) null else c.n }
+                        .padding(horizontal = KeryxSpacing.s, vertical = KeryxSpacing.xs),
                 ) {
                     Text("${c.n}", color = baseColor, fontSize = KeryxType.caption, fontWeight = FontWeight.Bold)
                 }
@@ -91,16 +88,16 @@ fun CitationsBar(items: List<MessageParser.Citation>, baseColor: Color) {
             current?.let { c ->
                 Column(
                     modifier = Modifier
-                        .padding(top = 6.dp)
+                        .padding(top = KeryxSpacing.s)
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(10.dp))
+                        .clip(RoundedCornerShape(KeryxRadius.field))
                         .background(accent.copy(alpha = 0.07f))
-                        .border(1.dp, accent.copy(alpha = 0.2f), RoundedCornerShape(10.dp))
-                        .padding(10.dp),
+                        .border(1.dp, accent.copy(alpha = 0.2f), RoundedCornerShape(KeryxRadius.field))
+                        .padding(KeryxSpacing.m),
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(kindEmoji(c.kind), fontSize = KeryxType.body)
-                        Spacer(modifier = Modifier.width(6.dp))
+                        Spacer(modifier = Modifier.width(KeryxSpacing.s))
                         Text(
                             c.kind.ifBlank { stringResource(R.string.chat_source) },
                             color = keryxAccentInk(accent),
@@ -109,7 +106,7 @@ fun CitationsBar(items: List<MessageParser.Citation>, baseColor: Color) {
                         )
                     }
                     if (c.label.isNotBlank()) {
-                        Spacer(modifier = Modifier.padding(top = 3.dp))
+                        Spacer(modifier = Modifier.padding(top = KeryxSpacing.xs))
                         Text(c.label, color = baseColor, fontSize = KeryxType.body)
                     }
                     if (c.detail.isNotBlank()) {
@@ -138,51 +135,66 @@ val LocalQuickActionSender = staticCompositionLocalOf<(String) -> Unit> { {} }
 /**
  * On-theme decision TILES for a ⟦keryx:ask|…⟧ marker: the agent is blocking on a choice, and each
  * tile sends its literal text back as a reply. Full-width and stacked (so any option length reads
- * cleanly, unlike a scrolling pill row), painted in the app's amber→dusk sunset gradient
- * (primary→tertiary, honoring the user's custom accents) so they land as first-class Keryx chrome
- * rather than plain buttons. A leading gradient badge + trailing chevron signal "tap to reply".
+ * cleanly, unlike a scrolling pill row), in the accent's own ink: a solid wash under an amber
+ * hairline (3.2: the page is hairlines and solid colour, never a gradient), honoring the user's
+ * custom accents. A leading badge + trailing chevron signal "tap to reply".
  * Tiles persist after a tap, like an inline keyboard; the optimistic send echoing into the chat is
- * the feedback.
+ * the feedback. They arrive as a set once (layer only, so the reply never changes height), the
+ * one tapped is stamped while the others step back for a beat, then all stand ready again.
  */
 @Composable
 fun QuickActionTiles(options: List<String>, baseColor: Color) {
     val accent = MaterialTheme.colorScheme.primary
-    val accent2 = MaterialTheme.colorScheme.tertiary
     val send = LocalQuickActionSender.current
-    val shape = RoundedCornerShape(14.dp)
+    val haptics = LocalKeryxHaptics.current
+    val shape = RoundedCornerShape(KeryxRadius.card)
+    var chosen by remember(options) { mutableStateOf<String?>(null) }
+    LaunchedEffect(chosen) {
+        if (chosen != null) {
+            kotlinx.coroutines.delay(TILE_STAMP_HOLD_MS)
+            chosen = null
+        }
+    }
     Column(
         verticalArrangement = Arrangement.spacedBy(8.dp),
         modifier = Modifier
-            .padding(top = 9.dp)
-            .fillMaxWidth(),
+            .padding(top = KeryxSpacing.s)
+            .fillMaxWidth()
+            .inkArrive(key = "ask:" + options.joinToString("\u0001")),
     ) {
         options.forEach { option ->
+            val receded = chosen != null && chosen != option
+            val presence = androidx.compose.animation.core.animateFloatAsState(
+                targetValue = if (receded) 0.4f else 1f,
+                animationSpec = if (receded) KeryxMotion.leave else KeryxMotion.settle,
+                label = "askTile",
+            )
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier
                     .fillMaxWidth()
+                    .graphicsLayer { alpha = presence.value.coerceIn(0f, 1f) }
                     .clip(shape)
-                    .background(
-                        Brush.linearGradient(listOf(accent.copy(alpha = 0.16f), accent2.copy(alpha = 0.16f)))
-                    )
-                    .border(
-                        1.dp,
-                        Brush.linearGradient(listOf(accent.copy(alpha = 0.55f), accent2.copy(alpha = 0.55f))),
-                        shape,
-                    )
-                    .clickable { send(option) }
-                    .padding(horizontal = 14.dp, vertical = 13.dp),
+                    .stampPress(chosen == option, accent, shape)
+                    .background(accent.copy(alpha = 0.10f))
+                    .border(1.dp, accent.copy(alpha = 0.5f), shape)
+                    .keryxPressable {
+                        chosen = option
+                        haptics.commit()
+                        send(option)
+                    }
+                    .padding(horizontal = KeryxSpacing.l, vertical = KeryxSpacing.m),
             ) {
                 Box(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier
                         .size(24.dp)
                         .clip(CircleShape)
-                        .background(Brush.linearGradient(listOf(accent, accent2))),
+                        .background(accent),
                 ) {
                     Text("↩", color = Color.White, fontSize = KeryxType.caption, fontWeight = FontWeight.Bold)
                 }
-                Spacer(modifier = Modifier.width(11.dp))
+                Spacer(modifier = Modifier.width(KeryxSpacing.m))
                 Text(
                     option,
                     color = baseColor,
@@ -197,10 +209,13 @@ fun QuickActionTiles(options: List<String>, baseColor: Color) {
     }
 }
 
+/** How long a tapped decision tile stays stamped before the set stands ready again. */
+private const val TILE_STAMP_HOLD_MS = 1_600L
+
 /**
  * The hands (2.8.1): tiles for ⟦keryx:do|…⟧ — the agent asked the phone to do something and
- * each tile does it ON THE TAP. Same family as the decision tiles (the sunset gradient, the
- * leading badge, the trailing chevron) so "the agent is handing you something" reads as one
+ * each tile does it ON THE TAP. Same family as the decision tiles (the solid wash and hairline,
+ * the leading badge, the trailing chevron) so "the agent is handing you something" reads as one
  * grammar — but the badge carries the action's glyph, not the reply arrow, and the trailing
  * word says where it lands. A tile that could not be carried out says why in a toast and
  * stays put; a person can always try again or do it by hand.
@@ -208,16 +223,16 @@ fun QuickActionTiles(options: List<String>, baseColor: Color) {
 @Composable
 fun HandsTiles(actions: List<chat.keryx.core.model.PhoneAction>, baseColor: Color) {
     val accent = MaterialTheme.colorScheme.primary
-    val accent2 = MaterialTheme.colorScheme.tertiary
     val context = androidx.compose.ui.platform.LocalContext.current
     val snack = LocalKeryxSnack.current
     val haptics = LocalKeryxHaptics.current
-    val shape = RoundedCornerShape(14.dp)
+    val shape = RoundedCornerShape(KeryxRadius.card)
     Column(
         verticalArrangement = Arrangement.spacedBy(8.dp),
         modifier = Modifier
-            .padding(top = 9.dp)
-            .fillMaxWidth(),
+            .padding(top = KeryxSpacing.s)
+            .fillMaxWidth()
+            .inkArrive(key = "hands:" + actions.hashCode()),
     ) {
         actions.forEach { action ->
             Row(
@@ -225,35 +240,29 @@ fun HandsTiles(actions: List<chat.keryx.core.model.PhoneAction>, baseColor: Colo
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(shape)
-                    .background(
-                        Brush.linearGradient(listOf(accent2.copy(alpha = 0.16f), accent.copy(alpha = 0.16f)))
-                    )
-                    .border(
-                        1.dp,
-                        Brush.linearGradient(listOf(accent2.copy(alpha = 0.55f), accent.copy(alpha = 0.55f))),
-                        shape,
-                    )
+                    .background(accent.copy(alpha = 0.10f))
+                    .border(1.dp, accent.copy(alpha = 0.5f), shape)
                     .keryxPressable {
                         haptics.commit()
                         chat.keryx.app.hands.PhoneHands.perform(context, action)?.let { why ->
                             snack.show(why)
                         }
                     }
-                    .padding(horizontal = 14.dp, vertical = 13.dp),
+                    .padding(horizontal = KeryxSpacing.l, vertical = KeryxSpacing.m),
             ) {
                 Box(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier
                         .size(24.dp)
                         .clip(CircleShape)
-                        .background(Brush.linearGradient(listOf(accent2, accent))),
+                        .background(accent),
                 ) {
                     androidx.compose.material3.Icon(
                         handGlyph(action.kind), contentDescription = null, tint = Color.White,
                         modifier = Modifier.size(13.dp),
                     )
                 }
-                Spacer(modifier = Modifier.width(11.dp))
+                Spacer(modifier = Modifier.width(KeryxSpacing.m))
                 Text(
                     action.label,
                     color = baseColor,
@@ -310,23 +319,21 @@ private fun handWhere(kind: chat.keryx.core.model.PhoneAction.Kind): Int = when 
 fun SkillDistilledPill(skill: MessageParser.Segment.SkillDistilled, baseColor: Color) {
     val accent = MaterialTheme.colorScheme.primary
     var open by remember { mutableStateOf(false) }
-    Column(modifier = Modifier.padding(top = 7.dp)) {
+    Column(modifier = Modifier.padding(top = KeryxSpacing.s)) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
                 .clip(RoundedCornerShape(percent = 50))
-                .background(
-                    Brush.linearGradient(listOf(accent.copy(alpha = 0.28f), accent.copy(alpha = 0.08f)))
-                )
+                .background(accent.copy(alpha = 0.14f))
                 .border(1.dp, accent.copy(alpha = 0.35f), RoundedCornerShape(percent = 50))
-                .clickable { open = !open }
-                .padding(horizontal = 12.dp, vertical = 6.dp),
+                .keryxPressable { open = !open }
+                .padding(horizontal = KeryxSpacing.m, vertical = KeryxSpacing.s),
         ) {
             Text("✦", fontSize = KeryxType.caption)
-            Spacer(modifier = Modifier.width(7.dp))
+            Spacer(modifier = Modifier.width(KeryxSpacing.s))
             Text(stringResource(R.string.chat_skill_distilled), color = accent.copy(alpha = 0.92f), fontSize = KeryxType.caption, fontWeight = FontWeight.SemiBold)
             if (skill.name.isNotBlank()) {
-                Spacer(modifier = Modifier.width(6.dp))
+                Spacer(modifier = Modifier.width(KeryxSpacing.s))
                 Text("· ${skill.name}", color = baseColor, fontSize = KeryxType.caption)
             }
         }
@@ -337,12 +344,12 @@ fun SkillDistilledPill(skill: MessageParser.Segment.SkillDistilled, baseColor: C
         ) {
             Column(
                 modifier = Modifier
-                    .padding(top = 6.dp)
+                    .padding(top = KeryxSpacing.s)
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(10.dp))
+                    .clip(RoundedCornerShape(KeryxRadius.field))
                     .background(accent.copy(alpha = 0.07f))
-                    .border(1.dp, accent.copy(alpha = 0.2f), RoundedCornerShape(10.dp))
-                    .padding(10.dp),
+                    .border(1.dp, accent.copy(alpha = 0.2f), RoundedCornerShape(KeryxRadius.field))
+                    .padding(KeryxSpacing.m),
             ) {
                 if (skill.summary.isNotBlank()) {
                     Text(skill.summary, color = baseColor.copy(alpha = 0.85f), fontSize = KeryxType.body)
@@ -358,8 +365,8 @@ fun SkillDistilledPill(skill: MessageParser.Segment.SkillDistilled, baseColor: C
                     modifier = Modifier
                         .heightIn(min = 40.dp)
                         .clip(RoundedCornerShape(KeryxRadius.chip))
-                        .clickable { openForge(skill.id.ifBlank { skill.name }) }
-                        .padding(horizontal = 8.dp, vertical = 11.dp),
+                        .keryxPressable { openForge(skill.id.ifBlank { skill.name }) }
+                        .padding(horizontal = KeryxSpacing.s, vertical = KeryxSpacing.m),
                 )
             }
         }

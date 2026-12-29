@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="place32_group_knows">Ce știe</string>
+    <string name="place32_group_uses">Ce poate folosi</string>
+    <string name="place32_group_runs">Cum rulează</string>
+    <string name="place32_agent_settings">Setările agentului</string>
+    <string name="place32_agent_settings_sub">Telemetrie, sugestii, ultimul chat</string>
+    <string name="place32_new_chat">Chat nou</string>
+    <string name="place32_idle">Inactiv</string>
+    <string name="place32_working">Lucrează</string>
+    <string name="place32_notifications">Notificări</string>
+    <string name="place32_alerts">Alerte</string>
+    <string name="place32_alerts_off">Nicio alertă suplimentară</string>
+    <string name="place32_privacy_lock">Confidențialitate și blocare</string>
+    <string name="place32_connection_matrix">%1$s · Matrix</string>
+    <string name="place32_phone_shared">%1$d din %2$d partajate</string>
+    <string name="place32_phone_none">Nimic partajat</string>
+    <string name="place32_settings_footer">Tot ce ține de agentul însuși (model, memorie, abilități, suflet) se află pe pagina lui. Setările sunt doar pentru aplicație.</string>
+    <string name="place32_link_title">Hermes Link (flux live)</string>
+    <string name="place32_hermes_agent">Agentul Hermes</string>
+</resources>

@@ -2,9 +2,9 @@
     <string name="app_name">Keryx</string>
     <string name="shortcut_new_chat">Novo chat</string>
     <string name="shortcut_new_chat_long">Iniciar um novo chat</string>
-    <string name="shortcut_missions">Missões</string>
-    <string name="shortcut_missions_long">Abrir o quadro de missões</string>
-    <string name="shortcut_runs">Execuções</string>
+    <string name="shortcut_missions">Tarefas</string>
+    <string name="shortcut_missions_long">Abrir o quadro de tarefas</string>
+    <string name="shortcut_runs">Agenda</string>
     <string name="shortcut_runs_long">Execuções agendadas e seus relatórios</string>
 
     <!-- The home-screen widget (2.13). -->

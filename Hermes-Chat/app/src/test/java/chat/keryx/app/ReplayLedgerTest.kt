@@ -171,6 +171,39 @@ class ReplayLedgerTest {
     }
 
     @Test
+    fun `a hold that outgrows its cap lets everything through in order and ends`() {
+        val l = ReplayLedger()
+        val gen = l.onReady("e1")
+        l.live(ev(1))
+        l.hold("live1")
+        for (i in 2L..(ReplayLedger.MAX_HELD + 1L)) assertTrue(l.live(ev(i)).isEmpty())
+        // One past the cap: the hold gives up, and nothing it held is lost or reordered.
+        val out = l.live(ev(ReplayLedger.MAX_HELD + 2L))
+        assertEquals((2L..(ReplayLedger.MAX_HELD + 2L)).toList(), seqs(out))
+        assertFalse(l.isHeld("live1"))
+        assertEquals(ReplayLedger.MAX_HELD + 2L, l.watermark("live1"))
+        // Its catch-up, landing late, finds nothing to release or abandon.
+        assertTrue(l.release("live1", gen, listOf(ev(5))).isEmpty())
+        assertTrue(l.abandon("live1", gen).isEmpty())
+        // And later frames flow straight through.
+        assertEquals(listOf(ReplayLedger.MAX_HELD + 3L), seqs(l.live(ev(ReplayLedger.MAX_HELD + 3L))))
+    }
+
+    @Test
+    fun `abandoning a hold that was already released is a no-op`() {
+        // The reconnect's safety net abandons every hold after its catch-up, whatever happened.
+        val l = ReplayLedger()
+        l.onReady("e1")
+        l.live(ev(1))
+        val gen = l.onReady("e1")
+        l.hold("live1")
+        l.live(ev(3))
+        assertEquals(listOf(2L, 3L), seqs(l.release("live1", gen, listOf(ev(2)))))
+        assertTrue(l.abandon("live1", gen).isEmpty())
+        assertEquals(3L, l.watermark("live1"))
+    }
+
+    @Test
     fun `an unstamped held frame keeps its place after the numbered ones`() {
         val merged = ReplayLedger.merge(2, listOf(ev(3)), listOf(ev(null, type = "x"), ev(4)))
         assertEquals(listOf(3L, 4L, null), seqs(merged))

@@ -66,25 +66,26 @@ object KnownWire {
 
     /** Gateway JSON-RPC methods the app calls. */
     val METHODS: Set<String> = setOf(
-        "approval.respond", "clarify.lock", "client.capabilities", "command.dispatch", "commands.catalog",
+        "approval.respond", "clarify.lock", "clarify.respond", "client.activity", "client.capabilities", "client.hello", "command.dispatch", "commands.catalog",
         "complete.path", "config.get", "config.set", "file.attach", "groups.approve",
         "groups.create", "groups.disband", "groups.list", "groups.log", "groups.rename",
         "groups.retry", "groups.send", "groups.state", "groups.stop", "image.attach_bytes",
         "message.react", "model.options", "profiles.configure", "profiles.create",
         "profiles.get_asset", "profiles.set_asset", "pet.gallery", "pet.thumb", "profiles.list", "projects.archive", "projects.create",
         "projects.delete", "projects.list", "projects.project_sessions", "projects.tree",
-        "prompt.btw", "prompt.submit", "session.active_list", "session.branch", "session.close",
+        "prompt.background", "prompt.btw", "prompt.resume_queue", "prompt.submit", "session.active_list", "session.branch", "session.close",
         "session.compress", "session.context_breakdown", "session.control",
         "session.control.read", "session.create", "session.events.since", "session.interrupt",
-        "session.list", "session.redirect", "session.resume", "session.steer", "session.title",
+        "session.list", "session.mutate", "session.transcript", "session.redirect", "session.resume", "session.stats", "session.steer", "session.title",
         "session.undo", "session.usage", "session.workspace.move", "slash.exec",
-        "subagent.interrupt", "subagent.steer", "subagent.tail",
+        "subagent.interrupt", "subagent.list", "subagent.roster", "subagent.steer", "subagent.tail",
+        "delegation.pause", "delegation.status",
     )
 
     /** Gateway notifications the app handles. */
     val EVENTS: Set<String> = setOf(
-        "approval.cancelled", "btw.complete", "gateway.ready", "message.complete",
-        "message.delta", "message.interim", "message.start", "reasoning.available",
+        "approval.cancelled", "background.complete", "btw.complete", "gateway.ready", "message.complete",
+        "message.delta", "message.interim", "message.start", "moa.reference", "projects.changed", "reasoning.available",
         "reasoning.delta", "request.cancel", "review.summary", "session.control.update",
         "session.info", "session.reclaimed", "session.usage", "sessions.changed",
         "status.update", "subagent.complete", "subagent.progress", "subagent.spawn_requested",
@@ -92,12 +93,16 @@ object KnownWire {
         "tool.complete", "tool.generating", "tool.output_risk", "tool.start", "error",
     )
 
+    /** Notifications the app handles that Hermes sends but leaves out of its contract. Handled as a
+     *  bonus: nothing may break when one goes. */
+    val UNLISTED_EVENTS: Set<String> = setOf("agent.step")
+
     /** Server→client requests the app answers (anything else is declined with 4404). */
     val SERVER_REQUESTS: Set<String> = setOf("approval", "clarify", "sudo", "secret")
 
     /** Events from before blocking prompts became server requests; still read, no longer sent. */
     val LEGACY_EVENTS: Set<String> = setOf(
-        "approval.request", "clarify.request", "clarify.expire", "sudo.request", "sudo.expire",
+        "approval.request", "approval.settled", "clarify.request", "clarify.settled", "clarify.expire", "sudo.request", "sudo.expire",
         "secret.request", "secret.expire",
     )
 
@@ -113,5 +118,5 @@ object KnownWire {
 
     /** Every name above that a dotted literal in the app's source may be. */
     val ALL_DOTTED: Set<String> get() =
-        METHODS + EVENTS + LEGACY_EVENTS + CONTROL_ACTIONS + RUN_EVENTS
+        METHODS + EVENTS + UNLISTED_EVENTS + LEGACY_EVENTS + CONTROL_ACTIONS + RUN_EVENTS
 }

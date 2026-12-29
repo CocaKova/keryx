@@ -53,7 +53,7 @@
     <!-- Fills in for an error with no message, inside another sentence. -->
     <string name="app_connection_error">erro de conexão</string>
     <!-- Keep API_SERVER_ENABLED=true, API_SERVER_KEY and ~/.hermes/.env exactly as written. -->
-    <string name="app_link_up_api_down">O Hermes Link está no ar, mas o servidor de API do Hermes por trás dele não está rodando, então Missões e Execuções não vão carregar. Defina API_SERVER_ENABLED=true e uma API_SERVER_KEY em ~/.hermes/.env e reinicie o gateway.</string>
+    <string name="app_link_up_api_down">O Hermes Link está no ar, mas o servidor de API do Hermes por trás dele não está rodando, então Tarefas e Agenda não vão carregar. Defina API_SERVER_ENABLED=true e uma API_SERVER_KEY em ~/.hermes/.env e reinicie o gateway.</string>
 
     <!-- Sessions -->
     <!-- A session was pinned to the top of the list. -->
@@ -233,7 +233,7 @@
 
     <!-- Saved messages and pets -->
     <string name="app_unsaved">Removido dos Salvos</string>
-    <string name="app_saved">Guardado — encontre no Arquivo</string>
+    <string name="app_saved">Guardado — encontre em Pesquisa</string>
     <!-- %1$s = a pet's name. -->
     <string name="app_pet_adopt_failed">não foi possível adotar %1$s</string>
 
@@ -242,6 +242,8 @@
     <string name="app_channel_messages">Mensagens</string>
     <!-- Notification channel description. -->
     <string name="app_channel_messages_desc">Novas mensagens dos seus agentes e salas do Hermes</string>
+    <string name="app_channel_messages_locked">Mensagens (bloqueio do app ativado)</string>
+    <string name="app_channel_messages_locked_desc">Novas mensagens com o bloqueio do app ativado. A tela de bloqueio mostra quem escreveu, não o quê.</string>
     <!-- The phone's owner, as a speaker in a notification conversation. -->
     <string name="app_notify_you">Você</string>
     <!-- Notification title when the agent's turn failed. %1$s = the usual title (who spoke). -->
@@ -270,9 +272,9 @@
     <!-- Notification button: stop the agent's running turn. -->
     <string name="app_notify_stop">Parar</string>
     <!-- Notification channel name. -->
-    <string name="app_channel_missions">Missões</string>
+    <string name="app_channel_missions">Tarefas</string>
     <!-- Notification channel description. -->
-    <string name="app_channel_missions_desc">Missões concluídas, bloqueadas ou abandonadas no quadro do agente</string>
+    <string name="app_channel_missions_desc">Tarefas concluídas, bloqueadas ou abandonadas no quadro do agente</string>
 
     <!-- Background work shown in the shade -->
     <string name="app_push_checking">Verificando mensagens…</string>
@@ -380,64 +382,53 @@
     <string name="app_tour_lenses_title">O que precisa de você</string>
     <string name="app_tour_lenses_text">Filtre a lista para sessões esperando por você, rodando agora ou não lidas.</string>
     <!-- Name of a place in the app: a board of longer jobs. -->
-    <string name="app_tour_missions_title">Missões</string>
+    <string name="app_tour_missions_title">Tarefas</string>
     <string name="app_tour_missions_text">Passe trabalhos mais longos ao seu agente como cartões num quadro. Ele resolve um por um e pergunta quando precisar de você.</string>
     <!-- Name of a place in the app: scheduled jobs. -->
-    <string name="app_tour_runs_title">Execuções</string>
+    <string name="app_tour_runs_title">Agenda</string>
     <string name="app_tour_runs_text">Trabalhos agendados e o que cada execução encontrou.</string>
     <!-- Name of a place in the app: the agent's profiles. -->
     <string name="app_tour_bots_title">Bots</string>
     <string name="app_tour_bots_text">Os outros perfis do seu agente. Cada um tem sua própria memória, habilidades e chats.</string>
     <!-- Name of a place in the app: the searchable history. -->
-    <string name="app_tour_archive_title">Arquivo</string>
+    <string name="app_tour_archive_title">Pesquisa</string>
     <string name="app_tour_archive_text">Tudo o que já foi dito, pesquisável no celular, mesmo com o gateway fora do ar.</string>
     <!-- The gateway is the Hermes server the app talks to. -->
-    <string name="app_tour_gateway_title">Seu gateway</string>
-    <string name="app_tour_gateway_text_demo">Com seu próprio Hermes, aqui aparecem a conexão, o modelo e a versão. Tudo o que você acabou de ver funciona igual num gateway real: conecte o seu e pronto.</string>
-    <string name="app_tour_gateway_text">A conexão, o modelo e a versão do Hermes. Toque para ir ao Gateway; a engrenagem abre as Configurações, onde este tour também fica.</string>
-    <string name="app_tour_gateway_text_direct">A conexão, o modelo e a versão do Hermes. Toque para ir ao Gateway; a engrenagem abre as Configurações, onde este tour também fica. Tem mais de um Hermes? Adicione e alterne entre eles aqui.</string>
+    <string name="app_tour_gateway_title">Sua conexão</string>
+    <string name="app_tour_gateway_text_demo">Com seu próprio Hermes, aqui aparecem a conexão e o modelo. Tudo o que você acabou de ver funciona igual num gateway real: conecte o seu e pronto.</string>
+    <string name="app_tour_gateway_text">Seu agente e a conexão dele. Toque aqui para a página dele; Configurações fica na barra de baixo, onde este tour também está.</string>
+    <string name="app_tour_gateway_text_direct">A conexão e o modelo. Toque aqui para a página do seu agente; Configurações fica na barra de baixo, onde este tour também está. Tem mais de um Hermes? Adicione e alterne entre eles aqui.</string>
     <!-- Button ending the demo's tour. -->
     <string name="app_tour_cta_connect">Conectar seu gateway</string>
     <!-- Button ending the tour. -->
     <string name="app_tour_cta_add_gateway">Adicionar um gateway</string>
 
     <!-- What's new in 3.0 (a short tour shown once after updating) -->
-    <string name="app_whatsnew_title">Novidades do Keryx 3.0</string>
+    <string name="app_whatsnew_title">Novidades do Keryx 3.2</string>
     <string name="app_whatsnew_text">Uma olhada rápida no que mudou. Pule se quiser: fica em Configurações › Sobre.</string>
-    <string name="app_whatsnew_point_title">Pergunte onde algo está</string>
-    <!-- Keep "keryx-stream 0.6" as is (a plugin name and version). -->
-    <string name="app_whatsnew_point_text">Pergunte ao seu agente \"onde estão meus trabalhos agendados?\" e ele pode apontar o lugar, aqui mesmo no celular. Seu gateway precisa do keryx-stream 0.6 ou mais recente.</string>
-    <string name="app_whatsnew_memory_title">Memória do chat</string>
-    <string name="app_whatsnew_memory_text">O anel ao lado do modelo agora mostra quantas respostas ainda cabem neste chat, e só quando importa. Toque nele para ver o que está ocupando o espaço.</string>
-    <!-- The drawer = the side menu. -->
-    <string name="app_whatsnew_drawer_title">Um menu lateral renovado</string>
-    <string name="app_whatsnew_drawer_text_direct">Cada chat tem sua própria cor e marca, um anel mostra os que estão trabalhando, e estes filtros reduzem a lista ao que precisa de você.</string>
-    <string name="app_whatsnew_drawer_text">Cada chat tem sua própria cor e marca, e um anel mostra os que estão trabalhando.</string>
-    <string name="app_whatsnew_cards_title">Cartões em palavras simples</string>
-    <!-- "Details" names a section on the card. -->
-    <string name="app_whatsnew_cards_text">Um cartão de missão agora abre mostrando o que está acontecendo e a próxima coisa a fazer. Os detalhes técnicos continuam lá, em Detalhes.</string>
-    <string name="app_whatsnew_look_title">Visual e atualizações</string>
-    <!-- Keep "keryx-stream" and the command "hermes keryx pair" as is. "Stable" and "Edge" are release channel names. -->
-    <string name="app_whatsnew_look_text_direct">Configurações › Aparência tem novos estilos de raciocínio e cinco jeitos de passar de um chat para outro. Com um keryx-stream recente, o painel Atualizar do Gateway deixa você escolher versões Stable ou Edge. Para adicionar outro Hermes, rode hermes keryx pair nele e escaneie o código.</string>
-    <string name="app_whatsnew_look_text">Configurações › Aparência tem novos estilos de raciocínio e cinco jeitos de passar de um chat para outro. O tour e as dicas de cada área ficam em Configurações › Sobre.</string>
-    <string name="app_whatsnew_more_text">Os espaços lembram onde você estava, e um chip leva você de volta depois de um desvio. Bloqueie uma skill para que seu agente não possa alterá-la. Os modos claro e escuro guardam as próprias cores.</string>
-    <string name="app_whatsnew_more_title">Pequenos detalhes</string>
-    <string name="app_whatsnew_board_text">Os cartões agora ficam em colunas que você percorre deslizando, e você pode ter mais de um quadro.</string>
-    <string name="app_whatsnew_board_title">Missões em um quadro</string>
-    <string name="app_tour_bot_lights_text">Toque em um bot para abrir o chat dele ou segure para gerenciá-lo. Um anel pulsando indica que ele está trabalhando.</string>
+    <string name="app_whatsnew_text_direct">O Keryx funciona com o Hermes 1.0, e a maioria dos lugares não precisa mais de nada instalado nele. Veja rapidinho o resto; fica em Configurações › Sobre.</string>
+    <string name="app_whatsnew_open_title">Respostas na página</string>
+    <string name="app_whatsnew_open_text">Se você nunca escolheu um estilo, as respostas agora ficam na página, sem balão, e o rosto do seu agente aparece enquanto ele trabalha. Um estilo já escolhido permanece. Tudo fica em Configurações › Aparência: Estilo dos balões e Animação de carregamento.</string>
+    <string name="app_whatsnew_under_title">Arquivos e ajudantes</string>
+    <string name="app_whatsnew_under_text">Imagens, páginas e modelos 3D que o seu agente cria aparecem sozinhos embaixo da resposta. Os ajudantes que ele envia também aparecem ali: toque em um para ver o que ele está fazendo. Equipe mostra todos e fica no menu lateral enquanto houver algum trabalhando.</string>
+    <string name="app_whatsnew_buttons_title">Seus próprios botões</string>
+    <string name="app_whatsnew_buttons_text">Toque e segure algo que você pediu e toque em Botão para poder repetir sem o agente. Para abrir seus botões, segure o rostinho ao lado do nome do modelo.</string>
+    <string name="app_whatsnew_names_title">Nomes novos</string>
+    <string name="app_whatsnew_names_text">Execuções agora é Agenda, Missões é Tarefas, Arquivo é Pesquisa, Estaleiro é Código e Gateway é Conexão. Toque e segure uma linha de uma lista para ver o que mais dá para fazer com ela.</string>
+    <string name="app_tour_bot_lights_text">Toque em um bot para abrir o chat dele ou segure para gerenciá-lo. Os que estão trabalhando vêm primeiro.</string>
     <string name="app_tour_bot_lights_title">Seus bots</string>
 
     <!-- First-visit hints: one card the first time a place opens -->
-    <string name="app_hint_missions_title">Missões</string>
+    <string name="app_hint_missions_title">Tarefas</string>
     <string name="app_hint_missions_text">Trabalhos mais longos ficam aqui, como cartões. Seus agentes pegam e resolvem cada um, e um cartão que precisa de você sobe para o topo. Toque em + para criar um.</string>
-    <string name="app_hint_runs_title">Execuções</string>
+    <string name="app_hint_runs_title">Agenda</string>
     <string name="app_hint_runs_text">Trabalhos agendados, como um resumo matinal ou uma verificação noturna. O resultado de cada execução chega aqui. Peça ao seu agente e ele pode configurar um para você.</string>
     <string name="app_hint_bots_title">Bots</string>
     <string name="app_hint_bots_text">Cada bot é um perfil do seu Hermes, com sua própria memória, habilidades e chats. Abra um para conversar ou junte alguns num chat em grupo.</string>
-    <string name="app_hint_gateway_title">Seu gateway</string>
-    <string name="app_hint_gateway_text">Como está o Hermes ao qual você está conectado e o que há por trás dele: modelo e configurações, trabalhos, habilidades, memória e ferramentas.</string>
+    <string name="app_hint_gateway_title">Sua conexão</string>
+    <string name="app_hint_gateway_text">Como está o Hermes ao qual você está conectado e o que há por trás dele: modelo e configurações, agenda, habilidades, memória e ferramentas.</string>
     <!-- Name of a full-screen view of the agent at work. -->
-    <string name="app_hint_tapin_title">Tap-In</string>
+    <string name="app_hint_tapin_title">Ver trabalhando</string>
     <string name="app_hint_tapin_text">Seu agente trabalhando, em tela cheia: o que ele está pensando, as ferramentas que usa e os ajudantes que envia. Você também pode orientá-lo daqui.</string>
     <string name="app_hint_artifact_title">Uma página que seu agente fez</string>
     <string name="app_hint_artifact_text">Relatórios, protótipos e páginas que seu agente escreve abrem aqui, no celular. Salve ou compartilhe com os botões lá em cima.</string>
@@ -461,4 +452,58 @@
     <string name="app_bulk_restored">Restauradas: %1$d</string>
     <string name="app_bulk_deleted">Excluídas: %1$d</string>
     <string name="app_bulk_failed">%1$d não foram concluídas. %2$s</string>
+    <string name="app_crew_followed_up">Você pediu mais a %1$s — a resposta chega neste chat</string>
+    <string name="app_crew_paused">Novos ajudantes estão em espera. Os que já estão trabalhando terminam a tarefa.</string>
+    <string name="app_crew_unpaused">Novos ajudantes podem sair de novo</string>
+    <plurals name="app_crew_landed">
+        <item quantity="one">%d ajudante terminou</item>
+        <item quantity="other">%d ajudantes terminaram</item>
+    </plurals>
+    <string name="app_crew_landed_failed">%1$s · %2$d falharam</string>
+    <string name="app_helper_refine_goal">Refinando memória e habilidades</string>
+    <plurals name="h37_helpers">
+        <item quantity="one">%d ajudante</item>
+        <item quantity="other">%d ajudantes</item>
+    </plurals>
+    <plurals name="h37_helpers_working">
+        <item quantity="one">%d ajudante trabalhando</item>
+        <item quantity="other">%d ajudantes trabalhando</item>
+    </plurals>
+    <plurals name="h37_steps">
+        <item quantity="one">%d passo</item>
+        <item quantity="other">%d passos</item>
+    </plurals>
+    <string name="h37_done">%d concluídos</string>
+    <string name="h37_review">REVISÃO</string>
+    <string name="h37_fan_out">Toque para abrir em leque</string>
+    <string name="h37_braid_again">Trançar de novo</string>
+    <string name="h37_picked_up">Retomado</string>
+    <string name="h37_crew">Equipe</string>
+    <string name="h37_unfold">Toque para expandir</string>
+    <string name="h37_ask_more">Pergunte mais</string>
+    <string name="h37_asked">Perguntado a %1$s: %2$s</string>
+    <string name="h37_asked_helper">um ajudante</string>
+    <string name="h37_crew_pause">Pausar novos ajudantes</string>
+    <string name="h37_crew_pause_sub">Os que estão rodando terminam o trabalho</string>
+    <string name="h37_crew_empty">Nenhum ajudante trabalhando agora.</string>
+    <string name="h37_crew_untitled">Uma conversa</string>
+    <string name="h37_crew_working">%d trabalhando</string>
+    <string name="h37_crew_waiting">%d aguardando</string>
+    <string name="h37_crew_waits">Aguardando seus ajudantes</string>
+    <string name="h37_crew_stop_all">Parar todos os ajudantes</string>
+    <string name="h37_crew_stop_all_sub">Pergunta antes</string>
+    <string name="h37_crew_stop_all_body">Cada um para onde está. Os chats que os enviaram continuam com o que têm até agora.</string>
+    <string name="h37_crew_stopped_all">Todos os ajudantes foram parados</string>
+    <string name="h37_crew_read">Ler</string>
+    <string name="h37_crew_done_in">Concluído em %1$s</string>
+    <string name="h37_crew_open_chat">Abrir o chat completo dele</string>
+    <string name="h37_crew_no_answer">Ele não deixou nenhuma resposta escrita.</string>
+    <string name="h37_crew_stop_all_title">Parar todos os ajudantes?</string>
+    <string name="h37_crew_stopped_some">%1$d de %2$d ajudantes parados. Os outros já tinham terminado ou pertencem a outro app.</string>
+    <string name="app_mission_done">Tarefa concluída</string>
+    <string name="app_mission_blocked">Tarefa bloqueada, precisa de você</string>
+    <string name="app_mission_paused">Tarefa pausada</string>
+    <string name="app_mission_gave_up">Tarefa abandonada</string>
+    <string name="app_mission_blocked_ask">Tarefa bloqueada, precisa de algo seu</string>
+    <string name="widget_locked_open">Bloqueado · abra o Keryx para ler</string>
 </resources>

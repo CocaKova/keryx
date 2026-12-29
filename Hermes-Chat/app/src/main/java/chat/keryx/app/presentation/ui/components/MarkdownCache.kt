@@ -6,8 +6,27 @@ import com.mikepenz.markdown.model.ReferenceLinkHandlerImpl
 import com.mikepenz.markdown.model.State
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import org.intellij.markdown.flavours.MarkdownFlavourDescriptor
 import org.intellij.markdown.flavours.gfm.GFMFlavourDescriptor
 import org.intellij.markdown.parser.MarkdownParser
+import org.intellij.markdown.parser.sequentialparsers.SequentialParser
+import org.intellij.markdown.parser.sequentialparsers.SequentialParserManager
+import org.intellij.markdown.parser.sequentialparsers.impl.MathParser
+
+/**
+ * GitHub markdown without its `$…$` formula rule. Formulas are already typeset or turned into
+ * Unicode before a body gets here ([chat.keryx.core.protocol.MathUnicode]), so all that rule could
+ * still catch was money: in `**$100/hr** now; before that **$75/hr**` it took everything between
+ * the two dollars as one formula, the inner `**` with it, and the whole line came out bold.
+ */
+internal class ChatFlavour : GFMFlavourDescriptor() {
+    override val sequentialParserManager: SequentialParserManager = object : SequentialParserManager() {
+        private val parsers = gfmParsers().filterNot { it is MathParser }
+        override fun getParserSequence(): List<SequentialParser> = parsers
+    }
+
+    private fun gfmParsers(): List<SequentialParser> = super.sequentialParserManager.getParserSequence()
+}
 
 /**
  * Parsed markdown, kept (2.8 — "a long message lags when I swipe up").
@@ -32,7 +51,7 @@ object MarkdownCache {
      *  (3.0 perf). The library keys its parsed state on both, so a `GFMFlavourDescriptor()`
      *  written at the call made a new parser and re-parsed the text on every recomposition: the
      *  streaming bubble's settled paragraphs, on every tick of every turn. Pure, so shared. */
-    internal val flavour = GFMFlavourDescriptor()
+    internal val flavour: MarkdownFlavourDescriptor = ChatFlavour()
     internal val parser = MarkdownParser(flavour)
 
     private val cache = object : LinkedHashMap<String, State.Success>(32, 0.75f, true) {

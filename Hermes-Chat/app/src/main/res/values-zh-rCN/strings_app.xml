@@ -29,7 +29,7 @@
     <string name="app_link_ok">Hermes Link 正常 — %1$s</string>
     <string name="app_link_failed">Hermes Link 失败：%1$s</string>
     <string name="app_connection_error">连接错误</string>
-    <string name="app_link_up_api_down">Hermes Link 已连接，但其背后的 Hermes API 服务器没有运行，所以任务和运行无法加载。请在 ~/.hermes/.env 中设置 API_SERVER_ENABLED=true 和 API_SERVER_KEY，然后重启网关。</string>
+    <string name="app_link_up_api_down">Hermes Link 已连接，但其背后的 Hermes API 服务器没有运行，所以任务和定时无法加载。请在 ~/.hermes/.env 中设置 API_SERVER_ENABLED=true 和 API_SERVER_KEY，然后重启网关。</string>
 
     <string name="app_pinned">已置顶</string>
     <string name="app_pinned_named">已置顶“%1$s”</string>
@@ -131,11 +131,13 @@
     <string name="app_export_unreadable">导出的内容无法读取。</string>
 
     <string name="app_unsaved">已从收藏中移除</string>
-    <string name="app_saved">已收藏 — 可在归档中找到</string>
+    <string name="app_saved">已收藏 — 可在搜索中找到</string>
     <string name="app_pet_adopt_failed">无法领养 %1$s</string>
 
     <string name="app_channel_messages">消息</string>
     <string name="app_channel_messages_desc">来自你的 Hermes 智能体和房间的新消息</string>
+    <string name="app_channel_messages_locked">消息（应用锁已开启）</string>
+    <string name="app_channel_messages_locked_desc">应用锁开启时的新消息。锁屏只显示谁发来的，不显示内容。</string>
     <string name="app_notify_you">你</string>
     <string name="app_notify_title_failed">%1$s · 回合失败</string>
     <string name="app_notify_reply">回复</string>
@@ -224,49 +226,42 @@
     <string name="app_tour_lenses_text">把列表筛选为等你处理、正在运行或未读的会话。</string>
     <string name="app_tour_missions_title">任务</string>
     <string name="app_tour_missions_text">以看板卡片的形式把较长的工作交给智能体。它会逐一处理，需要你时会来问你。</string>
-    <string name="app_tour_runs_title">运行</string>
+    <string name="app_tour_runs_title">定时</string>
     <string name="app_tour_runs_text">定时作业，以及每次运行的结果。</string>
     <string name="app_tour_bots_title">机器人</string>
     <string name="app_tour_bots_text">你的智能体的其他配置档。每个都有自己的记忆、技能和聊天。</string>
-    <string name="app_tour_archive_title">归档</string>
+    <string name="app_tour_archive_title">搜索</string>
     <string name="app_tour_archive_text">说过的一切都在这里，可在手机上搜索，网关离线时也可以。</string>
-    <string name="app_tour_gateway_title">你的网关</string>
-    <string name="app_tour_gateway_text_demo">连接你自己的 Hermes 后，这里会显示连接、模型和版本。你刚才看到的一切在真实网关上都一样：连上你的网关就能用。</string>
-    <string name="app_tour_gateway_text">连接、模型和 Hermes 版本。点按进入网关；齿轮打开设置，导览也在那里。</string>
-    <string name="app_tour_gateway_text_direct">连接、模型和 Hermes 版本。点按进入网关；齿轮打开设置，导览也在那里。有不止一个 Hermes？添加后可在这里切换。</string>
+    <string name="app_tour_gateway_title">你的连接</string>
+    <string name="app_tour_gateway_text_demo">连接你自己的 Hermes 后，这里会显示连接和模型。你刚才看到的一切在真实网关上都一样：连上你的网关就能用。</string>
+    <string name="app_tour_gateway_text">你的智能体及其连接。点这里打开它的页面；设置在底部栏里，本导览也在那里。</string>
+    <string name="app_tour_gateway_text_direct">连接和模型。点这里打开你的智能体的页面；设置在底部栏里，本导览也在那里。有不止一个 Hermes？添加后可在这里切换。</string>
     <string name="app_tour_cta_connect">连接你的网关</string>
     <string name="app_tour_cta_add_gateway">添加网关</string>
 
-    <string name="app_whatsnew_title">Keryx 3.0 新功能</string>
+    <string name="app_whatsnew_title">Keryx 3.2 新功能</string>
     <string name="app_whatsnew_text">快速看看有哪些变化。也可以跳过：它一直在 设置 › 关于 中。</string>
-    <string name="app_whatsnew_point_title">问问东西在哪</string>
-    <string name="app_whatsnew_point_text">问智能体“我的定时作业在哪？”，它就能在手机上直接指给你看。你的网关需要 keryx-stream 0.6 或更新版本。</string>
-    <string name="app_whatsnew_memory_title">聊天记忆</string>
-    <string name="app_whatsnew_memory_text">模型旁边的圆环现在会显示此聊天还能容纳多少条回复，而且只在需要时显示。点按查看是什么在占用空间。</string>
-    <string name="app_whatsnew_drawer_title">重新设计的侧边栏</string>
-    <string name="app_whatsnew_drawer_text_direct">每个聊天都有自己的颜色和标记，圆环标出正在工作的聊天，这些筛选器可以把列表缩小到需要你处理的内容。</string>
-    <string name="app_whatsnew_drawer_text">每个聊天都有自己的颜色和标记，圆环标出正在工作的聊天。</string>
-    <string name="app_whatsnew_cards_title">通俗易懂的卡片</string>
-    <string name="app_whatsnew_cards_text">任务卡片现在一打开就显示进展和下一步要做的事。技术细节仍在“详情”下面。</string>
-    <string name="app_whatsnew_look_title">外观与更新</string>
-    <string name="app_whatsnew_look_text_direct">设置 › 外观 里有新的思考样式，以及五种切换聊天的动画。使用较新的 keryx-stream 时，网关的“更新”面板可以选择 Stable 或 Edge 版本。要添加另一个 Hermes，请在它上面运行 hermes keryx pair 并扫描配对码。</string>
-    <string name="app_whatsnew_look_text">设置 › 外观 里有新的思考样式，以及五种切换聊天的动画。导览和各处提示在 设置 › 关于 中。</string>
-    <string name="app_whatsnew_more_text">各个页面会记住你看到哪里，绕到别处后有个小标签带你回去。锁定技能后，智能体就无法修改它。浅色和深色模式各自保留自己的颜色。</string>
-    <string name="app_whatsnew_more_title">小改进</string>
-    <string name="app_whatsnew_board_text">卡片现在按列排放，左右滑动切换，而且你可以拥有多个看板。</string>
-    <string name="app_whatsnew_board_title">看板上的任务</string>
-    <string name="app_tour_bot_lights_text">点按机器人打开它的聊天，长按可管理它。呼吸的光环表示它正在工作。</string>
+    <string name="app_whatsnew_text_direct">Keryx 可以配合 Hermes 1.0 使用，大多数页面不再需要在 Hermes 上另外安装任何东西。下面快速看看其他变化；它一直在 设置 › 关于 中。</string>
+    <string name="app_whatsnew_open_title">回复直接显示在页面上</string>
+    <string name="app_whatsnew_open_text">如果你从没选过样式，回复现在会不带气泡地直接显示在页面上，智能体工作时会显示它自己的脸。选过的样式保持不变。两项都在 设置 › 外观 中：“气泡样式”和“加载动画”。</string>
+    <string name="app_whatsnew_under_title">文件和助手</string>
+    <string name="app_whatsnew_under_text">智能体生成的图片、网页和 3D 模型会自动显示在它的回复下方。它派出的助手也会显示在那里：点按其中一个，即可查看它在做什么。“助手团”会列出全部助手，只要有助手在工作，就能在侧边栏里找到它。</string>
+    <string name="app_whatsnew_buttons_title">你自己的按钮</string>
+    <string name="app_whatsnew_buttons_text">长按你提过的请求，再点按“按钮”，以后不用智能体也能再次运行。要打开你的按钮，请长按模型名称旁的小脸。</string>
+    <string name="app_whatsnew_names_title">新名称</string>
+    <string name="app_whatsnew_names_text">“运行”现在叫“定时”，“归档”叫“搜索”，“船坞”叫“代码”，“网关”叫“连接”。长按列表中的一行，可以看到还能对它做什么。</string>
+    <string name="app_tour_bot_lights_text">点按机器人打开它的聊天，长按可管理它。正在工作的排在前面。</string>
     <string name="app_tour_bot_lights_title">你的机器人</string>
 
     <string name="app_hint_missions_title">任务</string>
     <string name="app_hint_missions_text">较长的工作以卡片形式放在这里。智能体会领取并逐一处理，需要你的卡片会移到最上面。点按 + 来分配一项。</string>
-    <string name="app_hint_runs_title">运行</string>
+    <string name="app_hint_runs_title">定时</string>
     <string name="app_hint_runs_text">按计划执行的工作，比如晨间简报或夜间检查。每次运行的结果都会出现在这里。告诉智能体，它就能帮你设置一个。</string>
     <string name="app_hint_bots_title">机器人</string>
     <string name="app_hint_bots_text">每个机器人都是你的 Hermes 的一个配置档，有自己的记忆、技能和聊天。打开一个与它对话，或把几个放进群聊。</string>
-    <string name="app_hint_gateway_title">你的网关</string>
-    <string name="app_hint_gateway_text">你连接的 Hermes 运行状况如何，以及它背后有什么：模型和设置、工作、技能、记忆和工具。</string>
-    <string name="app_hint_tapin_title">Tap-In</string>
+    <string name="app_hint_gateway_title">你的连接</string>
+    <string name="app_hint_gateway_text">你连接的 Hermes 运行状况如何，以及它背后有什么：模型和设置、定时、技能、记忆和工具。</string>
+    <string name="app_hint_tapin_title">观看工作过程</string>
     <string name="app_hint_tapin_text">全屏查看智能体工作：它在想什么、运行了哪些工具、派出了哪些助手。你也可以在这里引导它。</string>
     <string name="app_hint_artifact_title">智能体制作的页面</string>
     <string name="app_hint_artifact_text">智能体写的报告、草图和页面会在手机上的这里打开。用顶部的按钮保存或分享。</string>
@@ -282,4 +277,54 @@
     <string name="app_bulk_restored">已恢复：%1$d</string>
     <string name="app_bulk_deleted">已删除：%1$d</string>
     <string name="app_bulk_failed">%1$d 个未完成。%2$s</string>
+    <string name="app_crew_followed_up">已向%1$s追问——回答会出现在这个聊天里</string>
+    <string name="app_crew_paused">新助手暂停派出。正在工作的助手会完成手头的任务。</string>
+    <string name="app_crew_unpaused">可以再次派出新助手</string>
+    <plurals name="app_crew_landed">
+        <item quantity="other">%d 个助手已完成</item>
+    </plurals>
+    <string name="app_crew_landed_failed">%1$s · %2$d 个失败</string>
+    <string name="app_helper_refine_goal">正在完善记忆和技能</string>
+    <plurals name="h37_helpers">
+        <item quantity="other">%d 个助手</item>
+    </plurals>
+    <plurals name="h37_helpers_working">
+        <item quantity="other">%d 个助手在工作</item>
+    </plurals>
+    <plurals name="h37_steps">
+        <item quantity="other">%d 步</item>
+    </plurals>
+    <string name="h37_done">%d 个完成</string>
+    <string name="h37_review">审阅</string>
+    <string name="h37_fan_out">点按展开</string>
+    <string name="h37_braid_again">重新编起</string>
+    <string name="h37_picked_up">已重新接手</string>
+    <string name="h37_crew">助手团</string>
+    <string name="h37_unfold">点按展开</string>
+    <string name="h37_ask_more">继续追问</string>
+    <string name="h37_asked">已问 %1$s：%2$s</string>
+    <string name="h37_asked_helper">一个助手</string>
+    <string name="h37_crew_pause">暂停新助手</string>
+    <string name="h37_crew_pause_sub">运行中的会完成工作</string>
+    <string name="h37_crew_empty">现在没有助手在工作。</string>
+    <string name="h37_crew_untitled">一个对话</string>
+    <string name="h37_crew_working">%d 个工作中</string>
+    <string name="h37_crew_waiting">%d 个等待中</string>
+    <string name="h37_crew_waits">正在等待它的助手</string>
+    <string name="h37_crew_stop_all">停止所有助手</string>
+    <string name="h37_crew_stop_all_sub">会先询问</string>
+    <string name="h37_crew_stop_all_body">每个助手都会停在当前位置。派出它们的聊天会用目前已有的内容继续。</string>
+    <string name="h37_crew_stopped_all">已停止所有助手</string>
+    <string name="h37_crew_read">阅读</string>
+    <string name="h37_crew_done_in">用时 %1$s 完成</string>
+    <string name="h37_crew_open_chat">打开完整聊天</string>
+    <string name="h37_crew_no_answer">它没有留下书面答复。</string>
+    <string name="h37_crew_stop_all_title">停止所有助手？</string>
+    <string name="h37_crew_stopped_some">已停止 %2$d 个助手中的 %1$d 个。其余的已经完成，或属于其他应用。</string>
+    <string name="app_mission_done">任务完成</string>
+    <string name="app_mission_blocked">任务受阻，等你处理</string>
+    <string name="app_mission_paused">任务已暂停</string>
+    <string name="app_mission_gave_up">任务已放弃</string>
+    <string name="app_mission_blocked_ask">任务受阻，需要你提供一些东西</string>
+    <string name="widget_locked_open">已锁定 · 打开 Keryx 阅读</string>
 </resources>

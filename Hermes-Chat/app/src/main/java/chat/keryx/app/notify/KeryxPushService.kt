@@ -38,9 +38,10 @@ class KeryxPushService : PushService() {
     }
 
     override fun onMessage(message: PushMessage, instance: String) {
-        val roomId = pushedRoomId(message.content.decodeToString())
+        val body = message.content.decodeToString()
+        val roomId = pushedRoomId(body)
         android.util.Log.i("KeryxPush", "push received (room=${roomId?.take(12)})")
-        enqueuePushSync(applicationContext, roomId)
+        enqueuePushSync(applicationContext, roomId, pushedEventId(body))
     }
 
     override fun onRegistrationFailed(reason: FailedReason, instance: String) {
@@ -68,11 +69,24 @@ internal fun pushedRoomId(body: String): String? = runCatching {
     ((obj["notification"] ?: obj).jsonObject["room_id"] as? JsonPrimitive)?.content
 }.getOrNull()
 
-/** Wake the sync for a pushed room. One queue per room so a burst coalesces instead of stacking. */
-internal fun enqueuePushSync(context: Context, roomId: String?) {
+/** event_id from the same body: the message this push is about (the format is `event_id_only`). */
+internal fun pushedEventId(body: String): String? = runCatching {
+    val obj = Json.parseToJsonElement(body).jsonObject
+    ((obj["notification"] ?: obj).jsonObject["event_id"] as? JsonPrimitive)?.content
+}.getOrNull()
+
+/** Wake the sync for a pushed room. One queue per room so a burst coalesces instead of stacking
+ *  (REPLACE: the newest push wins, and it names the newest event). */
+internal fun enqueuePushSync(context: Context, roomId: String?, eventId: String? = null) {
     val work = OneTimeWorkRequestBuilder<PushSyncWorker>()
         .setExpedited(OutOfQuotaPolicy.RUN_AS_NON_EXPEDITED_WORK_REQUEST)
-        .setInputData(workDataOf(PushSyncWorker.KEY_ROOM_ID to roomId))
+        .setInputData(
+            workDataOf(
+                PushSyncWorker.KEY_ROOM_ID to roomId,
+                PushSyncWorker.KEY_EVENT_ID to eventId,
+                PushSyncWorker.KEY_PUSHED_AT to System.currentTimeMillis(),
+            ),
+        )
         .build()
     WorkManager.getInstance(context).enqueueUniqueWork(
         "keryx-push-sync-${roomId ?: "any"}", ExistingWorkPolicy.REPLACE, work,
@@ -119,8 +133,16 @@ class PushSyncWorker(
         if (roomId == null) return Result.success() // badge-only push: the sync poke was the point
         if (app.isForeground && app.openRoomId == roomId) return Result.success()
 
+        // Wait for THE pushed message, not just any newest row: the store's last row is there at
+        // once, before sync has delivered the push's event, and the shade then repeated the
+        // PREVIOUS message. By event id when the push named one; else only a row no older than
+        // the push (less a margin for clock skew). Nothing of the kind in time → no notice.
+        val eventId = inputData.getString(KEY_EVENT_ID)?.takeIf { it.isNotBlank() }
+        val floor = inputData.getLong(KEY_PUSHED_AT, System.currentTimeMillis()) - PUSH_SKEW_MS
         val message = withTimeoutOrNull(SYNC_WAIT_MS) {
-            app.transport.getMessages(roomId, 1).first { it.isNotEmpty() }.lastOrNull()
+            app.transport.getMessages(roomId, PEEK_ROWS)
+                .first { rows -> PushPick.pick(rows, eventId, floor, id = { it.id }, at = { it.timestamp }) != null }
+                .let { rows -> PushPick.pick(rows, eventId, floor, id = { it.id }, at = { it.timestamp }) }
         }
         if (message == null || message.sender == SenderType.ME) return Result.success()
         val roomName = withTimeoutOrNull(2_000L) {
@@ -149,7 +171,24 @@ class PushSyncWorker(
 
     companion object {
         const val KEY_ROOM_ID = "roomId"
+        const val KEY_EVENT_ID = "eventId"
+        const val KEY_PUSHED_AT = "pushedAt"
+        /** Rows looked through for the pushed event (a burst may land a few at once). */
+        private const val PEEK_ROWS = 8
+        /** With no event id: how much older than the push a row may be and still be its message. */
+        private const val PUSH_SKEW_MS = 120_000L
         // Long enough for a cold process + initial sync round-trip on mobile data.
         private const val SYNC_WAIT_MS = 25_000L
     }
+}
+
+/**
+ * Which stored row a push is about (pure, pinned by a JVM test). [rows] are oldest first. With an
+ * [eventId], only that row; without one, the newest row stamped at or after [floor]. Null = not
+ * synced yet (keep waiting) — never "the last row, whatever it is".
+ */
+internal object PushPick {
+    fun <T> pick(rows: List<T>, eventId: String?, floor: Long, id: (T) -> String, at: (T) -> Long): T? =
+        if (eventId != null) rows.lastOrNull { id(it) == eventId }
+        else rows.lastOrNull { at(it) >= floor }
 }

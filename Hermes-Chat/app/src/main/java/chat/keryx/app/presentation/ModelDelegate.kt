@@ -56,8 +56,9 @@ class ModelDelegate(
 
     /** Forget the catalog: it described another room's session. The pill falls back to the
      *  caps probe's model until the picker is opened and re-fetches for this room. A read still
-     *  in flight is dropped with it: it was asked for the room being left. */
-    fun clear() { _catalog.value = null; catalogRoomId = null; fetchedAt = 0L; generation++ }
+     *  in flight is dropped with it: it was asked for the room being left — and so is its
+     *  loading mark, or the next room's refresh returned early on a read nobody would land. */
+    fun clear() { _catalog.value = null; catalogRoomId = null; fetchedAt = 0L; generation++; _loading.value = false }
 
     /** [clear] on entering [roomId] — unless the catalog held is already that room's: a new
      *  chat's sticky switch can be [adopt]ed before the room change that opens the chat lands. */
@@ -77,6 +78,7 @@ class ModelDelegate(
         // Another room is open now: its pill must not read this chat's route.
         if (currentRoomId() != roomId) return
         generation++
+        _loading.value = false // a read in flight is dropped (see [clear])
         _catalog.value = catalog.copy(model = model, provider = provider)
         catalogRoomId = roomId
         fetchedAt = System.currentTimeMillis()
@@ -114,7 +116,8 @@ class ModelDelegate(
                 if (gen != generation) return@onSuccess
                 _catalog.value = it; catalogRoomId = roomId; fetchedAt = System.currentTimeMillis()
             }.onFailure { android.util.Log.w("KeryxModel", "catalog: ${it.message}") }
-            _loading.value = false
+            // A dropped read's mark was already lowered; a newer read may own it now.
+            if (gen == generation) _loading.value = false
         }
     }
 
@@ -146,23 +149,26 @@ class ModelDelegate(
                         out.deferred -> {
                             remember(choice)
                             toast(KeryxText.get(if (global) R.string.app_model_deferred_global else R.string.app_model_deferred, out.model))
-                            _catalog.value = _catalog.value?.copy(
-                                model = out.model.ifBlank { choice.name }, provider = choice.provider,
-                            )
+                            showSwitched(roomId, out.model.ifBlank { choice.name }, choice.provider)
                             refreshReasoningCaps() // the session's ladder belongs to the new brain
                         }
                         else -> {
                             remember(choice)
                             toast(KeryxText.get(if (global) R.string.app_model_switched_global else R.string.app_model_switched, out.model))
-                            _catalog.value = _catalog.value?.copy(
-                                model = out.model.ifBlank { choice.name }, provider = choice.provider,
-                            )
+                            showSwitched(roomId, out.model.ifBlank { choice.name }, choice.provider)
                             refreshReasoningCaps() // the session's ladder belongs to the new brain
                         }
                     }
                 }
                 .onFailure { toast(KeryxText.get(R.string.app_model_switch_refused, it.message?.take(80).orEmpty())) }
         }
+    }
+
+    /** The switch landed: the pill shows it — if [roomId]'s catalog is still the one held. The
+     *  answer comes back after a round trip, and by then another room may be open. */
+    private fun showSwitched(roomId: String, model: String, provider: String) {
+        if (currentRoomId() != roomId || catalogRoomId != roomId) return
+        _catalog.value = _catalog.value?.copy(model = model, provider = provider)
     }
 
     private val direct get() = transport as? chat.keryx.app.transport.direct.DirectTransport

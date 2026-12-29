@@ -482,4 +482,15 @@ class TheaterTest {
         assertTrue(stored.hasRecord)
     }
 
+    @Test
+    fun `a landed wing rebuilt from the saved report is still a door`() {
+        val named = chat.keryx.core.model.Delegation(key = "sa-0-198e5cfa", state = chat.keryx.core.model.DelegationState.DONE)
+        assertTrue(named.hasRecord)
+        val answered = chat.keryx.core.model.Delegation(key = "deleg_x#0", state = chat.keryx.core.model.DelegationState.DONE, summary = "done")
+        assertTrue(answered.hasRecord)
+        val bare = chat.keryx.core.model.Delegation(key = "deleg_x#0", state = chat.keryx.core.model.DelegationState.DONE)
+        assertFalse(bare.hasRecord)
+        assertFalse(bare.canLookUp)
+    }
+
 }

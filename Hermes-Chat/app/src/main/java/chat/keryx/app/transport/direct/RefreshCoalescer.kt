@@ -1,5 +1,6 @@
 package chat.keryx.app.transport.direct
 
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -34,10 +35,29 @@ class RefreshCoalescer(
         synchronized(this) {
             if (job?.isActive == true) return
             job = scope.launch {
-                while (dirty.getAndSet(false)) {
-                    refresh()
-                    if (foreground.value) delay(foregroundFloorMs)
-                    else withTimeoutOrNull(backgroundFloorMs) { foreground.first { it } }
+                while (true) {
+                    while (dirty.getAndSet(false)) {
+                        // One failed read must not end the loop: the pokes behind it would find
+                        // the job gone quiet and wait for the next one to land.
+                        try {
+                            refresh()
+                        } catch (e: CancellationException) {
+                            throw e
+                        } catch (_: Exception) {
+                            // The next poke reads again; the floor still holds.
+                        }
+                        if (foreground.value) delay(foregroundFloorMs)
+                        else withTimeoutOrNull(backgroundFloorMs) { foreground.first { it } }
+                    }
+                    // Done only when no poke is waiting, decided under the lock [poke] takes: a
+                    // poke between the last check and the job's end found it still "active" and
+                    // trusted it to serve the poke — and it never did.
+                    synchronized(this@RefreshCoalescer) {
+                        if (!dirty.get()) {
+                            job = null
+                            return@launch
+                        }
+                    }
                 }
             }
         }

@@ -24,7 +24,7 @@
     <string name="p2_story_stopped">%1$s liep tegen een probleem aan en is gestopt</string>
     <string name="p2_story_working">%1$s werkt hieraan</string>
     <string name="p2_story_last_sign">laatste teken van leven %1$s</string>
-    <string name="p2_story_waiting_dependency">Wacht tot een andere missie eerst klaar is</string>
+    <string name="p2_story_waiting_dependency">Wacht tot een andere taak eerst klaar is</string>
     <string name="p2_story_paused_moment">Even gepauzeerd. Gaat vanzelf verder</string>
     <string name="p2_story_paused">Gepauzeerd</string>
     <string name="p2_story_ready">Klaar. %1$s pakt hem hierna op</string>
@@ -52,7 +52,7 @@
     <string name="p2_story_ev_timed_out">Tijd op</string>
     <string name="p2_story_ev_gave_up">Opgegeven na meerdere pogingen</string>
     <string name="p2_story_ev_reclaimed">Gestopt en terug in de rij gezet</string>
-    <string name="p2_story_ev_dependency">Wacht op een andere missie</string>
+    <string name="p2_story_ev_dependency">Wacht op een andere taak</string>
     <string name="p2_story_ev_assigned">Overgedragen</string>
     <string name="p2_story_ev_commented">Notitie toegevoegd</string>
     <string name="p2_story_ev_edited">Bewerkt</string>
@@ -153,7 +153,7 @@
     <string name="p2_core_effort_ultra">Ultra</string>
     <string name="p2_core_err_generic">Er ging iets mis in het contact met de gateway.</string>
     <string name="p2_core_err_404">De gateway biedt dit niet aan (HTTP 404). Hij heeft de keryx-stream-plug-in nodig; controleer of die aanstaat en of je Hermes Link-URL ernaar wijst.</string>
-    <string name="p2_core_err_auth">De gateway weigerde de aanmelding (HTTP %1$d). Meld je opnieuw aan via Instellingen → Gateways.</string>
+    <string name="p2_core_err_auth">De gateway weigerde de aanmelding (HTTP %1$d). Meld je opnieuw aan via Instellingen → Verbinding.</string>
     <string name="p2_core_err_server">De gateway kreeg een fout (HTTP %1$d). Het log vertelt wat er gebeurde.</string>
     <string name="p2_core_err_no_host">Kan de gateway niet vinden. Controleer je verbinding (en Tailscale, als je dat gebruikt).</string>
     <string name="p2_core_err_refused">De gateway antwoordt niet. Draait Hermes?</string>

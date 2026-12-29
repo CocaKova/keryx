@@ -29,7 +29,7 @@
     <string name="app_link_ok">Hermes Link OK – %1$s</string>
     <string name="app_link_failed">Hermes Link epäonnistui: %1$s</string>
     <string name="app_connection_error">yhteysvirhe</string>
-    <string name="app_link_up_api_down">Hermes Link toimii, mutta sen takana oleva Hermesin API-palvelin ei ole käynnissä, joten Tehtävät ja Ajot eivät lataudu. Aseta API_SERVER_ENABLED=true ja API_SERVER_KEY tiedostoon ~/.hermes/.env ja käynnistä yhdyskäytävä uudelleen.</string>
+    <string name="app_link_up_api_down">Hermes Link toimii, mutta sen takana oleva Hermesin API-palvelin ei ole käynnissä, joten Tehtävät ja Aikataulu eivät lataudu. Aseta API_SERVER_ENABLED=true ja API_SERVER_KEY tiedostoon ~/.hermes/.env ja käynnistä yhdyskäytävä uudelleen.</string>
 
     <string name="app_pinned">Kiinnitetty</string>
     <string name="app_pinned_named">Kiinnitetty: “%1$s”</string>
@@ -131,11 +131,13 @@
     <string name="app_export_unreadable">Vienti palautui lukukelvottomana.</string>
 
     <string name="app_unsaved">Poistettu tallennetuista</string>
-    <string name="app_saved">Tallennettu – löydät sen Arkistosta</string>
+    <string name="app_saved">Tallennettu – löydät sen Hausta</string>
     <string name="app_pet_adopt_failed">adoptointi epäonnistui: %1$s</string>
 
     <string name="app_channel_messages">Viestit</string>
     <string name="app_channel_messages_desc">Uudet viestit Hermes-agenteiltasi ja huoneistasi</string>
+    <string name="app_channel_messages_locked">Viestit (sovelluslukko päällä)</string>
+    <string name="app_channel_messages_locked_desc">Uudet viestit, kun sovelluslukko on päällä. Lukitusnäyttö näyttää, kuka kirjoitti, ei mitä.</string>
     <string name="app_notify_you">Sinä</string>
     <string name="app_notify_title_failed">%1$s · vuoro epäonnistui</string>
     <string name="app_notify_reply">Vastaa</string>
@@ -226,49 +228,42 @@
     <string name="app_tour_lenses_text">Rajaa lista istuntoihin, jotka odottavat sinua, ovat käynnissä juuri nyt tai ovat lukemattomia.</string>
     <string name="app_tour_missions_title">Tehtävät</string>
     <string name="app_tour_missions_text">Anna agentillesi pidempiä töitä kortteina taululla. Se käy ne läpi ja kysyy, kun tarvitsee sinua.</string>
-    <string name="app_tour_runs_title">Ajot</string>
+    <string name="app_tour_runs_title">Aikataulu</string>
     <string name="app_tour_runs_text">Ajastetut työt ja mitä kukin ajo sai selville.</string>
     <string name="app_tour_bots_title">Botit</string>
     <string name="app_tour_bots_text">Agenttisi muut profiilit. Kullakin on oma muisti, taidot ja keskustelut.</string>
-    <string name="app_tour_archive_title">Arkisto</string>
+    <string name="app_tour_archive_title">Haku</string>
     <string name="app_tour_archive_text">Kaikki koskaan sanottu, haettavissa puhelimessa, vaikka yhdyskäytävä olisi alhaalla.</string>
-    <string name="app_tour_gateway_title">Yhdyskäytäväsi</string>
-    <string name="app_tour_gateway_text_demo">Omalla Hermesilläsi tässä näkyvät yhteys, malli ja versio. Kaikki juuri näkemäsi toimii samoin oikealla yhdyskäytävällä: yhdistä omasi, niin se on käytössä.</string>
-    <string name="app_tour_gateway_text">Yhteys, malli ja Hermesin versio. Napauta avataksesi Yhdyskäytävän; ratas avaa Asetukset, josta löytyy myös tämä kierros.</string>
-    <string name="app_tour_gateway_text_direct">Yhteys, malli ja Hermesin versio. Napauta avataksesi Yhdyskäytävän; ratas avaa Asetukset, josta löytyy myös tämä kierros. Onko sinulla useampi Hermes? Lisää se ja vaihda niiden välillä täällä.</string>
+    <string name="app_tour_gateway_title">Yhteytesi</string>
+    <string name="app_tour_gateway_text_demo">Omalla Hermesilläsi tässä näkyvät yhteys ja malli. Kaikki juuri näkemäsi toimii samoin oikealla yhdyskäytävällä: yhdistä omasi, niin se on käytössä.</string>
+    <string name="app_tour_gateway_text">Agenttisi ja sen yhteys. Napauta tästä sen sivulle; Asetukset ovat alhaalla telakassa, ja siellä on myös tämä esittely.</string>
+    <string name="app_tour_gateway_text_direct">Yhteys ja malli. Napauta tästä agenttisi sivulle; Asetukset ovat alareunan palkissa, ja siellä on myös tämä kierros. Onko sinulla useampi Hermes? Lisää se ja vaihda niiden välillä täällä.</string>
     <string name="app_tour_cta_connect">Yhdistä yhdyskäytäväsi</string>
     <string name="app_tour_cta_add_gateway">Lisää yhdyskäytävä</string>
 
-    <string name="app_whatsnew_title">Uutta Keryx 3.0:ssa</string>
+    <string name="app_whatsnew_title">Uutta Keryx 3.2:ssa</string>
     <string name="app_whatsnew_text">Pikakatsaus muutoksiin. Voit ohittaa sen: se löytyy kohdasta Asetukset › Tietoja.</string>
-    <string name="app_whatsnew_point_title">Kysy, missä jokin on</string>
-    <string name="app_whatsnew_point_text">Kysy agentiltasi \"missä ajastetut työni ovat?\", niin se voi osoittaa paikan suoraan puhelimessa. Yhdyskäytäväsi tarvitsee keryx-stream 0.6:n tai uudemman.</string>
-    <string name="app_whatsnew_memory_title">Keskustelun muisti</string>
-    <string name="app_whatsnew_memory_text">Mallin vieressä oleva rengas kertoo nyt, montako vastausta tähän keskusteluun vielä mahtuu, ja vain silloin kun sillä on väliä. Napauta sitä nähdäksesi, mikä tilaa käyttää.</string>
-    <string name="app_whatsnew_drawer_title">Uudistettu sivuvalikko</string>
-    <string name="app_whatsnew_drawer_text_direct">Jokaisella keskustelulla on oma värinsä ja merkkinsä, rengas näyttää työssä olevat, ja nämä suodattimet rajaavat listan siihen, mikä tarvitsee sinua.</string>
-    <string name="app_whatsnew_drawer_text">Jokaisella keskustelulla on oma värinsä ja merkkinsä, ja rengas näyttää työssä olevat.</string>
-    <string name="app_whatsnew_cards_title">Kortit selkokielellä</string>
-    <string name="app_whatsnew_cards_text">Tehtäväkortti avautuu nyt siihen, mitä on meneillään, ja yhteen seuraavaan asiaan. Tekniset tiedot ovat yhä tallella kohdassa Lisätiedot.</string>
-    <string name="app_whatsnew_look_title">Ulkoasu ja päivitykset</string>
-    <string name="app_whatsnew_look_text_direct">Kohdassa Asetukset › Ulkoasu on uusia ajattelutyylejä ja viisi tapaa siirtyä keskustelujen välillä. Tuoreella keryx-streamilla Yhdyskäytävän päivityspaneelista voi valita Stable- tai Edge-julkaisut. Lisätäksesi toisen Hermesin aja siinä hermes keryx pair ja skannaa koodi.</string>
-    <string name="app_whatsnew_look_text">Kohdassa Asetukset › Ulkoasu on uusia ajattelutyylejä ja viisi tapaa siirtyä keskustelujen välillä. Kierros ja vinkit löytyvät kohdasta Asetukset › Tietoja.</string>
-    <string name="app_whatsnew_more_text">Paikat muistavat, missä olit, ja sivupolun jälkeen siru vie sinut takaisin. Lukitse taito, jottei agenttisi voi muuttaa sitä. Vaalealla ja tummalla tilalla on omat värinsä.</string>
-    <string name="app_whatsnew_more_title">Pieniä asioita</string>
-    <string name="app_whatsnew_board_text">Kortit ovat nyt sarakkeissa, joiden välillä pyyhkäiset, ja tauluja voi olla useampi.</string>
-    <string name="app_whatsnew_board_title">Tehtävät taululla</string>
-    <string name="app_tour_bot_lights_text">Napauta bottia avataksesi sen keskustelun tai pidä painettuna hallitaksesi sitä. Sykkivä rengas tarkoittaa, että se työskentelee.</string>
+    <string name="app_whatsnew_text_direct">Keryx toimii Hermes 1.0:n kanssa, eikä useimpia paikkoja varten tarvitse enää lisätä siihen mitään. Tässä pikakatsaus muuhun; se löytyy kohdasta Asetukset › Tietoja.</string>
+    <string name="app_whatsnew_open_title">Vastaukset suoraan sivulla</string>
+    <string name="app_whatsnew_open_text">Jos et ole koskaan valinnut tyyliä, vastaukset näkyvät nyt sivulla ilman kuplaa, ja agenttisi omat kasvot näkyvät sen työskennellessä. Valitsemasi tyyli säilyy. Kaikki löytyvät kohdasta Asetukset › Ulkoasu: Kuplatyyli ja Latausanimaatio.</string>
+    <string name="app_whatsnew_under_title">Tiedostot ja apurit</string>
+    <string name="app_whatsnew_under_text">Agenttisi tekemät kuvat, sivut ja 3D-mallit ilmestyvät itsestään sen vastauksen alle. Siellä näkyvät myös apurit, jotka se lähettää: napauta apuria nähdäksesi, mitä se tekee. Miehistö näyttää kaikki, ja se on sivuvalikossa niin kauan kuin joku on töissä.</string>
+    <string name="app_whatsnew_buttons_title">Omat painikkeesi</string>
+    <string name="app_whatsnew_buttons_text">Paina pitkään jotain, mitä pyysit, ja napauta Painike, niin voit ajaa sen uudelleen ilman agenttia. Painikkeesi löydät painamalla pitkään pieniä kasvoja mallin nimen vieressä.</string>
+    <string name="app_whatsnew_names_title">Uudet nimet</string>
+    <string name="app_whatsnew_names_text">Ajot on nyt Aikataulu, Arkisto on Haku, Telakka on Koodi ja Yhdyskäytävä on Yhteys. Paina luettelon riviä pitkään nähdäksesi, mitä muuta sillä voi tehdä.</string>
+    <string name="app_tour_bot_lights_text">Napauta bottia avataksesi sen keskustelun tai pidä painettuna hallitaksesi sitä. Parhaillaan työskentelevät ovat ensimmäisinä.</string>
     <string name="app_tour_bot_lights_title">Bottisi</string>
 
     <string name="app_hint_missions_title">Tehtävät</string>
     <string name="app_hint_missions_text">Pidemmät työt asuvat täällä kortteina. Agenttisi ottavat ne työn alle, ja sinua tarvitseva kortti nousee ylimmäksi. Jaa uusi napauttamalla +.</string>
-    <string name="app_hint_runs_title">Ajot</string>
+    <string name="app_hint_runs_title">Aikataulu</string>
     <string name="app_hint_runs_text">Ajastetut työt, kuten aamukatsaus tai yöllinen tarkistus. Kunkin ajon tulos tulee tänne. Pyydä agenttiasi, niin se voi luoda sellaisen puolestasi.</string>
     <string name="app_hint_bots_title">Botit</string>
     <string name="app_hint_bots_text">Jokainen botti on Hermesisi profiili, jolla on oma muisti, taidot ja keskustelut. Avaa yksi jutellaksesi sen kanssa tai laita muutama ryhmäkeskusteluun.</string>
-    <string name="app_hint_gateway_title">Yhdyskäytäväsi</string>
-    <string name="app_hint_gateway_text">Miten yhdistetyllä Hermesilläsi menee ja mitä sen takana on: sen malli ja asetukset, työt, taidot, muisti ja työkalut.</string>
-    <string name="app_hint_tapin_title">Tap-In</string>
+    <string name="app_hint_gateway_title">Yhteytesi</string>
+    <string name="app_hint_gateway_text">Miten yhdistetyllä Hermesilläsi menee ja mitä sen takana on: sen malli ja asetukset, aikataulu, taidot, muisti ja työkalut.</string>
+    <string name="app_hint_tapin_title">Katso työskentelyä</string>
     <string name="app_hint_tapin_text">Agenttisi työssä koko näytöllä: mitä se ajattelee, mitä työkaluja se ajaa ja mitä apureita se lähettää. Voit myös ohjata sitä täältä.</string>
     <string name="app_hint_artifact_title">Agenttisi tekemä sivu</string>
     <string name="app_hint_artifact_text">Agenttisi kirjoittamat raportit, luonnokset ja sivut avautuvat tänne, puhelimeen. Tallenna tai jaa yläreunan painikkeilla.</string>
@@ -284,4 +279,58 @@
     <string name="app_bulk_restored">Palautettu: %1$d</string>
     <string name="app_bulk_deleted">Poistettu: %1$d</string>
     <string name="app_bulk_failed">%1$d ei onnistunut. %2$s</string>
+    <string name="app_crew_followed_up">Pyysit lisää: %1$s — vastaus tulee tähän keskusteluun</string>
+    <string name="app_crew_paused">Uudet apurit odottavat. Nyt työssä olevat tekevät työnsä loppuun.</string>
+    <string name="app_crew_unpaused">Uudet apurit voivat taas lähteä</string>
+    <plurals name="app_crew_landed">
+        <item quantity="one">%d apuri valmis</item>
+        <item quantity="other">%d apuria valmiina</item>
+    </plurals>
+    <string name="app_crew_landed_failed">%1$s · %2$d epäonnistui</string>
+    <string name="app_helper_refine_goal">Hiotaan muistia ja taitoja</string>
+    <plurals name="h37_helpers">
+        <item quantity="one">%d apuri</item>
+        <item quantity="other">%d apuria</item>
+    </plurals>
+    <plurals name="h37_helpers_working">
+        <item quantity="one">%d apuri töissä</item>
+        <item quantity="other">%d apuria töissä</item>
+    </plurals>
+    <plurals name="h37_steps">
+        <item quantity="one">%d vaihe</item>
+        <item quantity="other">%d vaihetta</item>
+    </plurals>
+    <string name="h37_done">%d valmis</string>
+    <string name="h37_review">TARKISTUS</string>
+    <string name="h37_fan_out">Napauta levittääksesi</string>
+    <string name="h37_braid_again">Punaise ne uudelleen</string>
+    <string name="h37_picked_up">Jatkettu uudelleen</string>
+    <string name="h37_crew">Miehistö</string>
+    <string name="h37_unfold">Napauta avataksesi</string>
+    <string name="h37_ask_more">Kysy lisää</string>
+    <string name="h37_asked">Kysytty %1$s: %2$s</string>
+    <string name="h37_asked_helper">apurilta</string>
+    <string name="h37_crew_pause">Keskeytä uudet apurit</string>
+    <string name="h37_crew_pause_sub">Käynnissä olevat tekevät työnsä loppuun</string>
+    <string name="h37_crew_empty">Yksikään apuri ei ole nyt töissä.</string>
+    <string name="h37_crew_untitled">Keskustelu</string>
+    <string name="h37_crew_working">%d työssä</string>
+    <string name="h37_crew_waiting">%d odottaa</string>
+    <string name="h37_crew_waits">Odottaa apureitaan</string>
+    <string name="h37_crew_stop_all">Pysäytä kaikki apurit</string>
+    <string name="h37_crew_stop_all_sub">Kysyy ensin</string>
+    <string name="h37_crew_stop_all_body">Jokainen pysähtyy siihen, missä on. Keskustelut, jotka lähettivät ne, jatkavat sillä, mitä niillä on tähän mennessä.</string>
+    <string name="h37_crew_stopped_all">Kaikki apurit pysäytetty</string>
+    <string name="h37_crew_read">Lue</string>
+    <string name="h37_crew_done_in">Valmis ajassa %1$s</string>
+    <string name="h37_crew_open_chat">Avaa sen koko keskustelu</string>
+    <string name="h37_crew_no_answer">Se ei jättänyt kirjallista vastausta.</string>
+    <string name="h37_crew_stop_all_title">Pysäytetäänkö kaikki apurit?</string>
+    <string name="h37_crew_stopped_some">Pysäytettiin %1$d/%2$d apuria. Muut olivat jo valmiita tai kuuluvat toiselle sovellukselle.</string>
+    <string name="app_mission_done">Tehtävä valmis</string>
+    <string name="app_mission_blocked">Tehtävä estetty, tarvitsee sinua</string>
+    <string name="app_mission_paused">Tehtävä keskeytetty</string>
+    <string name="app_mission_gave_up">Tehtävä luovutti</string>
+    <string name="app_mission_blocked_ask">Tehtävä estetty, se tarvitsee sinulta jotain</string>
+    <string name="widget_locked_open">Lukittu · avaa Keryx lukeaksesi</string>
 </resources>

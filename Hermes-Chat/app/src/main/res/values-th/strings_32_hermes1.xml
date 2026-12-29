@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="h1_err_context_full_title">แชทนี้ยาวเกินไป</string>
+    <string name="h1_err_context_full_body">แชทนี้ยาวเกินไปสำหรับโมเดล บีบอัดเพื่อคุยต่อ หรือเริ่มแชทใหม่</string>
+    <string name="h1_err_truncated_title">คำตอบถูกตัดกลางคัน</string>
+    <string name="h1_err_truncated_body">คำตอบยาวถึงขีดจำกัดของโมเดลและหยุดไปกลางทาง</string>
+    <string name="h1_err_rate_limited_title">คำขอมากเกินไป</string>
+    <string name="h1_err_rate_limited_body">ผู้ให้บริการโมเดลขอให้พักสักครู่ ลองใหม่อีกครั้งในอีกสักครู่</string>
+    <string name="h1_err_provider_down_title">โมเดลไม่ว่าง</string>
+    <string name="h1_err_provider_down_body">เซิร์ฟเวอร์ของโมเดลไม่ตอบในตอนนี้</string>
+    <string name="h1_err_network_title">การเชื่อมต่อขาดหาย</string>
+    <string name="h1_err_network_body">Hermes ขาดการเชื่อมต่อกับโมเดลระหว่างทาง</string>
+    <string name="h1_err_tls_title">การเชื่อมต่อนี้ไม่น่าเชื่อถือ</string>
+    <string name="h1_err_tls_body">Hermes ตรวจสอบใบรับรองของเซิร์ฟเวอร์โมเดลไม่ได้ จึงไม่ได้เชื่อมต่อ</string>
+    <string name="h1_err_auth_title">ลงชื่อเข้าใช้อีกครั้ง</string>
+    <string name="h1_err_auth_body">ผู้ให้บริการโมเดลไม่ยอมรับการลงชื่อเข้าใช้หรือคีย์</string>
+    <string name="h1_err_billing_title">เครดิตหมด</string>
+    <string name="h1_err_billing_body">บัญชีนี้ใช้เครดิตสำหรับโมเดลนี้หมดแล้ว</string>
+    <string name="h1_err_usage_window_title">ถึงขีดจำกัดการใช้งานแล้ว</string>
+    <string name="h1_err_usage_window_body">ขีดจำกัดของแพ็กเกจนี้หมดแล้วสำหรับตอนนี้ และจะรีเซ็ตเอง</string>
+    <string name="h1_err_free_tier_title">แพ็กเกจฟรีช่วยไม่ได้</string>
+    <string name="h1_err_free_tier_body">แพ็กเกจฟรีรับคำขอนี้ไม่ได้</string>
+    <string name="h1_err_model_unavailable_title">โมเดลนี้ใช้ไม่ได้</string>
+    <string name="h1_err_model_unavailable_body">ชื่อโมเดลไม่ถูกต้อง หรือบัญชีนี้ใช้โมเดลนี้ไม่ได้</string>
+    <string name="h1_err_policy_blocked_title">คำขอถูกบล็อก</string>
+    <string name="h1_err_policy_blocked_body">นโยบายระหว่างทางไปยังโมเดลปฏิเสธคำขอนี้</string>
+    <string name="h1_err_bad_response_title">คำตอบอ่านไม่เข้าใจ</string>
+    <string name="h1_err_bad_response_body">โมเดลส่งสิ่งที่ Hermes ใช้ไม่ได้กลับมา</string>
+    <string name="h1_err_session_busy_title">ยังไม่ว่าง</string>
+    <string name="h1_err_session_busy_body">แชทนี้ยังทำอย่างอื่นอยู่</string>
+    <string name="h1_err_session_unconfirmed_title">ไม่แน่ใจว่าส่งถึงแล้ว</string>
+    <string name="h1_err_session_unconfirmed_body">ข้อความของคุณอาจรออยู่ในคิวแล้ว รอสักครู่ก่อนส่งอีกครั้ง</string>
+    <string name="h1_err_session_not_owned_title">แชทนี้อยู่ที่อื่น</string>
+    <string name="h1_err_session_not_owned_body">Hermes อีกตัวดูแลแชทนี้อยู่ จึงคุยต่อที่นี่ไม่ได้</string>
+    <string name="h1_err_cron_read_only_title">แชทนี้เป็นของงานตามกำหนดเวลา</string>
+    <string name="h1_err_cron_read_only_body">ที่นี่มีแค่งานนั้นที่ทำงาน คุยต่อในแชทใหม่</string>
+    <string name="h1_err_read_only_title">แชทนี้อ่านได้อย่างเดียว</string>
+    <string name="h1_err_read_only_body">แชทนี้อ่านได้ แต่คุยต่อไม่ได้</string>
+    <string name="h1_err_workspace_missing_title">โฟลเดอร์ของแชทหายไป</string>
+    <string name="h1_err_workspace_missing_body">โฟลเดอร์ที่แชทนี้ใช้ทำงานถูกย้ายหรือลบไปแล้ว</string>
+    <string name="h1_err_credentials_changed_title">คีย์เปลี่ยนไปแล้ว</string>
+    <string name="h1_err_credentials_changed_body">คีย์ที่แชทนี้ใช้ตอนเริ่มเปลี่ยนไปแล้ว แชทใหม่จะใช้คีย์ปัจจุบัน</string>
+    <string name="h1_err_local_runtime_down_title">โมเดลในเครื่องไม่ได้ทำงาน</string>
+    <string name="h1_err_local_runtime_down_body">โมเดลบนเครื่องนี้หยุดอยู่หรือกำลังเริ่มทำงาน</string>
+    <string name="h1_err_agent_init_title">เอเจนต์เริ่มทำงานไม่ได้</string>
+    <string name="h1_err_agent_init_body">Hermes เริ่มเอเจนต์สำหรับรอบนี้ไม่ได้</string>
+    <string name="h1_err_disk_full_title">ดิสก์เต็ม</string>
+    <string name="h1_err_disk_full_body">เครื่องที่ Hermes ทำงานอยู่มีพื้นที่ไม่พอ</string>
+    <string name="h1_err_no_reply_title">ไม่มีคำตอบมาถึง</string>
+    <string name="h1_err_no_reply_body">รอบนี้จบลงโดยไม่มีคำตอบมาถึงโทรศัพท์เครื่องนี้</string>
+    <string name="h1_err_unknown_title">มีบางอย่างผิดพลาด</string>
+    <string name="h1_err_unknown_body">รอบนี้ไม่เสร็จ</string>
+    <string name="h1_fix_compress">บีบอัด</string>
+    <string name="h1_fix_continue">ทำต่อ</string>
+    <string name="h1_fix_retry">ลองใหม่</string>
+    <string name="h1_fix_new_chat">แชทใหม่</string>
+    <string name="h1_fix_sign_in">ลงชื่อเข้าใช้</string>
+    <string name="h1_fix_choose_model">เลือกโมเดล</string>
+    <string name="h1_fix_wait_until">ลองใหม่เวลา %1$s</string>
+    <string name="h1_details">รายละเอียด</string>
+    <string name="h1_refused_notice">ตัวกรองความปลอดภัยปฏิเสธข้อความนี้ โมเดลจึงไม่เคยเห็น</string>
+    <string name="h1_approval_access">การเข้าถึงโฟลเดอร์</string>
+    <string name="h1_approval_network">การเข้าถึงเว็บไซต์</string>
+    <string name="h1_approval_access_read">เอเจนต์ต้องการอ่านไฟล์ในโฟลเดอร์นี้</string>
+    <string name="h1_approval_access_read_write">เอเจนต์ต้องการอ่านและแก้ไขไฟล์ในโฟลเดอร์นี้</string>
+    <string name="h1_approval_network_body">เอเจนต์ต้องการเข้าถึงเว็บไซต์นี้</string>
+    <string name="h1_approval_reason_hint">ทำไมไม่อนุญาต (ไม่บังคับ)</string>
+    <string name="h1_queue_paused">หยุดข้อความในคิวไว้ชั่วคราว</string>
+    <string name="h1_queue_resume">ทำต่อ</string>
+    <string name="h1_queue_resume_failed">ทำคิวต่อไม่ได้: %1$s</string>
+    <string name="h1_cron_bar">แชทนี้เป็นของงานตามกำหนดเวลา</string>
+    <string name="h1_cron_continue">คุยต่อในแชทใหม่</string>
+    <string name="h1_cron_sheet_body">แชทใหม่จะเริ่มด้วยรายงานของรอบนี้</string>
+    <string name="h1_cron_note_hint">เพิ่มโน้ต (ไม่บังคับ)</string>
+    <string name="h1_cron_go">ทำต่อ</string>
+    <string name="h1_cron_failed">เริ่มแชทใหม่ไม่ได้: %1$s</string>
+    <plurals name="h1_worked_seconds">
+        <item quantity="other">ทำงาน %d วินาที</item>
+    </plurals>
+    <plurals name="h1_worked_minutes">
+        <item quantity="other">ทำงาน %d นาที</item>
+    </plurals>
+    <plurals name="h1_worked_steps">
+        <item quantity="other">ทำไป %d ขั้นตอน</item>
+    </plurals>
+    <string name="h1_fold_open">แสดงขั้นตอน</string>
+    <string name="h1_fold_close">ซ่อนขั้นตอน</string>
+    <plurals name="h1_config_problems">
+        <item quantity="other">config.yaml มีปัญหา %d รายการ</item>
+    </plurals>
+    <plurals name="h1_config_errors">
+        <item quantity="other">ข้อผิดพลาด %d รายการ</item>
+    </plurals>
+    <plurals name="h1_config_warnings">
+        <item quantity="other">คำเตือน %d รายการ</item>
+    </plurals>
+    <string name="h1_config_error">ข้อผิดพลาด</string>
+    <string name="h1_config_warning">คำเตือน</string>
+</resources>

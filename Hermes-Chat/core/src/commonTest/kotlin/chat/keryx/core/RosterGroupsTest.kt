@@ -27,6 +27,24 @@ class RosterGroupsTest {
     }
 
     @Test
+    fun theCallersMidnightsWinOverPlainDays() {
+        // America/Chicago: today is 2026-11-02 (00:00 CST = 06:00Z); yesterday, the 1st, ran
+        // 25 h from 00:00 CDT (05:00Z). A row at 00:30 CDT on the 1st is yesterday's.
+        fun at(iso: String) = kotlinx.datetime.Instant.parse(iso).toEpochMilliseconds()
+        val today = at("2026-11-02T06:00:00Z")
+        val yesterday = at("2026-11-01T05:00:00Z")
+        val week = at("2026-10-27T05:00:00Z")
+        val early = at("2026-11-01T05:30:00Z")
+        assertEquals(RosterGroup.YESTERDAY, RosterGroups.groupOf(early, today, yesterday, week))
+        // Plain 24 h steps put yesterday's start at 01:00 CDT and push the row a shelf down.
+        assertEquals(RosterGroup.THIS_WEEK, RosterGroups.groupOf(early, today))
+        assertEquals(RosterGroup.THIS_WEEK, RosterGroups.groupOf(week, today, yesterday, week))
+        assertEquals(RosterGroup.OLDER, RosterGroups.groupOf(week - 1, today, yesterday, week))
+        val shelves = RosterGroups.split(listOf(row("e", early)), today, yesterday, week)
+        assertEquals(listOf(RosterGroup.YESTERDAY), shelves.map { it.group })
+    }
+
+    @Test
     fun shelvesComeInOrderAndKeepTheRowsOrderWithin() {
         val rows = listOf(
             row("t1", midnight + 100), row("t2", midnight + 50),

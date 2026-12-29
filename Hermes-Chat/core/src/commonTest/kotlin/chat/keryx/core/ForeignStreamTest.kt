@@ -130,4 +130,17 @@ class ForeignStreamTest {
         assertEquals(80, call.context.length)
         assertTrue(call.context.endsWith("…"))
     }
+
+    @Test
+    fun `while the link draws a turn the socket's copy of it is not drawn too`() {
+        for (t in listOf("reasoning.delta", "message.start", "message.delta", "tool.start", "message.complete"))
+            assertTrue(ForeignStream.linkDraws(streamTurn = true, streamOpen = true, busyLocally = false, type = t), t)
+        // Questions and session news only come over the socket.
+        for (t in listOf("session.info", "request.cancel", "status.update"))
+            assertFalse(ForeignStream.linkDraws(streamTurn = true, streamOpen = true, busyLocally = false, type = t), t)
+        // No link turn, a dropped link, or this phone's own turn: the socket draws.
+        assertFalse(ForeignStream.linkDraws(false, true, false, "reasoning.delta"))
+        assertFalse(ForeignStream.linkDraws(true, false, false, "reasoning.delta"))
+        assertFalse(ForeignStream.linkDraws(true, true, true, "reasoning.delta"))
+    }
 }

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="btn32_action">बटन</string>
+    <string name="btn32_make">इसे बटन बनाएँ</string>
+    <string name="btn32_runs_alone">एक टैप इसे गेटवे पर चलाता है, एजेंट के सोचे बिना।</string>
+    <string name="btn32_name">नाम</string>
+    <string name="btn32_what_runs">यह क्या चलाता है</string>
+    <string name="btn32_asks">हर बार चलाने से पहले पूछता है</string>
+    <string name="btn32_save">बटन बनाएँ</string>
+    <string name="btn32_made">बटन बन गया: %1$s</string>
+    <string name="btn32_make_failed">बटन नहीं बन सका: %1$s</string>
+    <string name="btn32_no_command">इस बारी में कोई कमांड नहीं चली, इसलिए दोहराने को कुछ तय नहीं है।</string>
+    <string name="btn32_buttons">बटन</string>
+    <string name="btn32_done">हो गया</string>
+    <string name="btn32_run_q">%1$s चलाएँ?</string>
+    <string name="btn32_run">चलाएँ</string>
+    <string name="btn32_delete_q">%1$s हटाएँ?</string>
+    <string name="btn32_tile">कोई बटन चलाएँ</string>
+    <string name="btn32_none">अभी कोई बटन नहीं है। एजेंट से माँगी किसी चीज़ को देर तक दबाएँ, फिर बटन पर टैप करें।</string>
+    <string name="btn32_writing">आपका बटन लिखा जा रहा है…</string>
+    <string name="btn32_writing_sub">एजेंट ने जो किया उसे एक कमांड में बदल रहा है। अभी कुछ नहीं चल रहा।</string>
+    <string name="btn32_show_command">कमांड दिखाएँ</string>
+    <string name="btn32_hide_command">कमांड छिपाएँ</string>
+    <string name="btn32_not_button">एजेंट कहता है कि यह बटन नहीं बन सकता।</string>
+    <string name="btn32_fail_offline">एजेंट तक नहीं पहुँच सके।</string>
+    <string name="btn32_fail_timeout">एजेंट ने समय पर जवाब नहीं दिया।</string>
+    <string name="btn32_fail_acted">बटन लिखने के बजाय एजेंट कुछ चलाने लगा, इसलिए उसे रोक दिया गया।</string>
+    <string name="btn32_fail_unreadable">एजेंट का जवाब पढ़ा नहीं जा सका।</string>
+    <string name="btn32_keeps_going">आप इसे बंद कर सकते हैं। काम चलता रहेगा, और बटन सहेजने के लिए आपका इंतज़ार करेगा।</string>
+    <string name="btn32_ready">आपका बटन तैयार है</string>
+    <string name="btn32_review">देखें</string>
+    <string name="btn32_needs_look">आपका बटन नहीं बन सका</string>
+</resources>

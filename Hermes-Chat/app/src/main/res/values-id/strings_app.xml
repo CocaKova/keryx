@@ -29,7 +29,7 @@
     <string name="app_link_ok">Hermes Link OK — %1$s</string>
     <string name="app_link_failed">Hermes Link gagal: %1$s</string>
     <string name="app_connection_error">kesalahan koneksi</string>
-    <string name="app_link_up_api_down">Hermes Link aktif, tetapi server API Hermes di belakangnya tidak berjalan, jadi Misi dan Eksekusi tidak akan dimuat. Atur API_SERVER_ENABLED=true dan sebuah API_SERVER_KEY di ~/.hermes/.env, lalu mulai ulang gateway.</string>
+    <string name="app_link_up_api_down">Hermes Link aktif, tetapi server API Hermes di belakangnya tidak berjalan, jadi Tugas dan Jadwal tidak akan dimuat. Atur API_SERVER_ENABLED=true dan sebuah API_SERVER_KEY di ~/.hermes/.env, lalu mulai ulang gateway.</string>
 
     <string name="app_pinned">Disematkan</string>
     <string name="app_pinned_named">“%1$s” disematkan</string>
@@ -131,11 +131,13 @@
     <string name="app_export_unreadable">Hasil ekspor tidak bisa dibaca.</string>
 
     <string name="app_unsaved">Dihapus dari Tersimpan</string>
-    <string name="app_saved">Disimpan — cari di Arsip</string>
+    <string name="app_saved">Disimpan — cari di Pencarian</string>
     <string name="app_pet_adopt_failed">tidak bisa mengadopsi %1$s</string>
 
     <string name="app_channel_messages">Pesan</string>
     <string name="app_channel_messages_desc">Pesan baru dari agen dan ruang Hermes milikmu</string>
+    <string name="app_channel_messages_locked">Pesan (kunci aplikasi aktif)</string>
+    <string name="app_channel_messages_locked_desc">Pesan baru saat kunci aplikasi aktif. Layar kunci menampilkan siapa yang menulis, bukan isinya.</string>
     <string name="app_notify_you">Kamu</string>
     <string name="app_notify_title_failed">%1$s · giliran gagal</string>
     <string name="app_notify_reply">Balas</string>
@@ -150,8 +152,8 @@
     <string name="app_channel_runs">Agen berjalan</string>
     <string name="app_channel_runs_desc">Baris status senyap saat agen bekerja: apa yang dikerjakan dan sudah berapa lama</string>
     <string name="app_notify_stop">Hentikan</string>
-    <string name="app_channel_missions">Misi</string>
-    <string name="app_channel_missions_desc">Misi yang selesai, terhambat, atau menyerah di papan agen</string>
+    <string name="app_channel_missions">Tugas</string>
+    <string name="app_channel_missions_desc">Tugas yang selesai, terhambat, atau menyerah di papan agen</string>
 
     <string name="app_push_checking">Memeriksa pesan…</string>
     <string name="app_notify_sending_text">Mengirim: %1$s</string>
@@ -222,51 +224,44 @@
     <string name="app_tour_drawer_text">Sesi-sesimu dan bagian Keryx lainnya ada di balik tombol ini.</string>
     <string name="app_tour_lenses_title">Yang menunggumu</string>
     <string name="app_tour_lenses_text">Persempit daftar ke sesi yang menunggumu, yang sedang berjalan, atau yang belum dibaca.</string>
-    <string name="app_tour_missions_title">Misi</string>
+    <string name="app_tour_missions_title">Tugas</string>
     <string name="app_tour_missions_text">Serahkan pekerjaan panjang ke agenmu sebagai kartu di papan. Ia mengerjakannya dan bertanya saat membutuhkanmu.</string>
-    <string name="app_tour_runs_title">Eksekusi</string>
-    <string name="app_tour_runs_text">Tugas terjadwal, dan hasil setiap eksekusinya.</string>
+    <string name="app_tour_runs_title">Jadwal</string>
+    <string name="app_tour_runs_text">Pekerjaan terjadwal, dan hasil setiap eksekusinya.</string>
     <string name="app_tour_bots_title">Bot</string>
     <string name="app_tour_bots_text">Profil lain dari agenmu. Masing-masing punya memori, keahlian, dan obrolan sendiri.</string>
-    <string name="app_tour_archive_title">Arsip</string>
+    <string name="app_tour_archive_title">Pencarian</string>
     <string name="app_tour_archive_text">Semua yang pernah diucapkan, bisa dicari di ponsel, bahkan saat gateway mati.</string>
-    <string name="app_tour_gateway_title">Gateway-mu</string>
-    <string name="app_tour_gateway_text_demo">Dengan Hermes milikmu sendiri, di sini tampil koneksi, model, dan versinya. Semua yang baru kamu lihat bekerja sama persis di gateway sungguhan: hubungkan milikmu dan langsung aktif.</string>
-    <string name="app_tour_gateway_text">Koneksi, model, dan versi Hermes. Ketuk untuk Gateway; ikon roda gigi membuka Setelan, tempat tur ini juga berada.</string>
-    <string name="app_tour_gateway_text_direct">Koneksi, model, dan versi Hermes. Ketuk untuk Gateway; ikon roda gigi membuka Setelan, tempat tur ini juga berada. Punya lebih dari satu Hermes? Tambahkan dan beralih di antaranya di sini.</string>
+    <string name="app_tour_gateway_title">Koneksimu</string>
+    <string name="app_tour_gateway_text_demo">Dengan Hermes milikmu sendiri, di sini tampil koneksi dan modelnya. Semua yang baru kamu lihat bekerja sama persis di gateway sungguhan: hubungkan milikmu dan langsung aktif.</string>
+    <string name="app_tour_gateway_text">Agen Anda dan koneksinya. Ketuk di sini untuk halamannya; Setelan ada di dok bawah, tempat tur ini juga berada.</string>
+    <string name="app_tour_gateway_text_direct">Koneksi dan model. Ketuk di sini untuk halaman agenmu; Setelan ada di dok bawah, tempat tur ini juga berada. Punya lebih dari satu Hermes? Tambahkan dan beralih di antaranya di sini.</string>
     <string name="app_tour_cta_connect">Hubungkan gateway-mu</string>
     <string name="app_tour_cta_add_gateway">Tambah gateway</string>
 
-    <string name="app_whatsnew_title">Yang baru di Keryx 3.0</string>
+    <string name="app_whatsnew_title">Yang baru di Keryx 3.2</string>
     <string name="app_whatsnew_text">Sekilas tentang yang berubah. Lewati saja kalau mau: tetap ada di Setelan › Tentang.</string>
-    <string name="app_whatsnew_point_title">Tanya letak sesuatu</string>
-    <string name="app_whatsnew_point_text">Tanya agenmu \"di mana tugas terjadwalku?\" dan ia bisa menunjukkan tempatnya, langsung di ponsel. Gateway-mu butuh keryx-stream 0.6 atau yang lebih baru.</string>
-    <string name="app_whatsnew_memory_title">Memori obrolan</string>
-    <string name="app_whatsnew_memory_text">Cincin di samping model kini menunjukkan berapa balasan lagi yang muat di obrolan ini, dan hanya saat itu penting. Ketuk untuk melihat apa yang memakai ruangnya.</string>
-    <string name="app_whatsnew_drawer_title">Menu samping yang digambar ulang</string>
-    <string name="app_whatsnew_drawer_text_direct">Setiap obrolan punya warna dan tanda sendiri, cincin menandai yang sedang bekerja, dan filter ini mempersempit daftar ke yang menunggumu.</string>
-    <string name="app_whatsnew_drawer_text">Setiap obrolan punya warna dan tanda sendiri, dan cincin menandai yang sedang bekerja.</string>
-    <string name="app_whatsnew_cards_title">Kartu dengan bahasa sederhana</string>
-    <string name="app_whatsnew_cards_text">Kartu misi kini terbuka dengan apa yang sedang terjadi dan satu hal yang perlu dilakukan berikutnya. Detail teknisnya tetap ada, di bawah Detail.</string>
-    <string name="app_whatsnew_look_title">Tampilan dan pembaruan</string>
-    <string name="app_whatsnew_look_text_direct">Setelan › Tampilan punya gaya berpikir baru dan lima cara berpindah antarobrolan. Dengan keryx-stream terbaru, panel Pembaruan di Gateway memungkinkanmu memilih rilis Stabil atau Edge. Untuk menambah Hermes lain, jalankan hermes keryx pair di sana lalu pindai kodenya.</string>
-    <string name="app_whatsnew_look_text">Setelan › Tampilan punya gaya berpikir baru dan lima cara berpindah antarobrolan. Tur dan petunjuk ruang ada di Setelan › Tentang.</string>
-    <string name="app_whatsnew_more_text">Tempat-tempat mengingat posisi Anda, dan sebuah chip membawa Anda kembali setelah memutar. Kunci skill agar agen Anda tidak bisa mengubahnya. Mode terang dan gelap menyimpan warnanya sendiri.</string>
-    <string name="app_whatsnew_more_title">Hal-hal kecil</string>
-    <string name="app_whatsnew_board_text">Kartu kini berada di lajur yang bisa Anda geser, dan Anda bisa punya lebih dari satu papan.</string>
-    <string name="app_whatsnew_board_title">Misi di papan</string>
-    <string name="app_tour_bot_lights_text">Ketuk bot untuk membuka obrolannya, atau tahan untuk mengelolanya. Cincin yang berdenyut berarti bot sedang bekerja.</string>
+    <string name="app_whatsnew_text_direct">Keryx berfungsi dengan Hermes 1.0, dan sebagian besar tempat tidak lagi memerlukan tambahan apa pun. Berikut sekilas tentang sisanya; tetap ada di Setelan › Tentang.</string>
+    <string name="app_whatsnew_open_title">Balasan langsung di halaman</string>
+    <string name="app_whatsnew_open_text">Kalau kamu belum pernah memilih gaya, balasan kini tampil di halaman tanpa gelembung, dan wajah agenmu muncul saat ia bekerja. Gaya yang sudah kamu pilih tetap. Semuanya ada di Setelan › Tampilan: Gaya gelembung dan Animasi pemuatan.</string>
+    <string name="app_whatsnew_under_title">Berkas dan pembantu</string>
+    <string name="app_whatsnew_under_text">Gambar, halaman, dan model 3D yang dibuat agenmu muncul sendiri di bawah balasannya. Pembantu yang dikirimnya juga muncul di sana: ketuk salah satu untuk melihat apa yang dikerjakannya. Kru menampilkan semuanya, dan ada di menu samping selama masih ada yang bekerja.</string>
+    <string name="app_whatsnew_buttons_title">Tombol buatanmu</string>
+    <string name="app_whatsnew_buttons_text">Tahan sesuatu yang kamu minta lalu ketuk Tombol, dan kamu bisa menjalankannya lagi tanpa agen. Untuk membuka tombolmu, tahan wajah kecil di samping nama model.</string>
+    <string name="app_whatsnew_names_title">Nama baru</string>
+    <string name="app_whatsnew_names_text">Eksekusi kini Jadwal, Misi kini Tugas, Arsip kini Pencarian, Galangan kini Kode, dan Gateway kini Koneksi. Tahan satu baris dalam daftar untuk melihat apa lagi yang bisa dilakukan.</string>
+    <string name="app_tour_bot_lights_text">Ketuk bot untuk membuka obrolannya, atau tahan untuk mengelolanya. Yang sedang bekerja tampil lebih dulu.</string>
     <string name="app_tour_bot_lights_title">Bot Anda</string>
 
-    <string name="app_hint_missions_title">Misi</string>
+    <string name="app_hint_missions_title">Tugas</string>
     <string name="app_hint_missions_text">Pekerjaan panjang ada di sini sebagai kartu. Agenmu mengambil dan mengerjakannya, dan kartu yang membutuhkanmu naik ke atas. Ketuk + untuk memberikan satu.</string>
-    <string name="app_hint_runs_title">Eksekusi</string>
-    <string name="app_hint_runs_text">Tugas terjadwal, seperti ringkasan pagi atau pemeriksaan malam. Hasil setiap eksekusi masuk ke sini. Tanya agenmu dan ia bisa membuatkannya.</string>
+    <string name="app_hint_runs_title">Jadwal</string>
+    <string name="app_hint_runs_text">Pekerjaan terjadwal, seperti ringkasan pagi atau pemeriksaan malam. Hasil setiap eksekusi masuk ke sini. Tanya agenmu dan ia bisa membuatkannya.</string>
     <string name="app_hint_bots_title">Bot</string>
     <string name="app_hint_bots_text">Setiap bot adalah profil Hermes-mu, dengan memori, keahlian, dan obrolan sendiri. Buka satu untuk bicara dengannya, atau masukkan beberapa ke obrolan grup.</string>
-    <string name="app_hint_gateway_title">Gateway-mu</string>
-    <string name="app_hint_gateway_text">Kondisi Hermes yang terhubung denganmu, dan apa di baliknya: model dan setelannya, tugas, keahlian, memori, dan alat.</string>
-    <string name="app_hint_tapin_title">Tap-In</string>
+    <string name="app_hint_gateway_title">Koneksimu</string>
+    <string name="app_hint_gateway_text">Kondisi Hermes yang terhubung denganmu, dan apa di baliknya: model dan setelannya, jadwal, keahlian, memori, dan alat.</string>
+    <string name="app_hint_tapin_title">Lihat ia bekerja</string>
     <string name="app_hint_tapin_text">Agenmu saat bekerja, layar penuh: apa yang dipikirkannya, alat yang dijalankannya, dan pembantu yang dikirimnya. Kamu juga bisa mengarahkannya dari sini.</string>
     <string name="app_hint_artifact_title">Halaman buatan agenmu</string>
     <string name="app_hint_artifact_text">Laporan, mock-up, dan halaman yang ditulis agenmu terbuka di sini, di ponsel. Simpan atau bagikan dengan tombol di atas.</string>
@@ -282,4 +277,54 @@
     <string name="app_bulk_restored">Dipulihkan: %1$d</string>
     <string name="app_bulk_deleted">Dihapus: %1$d</string>
     <string name="app_bulk_failed">%1$d tidak berhasil. %2$s</string>
+    <string name="app_crew_followed_up">Meminta lebih dari %1$s — jawabannya muncul di obrolan ini</string>
+    <string name="app_crew_paused">Pembantu baru ditahan. Yang sedang bekerja akan menyelesaikan tugasnya.</string>
+    <string name="app_crew_unpaused">Pembantu baru bisa dikirim lagi</string>
+    <plurals name="app_crew_landed">
+        <item quantity="other">%d pembantu selesai</item>
+    </plurals>
+    <string name="app_crew_landed_failed">%1$s · %2$d gagal</string>
+    <string name="app_helper_refine_goal">Menyempurnakan memori dan keterampilan</string>
+    <plurals name="h37_helpers">
+        <item quantity="other">%d pembantu</item>
+    </plurals>
+    <plurals name="h37_helpers_working">
+        <item quantity="other">%d pembantu bekerja</item>
+    </plurals>
+    <plurals name="h37_steps">
+        <item quantity="other">%d langkah</item>
+    </plurals>
+    <string name="h37_done">%d selesai</string>
+    <string name="h37_review">TINJAUAN</string>
+    <string name="h37_fan_out">Ketuk untuk membentangkan</string>
+    <string name="h37_braid_again">Jalin lagi</string>
+    <string name="h37_picked_up">Dilanjutkan lagi</string>
+    <string name="h37_crew">Kru</string>
+    <string name="h37_unfold">Ketuk untuk membuka</string>
+    <string name="h37_ask_more">Tanya lagi</string>
+    <string name="h37_asked">Ditanyakan ke %1$s: %2$s</string>
+    <string name="h37_asked_helper">seorang pembantu</string>
+    <string name="h37_crew_pause">Jeda pembantu baru</string>
+    <string name="h37_crew_pause_sub">Yang berjalan menyelesaikan tugasnya</string>
+    <string name="h37_crew_empty">Tidak ada pembantu yang bekerja sekarang.</string>
+    <string name="h37_crew_untitled">Sebuah obrolan</string>
+    <string name="h37_crew_working">%d bekerja</string>
+    <string name="h37_crew_waiting">%d menunggu</string>
+    <string name="h37_crew_waits">Menunggu pembantunya</string>
+    <string name="h37_crew_stop_all">Hentikan semua pembantu</string>
+    <string name="h37_crew_stop_all_sub">Bertanya dulu</string>
+    <string name="h37_crew_stop_all_body">Masing-masing berhenti di tempatnya. Chat yang mengirim mereka melanjutkan dengan yang sudah ada sejauh ini.</string>
+    <string name="h37_crew_stopped_all">Semua pembantu dihentikan</string>
+    <string name="h37_crew_read">Baca</string>
+    <string name="h37_crew_done_in">Selesai dalam %1$s</string>
+    <string name="h37_crew_open_chat">Buka chat lengkapnya</string>
+    <string name="h37_crew_no_answer">Ia tidak meninggalkan jawaban tertulis.</string>
+    <string name="h37_crew_stop_all_title">Hentikan semua pembantu?</string>
+    <string name="h37_crew_stopped_some">%1$d dari %2$d pembantu dihentikan. Sisanya sudah selesai atau milik aplikasi lain.</string>
+    <string name="app_mission_done">Tugas selesai</string>
+    <string name="app_mission_blocked">Tugas terhambat, menunggumu</string>
+    <string name="app_mission_paused">Tugas dijeda</string>
+    <string name="app_mission_gave_up">Tugas menyerah</string>
+    <string name="app_mission_blocked_ask">Tugas terhambat, perlu sesuatu darimu</string>
+    <string name="widget_locked_open">Terkunci · buka Keryx untuk membaca</string>
 </resources>

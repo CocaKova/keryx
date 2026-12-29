@@ -193,4 +193,16 @@ class WidgetStateTest {
         val two = WidgetState.from(LinkState.CONNECTED, null, emptyList(), emptyMap(), now, needsYou = 2)
         assertEquals("2 waiting on you", two.needsLine)
     }
+
+    @Test fun `with the app lock on the card says the link and the count, never a room or words`() {
+        val locked = WidgetState.locked(LinkState.CONNECTED, needsYou = 3)
+        assertEquals(WidgetState.Link.LIVE, locked.link)
+        assertNull(locked.roomId)
+        assertNull(locked.run)
+        assertFalse(locked.tapIn)
+        assertEquals("Keryx", locked.title)
+        assertEquals("3 waiting on you", locked.needsLine)
+        assertEquals(WidgetState.Link.OFFLINE, WidgetState.locked(null).link)
+        assertEquals(WidgetState.Link.RECONNECTING, WidgetState.locked(LinkState.CONNECTING).link)
+    }
 }

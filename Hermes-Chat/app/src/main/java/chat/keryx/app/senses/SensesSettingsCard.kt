@@ -38,7 +38,7 @@ import chat.keryx.app.presentation.ui.components.SettingsSwitchRow
 import chat.keryx.app.presentation.ui.components.KeryxType
 
 /**
- * Settings → "Senses" (2.3 §4). Three opt-in switches, the last-sent line, and the one promise
+ * Settings → Phone context (2.3 §4; "Senses" until 3.2). Three opt-in switches, the last-sent line, and the one promise
  * that makes the feature acceptable at all: this data never travels on its own.
  *
  * Reads and writes [SensesPrefs] directly — Senses owns its own preferences file, so this card
@@ -130,34 +130,25 @@ fun SensesSettingsCard(modifier: Modifier = Modifier) {
                 Text(stringResource(R.string.settings_senses_send_next), fontSize = KeryxType.caption)
             }
         }
-        Spacer(Modifier.height(6.dp))
+        Spacer(Modifier.height(8.dp))
         Text(
             text = stringResource(R.string.settings_senses_note),
             fontSize = KeryxType.micro,
-            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
+            color = chat.keryx.app.theme.quietInk(alpha = 0.7f),
         )
     }
 }
 
 /**
- * The settings-group card, matched to `SettingsDialog`'s private `SettingsCard` — same section
- * header, radius, surface wash and hairline. Copied rather than shared because that one is
- * file-private; if it ever goes internal, delete this.
+ * The Senses group (3.2): Settings' own [chat.keryx.app.presentation.ui.components.SettingsCard],
+ * so it reads as one more group on the page rather than a bordered box of its own.
  */
 @Composable
 private fun SensesCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     Column(modifier = modifier.fillMaxWidth()) {
-        KeryxSectionHeader(
+        chat.keryx.app.presentation.ui.components.SettingsCard(
             stringResource(R.string.settings_row_privacy_senses),
-            modifier = Modifier.padding(start = 4.dp, top = 18.dp, bottom = 8.dp),
+            content = content,
         )
-        Surface(
-            shape = RoundedCornerShape(KeryxRadius.card),
-            color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f),
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.25f)),
-            modifier = Modifier.fillMaxWidth(),
-        ) {
-            Column(modifier = Modifier.padding(16.dp), content = content)
-        }
     }
 }

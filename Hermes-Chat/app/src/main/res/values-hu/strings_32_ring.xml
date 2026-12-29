@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="btn32_worked_out">Az ügynök ezt is kiderítette</string>
+    <string name="btn32_acts_on">Ezen működik</string>
+    <string name="btn32_knows">Tudja, hogy %1$s vagy %2$s</string>
+    <string name="btn32_turns_into">%1$s lesz belőle, ha %2$s</string>
+    <string name="btn32_while">ha %1$s</string>
+    <string name="btn32_how_checks">Így ellenőrzi az állapotot</string>
+    <string name="ring32_open">A gombjaid</string>
+    <string name="ring32_more">Több</string>
+    <string name="ring32_more_all">Az összes gombod</string>
+    <string name="ring32_hint_drag">Csúsztass egy gombra, és engedd el</string>
+    <string name="ring32_hint_tap">Koppints egy gombra a futtatáshoz</string>
+    <string name="ring32_let_go">Engedd el a futtatáshoz</string>
+    <string name="ring32_let_go_more">Engedd el, hogy lásd mindet</string>
+    <string name="ring32_running">Fut…</string>
+    <string name="ring32_tap_close">Koppints bárhová a bezáráshoz</string>
+    <string name="ring32_checking">ellenőrzés…</string>
+    <string name="ring32_age_now">épp most</string>
+    <string name="ring32_age_min">%1$d perce</string>
+    <string name="ring32_age_h">%1$d órája</string>
+    <string name="ring32_age_d">%1$d napja</string>
+    <string name="ring32_find">Gomb keresése</string>
+    <string name="ring32_back">Vissza a gyűrűhöz</string>
+    <string name="ring32_other">Egyéb</string>
+    <string name="ring32_on_ring">A gyűrűdön</string>
+    <string name="ring32_footer">A gyűrűdön. Nyomj hosszan egy gombra, hogy ott maradjon.</string>
+    <string name="ring32_keep">Maradjon a gyűrűn</string>
+    <string name="ring32_unkeep">Le a gyűrűről</string>
+    <string name="ring32_edit">Átnevezés vagy törlés</string>
+    <string name="ring32_becomes">%1$s lesz belőle, ha %2$s</string>
+    <string name="ring32_no_match">Nincs ilyen gomb</string>
+</resources>

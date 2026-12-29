@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="btn32_worked_out">L\'agent a aussi déterminé</string>
+    <string name="btn32_acts_on">Agit sur</string>
+    <string name="btn32_knows">Sait s\'il est %1$s ou %2$s</string>
+    <string name="btn32_turns_into">Devient %1$s quand %2$s</string>
+    <string name="btn32_while">quand %1$s</string>
+    <string name="btn32_how_checks">Comment il vérifie l\'état</string>
+    <string name="ring32_open">Vos boutons</string>
+    <string name="ring32_more">Plus</string>
+    <string name="ring32_more_all">Tous vos boutons</string>
+    <string name="ring32_hint_drag">Glissez vers un bouton et relâchez</string>
+    <string name="ring32_hint_tap">Touchez un bouton pour l\'exécuter</string>
+    <string name="ring32_let_go">Relâchez pour l\'exécuter</string>
+    <string name="ring32_let_go_more">Relâchez pour les voir tous</string>
+    <string name="ring32_running">En cours…</string>
+    <string name="ring32_tap_close">Touchez n\'importe où pour fermer</string>
+    <string name="ring32_checking">vérification…</string>
+    <string name="ring32_age_now">à l\'instant</string>
+    <string name="ring32_age_min">il y a %1$d min</string>
+    <string name="ring32_age_h">il y a %1$d h</string>
+    <string name="ring32_age_d">il y a %1$d j</string>
+    <string name="ring32_find">Chercher un bouton</string>
+    <string name="ring32_back">Retour à l\'anneau</string>
+    <string name="ring32_other">Autres</string>
+    <string name="ring32_on_ring">Sur votre anneau</string>
+    <string name="ring32_footer">Sur votre anneau. Appuyez longuement sur un bouton pour l\'y garder.</string>
+    <string name="ring32_keep">Garder sur l\'anneau</string>
+    <string name="ring32_unkeep">Retirer de l\'anneau</string>
+    <string name="ring32_edit">Renommer ou supprimer</string>
+    <string name="ring32_becomes">devient %1$s quand %2$s</string>
+    <string name="ring32_no_match">Aucun bouton ne correspond</string>
+</resources>

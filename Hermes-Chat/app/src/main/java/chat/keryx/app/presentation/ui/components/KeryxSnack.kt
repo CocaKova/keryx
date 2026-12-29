@@ -2,6 +2,7 @@ package chat.keryx.app.presentation.ui.components
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.SizeTransform
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
@@ -45,10 +46,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.input.pointer.util.VelocityTracker
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.LocalContext
@@ -190,6 +193,9 @@ class KeryxSnack internal constructor(
     }
 }
 
+/** A release faster than this sideways is a flick: the notice goes, however far it travelled. */
+private const val FLICK_DP_PER_S = 900
+
 /**
  * The notice line for whatever composes below it. Provided once at the app root (HermesApp);
  * the default only exists so a preview or a stray composition logs instead of crashing.
@@ -314,31 +320,65 @@ private fun KeryxSnackBar(snack: KeryxSnack, modifier: Modifier) {
 private fun KeryxSnackCard(notice: KeryxNotice, onAction: () -> Unit, onDismiss: () -> Unit) {
     val cs = MaterialTheme.colorScheme
     val accent = cs.primary
-    val accent2 = cs.tertiary
     val shape = RoundedCornerShape(KeryxRadius.card)
     val ground = keryxSnackGround()
-    var dragX by remember(notice) { mutableFloatStateOf(0f) }
+    val reduced by rememberReducedMotion()
+    val scope = rememberCoroutineScope()
+    // Follows the finger 1:1 while it is down; on release it either springs home on the settle
+    // or, past a third of its width or on a real flick, carries the flick's speed off the side on
+    // the leave and is dismissed (3.2, FEEL.md rule 1).
+    val dragX = remember(notice) { Animatable(0f) }
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .padding(horizontal = 12.dp)
             .widthIn(max = 560.dp)
             .fillMaxWidth()
-            .offset { IntOffset(dragX.roundToInt(), 0) }
+            .graphicsLayer {
+                translationX = dragX.value
+                // It thins as it travels, so a card on its way out reads as going.
+                alpha = 1f - 0.6f * (abs(dragX.value) / size.width.coerceAtLeast(1f)).coerceIn(0f, 1f)
+            }
             .shadow(10.dp, shape)
             .clip(shape)
             .background(ground)
-            .border(
-                1.dp,
-                Brush.horizontalGradient(listOf(accent.copy(alpha = 0.5f), accent2.copy(alpha = 0.3f))),
-                shape,
-            )
+            // One solid accent hairline: the page's look, not a gradient rim.
+            .border(1.dp, accent.copy(alpha = 0.45f), shape)
             // A flick sideways sends it away — the way out when it sits on something you need.
             .pointerInput(notice) {
+                val tracker = VelocityTracker()
+                var x = 0f
                 detectHorizontalDragGestures(
-                    onDragEnd = { if (abs(dragX) > size.width * 0.3f) onDismiss() else dragX = 0f },
-                    onDragCancel = { dragX = 0f },
-                ) { _, delta -> dragX += delta }
+                    onDragStart = {
+                        tracker.resetTracking()
+                        x = dragX.value
+                    },
+                    onDragEnd = {
+                        val v = tracker.calculateVelocity().x
+                        val w = size.width.toFloat()
+                        val flung = abs(v) > FLICK_DP_PER_S.dp.toPx()
+                        val gone = abs(x) > w * 0.3f || (flung && (x == 0f || (v > 0f) == (x > 0f)))
+                        scope.launch {
+                            if (gone) {
+                                val dir = if (flung) (if (v > 0f) 1f else -1f) else (if (x > 0f) 1f else -1f)
+                                if (reduced) dragX.snapTo(dir * w)
+                                else dragX.animateTo(dir * w, KeryxMotion.leave, initialVelocity = v)
+                                onDismiss()
+                            } else {
+                                if (reduced) dragX.snapTo(0f)
+                                else dragX.animateTo(0f, KeryxMotion.settle, initialVelocity = v)
+                            }
+                        }
+                    },
+                    onDragCancel = {
+                        scope.launch { if (reduced) dragX.snapTo(0f) else dragX.animateTo(0f, KeryxMotion.settle) }
+                    },
+                ) { change, delta ->
+                    x += delta
+                    tracker.addPosition(change.uptimeMillis, Offset(x, 0f))
+                    val to = x
+                    scope.launch { dragX.snapTo(to) }
+                }
             }
             // Spoken when it lands, politely: TalkBack finishes its sentence, then reads it.
             .semantics {
@@ -346,7 +386,7 @@ private fun KeryxSnackCard(notice: KeryxNotice, onAction: () -> Unit, onDismiss:
                 dismiss { onDismiss(); true }
             }
             .heightIn(min = 48.dp)
-            .padding(start = 16.dp, end = if (notice.hasAction) 6.dp else 16.dp),
+            .padding(start = 16.dp, end = if (notice.hasAction) KeryxSpacing.xs else 16.dp),
     ) {
         Text(
             notice.text,

@@ -20,20 +20,26 @@ class VoiceRecorder(private val context: Context) {
     fun start() {
         stopQuietly()
         val out = File(context.cacheDir, "dictation_${System.currentTimeMillis()}.m4a")
-        recorder = (
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) MediaRecorder(context)
-            else @Suppress("DEPRECATION") MediaRecorder()
-        ).apply {
-            setAudioSource(MediaRecorder.AudioSource.MIC)
-            setOutputFormat(MediaRecorder.OutputFormat.MPEG_4)
-            setAudioEncoder(MediaRecorder.AudioEncoder.AAC)
-            setAudioChannels(1)
-            setAudioSamplingRate(16000)
-            setAudioEncodingBitRate(64000)
-            setOutputFile(out.absolutePath)
-            prepare()
-            start()
+        // Local until it is actually recording: a prepare()/start() that throws (mic held by
+        // another app) must not leave a half-built recorder holding the mic or a native handle.
+        val rec = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) MediaRecorder(context)
+        else @Suppress("DEPRECATION") MediaRecorder()
+        try {
+            rec.setAudioSource(MediaRecorder.AudioSource.MIC)
+            rec.setOutputFormat(MediaRecorder.OutputFormat.MPEG_4)
+            rec.setAudioEncoder(MediaRecorder.AudioEncoder.AAC)
+            rec.setAudioChannels(1)
+            rec.setAudioSamplingRate(16000)
+            rec.setAudioEncodingBitRate(64000)
+            rec.setOutputFile(out.absolutePath)
+            rec.prepare()
+            rec.start()
+        } catch (e: Throwable) {
+            runCatching { rec.release() }
+            out.delete()
+            throw e
         }
+        recorder = rec
         file = out
     }
 

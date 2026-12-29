@@ -86,19 +86,29 @@ fun MermaidDiagram(code: String, baseColor: Color) {
     // diagram on every frame and told the reader nothing (2.17).
     val pulse = 0.85f
     val scroll = rememberScrollState()
+    // 3.2: the edges ink themselves in, node to node, the first time the diagram is on screen,
+    // then sit still for good (once per diagram per app run; read while drawing). A diagram
+    // still streaming in keeps the key it started with, so its growth never restarts the
+    // draw-in, and each grown version counts as drawn: the finished one is not drawn again.
+    val inkKey = remember { "mermaid:$code" }
+    val ink = rememberInkDrawIn(inkKey)
+    androidx.compose.runtime.SideEffect { if (ink.progress > 0f) FeelOnce.mark("mermaid:$code") }
 
     Box(
         modifier = Modifier
-            .padding(vertical = 6.dp)
-            .clip(RoundedCornerShape(14.dp))
+            .then(ink.watch)
+            .padding(vertical = KeryxSpacing.s)
+            .clip(RoundedCornerShape(KeryxRadius.card))
             .background(accent.copy(alpha = 0.05f))
             // Only claim horizontal drags when the diagram is wider than the bubble (swipe rule).
             .horizontalScroll(scroll, enabled = scroll.maxValue > 0)
-            .padding(14.dp),
+            .padding(KeryxSpacing.l),
     ) {
         Box(modifier = Modifier.size(layout.width.dp, layout.height.dp)) {
             // Edges + arrowheads behind the nodes.
             Canvas(modifier = Modifier.fillMaxSize()) {
+                val drawn = ink.clamped
+                if (drawn <= 0f) return@Canvas
                 val halfW = layout.cellW / 2f
                 val halfH = layout.cellH / 2f
                 graph.edges.forEach { e ->
@@ -111,15 +121,17 @@ fun MermaidDiagram(code: String, baseColor: Color) {
                     val start = border(ac, hw, hh, bc)
                     val end = border(bc, hw, hh, ac)
                     val col = accent.copy(alpha = pulse)
-                    drawLine(col, start, end, strokeWidth = 2.dp.toPx())
-                    drawArrowHead(end, start, col, 9.dp.toPx())
+                    // The pen's tip: the line runs out from its source, its head riding the tip.
+                    val tip = if (drawn >= 1f) end else Offset(start.x + (end.x - start.x) * drawn, start.y + (end.y - start.y) * drawn)
+                    drawLine(col, start, tip, strokeWidth = 2.dp.toPx())
+                    drawArrowHead(tip, start, col, 9.dp.toPx())
                 }
             }
             // Nodes.
             layout.placed.values.forEach { p ->
                 val shape = when (p.node.shape) {
-                    MermaidParser.NodeShape.RECT -> RoundedCornerShape(6.dp)
-                    MermaidParser.NodeShape.ROUND -> RoundedCornerShape(14.dp)
+                    MermaidParser.NodeShape.RECT -> RoundedCornerShape(KeryxRadius.chip)
+                    MermaidParser.NodeShape.ROUND -> RoundedCornerShape(KeryxRadius.card)
                     MermaidParser.NodeShape.STADIUM -> RoundedCornerShape(percent = 50)
                     MermaidParser.NodeShape.CIRCLE -> CircleShape
                     MermaidParser.NodeShape.DIAMOND -> DiamondShape
@@ -157,9 +169,9 @@ fun MermaidDiagram(code: String, baseColor: Color) {
                 Box(
                     modifier = Modifier
                         .offset((midX - label.lines().maxOf { it.length } * 3.2f).dp, (midY - 8).dp)
-                        .clip(RoundedCornerShape(5.dp))
+                        .clip(RoundedCornerShape(KeryxRadius.chip))
                         .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.85f))
-                        .padding(horizontal = 5.dp, vertical = 1.dp),
+                        .padding(horizontal = KeryxSpacing.xs, vertical = 1.dp),
                 ) {
                     Text(label, color = baseColor.copy(alpha = 0.8f), fontSize = KeryxType.micro)
                 }

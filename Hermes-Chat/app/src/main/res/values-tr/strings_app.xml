@@ -29,7 +29,7 @@
     <string name="app_link_ok">Hermes Link çalışıyor — %1$s</string>
     <string name="app_link_failed">Hermes Link başarısız: %1$s</string>
     <string name="app_connection_error">bağlantı hatası</string>
-    <string name="app_link_up_api_down">Hermes Link çalışıyor ama arkasındaki Hermes API sunucusu çalışmıyor; bu yüzden Görevler ve Çalıştırmalar yüklenmez. ~/.hermes/.env dosyasında API_SERVER_ENABLED=true ve bir API_SERVER_KEY ayarla, sonra ağ geçidini yeniden başlat.</string>
+    <string name="app_link_up_api_down">Hermes Link çalışıyor ama arkasındaki Hermes API sunucusu çalışmıyor; bu yüzden Görevler ve Zamanlama yüklenmez. ~/.hermes/.env dosyasında API_SERVER_ENABLED=true ve bir API_SERVER_KEY ayarla, sonra ağ geçidini yeniden başlat.</string>
 
     <string name="app_pinned">Sabitlendi</string>
     <string name="app_pinned_named">Sabitlendi: “%1$s”</string>
@@ -131,11 +131,13 @@
     <string name="app_export_unreadable">Dışa aktarılan veri okunamadı.</string>
 
     <string name="app_unsaved">Kaydedilenlerden kaldırıldı</string>
-    <string name="app_saved">Saklandı — Arşiv\'de bulabilirsin</string>
+    <string name="app_saved">Saklandı — Arama\'da bulabilirsin</string>
     <string name="app_pet_adopt_failed">sahiplenilemedi: %1$s</string>
 
     <string name="app_channel_messages">Mesajlar</string>
     <string name="app_channel_messages_desc">Hermes ajanlarından ve odalarından gelen yeni mesajlar</string>
+    <string name="app_channel_messages_locked">Mesajlar (uygulama kilidi açık)</string>
+    <string name="app_channel_messages_locked_desc">Uygulama kilidi açıkken gelen yeni mesajlar. Kilit ekranı kimin yazdığını gösterir, ne yazdığını değil.</string>
     <string name="app_notify_you">Sen</string>
     <string name="app_notify_title_failed">%1$s · tur başarısız</string>
     <string name="app_notify_reply">Yanıtla</string>
@@ -226,49 +228,42 @@
     <string name="app_tour_lenses_text">Listeyi seni bekleyen, şu an çalışan ya da okunmamış oturumlarla sınırla.</string>
     <string name="app_tour_missions_title">Görevler</string>
     <string name="app_tour_missions_text">Ajanına uzun işleri bir panoda kart olarak ver. Onları sırayla işler ve sana ihtiyaç duyduğunda sorar.</string>
-    <string name="app_tour_runs_title">Çalıştırmalar</string>
+    <string name="app_tour_runs_title">Zamanlama</string>
     <string name="app_tour_runs_text">Zamanlanmış işler ve her çalıştırmanın ortaya çıkardıkları.</string>
     <string name="app_tour_bots_title">Botlar</string>
     <string name="app_tour_bots_text">Ajanının diğer profilleri. Her birinin kendi belleği, becerileri ve sohbetleri var.</string>
-    <string name="app_tour_archive_title">Arşiv</string>
+    <string name="app_tour_archive_title">Arama</string>
     <string name="app_tour_archive_text">Söylenmiş her şey, ağ geçidi kapalıyken bile telefonda aranabilir.</string>
-    <string name="app_tour_gateway_title">Ağ geçidin</string>
-    <string name="app_tour_gateway_text_demo">Kendi Hermes\'inle burada bağlantı, model ve sürüm görünür. Az önce gördüğün her şey gerçek bir ağ geçidinde de aynı çalışır: kendininkini bağla, hemen canlıya geçsin.</string>
-    <string name="app_tour_gateway_text">Bağlantı, model ve Hermes sürümü. Ağ Geçidi için dokun; dişli Ayarlar\'ı açar, bu tur da orada.</string>
-    <string name="app_tour_gateway_text_direct">Bağlantı, model ve Hermes sürümü. Ağ Geçidi için dokun; dişli Ayarlar\'ı açar, bu tur da orada. Birden fazla Hermes mi çalıştırıyorsun? Ekle ve buradan aralarında geçiş yap.</string>
+    <string name="app_tour_gateway_title">Bağlantın</string>
+    <string name="app_tour_gateway_text_demo">Kendi Hermes\'inle burada bağlantı ve model görünür. Az önce gördüğün her şey gerçek bir ağ geçidinde de aynı çalışır: kendininkini bağla, hemen canlıya geçsin.</string>
+    <string name="app_tour_gateway_text">Ajanın ve bağlantısı. Sayfası için buraya dokun; Ayarlar alttaki çubukta, bu tur da orada.</string>
+    <string name="app_tour_gateway_text_direct">Bağlantı ve model. Ajanının sayfası için buraya dokun; Ayarlar alttaki çubukta, bu tur da orada. Birden fazla Hermes mi çalıştırıyorsun? Ekle ve buradan aralarında geçiş yap.</string>
     <string name="app_tour_cta_connect">Ağ geçidini bağla</string>
     <string name="app_tour_cta_add_gateway">Ağ geçidi ekle</string>
 
-    <string name="app_whatsnew_title">Keryx 3.0\'daki yenilikler</string>
+    <string name="app_whatsnew_title">Keryx 3.2\'deki yenilikler</string>
     <string name="app_whatsnew_text">Nelerin değiştiğine hızlı bir bakış. İstersen geç: Ayarlar › Hakkında\'da duruyor.</string>
-    <string name="app_whatsnew_point_title">Bir şeyin yerini sor</string>
-    <string name="app_whatsnew_point_text">Ajanına \"zamanlanmış işlerim nerede?\" diye sor, sana yerini burada, telefonda gösterebilir. Ağ geçidinde keryx-stream 0.6 veya daha yenisi gerekir.</string>
-    <string name="app_whatsnew_memory_title">Sohbet belleği</string>
-    <string name="app_whatsnew_memory_text">Modelin yanındaki halka artık bu sohbette kaç yanıtlık yer kaldığını söylüyor, hem de yalnızca önemli olduğunda. Yeri neyin kullandığını görmek için dokun.</string>
-    <string name="app_whatsnew_drawer_title">Yeniden çizilen menü</string>
-    <string name="app_whatsnew_drawer_text_direct">Her sohbetin kendi rengi ve işareti var, bir halka çalışanları gösteriyor, bu filtreler de listeyi seni bekleyenlere daraltıyor.</string>
-    <string name="app_whatsnew_drawer_text">Her sohbetin kendi rengi ve işareti var, bir halka da çalışanları gösteriyor.</string>
-    <string name="app_whatsnew_cards_title">Sade dilde kartlar</string>
-    <string name="app_whatsnew_cards_text">Bir görev kartı artık neler olduğu ve sıradaki tek adımla açılıyor. Teknik ayrıntılar hâlâ Ayrıntılar altında.</string>
-    <string name="app_whatsnew_look_title">Görünüm ve güncellemeler</string>
-    <string name="app_whatsnew_look_text_direct">Ayarlar › Görünüm\'de yeni düşünme stilleri ve sohbetler arasında geçmenin beş yolu var. Yeni bir keryx-stream ile Ağ Geçidi\'nin Güncelleme panelinden Stable sürümleri veya Edge sürümlerini seçebilirsin. Başka bir Hermes eklemek için onda hermes keryx pair komutunu çalıştır ve kodu tara.</string>
-    <string name="app_whatsnew_look_text">Ayarlar › Görünüm\'de yeni düşünme stilleri ve sohbetler arasında geçmenin beş yolu var. Tur ve alan ipuçları Ayarlar › Hakkında\'da.</string>
-    <string name="app_whatsnew_more_text">Alanlar nerede kaldığını hatırlar, bir sapmadan sonra bir çip seni geri götürür. Ajanının değiştiremeyeceği şekilde bir beceriyi kilitle. Açık ve koyu mod kendi renklerini korur.</string>
-    <string name="app_whatsnew_more_title">Küçük şeyler</string>
-    <string name="app_whatsnew_board_text">Kartlar artık kaydırarak geçtiğin sütunlarda duruyor ve birden fazla panon olabilir.</string>
-    <string name="app_whatsnew_board_title">Görevler bir panoda</string>
-    <string name="app_tour_bot_lights_text">Sohbetini açmak için bir bota dokun, yönetmek için basılı tut. Nefes alan bir halka çalıştığı anlamına gelir.</string>
+    <string name="app_whatsnew_text_direct">Keryx, Hermes 1.0 ile çalışıyor ve çoğu yer için artık ona bir şey eklemen gerekmiyor. Kalanına hızlı bir bakış burada; Ayarlar › Hakkında\'da duruyor.</string>
+    <string name="app_whatsnew_open_title">Yanıtlar doğrudan sayfada</string>
+    <string name="app_whatsnew_open_text">Hiç stil seçmediysen yanıtlar artık balonsuz, doğrudan sayfada duruyor ve ajanın çalışırken kendi yüzü görünüyor. Seçtiğin stil aynen kalır. Hepsi Ayarlar › Görünüm\'de: Balon stili ve Yükleme animasyonu.</string>
+    <string name="app_whatsnew_under_title">Dosyalar ve yardımcılar</string>
+    <string name="app_whatsnew_under_text">Ajanının hazırladığı resimler, sayfalar ve 3D modeller yanıtının altında kendiliğinden görünür. Gönderdiği yardımcılar da orada görünür: ne yaptığını görmek için birine dokun. Ekip hepsini gösterir ve çalışan biri oldukça menüde durur.</string>
+    <string name="app_whatsnew_buttons_title">Kendi düğmelerin</string>
+    <string name="app_whatsnew_buttons_text">İstediğin bir şeye uzun basıp Düğme\'ye dokunursan onu ajan olmadan yeniden çalıştırabilirsin. Düğmelerine ulaşmak için model adının yanındaki küçük yüze uzun bas.</string>
+    <string name="app_whatsnew_names_title">Yeni adlar</string>
+    <string name="app_whatsnew_names_text">Çalıştırmalar artık Zamanlama, Arşiv Arama, Tersane Kod, Ağ Geçidi de Bağlantı oldu. Bir listedeki satıra uzun basarak onunla başka neler yapabileceğini gör.</string>
+    <string name="app_tour_bot_lights_text">Sohbetini açmak için bir bota dokun, yönetmek için basılı tut. Şu an çalışanlar başta durur.</string>
     <string name="app_tour_bot_lights_title">Botların</string>
 
     <string name="app_hint_missions_title">Görevler</string>
     <string name="app_hint_missions_text">Uzun işler burada kart olarak durur. Ajanların onları alıp işler; sana ihtiyaç duyan kart en üste çıkar. Yeni bir tane vermek için + simgesine dokun.</string>
-    <string name="app_hint_runs_title">Çalıştırmalar</string>
+    <string name="app_hint_runs_title">Zamanlama</string>
     <string name="app_hint_runs_text">Sabah özeti ya da gece kontrolü gibi zamanlanmış işler. Her çalıştırmanın sonucu buraya düşer. Ajanına sor, senin için bir tane kurabilir.</string>
     <string name="app_hint_bots_title">Botlar</string>
     <string name="app_hint_bots_text">Her bot, Hermes\'inin kendi belleği, becerileri ve sohbetleri olan bir profilidir. Konuşmak için birini aç ya da birkaçını bir grup sohbetine koy.</string>
-    <string name="app_hint_gateway_title">Ağ geçidin</string>
-    <string name="app_hint_gateway_text">Bağlı olduğun Hermes nasıl, arkasında ne var: modeli ve ayarları, işleri, becerileri, belleği ve araçları.</string>
-    <string name="app_hint_tapin_title">Tap-In</string>
+    <string name="app_hint_gateway_title">Bağlantın</string>
+    <string name="app_hint_gateway_text">Bağlı olduğun Hermes nasıl, arkasında ne var: modeli ve ayarları, zamanlaması, becerileri, belleği ve araçları.</string>
+    <string name="app_hint_tapin_title">Çalışırken izle</string>
     <string name="app_hint_tapin_text">Ajanın iş başında, tam ekran: ne düşündüğü, çalıştırdığı araçlar ve gönderdiği yardımcılar. Buradan yönlendirebilirsin de.</string>
     <string name="app_hint_artifact_title">Ajanının yaptığı bir sayfa</string>
     <string name="app_hint_artifact_text">Ajanının yazdığı raporlar, taslaklar ve sayfalar burada, telefonda açılır. Üstteki düğmelerle kaydet ya da paylaş.</string>
@@ -284,4 +279,58 @@
     <string name="app_bulk_restored">Geri yüklendi: %1$d</string>
     <string name="app_bulk_deleted">Silindi: %1$d</string>
     <string name="app_bulk_failed">%1$d tamamlanamadı. %2$s</string>
+    <string name="app_crew_followed_up">%1$s için ek soru gönderildi — yanıt bu sohbete gelecek</string>
+    <string name="app_crew_paused">Yeni yardımcılar bekletiliyor. Şu an çalışanlar işlerini bitirecek.</string>
+    <string name="app_crew_unpaused">Yeni yardımcılar yeniden gönderilebilir</string>
+    <plurals name="app_crew_landed">
+        <item quantity="one">%d yardımcı bitirdi</item>
+        <item quantity="other">%d yardımcı bitirdi</item>
+    </plurals>
+    <string name="app_crew_landed_failed">%1$s · %2$d başarısız</string>
+    <string name="app_helper_refine_goal">Bellek ve beceriler iyileştiriliyor</string>
+    <plurals name="h37_helpers">
+        <item quantity="one">%d yardımcı</item>
+        <item quantity="other">%d yardımcı</item>
+    </plurals>
+    <plurals name="h37_helpers_working">
+        <item quantity="one">%d yardımcı çalışıyor</item>
+        <item quantity="other">%d yardımcı çalışıyor</item>
+    </plurals>
+    <plurals name="h37_steps">
+        <item quantity="one">%d adım</item>
+        <item quantity="other">%d adım</item>
+    </plurals>
+    <string name="h37_done">%d bitti</string>
+    <string name="h37_review">İNCELEME</string>
+    <string name="h37_fan_out">Açmak için dokun</string>
+    <string name="h37_braid_again">Yeniden ör</string>
+    <string name="h37_picked_up">Yeniden ele alındı</string>
+    <string name="h37_crew">Ekip</string>
+    <string name="h37_unfold">Açmak için dokun</string>
+    <string name="h37_ask_more">Daha fazla sor</string>
+    <string name="h37_asked">%1$s soruldu: %2$s</string>
+    <string name="h37_asked_helper">bir yardımcı</string>
+    <string name="h37_crew_pause">Yeni yardımcıları duraklat</string>
+    <string name="h37_crew_pause_sub">Çalışanlar işini bitirir</string>
+    <string name="h37_crew_empty">Şu an çalışan yardımcı yok.</string>
+    <string name="h37_crew_untitled">Bir sohbet</string>
+    <string name="h37_crew_working">%d çalışıyor</string>
+    <string name="h37_crew_waiting">%d bekliyor</string>
+    <string name="h37_crew_waits">Kendi yardımcılarını bekliyor</string>
+    <string name="h37_crew_stop_all">Tüm yardımcıları durdur</string>
+    <string name="h37_crew_stop_all_sub">Önce sorar</string>
+    <string name="h37_crew_stop_all_body">Her biri olduğu yerde durur. Onları gönderen sohbetler şu ana kadar ellerindekiyle devam eder.</string>
+    <string name="h37_crew_stopped_all">Tüm yardımcılar durduruldu</string>
+    <string name="h37_crew_read">Oku</string>
+    <string name="h37_crew_done_in">%1$s içinde bitti</string>
+    <string name="h37_crew_open_chat">Tüm sohbetini aç</string>
+    <string name="h37_crew_no_answer">Yazılı bir yanıt bırakmadı.</string>
+    <string name="h37_crew_stop_all_title">Tüm yardımcılar durdurulsun mu?</string>
+    <string name="h37_crew_stopped_some">%2$d yardımcıdan %1$d tanesi durduruldu. Geri kalanlar bitmişti veya başka bir uygulamaya bağlı.</string>
+    <string name="app_mission_done">Görev tamamlandı</string>
+    <string name="app_mission_blocked">Görev engellendi, seni bekliyor</string>
+    <string name="app_mission_paused">Görev duraklatıldı</string>
+    <string name="app_mission_gave_up">Görevden vazgeçildi</string>
+    <string name="app_mission_blocked_ask">Görev engellendi, senden bir şey gerekiyor</string>
+    <string name="widget_locked_open">Kilitli · okumak için Keryx\'i aç</string>
 </resources>

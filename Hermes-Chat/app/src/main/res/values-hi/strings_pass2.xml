@@ -23,7 +23,7 @@
     <string name="p2_story_stopped">%1$s को एक दिक्कत आई और वह रुक गया</string>
     <string name="p2_story_working">%1$s इस पर काम कर रहा है</string>
     <string name="p2_story_last_sign">आखिरी हलचल %1$s</string>
-    <string name="p2_story_waiting_dependency">पहले किसी दूसरे मिशन के पूरा होने का इंतज़ार</string>
+    <string name="p2_story_waiting_dependency">पहले किसी दूसरे टास्क के पूरा होने का इंतज़ार</string>
     <string name="p2_story_paused_moment">थोड़ी देर के लिए रुका है। अपने-आप आगे बढ़ेगा</string>
     <string name="p2_story_paused">रुका हुआ</string>
     <string name="p2_story_ready">तैयार। %1$s इसे आगे उठाएगा</string>
@@ -51,7 +51,7 @@
     <string name="p2_story_ev_timed_out">समय खत्म हो गया</string>
     <string name="p2_story_ev_gave_up">कई कोशिशों के बाद छोड़ दिया</string>
     <string name="p2_story_ev_reclaimed">रोका गया और फिर से कतार में रखा</string>
-    <string name="p2_story_ev_dependency">दूसरे मिशन का इंतज़ार</string>
+    <string name="p2_story_ev_dependency">दूसरे टास्क का इंतज़ार</string>
     <string name="p2_story_ev_assigned">सौंपा गया</string>
     <string name="p2_story_ev_commented">नोट जोड़ा गया</string>
     <string name="p2_story_ev_edited">बदला गया</string>
@@ -151,7 +151,7 @@
     <string name="p2_core_effort_ultra">अल्ट्रा</string>
     <string name="p2_core_err_generic">गेटवे से बात करते समय कुछ गड़बड़ हो गई।</string>
     <string name="p2_core_err_404">गेटवे यह सुविधा नहीं देता (HTTP 404)। इसके लिए keryx-stream प्लगइन चाहिए; जाँचें कि वह चालू है और आपका Hermes Link URL उसी की ओर है।</string>
-    <string name="p2_core_err_auth">गेटवे ने साइन-इन लौटा दिया (HTTP %1$d)। सेटिंग्स → गेटवे से फिर से साइन इन करें।</string>
+    <string name="p2_core_err_auth">गेटवे ने साइन-इन लौटा दिया (HTTP %1$d)। सेटिंग्स → कनेक्शन से फिर से साइन इन करें।</string>
     <string name="p2_core_err_server">गेटवे में त्रुटि आई (HTTP %1$d)। उसके लॉग में लिखा है कि क्या हुआ।</string>
     <string name="p2_core_err_no_host">गेटवे नहीं मिल रहा। अपना कनेक्शन जाँचें (और Tailscale, अगर इस्तेमाल करते हैं)।</string>
     <string name="p2_core_err_refused">गेटवे जवाब नहीं दे रहा। क्या Hermes चल रहा है?</string>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="place32_group_knows">Was er weiß</string>
+    <string name="place32_group_uses">Was er nutzen kann</string>
+    <string name="place32_group_runs">Wie er läuft</string>
+    <string name="place32_agent_settings">Agent-Einstellungen</string>
+    <string name="place32_agent_settings_sub">Telemetrie, Vorschläge, letzter Chat</string>
+    <string name="place32_new_chat">Neuer Chat</string>
+    <string name="place32_idle">Untätig</string>
+    <string name="place32_working">Arbeitet</string>
+    <string name="place32_notifications">Benachrichtigungen</string>
+    <string name="place32_alerts">Hinweise</string>
+    <string name="place32_alerts_off">Keine zusätzlichen Hinweise</string>
+    <string name="place32_privacy_lock">Datenschutz &amp; Sperre</string>
+    <string name="place32_connection_matrix">%1$s · Matrix</string>
+    <string name="place32_phone_shared">%1$d von %2$d geteilt</string>
+    <string name="place32_phone_none">Nichts geteilt</string>
+    <string name="place32_settings_footer">Alles über den Agenten selbst (Modell, Gedächtnis, Skills, Seele) findest du auf seiner Seite. Die Einstellungen betreffen nur die App.</string>
+    <string name="place32_link_title">Hermes Link (Live-Stream)</string>
+    <string name="place32_hermes_agent">Hermes-Agent</string>
+</resources>

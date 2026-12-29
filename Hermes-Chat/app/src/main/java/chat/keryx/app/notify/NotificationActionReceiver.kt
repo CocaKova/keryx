@@ -29,7 +29,15 @@ class NotificationActionReceiver : BroadcastReceiver() {
         if (intent.action == ACTION_TEXT_SEND || intent.action == ACTION_TEXT_DENY) {
             // A text the agent drafted (3.1). Send only arrives unlocked: the action asks for it.
             val call = intent.getStringExtra(chat.keryx.app.texts.TextsCoordinator.EXTRA_CALL) ?: return
-            val texts = chat.keryx.app.texts.TextsCoordinator.of(context) ?: return
+            val texts = chat.keryx.app.texts.TextsCoordinator.of(context)
+            // Drafts live in memory: after the process died, the notice outlives its draft. Say
+            // so and take the buttons away, rather than a tap that silently does nothing.
+            if (texts == null || texts.draft(call) == null) {
+                chat.keryx.app.texts.TextsCoordinator.draftGone(
+                    context, call, intent.getStringExtra(chat.keryx.app.texts.TextsCoordinator.EXTRA_TO),
+                )
+                return
+            }
             if (intent.action == ACTION_TEXT_DENY) texts.decline(call)
             else texts.draft(call)?.let { d -> texts.approve(call, d.call.body) }
             return
@@ -246,7 +254,10 @@ class SendTextWorker(
                 // restore() hands back a warm client without restarting a parked sync loop —
                 // wake it so the outbox actually flushes, then park it again below.
                 app.matrixService.syncWake()
-                app.transport.sendMessage(roomId, text)
+                // The retry below is this same worker, id and all: a lost answer is not a second message.
+                kotlinx.coroutines.withContext(chat.keryx.app.transport.direct.GatewayRpc.SameSend(id.toString())) {
+                    app.transport.sendMessage(roomId, text)
+                }
             }
         } finally {
             if (!app.isForeground) app.matrixService.syncStandby(SYNC_JOB_LINGER_MS)

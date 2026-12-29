@@ -11,6 +11,7 @@ import chat.keryx.core.model.RunSubject
 import chat.keryx.core.model.SenderType
 import chat.keryx.core.model.TodoItem
 import chat.keryx.core.model.TodoPlan
+import chat.keryx.core.model.safeTake
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
@@ -63,6 +64,26 @@ class RunNoticeTest {
         assertEquals("Thinking…", RunActivities.line(a))
     }
 
+    @Test fun aCallIsCountedOnceHoweverOftenItCompletes() {
+        var a = RunActivities.reduce(fresh, "tool.start", toolId = "t1", toolName = "terminal", toolContext = "ls")
+        a = RunActivities.reduce(a, "tool.complete", toolId = "t1", toolName = "terminal")
+        assertEquals(1, a.toolsDone)
+        // The same complete again (a replay, a reconnect) changes nothing at all.
+        assertSame(a, RunActivities.reduce(a, "tool.complete", toolId = "t1", toolName = "terminal"))
+        // A call whose start never reached us counts once, by its id.
+        a = RunActivities.reduce(a, "tool.complete", toolId = "t9", toolName = "read_file")
+        assertEquals(2, a.toolsDone)
+        assertSame(a, RunActivities.reduce(a, "tool.complete", toolId = "t9", toolName = "read_file"))
+    }
+
+    @Test fun theCountedCallsStayBounded() {
+        var a = fresh
+        repeat(500) { a = RunActivities.reduce(a, "tool.complete", toolId = "t$it", toolName = "terminal") }
+        assertEquals(500, a.toolsDone)
+        assertTrue(a.doneIds.size <= 64)
+        assertEquals("t499", a.doneIds.last())
+    }
+
     @Test fun proseBesideARunningToolDoesNotFlickerTheNotice() {
         val tool = RunActivities.reduce(fresh, "tool.start", toolId = "t1", toolName = "terminal", toolContext = "make")
         assertSame(tool, RunActivities.reduce(tool, "message.delta"))
@@ -73,6 +94,16 @@ class RunNoticeTest {
     }
 
     // --- the notice ----------------------------------------------------------------------
+
+    @Test fun aClippedLineNeverSplitsAnEmoji() {
+        val emoji = "\uD83D\uDE00"
+        val n = RunNotices.compose(listOf(subject("a", "a".repeat(89) + emoji), subject("b", "Vega")))!!
+        assertEquals("a".repeat(89), n.lines.first())
+        assertEquals("ab", "ab$emoji".safeTake(3))
+        assertEquals("ab$emoji", "ab$emoji".safeTake(4))
+        assertEquals("ab", "ab".safeTake(10))
+        assertEquals("", emoji.safeTake(1))
+    }
 
     @Test fun nothingRunningIsNoNotice() {
         assertNull(RunNotices.compose(emptyList()))

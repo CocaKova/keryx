@@ -97,6 +97,12 @@ class GatewayRest(
         val activity: String? = null,
         /** The gateway stamped an end on the session (`ended_at`). */
         val ended: Boolean = false,
+        /**
+         * The row carried a read watermark (`last_read_at` non-null, Hermes 1.0). NULL means
+         * "never tracked", which [unread] reports as read — right for a chat, wrong for a fresh
+         * cron report nobody stamped, so the Runs surface tells the two apart (3.2).
+         */
+        val readTracked: Boolean = false,
     )
 
     // MessageRow / RestToolCall moved to chat.keryx.core.protocol (:shared) —
@@ -136,7 +142,7 @@ class GatewayRest(
         /** The gateway's own vocabulary: `exclude` (default) · `only` · `include`. */
         archived: String = "exclude",
     ): Result<List<SessionRow>> =
-        get(
+        getConditional(
             "/api/sessions?limit=${limit.coerceAtMost(100)}&offset=$offset&order=recent" +
                 (if (archived == "exclude") "" else "&archived=$archived") +
                 (if (sources.isEmpty()) "" else "&sources=" + sources.joinToString(",")) +
@@ -161,6 +167,7 @@ class GatewayRest(
                     pinned = o.bool("pinned"),
                     source = o.str("source") ?: "",
                     unread = o.bool("unread"),
+                    readTracked = (o["last_read_at"] as? JsonPrimitive)?.doubleOrNull != null,
                     profile = o.str("profile") ?: "",
                     lineage = o.lineage(),
                     forkOf = o.str("_branched_from")?.takeIf { it.isNotBlank() },
@@ -178,7 +185,7 @@ class GatewayRest(
         limit: Int = 50,
         sources: List<String> = emptyList(),
     ): Result<List<SessionRow>> =
-        get(
+        getConditional(
             "/api/profiles/sessions?profile=all&order=recent&limit=${limit.coerceAtMost(500)}" +
                 (if (sources.isEmpty()) "" else "&sources=" + sources.joinToString(","))
         ).mapCatching { body ->
@@ -197,6 +204,7 @@ class GatewayRest(
                     pinned = o.bool("pinned"),
                     source = o.str("source") ?: "",
                     unread = o.bool("unread"),
+                    readTracked = (o["last_read_at"] as? JsonPrimitive)?.doubleOrNull != null,
                     profile = o.str("profile") ?: return@mapNotNull null,
                     lineage = o.lineage(),
                     forkOf = o.str("_branched_from")?.takeIf { it.isNotBlank() },
@@ -249,51 +257,20 @@ class GatewayRest(
         offset: Int = 0,
         newestFirst: Boolean = true,
         profile: String? = null,
+        /** Hermes 1.0 cursor paging; see [sessionMessagesQuery]. */
+        beforeCursor: String? = null,
     ): Result<String> =
         get(
-            "/api/sessions/$sessionId/messages?" + sessionMessagesQuery(limit, offset, newestFirst) +
+            "/api/sessions/$sessionId/messages?" + sessionMessagesQuery(limit, offset, newestFirst, beforeCursor) +
                 profileQuery(profile)
         )
 
-    /** One parser for a page, whether it came off the wire or out of the cache. */
-    fun parseMessages(body: String): List<MessageRow> {
-            val rows = json.parseToJsonElement(body).jsonObject["messages"]?.jsonArray ?: JsonArray(emptyList())
-            return rows.mapNotNull { el ->
-                val o = el as? JsonObject ?: return@mapNotNull null
-                MessageRow(
-                    id = (o["id"] as? JsonPrimitive)?.longOrNull ?: return@mapNotNull null,
-                    role = o.str("role") ?: "assistant",
-                    content = o.textContent(),
-                    toolName = o.str("tool_name"),
-                    timestamp = o.epochMs("timestamp"),
-                    reasoning = o.str("reasoning") ?: o.str("reasoning_content"),
-                    toolCallId = o.str("tool_call_id"),
-                    toolCalls = (o["tool_calls"] as? JsonArray)?.mapNotNull { tc ->
-                        val call = tc as? JsonObject ?: return@mapNotNull null
-                        val fn = call["function"] as? JsonObject ?: return@mapNotNull null
-                        RestToolCall(
-                            id = call.str("id") ?: call.str("call_id") ?: return@mapNotNull null,
-                            name = fn.str("name") ?: return@mapNotNull null,
-                            argumentsJson = fn.str("arguments") ?: "{}",
-                        )
-                    } ?: emptyList(),
-                    displayKind = o.str("display_kind"),
-                    displayText = (o["display_metadata"] as? JsonObject)?.str("display_text"),
-                    // `display_metadata.reactions`: [{emoji, author, at}] — Tapback rows the
-                    // gateway persists per author (the desktop's and the react tool's writes
-                    // both land here).
-                    reactions = ((o["display_metadata"] as? JsonObject)
-                        ?.get("reactions") as? JsonArray)
-                        ?.mapNotNull { r ->
-                            val ro = r as? JsonObject ?: return@mapNotNull null
-                            val emoji = ro.str("emoji") ?: return@mapNotNull null
-                            chat.keryx.core.model.RawReaction(emoji, ro.str("author") ?: "user")
-                        } ?: emptyList(),
-                    interrupted = ((o["display_metadata"] as? JsonObject)?.get("interrupted") as? JsonPrimitive)
-                        ?.contentOrNull == "true",
-                )
-            }
-    }
+    /** One parser for a page, whether it came off the wire or out of the cache. The row shape
+     *  lives in core ([chat.keryx.core.protocol.MessageRows]) where it is unit-tested. */
+    fun parseMessages(body: String): List<MessageRow> = chat.keryx.core.protocol.MessageRows.parse(body)
+
+    /** A page with its paging facts (Hermes 1.0 `pagination.next_cursor` / `has_more`). */
+    fun parsePage(body: String): chat.keryx.core.protocol.MessagePage = chat.keryx.core.protocol.MessageRows.page(body)
 
     /** One hit from the gateway's FTS index: the session, plus the line that matched. */
     data class SearchHit(
@@ -362,6 +339,19 @@ class GatewayRest(
         val path = "/api/sessions/$sessionId"
         return SessionFence.mutate({ m, p, b -> exchange(m, p, b) }, "PATCH", path, profileQuery(profile, first = true),
             build = { id -> path to SessionFence.withIdentity(edit, id).toString() }).map { }
+    }
+
+    /**
+     * The session's fence for a WS `session.mutate` (Hermes 1.0: a model pick is a fenced
+     * mutation, not a config write). Null when this gateway has no fence.
+     */
+    internal suspend fun mutationIdentity(sessionId: String, profile: String? = null): Result<SessionFence.Identity?> = runCatching {
+        val (code, body) = exchange("GET", "/api/sessions/$sessionId/mutation-snapshot" + profileQuery(profile, first = true), null).getOrThrow()
+        when (val snap = SessionFence.parseSnapshot(code, body) { java.util.UUID.randomUUID().toString() }) {
+            is SessionFence.Snapshot.Fenced -> snap.identity
+            SessionFence.Snapshot.Gone -> error("session not found: $sessionId")
+            SessionFence.Snapshot.Unfenced -> null
+        }
     }
 
     suspend fun deleteSession(sessionId: String, profile: String? = null): Result<Unit> {
@@ -475,6 +465,92 @@ class GatewayRest(
                     error("HTTP ${resp.code} for /api/files/download" + raw.take(160).let { if (it.isBlank()) "" else " — $it" })
                 }
                 resp.body?.let(::boundedBytes) ?: error("empty body for /api/files/download")
+            }
+        }
+    }
+
+    /**
+     * How big a file on the gateway host is, without moving its bytes (3.2 turn outputs): the
+     * dashboard's `GET /api/fs/stat`. Null when the host says there is no such file (never
+     * written, or removed since). A dashboard that predates the route is asked with a one-byte
+     * ranged `GET /api/files/download` instead, and its `Content-Range` names the size.
+     */
+    suspend fun fileSize(path: String): Result<Long?> = withContext(Dispatchers.IO) {
+        runCatching {
+            val q = java.net.URLEncoder.encode(path, "UTF-8")
+            val (code, body) = exchange("GET", "/api/fs/stat?path=$q", null).getOrThrow()
+            when {
+                code in 200..299 -> (json.parseToJsonElement(body).jsonObject["size"] as? JsonPrimitive)?.longOrNull
+                    ?: error("stat answered without a size")
+                code == 404 && body.contains("No such API endpoint") -> rangeProbe(q)
+                code == 404 -> null
+                else -> error("HTTP $code for /api/fs/stat" + body.take(160).let { if (it.isBlank()) "" else " — $it" })
+            }
+        }
+    }
+
+    private suspend fun rangeProbe(encodedPath: String): Long? {
+        val req = Request.Builder()
+            .url("$base/api/files/download?path=$encodedPath")
+            .header("Range", "bytes=0-0")
+            .apply { authHeader()?.let { header(it.first, it.second) } }
+            .build()
+        return client.newCall(req).execute().use { resp ->
+            when {
+                resp.code == 404 -> null
+                resp.code == 206 -> resp.header("Content-Range")?.substringAfterLast('/')?.toLongOrNull()
+                    ?: error("no Content-Range on a ranged reply")
+                resp.isSuccessful -> resp.body?.contentLength()?.takeIf { it >= 0 } ?: error("no length")
+                else -> error("HTTP ${resp.code} for /api/files/download")
+            }
+        }
+    }
+
+    /**
+     * A file off the gateway host, streamed to [dest] on the phone (3.2 turn outputs): never
+     * held in memory, so a long render or a big print file costs disk, not heap. [media]
+     * (audio, video) reads `GET /api/files/stream`, which has no size cap for media; anything
+     * else reads `/api/files/download` (the server's 100 MB cap). Refused past [maxBytes].
+     * Written beside [dest] and renamed in, so a cut transfer never leaves half a file.
+     */
+    suspend fun downloadToFile(
+        path: String,
+        dest: java.io.File,
+        maxBytes: Long,
+        media: Boolean = false,
+    ): Result<Long> = withContext(Dispatchers.IO) {
+        runCatching {
+            val route = if (media) "/api/files/stream" else "/api/files/download"
+            val req = Request.Builder()
+                .url("$base$route?path=" + java.net.URLEncoder.encode(path, "UTF-8"))
+                .apply { authHeader()?.let { header(it.first, it.second) } }
+                .build()
+            val dl = client.newBuilder().readTimeout(120, TimeUnit.SECONDS).build()
+            dl.newCall(req).execute().use { resp ->
+                if (!resp.isSuccessful) error("HTTP ${resp.code} for $route")
+                val body = resp.body ?: error("empty body for $route")
+                if (body.contentLength() > maxBytes) error("too large (${body.contentLength() / (1024 * 1024)} MB)")
+                dest.parentFile?.mkdirs()
+                val tmp = java.io.File(dest.parentFile, dest.name + ".part")
+                var total = 0L
+                try {
+                    body.byteStream().use { input ->
+                        tmp.outputStream().use { out ->
+                            val buf = ByteArray(64 * 1024)
+                            while (true) {
+                                val n = input.read(buf)
+                                if (n < 0) break
+                                total += n
+                                if (total > maxBytes) error("too large (over ${maxBytes / (1024 * 1024)} MB)")
+                                out.write(buf, 0, n)
+                            }
+                        }
+                    }
+                    if (!tmp.renameTo(dest)) error("could not keep $path")
+                } finally {
+                    tmp.delete()
+                }
+                total
             }
         }
     }
@@ -611,6 +687,44 @@ class GatewayRest(
         }
     }
 
+    /**
+     * Conditional GET for the list routes (Hermes 1.0 #165247): the gateway hashes the exact list
+     * body into an ETag and answers `304` with no body when nothing moved. The last body per path
+     * is kept in memory and handed back on a 304, so callers parse as before and a reconnect that
+     * changed nothing costs a header. An older gateway sends no ETag; nothing is kept for it.
+     */
+    private val listCache = java.util.concurrent.ConcurrentHashMap<String, Pair<String, String>>()
+
+    /** Whether the last [getConditional] of [path] came back 304 (nothing changed). */
+    fun lastWasNotModified(path: String): Boolean = notModified[path] == true
+    private val notModified = java.util.concurrent.ConcurrentHashMap<String, Boolean>()
+
+    internal suspend fun getConditional(path: String): Result<String> = withContext(Dispatchers.IO) {
+        runCatching {
+            val held = listCache[path]
+            fun run(hdr: Pair<String, String>?): Triple<Int, String, String?> {
+                val req = Request.Builder().url(base + path).get()
+                    .apply { hdr?.let { header(it.first, it.second) } }
+                    .apply { held?.let { header("If-None-Match", it.first) } }
+                    .build()
+                return client.newCall(req).execute().use { resp ->
+                    Triple(resp.code, resp.body?.string().orEmpty(), resp.header("ETag"))
+                }
+            }
+            var r = run(authHeader())
+            if (r.first == 401 && auth?.nativeMode == true && auth.bearer(base, force = true) != null) r = run(authHeader())
+            val (code, body, etag) = r
+            if (code == 304 && held != null) {
+                notModified[path] = true
+                return@runCatching held.second
+            }
+            notModified[path] = false
+            if (code !in 200..299) error("HTTP $code for $path" + body.take(160).let { if (it.isBlank()) "" else " — $it" })
+            if (!etag.isNullOrBlank()) listCache[path] = etag to body else listCache.remove(path)
+            body
+        }
+    }
+
     private suspend fun send(method: String, path: String, jsonBody: String?): Result<String> =
         exchange(method, path, jsonBody).mapCatching { (code, body) ->
             // Carry the server's own words into the failure: "HTTP 404" alone sent us
@@ -646,25 +760,6 @@ class GatewayRest(
     /** Server timestamps are REAL epoch seconds (may be fractional); the app runs on millis. */
     private fun JsonObject.epochMs(key: String): Long =
         (((this[key] as? JsonPrimitive)?.doubleOrNull) ?: 0.0).let { (it * 1000).toLong() }
-
-    private fun imagePlaceholders(text: String): String =
-        if ("[image]" !in text) text
-        else text.lines().joinToString("\n") { if (it.trim() == "[image]") "🖼 image" else it }.trim()
-
-    /** `content` is a plain string OR a multimodal part array — flatten to displayable text. */
-    private fun JsonObject.textContent(): String {
-        val el = this["content"] ?: return ""
-        return when (el) {
-            is JsonArray -> el.joinToString("\n") { part ->
-                val p = (part as? JsonObject) ?: return@joinToString ""
-                p.str("text") ?: p.str("content") ?: if (p.str("type") == "image_url") "🖼 image" else ""
-            }.trim()
-            // Hermes stores dict content as-is; show its text if it has one.
-            is JsonObject -> el.str("text") ?: el.str("content") ?: ""
-            // `inline_images=false` (the page query) sends each image as an "[image]" line.
-            else -> (el as? JsonPrimitive)?.contentOrNull?.let(::imagePlaceholders) ?: ""
-        }
-    }
 }
 
 /** The most a media or file download reads into memory. */

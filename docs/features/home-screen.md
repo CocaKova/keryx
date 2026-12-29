@@ -1,25 +1,34 @@
 # Home screen
 
-Two ways to reach the agent without opening the app (2.13).
+Ways to reach the agent without opening the app.
 
 ## The widget
 
-A card for the home screen: the link (`live` / `reconnecting` / `offline` as a dot and a word), the
-session you were in last with a two-line preview of its newest reply, and while a turn runs there,
-`working · 0:42` or `2 helpers flying`. A mono footer with the clock. Tap it and the app opens on
-that session; while the turn runs, it opens already tapped in.
+A card for the home screen. It shows whether the connection is live, the chat you were in last with a
+two-line preview of its newest reply, and, while the agent works there, how long it has been at it or how
+many helpers are out. Tap it to open that chat. While a turn runs, it opens on
+[Watch it work](tap-in.md).
 
-It reads what the app already holds — the same transport, the same session peek the shade uses —
-and never opens a second socket. It repaints on a 15-minute schedule, on every change of the link,
-and on every run notice, floored to one repaint a few seconds so a turn's burst of notices costs
-one draw and the turn's end is never the one dropped. Colours follow the app's theme and accent in
-both day and night.
+With the app lock on, the widget shows no message text.
 
-## The tile
+It uses what the app already knows and never opens a connection of its own. It updates when the connection
+or a turn changes, and every 15 minutes. Its colours follow the app's theme and accent.
 
-A Quick Settings tile, `Note to <agent>` (the default profile's name where one is set). Tap it and a
-one-line composer floats over whatever you were doing: type, send, done. The note goes to the
-session you were in last, or the first pinned one; a row under the field changes the target. It
-travels the same path a shared text does. The tile lights when the link is up and dims when it is
-not, so a note into the void is never a surprise. Locked phone: it asks for the unlock first, as
-the share sheet does.
+## The note tile
+
+A Quick Settings tile that sends your agent a note. Tap it and a one-line box opens over whatever you were
+doing: type, send, done. The note goes to the chat you were in last, or the first pinned one. A row under
+the box changes where it goes.
+
+The tile is lit when the connection is up and dim when it isn't. On a locked phone it asks you to unlock
+first.
+
+## The button tile
+
+**Run a button** is a Quick Settings tile for [your own buttons](controls.md#your-own-buttons). Tap it to see
+them in a small sheet over what you were doing, and tap one to run it. The tile shows when a button is
+running and how the last one ended. It needs a direct connection to your gateway.
+
+## App shortcuts
+
+Hold Keryx's icon for New chat, Tasks and Schedule.

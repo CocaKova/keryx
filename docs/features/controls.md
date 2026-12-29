@@ -1,8 +1,24 @@
 # Controls
 
-The things you operate from the composer and the top bar: the slash palette, steer, the model
-picker, the reasoning dial, the share sheet, the assistant doorway, and the hands. For what the
+The things you operate from the message box and the top bar: your own buttons, the slash palette, steer,
+the model picker, the thinking levels, the share sheet, the assistant doorway, and the hands. For what the
 instruments read, see [chat-and-rendering.md](chat-and-rendering.md).
+
+## Your own buttons
+
+A button repeats something the agent did, without the agent. It needs a direct connection to your gateway.
+
+- **Make one.** Hold a message where you asked for something the agent then did, and tap **Button**. The
+  agent writes one command that does the job and checks that it worked. You see its name, one sentence about
+  what it does, and the command under **Show command**. If it can't be a fixed command, the agent says why.
+- **Run one.** Hold the small face next to the model name. Your buttons fan out over it. Slide to one and let
+  go. A tap on the face works too: the buttons stay open until you tap one.
+- **Keep or change one.** **More** opens all of them, with a search. Hold a button there to keep it on the
+  ring, rename it or delete it.
+
+A button for something with two states, like on and off, checks the state first and reads as what a tap will
+do. Buttons that delete, shut down or push something ask before every run. There is also a
+[Quick Settings tile](home-screen.md#the-button-tile).
 
 ## Command palette
 
@@ -10,10 +26,9 @@ Typing `/` in the composer opens the palette over the composer. It filters as yo
 recency first, then by match. A command with an argument placeholder fills the composer on tap; one
 without arguments sends at once.
 
-The palette prefers the *live* registry: `GET /keryx/commands` on the plugin returns what is actually
-installed on the connected gateway, core commands plus plugin-registered ones, with descriptions and
-aliases. Before that answer lands, or on a gateway without the plugin, the palette falls back to its
-built-in preset list:
+The palette lists what is installed on the connected gateway, with descriptions and aliases: its built-in
+commands, its skills, and any a plugin added. On the direct door the gateway answers this itself. Over
+Matrix the list comes from keryx-stream. Until an answer lands, you see a short built-in list:
 
 | Command | Does |
 |---|---|
@@ -29,15 +44,11 @@ built-in preset list:
 | `/memory` | Recall or edit long-term memory |
 | `/tools` | List available tools |
 
-A live registry entry counts as taking arguments when its `args_hint` is non-blank. Since 2.11.4 a
-command that ends the run no longer leaves the room reading `steer`; the palette state is part of the
-composer chrome.
-
 ## Steer
 
 `/steer <text>` lands a course correction on a turn that is already in flight, without restarting it.
 On the direct door it is the `session.steer` RPC; on the Matrix door it travels as a normal command
-message. The reasoning dial and the model picker use `config.get` / `config.set` and
+message. The thinking levels and the model picker use `config.get` / `config.set` and
 `model.options` / `prompt.submit` respectively, so most of what feels like typing is one JSON-RPC
 request on the same socket the stream rides.
 
@@ -45,13 +56,12 @@ The full method list the direct door speaks is in [architecture.md](../architect
 
 <p align="center">
   <img src="../img/steer.jpg" alt="The composer in steer mode while a turn runs" width="260">
-  <br><sub>Mid-turn: the composer reads <b>Type to steer this turn…</b>, send becomes stop, and the cloud carries the timer.</sub>
+  <br><sub>Mid-turn: the composer reads <b>Type to steer this turn…</b>, and send becomes stop. (Older screenshot: the top bar shows the work now, not a cloud.)</sub>
 </p>
 
 ## Model picker
 
-The picker reads the gateway's own catalog (`/keryx/model/options`, with the API server's
-`/api/model/options` as fallback on an older plugin), so it shows what *this* gateway can answer for,
+The picker reads the gateway's own catalog (`/api/model/options`), so it shows what *this* gateway can answer for,
 not a hardcoded list. The grouping is: this machine first, then cloud logins, then aggregators split
 by lab, newest featured with the tail folded. It carries prices and free-tier gating from the catalog,
 search, and a recents row.
@@ -64,17 +74,19 @@ chat opens on the gateway's configured default brain. On, it opens on whatever y
   <br><sub>The model picker: the brain in use, recents, then every provider the gateway offers.</sub>
 </p>
 
-## Reasoning dial
+## Thinking levels
 
 The dial is the `reasoning` config key, read with `config.get` and written with `config.set`, scoped
-per session when a `session_id` rides along and global when one does not. The app asks
-`/keryx/capabilities` which ladder the active brain actually supports and draws that one:
+per session when a `session_id` rides along and global when one does not. With keryx-stream, the app
+knows which levels the model really takes and offers those:
 
 - A local brain behind an `enable_thinking` switch answers as `binary`: two positions, shown as
   **Off** and **On**.
 - A cloud provider answers as `effort`, with the full scale: `minimal`, `low`, `medium`, `high`,
   `xhigh`, `max`, `ultra`. `none` is a separate state (thinking off), not a level on the scale.
 - Neither: `none`.
+
+Without keryx-stream, you get the general scale and Hermes decides what to do with it.
 
 The fallback value when neither the session nor the profile names one is `medium`. The capabilities
 probe also reports whose dial it is, `scope: "session"` or `"global"`, so a picker opened from a room
@@ -85,34 +97,31 @@ An unknown level comes back as RPC error `4002` rather than landing silently.
 <p align="center">
   <img src="../img/reasoning-dial.jpg" alt="The reasoning dial opened from the composer" width="260">
   <img src="../img/controls-panel.jpg" alt="The Controls panel: reasoning ladder and gateway settings" width="260">
-  <br><sub>The dial from the composer, and the same ladder in Gateway → Controls above the gateway settings.</sub>
+  <br><sub>The dial from the composer, and the same levels on the agent's page, under Controls.</sub>
 </p>
 
-## The `/keryx/*` panels
+## What each page asks the gateway for
 
-The standalone plugin's own server carries the stream, publish, toolset and health routes; the rest of the
-list below is the wider surface the panels call, and an older plugin simply has no such route. Every one
-of them is 404-tolerant.
+Signed in straight to the gateway, Keryx asks the gateway's own routes for jobs, tasks, sessions, skills,
+toolsets, logs and pets. Nothing has to be added for them. keryx-stream is asked first only where it knows
+more: a task card's own words, a skill's side files, the toolsets one chat uses, and the thinking levels a
+model takes. If it isn't there, the gateway's own answer is used.
 
-Each hub panel maps to plugin routes, all of them fail-soft: a 404 hides the panel.
+These come from keryx-stream alone, and are missing without it:
 
-| Panel | Routes |
+| What | Routes |
 |---|---|
-| Controls | `/keryx/config` (knobs, GET + PUT), `/keryx/config/raw` (hash-checked editor), `/keryx/reasoning`, `/keryx/logs`, `/keryx/brains` + `/keryx/brain` |
-| Missions | `/keryx/kanban/*` — board, task, create, comment, events cursor, subscribe |
-| Skills | `/keryx/skills/{name}` GET+PUT, `/keryx/skills` POST, `/keryx/skill-trash/*` |
-| Tools | `/keryx/toolsets` GET+PUT, platform-aware (matrix by default) |
-| Session prune | `POST /keryx/sessions/prune`, dry-run first, ended sessions only |
-| Pet | `/keryx/pet`, `/keryx/pets`, `/keryx/pet/select`, `/keryx/pet/thumb` |
+| Gateway settings and the raw config editor | `/keryx/config`, `/keryx/config/raw` |
+| Switching between local models | `/keryx/brains`, `/keryx/brain` |
+| Deleted skills and a skill's side files | `/keryx/skill-trash/*`, `/keryx/skills/{name}/file` |
+| Code | `/keryx/git/*` |
+| Which updates Hermes follows | `/keryx/update/channel` |
+| Suggestions written for you | `/keryx/suggestions` |
+| Alerts for one task, into a chat | `/keryx/kanban/subs` and each card's `subscribe` |
+| Texts | `/keryx/phone/respond`, `/keryx/rcs/*` |
 
-The raw config editor echoes a `base_hash` on save so a change made elsewhere is a visible conflict
-instead of a silent overwrite; when the gateway thinks your paste looks truncated it answers with a
-`needs_force` flag and the editor asks before resending.
-
-The Run Console (1.20) works on the *stock* surface: `POST /v1/runs`, `GET /v1/runs/{id}`,
-`GET /v1/runs/{id}/events`, `/v1/runs/{id}/approval`, `/v1/runs/{id}/stop`, plus the session dialect's
-`/api/sessions/{id}/chat/stream`. So the console works even against a gateway with no plugin, and its
-run registry is kept on the phone because the gateway has no list-runs route.
+The raw config editor notices when the file was changed elsewhere since you opened it, and it asks before
+saving something that looks cut short.
 
 ## Share sheet
 

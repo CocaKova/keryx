@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sched32_pane_today">Hoy</string>
+    <string name="sched32_pane_jobs">Trabajos</string>
+    <string name="sched32_next_up">A continuación</string>
+    <string name="sched32_run_now">Ejecutar %1$s ya</string>
+    <string name="sched32_new">Nuevo</string>
+    <string name="sched32_today">Hoy</string>
+    <string name="sched32_on">Activado</string>
+    <string name="sched32_off">Desactivado</string>
+    <string name="sched32_unit_min">min</string>
+    <string name="sched32_unit_hour">h</string>
+    <string name="sched32_unit_day">d</string>
+    <string name="sched32_didnt_finish">%1$s no terminó</string>
+    <string name="sched32_didnt_finish_short">No terminó</string>
+    <string name="sched32_fix">Arreglar</string>
+    <string name="sched32_ran">Ejecutado</string>
+    <string name="sched32_running">En curso</string>
+    <string name="sched32_more">Mostrar %d más</string>
+    <string name="sched32_quiet_day">Hoy no se ha ejecutado nada todavía y no hay nada más pendiente.</string>
+    <string name="sched32_from_jobs">Novedades de tus trabajos</string>
+    <string name="sched32_see_all">Ver todo</string>
+</resources>

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="agent_gateway_title">Brána</string>
+    <string name="agent_gateway_title">Připojení</string>
     <string name="agent_spoke_controls">Ovládání</string>
     <string name="agent_spoke_update">Aktualizace</string>
-    <string name="agent_spoke_jobs">Úlohy</string>
+    <string name="agent_spoke_jobs">Plán</string>
     <string name="agent_spoke_sessions">Relace</string>
     <string name="agent_spoke_skills">Dovednosti</string>
     <string name="agent_spoke_memory">Paměť</string>
@@ -332,7 +332,7 @@
     <string name="agent_bot_routines_title">%1$s · rutiny</string>
     <string name="agent_routines_empty">Zatím žádné rutiny. Požádej bota %1$s v jeho chatu, ať nějakou naplánuje — úloha s názvem „%2$s …“ se objeví tady a poběží ve vlastní historii chatu.</string>
     <string name="agent_next_at">další %1$s</string>
-    <string name="agent_open_runs">Otevřít Běhy</string>
+    <string name="agent_open_runs">Otevřít Plán</string>
 
     <string name="agent_room_stop">Zastavit místnost</string>
     <string name="agent_room_options">Možnosti místnosti</string>

@@ -68,14 +68,16 @@ fun StreamAnnouncer(
     val streaming by rememberUpdatedState(now?.streaming == true)
     LaunchedEffect(roomKey, key) {
         var anchor = ""
+        var offset = -1
         while (true) {
             val final = !streaming
             val text = kept[0]
             val speakable = withContext(Dispatchers.Default) { TtsText.speakable(text) }
-            val step = SpokenStream.next(speakable, anchor, final)
+            val step = SpokenStream.next(speakable, anchor, final, offset)
             if (step != null) {
                 said = step.say
                 anchor = step.anchor
+                offset = step.offset
             }
             if (final && step == null) break
             delay(step?.let { SpokenStream.gapMs(it.say) } ?: SpokenStream.MIN_GAP_MS)

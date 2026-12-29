@@ -212,12 +212,13 @@ class RcsStore(private val context: Context, private val scope: CoroutineScope) 
         }.maxByOrNull { it.keptAt }
     }
 
-    /** Groups whose title contains [name], for a send addressed to a group. */
-    fun groupHooks(name: String): List<Hook> {
-        val n = name.trim().lowercase()
-        if (n.isEmpty()) return emptyList()
-        return hooks.values.filter { it.group && it.title.lowercase().contains(n) }.sortedByDescending { it.keptAt }
-    }
+    /**
+     * Groups a send to [name] may go to, exact title first. A title that only CONTAINS the name
+     * ("Sam" in "Sam's birthday crew") counts only when [personMatched] is false: a name that
+     * already found a person means that person, and a group is offered only by its exact title.
+     */
+    fun groupHooks(name: String, personMatched: Boolean = false): List<Hook> =
+        TextChoices.groups(name, hooks.values.filter { it.group }.sortedByDescending { it.keptAt }, personMatched) { it.title }
 
     /**
      * Send [text] through [hook]. A failure means the texting app has withdrawn the action (it

@@ -40,6 +40,9 @@ object WidgetSnapshot {
             val ok = withTimeoutOrNull(LINK_WAIT_MS) { transport.isLoggedIn().first { it } } ?: false
             if (ok) LinkState.CONNECTED else LinkState.DISCONNECTED
         }
+        val needsYou = if (direct == null) 0 else withTimeoutOrNull(PEEK_WAIT_MS) { direct.shadePending().first().size } ?: 0
+        // The app lock covers the home screen too: no roster, no tail read at all while it is on.
+        if (app.settingsRepository.biometricLockEnabled) return WidgetState.locked(link, needsYou)
         val runs = direct?.runActivities()?.value.orEmpty()
         val rooms = withTimeoutOrNull(ROSTER_WAIT_MS) { transport.getRooms().first { it.isNotEmpty() } }.orEmpty()
         val room = WidgetState.pick(rooms, runs)
@@ -47,7 +50,6 @@ object WidgetSnapshot {
             if (direct != null) direct.peekLatest(room.id, 3)
             else transport.getMessages(room.id, 3).map { it.takeLast(3) }.first { it.isNotEmpty() }
         }.orEmpty()
-        val needsYou = if (direct == null) 0 else withTimeoutOrNull(PEEK_WAIT_MS) { direct.shadePending().first().size } ?: 0
         return WidgetState.from(link, room, latest, runs, now = System.currentTimeMillis(), needsYou = needsYou)
     }
 }

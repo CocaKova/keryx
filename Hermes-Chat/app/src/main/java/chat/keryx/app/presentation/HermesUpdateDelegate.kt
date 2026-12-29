@@ -27,6 +27,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.buildJsonObject
@@ -246,7 +247,8 @@ class HermesUpdateDelegate(
             // failed would otherwise let the LAST update's receipt pass for this one's verdict.
             val fresh = rest()?.updateReceipt()
             val baselined = if (fresh is Routed.Ok) run.copy(baselineReceipt = fresh.value?.startedAt) else run
-            _run.value = _run.value?.copy(run = baselined)
+            // Only onto this run, atomically: a poll tick reading in between must not stand.
+            _run.update { cur -> if (cur?.run?.startedAtMs == nowMs) cur.copy(run = baselined) else cur }
             val refusal: String? = when (plan.route) {
                 UpdateRoute.DASHBOARD -> when (val res = rest()?.updateStart() ?: Routed.Missing) {
                     is Routed.Ok -> if (res.value.ok) null else res.value.message.ifBlank { KeryxText.get(R.string.p2_update_refused) }
@@ -317,8 +319,21 @@ class HermesUpdateDelegate(
         )
         val phase = UpdateWatch.phase(view.run, obs, view.lines)
         val lines = (phase as? UpdatePhase.Working)?.lines ?: view.lines
-        _run.value = view.copy(phase = phase, lines = lines)
-        if (phase is UpdatePhase.Finished || phase == UpdatePhase.Silent) {
+        // The tick read [view] before its network round trips; while they ran, start() may have
+        // re-baselined the run (or refused it). Write only onto the very run this tick judged,
+        // still unfinished — else the stale copy put the old baseline back and the last update's
+        // receipt passed for this one's verdict. A skipped tick is judged again on the next.
+        var applied = false
+        _run.update { cur ->
+            if (cur == null || cur.run != view.run || cur.phase is UpdatePhase.Finished || cur.phase == UpdatePhase.Silent) {
+                applied = false
+                cur
+            } else {
+                applied = true
+                cur.copy(phase = phase, lines = lines)
+            }
+        }
+        if (applied && (phase is UpdatePhase.Finished || phase == UpdatePhase.Silent)) {
             // The verdict is in: re-read the board so version, head and the receipt card agree.
             readAll(forceCheck = false)
         }

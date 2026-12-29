@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="btn32_worked_out">Ajan ayrıca şunları çıkardı</string>
+    <string name="btn32_acts_on">Hedef</string>
+    <string name="btn32_knows">%1$s mi %2$s mi olduğunu bilir</string>
+    <string name="btn32_turns_into">%2$s olunca %1$s olur</string>
+    <string name="btn32_while">%1$s iken</string>
+    <string name="btn32_how_checks">Durumu nasıl kontrol eder</string>
+    <string name="ring32_open">Düğmelerin</string>
+    <string name="ring32_more">Daha fazla</string>
+    <string name="ring32_more_all">Tüm düğmelerin</string>
+    <string name="ring32_hint_drag">Bir düğmeye kaydır ve bırak</string>
+    <string name="ring32_hint_tap">Çalıştırmak için bir düğmeye dokun</string>
+    <string name="ring32_let_go">Çalıştırmak için bırak</string>
+    <string name="ring32_let_go_more">Hepsini görmek için bırak</string>
+    <string name="ring32_running">Çalışıyor…</string>
+    <string name="ring32_tap_close">Kapatmak için herhangi bir yere dokun</string>
+    <string name="ring32_checking">kontrol ediliyor…</string>
+    <string name="ring32_age_now">az önce</string>
+    <string name="ring32_age_min">%1$d dk önce</string>
+    <string name="ring32_age_h">%1$d sa önce</string>
+    <string name="ring32_age_d">%1$d g önce</string>
+    <string name="ring32_find">Düğme bul</string>
+    <string name="ring32_back">Halkaya dön</string>
+    <string name="ring32_other">Diğer</string>
+    <string name="ring32_on_ring">Halkanda</string>
+    <string name="ring32_footer">Halkanda. Orada tutmak için bir düğmeye uzun bas.</string>
+    <string name="ring32_keep">Halkada tut</string>
+    <string name="ring32_unkeep">Halkadan çıkar</string>
+    <string name="ring32_edit">Yeniden adlandır veya sil</string>
+    <string name="ring32_becomes">%2$s olunca %1$s olur</string>
+    <string name="ring32_no_match">Eşleşen düğme yok</string>
+</resources>

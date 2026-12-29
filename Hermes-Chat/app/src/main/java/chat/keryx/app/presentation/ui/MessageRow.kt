@@ -4,6 +4,9 @@ import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -13,7 +16,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.dp
 import chat.keryx.app.audio.TtsController
 import chat.keryx.app.presentation.ChatViewModel
 import chat.keryx.app.presentation.ui.components.ChatRenderItem
@@ -37,7 +39,14 @@ internal class MessageRowActions(
     private val ttsState: State<TtsController.State>,
     private val speak: State<(Message) -> Unit>,
     private val jump: State<(String) -> Unit>,
+    private val buttons: chat.keryx.app.buttons.ButtonBoard? = null,
 ) {
+    /** Buttons run on the direct door's dashboard; elsewhere the action is not offered. */
+    val canMakeButton: Boolean get() = buttons != null && viewModel.transportIsDirect
+
+    /** 3.2: the agent writes this turn up as a one-tap button. */
+    fun makeButton(m: Message) { buttons?.propose(m.roomId, messages.value, m.id) }
+
     fun reply(m: Message) = viewModel.setReplyTarget(m)
     fun react(m: Message, emoji: String) = viewModel.media.sendReaction(m.id, emoji)
     fun jumpTo(id: String) = jump.value(id)
@@ -89,6 +98,8 @@ internal fun MessageRow(
     canRetry: Boolean,
     actions: MessageRowActions,
     viewModel: ChatViewModel,
+    /** False for a piece of a turn that has more of the same turn below it (3.2). */
+    showFooter: Boolean = true,
 ) {
     val message = item.message
     // Structured reasoning (both producers fill Message.reasoning — 3.1 §B1): the quiet "Thought
@@ -122,8 +133,20 @@ internal fun MessageRow(
     // Gateway machinery (a model switch, a resumed turn, a note left for the model): the same
     // quiet rule, never a bubble (2.16).
     message.mark?.let { mark ->
-        chat.keryx.app.presentation.ui.components.TimelineMarkDivider(mark, "mark-${message.id}")
+        chat.keryx.app.presentation.ui.components.TimelineMarkDivider(
+            mark, "mark-${message.id}",
+            fresh = chat.keryx.app.presentation.ui.components.rememberFreshArrival("mark-${message.id}", message.timestamp),
+        )
         return
+    }
+    // A follow-up Keryx asked a finished helper (3.2): the prompt is written for the agent, so
+    // the chat shows what you asked, as a small note on the page — "Asked <goal>: <text>".
+    if (message.sender == SenderType.ME) {
+        val followUp = remember(message.content) { chat.keryx.core.protocol.CrewWire.parseFollowUp(message.content) }
+        if (followUp != null) {
+            chat.keryx.app.presentation.ui.components.FollowUpNote(followUp)
+            return
+        }
     }
     // Automated telemetry never gets a chat bubble: it renders as a quiet, low-contrast block (or
     // nothing at all when telemetry is hidden).
@@ -143,7 +166,7 @@ internal fun MessageRow(
     val flashColor by animateColorAsState(
         targetValue = if (flashed) MaterialTheme.colorScheme.primary.copy(alpha = 0.14f)
         else Color.Transparent,
-        animationSpec = tween(if (flashed) 220 else 900),
+        animationSpec = tween(if (flashed) 220 else 900), // feel: colour-only fade, the halo's ink in and out
         label = "quoteFlash",
     )
     // The gateway reply-threads every chunk of a turn to the triggering message; a quote of the
@@ -160,7 +183,11 @@ internal fun MessageRow(
             )
         }
         val failure = message.failure
-        if (failure != null) {
+        if (failure?.kind == chat.keryx.core.model.ErrorKind.CRON_READ_ONLY) {
+            // A message typed into a scheduled job's chat, refused by Hermes 1.0 before it was
+            // stored. The job-chat bar under the transcript already says why and offers the way
+            // on; a card repeating it (with a plain "New chat" beside the bar's Continue) was noise.
+        } else if (failure != null) {
             // A failed turn is a card, not a bubble that says "Error:" (2.10).
             chat.keryx.app.presentation.ui.components.TurnFailureCard(
                 message = message,
@@ -168,7 +195,12 @@ internal fun MessageRow(
                 viewModel = viewModel,
                 textScale = textScale,
             )
-        } else MessageBubble(
+        } else {
+        // Your message the safety filter refused (Hermes 1.0): still yours and still shown, greyed,
+        // with the gateway's notice beneath it in caption type.
+        val refused = message.refusedNotice?.takeIf { message.sender == SenderType.ME }
+        MessageBubble(
+            showFooter = showFooter,
             message = message,
             replyTo = replyTo,
             bubbleStyle = bubbleStyle,
@@ -211,6 +243,12 @@ internal fun MessageRow(
             ) {
                 { actions.branch(message) }
             } else null,
+            // Make a button (3.2): your request, or the agent's reply to it — the turn either way.
+            onMakeButton = if (actions.canMakeButton && message.content.isNotBlank() &&
+                (message.sender == SenderType.ME || message.sender == SenderType.HERMES)
+            ) {
+                { actions.makeButton(message) }
+            } else null,
             // Edit & resend (2.16): your own words back in the composer.
             onEdit = if (message.sender == SenderType.ME && message.content.isNotBlank()) {
                 { actions.edit(message) }
@@ -218,7 +256,25 @@ internal fun MessageRow(
             onRetry = if (canRetry) {
                 { actions.retry() }
             } else null,
-            modifier = Modifier.background(flashColor, RoundedCornerShape(18.dp)),
+            modifier = Modifier.background(flashColor, RoundedCornerShape(chat.keryx.app.presentation.ui.components.KeryxRadius.sheet))
+                .then(if (refused != null) Modifier.graphicsLayer { alpha = REFUSED_ALPHA } else Modifier),
         )
+        if (refused != null) {
+            androidx.compose.material3.Text(
+                refused.ifBlank { androidx.compose.ui.res.stringResource(chat.keryx.app.R.string.h1_refused_notice) },
+                fontSize = chat.keryx.app.presentation.ui.components.KeryxType.caption,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = androidx.compose.ui.text.style.TextAlign.End,
+                modifier = Modifier.fillMaxWidth().padding(
+                    start = chat.keryx.app.presentation.ui.components.KeryxSpacing.xxl,
+                    end = chat.keryx.app.presentation.ui.components.KeryxSpacing.m,
+                    bottom = chat.keryx.app.presentation.ui.components.KeryxSpacing.xs,
+                ),
+            )
+        }
+        }
     }
 }
+
+/** How far a refused message of yours greys out: legible, plainly not a live part of the chat. */
+private const val REFUSED_ALPHA = 0.5f

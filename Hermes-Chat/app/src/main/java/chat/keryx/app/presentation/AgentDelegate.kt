@@ -32,6 +32,7 @@ import chat.keryx.app.transport.direct.mcpSetEnabled
 import chat.keryx.app.transport.direct.saveSoul
 import chat.keryx.app.transport.direct.soul
 import chat.keryx.core.model.Routed
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -68,14 +69,13 @@ class AgentDelegate(
     private val _profileName = MutableStateFlow<String?>(null)
     val profileName: StateFlow<String?> = _profileName.asStateFlow()
 
-    private var mcpJob: Job? = null
-    private var soulJob: Job? = null
+    private val mcpRead = OwedRead(scope)
+    private val soulRead = OwedRead(scope)
 
     fun refreshMcp() {
         val r = rest() ?: return
-        if (mcpJob?.isActive == true) return
-        _mcp.value = _mcp.value.copy(refreshing = true)
-        mcpJob = scope.launch {
+        mcpRead.launch {
+            _mcp.value = _mcp.value.copy(refreshing = true)
             when (val got = r.mcpServers()) {
                 is Routed.Ok -> { _mcpAvailable.value = true; _mcp.value = HubDelegate.PanelState(data = got.value) }
                 is Routed.Failed -> { _mcpAvailable.value = true; _mcp.value = _mcp.value.copy(error = got.message, refreshing = false) }
@@ -108,13 +108,12 @@ class AgentDelegate(
     /** Null until asked; false on a dashboard without the catalog route, which hides the card. */
     private val _catalogAvailable = MutableStateFlow<Boolean?>(null)
     val catalogAvailable: StateFlow<Boolean?> = _catalogAvailable.asStateFlow()
-    private var catalogJob: Job? = null
+    private val catalogRead = OwedRead(scope)
 
     fun refreshMcpCatalog() {
         val r = rest() ?: return
-        if (catalogJob?.isActive == true) return
-        _catalog.value = _catalog.value.copy(refreshing = true)
-        catalogJob = scope.launch {
+        catalogRead.launch {
+            _catalog.value = _catalog.value.copy(refreshing = true)
             when (val got = r.mcpCatalog()) {
                 is Routed.Ok -> { _catalogAvailable.value = true; _catalog.value = HubDelegate.PanelState(data = got.value) }
                 is Routed.Failed -> { _catalogAvailable.value = true; _catalog.value = _catalog.value.copy(error = got.message, refreshing = false) }
@@ -185,12 +184,12 @@ class AgentDelegate(
     /** The window the page reads: 7, 30 or 90 days, the dashboard's own presets. */
     private val _usageDays = MutableStateFlow(30)
     val usageDays: StateFlow<Int> = _usageDays.asStateFlow()
-    private var usageJob: Job? = null
+    private val usageRead = OwedRead(scope)
 
     fun setUsageDays(days: Int) {
         if (days == _usageDays.value) return
         _usageDays.value = days
-        usageJob?.cancel()
+        usageRead.cancel()
         // The old window's numbers would read as the new one's: clear them while it loads.
         _usage.value = HubDelegate.PanelState()
         refreshUsage()
@@ -198,10 +197,9 @@ class AgentDelegate(
 
     fun refreshUsage() {
         val r = rest() ?: return
-        if (usageJob?.isActive == true) return
-        _usage.value = _usage.value.copy(refreshing = true)
-        val days = _usageDays.value
-        usageJob = scope.launch {
+        usageRead.launch {
+            _usage.value = _usage.value.copy(refreshing = true)
+            val days = _usageDays.value
             when (val got = r.usage(days)) {
                 is Routed.Ok -> { _usageAvailable.value = true; _usage.value = HubDelegate.PanelState(data = got.value) }
                 is Routed.Failed -> { _usageAvailable.value = true; _usage.value = _usage.value.copy(error = got.message, refreshing = false) }
@@ -212,9 +210,8 @@ class AgentDelegate(
 
     fun refreshSoul() {
         val r = rest() ?: return
-        if (soulJob?.isActive == true) return
-        _soul.value = _soul.value.copy(refreshing = true)
-        soulJob = scope.launch {
+        soulRead.launch {
+            _soul.value = _soul.value.copy(refreshing = true)
             val name = when (val p = r.currentProfile()) {
                 is Routed.Ok -> p.value
                 // An older dashboard without the profile route is still one profile: the default.
@@ -256,14 +253,13 @@ class AgentDelegate(
     val pluginsAvailable: StateFlow<Boolean?> = _pluginsAvailable.asStateFlow()
     private val _pluginCatalog = MutableStateFlow(HubDelegate.PanelState<List<PluginCatalogEntry>>())
     val pluginCatalog: StateFlow<HubDelegate.PanelState<List<PluginCatalogEntry>>> = _pluginCatalog.asStateFlow()
-    private var pluginsJob: Job? = null
-    private var pluginCatalogJob: Job? = null
+    private val pluginsRead = OwedRead(scope)
+    private val pluginCatalogRead = OwedRead(scope)
 
     fun refreshPlugins() {
         val r = rest() ?: return
-        if (pluginsJob?.isActive == true) return
-        _plugins.value = _plugins.value.copy(refreshing = true)
-        pluginsJob = scope.launch {
+        pluginsRead.launch {
+            _plugins.value = _plugins.value.copy(refreshing = true)
             when (val got = r.pluginsHub()) {
                 is Routed.Ok -> { _pluginsAvailable.value = true; _plugins.value = HubDelegate.PanelState(data = got.value) }
                 is Routed.Failed -> { _pluginsAvailable.value = true; _plugins.value = _plugins.value.copy(error = got.message, refreshing = false) }
@@ -274,9 +270,8 @@ class AgentDelegate(
 
     fun refreshPluginCatalog() {
         val r = rest() ?: return
-        if (pluginCatalogJob?.isActive == true) return
-        _pluginCatalog.value = _pluginCatalog.value.copy(refreshing = true)
-        pluginCatalogJob = scope.launch {
+        pluginCatalogRead.launch {
+            _pluginCatalog.value = _pluginCatalog.value.copy(refreshing = true)
             when (val got = r.pluginCatalog()) {
                 is Routed.Ok -> _pluginCatalog.value = HubDelegate.PanelState(data = got.value)
                 is Routed.Failed -> _pluginCatalog.value = _pluginCatalog.value.copy(error = got.message, refreshing = false)
@@ -409,5 +404,32 @@ class AgentDelegate(
         const val BUILD_RECHECK_MS = 20_000L
         const val AUTH_POLL_MS = 3_000L
         const val AUTH_POLLS = 100
+    }
+}
+
+/**
+ * One read at a time for a surface, with a debt: a read asked for while one is in flight (a
+ * save's or a toggle's re-read) is owed, not dropped, and runs once more when the one in flight
+ * lands. The old skip-if-in-flight dropped it, so a change made during a refresh showed the
+ * list from before it until the next visit.
+ */
+internal class OwedRead(private val scope: CoroutineScope) {
+    private var job: Job? = null
+    private var owed = false
+
+    fun launch(read: suspend () -> Unit) {
+        if (job?.isActive == true) { owed = true; return }
+        job = scope.launch {
+            do {
+                owed = false
+                read()
+            } while (owed)
+        }
+    }
+
+    /** Drop the read in flight and any debt (its question changed). */
+    fun cancel() {
+        job?.cancel()
+        owed = false
     }
 }

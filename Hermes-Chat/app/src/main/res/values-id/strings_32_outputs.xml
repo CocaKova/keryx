@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="outputs32_more">+%1$d lagi</string>
+    <string name="outputs32_triangles">%1$s segitiga</string>
+    <string name="outputs32_model_cd">Model 3D %1$s</string>
+    <string name="outputs32_model_unreadable">Model ini tidak dapat dibaca</string>
+    <string name="outputs32_tap_to_play">Ketuk untuk memutar</string>
+    <string name="outputs32_fetching">Mengambil…</string>
+    <string name="outputs32_too_big">Terlalu besar untuk pratinjau</string>
+</resources>

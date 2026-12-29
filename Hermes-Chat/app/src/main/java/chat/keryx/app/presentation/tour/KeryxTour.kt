@@ -13,9 +13,10 @@ import chat.keryx.core.tour.TourTarget
  * `[data-tour="…"]` an agent passes back, so they are a wire contract: never rename casually.
  *
  * The catalog is per gateway, the way the screen is: Bots and the new-session button are the
- * direct door's, Runs needs Hermes Link. The host narrows it once more to what the screen wears
- * right now ([TourRegistry.isWorn]), so neither the built-in tour nor the agent can point at an
- * empty place. The door rules here are the floor under that, for places not composed yet.
+ * direct door's; Schedule is there once signed in, or over Hermes Link on Matrix. The host
+ * narrows it once more to what the screen wears right now ([TourRegistry.isWorn]), so neither
+ * the built-in tour nor the agent can point at an empty place. The door rules here are the floor
+ * under that, for places not composed yet.
  */
 object KeryxTour {
     const val COMPOSER = "composer"
@@ -60,12 +61,13 @@ object KeryxTour {
         if (ctx.direct) add(TourTarget(NEW_SESSION, "New session", TourPlace.CHAT))
         add(TourTarget(DRAWER_BUTTON, "Menu: sessions and places", TourPlace.CHAT))
         if (ctx.direct) add(TourTarget(BOT_LIGHTS, "Bot lights: every bot, one tap from its chat", TourPlace.DRAWER))
-        if (ctx.direct) add(TourTarget(LENSES, "Session filters: needs you, running, unread", TourPlace.DRAWER))
-        add(TourTarget(MISSIONS, "Missions board", TourPlace.DRAWER))
-        if (ctx.link) add(TourTarget(RUNS, "Runs: scheduled jobs", TourPlace.DRAWER))
+        if (ctx.direct) add(TourTarget(LENSES, "Session filters: needs you, running, unread, archived", TourPlace.DRAWER))
+        add(TourTarget(MISSIONS, "Tasks board", TourPlace.DRAWER))
+        // Signed in, the gateway serves its own jobs, so the door is always there (3.2).
+        if (ctx.link || (ctx.direct && !ctx.demo)) add(TourTarget(RUNS, "Schedule: scheduled jobs and their reports", TourPlace.DRAWER))
         if (ctx.direct) add(TourTarget(BOTS, "Bots: agent profiles", TourPlace.DRAWER))
-        add(TourTarget(ARCHIVE, "Archive: search everything", TourPlace.DRAWER))
-        add(TourTarget(MACHINE, "Gateway status and Settings", TourPlace.DRAWER))
+        add(TourTarget(ARCHIVE, "Search: chats, messages and files", TourPlace.DRAWER))
+        add(TourTarget(MACHINE, "Link and model status; opens the agent's page", TourPlace.DRAWER))
     }
 
     /**
@@ -122,13 +124,15 @@ object KeryxTour {
     }
 
     /** Which release [whatsNew] describes. Stored once it has shown, so it shows once per release. */
-    // "3.0-b5": the beta.5 stops (bots, board, small things) show once more to beta.4 testers.
-    const val WHATS_NEW_RELEASE = "3.0-b5"
+    const val WHATS_NEW_RELEASE = "3.2"
 
     /**
-     * "What's new in 3.0", for someone who used Keryx before it: a handful of stops on the real
-     * controls, narrowed to what [available] holds like the built-in tour. A fresh install never
-     * sees it (the welcome marks it seen); Settings › About replays it.
+     * "What's new in 3.2", for someone who used Keryx before it: a handful of stops, narrowed to
+     * what [available] holds like the built-in tour. A fresh install never sees it (the welcome
+     * marks it seen); Settings › About replays it.
+     *
+     * Matrix gets three: what a stock gateway serves, files under a reply and the buttons' ring
+     * need the direct door.
      */
     fun whatsNew(
         available: Set<String>,
@@ -137,20 +141,15 @@ object KeryxTour {
     ): List<TourStep> {
         fun stop(target: String?, title: Int, text: Int) = TourStep(target, words(title), words(text))
         return listOfNotNull(
-            stop(null, R.string.app_whatsnew_title, R.string.app_whatsnew_text),
-            // The agent pointing comes through Hermes Link on the direct door; Matrix never sees it.
-            if (ctx.direct) stop(COMPOSER, R.string.app_whatsnew_point_title, R.string.app_whatsnew_point_text) else null,
-            // Six stops at most, so it stays a look and not a tour. On the direct door the bots
-            // up top stand in for the drawer stop and the memory ring gives way to pointing.
-            if (!ctx.direct) stop(MODEL, R.string.app_whatsnew_memory_title, R.string.app_whatsnew_memory_text) else null,
-            if (ctx.direct) stop(BOT_LIGHTS, R.string.app_tour_bot_lights_title, R.string.app_tour_bot_lights_text)
-            else stop(DRAWER_BUTTON, R.string.app_whatsnew_drawer_title, R.string.app_whatsnew_drawer_text),
-            stop(MISSIONS, R.string.app_whatsnew_board_title, R.string.app_whatsnew_board_text),
-            stop(null, R.string.app_whatsnew_more_title, R.string.app_whatsnew_more_text),
             stop(
-                MACHINE, R.string.app_whatsnew_look_title,
-                if (ctx.direct) R.string.app_whatsnew_look_text_direct else R.string.app_whatsnew_look_text,
+                null, R.string.app_whatsnew_title,
+                if (ctx.direct) R.string.app_whatsnew_text_direct else R.string.app_whatsnew_text,
             ),
+            stop(null, R.string.app_whatsnew_open_title, R.string.app_whatsnew_open_text),
+            if (ctx.direct) stop(null, R.string.app_whatsnew_under_title, R.string.app_whatsnew_under_text) else null,
+            if (ctx.direct) stop(COMPOSER, R.string.app_whatsnew_buttons_title, R.string.app_whatsnew_buttons_text) else null,
+            // Last, because it opens the drawer: the dock is where the new names are.
+            stop(MISSIONS, R.string.app_whatsnew_names_title, R.string.app_whatsnew_names_text),
         ).filter { it.target == null || it.target in available }
     }
 }

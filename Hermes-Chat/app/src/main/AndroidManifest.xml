@@ -37,6 +37,8 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
     <!-- Music the agent sends keeps playing with the screen off (3.1, audio.KeryxAudioService). -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <!-- The Call keeps the microphone with the screen off (3.2, audio.CallService). -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
     <!-- The hands (2.8.1): an agent-proposed alarm/timer lands in the clock app on a tap. -->
@@ -163,6 +165,15 @@
             android:launchMode="singleTop"
             android:exported="false" />
 
+        <!-- Action buttons (3.2): the Quick Settings tile's sheet of buttons. Not exported: only
+             the tile below opens it, from this process. -->
+        <activity
+            android:name=".buttons.ButtonPickerActivity"
+            android:theme="@style/Theme.HermesChat.Note"
+            android:excludeFromRecents="true"
+            android:launchMode="singleTop"
+            android:exported="false" />
+
         <!-- Texts (3.1): Settings → Texts → Google Messages → Connect. Signs the server's Google
              Messages bridge in through Google's own page in a WebView. Not exported: only the
              Texts settings open it. Rotation keeps the half-typed sign-in page. -->
@@ -192,6 +203,18 @@
         <service
             android:name=".note.NoteTileService"
             android:label="@string/note_tile_label"
+            android:icon="@drawable/ic_stat_keryx"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <!-- The Quick Settings tile (3.2): "Run a button", lit while one runs. -->
+        <service
+            android:name=".buttons.ButtonTileService"
+            android:label="@string/btn32_tile"
             android:icon="@drawable/ic_stat_keryx"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"
             android:exported="true">
@@ -255,6 +278,12 @@
                 <action android:name="androidx.media3.session.MediaSessionService" />
             </intent-filter>
         </service>
+        <!-- The Call (3.2): alive exactly while a voice call is on, so the mic keeps hearing
+             with the screen off. Started only from the call screen, in the foreground. -->
+        <service
+            android:name=".audio.CallService"
+            android:exported="false"
+            android:foregroundServiceType="microphone" />
         <service
             android:name=".notify.AgentRunService"
             android:exported="false"

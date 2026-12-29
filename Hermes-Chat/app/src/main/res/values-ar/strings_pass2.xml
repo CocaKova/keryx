@@ -161,7 +161,7 @@
     <string name="p2_core_effort_ultra">فائق</string>
     <string name="p2_core_err_generic">حدث خطأ أثناء التواصل مع البوابة.</string>
     <string name="p2_core_err_404">لا توفّر البوابة هذا (HTTP 404). تحتاج إلى إضافة keryx-stream؛ تأكد من أنها مفعّلة وأن عنوان Hermes Link يشير إليها.</string>
-    <string name="p2_core_err_auth">رفضت البوابة تسجيل الدخول (HTTP %1$d). سجّل الدخول مجددًا من الإعدادات ← البوابات.</string>
+    <string name="p2_core_err_auth">رفضت البوابة تسجيل الدخول (HTTP %1$d). سجّل الدخول مجددًا من الإعدادات ← الاتصال.</string>
     <string name="p2_core_err_server">واجهت البوابة خطأ (HTTP %1$d). سجلها يوضح ما حدث.</string>
     <string name="p2_core_err_no_host">تعذّر العثور على البوابة. تحقق من اتصالك (ومن Tailscale إن كنت تستخدمه).</string>
     <string name="p2_core_err_refused">البوابة لا تستجيب. هل Hermes يعمل؟</string>

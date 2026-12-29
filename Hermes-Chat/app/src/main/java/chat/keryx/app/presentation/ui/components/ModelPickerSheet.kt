@@ -151,9 +151,9 @@ fun ModelPickerSheet(
             return@KeryxSheet
         }
         Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
-            Spacer(Modifier.height(6.dp))
+            Spacer(Modifier.height(KeryxSpacing.s))
             CurrentBrainCard(plan.current, catalog, loading, onRefresh)
-            Spacer(Modifier.height(10.dp))
+            Spacer(Modifier.height(KeryxSpacing.s))
             OutlinedTextField(
                 value = query,
                 onValueChange = { query = it },
@@ -182,7 +182,7 @@ fun ModelPickerSheet(
             // Section rail: one chip per section, in list order; tap = jump.
             val sections = remember(rows) { rows.mapNotNull { it.section }.distinct() }
             AnimatedVisibility(sections.size > 1, enter = keryxReveal(), exit = keryxConceal()) {
-                LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp), contentPadding = PaddingValues(vertical = 2.dp)) {
+                LazyRow(horizontalArrangement = Arrangement.spacedBy(KeryxSpacing.s), contentPadding = PaddingValues(vertical = 2.dp)) {
                     items(sections, key = { it.key }) { sec ->
                         SectionChip(
                             title = sec.title,
@@ -198,6 +198,7 @@ fun ModelPickerSheet(
             }
             Spacer(Modifier.height(4.dp))
         }
+        val reducedRows by rememberReducedMotion()
         LazyColumn(
             state = listState,
             modifier = Modifier.fillMaxWidth().heightIn(max = 520.dp),
@@ -211,11 +212,12 @@ fun ModelPickerSheet(
                         else -> stringResource(R.string.settings_model_no_routes)
                     },
                     fontSize = KeryxType.body, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(vertical = 18.dp),
+                    modifier = Modifier.padding(vertical = KeryxSpacing.l),
                 )
             }
             items(rows, key = { it.key }, contentType = { it::class }) { row ->
-                Box(Modifier.animateItem()) {
+                // Rows make room on KeryxMotion.glide as a search narrows them or a lab unfolds.
+                Box(keryxItem(reducedRows)) {
                     when (row) {
                         is PickerRow.Head -> SectionHead(row.section)
                         is PickerRow.Lab -> LabHead(row.title)
@@ -260,14 +262,14 @@ private fun AgentTab(agents: AgentChoice, onNewChat: (chat.keryx.core.model.BotP
     val others = agents.bots.filter { it !== here }
     LazyColumn(
         modifier = Modifier.fillMaxWidth().heightIn(max = 520.dp),
-        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 28.dp),
+        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = KeryxSpacing.s, bottom = 28.dp),
     ) {
         item(key = "blurb") {
             Text(
                 stringResource(R.string.chat_agent_tab_blurb),
                 fontSize = KeryxType.caption,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(bottom = 10.dp),
+                modifier = Modifier.padding(bottom = KeryxSpacing.s),
             )
         }
         here?.let { bot -> item(key = "here") { AgentRow(bot, agents.face, here = true, onClick = null) } }
@@ -290,7 +292,7 @@ private fun AgentRow(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .fillMaxWidth()
-            .padding(vertical = 3.dp)
+            .padding(vertical = KeryxSpacing.xs)
             .clip(shape)
             .background(if (here) light.accent.copy(alpha = 0.12f) else Color.Transparent)
             .border(1.dp, if (here) light.accent.copy(alpha = 0.6f) else Color.Transparent, shape)
@@ -391,7 +393,7 @@ private fun CurrentBrainCard(current: ModelChoice?, catalog: ModelCatalog?, load
     val provider = catalog?.usable?.firstOrNull { p -> current != null && p.slug == current.provider }
     val kind = provider?.let(ModelPicker::kindOf)
     KeryxCard(breathing = loading) {
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(start = 14.dp, end = 4.dp, top = 10.dp, bottom = 10.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(start = KeryxSpacing.l, end = 4.dp, top = KeryxSpacing.s, bottom = KeryxSpacing.s)) {
             Box(Modifier.size(9.dp).clip(CircleShape).background(kindTint(kind).copy(alpha = breathingAlpha(active = current != null, low = 0.5f))))
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
@@ -493,10 +495,10 @@ private fun SectionChip(title: String, kind: ModelPicker.Kind?, lit: Boolean, on
             .background(fill)
             .border(1.dp, edge, RoundedCornerShape(KeryxRadius.chip))
             .keryxPressable(onClick = onClick)
-            .padding(horizontal = 10.dp, vertical = 6.dp),
+            .padding(horizontal = KeryxSpacing.m, vertical = KeryxSpacing.s),
     ) {
         Box(Modifier.size(6.dp).clip(CircleShape).background(tint))
-        Spacer(Modifier.width(6.dp))
+        Spacer(Modifier.width(KeryxSpacing.s))
         Text(
             title, fontSize = KeryxType.micro, letterSpacing = 0.4.sp,
             color = if (lit) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
@@ -507,7 +509,7 @@ private fun SectionChip(title: String, kind: ModelPicker.Kind?, lit: Boolean, on
 
 @Composable
 private fun SectionHead(section: ModelPicker.Section) {
-    Column(Modifier.padding(top = 14.dp, bottom = 4.dp)) {
+    Column(Modifier.padding(top = KeryxSpacing.l, bottom = 4.dp)) {
         KeryxSectionHeader(
             section.title,
             dotColor = section.kind?.let { kindTint(it) },
@@ -570,9 +572,12 @@ private fun ModelRow(m: ModelChoice, current: Boolean, kind: ModelPicker.Kind?, 
             KeryxGlyphs.Star, contentDescription = stringResource(R.string.settings_model_featured), tint = MaterialTheme.colorScheme.tertiary.copy(alpha = 0.8f),
             modifier = Modifier.size(12.dp),
         )
-        if (current) {
-            Spacer(Modifier.width(8.dp))
-            Icon(KeryxGlyphs.Check, contentDescription = stringResource(R.string.settings_model_current), tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(14.dp))
+        // The current mark arrives as itself when a pick lands, and leaves the same way.
+        AnimatedVisibility(current, enter = keryxPop(), exit = keryxVanish()) {
+            Row {
+                Spacer(Modifier.width(8.dp))
+                Icon(KeryxGlyphs.Check, contentDescription = stringResource(R.string.settings_model_current), tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(14.dp))
+            }
         }
     }
 }
@@ -610,14 +615,14 @@ private fun FoldRow(count: Int, onClick: () -> Unit) {
             .fillMaxWidth()
             .clip(RoundedCornerShape(KeryxRadius.field))
             .keryxPressable(onClick = onClick)
-            .padding(horizontal = 12.dp, vertical = 7.dp),
+            .padding(horizontal = 12.dp, vertical = KeryxSpacing.s),
     ) {
-        Spacer(Modifier.width(19.dp))
+        Spacer(Modifier.width(19.dp)) // feel: lines the words up with the model names (7 dp dot + 12 dp gap)
         Text(
             pluralStringResource(R.plurals.settings_model_more, count, count), fontSize = KeryxType.caption, color = MaterialTheme.colorScheme.primary.copy(alpha = 0.85f),
             fontFamily = FontFamily.Monospace,
         )
-        Spacer(Modifier.width(6.dp))
+        Spacer(Modifier.width(KeryxSpacing.s))
         Icon(
             KeryxGlyphs.ChevronDown, contentDescription = null, tint = MaterialTheme.colorScheme.primary.copy(alpha = 0.7f),
             modifier = Modifier.size(12.dp),
@@ -656,6 +661,8 @@ private fun MachineRow(b: HermesStreamClient.BrainEntry, active: Boolean, onClic
                 maxLines = 1, overflow = TextOverflow.Ellipsis,
             )
         }
-        if (active) Icon(KeryxGlyphs.Check, contentDescription = stringResource(R.string.settings_model_serving), tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(14.dp))
+        AnimatedVisibility(active, enter = keryxPop(), exit = keryxVanish()) {
+            Icon(KeryxGlyphs.Check, contentDescription = stringResource(R.string.settings_model_serving), tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(14.dp))
+        }
     }
 }

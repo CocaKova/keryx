@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 3.2 Turn outputs: the files a turn's tools wrote, shown at the end of the turn, and the
+     3D print-file card and viewer. -->
+<resources>
+    <!-- %1$d = how many more files the turn wrote than are shown -->
+    <string name="outputs32_more">+%1$d more</string>
+    <!-- %1$s = a formatted number of triangles in a 3D mesh -->
+    <string name="outputs32_triangles">%1$s triangles</string>
+    <!-- %1$s = a file name, e.g. cat.stl (screen readers) -->
+    <string name="outputs32_model_cd">3D model %1$s</string>
+    <string name="outputs32_model_unreadable">Couldn\'t read this model</string>
+    <string name="outputs32_tap_to_play">Tap to play</string>
+    <string name="outputs32_fetching">Fetching…</string>
+    <string name="outputs32_too_big">Too large to preview</string>
+</resources>

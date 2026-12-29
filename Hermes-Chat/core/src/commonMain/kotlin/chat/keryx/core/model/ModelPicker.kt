@@ -90,7 +90,7 @@ object ModelPicker {
         }
         val suffixes = listOf(".local", ".lan", ".internal", ".home", ".ts.net", ".home.arpa")
         if (suffixes.any { host.endsWith(it) }) return true
-        // A bare hostname ("spark", "blackpearl") is a name only a LAN resolves.
+        // A bare hostname ("spark", "office-pc") is a name only a LAN resolves.
         return !host.contains('.') && host.none { it.isDigit() && host.all { c -> c.isDigit() || c == '.' } }
     }
 

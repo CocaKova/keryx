@@ -43,6 +43,8 @@ object DelegationFrames {
             sessionId = childSession(p) ?: prev.sessionId,
             depth = p.int("depth") ?: prev.depth,
             toolCount = p.int("tool_count") ?: prev.toolCount,
+            parentId = p.str("parent_id")?.takeIf { it.isNotBlank() } ?: prev.parentId,
+            delegationId = p.str("delegation_id")?.takeIf { it.isNotBlank() } ?: prev.delegationId,
             // The first frame about a child is when this client learned it exists.
             // Stamped once, never moved — see Delegation.elapsedSeconds.
             startedAtMs = if (prev.startedAtMs == 0L) nowMs else prev.startedAtMs,

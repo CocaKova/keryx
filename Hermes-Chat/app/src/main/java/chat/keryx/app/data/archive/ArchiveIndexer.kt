@@ -290,7 +290,7 @@ class ArchiveIndexer(
             return ArchiveStore.Entry(
                 eventId = m.id,
                 roomId = m.roomId,
-                sender = m.senderId,
+                sender = ArchiveStore.speakerOf(m),
                 timestamp = m.timestamp,
                 mediaKind = m.mediaKind?.name,
                 fileName = m.fileName,

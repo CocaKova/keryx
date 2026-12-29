@@ -4,12 +4,12 @@
 
     <!-- ===== The Gateway landing and its spoke rows (HubSpace) ===== -->
     <!-- Title of the agent/gateway page. -->
-    <string name="agent_gateway_title">Gateway</string>
+    <string name="agent_gateway_title">Connection</string>
     <string name="agent_spoke_controls">Controls</string>
     <!-- Spoke for updating the Hermes install. Noun. -->
     <string name="agent_spoke_update">Update</string>
     <!-- Scheduled jobs (cron). -->
-    <string name="agent_spoke_jobs">Jobs</string>
+    <string name="agent_spoke_jobs">Schedule</string>
     <string name="agent_spoke_sessions">Sessions</string>
     <string name="agent_spoke_skills">Skills</string>
     <string name="agent_spoke_memory">Memory</string>
@@ -360,7 +360,7 @@
     <!-- The arg is when the job runs next, as the gateway wrote it. -->
     <string name="agent_next_at">next %1$s</string>
     <!-- "Runs" is the name of the app's page of scheduled-job runs. -->
-    <string name="agent_open_runs">Open Runs</string>
+    <string name="agent_open_runs">Open Schedule</string>
 
     <!-- ===== A group chat of several bots (GroupChatSpace) ===== -->
     <string name="agent_room_stop">Stop the room</string>

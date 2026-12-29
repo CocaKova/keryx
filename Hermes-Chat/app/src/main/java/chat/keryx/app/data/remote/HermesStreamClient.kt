@@ -11,7 +11,6 @@ import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.jsonObject
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
-import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 import okhttp3.Response
@@ -53,6 +52,11 @@ class HermesStreamClient(
     private val snapshotStore: ((path: String, json: String) -> Unit)? = null,
     /** The kanban board every `/keryx/kanban/…` call speaks to (3.0); null = the gateway's current. */
     private val kanbanBoardSlug: () -> String? = { null },
+    /** The signed-in connection, answering Link requests from a stock Hermes' own routes (3.2).
+     *  Null off the direct door. */
+    private val plain: chat.keryx.core.protocol.PlainHermes? = null,
+    /** False when Hermes Link is switched off: only [plain] may answer then. */
+    private val linkOn: Boolean = true,
 ) {
 
     sealed interface Event {
@@ -296,19 +300,10 @@ class HermesStreamClient(
             // (model + provider), else the stored session (the gateway reads its row). Bare =
             // the global default — the pre-2.6.3 answer, and the wrong ladder for a session
             // that picked a cloud model while the profile default is the local brain.
-            val url = (baseUrl.trimEnd('/') + "/keryx/capabilities").toHttpUrl().newBuilder().apply {
-                model?.takeIf { it.isNotBlank() }?.let { addQueryParameter("model", it) }
-                provider?.takeIf { it.isNotBlank() }?.let { addQueryParameter("provider", it) }
-                sessionId?.takeIf { it.isNotBlank() }?.let { addQueryParameter("session_id", it) }
-            }.build()
-            val request = Request.Builder()
-                .url(url)
-                .apply { if (apiKey.isNotBlank()) header("Authorization", "Bearer $apiKey") }
-                .build()
-            val probe = client.newBuilder().readTimeout(5, TimeUnit.SECONDS).build()
-            probe.newCall(request).execute().use { resp ->
-                if (!resp.isSuccessful) error("HTTP ${resp.code}")
-                val obj = json.parseToJsonElement(resp.body?.string().orEmpty()).jsonObject
+            val q = listOf("model" to model, "provider" to provider, "session_id" to sessionId)
+                .filter { !it.second.isNullOrBlank() }
+                .joinToString("&") { (k, v) -> k + "=" + java.net.URLEncoder.encode(v, "UTF-8") }
+            apiCall("/keryx/capabilities" + if (q.isEmpty()) "" else "?$q", snapshot = false, readTimeoutSeconds = 5).let { obj ->
                 val reasoning = obj["reasoning"]?.jsonObject ?: error("no reasoning block")
                 ReasoningCaps(
                     model = (obj["model"] as? JsonPrimitive)?.content.orEmpty(),
@@ -366,14 +361,7 @@ class HermesStreamClient(
      */
     suspend fun commands(): Result<List<GatewayCommand>> = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
         runCatching {
-            val request = Request.Builder()
-                .url(baseUrl.trimEnd('/') + "/keryx/commands")
-                .apply { if (apiKey.isNotBlank()) header("Authorization", "Bearer $apiKey") }
-                .build()
-            val probe = client.newBuilder().readTimeout(5, TimeUnit.SECONDS).build()
-            probe.newCall(request).execute().use { resp ->
-                if (!resp.isSuccessful) error("HTTP ${resp.code}")
-                val obj = json.parseToJsonElement(resp.body?.string().orEmpty()).jsonObject
+            apiCall("/keryx/commands", snapshot = false, readTimeoutSeconds = 5).let { obj ->
                 (obj["commands"] as? kotlinx.serialization.json.JsonArray)
                     ?.mapNotNull { el ->
                         val c = el as? kotlinx.serialization.json.JsonObject ?: return@mapNotNull null
@@ -400,14 +388,7 @@ class HermesStreamClient(
     suspend fun suggestions(profile: String?): Result<StarterSuggestions> = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
         runCatching {
             val q = profile?.takeIf { it.isNotBlank() }?.let { "?profile=" + java.net.URLEncoder.encode(it, "UTF-8") }.orEmpty()
-            val request = Request.Builder()
-                .url(baseUrl.trimEnd('/') + "/keryx/suggestions" + q)
-                .apply { if (apiKey.isNotBlank()) header("Authorization", "Bearer $apiKey") }
-                .build()
-            val probe = client.newBuilder().readTimeout(8, TimeUnit.SECONDS).build()
-            probe.newCall(request).execute().use { resp ->
-                if (!resp.isSuccessful) error("HTTP ${resp.code}")
-                val obj = json.parseToJsonElement(resp.body?.string().orEmpty()).jsonObject
+            apiCall("/keryx/suggestions" + q, snapshot = false, readTimeoutSeconds = 8).let { obj ->
                 StarterSuggestions(
                     prompts = (obj["prompts"] as? kotlinx.serialization.json.JsonArray)
                         ?.mapNotNull { (it as? JsonPrimitive)?.content?.trim()?.takeIf(String::isNotEmpty) }
@@ -450,16 +431,7 @@ class HermesStreamClient(
      */
     suspend fun pet(meta: Boolean = false): Result<PetInfo> = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
         runCatching {
-            val request = Request.Builder()
-                .url(baseUrl.trimEnd('/') + "/keryx/pet" + if (meta) "?meta=1" else "")
-                .apply { if (apiKey.isNotBlank()) header("Authorization", "Bearer $apiKey") }
-                .build()
-            // The full payload carries the whole spritesheet — give it more room than the
-            // 5s metadata probes get.
-            val probe = client.newBuilder().readTimeout(if (meta) 5 else 20, TimeUnit.SECONDS).build()
-            probe.newCall(request).execute().use { resp ->
-                if (!resp.isSuccessful) error("HTTP ${resp.code}")
-                val obj = json.parseToJsonElement(resp.body?.string().orEmpty()).jsonObject
+            apiCall("/keryx/pet" + if (meta) "?meta=1" else "", snapshot = false, readTimeoutSeconds = if (meta) 5 else 20).let { obj ->
                 fun str(key: String) = (obj[key] as? JsonPrimitive)?.content.orEmpty()
                 fun int(key: String, dflt: Int) = (obj[key] as? JsonPrimitive)?.content?.toIntOrNull() ?: dflt
                 PetInfo(
@@ -509,15 +481,7 @@ class HermesStreamClient(
      */
     suspend fun petGallery(localOnly: Boolean = false): Result<PetGallery> = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
         runCatching {
-            val request = Request.Builder()
-                .url(baseUrl.trimEnd('/') + "/keryx/pets" + if (localOnly) "?localOnly=1" else "")
-                .apply { if (apiKey.isNotBlank()) header("Authorization", "Bearer $apiKey") }
-                .build()
-            // The full list rides on a remote manifest fetch server-side — allow for a slow first hit.
-            val probe = client.newBuilder().readTimeout(if (localOnly) 5 else 20, TimeUnit.SECONDS).build()
-            probe.newCall(request).execute().use { resp ->
-                if (!resp.isSuccessful) error("HTTP ${resp.code}")
-                val obj = json.parseToJsonElement(resp.body?.string().orEmpty()).jsonObject
+            apiCall("/keryx/pets" + if (localOnly) "?localOnly=1" else "", snapshot = false, readTimeoutSeconds = if (localOnly) 5 else 20).let { obj ->
                 PetGallery(
                     enabled = (obj["enabled"] as? JsonPrimitive)?.content == "true",
                     active = (obj["active"] as? JsonPrimitive)?.content.orEmpty(),
@@ -545,22 +509,9 @@ class HermesStreamClient(
      */
     suspend fun petSelect(slug: String): Result<String> = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
         runCatching {
-            val payload = "{\"slug\":" + kotlinx.serialization.json.JsonPrimitive(slug).toString() + "}"
-            val request = Request.Builder()
-                .url(baseUrl.trimEnd('/') + "/keryx/pet/select")
-                .post(payload.toRequestBody("application/json".toMediaType()))
-                .apply { if (apiKey.isNotBlank()) header("Authorization", "Bearer $apiKey") }
-                .build()
-            val probe = client.newBuilder().readTimeout(90, TimeUnit.SECONDS).build()
-            probe.newCall(request).execute().use { resp ->
-                val obj = json.parseToJsonElement(resp.body?.string().orEmpty()).jsonObject
-                if (!resp.isSuccessful) {
-                    val msg = (obj["error"] as? kotlinx.serialization.json.JsonObject)
-                        ?.get("message")?.let { (it as? JsonPrimitive)?.content }
-                    error(msg ?: "HTTP ${resp.code}")
-                }
-                (obj["displayName"] as? JsonPrimitive)?.content ?: slug
-            }
+            val payload = kotlinx.serialization.json.buildJsonObject { put("slug", JsonPrimitive(slug)) }
+            val obj = apiCall("/keryx/pet/select", method = "POST", body = payload, snapshot = false, readTimeoutSeconds = 90)
+            (obj["displayName"] as? JsonPrimitive)?.content ?: slug
         }
     }
 
@@ -573,15 +524,7 @@ class HermesStreamClient(
         runCatching {
             val q = "slug=" + java.net.URLEncoder.encode(slug, "UTF-8") +
                 (if (url.isNotBlank()) "&url=" + java.net.URLEncoder.encode(url, "UTF-8") else "")
-            val request = Request.Builder()
-                .url(baseUrl.trimEnd('/') + "/keryx/pet/thumb?" + q)
-                .apply { if (apiKey.isNotBlank()) header("Authorization", "Bearer $apiKey") }
-                .build()
-            // Uninstalled previews make the gateway pull the sheet from the CDN first.
-            val probe = client.newBuilder().readTimeout(30, TimeUnit.SECONDS).build()
-            probe.newCall(request).execute().use { resp ->
-                if (!resp.isSuccessful) error("HTTP ${resp.code}")
-                val obj = json.parseToJsonElement(resp.body?.string().orEmpty()).jsonObject
+            apiCall("/keryx/pet/thumb?" + q, snapshot = false, readTimeoutSeconds = 30).let { obj ->
                 if ((obj["ok"] as? JsonPrimitive)?.content != "true") error("no thumb for $slug")
                 val b64 = (obj["thumbBase64"] as? JsonPrimitive)?.content ?: error("no thumb payload")
                 android.util.Base64.decode(b64, android.util.Base64.DEFAULT)
@@ -794,6 +737,31 @@ class HermesStreamClient(
         snapshot: Boolean = true,
         /** How long to wait for the answer; a long-poll route asks for more than the default. */
         readTimeoutSeconds: Long = 8,
+    ): kotlinx.serialization.json.JsonObject = LinkRoads.travel(
+        method = method,
+        path = path,
+        plain = plain?.let { p ->
+            {
+                // Off the caller's thread, like the Link's road: a long transcript is slow to read.
+                kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                    p.serve(method, path, body)?.also { answer ->
+                        val key = snapshotAs ?: path.takeIf { '?' !in it }
+                        if (snapshot && method == "GET" && key != null) snapshotStore?.invoke(key, answer.toString())
+                    }
+                }
+            }
+        },
+        link = if (!linkOn || baseUrl.isBlank()) null else { { linkRequest(path, method, body, snapshotAs, snapshot, readTimeoutSeconds) } },
+        linkBase = baseUrl,
+    )
+
+    private suspend fun linkRequest(
+        path: String,
+        method: String,
+        body: kotlinx.serialization.json.JsonObject?,
+        snapshotAs: String?,
+        snapshot: Boolean,
+        readTimeoutSeconds: Long,
     ): kotlinx.serialization.json.JsonObject = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
         val request = Request.Builder()
             .url(baseUrl.trimEnd('/') + path)
@@ -1110,6 +1078,8 @@ class HermesStreamClient(
          *  can change it. */
         val model: String = "",
         val provider: String = "",
+        /** The script a script job runs (a file in the profile's `scripts/`); blank for agent jobs. */
+        val script: String = "",
     )
 
     /** One persisted Hermes session from `GET /api/sessions` (epoch-seconds timestamps). */
@@ -1224,8 +1194,36 @@ class HermesStreamClient(
         Unit
     }
 
-    suspend fun sessionMessages(sessionId: String): Result<List<HubMessage>> =
-        runCatching { HubJson.messages(apiCall("/api/sessions/$sessionId/messages")) }
+    /** [profile]: whose store holds the chat, when it isn't the gateway's own agent. */
+    suspend fun sessionMessages(sessionId: String, profile: String? = null): Result<List<HubMessage>> = runCatching {
+        val whose = profile?.takeIf { it.isNotBlank() }?.let { "?profile=" + java.net.URLEncoder.encode(it, "UTF-8") }.orEmpty()
+        HubJson.messages(apiCall("/api/sessions/$sessionId/messages$whose"))
+    }
+
+    /**
+     * The helper ids a `delegate_task` dispatch named, found by reading [sessionId] from its
+     * start. For a background report whose dispatch row sits outside the loaded transcript:
+     * the report names its delegation but not its helpers, and only the dispatch result
+     * (`{"delegation_id", "subagent_ids"}`) joins the two. Pages oldest-first, compacted rows
+     * included, and stops at the first match or after [maxPages] pages.
+     */
+    suspend fun dispatchedHelperIds(sessionId: String, delegationId: String, maxPages: Int = 8): Result<List<String>> =
+        runCatching {
+            val page = 500
+            for (n in 0 until maxPages) {
+                val rows = HubJson.messages(apiCall(
+                    "/api/sessions/$sessionId/messages?order=oldest&include_compacted=true&limit=$page&offset=${n * page}",
+                    snapshot = false,
+                    readTimeoutSeconds = 20,
+                ))
+                chat.keryx.core.protocol.DispatchRows.helperIds(
+                    rows.filter { it.role == "tool" && it.toolName == "delegate_task" }.map { it.content },
+                    delegationId,
+                )?.let { return@runCatching it }
+                if (rows.size < page) break
+            }
+            emptyList()
+        }
 
     suspend fun skills(): Result<List<HubSkill>> =
         runCatching { HubJson.skills(apiCall("/v1/skills")) }
@@ -1833,7 +1831,12 @@ internal object HubJson {
             pid = obj.long("pid"),
         )
 
+    /** Action buttons (3.2) are script jobs that never run on a clock: they are left out here,
+     *  so the Schedule's Today and Jobs never read them as broken scheduled jobs. */
     fun jobs(obj: kotlinx.serialization.json.JsonObject): List<HermesStreamClient.HubJob> =
+        allJobs(obj).filterNot { chat.keryx.core.model.ActionButtons.isButtonJob(it.name, it.script, it.scriptOnly) }
+
+    fun allJobs(obj: kotlinx.serialization.json.JsonObject): List<HermesStreamClient.HubJob> =
         obj.objs("jobs").map { j ->
             HermesStreamClient.HubJob(
                 id = j.str("id"),
@@ -1855,6 +1858,7 @@ internal object HubJson {
                 failureStreak = j.long("failure_streak").toInt(),
                 model = j.str("model"),
                 provider = j.str("provider"),
+                script = j.str("script"),
             )
         }
 

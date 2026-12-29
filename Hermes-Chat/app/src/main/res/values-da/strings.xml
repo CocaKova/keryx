@@ -3,9 +3,9 @@
     <string name="app_name">Keryx</string>
     <string name="shortcut_new_chat">Ny chat</string>
     <string name="shortcut_new_chat_long">Start en ny chat</string>
-    <string name="shortcut_missions">Missioner</string>
-    <string name="shortcut_missions_long">Åbn missionstavlen</string>
-    <string name="shortcut_runs">Kørsler</string>
+    <string name="shortcut_missions">Opgaver</string>
+    <string name="shortcut_missions_long">Åbn opgavetavlen</string>
+    <string name="shortcut_runs">Tidsplan</string>
     <string name="shortcut_runs_long">Planlagte kørsler og deres rapporter</string>
 
     <string name="widget_description">Agenten på et øjeblik: forbindelse, nyeste session, hvad den sidst sagde, og turen der er i gang.</string>

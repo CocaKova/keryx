@@ -41,6 +41,13 @@ import chat.keryx.core.model.Heralds
 object KeryxNotifications {
 
     const val CHANNEL_ID = "keryx_messages"
+    /**
+     * Messages while the app lock is on (3.2). A channel's lock-screen visibility can be set only
+     * when it is created, so the lock gets its own channel, created PRIVATE: a secure lock screen
+     * then shows every notice's public version (who wrote, not what) even when the phone-wide
+     * setting would show sensitive content — the Gate channel's own fix (see [GATE_CHANNEL_ID]).
+     */
+    const val LOCKED_CHANNEL_ID = "keryx_messages_locked"
     const val GROUP_KEY = "keryx.messages"
     private const val SUMMARY_ID = 0x4B53 // "KS"
     const val EXTRA_ROOM_ID = "keryx.roomId"
@@ -87,6 +94,37 @@ object KeryxNotifications {
             enableVibration(true)
         }
         mgr.createNotificationChannel(channel)
+    }
+
+    /** Whether the app lock is on: what the agent said then stays off a secure lock screen. */
+    private fun appLocked(context: Context): Boolean =
+        (context.applicationContext as? chat.keryx.app.KeryxApp)?.settingsRepository?.biometricLockEnabled == true
+
+    fun ensureLockedChannel(context: Context) {
+        val mgr = context.getSystemService(NotificationManager::class.java) ?: return
+        val name = KeryxText.get(R.string.app_channel_messages_locked)
+        val about = KeryxText.get(R.string.app_channel_messages_locked_desc)
+        if (mgr.refreshWords(LOCKED_CHANNEL_ID, name, about)) return
+        // It takes over from the plain channel: whoever quieted that one keeps the quiet.
+        val was = mgr.getNotificationChannel(CHANNEL_ID)
+        val channel = NotificationChannel(
+            LOCKED_CHANNEL_ID,
+            name,
+            was?.importance ?: NotificationManager.IMPORTANCE_HIGH,
+        ).apply {
+            description = about
+            enableVibration(was?.shouldVibrate() ?: true)
+            if (was != null) setSound(was.sound, was.audioAttributes)
+            lockscreenVisibility = android.app.Notification.VISIBILITY_PRIVATE
+        }
+        mgr.createNotificationChannel(channel)
+    }
+
+    /** The channel a message notice goes on: the PRIVATE one while the app lock is on. */
+    private fun messagesChannel(context: Context, locked: Boolean): String {
+        if (!locked) return CHANNEL_ID
+        ensureLockedChannel(context)
+        return LOCKED_CHANNEL_ID
     }
 
     /** The reader — "you" in the conversation, so replies you send from the shade file right. */
@@ -157,7 +195,11 @@ object KeryxNotifications {
             .setGroupConversation(notice.relayed || synchronized(lines) { lines.map { it.person?.key }.distinct().size > 1 })
         synchronized(lines) { lines.forEach(style::addMessage) }
 
-        val builder = NotificationCompat.Builder(context, CHANNEL_ID)
+        // With the app lock on, what the agent said stays off a secure lock screen too: who
+        // wrote is shown, the words wait for the unlock (2.19.1). Gate notices already do this.
+        val appLocked = appLocked(context)
+        val channel = messagesChannel(context, appLocked)
+        val builder = NotificationCompat.Builder(context, channel)
             .setSmallIcon(R.drawable.ic_stat_keryx)
             .setContentTitle(if (failed) KeryxText.get(R.string.app_notify_title_failed, notice.title) else notice.title)
             .setContentText(notice.line)
@@ -173,14 +215,10 @@ object KeryxNotifications {
             .setWhen(timestamp)
             .setShowWhen(true)
             .setContentIntent(tapIntent(context, roomId))
-        // With the app lock on, what the agent said stays off a secure lock screen too: who
-        // wrote is shown, the words wait for the unlock (2.19.1). Gate notices already do this.
-        val appLocked = (context.applicationContext as? chat.keryx.app.KeryxApp)
-            ?.settingsRepository?.biometricLockEnabled == true
         if (appLocked) {
             builder.setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
                 .setPublicVersion(
-                    NotificationCompat.Builder(context, CHANNEL_ID)
+                    NotificationCompat.Builder(context, channel)
                         .setSmallIcon(R.drawable.ic_stat_keryx)
                         .setContentTitle(notice.conversation)
                         .setContentText(KeryxText.get(R.string.app_new_message))
@@ -282,13 +320,13 @@ object KeryxNotifications {
         runCatching { nm.notify(roomId.hashCode(), builder.build()) }
             .onSuccess { android.util.Log.i("KeryxNotify", "posted for $roomId: ${notice.title} — ${notice.line}") }
             .onFailure { android.util.Log.w("KeryxNotify", "notify failed for $roomId: ${it.message}") }
-        postSummary(context, nm)
+        postSummary(context, nm, channel)
     }
 
     /** One summary under every conversation, so the shade collapses them into Keryx. */
-    private fun postSummary(context: Context, nm: NotificationManagerCompat) {
+    private fun postSummary(context: Context, nm: NotificationManagerCompat, channel: String = CHANNEL_ID) {
         val conversations = history.size
-        val summary = NotificationCompat.Builder(context, CHANNEL_ID)
+        val summary = NotificationCompat.Builder(context, channel)
             .setSmallIcon(R.drawable.ic_stat_keryx)
             .setContentTitle("Keryx")
             .setContentText(KeryxText.plural(R.plurals.app_notify_conversations, conversations, conversations))
@@ -382,7 +420,12 @@ object KeryxNotifications {
         val style = NotificationCompat.MessagingStyle(me).setConversationTitle(title)
         synchronized(lines) { lines.forEach(style::addMessage) }
         if (!mine) style.addMessage(NotificationCompat.MessagingStyle.Message(body, System.currentTimeMillis(), null as Person?))
-        val notification = NotificationCompat.Builder(context, CHANNEL_ID)
+        // The same rules as the notice it replaces: the room's conversation (the shortcut keeps it
+        // in the conversations section), and with the app lock on, the stack — the agent's words
+        // and your reply — stays off a secure lock screen.
+        val appLocked = appLocked(context)
+        val channel = messagesChannel(context, appLocked)
+        val builder = NotificationCompat.Builder(context, channel)
             .setSmallIcon(R.drawable.ic_stat_keryx)
             .setContentTitle(title)
             .setContentText(body)
@@ -391,10 +434,22 @@ object KeryxNotifications {
             .setOnlyAlertOnce(true)
             .setSilent(true)
             .setGroup(GROUP_KEY)
+            .setShortcutId(roomId)
             .setCategory(NotificationCompat.CATEGORY_MESSAGE)
             .setContentIntent(tapIntent(context, roomId))
-            .build()
-        runCatching { nm.notify(roomId.hashCode(), notification) }
+        if (appLocked) {
+            builder.setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
+                .setPublicVersion(
+                    NotificationCompat.Builder(context, channel)
+                        .setSmallIcon(R.drawable.ic_stat_keryx)
+                        .setContentTitle(title)
+                        .setContentText(KeryxText.get(R.string.app_new_message))
+                        .setCategory(NotificationCompat.CATEGORY_MESSAGE)
+                        .setContentIntent(tapIntent(context, roomId))
+                        .build(),
+                )
+        }
+        runCatching { nm.notify(roomId.hashCode(), builder.build()) }
     }
 
     fun clear(context: Context, roomId: String) {
@@ -711,6 +766,25 @@ object KeryxNotifications {
                     PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
                 ),
             )
+        // The run notice says what the agent is doing — tool by tool, in its own words. With the
+        // app lock on, a secure lock screen shows only who is working.
+        if (appLocked(context)) {
+            builder.setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
+                .setPublicVersion(
+                    NotificationCompat.Builder(context, RUN_CHANNEL_ID)
+                        .setSmallIcon(R.drawable.ic_stat_keryx)
+                        .setContentTitle(notice.title)
+                        .setContentText(KeryxText.get(R.string.app_channel_runs))
+                        .setColor(notice.colorKey?.let { deepFor(it) } ?: COLOR_KERYX)
+                        .setOngoing(true)
+                        .setSilent(true)
+                        .setWhen(notice.startedAt)
+                        .setShowWhen(true)
+                        .setUsesChronometer(true)
+                        .setCategory(NotificationCompat.CATEGORY_PROGRESS)
+                        .build(),
+                )
+        }
         if (session == null) {
             val inbox = NotificationCompat.InboxStyle()
             notice.lines.forEach(inbox::addLine)

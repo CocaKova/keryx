@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="place32_group_knows">এটি কী জানে</string>
+    <string name="place32_group_uses">এটি কী ব্যবহার করতে পারে</string>
+    <string name="place32_group_runs">এটি কীভাবে চলে</string>
+    <string name="place32_agent_settings">এজেন্টের সেটিংস</string>
+    <string name="place32_agent_settings_sub">টেলিমেট্রি, পরামর্শ, শেষ চ্যাট</string>
+    <string name="place32_new_chat">নতুন চ্যাট</string>
+    <string name="place32_idle">অলস</string>
+    <string name="place32_working">কাজ করছে</string>
+    <string name="place32_notifications">বিজ্ঞপ্তি</string>
+    <string name="place32_alerts">সতর্কতা</string>
+    <string name="place32_alerts_off">কোনো অতিরিক্ত সতর্কতা নেই</string>
+    <string name="place32_privacy_lock">গোপনীয়তা ও লক</string>
+    <string name="place32_connection_matrix">%1$s · Matrix</string>
+    <string name="place32_phone_shared">%2$d-এর মধ্যে %1$d শেয়ার করা</string>
+    <string name="place32_phone_none">কিছুই শেয়ার করা হয় না</string>
+    <string name="place32_settings_footer">এজেন্ট নিজের সবকিছু (মডেল, মেমরি, স্কিল, সোল) তার পেজে আছে। সেটিংস শুধু অ্যাপের জন্য।</string>
+    <string name="place32_link_title">Hermes Link (লাইভ স্ট্রিম)</string>
+    <string name="place32_hermes_agent">Hermes এজেন্ট</string>
+</resources>

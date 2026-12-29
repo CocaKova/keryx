@@ -29,7 +29,7 @@
     <string name="app_link_ok">Hermes Link תקין — %1$s</string>
     <string name="app_link_failed">Hermes Link נכשל: %1$s</string>
     <string name="app_connection_error">שגיאת חיבור</string>
-    <string name="app_link_up_api_down">Hermes Link פועל, אבל שרת ה־API של Hermes שמאחוריו לא רץ, ולכן משימות והרצות לא ייטענו. יש להגדיר API_SERVER_ENABLED=true ו־API_SERVER_KEY בקובץ ~/.hermes/.env, ואז להפעיל מחדש את השער.</string>
+    <string name="app_link_up_api_down">Hermes Link פועל, אבל שרת ה־API של Hermes שמאחוריו לא רץ, ולכן משימות ותזמון לא ייטענו. יש להגדיר API_SERVER_ENABLED=true ו־API_SERVER_KEY בקובץ ~/.hermes/.env, ואז להפעיל מחדש את השער.</string>
 
     <string name="app_pinned">הוצמד</string>
     <string name="app_pinned_named">„%1$s” הוצמד</string>
@@ -131,11 +131,13 @@
     <string name="app_export_unreadable">הייצוא חזר בפורמט לא קריא.</string>
 
     <string name="app_unsaved">הוסר מהשמורים</string>
-    <string name="app_saved">נשמר — אפשר למצוא אותו בארכיון</string>
+    <string name="app_saved">נשמר — אפשר למצוא אותו בחיפוש</string>
     <string name="app_pet_adopt_failed">לא ניתן לאמץ את %1$s</string>
 
     <string name="app_channel_messages">הודעות</string>
     <string name="app_channel_messages_desc">הודעות חדשות מסוכני Hermes ומהחדרים שלך</string>
+    <string name="app_channel_messages_locked">הודעות (נעילת אפליקציה פעילה)</string>
+    <string name="app_channel_messages_locked_desc">הודעות חדשות כשנעילת האפליקציה פעילה. מסך הנעילה מציג מי כתב, לא מה.</string>
     <string name="app_notify_you">את/ה</string>
     <string name="app_notify_title_failed">%1$s · התור נכשל</string>
     <string name="app_notify_reply">תשובה</string>
@@ -228,49 +230,42 @@
     <string name="app_tour_lenses_text">צמצום הרשימה לסשנים שמחכים לך, שרצים עכשיו או שלא נקראו.</string>
     <string name="app_tour_missions_title">משימות</string>
     <string name="app_tour_missions_text">אפשר למסור לסוכן עבודות ארוכות יותר ככרטיסים על לוח. הוא עובד עליהן ושואל כשהוא צריך אותך.</string>
-    <string name="app_tour_runs_title">הרצות</string>
+    <string name="app_tour_runs_title">תזמון</string>
     <string name="app_tour_runs_text">עבודות מתוזמנות, ומה שכל הרצה העלתה.</string>
     <string name="app_tour_bots_title">בוטים</string>
     <string name="app_tour_bots_text">הפרופילים האחרים של הסוכן שלך. לכל אחד זיכרון, מיומנויות ושיחות משלו.</string>
-    <string name="app_tour_archive_title">ארכיון</string>
+    <string name="app_tour_archive_title">חיפוש</string>
     <string name="app_tour_archive_text">כל מה שנאמר אי פעם, עם חיפוש בטלפון, גם כשהשער למטה.</string>
-    <string name="app_tour_gateway_title">השער שלך</string>
-    <string name="app_tour_gateway_text_demo">עם Hermes משלך, כאן יוצגו החיבור, המודל והגרסה. כל מה שראית עכשיו עובד אותו דבר בשער אמיתי: מחברים את שלך והוא פעיל.</string>
-    <string name="app_tour_gateway_text">החיבור, המודל וגרסת Hermes. הקשה כאן פותחת את השער; גלגל השיניים פותח את ההגדרות, ושם נמצא גם הסיור הזה.</string>
-    <string name="app_tour_gateway_text_direct">החיבור, המודל וגרסת Hermes. הקשה כאן פותחת את השער; גלגל השיניים פותח את ההגדרות, ושם נמצא גם הסיור הזה. יש לך יותר מ־Hermes אחד? אפשר להוסיף אותו ולעבור ביניהם מכאן.</string>
+    <string name="app_tour_gateway_title">החיבור שלך</string>
+    <string name="app_tour_gateway_text_demo">עם Hermes משלך, כאן יוצגו החיבור והמודל. כל מה שראית עכשיו עובד אותו דבר בשער אמיתי: מחברים את שלך והוא פעיל.</string>
+    <string name="app_tour_gateway_text">הסוכן שלך והחיבור שלו. הקש כאן לעמוד שלו; ההגדרות נמצאות בסרגל למטה, ושם גם הסיור הזה.</string>
+    <string name="app_tour_gateway_text_direct">החיבור והמודל. הקשה כאן פותחת את העמוד של הסוכן שלך; ההגדרות נמצאות בסרגל למטה, ושם גם הסיור הזה. יש לך יותר מ־Hermes אחד? אפשר להוסיף אותו ולעבור ביניהם מכאן.</string>
     <string name="app_tour_cta_connect">חיבור השער שלך</string>
     <string name="app_tour_cta_add_gateway">הוספת שער</string>
 
-    <string name="app_whatsnew_title">מה חדש ב־Keryx 3.0</string>
+    <string name="app_whatsnew_title">מה חדש ב־Keryx 3.2</string>
     <string name="app_whatsnew_text">מבט קצר על מה שהשתנה. אפשר לדלג: זה נשאר בהגדרות › מידע.</string>
-    <string name="app_whatsnew_point_title">לשאול איפה משהו נמצא</string>
-    <string name="app_whatsnew_point_text">אפשר לשאול את הסוכן \"איפה העבודות המתוזמנות שלי?\" והוא יכול להצביע על המקום, כאן בטלפון. השער שלך צריך keryx-stream 0.6 ומעלה.</string>
-    <string name="app_whatsnew_memory_title">זיכרון השיחה</string>
-    <string name="app_whatsnew_memory_text">הטבעת שליד המודל מראה עכשיו לכמה תשובות נוספות יש מקום בשיחה, ורק כשזה משנה. הקשה עליה מראה מה תופס את המקום.</string>
-    <string name="app_whatsnew_drawer_title">מגירה מעוצבת מחדש</string>
-    <string name="app_whatsnew_drawer_text_direct">לכל שיחה צבע וסימן משלה, טבעת מראה את אלה שבעבודה, והמסננים האלה מצמצמים את הרשימה למה שמחכה לך.</string>
-    <string name="app_whatsnew_drawer_text">לכל שיחה צבע וסימן משלה, וטבעת מראה את אלה שבעבודה.</string>
-    <string name="app_whatsnew_cards_title">כרטיסים במילים פשוטות</string>
-    <string name="app_whatsnew_cards_text">כרטיס משימה נפתח עכשיו על מה שקורה ועל הדבר האחד שצריך לעשות הלאה. הפרטים הטכניים עדיין שם, תחת פרטים.</string>
-    <string name="app_whatsnew_look_title">מראה ועדכונים</string>
-    <string name="app_whatsnew_look_text_direct">בהגדרות › מראה יש סגנונות חשיבה חדשים וחמש דרכים לעבור בין שיחות. עם keryx-stream עדכני, לוח העדכון של השער מאפשר לבחור גרסאות Stable או Edge. כדי להוסיף Hermes נוסף, מריצים עליו hermes keryx pair וסורקים את הקוד.</string>
-    <string name="app_whatsnew_look_text">בהגדרות › מראה יש סגנונות חשיבה חדשים וחמש דרכים לעבור בין שיחות. הסיור וההסברים על כל אזור נמצאים בהגדרות › מידע.</string>
-    <string name="app_whatsnew_more_text">המקומות זוכרים איפה הייתם, ושבב קטן מחזיר אתכם אחרי עיקוף. נעלו מיומנות כדי שהסוכן לא יוכל לשנות אותה. למצב בהיר ולמצב כהה יש צבעים משלהם.</string>
-    <string name="app_whatsnew_more_title">דברים קטנים</string>
-    <string name="app_whatsnew_board_text">הכרטיסים יושבים עכשיו בטורים שעוברים ביניהם בהחלקה, ואפשר להחזיק יותר מלוח אחד.</string>
-    <string name="app_whatsnew_board_title">משימות על לוח</string>
-    <string name="app_tour_bot_lights_text">הקישו על בוט כדי לפתוח את הצ\'אט שלו, או לחצו עליו לחיצה ארוכה כדי לנהל אותו. טבעת נושמת אומרת שהוא עובד.</string>
+    <string name="app_whatsnew_text_direct">‏Keryx עובד עם Hermes 1.0, ורוב המקומות כבר לא דורשים להוסיף לו שום דבר. הנה מבט קצר על השאר; הוא נשאר בהגדרות › מידע.</string>
+    <string name="app_whatsnew_open_title">התשובות על הדף</string>
+    <string name="app_whatsnew_open_text">אם אף פעם לא נבחר סגנון, התשובות מופיעות עכשיו ישר על הדף בלי בועה, והפנים של הסוכן שלך מופיעות בזמן שהוא עובד. סגנון שכבר נבחר נשאר. הכול נמצא בהגדרות › מראה: סגנון בועות ואנימציית טעינה.</string>
+    <string name="app_whatsnew_under_title">קבצים ועוזרים</string>
+    <string name="app_whatsnew_under_text">תמונות, דפים ומודלים תלת־ממדיים שהסוכן יוצר מופיעים מעצמם מתחת לתשובה שלו. גם העוזרים שהוא שולח מופיעים שם: הקשה על עוזר מראה מה הוא עושה. ״צוות״ מציג את כולם, ונמצא במגירה כל עוד מישהו עובד.</string>
+    <string name="app_whatsnew_buttons_title">כפתורים משלך</string>
+    <string name="app_whatsnew_buttons_text">לחיצה ארוכה על משהו שביקשת ואז הקשה על ״כפתור״ מאפשרת להריץ אותו שוב בלי הסוכן. כדי להגיע לכפתורים, לחיצה ארוכה על הפנים הקטנות ליד שם המודל.</string>
+    <string name="app_whatsnew_names_title">שמות חדשים</string>
+    <string name="app_whatsnew_names_text">הרצות הן עכשיו תזמון, ארכיון הוא חיפוש, מספנה היא קוד ושער הוא חיבור. לחיצה ארוכה על שורה ברשימה מראה מה עוד אפשר לעשות איתה.</string>
+    <string name="app_tour_bot_lights_text">הקישו על בוט כדי לפתוח את הצ\'אט שלו, או לחצו עליו לחיצה ארוכה כדי לנהל אותו. הבוטים שעובדים עכשיו מופיעים ראשונים.</string>
     <string name="app_tour_bot_lights_title">הבוטים שלך</string>
 
     <string name="app_hint_missions_title">משימות</string>
     <string name="app_hint_missions_text">עבודות ארוכות יותר נמצאות כאן ככרטיסים. הסוכנים שלך לוקחים אותן ועובדים עליהן, וכרטיס שצריך אותך עולה לראש. הקשה על + מוסרת משימה.</string>
-    <string name="app_hint_runs_title">הרצות</string>
+    <string name="app_hint_runs_title">תזמון</string>
     <string name="app_hint_runs_text">עבודות לפי לוח זמנים, כמו תדריך בוקר או בדיקה לילית. התוצאה של כל הרצה מגיעה לכאן. אפשר לבקש מהסוכן והוא יגדיר אחת בשבילך.</string>
     <string name="app_hint_bots_title">בוטים</string>
     <string name="app_hint_bots_text">כל בוט הוא פרופיל של Hermes שלך, עם זיכרון, מיומנויות ושיחות משלו. אפשר לפתוח אחד כדי לדבר איתו, או לשים כמה בשיחה קבוצתית.</string>
-    <string name="app_hint_gateway_title">השער שלך</string>
-    <string name="app_hint_gateway_text">מה מצבו של Hermes שאליו התחברת, ומה מאחוריו: המודל וההגדרות, העבודות, המיומנויות, הזיכרון והכלים.</string>
-    <string name="app_hint_tapin_title">Tap-In</string>
+    <string name="app_hint_gateway_title">החיבור שלך</string>
+    <string name="app_hint_gateway_text">מה מצבו של Hermes שאליו התחברת, ומה מאחוריו: המודל וההגדרות, התזמון, המיומנויות, הזיכרון והכלים.</string>
+    <string name="app_hint_tapin_title">לצפות בעבודה</string>
     <string name="app_hint_tapin_text">הסוכן שלך בעבודה, במסך מלא: על מה הוא חושב, אילו כלים הוא מריץ ואילו עוזרים הוא שולח. אפשר גם להכווין אותו מכאן.</string>
     <string name="app_hint_artifact_title">דף שהסוכן שלך יצר</string>
     <string name="app_hint_artifact_text">דוחות, הדמיות ודפים שהסוכן כותב נפתחים כאן, בטלפון. אפשר לשמור או לשתף בעזרת הכפתורים למעלה.</string>
@@ -286,4 +281,62 @@
     <string name="app_bulk_restored">שוחזרו: %1$d</string>
     <string name="app_bulk_deleted">נמחקו: %1$d</string>
     <string name="app_bulk_failed">%1$d לא הושלמו. %2$s</string>
+    <string name="app_crew_followed_up">ביקשת עוד מ-%1$s — התשובה תגיע לצ׳אט הזה</string>
+    <string name="app_crew_paused">עוזרים חדשים ממתינים. אלה שכבר עובדים יסיימו את עבודתם.</string>
+    <string name="app_crew_unpaused">עוזרים חדשים יכולים לצאת שוב</string>
+    <plurals name="app_crew_landed">
+        <item quantity="one">%d עוזר סיים</item>
+        <item quantity="two">%d עוזרים סיימו</item>
+        <item quantity="other">%d עוזרים סיימו</item>
+    </plurals>
+    <string name="app_crew_landed_failed">%1$s · %2$d נכשלו</string>
+    <string name="app_helper_refine_goal">מחדד זיכרון ומיומנויות</string>
+    <plurals name="h37_helpers">
+        <item quantity="one">עוזר %d</item>
+        <item quantity="two">%d עוזרים</item>
+        <item quantity="other">%d עוזרים</item>
+    </plurals>
+    <plurals name="h37_helpers_working">
+        <item quantity="one">עוזר %d עובד</item>
+        <item quantity="two">%d עוזרים עובדים</item>
+        <item quantity="other">%d עוזרים עובדים</item>
+    </plurals>
+    <plurals name="h37_steps">
+        <item quantity="one">צעד %d</item>
+        <item quantity="two">%d צעדים</item>
+        <item quantity="other">%d צעדים</item>
+    </plurals>
+    <string name="h37_done">%d הושלמו</string>
+    <string name="h37_review">סקירה</string>
+    <string name="h37_fan_out">הקישו כדי לפרוש</string>
+    <string name="h37_braid_again">לקלוע אותם שוב</string>
+    <string name="h37_picked_up">חודש שוב</string>
+    <string name="h37_crew">צוות</string>
+    <string name="h37_unfold">הקישו כדי לפתוח</string>
+    <string name="h37_ask_more">לשאול עוד</string>
+    <string name="h37_asked">נשאל %1$s: %2$s</string>
+    <string name="h37_asked_helper">עוזר</string>
+    <string name="h37_crew_pause">השהיית עוזרים חדשים</string>
+    <string name="h37_crew_pause_sub">הפועלים יסיימו את עבודתם</string>
+    <string name="h37_crew_empty">אין עוזרים פעילים כרגע.</string>
+    <string name="h37_crew_untitled">צ׳אט</string>
+    <string name="h37_crew_working">%d עובדים</string>
+    <string name="h37_crew_waiting">%d ממתינים</string>
+    <string name="h37_crew_waits">ממתין לעוזרים שלו</string>
+    <string name="h37_crew_stop_all">עצירת כל העוזרים</string>
+    <string name="h37_crew_stop_all_sub">שואל קודם</string>
+    <string name="h37_crew_stop_all_body">כל אחד נעצר במקום שבו הוא נמצא. הצ׳אטים ששלחו אותם ממשיכים עם מה שיש להם עד כה.</string>
+    <string name="h37_crew_stopped_all">כל העוזרים נעצרו</string>
+    <string name="h37_crew_read">לקריאה</string>
+    <string name="h37_crew_done_in">הסתיים תוך %1$s</string>
+    <string name="h37_crew_open_chat">פתיחת הצ׳אט המלא שלו</string>
+    <string name="h37_crew_no_answer">הוא לא השאיר תשובה כתובה.</string>
+    <string name="h37_crew_stop_all_title">לעצור את כל העוזרים?</string>
+    <string name="h37_crew_stopped_some">נעצרו %1$d מתוך %2$d עוזרים. השאר כבר סיימו או שייכים לאפליקציה אחרת.</string>
+    <string name="app_mission_done">המשימה הושלמה</string>
+    <string name="app_mission_blocked">המשימה חסומה, מחכה לך</string>
+    <string name="app_mission_paused">המשימה מושהית</string>
+    <string name="app_mission_gave_up">המשימה ננטשה</string>
+    <string name="app_mission_blocked_ask">המשימה חסומה וצריכה ממך משהו</string>
+    <string name="widget_locked_open">נעול · לקריאה יש לפתוח את Keryx</string>
 </resources>

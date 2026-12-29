@@ -90,21 +90,13 @@ fun TextsSettingsCard(modifier: Modifier = Modifier) {
         sendOn = ok; settings.textsSend = ok; refused = !ok
     }
 
+    // 3.2: Settings' own group, so Texts reads as one more group on the Phone context page.
     Column(modifier = modifier.fillMaxWidth()) {
-        KeryxSectionHeader(
-            stringResource(R.string.texts_settings_title),
-            modifier = Modifier.padding(start = 4.dp, top = 18.dp, bottom = 8.dp),
-        )
-        Surface(
-            shape = RoundedCornerShape(KeryxRadius.card),
-            color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f),
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.25f)),
-            modifier = Modifier.fillMaxWidth(),
-        ) {
-            Column(Modifier.padding(16.dp)) {
+        run {
+            chat.keryx.app.presentation.ui.components.SettingsCard(stringResource(R.string.texts_settings_title)) {
                 if (texts == null) {
                     Text(stringResource(R.string.texts_settings_direct_only), fontSize = KeryxType.caption, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    return@Column
+                    return@SettingsCard
                 }
                 Text(stringResource(R.string.texts_settings_intro), fontSize = KeryxType.caption, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.height(8.dp))
@@ -158,7 +150,7 @@ fun TextsSettingsCard(modifier: Modifier = Modifier) {
                 // The server's Google Messages bridge, when the gateway has one.
                 RcsBridgeSection(readOn = readOn)
                 if (refused) {
-                    Spacer(Modifier.height(6.dp))
+                    Spacer(Modifier.height(8.dp))
                     Text(stringResource(R.string.texts_settings_refused), fontSize = KeryxType.caption, color = KeryxStatus.warn)
                     TextButton(
                         contentPadding = PaddingValues(horizontal = 4.dp, vertical = 0.dp),
@@ -170,7 +162,7 @@ fun TextsSettingsCard(modifier: Modifier = Modifier) {
                         },
                     ) { Text(stringResource(R.string.texts_settings_open_app_info), fontSize = KeryxType.caption) }
                 }
-                Spacer(Modifier.height(10.dp))
+                Spacer(Modifier.height(12.dp))
                 Text(stringResource(R.string.texts_settings_privacy), fontSize = KeryxType.micro, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.height(4.dp))
                 Text(stringResource(R.string.texts_settings_limits), fontSize = KeryxType.micro, color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f))
@@ -236,7 +228,7 @@ private fun ColumnScope.ActivityLog(texts: TextsCoordinator, open: Boolean, onTo
             TextActivity.Kind.FAILED -> stringResource(R.string.texts_log_failed, a.who)
             TextActivity.Kind.HANDED_OFF -> stringResource(R.string.texts_log_handoff, a.who)
         }
-        Column(Modifier.padding(vertical = 3.dp)) {
+        Column(Modifier.padding(vertical = 4.dp)) {
             Text(what, fontSize = KeryxType.caption, fontWeight = FontWeight.Medium)
             Text(fmt.format(Date(a.at)), fontSize = KeryxType.micro, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }

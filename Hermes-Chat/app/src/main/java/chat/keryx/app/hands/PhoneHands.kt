@@ -66,6 +66,7 @@ object PhoneHands {
             a.args.getOrNull(1)?.let { putExtra(AlarmClock.EXTRA_MESSAGE, it) }
             putExtra(AlarmClock.EXTRA_SKIP_UI, true)
         }
+        // feel: directions belong in the maps app
         PhoneAction.Kind.NAVIGATE -> Intent(Intent.ACTION_VIEW, Uri.parse("geo:0,0?q=" + Uri.encode(a.primary)))
         PhoneAction.Kind.SEARCH -> Intent(Intent.ACTION_WEB_SEARCH).putExtra(SearchManager.QUERY, a.primary)
         PhoneAction.Kind.PLAY -> Intent(MediaStore.INTENT_ACTION_MEDIA_PLAY_FROM_SEARCH).apply {
@@ -73,6 +74,7 @@ object PhoneHands {
             putExtra(SearchManager.QUERY, a.primary)
         }
         PhoneAction.Kind.OPEN -> launcherFor(context, a.primary)
+        // feel: sharing out is the point
         PhoneAction.Kind.SHARE -> Intent.createChooser(
             Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, a.primary), null,
         )

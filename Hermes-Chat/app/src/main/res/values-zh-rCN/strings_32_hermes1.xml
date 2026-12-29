@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="h1_err_context_full_title">此聊天太长了</string>
+    <string name="h1_err_context_full_body">此聊天对模型来说太长了。压缩后可以继续，或者开始一个新聊天。</string>
+    <string name="h1_err_truncated_title">回复被截断了</string>
+    <string name="h1_err_truncated_body">回复达到了模型的长度上限，中途停止了。</string>
+    <string name="h1_err_rate_limited_title">请求过多</string>
+    <string name="h1_err_rate_limited_body">模型提供方要求暂停一下。请稍后再试。</string>
+    <string name="h1_err_provider_down_title">模型繁忙</string>
+    <string name="h1_err_provider_down_body">模型的服务器暂时没有响应。</string>
+    <string name="h1_err_network_title">连接已断开</string>
+    <string name="h1_err_network_body">Hermes 在中途与模型断开了连接。</string>
+    <string name="h1_err_tls_title">连接不受信任</string>
+    <string name="h1_err_tls_body">Hermes 无法验证模型服务器的证书，因此没有连接。</string>
+    <string name="h1_err_auth_title">请重新登录</string>
+    <string name="h1_err_auth_body">模型提供方没有接受登录信息或密钥。</string>
+    <string name="h1_err_billing_title">额度已用完</string>
+    <string name="h1_err_billing_body">此账号在该模型上的额度已用完。</string>
+    <string name="h1_err_usage_window_title">已达到使用上限</string>
+    <string name="h1_err_usage_window_body">此套餐目前的额度已用完，稍后会自动重置。</string>
+    <string name="h1_err_free_tier_title">免费套餐无法处理</string>
+    <string name="h1_err_free_tier_body">免费套餐无法接受此请求。</string>
+    <string name="h1_err_model_unavailable_title">此模型不可用</string>
+    <string name="h1_err_model_unavailable_body">模型名称有误，或者此账号无法使用该模型。</string>
+    <string name="h1_err_policy_blocked_title">请求被拦截</string>
+    <string name="h1_err_policy_blocked_body">通往模型途中的某项策略拒绝了此请求。</string>
+    <string name="h1_err_bad_response_title">回复无法理解</string>
+    <string name="h1_err_bad_response_body">模型返回了 Hermes 无法使用的内容。</string>
+    <string name="h1_err_session_busy_title">仍在忙</string>
+    <string name="h1_err_session_busy_body">此聊天还在处理其他事情。</string>
+    <string name="h1_err_session_unconfirmed_title">不确定是否已发送</string>
+    <string name="h1_err_session_unconfirmed_body">你的消息可能已经在排队了。请稍等片刻再重新发送。</string>
+    <string name="h1_err_session_not_owned_title">此聊天在别处运行</string>
+    <string name="h1_err_session_not_owned_body">此聊天由另一个 Hermes 运行，因此无法在这里继续。</string>
+    <string name="h1_err_cron_read_only_title">此聊天属于一个定时任务</string>
+    <string name="h1_err_cron_read_only_body">这里只运行该任务。请在新聊天中继续。</string>
+    <string name="h1_err_read_only_title">此聊天为只读</string>
+    <string name="h1_err_read_only_body">此聊天可以查看，但无法继续。</string>
+    <string name="h1_err_workspace_missing_title">聊天的文件夹不见了</string>
+    <string name="h1_err_workspace_missing_body">此聊天使用的文件夹已被移动或删除。</string>
+    <string name="h1_err_credentials_changed_title">密钥已更改</string>
+    <string name="h1_err_credentials_changed_body">此聊天开始时使用的密钥已更改。新聊天会使用当前的密钥。</string>
+    <string name="h1_err_local_runtime_down_title">本地模型未运行</string>
+    <string name="h1_err_local_runtime_down_body">这台机器上的模型已停止或仍在启动中。</string>
+    <string name="h1_err_agent_init_title">智能体无法启动</string>
+    <string name="h1_err_agent_init_body">Hermes 无法为这一轮启动智能体。</string>
+    <string name="h1_err_disk_full_title">磁盘已满</string>
+    <string name="h1_err_disk_full_body">运行 Hermes 的机器空间不足。</string>
+    <string name="h1_err_no_reply_title">没有收到回复</string>
+    <string name="h1_err_no_reply_body">这一轮已结束，但回复没有送达这部手机。</string>
+    <string name="h1_err_unknown_title">出了点问题</string>
+    <string name="h1_err_unknown_body">这一轮没有完成。</string>
+    <string name="h1_fix_compress">压缩</string>
+    <string name="h1_fix_continue">继续</string>
+    <string name="h1_fix_retry">重试</string>
+    <string name="h1_fix_new_chat">新聊天</string>
+    <string name="h1_fix_sign_in">登录</string>
+    <string name="h1_fix_choose_model">选择模型</string>
+    <string name="h1_fix_wait_until">%1$s 再试</string>
+    <string name="h1_details">详情</string>
+    <string name="h1_refused_notice">安全过滤器拒绝了这条消息，因此模型从未看到它。</string>
+    <string name="h1_approval_access">文件夹访问</string>
+    <string name="h1_approval_network">网站访问</string>
+    <string name="h1_approval_access_read">智能体想要读取此文件夹中的文件。</string>
+    <string name="h1_approval_access_read_write">智能体想要读取并修改此文件夹中的文件。</string>
+    <string name="h1_approval_network_body">智能体想要访问此网站。</string>
+    <string name="h1_approval_reason_hint">为什么不允许？（可选）</string>
+    <string name="h1_queue_paused">排队的消息已暂停</string>
+    <string name="h1_queue_resume">恢复</string>
+    <string name="h1_queue_resume_failed">无法恢复队列：%1$s</string>
+    <string name="h1_cron_bar">此聊天属于一个定时任务。</string>
+    <string name="h1_cron_continue">在新聊天中继续</string>
+    <string name="h1_cron_sheet_body">新聊天将以本次运行的报告开始。</string>
+    <string name="h1_cron_note_hint">添加备注（可选）</string>
+    <string name="h1_cron_go">继续</string>
+    <string name="h1_cron_failed">无法开始新聊天：%1$s</string>
+    <plurals name="h1_worked_seconds">
+        <item quantity="other">已工作 %d 秒</item>
+    </plurals>
+    <plurals name="h1_worked_minutes">
+        <item quantity="other">已工作 %d 分钟</item>
+    </plurals>
+    <plurals name="h1_worked_steps">
+        <item quantity="other">已完成 %d 个步骤</item>
+    </plurals>
+    <string name="h1_fold_open">显示步骤</string>
+    <string name="h1_fold_close">隐藏步骤</string>
+    <plurals name="h1_config_problems">
+        <item quantity="other">config.yaml 有 %d 个问题</item>
+    </plurals>
+    <plurals name="h1_config_errors">
+        <item quantity="other">%d 个错误</item>
+    </plurals>
+    <plurals name="h1_config_warnings">
+        <item quantity="other">%d 个警告</item>
+    </plurals>
+    <string name="h1_config_error">错误</string>
+    <string name="h1_config_warning">警告</string>
+</resources>

@@ -29,7 +29,7 @@
     <string name="app_link_ok">Hermes Link OK – %1$s</string>
     <string name="app_link_failed">Hermes Link hiba: %1$s</string>
     <string name="app_connection_error">kapcsolódási hiba</string>
-    <string name="app_link_up_api_down">A Hermes Link működik, de a mögötte lévő Hermes API-szerver nem fut, így a Küldetések és a Futások nem töltődnek be. Állítsd be az API_SERVER_ENABLED=true értéket és egy API_SERVER_KEY kulcsot a ~/.hermes/.env fájlban, majd indítsd újra az átjárót.</string>
+    <string name="app_link_up_api_down">A Hermes Link működik, de a mögötte lévő Hermes API-szerver nem fut, így a Feladatok és az Ütemezés nem töltődnek be. Állítsd be az API_SERVER_ENABLED=true értéket és egy API_SERVER_KEY kulcsot a ~/.hermes/.env fájlban, majd indítsd újra az átjárót.</string>
 
     <string name="app_pinned">Rögzítve</string>
     <string name="app_pinned_named">Rögzítve: „%1$s”</string>
@@ -131,11 +131,13 @@
     <string name="app_export_unreadable">Az export olvashatatlanul érkezett vissza.</string>
 
     <string name="app_unsaved">Eltávolítva a mentettek közül</string>
-    <string name="app_saved">Megtartva – az Archívumban találod</string>
+    <string name="app_saved">Megtartva – a Keresésben találod</string>
     <string name="app_pet_adopt_failed">nem sikerült örökbe fogadni: %1$s</string>
 
     <string name="app_channel_messages">Üzenetek</string>
     <string name="app_channel_messages_desc">Új üzenetek a Hermes-ügynökeidtől és szobáidból</string>
+    <string name="app_channel_messages_locked">Üzenetek (alkalmazászár bekapcsolva)</string>
+    <string name="app_channel_messages_locked_desc">Új üzenetek bekapcsolt alkalmazászár mellett. A lezárási képernyő azt mutatja, ki írt, azt nem, hogy mit.</string>
     <string name="app_notify_you">Te</string>
     <string name="app_notify_title_failed">%1$s · a kör nem sikerült</string>
     <string name="app_notify_reply">Válasz</string>
@@ -151,8 +153,8 @@
     <string name="app_channel_runs">Ügynök fut</string>
     <string name="app_channel_runs_desc">Csendes állapotsor, amíg egy ügynök dolgozik: mit csinál és mióta</string>
     <string name="app_notify_stop">Leállítás</string>
-    <string name="app_channel_missions">Küldetések</string>
-    <string name="app_channel_missions_desc">Küldetések az ügynök tábláján, amelyek elkészülnek, elakadnak vagy feladják</string>
+    <string name="app_channel_missions">Feladatok</string>
+    <string name="app_channel_missions_desc">Feladatok az ügynök tábláján, amelyek elkészülnek, elakadnak vagy feladják</string>
 
     <string name="app_push_checking">Üzenetek keresése…</string>
     <string name="app_notify_sending_text">Küldés: %1$s</string>
@@ -224,51 +226,44 @@
     <string name="app_tour_drawer_text">A munkameneteid és a Keryx többi része e gomb mögött van.</string>
     <string name="app_tour_lenses_title">Ami rád vár</string>
     <string name="app_tour_lenses_text">Szűkítsd a listát a rád váró, épp futó vagy olvasatlan munkamenetekre.</string>
-    <string name="app_tour_missions_title">Küldetések</string>
+    <string name="app_tour_missions_title">Feladatok</string>
     <string name="app_tour_missions_text">Adj az ügynöködnek hosszabb feladatokat kártyákként egy táblán. Végigdolgozza őket, és szól, ha szüksége van rád.</string>
-    <string name="app_tour_runs_title">Futások</string>
-    <string name="app_tour_runs_text">Ütemezett feladatok, és amit az egyes futások találtak.</string>
+    <string name="app_tour_runs_title">Ütemezés</string>
+    <string name="app_tour_runs_text">Ütemezett munkák, és amit az egyes futások találtak.</string>
     <string name="app_tour_bots_title">Botok</string>
     <string name="app_tour_bots_text">Az ügynököd további profiljai. Mindegyiknek saját memóriája, képességei és csevegései vannak.</string>
-    <string name="app_tour_archive_title">Archívum</string>
+    <string name="app_tour_archive_title">Keresés</string>
     <string name="app_tour_archive_text">Minden, ami valaha elhangzott, kereshetően a telefonon, akkor is, ha az átjáró nem elérhető.</string>
-    <string name="app_tour_gateway_title">Az átjáród</string>
-    <string name="app_tour_gateway_text_demo">A saját Hermeseddel itt a kapcsolat, a modell és a verzió látszik. Minden, amit most láttál, ugyanígy működik egy valódi átjárón: csatlakoztasd a sajátodat, és élesben megy.</string>
-    <string name="app_tour_gateway_text">A kapcsolat, a modell és a Hermes verziója. Koppints rá az Átjáróért; a fogaskerék a Beállításokat nyitja meg, ott is megtalálod ezt a bemutatót.</string>
-    <string name="app_tour_gateway_text_direct">A kapcsolat, a modell és a Hermes verziója. Koppints rá az Átjáróért; a fogaskerék a Beállításokat nyitja meg, ott is megtalálod ezt a bemutatót. Több Hermest futtatsz? Add hozzá, és itt válthatsz köztük.</string>
+    <string name="app_tour_gateway_title">A kapcsolatod</string>
+    <string name="app_tour_gateway_text_demo">A saját Hermeseddel itt a kapcsolat és a modell látszik. Minden, amit most láttál, ugyanígy működik egy valódi átjárón: csatlakoztasd a sajátodat, és élesben megy.</string>
+    <string name="app_tour_gateway_text">Az ügynököd és a kapcsolata. Koppints ide az oldaláért; a Beállítások lent a dokkban vannak, ott van ez a bemutató is.</string>
+    <string name="app_tour_gateway_text_direct">A kapcsolat és a modell. Koppints ide az ügynököd oldaláért; a Beállítások lent a dokkban vannak, ott van ez a bemutató is. Több Hermest futtatsz? Add hozzá, és itt válthatsz köztük.</string>
     <string name="app_tour_cta_connect">Átjáró csatlakoztatása</string>
     <string name="app_tour_cta_add_gateway">Átjáró hozzáadása</string>
 
-    <string name="app_whatsnew_title">Újdonságok a Keryx 3.0-ban</string>
+    <string name="app_whatsnew_title">Újdonságok a Keryx 3.2-ben</string>
     <string name="app_whatsnew_text">Gyors áttekintés a változásokról. Nyugodtan hagyd ki: megtalálod a Beállítások › Névjegy alatt.</string>
-    <string name="app_whatsnew_point_title">Kérdezd meg, hol van valami</string>
-    <string name="app_whatsnew_point_text">Kérdezd meg az ügynöködtől: \"hol vannak az ütemezett feladataim?\", és meg tudja mutatni a helyet, itt a telefonon. Az átjáródnak keryx-stream 0.6 vagy újabb kell.</string>
-    <string name="app_whatsnew_memory_title">Csevegésmemória</string>
-    <string name="app_whatsnew_memory_text">A modell melletti gyűrű most megmutatja, hány válasznak van még hely ebben a csevegésben, de csak amikor számít. Koppints rá, hogy lásd, mi foglalja a helyet.</string>
-    <string name="app_whatsnew_drawer_title">Megújult oldalsáv</string>
-    <string name="app_whatsnew_drawer_text_direct">Minden csevegésnek saját színe és jele van, egy gyűrű mutatja a dolgozókat, és ezek a szűrők arra szűkítik a listát, ami rád vár.</string>
-    <string name="app_whatsnew_drawer_text">Minden csevegésnek saját színe és jele van, és egy gyűrű mutatja a dolgozókat.</string>
-    <string name="app_whatsnew_cards_title">Kártyák érthető nyelven</string>
-    <string name="app_whatsnew_cards_text">Egy küldetéskártya most azzal nyílik, ami épp zajlik, és azzal az egy dologgal, amit tenni kell. A technikai részletek továbbra is ott vannak, a Részletek alatt.</string>
-    <string name="app_whatsnew_look_title">Megjelenés és frissítések</string>
-    <string name="app_whatsnew_look_text_direct">A Beállítások › Megjelenés alatt új gondolkodási stílusok és öt módja van a csevegések közti váltásnak. Friss keryx-streammel az Átjáró Frissítés paneljén választhatsz Stable kiadások vagy Edge között. Másik Hermes hozzáadásához futtasd rajta a hermes keryx pair parancsot, és olvasd be a kódot.</string>
-    <string name="app_whatsnew_look_text">A Beállítások › Megjelenés alatt új gondolkodási stílusok és öt módja van a csevegések közti váltásnak. A bemutató és a tippek a Beállítások › Névjegy alatt vannak.</string>
-    <string name="app_whatsnew_more_text">A helyek emlékeznek, hol jártál, és egy kitérő után egy címke visszavisz. Zárolj egy képességet, hogy az ügynököd ne módosíthassa. A világos és a sötét mód saját színeket tart.</string>
-    <string name="app_whatsnew_more_title">Apróságok</string>
-    <string name="app_whatsnew_board_text">A kártyák most oszlopokban állnak, amelyek között húzással váltasz, és több táblád is lehet.</string>
-    <string name="app_whatsnew_board_title">Küldetések táblán</string>
-    <string name="app_tour_bot_lights_text">Koppints egy botra a csevegése megnyitásához, vagy tartsd lenyomva a kezeléséhez. A lélegző gyűrű azt jelzi, hogy dolgozik.</string>
+    <string name="app_whatsnew_text_direct">A Keryx működik a Hermes 1.0-val, és a legtöbb helyhez már semmit sem kell hozzáadni. Íme egy gyors áttekintés a többiről; megtalálod a Beállítások › Névjegy alatt.</string>
+    <string name="app_whatsnew_open_title">Válaszok közvetlenül az oldalon</string>
+    <string name="app_whatsnew_open_text">Ha sosem választottál stílust, a válaszok mostantól buborék nélkül, közvetlenül az oldalon jelennek meg, munka közben pedig az ügynököd saját arca látszik. A kiválasztott stílus megmarad. Mindet megtalálod itt: Beállítások › Megjelenés, Buborékstílus és Betöltési animáció.</string>
+    <string name="app_whatsnew_under_title">Fájlok és segítők</string>
+    <string name="app_whatsnew_under_text">Az ügynököd által készített képek, oldalak és 3D modellek maguktól megjelennek a válasza alatt. Ott látszanak a kiküldött segítők is: koppints az egyikre, hogy lásd, mit csinál. A Csapat mindet mutatja, és az oldalsávban van, amíg valamelyik dolgozik.</string>
+    <string name="app_whatsnew_buttons_title">Saját gombjaid</string>
+    <string name="app_whatsnew_buttons_text">Nyomd hosszan valamire, amit kértél, és koppints a Gomb lehetőségre: legközelebb az ügynök nélkül is lefuttathatod. A gombjaidhoz nyomd hosszan a modell neve melletti kis arcot.</string>
+    <string name="app_whatsnew_names_title">Új nevek</string>
+    <string name="app_whatsnew_names_text">A Futásokból Ütemezés, a Küldetésekből Feladatok, az Archívumból Keresés, a Hajógyárból Kód, az Átjáróból Kapcsolat lett. Nyomd hosszan egy lista sorát, hogy lásd, mit tehetsz még vele.</string>
+    <string name="app_tour_bot_lights_text">Koppints egy botra a csevegése megnyitásához, vagy tartsd lenyomva a kezeléséhez. Elöl állnak azok, amelyek éppen dolgoznak.</string>
     <string name="app_tour_bot_lights_title">A botjaid</string>
 
-    <string name="app_hint_missions_title">Küldetések</string>
+    <string name="app_hint_missions_title">Feladatok</string>
     <string name="app_hint_missions_text">A hosszabb feladatok itt élnek, kártyákként. Az ügynökeid felveszik és végigdolgozzák őket, a rád váró kártya pedig felülre kerül. Koppints a + gombra egy új kiadásához.</string>
-    <string name="app_hint_runs_title">Futások</string>
-    <string name="app_hint_runs_text">Ütemezett feladatok, például reggeli összefoglaló vagy éjszakai ellenőrzés. Minden futás eredménye ide érkezik. Kérd meg az ügynöködet, és beállít neked egyet.</string>
+    <string name="app_hint_runs_title">Ütemezés</string>
+    <string name="app_hint_runs_text">Ütemezett munkák, például reggeli összefoglaló vagy éjszakai ellenőrzés. Minden futás eredménye ide érkezik. Kérd meg az ügynöködet, és beállít neked egyet.</string>
     <string name="app_hint_bots_title">Botok</string>
     <string name="app_hint_bots_text">Minden bot a Hermesed egy profilja, saját memóriával, képességekkel és csevegésekkel. Nyiss meg egyet, hogy beszélgess vele, vagy tegyél néhányat egy csoportos csevegésbe.</string>
-    <string name="app_hint_gateway_title">Az átjáród</string>
-    <string name="app_hint_gateway_text">Hogy áll a Hermes, amelyhez kapcsolódsz, és mi van mögötte: a modellje és beállításai, feladatai, képességei, memóriája és eszközei.</string>
-    <string name="app_hint_tapin_title">Tap-In</string>
+    <string name="app_hint_gateway_title">A kapcsolatod</string>
+    <string name="app_hint_gateway_text">Hogy áll a Hermes, amelyhez kapcsolódsz, és mi van mögötte: a modellje és beállításai, ütemezése, képességei, memóriája és eszközei.</string>
+    <string name="app_hint_tapin_title">Nézd, ahogy dolgozik</string>
     <string name="app_hint_tapin_text">Az ügynököd munka közben, teljes képernyőn: mit gondol, milyen eszközöket futtat, és milyen segítőket küld ki. Innen terelni is tudod.</string>
     <string name="app_hint_artifact_title">Az ügynököd által készített oldal</string>
     <string name="app_hint_artifact_text">Az ügynököd által írt jelentések, makettek és oldalak itt nyílnak meg, a telefonon. Mentsd vagy oszd meg a fenti gombokkal.</string>
@@ -284,4 +279,58 @@
     <string name="app_bulk_restored">Visszaállítva: %1$d</string>
     <string name="app_bulk_deleted">Törölve: %1$d</string>
     <string name="app_bulk_failed">%1$d nem sikerült. %2$s</string>
+    <string name="app_crew_followed_up">Többet kértél tőle: %1$s — a válasz ebbe a csevegésbe érkezik</string>
+    <string name="app_crew_paused">Az új segítők várakoznak. A már dolgozók befejezik a munkájukat.</string>
+    <string name="app_crew_unpaused">Új segítők ismét indulhatnak</string>
+    <plurals name="app_crew_landed">
+        <item quantity="one">%d segítő végzett</item>
+        <item quantity="other">%d segítő végzett</item>
+    </plurals>
+    <string name="app_crew_landed_failed">%1$s · %2$d sikertelen</string>
+    <string name="app_helper_refine_goal">Memória és készségek finomítása</string>
+    <plurals name="h37_helpers">
+        <item quantity="one">%d segítő</item>
+        <item quantity="other">%d segítő</item>
+    </plurals>
+    <plurals name="h37_helpers_working">
+        <item quantity="one">%d segítő dolgozik</item>
+        <item quantity="other">%d segítő dolgozik</item>
+    </plurals>
+    <plurals name="h37_steps">
+        <item quantity="one">%d lépés</item>
+        <item quantity="other">%d lépés</item>
+    </plurals>
+    <string name="h37_done">%d kész</string>
+    <string name="h37_review">ÁTNÉZÉS</string>
+    <string name="h37_fan_out">Koppints a szétterítéshez</string>
+    <string name="h37_braid_again">Fond össze újra</string>
+    <string name="h37_picked_up">Újra felvéve</string>
+    <string name="h37_crew">Csapat</string>
+    <string name="h37_unfold">Koppints a kinyitáshoz</string>
+    <string name="h37_ask_more">Kérdezd tovább</string>
+    <string name="h37_asked">Kérdés ide: %1$s: %2$s</string>
+    <string name="h37_asked_helper">egy segítő</string>
+    <string name="h37_crew_pause">Új segítők szüneteltetése</string>
+    <string name="h37_crew_pause_sub">A futók befejezik a munkájukat</string>
+    <string name="h37_crew_empty">Most egy segítő sem dolgozik.</string>
+    <string name="h37_crew_untitled">Egy csevegés</string>
+    <string name="h37_crew_working">%d dolgozik</string>
+    <string name="h37_crew_waiting">%d várakozik</string>
+    <string name="h37_crew_waits">A segítőire vár</string>
+    <string name="h37_crew_stop_all">Összes segítő leállítása</string>
+    <string name="h37_crew_stop_all_sub">Előbb rákérdez</string>
+    <string name="h37_crew_stop_all_body">Mindegyik ott áll meg, ahol éppen tart. Az őket küldő csevegések azzal folytatják, amijük eddig van.</string>
+    <string name="h37_crew_stopped_all">Minden segítő leállítva</string>
+    <string name="h37_crew_read">Olvasás</string>
+    <string name="h37_crew_done_in">Kész ennyi idő alatt: %1$s</string>
+    <string name="h37_crew_open_chat">Teljes csevegésének megnyitása</string>
+    <string name="h37_crew_no_answer">Nem hagyott írásos választ.</string>
+    <string name="h37_crew_stop_all_title">Leállítod az összes segítőt?</string>
+    <string name="h37_crew_stopped_some">%2$d segítőből %1$d leállítva. A többi már végzett, vagy másik alkalmazáshoz tartozik.</string>
+    <string name="app_mission_done">A feladat elkészült</string>
+    <string name="app_mission_blocked">A feladat elakadt, rád vár</string>
+    <string name="app_mission_paused">A feladat szünetel</string>
+    <string name="app_mission_gave_up">A feladat feladta</string>
+    <string name="app_mission_blocked_ask">A feladat elakadt, szüksége van tőled valamire</string>
+    <string name="widget_locked_open">Zárolva · az olvasáshoz nyisd meg a Keryxet</string>
 </resources>

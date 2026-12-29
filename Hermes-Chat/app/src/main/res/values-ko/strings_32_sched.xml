@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sched32_pane_today">오늘</string>
+    <string name="sched32_pane_jobs">예약</string>
+    <string name="sched32_next_up">다음 예정</string>
+    <string name="sched32_run_now">%1$s 지금 실행</string>
+    <string name="sched32_new">새 소식</string>
+    <string name="sched32_today">오늘</string>
+    <string name="sched32_on">켜짐</string>
+    <string name="sched32_off">꺼짐</string>
+    <string name="sched32_unit_min">분</string>
+    <string name="sched32_unit_hour">시간</string>
+    <string name="sched32_unit_day">일</string>
+    <string name="sched32_didnt_finish">%1$s 완료되지 않음</string>
+    <string name="sched32_didnt_finish_short">완료 안 됨</string>
+    <string name="sched32_fix">해결</string>
+    <string name="sched32_ran">실행됨</string>
+    <string name="sched32_running">지금 실행 중</string>
+    <string name="sched32_more">%d개 더 보기</string>
+    <string name="sched32_quiet_day">오늘은 아직 실행된 것이 없고, 남은 예정도 없어요.</string>
+    <string name="sched32_from_jobs">예약의 새 소식</string>
+    <string name="sched32_see_all">모두 보기</string>
+</resources>

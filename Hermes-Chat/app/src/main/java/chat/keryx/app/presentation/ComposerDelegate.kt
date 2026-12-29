@@ -31,14 +31,25 @@ class ComposerDelegate(
     private val _recentCommands = MutableStateFlow(settings.recentCommands)
     val recentCommands: StateFlow<List<String>> = _recentCommands.asStateFlow()
 
-    fun onComposerTextChanged(text: String) {
+    /**
+     * The composer's text is now [text]. [typed] is false for what Keryx put there itself (a
+     * restored draft, a prefill, a transcript): that keeps the palette and the draft current but
+     * never tells the room you are typing, since you aren't.
+     */
+    fun onComposerTextChanged(text: String, typed: Boolean = true) {
         // Show the palette only while typing the command token itself (before the first space),
         // so it auto-dismisses once a command is chosen and the user moves on to its arguments.
         _commandMenuVisible.value = text.startsWith("/") && !text.contains(' ')
         if (text.startsWith("/")) _commandFilter.value = text.removePrefix("/").substringBefore(' ')
         // Keep the per-room draft current so an app kill / room switch never loses typed text.
         currentRoom.value?.id?.let { settings.setDraft(it, text) }
-        broadcastTyping(text)
+        if (typed || text.isBlank()) broadcastTyping(text)
+    }
+
+    /** The open room is now [roomId]: stop saying we are composing in the one left behind. */
+    fun onRoomChanged(roomId: String?) {
+        val was = typingRoomId ?: return
+        if (was != roomId) stopTypingBroadcast(was)
     }
 
     /** The saved (unsent) composer text for [roomId] — restored when the room opens. */
@@ -66,17 +77,20 @@ class ComposerDelegate(
         if (text.isBlank()) {
             stopTypingBroadcast(room)
         } else if (now - typingSentAt > 4_000L || typingRoomId != room) {
+            // Still marked as composing somewhere else: that room hears it stop first.
+            typingRoomId?.takeIf { it != room }?.let(::stopTypingBroadcast)
             typingSentAt = now
             typingRoomId = room
             scope.launch { transport.setTyping(room, true) }
         }
     }
 
-    /** Stop saying we are composing in [roomId] (a send, a cleared composer). */
+    /** Stop saying we are composing (a send, a cleared composer, a room left). The stop goes to
+     *  the room the typing notice went to, which is [roomId] unless the room changed since. */
     fun stopTypingBroadcast(roomId: String) {
-        if (typingRoomId == null) return
+        val room = typingRoomId ?: return
         typingSentAt = 0L
         typingRoomId = null
-        scope.launch { transport.setTyping(roomId, false) }
+        scope.launch { transport.setTyping(room, false) }
     }
 }

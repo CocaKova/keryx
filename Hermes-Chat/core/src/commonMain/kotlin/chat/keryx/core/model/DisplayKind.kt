@@ -56,6 +56,28 @@ object DisplayKind {
      */
     const val STEER = "steer"
 
+    /**
+     * Hermes 1.0: the assistant row a failed turn leaves behind (`agent/turn_failure_copy.py`
+     * `FAILED_TURN_DISPLAY_KIND`). Its content is Hermes' boundary notice ("Your request was not
+     * processed…"), its `display_metadata` carries `{error, error_surface}`. It is the failure
+     * card again on reopen, never the agent speaking.
+     */
+    const val FAILED_TURN = "failed_turn"
+
+    /**
+     * Hermes 1.0: your message the model's safety filter refused, kept for display only. Its
+     * `display_metadata.content_refused.notice` is the line to show under it, greyed.
+     */
+    const val CONTENT_REFUSED = "content_refused"
+
+    /** The exact boundary notices Hermes writes on a failed turn (read-side typing for rows
+     *  persisted before the kind existed, as `untyped_failed_turn_display_kind` does). */
+    val FAILED_TURN_NOTICES = setOf(
+        "Your request was not processed. Send it again if you still want me to carry it out.",
+        "This turn did not complete. Some actions may already have run; verify their effects before resending.",
+        "An automated delivery was interrupted and was not run again. Some actions may already have run; verify their effects.",
+    )
+
     private const val STEER_OPEN = "[OUT-OF-BAND USER MESSAGE"
     private const val STEER_CLOSE = "[/OUT-OF-BAND USER MESSAGE]"
 

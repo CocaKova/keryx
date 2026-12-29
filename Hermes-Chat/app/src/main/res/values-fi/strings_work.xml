@@ -49,7 +49,7 @@
     <string name="work_artifact_err_no_answer">Yhdyskäytävä ei vastannut.</string>
     <string name="work_artifact_err_download">Lataus epäonnistui.</string>
 
-    <string name="work_shipyard">Telakka</string>
+    <string name="work_shipyard">Koodi</string>
     <string name="work_dismiss_error">Ohita tämä virhe</string>
     <string name="work_ship_stage">Valmistele</string>
     <string name="work_ship_unstage">Peru valmistelu</string>
@@ -121,7 +121,7 @@
         <item quantity="other">%d viestiä</item>
     </plurals>
     <string name="work_proj_name">Projektin nimi</string>
-    <string name="work_proj_new_body">Istunnot, joiden työ on tässä kansiossa, kuuluvat projektiin; ”Siirrä projektiin” siirtää istunnon sinne. Kansion täytyy olla jo olemassa yhdyskäytävällä – luo se ensin sinne.</string>
+    <string name="work_proj_new_body">Istunnot, joiden työ on tässä kansiossa, kuuluvat projektiin; ”Siirrä projektiin” siirtää istunnon sinne. Kansio, jota ei vielä ole, luodaan projektin mukana.</string>
 
     <string name="work_save">Tallenna</string>
     <string name="work_back">Takaisin</string>
@@ -216,7 +216,7 @@
     <string name="work_runs_script_no_transcript">skripti, ei lokia</string>
     <string name="work_runs_since_last">edellisen ajon jälkeen · %1$s</string>
     <string name="work_runs_delta_more">%1$s %2$d lisää</string>
-    <string name="work_runs_older">%1$d vanhempaa ajoa kohdassa Yhdyskäytävä ▸ Istunnot</string>
+    <string name="work_runs_older">%1$d vanhempaa ajoa kohdassa Yhteys ▸ Istunnot</string>
     <string name="work_runs_failed_streak">EPÄONNISTUI %1$d KERTAA PERÄKKÄIN</string>
     <string name="work_runs_last_failed">VIIMEISIN AJO EPÄONNISTUI</string>
     <string name="work_runs_copy_error">Kopioi virhe</string>
@@ -448,7 +448,7 @@
     <string name="work_ship_committed">Commitoitu: %1$s</string>
     <string name="work_ship_committed_pushed">Commitoitu ja pushattu: %1$s</string>
     <string name="work_ship_pushed">Pushattu: %1$s</string>
-    <string name="work_ship_off">Telakka on poistettu käytöstä yhdyskäytävällä (keryx.git.enabled).</string>
+    <string name="work_ship_off">Koodi on poistettu käytöstä yhdyskäytävällä (keryx.git.enabled).</string>
     <string name="work_job_scheduled">Työ ajastettu</string>
     <string name="work_job_updated">Työ päivitetty</string>
     <string name="work_job_save_failed">Tallennus epäonnistui: %1$s</string>

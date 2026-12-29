@@ -18,7 +18,7 @@ OkHttp. A model or parser that lands there is one the Matrix path and the direct
 It targets jvm (what the app consumes) plus the iOS pair, which build only on a macOS host.
 
 `:app` is the Compose application, `namespace` and `applicationId` `chat.keryx.app`, on JDK 17 with
-Kotlin 2.1.21 and compile/target SDK 36. `minSdk` is 26, not 24: the app uses `java.time` and named
+Kotlin 2.4.10 and compile/target SDK 36. `minSdk` is 26, not 24: the app uses `java.time` and named
 regex groups, and below O those are not degraded features, they are `NoClassDefFoundError` at the
 call site with a green test suite.
 
@@ -30,10 +30,10 @@ your pocket.
 
 | Thing | Value |
 |---|---|
-| `versionName` / `versionCode` | `2.12.0` / `101` |
+| `versionName` / `versionCode` | see `Hermes-Chat/app/build.gradle.kts` |
 | `compileSdk` / `targetSdk` | 36 |
 | `minSdk` | 26 |
-| Kotlin | 2.1.21 |
+| Kotlin | 2.4.10 |
 | JDK for the build | 17 |
 
 ## The ship gate
@@ -107,7 +107,7 @@ is the artifact that ships.
 ## CI
 
 `.github/workflows/ci.yml` runs on pushes to any branch, PRs, and manual dispatch, with
-cancel-in-progress per ref. One job, `app`: checkout, Temurin JDK 17, the Android SDK, cached Gradle,
+cancel-in-progress per ref. The `app` job: checkout, Temurin JDK 17, the Android SDK, cached Gradle,
 then the unit tests and the debug build.
 
 One line there is worth knowing when a runner goes red on setup: the SDK action is pinned to
@@ -120,8 +120,6 @@ runner's current `sdkmanager` no longer lists, and the step died in seconds, bef
 - Source the build environment before any Gradle invocation, but use the host's `/usr/bin/adb`: the
   PATH `adb` in that environment is an x86_64 binary that cannot run on this host. `ship.sh` already
   does this.
-- The canonical checkout is `~/workspace/keryx`. `~/workspace/keryx-dev` is not a git repo and is
-  stuck at an old `versionName`; building there wastes an hour.
 - The Gradle configuration cache is on. A cached build can pass where a clean one fails, so on a
   failure that smells environmental, re-run with `--no-configuration-cache` before believing it.
 - JVM args live in `gradle.properties`: 2048 MB heap, build cache on, configuration cache on.

@@ -72,6 +72,25 @@ data class WidgetState(
         )
 
         /**
+         * The app lock is on: the home screen is no safer than the lock screen, so the card says
+         * only whether the agent is reachable and how much is waiting — no session, no words,
+         * and a tap that opens the app (and its unlock) rather than a room.
+         */
+        fun locked(link: LinkState?, needsYou: Int = 0): WidgetState = WidgetState(
+            link = linkOf(link),
+            roomId = null,
+            title = "Keryx",
+            preview = chat.keryx.app.KeryxText.getOr(chat.keryx.app.R.string.widget_locked_open, "Locked · open Keryx to read"),
+            needsYou = needsYou,
+        )
+
+        private fun linkOf(link: LinkState?): Link = when (link) {
+            LinkState.CONNECTED -> Link.LIVE
+            LinkState.CONNECTING -> Link.RECONNECTING
+            else -> Link.OFFLINE
+        }
+
+        /**
          * The session the widget follows: the one with a turn in flight (the oldest run when
          * several are, matching the run notice's clock), else the newest row by activity. The
          * roster puts bot rows at its head regardless of age, so this is a timestamp pick,
@@ -96,11 +115,7 @@ data class WidgetState(
             now: Long,
             needsYou: Int = 0,
         ): WidgetState {
-            val state = when (link) {
-                LinkState.CONNECTED -> Link.LIVE
-                LinkState.CONNECTING -> Link.RECONNECTING
-                else -> Link.OFFLINE
-            }
+            val state = linkOf(link)
             if (room == null) return empty(state).copy(needsYou = needsYou)
             val run = runs[room.id]?.let { a ->
                 Run(

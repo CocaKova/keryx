@@ -1,30 +1,34 @@
 # Keryx docs
 
 Keryx is a native Android chat client for [Hermes](https://github.com/NousResearch/hermes-agent)
-agents. It speaks to a self-hosted Hermes gateway either through a Matrix homeserver or through the
-gateway's own API, renders agent turns as structured cards instead of walls of text, and streams
-tokens live when the keryx-stream plugin is installed. The app is one APK, no distributor service
-required, and it works against any stock Hermes gateway with nothing extra installed (live
-streaming then just falls back to committed turns).
+agents. You sign in straight to your own Hermes gateway, or reach it through a Matrix homeserver.
+It draws the agent's turns as structured cards instead of walls of text. The app is one APK.
 
-This folder is the user documentation. The version it describes is 2.16.0; what changed since
-2.12 is in the [changelog](CHANGELOG.md), and some screenshots predate it (listed at the end).
+Signed in straight to the gateway, a stock Hermes needs nothing added: live text, Schedule, Tasks,
+sessions, skills, tools, logs and pets all work. The keryx-stream plugin is for extras, and for live
+text over Matrix. [Gateway setup](gateway-setup.md) lists what it adds.
+
+This folder is the user documentation. It describes 3.2. What changed in each release is
+in the [changelog](CHANGELOG.md). The screenshots are older than the text (listed at the end).
+
+Places were renamed in 3.2. Runs is Schedule, Missions is Tasks, Archive is Search, Shipyard is Code,
+Gateway is Connection, Tap-In is Watch it work, Companion is Mascot and Senses is Phone context.
 
 ## Pages
 
 | Page | What it covers |
 |---|---|
 | [Getting started](getting-started.md) | Install the APK, make the first connection, tell whether it worked |
-| [Gateway setup](gateway-setup.md) | The Hermes side: the API server, the key, the keryx-stream plugin, reaching a loopback bind from a phone |
-| [Concepts](concepts.md) | Doors, rooms, sessions, profiles, the two streaming tiers, foreign-follow |
-| [Chat and rendering](features/chat-and-rendering.md) | The transcript: bubbles, reasoning disclosure, tool cards, tables, code blocks, telemetry rows |
-| [Streaming](features/streaming.md) | The dual-tier live-stream architecture and what each tier does on the wire |
-| [Controls](features/controls.md) | Command palette, steer, model picker, reasoning dial, share target, assistant doorway |
+| [Gateway setup](gateway-setup.md) | The Hermes side: what works with nothing added, what the keryx-stream plugin adds, reaching your gateway from a phone |
+| [Concepts](concepts.md) | The two ways to connect, rooms and sessions, streaming over Matrix, following chats that run elsewhere |
+| [Chat and rendering](features/chat-and-rendering.md) | The transcript: replies, thinking, tool cards, helpers, files the agent made, tables and code blocks |
+| [Streaming](features/streaming.md) | How live text reaches a Matrix room through keryx-stream |
+| [Controls](features/controls.md) | Your own buttons, command palette, steer, model picker, thinking levels, share sheet, assistant |
 | [Notifications and hands](features/notifications-and-hands.md) | The quiet shade, one-tap answers, the `⟦keryx:…⟧` markers, built-in ntfy push |
-| [Tap-In](features/tap-in.md) | The turn in flight, full screen: headline, mind, crew, rail, instruments; steer it, and steer or stop one helper from its own mind |
-| [Spaces](features/spaces.md) | Archive, Missions, Projects, Runs, Bots, the Gateway hub, the Shipyard, the Artifact viewer |
-| [Home screen](features/home-screen.md) | The widget and the Quick Settings tile |
-| [Configuration](configuration.md) | Every settings row, the Hermes Link fields, the gateway env knobs |
+| [Watch it work](features/tap-in.md) | The running turn, full screen: what it is thinking, its tools and its helpers; steer it, or steer or stop one helper |
+| [Places](features/spaces.md) | Search, Tasks, Schedule, Projects, Bots, Crew, the agent's page, Code, the page viewer |
+| [Home screen](features/home-screen.md) | The widget, the note tile and the button tile |
+| [Configuration](configuration.md) | Every settings row, the Hermes Link fields, the gateway environment variables |
 | [Troubleshooting](troubleshooting.md) | Real failures seen in this app, each with cause and fix |
 | [Building](building.md) | Modules, JDK/SDK versions, the ship gate and its three verdicts, signing, CI |
 | [Architecture](architecture.md) | The layer map, both transports, the wire protocols, one turn end to end |
@@ -35,20 +39,22 @@ reading and sometimes differ from what shipped; the pages here are checked again
 
 ## Stale screenshots
 
-Every image in `img/` was taken before 2.16, so all of them show the old type sizes. These also
-show something that has since changed, and should be retaken first:
+Every image in `img/` was taken in 3.0 or earlier. 3.2 renamed places, moved the drawer's doors to
+the bottom edge, and took the agent's replies out of their bubbles, so all of them look different
+now. These are the ones that mislead most and should be retaken first:
 
 | Image | What changed |
 |---|---|
-| `turn-anatomy.jpg` | tok/s readout (now "≈ N tok/s"), exit-code chips, model-switch divider |
-| `chat-folded.jpg` | exit-code chips in folded runs, model-switch divider |
-| `context-ring.jpg` | the sheet's run numbers; the ring's gilded edge and compaction drain |
-| `steer.jpg` | holding Steer now offers Queue / Ask aside / Redirect, and the hint reads "hold for more" |
-| `reasoning-dial.jpg` | one spelling per level ("X-High") |
-| `drawer.jpg` | running rows breathe; Export in the row menu |
-| `gateway-panel.jpg`, `controls-panel.jpg` | the Hub's Update and Memory spokes |
-| `missions-new.jpg` | priority and goal mode on create; its copy was already out of date |
-| `model-picker.jpg`, `bots.jpg`, `shipyard.jpg`, `account-transport.jpg`, `gateway-test-link.jpg` | type scale only |
+| `drawer.jpg` | doors along the bottom edge, one search field, filters under it, places renamed |
+| `gateway-panel.jpg` | now the agent's page: its face, three quick actions, three groups |
+| `account-transport.jpg`, `gateway-test-link.jpg` | Settings › Connection is one page; Account and Hermes Link are cards on it |
+| `missions-new.jpg`, `mission-story.jpg`, `space-hint.jpg` | Missions is Tasks, with new header and bottom bar |
+| `shipyard.jpg` | Shipyard is Code; one Commit or Push button in the bottom bar |
+| `bots.jpg` | calm rows, a menu on a long press, New agent in the bottom bar |
+| `demo-at-work.jpg`, `chat-folded.jpg`, `turn-anatomy.jpg` | replies sit on the page; finished steps fold into "Worked for" |
+| `steer.jpg` | the agent's face stands by the composer; the top bar shows the work, not a cloud |
+| `controls-panel.jpg`, `context-ring.jpg` | page header and spacing |
+| `model-picker.jpg`, `reasoning-dial.jpg` | small changes only |
 
-Missing entirely: Tap-In, the Missions board and a card sheet, Runs and the job editor, the
-widget, the artifact viewer, the goal strip, an aside, find in chat.
+Missing entirely: Schedule's Today, Crew, helpers under a reply, the ring of buttons, the 3D viewer,
+photo stacks, the call screen, the widget and the tiles.

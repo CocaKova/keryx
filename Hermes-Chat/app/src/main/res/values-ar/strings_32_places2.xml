@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="place32_group_knows">ما يعرفه</string>
+    <string name="place32_group_uses">ما يمكنه استخدامه</string>
+    <string name="place32_group_runs">كيف يعمل</string>
+    <string name="place32_agent_settings">إعدادات الوكيل</string>
+    <string name="place32_agent_settings_sub">القياس عن بُعد، الاقتراحات، آخر محادثة</string>
+    <string name="place32_new_chat">محادثة جديدة</string>
+    <string name="place32_idle">خامل</string>
+    <string name="place32_working">يعمل</string>
+    <string name="place32_notifications">الإشعارات</string>
+    <string name="place32_alerts">التنبيهات</string>
+    <string name="place32_alerts_off">لا تنبيهات إضافية</string>
+    <string name="place32_privacy_lock">الخصوصية والقفل</string>
+    <string name="place32_connection_matrix">%1$s · Matrix</string>
+    <string name="place32_phone_shared">تتم مشاركة %1$d من %2$d</string>
+    <string name="place32_phone_none">لا تتم مشاركة شيء</string>
+    <string name="place32_settings_footer">كل ما يخص الوكيل نفسه (النموذج، الذاكرة، المهارات، الروح) موجود في صفحته. الإعدادات تخص التطبيق فقط.</string>
+    <string name="place32_link_title">Hermes Link (بث مباشر)</string>
+    <string name="place32_hermes_agent">وكيل Hermes</string>
+</resources>

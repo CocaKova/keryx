@@ -13,8 +13,11 @@ object BubbleStyles {
     const val GRADIENT = "Gradient"
     const val GLASS = "Glass"
     const val GILDED = "Gilded"
-    val ALL = listOf(GILDED, SOLID, GRADIENT, GLASS)
-    const val DEFAULT = GILDED
+    /** 3.2: the agent's words sit on the page itself, like a reader, not in a bubble; only
+     *  what you said is a bubble. Attachments sit in the reply as cards of their own. */
+    const val OPEN = "Open"
+    val ALL = listOf(OPEN, GILDED, SOLID, GRADIENT, GLASS)
+    const val DEFAULT = OPEN
 }
 
 /** Resolved look for a message bubble: a fill brush, readable text color, and optional border.
@@ -92,6 +95,19 @@ fun bubbleAppearance(
 ): BubbleAppearance {
     val cs = MaterialTheme.colorScheme
     return when (style) {
+        BubbleStyles.OPEN ->
+            if (isMine) BubbleAppearance(
+                brush = SolidColor(lerp(cs.surface, accent, 0.16f)),
+                textColor = cs.onBackground,
+                border = null,
+            ) else BubbleAppearance(
+                brush = SolidColor(Color.Transparent),
+                textColor = cs.onBackground,
+                // A council herald still signs what it said, with a hairline of its own light.
+                border = null,
+                edgeBrush = null,
+            )
+
         BubbleStyles.GLASS ->
             if (isMine) BubbleAppearance(
                 brush = SolidColor(accent.copy(alpha = 0.20f)),

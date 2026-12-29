@@ -104,9 +104,9 @@ internal fun WorkingStatusBar(
                 if (council && typingAgentIds.isNotEmpty()) {
                     typingAgentIds.forEach { id ->
                         HeraldSigil(heraldLightFor(id, ""), fontSize = KeryxType.caption)
-                        Spacer(modifier = Modifier.width(3.dp))
+                        Spacer(modifier = Modifier.width(KeryxSpacing.xs))
                     }
-                    Spacer(modifier = Modifier.width(3.dp))
+                    Spacer(modifier = Modifier.width(KeryxSpacing.xs))
                 }
                 Text(
                     text = buildString {
@@ -121,7 +121,7 @@ internal fun WorkingStatusBar(
                 )
                 // The door's handle: one glyph, so a tappable banner looks like one.
                 if (onTapIn != null) {
-                    Spacer(modifier = Modifier.width(6.dp))
+                    Spacer(modifier = Modifier.width(KeryxSpacing.s))
                     Text("⤢", color = accent, fontSize = KeryxType.caption)
                 }
             }
@@ -154,21 +154,29 @@ internal fun StreamingBubble(
     // isStreaming dust is the Matrix-sync fallback twin.
     val glow = 0.3f
 
-    val shape = RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp, bottomStart = 4.dp, bottomEnd = 16.dp)
+    // Open (3.2): the words grow on the page at the width they will settle at, so the
+    // finished message takes over without a jump.
+    val open = bubbleStyle == BubbleStyles.OPEN
+    val shape = if (open) RoundedCornerShape(KeryxRadius.field)
+    else RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp, bottomStart = 4.dp, bottomEnd = 16.dp)
     val baseDensity = LocalDensity.current
     Column(horizontalAlignment = Alignment.Start, modifier = Modifier.fillMaxWidth()) {
         Box(
             modifier = Modifier
-                .widthIn(max = 340.dp)
+                .then(if (open) Modifier.fillMaxWidth() else Modifier.widthIn(max = 340.dp))
                 .keryxMagicDust(active = streaming, shape = shape)
                 .clip(shape)
                 .background(appearance.brush)
-                .border(
-                    1.dp,
-                    Brush.verticalGradient(listOf(accent.copy(alpha = glow), accent2.copy(alpha = glow * 0.7f))),
-                    shape,
+                .then(
+                    if (open) Modifier.padding(KeryxSpacing.xs)
+                    else Modifier
+                        .border(
+                            1.dp,
+                            accent.copy(alpha = glow),
+                            shape,
+                        )
+                        .padding(horizontal = 14.dp, vertical = 10.dp) // feel: matches MessageBubble so the hand-off is invisible
                 )
-                .padding(horizontal = 14.dp, vertical = 10.dp)
         ) {
             CompositionLocalProvider(
                 LocalDensity provides Density(baseDensity.density, baseDensity.fontScale * textScale)
@@ -221,12 +229,12 @@ internal fun StreamingBubble(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier
                     .padding(top = 4.dp)
-                    .clip(RoundedCornerShape(10.dp))
+                    .clip(RoundedCornerShape(KeryxRadius.field))
                     .background(MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.55f))
-                    .padding(horizontal = 10.dp, vertical = 5.dp),
+                    .padding(horizontal = KeryxSpacing.m, vertical = KeryxSpacing.xs),
             ) {
                 Text("⚡", fontSize = KeryxType.micro)
-                Spacer(modifier = Modifier.width(6.dp))
+                Spacer(modifier = Modifier.width(KeryxSpacing.s))
                 Text(
                     text = stringResource(R.string.chat_stream_dropped),
                     color = MaterialTheme.colorScheme.onErrorContainer,
@@ -247,17 +255,18 @@ internal fun StreamingBubble(
 internal fun PendingSendBubble(text: String, bubbleStyle: String, textScale: Float) {
     val accent = MaterialTheme.colorScheme.primary
     val appearance = bubbleAppearance(isMine = true, style = bubbleStyle)
-    val shape = RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp, bottomStart = 16.dp, bottomEnd = 4.dp)
+    val open = bubbleStyle == BubbleStyles.OPEN
+    val shape = if (open) RoundedCornerShape(KeryxRadius.sheet)
+    else RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp, bottomStart = 16.dp, bottomEnd = 4.dp)
 
-    // The bloom: one-shot entrance driven by a single progress animatable (0 → 1).
-    val bloom = remember { androidx.compose.animation.core.Animatable(0f) }
-    LaunchedEffect(Unit) {
-        bloom.animateTo(1f, spring(dampingRatio = 0.68f, stiffness = Spring.StiffnessMediumLow))
-    }
-    // The glow flare rides the same progress but fades back out near the end of the settle.
-    val glowAlpha = (1f - bloom.value) * 0.55f + 0.12f
-    // Breathing "sending" indicator, alive until the echo swap retires this bubble.
     val reducedMotion by chat.keryx.app.presentation.ui.components.rememberReducedMotion()
+    // The bloom: one-shot entrance driven by a single progress animatable (0 → 1), rising on
+    // the float spring (a thing coming up out of the composer). Reduced motion: it is just there.
+    val bloom = remember { androidx.compose.animation.core.Animatable(if (reducedMotion) 1f else 0f) }
+    LaunchedEffect(Unit) {
+        if (bloom.value < 1f) bloom.animateTo(1f, KeryxMotion.float)
+    }
+    // Breathing "sending" indicator, alive until the echo swap retires this bubble.
     val tickAlpha = if (!reducedMotion) {
         rememberInfiniteTransition(label = "sendBreathe").animateFloat(
             initialValue = 0.25f, targetValue = 0.9f,
@@ -281,8 +290,13 @@ internal fun PendingSendBubble(text: String, bubbleStyle: String, textScale: Flo
                 .widthIn(max = 340.dp)
                 .clip(shape)
                 .background(appearance.brush)
-                .border(1.dp, accent.copy(alpha = glowAlpha), shape)
-                .padding(horizontal = 14.dp, vertical = 10.dp)
+                // The hairline brightens as it lands and exhales as it settles; read while
+                // drawing, so the bloom never recomposes the bubble.
+                .drawnBorder(1.dp, shape) { accent.copy(alpha = ((1f - bloom.value) * 0.55f + 0.12f).coerceIn(0f, 1f)) }
+                .then(
+                    if (open) Modifier.padding(horizontal = KeryxSpacing.l, vertical = KeryxSpacing.m)
+                    else Modifier.padding(horizontal = 14.dp, vertical = 10.dp) // feel: matches MessageBubble so the echo swap is invisible
+                )
         ) {
             CompositionLocalProvider(
                 LocalDensity provides Density(baseDensity.density, baseDensity.fontScale * textScale)
@@ -293,7 +307,7 @@ internal fun PendingSendBubble(text: String, bubbleStyle: String, textScale: Flo
                 )
             }
         }
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 3.dp, end = 4.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = KeryxSpacing.xs, end = 4.dp)) {
             // The pending tick breathes; the real bubble's steady ✓ takes over after the swap.
             Text("✓", color = accent.copy(alpha = tickAlpha), fontSize = KeryxType.micro)
         }
@@ -325,12 +339,16 @@ internal fun TelemetryMessageRow(message: Message, textScale: Float) {
 }
 
 @Composable
-internal fun WaitingIndicator(style: String) {
+internal fun WaitingIndicator(
+    style: String,
+    pose: MascotPose = MascotPose.WORKING,
+    heard: (() -> Int)? = null,
+) {
     // Before the turn's first sign of life: the user's own thinking style and the turn's own
     // words, as the waiting bubble shows them (3.0). Its rotating quips ("Catching the dropped
     // thread…") went with the bubble's on 10-16 (the owner's pick: say what is happening); this
     // row kept them until it was seen in the demo.
     Box(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
-        HermesThinkingAnimation(style = style)
+        HermesThinkingAnimation(style = style, pose = pose, heard = heard)
     }
 }

@@ -75,7 +75,7 @@ object MissionEditForm {
         if (priority != task.priority) put("priority", priority)
     }
 
-    fun problem(title: String): String? = if (title.isBlank()) "A mission needs a title" else null
+    fun problem(title: String): String? = if (title.isBlank()) "A task needs a title" else null
 
     private val json = Json { ignoreUnknownKeys = true }
 

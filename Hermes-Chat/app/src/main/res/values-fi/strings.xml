@@ -5,7 +5,7 @@
     <string name="shortcut_new_chat_long">Aloita uusi keskustelu</string>
     <string name="shortcut_missions">Tehtävät</string>
     <string name="shortcut_missions_long">Avaa tehtävätaulu</string>
-    <string name="shortcut_runs">Ajot</string>
+    <string name="shortcut_runs">Aikataulu</string>
     <string name="shortcut_runs_long">Ajastetut ajot ja niiden raportit</string>
 
     <string name="widget_description">Agentti yhdellä silmäyksellä: yhteys, uusin istunto, mitä se viimeksi sanoi ja käynnissä oleva vuoro.</string>

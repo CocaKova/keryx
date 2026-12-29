@@ -29,7 +29,7 @@
     <string name="app_link_ok">Hermes Link 정상 — %1$s</string>
     <string name="app_link_failed">Hermes Link 실패: %1$s</string>
     <string name="app_connection_error">연결 오류</string>
-    <string name="app_link_up_api_down">Hermes Link는 동작하지만 그 뒤의 Hermes API 서버가 실행 중이 아니라서 미션과 실행을 불러올 수 없어요. ~/.hermes/.env에 API_SERVER_ENABLED=true와 API_SERVER_KEY를 설정한 뒤 게이트웨이를 다시 시작하세요.</string>
+    <string name="app_link_up_api_down">Hermes Link는 동작하지만 그 뒤의 Hermes API 서버가 실행 중이 아니라서 작업과 일정을 불러올 수 없어요. ~/.hermes/.env에 API_SERVER_ENABLED=true와 API_SERVER_KEY를 설정한 뒤 게이트웨이를 다시 시작하세요.</string>
 
     <string name="app_pinned">고정했어요</string>
     <string name="app_pinned_named">“%1$s” 고정했어요</string>
@@ -131,11 +131,13 @@
     <string name="app_export_unreadable">내보낸 결과를 읽을 수 없어요.</string>
 
     <string name="app_unsaved">저장됨에서 삭제했어요</string>
-    <string name="app_saved">저장했어요 — 보관함에서 찾을 수 있어요</string>
+    <string name="app_saved">저장했어요 — 검색에서 찾을 수 있어요</string>
     <string name="app_pet_adopt_failed">%1$s을(를) 입양하지 못했어요</string>
 
     <string name="app_channel_messages">메시지</string>
     <string name="app_channel_messages_desc">Hermes 에이전트와 방에서 온 새 메시지</string>
+    <string name="app_channel_messages_locked">메시지(앱 잠금 켜짐)</string>
+    <string name="app_channel_messages_locked_desc">앱 잠금이 켜져 있을 때의 새 메시지. 잠금 화면에는 보낸 사람만 표시되고 내용은 표시되지 않습니다.</string>
     <string name="app_notify_you">나</string>
     <string name="app_notify_title_failed">%1$s · 턴 실패</string>
     <string name="app_notify_reply">답장</string>
@@ -150,8 +152,8 @@
     <string name="app_channel_runs">에이전트 실행 중</string>
     <string name="app_channel_runs_desc">에이전트가 일하는 동안 보이는 무음 상태 표시: 무엇을 하고 있고 얼마나 됐는지</string>
     <string name="app_notify_stop">멈추기</string>
-    <string name="app_channel_missions">미션</string>
-    <string name="app_channel_missions_desc">에이전트 보드에서 미션이 완료되거나, 막히거나, 포기했을 때</string>
+    <string name="app_channel_missions">작업</string>
+    <string name="app_channel_missions_desc">에이전트 보드에서 작업이 완료되거나, 막히거나, 포기했을 때</string>
 
     <string name="app_push_checking">메시지 확인 중…</string>
     <string name="app_notify_sending_text">보내는 중: %1$s</string>
@@ -222,51 +224,44 @@
     <string name="app_tour_drawer_text">세션과 Keryx의 나머지 기능은 이 버튼 뒤에 있어요.</string>
     <string name="app_tour_lenses_title">나를 기다리는 것</string>
     <string name="app_tour_lenses_text">나를 기다리는 세션, 지금 실행 중인 세션, 읽지 않은 세션만 볼 수 있어요.</string>
-    <string name="app_tour_missions_title">미션</string>
+    <string name="app_tour_missions_title">작업</string>
     <string name="app_tour_missions_text">긴 일은 보드 위 카드로 에이전트에게 맡기세요. 차례로 처리하고, 내가 필요하면 물어봐요.</string>
-    <string name="app_tour_runs_title">실행</string>
-    <string name="app_tour_runs_text">예약된 작업과 각 실행의 결과.</string>
+    <string name="app_tour_runs_title">일정</string>
+    <string name="app_tour_runs_text">예약과 각 실행의 결과.</string>
     <string name="app_tour_bots_title">봇</string>
     <string name="app_tour_bots_text">에이전트의 다른 프로필이에요. 각자 고유한 메모리, 스킬, 채팅을 가지고 있어요.</string>
-    <string name="app_tour_archive_title">보관함</string>
+    <string name="app_tour_archive_title">검색</string>
     <string name="app_tour_archive_text">지금까지 나눈 모든 말을 휴대폰에서 검색할 수 있어요. 게이트웨이가 꺼져 있어도요.</string>
-    <string name="app_tour_gateway_title">내 게이트웨이</string>
-    <string name="app_tour_gateway_text_demo">내 Hermes라면 여기에 연결, 모델, 버전이 표시돼요. 방금 본 모든 것이 실제 게이트웨이에서도 똑같이 동작해요. 연결하면 바로 사용할 수 있어요.</string>
-    <string name="app_tour_gateway_text">연결, 모델, Hermes 버전. 탭하면 게이트웨이로 가요. 톱니바퀴는 설정을 열고, 이 둘러보기도 거기 있어요.</string>
-    <string name="app_tour_gateway_text_direct">연결, 모델, Hermes 버전. 탭하면 게이트웨이로 가요. 톱니바퀴는 설정을 열고, 이 둘러보기도 거기 있어요. Hermes를 여러 개 쓰나요? 추가하면 여기서 전환할 수 있어요.</string>
+    <string name="app_tour_gateway_title">내 연결</string>
+    <string name="app_tour_gateway_text_demo">내 Hermes라면 여기에 연결과 모델이 표시돼요. 방금 본 모든 것이 실제 게이트웨이에서도 똑같이 동작해요. 연결하면 바로 사용할 수 있어요.</string>
+    <string name="app_tour_gateway_text">에이전트와 연결 상태입니다. 탭하면 에이전트 페이지가 열립니다. 설정은 아래 독에 있고, 이 둘러보기도 거기 있습니다.</string>
+    <string name="app_tour_gateway_text_direct">연결과 모델이에요. 탭하면 에이전트 페이지가 열려요. 설정은 아래 독에 있고, 이 둘러보기도 거기 있어요. Hermes를 여러 개 쓰나요? 추가하면 여기서 전환할 수 있어요.</string>
     <string name="app_tour_cta_connect">게이트웨이 연결</string>
     <string name="app_tour_cta_add_gateway">게이트웨이 추가</string>
 
-    <string name="app_whatsnew_title">Keryx 3.0의 새로운 기능</string>
+    <string name="app_whatsnew_title">Keryx 3.2의 새로운 기능</string>
     <string name="app_whatsnew_text">무엇이 바뀌었는지 간단히 살펴봐요. 건너뛰어도 설정 › 정보에서 언제든 볼 수 있어요.</string>
-    <string name="app_whatsnew_point_title">위치를 물어보세요</string>
-    <string name="app_whatsnew_point_text">에이전트에게 \"예약 작업은 어디 있어?\"라고 물으면 휴대폰에서 바로 그 위치를 가리켜 줘요. 게이트웨이에 keryx-stream 0.6 이상이 필요해요.</string>
-    <string name="app_whatsnew_memory_title">채팅 메모리</string>
-    <string name="app_whatsnew_memory_text">모델 옆의 링이 이 채팅에 답변을 몇 번 더 할 여유가 있는지 알려 줘요. 필요할 때만 표시돼요. 탭하면 무엇이 공간을 쓰고 있는지 볼 수 있어요.</string>
-    <string name="app_whatsnew_drawer_title">새로 그린 서랍</string>
-    <string name="app_whatsnew_drawer_text_direct">채팅마다 고유한 색과 표시가 있고, 일하는 중인 채팅에는 링이 표시돼요. 필터로 나를 기다리는 것만 볼 수 있어요.</string>
-    <string name="app_whatsnew_drawer_text">채팅마다 고유한 색과 표시가 있고, 일하는 중인 채팅에는 링이 표시돼요.</string>
-    <string name="app_whatsnew_cards_title">쉬운 말로 된 카드</string>
-    <string name="app_whatsnew_cards_text">미션 카드를 열면 지금 상황과 다음에 할 일 하나가 먼저 보여요. 기술적인 내용은 여전히 \"세부 정보\"에 있어요.</string>
-    <string name="app_whatsnew_look_title">모양과 업데이트</string>
-    <string name="app_whatsnew_look_text_direct">설정 › 모양에 새로운 생각 표시 스타일과 채팅 간 이동 방식 5가지가 추가됐어요. 최신 keryx-stream이라면 게이트웨이의 업데이트 패널에서 Stable 또는 Edge를 고를 수 있어요. 다른 Hermes를 추가하려면 거기서 hermes keryx pair를 실행하고 코드를 스캔하세요.</string>
-    <string name="app_whatsnew_look_text">설정 › 모양에 새로운 생각 표시 스타일과 채팅 간 이동 방식 5가지가 추가됐어요. 둘러보기와 화면별 힌트는 설정 › 정보에 있어요.</string>
-    <string name="app_whatsnew_more_text">각 공간은 보던 위치를 기억하고, 잠깐 다른 곳에 다녀오면 칩이 원래 자리로 돌려보내요. 스킬을 잠그면 에이전트가 바꿀 수 없어요. 라이트 모드와 다크 모드는 각자 색을 따로 가져요.</string>
-    <string name="app_whatsnew_more_title">작은 변화들</string>
-    <string name="app_whatsnew_board_text">이제 카드가 스와이프로 넘기는 레인에 놓이고, 보드를 여러 개 둘 수 있어요.</string>
-    <string name="app_whatsnew_board_title">보드 위의 미션</string>
-    <string name="app_tour_bot_lights_text">봇을 탭하면 채팅이 열리고, 길게 누르면 관리할 수 있어요. 숨 쉬듯 깜빡이는 링은 작업 중이라는 뜻이에요.</string>
+    <string name="app_whatsnew_text_direct">Keryx는 Hermes 1.0과 함께 동작하고, 대부분의 화면은 Hermes에 따로 추가할 것이 없어요. 나머지도 간단히 살펴봐요. 설정 › 정보에서 언제든 다시 볼 수 있어요.</string>
+    <string name="app_whatsnew_open_title">페이지에 바로 쓰는 답장</string>
+    <string name="app_whatsnew_open_text">스타일을 고른 적이 없다면, 이제 답장이 말풍선 없이 페이지에 바로 표시되고 에이전트가 일하는 동안 그 얼굴이 보여요. 고른 스타일은 그대로예요. 모두 설정 › 모양의 말풍선 스타일과 로딩 애니메이션에 있어요.</string>
+    <string name="app_whatsnew_under_title">파일과 도우미</string>
+    <string name="app_whatsnew_under_text">에이전트가 만든 사진, 페이지, 3D 모델이 답장 아래에 저절로 나타나요. 에이전트가 보낸 도우미도 거기에 표시되니, 탭해서 무엇을 하는지 보세요. 크루에서 모두 볼 수 있고, 일하는 도우미가 있는 동안 서랍에 있어요.</string>
+    <string name="app_whatsnew_buttons_title">나만의 버튼</string>
+    <string name="app_whatsnew_buttons_text">요청했던 메시지를 길게 누르고 버튼을 탭하면, 다음부터 에이전트 없이 다시 실행할 수 있어요. 버튼을 열려면 모델 이름 옆의 작은 얼굴을 길게 누르세요.</string>
+    <string name="app_whatsnew_names_title">새 이름</string>
+    <string name="app_whatsnew_names_text">실행은 일정, 미션은 작업, 보관함은 검색, 조선소는 코드, 게이트웨이는 연결로 바뀌었어요. 목록의 줄을 길게 누르면 할 수 있는 일이 더 나와요.</string>
+    <string name="app_tour_bot_lights_text">봇을 탭하면 채팅이 열리고, 길게 누르면 관리할 수 있어요. 지금 작업 중인 봇이 먼저 나와요.</string>
     <string name="app_tour_bot_lights_title">내 봇</string>
 
-    <string name="app_hint_missions_title">미션</string>
+    <string name="app_hint_missions_title">작업</string>
     <string name="app_hint_missions_text">긴 일은 여기에 카드로 놓여요. 에이전트가 맡아서 처리하고, 내가 필요한 카드는 맨 위로 올라와요. +를 탭해서 일을 맡기세요.</string>
-    <string name="app_hint_runs_title">실행</string>
-    <string name="app_hint_runs_text">아침 브리핑이나 야간 점검처럼 예약된 작업이에요. 각 실행의 결과가 여기에 도착해요. 에이전트에게 부탁하면 설정해 줘요.</string>
+    <string name="app_hint_runs_title">일정</string>
+    <string name="app_hint_runs_text">아침 브리핑이나 야간 점검처럼 정해진 일정에 실행되는 예약이에요. 각 실행의 결과가 여기에 도착해요. 에이전트에게 부탁하면 설정해 줘요.</string>
     <string name="app_hint_bots_title">봇</string>
     <string name="app_hint_bots_text">각 봇은 Hermes의 프로필로, 고유한 메모리, 스킬, 채팅을 가지고 있어요. 하나를 열어 대화하거나, 여러 봇을 그룹 채팅에 넣어 보세요.</string>
-    <string name="app_hint_gateway_title">내 게이트웨이</string>
-    <string name="app_hint_gateway_text">연결된 Hermes의 상태와 그 뒤에 있는 것: 모델과 설정, 작업, 스킬, 메모리, 도구.</string>
-    <string name="app_hint_tapin_title">Tap-In</string>
+    <string name="app_hint_gateway_title">내 연결</string>
+    <string name="app_hint_gateway_text">연결된 Hermes의 상태와 그 뒤에 있는 것: 모델과 설정, 일정, 스킬, 메모리, 도구.</string>
+    <string name="app_hint_tapin_title">일하는 모습 보기</string>
     <string name="app_hint_tapin_text">일하는 에이전트를 전체 화면으로: 무슨 생각을 하는지, 어떤 도구를 실행하는지, 어떤 도우미를 보냈는지. 여기서 방향을 조정할 수도 있어요.</string>
     <string name="app_hint_artifact_title">에이전트가 만든 페이지</string>
     <string name="app_hint_artifact_text">에이전트가 쓴 보고서, 목업, 페이지가 여기 휴대폰에서 열려요. 위쪽 버튼으로 저장하거나 공유하세요.</string>
@@ -282,4 +277,54 @@
     <string name="app_bulk_restored">복원됨: %1$d</string>
     <string name="app_bulk_deleted">삭제됨: %1$d</string>
     <string name="app_bulk_failed">%1$d개가 처리되지 않았습니다. %2$s</string>
+    <string name="app_crew_followed_up">%1$s에게 더 물었어요 — 답은 이 채팅으로 와요</string>
+    <string name="app_crew_paused">새 도우미는 대기 중이에요. 지금 일하는 도우미는 하던 일을 마쳐요.</string>
+    <string name="app_crew_unpaused">새 도우미를 다시 보낼 수 있어요</string>
+    <plurals name="app_crew_landed">
+        <item quantity="other">도우미 %d명 완료</item>
+    </plurals>
+    <string name="app_crew_landed_failed">%1$s · %2$d명 실패</string>
+    <string name="app_helper_refine_goal">기억과 스킬을 다듬는 중</string>
+    <plurals name="h37_helpers">
+        <item quantity="other">도우미 %d명</item>
+    </plurals>
+    <plurals name="h37_helpers_working">
+        <item quantity="other">도우미 %d명 작업 중</item>
+    </plurals>
+    <plurals name="h37_steps">
+        <item quantity="other">%d단계</item>
+    </plurals>
+    <string name="h37_done">%d개 완료</string>
+    <string name="h37_review">검토</string>
+    <string name="h37_fan_out">탭하여 펼치기</string>
+    <string name="h37_braid_again">다시 엮기</string>
+    <string name="h37_picked_up">다시 이어받음</string>
+    <string name="h37_crew">크루</string>
+    <string name="h37_unfold">탭하여 펼치기</string>
+    <string name="h37_ask_more">더 물어보기</string>
+    <string name="h37_asked">%1$s에게 질문: %2$s</string>
+    <string name="h37_asked_helper">도우미</string>
+    <string name="h37_crew_pause">새 도우미 일시정지</string>
+    <string name="h37_crew_pause_sub">실행 중인 도우미는 작업을 마칩니다</string>
+    <string name="h37_crew_empty">지금 일하는 도우미가 없습니다.</string>
+    <string name="h37_crew_untitled">채팅</string>
+    <string name="h37_crew_working">%d개 작업 중</string>
+    <string name="h37_crew_waiting">%d개 대기 중</string>
+    <string name="h37_crew_waits">자신의 도우미를 기다리는 중</string>
+    <string name="h37_crew_stop_all">모든 도우미 중지</string>
+    <string name="h37_crew_stop_all_sub">먼저 물어봅니다</string>
+    <string name="h37_crew_stop_all_body">각 도우미가 지금 위치에서 멈춥니다. 도우미를 보낸 채팅은 지금까지 받은 내용으로 계속합니다.</string>
+    <string name="h37_crew_stopped_all">모든 도우미를 중지했습니다</string>
+    <string name="h37_crew_read">읽기</string>
+    <string name="h37_crew_done_in">%1$s 만에 완료</string>
+    <string name="h37_crew_open_chat">전체 채팅 열기</string>
+    <string name="h37_crew_no_answer">작성된 답변을 남기지 않았습니다.</string>
+    <string name="h37_crew_stop_all_title">모든 도우미를 중지할까요?</string>
+    <string name="h37_crew_stopped_some">도우미 %2$d명 중 %1$d명을 중지했습니다. 나머지는 이미 끝났거나 다른 앱에 속해 있습니다.</string>
+    <string name="app_mission_done">작업 완료</string>
+    <string name="app_mission_blocked">작업이 막혔어요. 확인이 필요해요</string>
+    <string name="app_mission_paused">작업 일시정지됨</string>
+    <string name="app_mission_gave_up">작업을 포기했어요</string>
+    <string name="app_mission_blocked_ask">작업이 막혔어요. 필요한 것이 있어요</string>
+    <string name="widget_locked_open">잠김 · 읽으려면 Keryx를 여세요</string>
 </resources>

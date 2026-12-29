@@ -139,6 +139,18 @@ internal fun StatusTab(
         start = 20.dp, end = 20.dp, bottom = 20.dp)) {
         item { PanelErrorLine(panel.error) }
 
+        // 3.2 Connection: the gateway's health as a heartbeat, ink that draws itself across the
+        // page: even while the link is good, quicker while tokens flow, uneven while it is still
+        // being checked, a flat still line when it can't be reached. It says its state in words
+        // to a screen reader; the header keeps the status line for everyone else.
+        item(key = "heartbeat") {
+            LinkHeartbeatLine(
+                health = health,
+                color = linkHealthColor(health),
+                modifier = Modifier.fillMaxWidth().padding(top = KeryxSpacing.s).height(28.dp),
+            )
+        }
+
         // A phone-launched turn is streaming (a Sessions-tab Resume) — surface it here too.
         if (console.live) {
             item {
@@ -147,9 +159,9 @@ internal fun StatusTab(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(top = 8.dp)
-                        .clip(RoundedCornerShape(10.dp))
+                        .clip(RoundedCornerShape(KeryxRadius.field))
                         .background(accent.copy(alpha = 0.12f))
-                        .padding(horizontal = 10.dp, vertical = 8.dp),
+                        .padding(horizontal = KeryxSpacing.m, vertical = KeryxSpacing.s),
                 ) {
                     Text("▶", fontSize = KeryxType.caption, color = accent)
                     Spacer(Modifier.width(8.dp))
@@ -188,7 +200,7 @@ internal fun StatusTab(
                     fontSize = KeryxType.body, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             } else rows.forEach { (k, v) ->
-                Row(modifier = Modifier.padding(vertical = 3.dp)) {
+                Row(modifier = Modifier.padding(vertical = KeryxSpacing.xs)) {
                     Text(k, fontSize = KeryxType.body, color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.width(86.dp))
                     Text(v, fontSize = KeryxType.body, fontWeight = FontWeight.Medium,
@@ -208,7 +220,7 @@ internal fun StatusTab(
                     SectionLabel(stringResource(R.string.agent_section_last_turn))
                     f.contextPct?.let { pct ->
                         Row(verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier.padding(vertical = 3.dp)) {
+                            modifier = Modifier.padding(vertical = KeryxSpacing.xs)) {
                             Text(stringResource(R.string.agent_row_context), fontSize = KeryxType.body,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.width(86.dp))
@@ -216,14 +228,14 @@ internal fun StatusTab(
                                 modifier = Modifier
                                     .weight(1f)
                                     .height(8.dp)
-                                    .clip(RoundedCornerShape(4.dp))
+                                    .clip(CircleShape)
                                     .background(MaterialTheme.colorScheme.surfaceVariant),
                             ) {
                                 Box(
                                     modifier = Modifier
                                         .fillMaxHeight()
                                         .fillMaxWidth(pct.coerceIn(0, 100) / 100f)
-                                        .clip(RoundedCornerShape(4.dp))
+                                        .clip(CircleShape)
                                         .background(when {
                                             pct >= 80 -> KeryxStatus.bad
                                             pct >= 50 -> KeryxStatus.warn
@@ -237,7 +249,7 @@ internal fun StatusTab(
                         }
                     }
                     f.latency?.let { lat ->
-                        Row(modifier = Modifier.padding(vertical = 3.dp)) {
+                        Row(modifier = Modifier.padding(vertical = KeryxSpacing.xs)) {
                             Text(stringResource(R.string.agent_row_latency), fontSize = KeryxType.body,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.width(86.dp))
@@ -257,9 +269,9 @@ internal fun StatusTab(
             item { SectionLabel(stringResource(R.string.agent_section_platforms)) }
             items(platforms, key = { it.name }) { p ->
                 Row(verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.padding(vertical = 3.dp)) {
+                    modifier = Modifier.padding(vertical = KeryxSpacing.xs)) {
                     Box(Modifier.size(7.dp).clip(CircleShape).background(connStateColor(p.state)))
-                    Spacer(Modifier.width(9.dp))
+                    Spacer(Modifier.width(KeryxSpacing.s))
                     Text(p.name, fontSize = KeryxType.body, color = MaterialTheme.colorScheme.onSurface,
                         modifier = Modifier.width(120.dp))
                     Text(
@@ -278,7 +290,7 @@ internal fun StatusTab(
         if (modelRows.isNotEmpty()) {
             item { SectionLabel(stringResource(R.string.agent_section_models)) }
             items(modelRows, key = { "model:" + it.id }) { m ->
-                Row(modifier = Modifier.padding(vertical = 3.dp)) {
+                Row(modifier = Modifier.padding(vertical = KeryxSpacing.xs)) {
                     Text(m.id, fontSize = KeryxType.body, fontWeight = FontWeight.Medium,
                         color = MaterialTheme.colorScheme.onSurface,
                         maxLines = 1, overflow = TextOverflow.Ellipsis,
@@ -307,13 +319,13 @@ internal fun StatusTab(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(12.dp))
+                        .clip(RoundedCornerShape(KeryxRadius.field))
                         .clickable(enabled = haveRoom) {
                             viewModel.composer.recordCommandUse(cmd)
                             viewModel.sendMessage(cmd)
                             onDismiss()
                         }
-                        .padding(horizontal = 8.dp, vertical = 10.dp),
+                        .padding(horizontal = KeryxSpacing.s, vertical = KeryxSpacing.m),
                 ) {
                     Text(cmd, fontSize = KeryxType.body, fontWeight = FontWeight.SemiBold,
                         color = if (haveRoom) accent else accent.copy(alpha = 0.4f),
@@ -331,7 +343,7 @@ internal fun StatusTab(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(start = 8.dp, top = 2.dp))
             }
-            Spacer(Modifier.height(10.dp))
+            Spacer(Modifier.height(KeryxSpacing.m))
             OutlinedButton(onClick = { viewModel.testGatewayLink() }, modifier = Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.agent_test_link))
             }
@@ -423,20 +435,20 @@ private fun JobCard(
     onDelete: () -> Unit,
     onEdit: () -> Unit,
 ) {
-    val shape = RoundedCornerShape(12.dp)
+    val shape = RoundedCornerShape(KeryxRadius.field)
     Column(
         modifier = Modifier
             .fillMaxWidth()
             .clip(shape)
             .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f))
             .border(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.25f), shape)
-            .padding(horizontal = 12.dp, vertical = 10.dp),
+            .padding(horizontal = KeryxSpacing.m, vertical = KeryxSpacing.m),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             // Tap the job's identity to edit it (PATCH — the 1.20 verb); the icons keep their jobs.
             Column(Modifier.weight(1f).clickable(onClick = onEdit)) {
                 Text(job.name, fontSize = KeryxType.bodyLarge, fontWeight = FontWeight.Medium, maxLines = 2)
-                Spacer(Modifier.height(3.dp))
+                Spacer(Modifier.height(KeryxSpacing.xs))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(job.scheduleDisplay, fontSize = KeryxType.micro, fontFamily = FontFamily.Monospace,
                         color = MaterialTheme.colorScheme.tertiary)
@@ -461,7 +473,7 @@ private fun JobCard(
             if (!job.lastStatus.isNullOrBlank()) {
                 Box(Modifier.size(6.dp).clip(CircleShape).background(
                     if (ok) KeryxStatus.good else KeryxStatus.bad))
-                Spacer(Modifier.width(6.dp))
+                Spacer(Modifier.width(KeryxSpacing.s))
                 Text(
                     stringResource(R.string.agent_job_last_run, job.lastStatus.orEmpty()) +
                         (job.lastError?.takeIf { it.isNotBlank() }?.let { " — ${it.take(60)}" } ?: "") +
@@ -561,7 +573,7 @@ internal fun SessionsTab(viewModel: ChatViewModel, closeSpace: () -> Unit = {}) 
 
 @Composable
 private fun SessionCard(s: HubSession, onClick: () -> Unit) {
-    val shape = RoundedCornerShape(12.dp)
+    val shape = RoundedCornerShape(KeryxRadius.field)
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -569,7 +581,7 @@ private fun SessionCard(s: HubSession, onClick: () -> Unit) {
             .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f))
             .border(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.25f), shape)
             .clickable(onClick = onClick)
-            .padding(horizontal = 12.dp, vertical = 10.dp),
+            .padding(horizontal = KeryxSpacing.m, vertical = KeryxSpacing.m),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
@@ -582,9 +594,9 @@ private fun SessionCard(s: HubSession, onClick: () -> Unit) {
                 fontSize = KeryxType.micro,
                 color = MaterialTheme.colorScheme.primary,
                 modifier = Modifier
-                    .clip(RoundedCornerShape(6.dp))
+                    .clip(RoundedCornerShape(KeryxRadius.chip))
                     .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.14f))
-                    .padding(horizontal = 6.dp, vertical = 1.dp),
+                    .padding(horizontal = KeryxSpacing.s, vertical = 1.dp),
             )
         }
         Spacer(Modifier.height(4.dp))
@@ -680,7 +692,7 @@ internal fun SessionTranscript(
 
     Column(Modifier.fillMaxSize()) {
         Row(verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.padding(start = if (backArrow) 6.dp else 20.dp, end = 20.dp)) {
+            modifier = Modifier.padding(start = if (backArrow) KeryxSpacing.xs else 20.dp, end = 20.dp)) {
             if (backArrow) IconButton(onClick = onBack) {
                 Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.agent_back_to_sessions))
             }
@@ -714,7 +726,7 @@ internal fun SessionTranscript(
             else -> LazyColumn(
                 contentPadding = androidx.compose.foundation.layout.PaddingValues(
                     start = 20.dp, end = 20.dp, bottom = 20.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
+                verticalArrangement = Arrangement.spacedBy(KeryxSpacing.m),
                 modifier = Modifier.weight(1f),
             ) {
                 items(messages.orEmpty()) { m ->
@@ -768,7 +780,7 @@ internal fun SessionTranscript(
         var resumePrompt by remember { mutableStateOf("") }
         Row(
             verticalAlignment = Alignment.Bottom,
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
+            modifier = Modifier.padding(horizontal = KeryxSpacing.gutter, vertical = KeryxSpacing.s),
         ) {
             OutlinedTextField(
                 value = resumePrompt,
@@ -881,7 +893,7 @@ internal fun SkillsTab(viewModel: ChatViewModel) {
                     LazyColumn(
                         contentPadding = androidx.compose.foundation.layout.PaddingValues(
                             start = 20.dp, end = 20.dp, top = 8.dp, bottom = 20.dp),
-                        verticalArrangement = Arrangement.spacedBy(10.dp),
+                        verticalArrangement = Arrangement.spacedBy(KeryxSpacing.m),
                     ) {
                         // Makeover: how many are on, when the source knows (the dashboard does).
                         if (skills.any { it.enabled != null }) item(key = "skills-on") {
@@ -928,7 +940,7 @@ internal fun SkillsTab(viewModel: ChatViewModel) {
                                     }
                                 }
                                 s.enabled?.let { on ->
-                                    Spacer(Modifier.width(10.dp))
+                                    Spacer(Modifier.width(KeryxSpacing.m))
                                     Switch(checked = on, onCheckedChange = { viewModel.hub.setSkillEnabled(s.name, it) })
                                 }
                             }
@@ -952,7 +964,7 @@ private fun SkillTrashList(
     LazyColumn(
         contentPadding = androidx.compose.foundation.layout.PaddingValues(
             start = 20.dp, end = 20.dp, top = 8.dp, bottom = 20.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
+        verticalArrangement = Arrangement.spacedBy(KeryxSpacing.m),
     ) {
         items(trash, key = { it.id }) { t ->
             var confirmPurge by remember(t.id) { mutableStateOf(false) }
@@ -973,7 +985,7 @@ private fun SkillTrashList(
                             stringResource(R.string.agent_skill_name_taken),
                             fontSize = KeryxType.micro,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.padding(top = 14.dp),
+                            modifier = Modifier.padding(top = KeryxSpacing.m),
                         )
                     }
                     TextButton(onClick = { confirmPurge = true }) {
@@ -1083,21 +1095,21 @@ internal fun ToolsTab(viewModel: ChatViewModel) {
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 items(hub.toolsets, key = { it.name }) { t ->
-                    val shape = RoundedCornerShape(12.dp)
+                    val shape = RoundedCornerShape(KeryxRadius.field)
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
                             .clip(shape)
                             .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f))
                             .border(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.25f), shape)
-                            .padding(horizontal = 12.dp, vertical = 10.dp),
+                            .padding(horizontal = KeryxSpacing.m, vertical = KeryxSpacing.m),
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             if (!hub.canToggle) {
                                 Box(Modifier.size(7.dp).clip(CircleShape).background(
                                     if (t.enabled) KeryxStatus.good
                                     else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.35f)))
-                                Spacer(Modifier.width(9.dp))
+                                Spacer(Modifier.width(KeryxSpacing.s))
                             }
                             Text(t.label.ifBlank { t.name }, fontSize = KeryxType.body,
                                 fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))

@@ -68,14 +68,37 @@ object PushManager {
         return EnableResult.BuiltinActive
     }
 
-    /** True when built-in mode should be running (push on, gateway set, no distributor app) —
-     *  the boot/app-update receiver's restart condition. */
+    /** True when built-in mode should be running (Matrix door, push on, gateway set, no
+     *  distributor app) — the boot/app-update receiver's restart condition. Push is a Matrix
+     *  pusher: on any other door nothing is ever pushed to the topic, so a socket held at boot
+     *  after leaving Matrix was a foreground service for nothing. */
     fun builtinModeWanted(context: Context): Boolean {
         val app = context.applicationContext as? KeryxApp ?: return false
         val settings = app.settingsRepository
-        return settings.pushEnabled &&
+        return settings.transportMode == "matrix" &&
+            settings.pushEnabled &&
             settings.pushGatewayUrl.isNotBlank() &&
             UnifiedPush.getDistributors(context).isEmpty()
+    }
+
+    /**
+     * The push gateway URL (or the trust setting) changed: re-register on the new address and
+     * have a running built-in connection re-read its settings now — a running service otherwise
+     * kept the old URL until the process died. Stands push down when it should not be running.
+     */
+    fun restart(context: Context) {
+        val app = context.applicationContext as? KeryxApp ?: return
+        val settings = app.settingsRepository
+        if (!settings.pushEnabled || settings.transportMode != "matrix") {
+            BuiltinPushService.stop(context)
+            return
+        }
+        // Same path as turning push on: a distributor re-registers, else the built-in pusher is
+        // re-pointed at the new gateway and the service (started or restarted) reconnects.
+        val result = runCatching { enable(context) }
+            .onFailure { android.util.Log.w("KeryxPush", "push restart failed: ${it.message}") }
+            .getOrNull()
+        if (result == null || result == EnableResult.NoGateway) BuiltinPushService.stop(context)
     }
 
     /** The private ntfy topic this install subscribes to, minted once. Random suffix: topic names

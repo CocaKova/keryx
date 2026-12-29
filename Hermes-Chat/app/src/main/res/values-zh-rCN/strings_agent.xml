@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="agent_gateway_title">网关</string>
+    <string name="agent_gateway_title">连接</string>
     <string name="agent_spoke_controls">控制</string>
     <string name="agent_spoke_update">更新</string>
-    <string name="agent_spoke_jobs">作业</string>
+    <string name="agent_spoke_jobs">定时</string>
     <string name="agent_spoke_sessions">会话</string>
     <string name="agent_spoke_skills">技能</string>
     <string name="agent_spoke_memory">记忆</string>
@@ -287,7 +287,7 @@
     <string name="agent_bot_routines_title">%1$s · 例程</string>
     <string name="agent_routines_empty">还没有例程。在 %1$s 的聊天里让它安排一个 — 名为 \"%2$s …\" 的作业会显示在这里，并在自己的聊天历史中运行。</string>
     <string name="agent_next_at">下次 %1$s</string>
-    <string name="agent_open_runs">打开运行</string>
+    <string name="agent_open_runs">打开定时</string>
 
     <string name="agent_room_stop">停止房间</string>
     <string name="agent_room_options">房间选项</string>

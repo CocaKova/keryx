@@ -2,6 +2,13 @@ package chat.keryx.app.presentation.ui.components
 
 import androidx.compose.ui.res.stringResource
 import chat.keryx.app.R
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.SizeTransform
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -15,6 +22,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -56,14 +64,41 @@ fun AsideBubble(aside: TurnControlDelegate.Aside, onDismiss: () -> Unit, modifie
         }
         Text(aside.question, color = quiet, fontSize = KeryxType.caption, fontStyle = FontStyle.Italic)
         Spacer(Modifier.height(4.dp))
-        val answer = aside.answer
+        // "Answering…" gives way to the answer in one move: the old line fades as the new one
+        // settles in, and the frame grows to hold it on the glide spring. Instant under reduced
+        // motion.
+        val reduced by rememberReducedMotion()
         Column(Modifier.semantics { liveRegion = LiveRegionMode.Polite }) {
-            when {
-                answer == null -> Text(stringResource(R.string.chat_aside_answering), color = quiet, fontSize = KeryxType.caption)
-                aside.failed -> Text(stringResource(R.string.chat_aside_failed, answer), color = MaterialTheme.colorScheme.error, fontSize = KeryxType.caption)
-                answer.isBlank() -> Text(stringResource(R.string.chat_aside_no_answer), color = quiet, fontSize = KeryxType.caption)
-                else -> MessageContent(content = answer, textColor = ink)
+            // Keyed by what kind of line it is, not by its text, so only the change of state moves.
+            val answer = aside.answer
+            val kind = when {
+                answer == null -> ASIDE_ANSWERING
+                aside.failed -> ASIDE_FAILED
+                answer.isBlank() -> ASIDE_EMPTY
+                else -> ASIDE_ANSWERED
+            }
+            AnimatedContent(
+                targetState = kind,
+                transitionSpec = {
+                    if (reduced) EnterTransition.None togetherWith ExitTransition.None
+                    else (fadeIn(KeryxMotion.settle) togetherWith fadeOut(KeryxMotion.leave))
+                        .using(SizeTransform(clip = false) { _, _ -> KeryxGlideSize })
+                },
+                label = "asideAnswer",
+            ) { shown ->
+                when (shown) {
+                    ASIDE_ANSWERING -> Text(stringResource(R.string.chat_aside_answering), color = quiet, fontSize = KeryxType.caption)
+                    ASIDE_FAILED -> Text(stringResource(R.string.chat_aside_failed, answer.orEmpty()), color = MaterialTheme.colorScheme.error, fontSize = KeryxType.caption)
+                    ASIDE_EMPTY -> Text(stringResource(R.string.chat_aside_no_answer), color = quiet, fontSize = KeryxType.caption)
+                    else -> MessageContent(content = answer.orEmpty(), textColor = ink)
+                }
             }
         }
     }
 }
+
+/** The aside's answer line, by kind (what its crossfade is keyed on). */
+private const val ASIDE_ANSWERING = 0
+private const val ASIDE_FAILED = 1
+private const val ASIDE_EMPTY = 2
+private const val ASIDE_ANSWERED = 3

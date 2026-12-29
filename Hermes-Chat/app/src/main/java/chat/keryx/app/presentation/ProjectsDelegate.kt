@@ -104,22 +104,29 @@ class ProjectsDelegate(
                     }
                     _explicitSessionIds.value = ids
                 }
-                .onFailure { if (_hasProjects.value) _error.value = it.message?.take(120) }
+                // Said even when nothing has ever loaded: the page is reachable by link, and
+                // swallowing the first failure left it on "Loading projects…" for good.
+                .onFailure { _error.value = it.message?.take(120) ?: KeryxText.get(R.string.agent_unavailable) }
             gw.projectsCatalog().onSuccess { _catalog.value = it }
         }
     }
 
+    /** Bumped on every open and close of a drill-in: a slow read for the project tapped first
+     *  (or for one already closed) is dropped, never drawn over the one on screen. */
+    private var detailGeneration = 0L
+
     fun openProjectDetail(projectId: String) {
         val gw = gateway ?: return
         _detail.value = null
+        val gen = ++detailGeneration
         scope.launch {
             gw.projectSessions(projectId)
-                .onSuccess { _detail.value = it }
-                .onFailure { _error.value = it.message?.take(120) }
+                .onSuccess { if (gen == detailGeneration) _detail.value = it }
+                .onFailure { if (gen == detailGeneration) _error.value = it.message?.take(120) }
         }
     }
 
-    fun closeProjectDetail() { _detail.value = null }
+    fun closeProjectDetail() { detailGeneration++; _detail.value = null }
 
     fun createProject(name: String, folderPath: String, onDone: (String?) -> Unit) {
         val gw = gateway ?: return onDone(KeryxText.get(R.string.work_proj_not_gateway))
@@ -146,8 +153,9 @@ class ProjectsDelegate(
             return KeryxText.get(R.string.work_proj_full_folder)
         }
         val probe = gw.folderExists(path)
-        if (probe.isFailure) return null
-        return if (probe.getOrDefault(true)) null
+        if (probe.isFailure || probe.getOrDefault(true)) return null
+        // A new project usually means a new folder: make it on the gateway's machine.
+        return if (gw.makeFolder(path).isSuccess) null
         else KeryxText.get(R.string.work_proj_no_folder, path)
     }
 

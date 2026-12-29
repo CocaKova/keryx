@@ -71,6 +71,9 @@ object CronDeltaCalc {
     /** Word-set overlap at or above which two differing lines are the same line, changed. */
     private const val UPDATE_SIMILARITY = 0.6
 
+    /** Words two short lines must share for one swapped word to make them the same line. */
+    private const val ONE_WORD_MIN_SHARED = 2
+
     /** Lines shorter than this (after stripping) are noise — "Done.", "---", "Notes" — and are
      *  never reported as news, though they still count as kept when they match. */
     private const val MIN_NEWS_CHARS = 12
@@ -104,10 +107,11 @@ object CronDeltaCalc {
             var best: Item? = null
             var bestScore = 0.0
             for (o in removed) {
+                if (!sameLine(n.words, o.words)) continue
                 val score = jaccard(n.words, o.words)
-                if (score > bestScore) { bestScore = score; best = o }
+                if (best == null || score > bestScore) { bestScore = score; best = o }
             }
-            if (best != null && bestScore >= UPDATE_SIMILARITY) {
+            if (best != null) {
                 removed.remove(best)
                 updated += n
             } else {
@@ -177,6 +181,18 @@ object CronDeltaCalc {
         .replace(Regex("(?<=\\s)[.-]+(?=\\s)|^[.-]+\\s|\\s[.-]+$"), " ")
         .replace(Regex("\\s+"), " ")
         .trim()
+
+    /**
+     * Two differing lines are the same line, changed: most of their words overlap, or — for a
+     * short line, where one word is already half the overlap — they differ in exactly one word
+     * each side and share at least [ONE_WORD_MIN_SHARED] ("Backup status: failed" →
+     * "Backup status: succeeded").
+     */
+    private fun sameLine(a: Set<String>, b: Set<String>): Boolean {
+        if (jaccard(a, b) >= UPDATE_SIMILARITY) return true
+        val shared = a.count { it in b }
+        return shared >= ONE_WORD_MIN_SHARED && a.size - shared == 1 && b.size - shared == 1
+    }
 
     private fun jaccard(a: Set<String>, b: Set<String>): Double {
         if (a.isEmpty() || b.isEmpty()) return 0.0

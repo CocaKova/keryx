@@ -17,16 +17,13 @@ class StarterRemindersTest {
         assertEquals(emptyList(), StarterReminders.pick(0, listOf(room("a", false)), null, emptyList(), now))
     }
 
-    @Test fun missionsLeadThenUnreadAndAtMostTwo() {
-        val r = StarterReminders.pick(
-            needsYou = 2,
-            rooms = listOf(room("a", true, 1), room("b", true, 5)),
-            currentRoomId = null,
-            routines = listOf(StarterReminders.Routine("[bot:vega] Inbox", iso(now + 3_600_000), true)),
-            nowMs = now,
-        )
-        assertEquals(listOf("2 missions need you", "2 chats with unread replies"), r.map { it.label })
-        assertEquals(Action.Room("b", "B"), r[1].action)
+    @Test fun onlyTheMostPressingOneShows() {
+        val rooms = listOf(room("a", true, 1), room("b", true, 5))
+        val routines = listOf(StarterReminders.Routine("[bot:vega] Inbox", iso(now + 3_600_000), true))
+        assertEquals(listOf("2 tasks need you"), StarterReminders.pick(2, rooms, null, routines, now).map { it.label })
+        val unread = StarterReminders.pick(0, rooms, null, routines, now)
+        assertEquals(listOf("2 chats with unread replies"), unread.map { it.label })
+        assertEquals(Action.Room("b", "B"), unread[0].action)
     }
 
     @Test fun theOpenChatIsNotItsOwnReminder() {

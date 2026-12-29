@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="h1_err_context_full_title">Chatten är för lång</string>
+    <string name="h1_err_context_full_body">Chatten är för lång för modellen. Komprimera den för att fortsätta, eller starta en ny chatt.</string>
+    <string name="h1_err_truncated_title">Svaret blev avbrutet</string>
+    <string name="h1_err_truncated_body">Svaret nådde modellens längdgräns och stannade halvvägs.</string>
+    <string name="h1_err_rate_limited_title">För många förfrågningar</string>
+    <string name="h1_err_rate_limited_body">Modellens leverantör bad om en paus. Försök igen om en stund.</string>
+    <string name="h1_err_provider_down_title">Modellen är upptagen</string>
+    <string name="h1_err_provider_down_body">Modellens server svarar inte just nu.</string>
+    <string name="h1_err_network_title">Anslutningen bröts</string>
+    <string name="h1_err_network_body">Hermes tappade anslutningen till modellen halvvägs.</string>
+    <string name="h1_err_tls_title">Anslutningen är inte betrodd</string>
+    <string name="h1_err_tls_body">Hermes kunde inte verifiera modellserverns certifikat och anslöt därför inte.</string>
+    <string name="h1_err_auth_title">Logga in igen</string>
+    <string name="h1_err_auth_body">Modellens leverantör godtog inte inloggningen eller nyckeln.</string>
+    <string name="h1_err_billing_title">Slut på kredit</string>
+    <string name="h1_err_billing_body">Kontot har ingen kredit kvar för den här modellen.</string>
+    <string name="h1_err_usage_window_title">Användningsgränsen är nådd</string>
+    <string name="h1_err_usage_window_body">Planens gräns är förbrukad för tillfället. Den återställs av sig själv.</string>
+    <string name="h1_err_free_tier_title">Gratisnivån kunde inte hjälpa</string>
+    <string name="h1_err_free_tier_body">Gratisnivån kunde inte ta emot den här förfrågan.</string>
+    <string name="h1_err_model_unavailable_title">Modellen är inte tillgänglig</string>
+    <string name="h1_err_model_unavailable_body">Modellnamnet är fel, eller så kan kontot inte använda den.</string>
+    <string name="h1_err_policy_blocked_title">Förfrågan blockerades</string>
+    <string name="h1_err_policy_blocked_body">En regel på vägen till modellen nekade förfrågan.</string>
+    <string name="h1_err_bad_response_title">Svaret gick inte att förstå</string>
+    <string name="h1_err_bad_response_body">Modellen skickade något som Hermes inte kunde använda.</string>
+    <string name="h1_err_session_busy_title">Fortfarande upptagen</string>
+    <string name="h1_err_session_busy_body">Chatten höll fortfarande på med något annat.</string>
+    <string name="h1_err_session_unconfirmed_title">Osäkert om det gick fram</string>
+    <string name="h1_err_session_unconfirmed_body">Ditt meddelande kanske redan väntar i kön. Vänta en stund innan du skickar igen.</string>
+    <string name="h1_err_session_not_owned_title">Chatten finns någon annanstans</string>
+    <string name="h1_err_session_not_owned_body">En annan Hermes kör den här chatten, så den kan inte fortsätta här.</string>
+    <string name="h1_err_cron_read_only_title">Chatten hör till ett schemalagt jobb</string>
+    <string name="h1_err_cron_read_only_body">Bara jobbet körs här. Fortsätt i en ny chatt.</string>
+    <string name="h1_err_read_only_title">Chatten är skrivskyddad</string>
+    <string name="h1_err_read_only_body">Chatten kan läsas men inte fortsättas.</string>
+    <string name="h1_err_workspace_missing_title">Chattens mapp är borta</string>
+    <string name="h1_err_workspace_missing_body">Mappen som chatten arbetar i har flyttats eller raderats.</string>
+    <string name="h1_err_credentials_changed_title">Nyckeln har ändrats</string>
+    <string name="h1_err_credentials_changed_body">Nyckeln som chatten startade med har ändrats. En ny chatt använder den nuvarande.</string>
+    <string name="h1_err_local_runtime_down_title">Den lokala modellen körs inte</string>
+    <string name="h1_err_local_runtime_down_body">Modellen på den här datorn är stoppad eller startar fortfarande.</string>
+    <string name="h1_err_agent_init_title">Agenten kunde inte starta</string>
+    <string name="h1_err_agent_init_body">Hermes kunde inte starta agenten för den här omgången.</string>
+    <string name="h1_err_disk_full_title">Disken är full</string>
+    <string name="h1_err_disk_full_body">Datorn som Hermes körs på har slut på utrymme.</string>
+    <string name="h1_err_no_reply_title">Inget svar kom</string>
+    <string name="h1_err_no_reply_body">Omgången tog slut utan att något svar nådde den här telefonen.</string>
+    <string name="h1_err_unknown_title">Något gick fel</string>
+    <string name="h1_err_unknown_body">Omgången blev inte klar.</string>
+    <string name="h1_fix_compress">Komprimera</string>
+    <string name="h1_fix_continue">Fortsätt</string>
+    <string name="h1_fix_retry">Försök igen</string>
+    <string name="h1_fix_new_chat">Ny chatt</string>
+    <string name="h1_fix_sign_in">Logga in</string>
+    <string name="h1_fix_choose_model">Välj en modell</string>
+    <string name="h1_fix_wait_until">Försök igen kl. %1$s</string>
+    <string name="h1_details">Detaljer</string>
+    <string name="h1_refused_notice">Säkerhetsfiltret nekade meddelandet, så modellen såg det aldrig.</string>
+    <string name="h1_approval_access">Mappåtkomst</string>
+    <string name="h1_approval_network">Webbplatsåtkomst</string>
+    <string name="h1_approval_access_read">Agenten vill läsa filerna i den här mappen.</string>
+    <string name="h1_approval_access_read_write">Agenten vill läsa och ändra filerna i den här mappen.</string>
+    <string name="h1_approval_network_body">Agenten vill nå den här webbplatsen.</string>
+    <string name="h1_approval_reason_hint">Varför inte? (valfritt)</string>
+    <string name="h1_queue_paused">Köade meddelanden pausade</string>
+    <string name="h1_queue_resume">Återuppta</string>
+    <string name="h1_queue_resume_failed">Kunde inte återuppta kön: %1$s</string>
+    <string name="h1_cron_bar">Chatten hör till ett schemalagt jobb.</string>
+    <string name="h1_cron_continue">Fortsätt i en ny chatt</string>
+    <string name="h1_cron_sheet_body">Den nya chatten börjar med rapporten från den här körningen.</string>
+    <string name="h1_cron_note_hint">Lägg till en anteckning (valfritt)</string>
+    <string name="h1_cron_go">Fortsätt</string>
+    <string name="h1_cron_failed">Kunde inte starta den nya chatten: %1$s</string>
+    <plurals name="h1_worked_seconds">
+        <item quantity="one">Arbetade i %d s</item>
+        <item quantity="other">Arbetade i %d s</item>
+    </plurals>
+    <plurals name="h1_worked_minutes">
+        <item quantity="one">Arbetade i %d min</item>
+        <item quantity="other">Arbetade i %d min</item>
+    </plurals>
+    <plurals name="h1_worked_steps">
+        <item quantity="one">Gick igenom %d steg</item>
+        <item quantity="other">Gick igenom %d steg</item>
+    </plurals>
+    <string name="h1_fold_open">Visa stegen</string>
+    <string name="h1_fold_close">Dölj stegen</string>
+    <plurals name="h1_config_problems">
+        <item quantity="one">config.yaml har %d problem</item>
+        <item quantity="other">config.yaml har %d problem</item>
+    </plurals>
+    <plurals name="h1_config_errors">
+        <item quantity="one">%d fel</item>
+        <item quantity="other">%d fel</item>
+    </plurals>
+    <plurals name="h1_config_warnings">
+        <item quantity="one">%d varning</item>
+        <item quantity="other">%d varningar</item>
+    </plurals>
+    <string name="h1_config_error">Fel</string>
+    <string name="h1_config_warning">Varning</string>
+</resources>

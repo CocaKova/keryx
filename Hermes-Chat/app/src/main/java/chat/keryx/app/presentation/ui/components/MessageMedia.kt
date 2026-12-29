@@ -17,16 +17,12 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
-import androidx.compose.foundation.gestures.detectTapGestures
-import androidx.compose.foundation.gestures.rememberTransformableState
-import androidx.compose.foundation.gestures.transformable
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Share
-import androidx.compose.ui.input.pointer.pointerInput
 import chat.keryx.app.util.mediaMimeFor
 import chat.keryx.app.util.saveMediaToDevice
 import chat.keryx.app.util.shareMedia
@@ -35,14 +31,12 @@ import androidx.compose.material3.IconButton
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.viewinterop.AndroidView
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -191,7 +185,7 @@ private object AnimatedImageSupport {
  * viewer turns it off and lets FIT_CENTER letterbox inside the whole screen.
  */
 @Composable
-private fun AnimatedImage(
+internal fun AnimatedImage(
     bytes: ByteArray,
     contentDescription: String,
     textColor: Color,
@@ -235,15 +229,28 @@ private fun AnimatedImage(
             contentScale = ContentScale.Fit,
             modifier = modifier,
         )
-        else -> Box(
-            contentAlignment = Alignment.Center,
-            modifier = Modifier
-                .size(width = 200.dp, height = 140.dp)
-                .clip(RoundedCornerShape(12.dp))
-                .background(textColor.copy(alpha = 0.08f)),
-        ) {
-            Text("\uD83C\uDFAC  " + stringResource(R.string.chat_loading_lower), color = textColor.copy(alpha = 0.6f), fontSize = KeryxType.caption)
-        }
+        // In the viewer the bubble's own picture is still on its way up, so nothing is drawn
+        // over it while the frames decode; a bubble shows its loading card.
+        else -> if (constrainAspect) MediaLoadingCard("\uD83C\uDFAC  " + stringResource(R.string.chat_loading_lower), textColor)
+    }
+}
+
+/**
+ * The card a picture or a video holds its place with while it loads (3.2): it breathes, so the
+ * wait reads as something happening, and what arrives settles into its place from here.
+ */
+@Composable
+private fun MediaLoadingCard(label: String, textColor: Color, modifier: Modifier = Modifier) {
+    val breath = breathingAlphaState(active = true, low = 0.55f)
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier = modifier
+            .size(width = 200.dp, height = 140.dp)
+            .graphicsLayer { alpha = breath.value }
+            .clip(RoundedCornerShape(KeryxRadius.field))
+            .background(textColor.copy(alpha = 0.08f)),
+    ) {
+        Text(label, color = textColor.copy(alpha = 0.6f), fontSize = KeryxType.caption)
     }
 }
 
@@ -312,61 +319,49 @@ fun MessageMedia(
         }
         val bmp = bitmap
         val animated = moving
-        var showFullscreen by androidx.compose.runtime.remember { mutableStateOf(false) }
-        if (animated != null) {
-            AnimatedImage(
-                bytes = animated,
-                contentDescription = fileName.ifBlank { stringResource(R.string.chat_animated_image) },
-                textColor = textColor,
-                modifier = Modifier
-                    .widthIn(max = 260.dp)
-                    .heightIn(max = 320.dp)
-                    .clip(RoundedCornerShape(12.dp))
-                    .clickable { showFullscreen = true },
-            )
-            if (showFullscreen) {
-                // No sharper second decode: unlike a still, the fullscreen copy is the same
-                // file at the same sample budget — every frame pays for resolution here.
-                FullscreenImageViewer(
-                    image = null,
-                    animated = animated,
-                    fileName = fileName.ifBlank { "animated image" },
-                    bytesProvider = loader,
-                ) { showFullscreen = false }
-            }
-        } else if (bmp != null) {
-            Image(
-                bitmap = bmp,
-                contentDescription = fileName.ifBlank { stringResource(R.string.chat_image) },
-                contentScale = ContentScale.Fit,
-                modifier = Modifier
-                    .widthIn(max = 260.dp)
-                    .heightIn(max = 320.dp)
-                    .clip(RoundedCornerShape(12.dp))
-                    .clickable { showFullscreen = true },
-            )
-            if (showFullscreen) {
-                // Fullscreen gets its own sharper decode (short edge ≈ screen width, uncached,
-                // transient) so pinch-zoom doesn't inherit the bubble's downsample; the bubble
-                // bitmap shows until it lands.
-                val fullRes by produceState<ImageBitmap?>(initialValue = null, loadKey) {
-                    value = loader()?.let { decodeSampledAsync(it, targetPx = 1_080, longEdge = false) }
-                }
-                FullscreenImageViewer(
-                    image = fullRes ?: bmp,
-                    fileName = fileName.ifBlank { "image" },
-                    bytesProvider = loader,
-                ) { showFullscreen = false }
-            }
-        } else {
-            Box(
-                contentAlignment = Alignment.Center,
-                modifier = Modifier
-                    .size(width = 200.dp, height = 140.dp)
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(textColor.copy(alpha = 0.08f)),
-            ) {
-                Text("🖼  " + stringResource(R.string.chat_loading_lower), color = textColor.copy(alpha = 0.6f), fontSize = KeryxType.caption)
+        // 3.2: stills and moving pictures both open in the app's viewer, growing out of this
+        // spot and dragged back into it. Every real screen hosts one; a preview has none.
+        val viewer = LocalPhotoViewer.current
+        val origin = remember { OriginTracker() }
+        val shape = RoundedCornerShape(KeryxRadius.field)
+        // From the loading card to the picture: the slot's size settles and the picture fades
+        // up, instead of the bubble jumping. A picture seeded from the cache is simply there.
+        val arrives = remember(loadKey) { cached == null }
+        val reduced by rememberReducedMotion()
+        val arrival by rememberArrival(loadKey, alreadyThere = !arrives, arrived = bmp != null || animated != null)
+        Box(if (arrives && !reduced) Modifier.animateContentSize(KeryxMotion.settleSize) else Modifier) {
+            if (animated != null) {
+                AnimatedImage(
+                    bytes = animated,
+                    contentDescription = fileName.ifBlank { stringResource(R.string.chat_animated_image) },
+                    textColor = textColor,
+                    modifier = Modifier
+                        .widthIn(max = 260.dp)
+                        .heightIn(max = 320.dp)
+                        .then(origin.modifier())
+                        .graphicsLayer { alpha = arrival }
+                        .mediaPressable(shape) {
+                            // No sharper second decode: unlike a still, the full-screen copy is the
+                            // same file at the same sample budget — every frame pays for resolution.
+                            viewer?.show(listOf(ViewerPhoto(loadKey, fileName, loader, animated = animated)), 0, origin.rect)
+                        },
+                )
+            } else if (bmp != null) {
+                Image(
+                    bitmap = bmp,
+                    contentDescription = fileName.ifBlank { stringResource(R.string.chat_image) },
+                    contentScale = ContentScale.Fit,
+                    modifier = Modifier
+                        .widthIn(max = 260.dp)
+                        .heightIn(max = 320.dp)
+                        .then(origin.modifier())
+                        .graphicsLayer { alpha = arrival }
+                        .mediaPressable(shape) {
+                            viewer?.show(listOf(ViewerPhoto(loadKey, fileName, loader)), 0, origin.rect)
+                        },
+                )
+            } else {
+                MediaLoadingCard("🖼  " + stringResource(R.string.chat_loading_lower), textColor)
             }
         }
     } else if (kind == MediaKind.VIDEO) {
@@ -448,7 +443,7 @@ private fun InlineAudio(
         runCatching {
             cacheFile.parentFile?.mkdirs()
             val bytes = loader() ?: return@runCatching null
-            cacheFile.writeBytes(bytes)
+            writeWhole(cacheFile, bytes)
             ReadyAudio(cacheFile, audioDuration(cacheFile))
         }.getOrNull()
     }.also { ready = it }
@@ -470,6 +465,7 @@ private fun InlineAudio(
         }
     }
     var dragging by remember { mutableStateOf<Float?>(null) }
+    val press = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
 
     fun play() {
         if (fetching) return
@@ -486,9 +482,12 @@ private fun InlineAudio(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .widthIn(min = 220.dp, max = 280.dp)
-            .clip(RoundedCornerShape(16.dp))
+            .keryxPressScale(press)
+            .clip(RoundedCornerShape(KeryxRadius.card))
             .background(textColor.copy(alpha = 0.08f))
             .combinedClickable(
+                interactionSource = press,
+                indication = androidx.compose.material3.ripple(),
                 onClick = { play() },
                 onLongClick = {
                     scope.launch {
@@ -498,7 +497,7 @@ private fun InlineAudio(
                     }
                 },
             )
-            .padding(start = 8.dp, end = 12.dp, top = 8.dp, bottom = 6.dp),
+            .padding(start = KeryxSpacing.s, end = KeryxSpacing.m, top = KeryxSpacing.s, bottom = KeryxSpacing.s),
     ) {
         Box(
             contentAlignment = Alignment.Center,
@@ -523,7 +522,7 @@ private fun InlineAudio(
                 )
             }
         }
-        androidx.compose.foundation.layout.Column(Modifier.padding(start = 10.dp).weight(1f)) {
+        androidx.compose.foundation.layout.Column(Modifier.padding(start = KeryxSpacing.m).weight(1f)) {
             Text(
                 title,
                 color = textColor,
@@ -570,6 +569,55 @@ private fun audioDuration(file: java.io.File): Long = runCatching {
 private data class ReadyVideo(val file: java.io.File, val poster: ImageBitmap?, val durationMs: Long)
 
 /**
+ * [bytes] into [file] whole or not at all: written beside it and renamed into place, so a fetch
+ * cut short (the app killed, the disk full) never leaves a part-file that a later "it's already
+ * here" check takes for the real thing.
+ */
+private fun writeWhole(file: java.io.File, bytes: ByteArray) {
+    val part = java.io.File(file.path + ".part")
+    try {
+        part.writeBytes(bytes)
+        if (!part.renameTo(file)) {
+            file.delete()
+            if (!part.renameTo(file)) throw java.io.IOException("could not move ${part.name} into place")
+        }
+    } finally {
+        part.delete()
+    }
+}
+
+/** The longest edge a video's poster frame is kept at: a card or the viewer's stand-in, never
+ *  the full frame (a 4K frame is ~33 MB of pixels in a 48 MB cache). */
+internal const val VIDEO_POSTER_PX = 1_024
+
+/**
+ * A video file's first frame, scaled to fit [maxPx], or null when it has none to give. Also used
+ * by the viewer for a video that arrives without a poster, so its grow and shrink show a picture.
+ */
+internal fun videoPosterFrame(file: java.io.File, maxPx: Int = VIDEO_POSTER_PX): ImageBitmap? = runCatching {
+    val mmr = android.media.MediaMetadataRetriever()
+    try {
+        mmr.setDataSource(file.path)
+        posterOf(mmr, maxPx)
+    } finally { mmr.release() }
+}.getOrNull()
+
+private fun posterOf(mmr: android.media.MediaMetadataRetriever, maxPx: Int): ImageBitmap? {
+    val frame = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O_MR1) {
+        // Scaled by the decoder itself, aspect kept: the full frame is never made.
+        mmr.getScaledFrameAtTime(-1L, android.media.MediaMetadataRetriever.OPTION_CLOSEST_SYNC, maxPx, maxPx)
+    } else {
+        mmr.frameAtTime?.let { full ->
+            val scale = maxPx.toFloat() / maxOf(full.width, full.height)
+            if (scale >= 1f) full else android.graphics.Bitmap.createScaledBitmap(
+                full, (full.width * scale).toInt().coerceAtLeast(1), (full.height * scale).toInt().coerceAtLeast(1), true,
+            ).also { if (it !== full) full.recycle() }
+        }
+    }
+    return frame?.also { it.prepareToDraw() }?.asImageBitmap()
+}
+
+/**
  * Built-in video renderer: the bubble shows a poster card (first frame + ▶ + duration) and tapping
  * it plays the video in a fullscreen in-app ExoPlayer with transport controls — no more punting to
  * an external app. Bytes are fetched once and cached as a file (ExoPlayer needs a seekable source);
@@ -592,35 +640,62 @@ private fun InlineVideo(
                 val file = java.io.File(dir, "video_$safeKey.$ext")
                 if (!file.exists() || file.length() == 0L) {
                     val bytes = loader() ?: return@runCatching null
-                    file.writeBytes(bytes)
+                    writeWhole(file, bytes)
                 }
                 var durationMs = 0L
-                val poster = KeryxBitmapCache.get("$loadKey#vposter") ?: runCatching {
+                var poster = KeryxBitmapCache.get("$loadKey#vposter")
+                // The duration is asked every time (a poster from the cache used to leave the
+                // card without one); the frame only when the cache doesn't have it.
+                runCatching {
                     val mmr = android.media.MediaMetadataRetriever()
                     try {
                         mmr.setDataSource(file.path)
                         durationMs = mmr.extractMetadata(
                             android.media.MediaMetadataRetriever.METADATA_KEY_DURATION
                         )?.toLongOrNull() ?: 0L
-                        mmr.frameAtTime?.asImageBitmap()
-                            ?.also { KeryxBitmapCache.put("$loadKey#vposter", it) }
+                        if (poster == null) {
+                            poster = posterOf(mmr, VIDEO_POSTER_PX)?.also { KeryxBitmapCache.put("$loadKey#vposter", it) }
+                        }
                     } finally { mmr.release() }
-                }.getOrNull()
+                }
                 ReadyVideo(file, poster, durationMs)
             }.getOrNull()
         }
     }
 
-    var playing by remember { mutableStateOf(false) }
     val video = ready
+    val viewer = LocalPhotoViewer.current
+    val origin = remember { OriginTracker() }
+    val shape = RoundedCornerShape(KeryxRadius.field)
+    // The poster fades up over the dark card once the file is in hand (instantly when it was).
+    val posterIn by rememberArrival(loadKey, alreadyThere = false, arrived = video?.poster != null)
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier
             .widthIn(max = 260.dp)
             .heightIn(min = 120.dp, max = 180.dp)
-            .clip(RoundedCornerShape(12.dp))
-            .background(Color.Black.copy(alpha = 0.35f))
-            .then(if (video != null) Modifier.clickable { playing = true } else Modifier),
+            .then(origin.modifier())
+            .mediaPressable(shape, enabled = video != null) {
+                // 3.2: the video grows out of this card into the app's viewer, plays there with
+                // its controls, and goes back by a drag down, a back swipe or ✕.
+                val v = video ?: return@mediaPressable
+                viewer?.show(
+                    listOf(
+                        ViewerPhoto(
+                            key = loadKey,
+                            fileName = fileName,
+                            loader = {
+                                withContext(Dispatchers.IO) { runCatching { v.file.readBytes() }.getOrNull() }
+                            },
+                            video = v.file,
+                            poster = v.poster,
+                        ),
+                    ),
+                    0,
+                    origin.rect,
+                )
+            }
+            .background(Color.Black.copy(alpha = 0.35f)),
     ) {
         val poster = video?.poster
         if (poster != null) {
@@ -628,12 +703,12 @@ private fun InlineVideo(
                 bitmap = poster,
                 contentDescription = fileName.ifBlank { stringResource(R.string.chat_video) },
                 contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier.fillMaxSize().graphicsLayer { alpha = posterIn },
             )
         }
         if (video == null) {
             Text("🎬  " + stringResource(R.string.chat_loading_lower), color = textColor.copy(alpha = 0.6f), fontSize = KeryxType.caption,
-                modifier = Modifier.padding(horizontal = 40.dp, vertical = 50.dp))
+                modifier = Modifier.padding(horizontal = 40.dp, vertical = 48.dp))
         } else {
             // Play affordance + duration badge over the poster.
             Box(
@@ -652,16 +727,13 @@ private fun InlineVideo(
                     fontSize = KeryxType.micro,
                     modifier = Modifier
                         .align(Alignment.BottomEnd)
-                        .padding(6.dp)
-                        .clip(RoundedCornerShape(6.dp))
+                        .padding(KeryxSpacing.s)
+                        .clip(RoundedCornerShape(KeryxRadius.chip))
                         .background(Color.Black.copy(alpha = 0.55f))
-                        .padding(horizontal = 6.dp, vertical = 2.dp),
+                        .padding(horizontal = KeryxSpacing.s, vertical = 2.dp),
                 )
             }
         }
-    }
-    if (playing && video != null) {
-        FullscreenVideoPlayer(video.file, fileName.ifBlank { "video" }) { playing = false }
     }
 }
 
@@ -672,131 +744,12 @@ private fun formatDuration(ms: Long): String {
     return "%d:%02d".format(m, s)
 }
 
-/** Fullscreen in-app player: ExoPlayer + standard transport controls, save/share/✕ up top. */
-@Composable
-@androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
-private fun FullscreenVideoPlayer(file: java.io.File, fileName: String, onDismiss: () -> Unit) {
-    Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-        // The lightbox is its own window: "Saved to …" is said here, not under it (2.16).
-        KeryxSnackLayer(Modifier.fillMaxSize()) {
-        val context = androidx.compose.ui.platform.LocalContext.current
-        val player = remember {
-            androidx.media3.exoplayer.ExoPlayer.Builder(context).build().apply {
-                setMediaItem(androidx.media3.common.MediaItem.fromUri(android.net.Uri.fromFile(file)))
-                prepare()
-                playWhenReady = true
-            }
-        }
-        androidx.compose.runtime.DisposableEffect(Unit) {
-            onDispose { player.release() }
-        }
-        Box(modifier = Modifier.fillMaxSize().background(Color.Black)) {
-            androidx.compose.ui.viewinterop.AndroidView(
-                factory = { ctx ->
-                    androidx.media3.ui.PlayerView(ctx).apply {
-                        this.player = player
-                        setShowNextButton(false)
-                        setShowPreviousButton(false)
-                    }
-                },
-                modifier = Modifier.fillMaxSize(),
-            )
-            MediaActionBar(
-                fileName = fileName,
-                kind = MediaKind.VIDEO,
-                bytesProvider = {
-                    kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-                        runCatching { file.readBytes() }.getOrNull()
-                    }
-                },
-                onDismiss = onDismiss,
-                modifier = Modifier.align(Alignment.TopEnd),
-            )
-        }
-        }
-    }
-}
-
-/**
- * A full-screen image viewer: tap (or the ✕) to dismiss, pinch or double-tap to zoom, drag to
- * pan. Save/share act on the ORIGINAL bytes via [bytesProvider] — never a re-encoded bitmap —
- * so the file that lands in Pictures is exactly what was sent.
- */
-@Composable
-private fun FullscreenImageViewer(
-    image: ImageBitmap?,
-    fileName: String,
-    bytesProvider: suspend () -> ByteArray?,
-    animated: ByteArray? = null,
-    onDismiss: () -> Unit,
-) {
-    Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-        KeryxSnackLayer(Modifier.fillMaxSize()) {
-        var scale by androidx.compose.runtime.remember { mutableStateOf(1f) }
-        var offset by androidx.compose.runtime.remember { mutableStateOf(Offset.Zero) }
-        val transformState = rememberTransformableState { zoomChange, panChange, _ ->
-            scale = (scale * zoomChange).coerceIn(1f, 6f)
-            offset = if (scale <= 1f) Offset.Zero else offset + panChange
-        }
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(Color.Black.copy(alpha = 0.96f))
-                .pointerInput(Unit) {
-                    detectTapGestures(
-                        onTap = { onDismiss() },
-                        onDoubleTap = {
-                            if (scale > 1f) { scale = 1f; offset = Offset.Zero } else scale = 2.5f
-                        },
-                    )
-                },
-            contentAlignment = Alignment.Center,
-        ) {
-            val zoom = Modifier
-                .fillMaxSize()
-                .graphicsLayer(
-                    scaleX = scale,
-                    scaleY = scale,
-                    translationX = offset.x,
-                    translationY = offset.y,
-                )
-                .transformable(transformState)
-            // A moving picture keeps moving while you pinch it — the transform is a layer over
-            // the view, so the drawable never learns it is being zoomed.
-            if (animated != null) {
-                AnimatedImage(
-                    bytes = animated,
-                    contentDescription = fileName,
-                    textColor = Color.White,
-                    constrainAspect = false,
-                    modifier = zoom,
-                )
-            } else if (image != null) {
-                Image(
-                    bitmap = image,
-                    contentDescription = fileName,
-                    contentScale = ContentScale.Fit,
-                    modifier = zoom,
-                )
-            }
-            MediaActionBar(
-                fileName = fileName,
-                kind = MediaKind.IMAGE,
-                bytesProvider = bytesProvider,
-                onDismiss = onDismiss,
-                modifier = Modifier.align(Alignment.TopEnd),
-            )
-        }
-        }
-    }
-}
-
 /**
  * The viewer chrome shared by images and videos: ⬇ save, share, ✕ — on a scrim pill so the
  * icons survive light content behind them.
  */
 @Composable
-private fun MediaActionBar(
+internal fun MediaActionBar(
     fileName: String,
     kind: MediaKind,
     bytesProvider: suspend () -> ByteArray?,
@@ -810,8 +763,8 @@ private fun MediaActionBar(
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = modifier
-            .padding(12.dp)
-            .clip(RoundedCornerShape(24.dp))
+            .padding(KeryxSpacing.m)
+            .clip(RoundedCornerShape(50))
             .background(Color.Black.copy(alpha = 0.45f)),
     ) {
         IconButton(onClick = {
@@ -896,21 +849,25 @@ private fun FileChip(
         MediaKind.IMAGE -> "🖼"
         MediaKind.FILE -> "📎"
     }
+    val press = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
-            .clip(RoundedCornerShape(10.dp))
+            .keryxPressScale(press)
+            .clip(RoundedCornerShape(KeryxRadius.field))
             .background(textColor.copy(alpha = 0.08f))
             .then(
                 if (onClick != null) Modifier.combinedClickable(
+                    interactionSource = press,
+                    indication = androidx.compose.material3.ripple(),
                     onClick = { onClick() },
                     onLongClick = onLongClick,
                 ) else Modifier
             )
-            .padding(horizontal = 12.dp, vertical = 10.dp),
+            .padding(horizontal = KeryxSpacing.m, vertical = KeryxSpacing.m),
     ) {
         Text(if (busy) "⏳" else icon, fontSize = KeryxType.headline)
-        Spacer(modifier = Modifier.width(10.dp))
+        Spacer(modifier = Modifier.width(KeryxSpacing.s))
         Text(
             text = label,
             color = textColor,

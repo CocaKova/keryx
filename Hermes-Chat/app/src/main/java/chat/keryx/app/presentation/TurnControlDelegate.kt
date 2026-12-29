@@ -29,6 +29,9 @@ class TurnControlDelegate(
     private val sendMessage: (String) -> Unit,
     private val recordCommandUse: (String) -> Unit,
     private val openSessionById: (id: String, title: String) -> Unit,
+    /** Ask a finished helper more ([CrewDelegate.followUp]): parent session, helper id, its
+     *  goal, its role, the words. */
+    private val followUpCrew: (String, String, String, String, String) -> Unit = { _, _, _, _, _ -> },
 ) {
     private val scope = deps.scope
     private val toast = deps.toast
@@ -274,15 +277,17 @@ class TurnControlDelegate(
             tail = { id -> crewTail(parentSessionId, id) },
             steer = { id, role, text -> steerCrew(parentSessionId, id, role, text) },
             stop = { id, role -> stopCrew(parentSessionId, id, role) },
+            followUp = { id, goal, role, text -> followUpCrew(parentSessionId, id, goal, role, text) },
         )
     }
 
     /** Stop one helper; the turn that spawned it keeps going and reads the partial result. */
-    fun stopCrew(parentSessionId: String, subagentId: String, role: String) {
+    fun stopCrew(parentSessionId: String, subagentId: String, role: String, onStopped: () -> Unit = {}) {
         val d = direct ?: return
         scope.launch {
             d.stopCrew(parentSessionId, subagentId)
                 .onSuccess { found ->
+                    if (found) onStopped()
                     if (found) toast(KeryxText.get(R.string.app_crew_stopped, role)) else toast(KeryxText.get(R.string.app_crew_already_finished, role))
                 }
                 .onFailure { toast(KeryxText.get(R.string.app_stop_failed, it.message?.take(80).orEmpty())) }

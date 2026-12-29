@@ -69,9 +69,15 @@ private const val STREAM_PUBLISH_MS = 100L
  *     authoritative version instead of duplicating it);
  *   - `tool.generating` shows a ghost card while the model is still typing the args;
  *   - `message.complete` folds the whole turn into [base] and clears the overlay.
+ *
+ * Not thread-safe: the event pump writes it under DirectTransport's pump lock, so every write
+ * from anywhere else (a send's echo, a page landing) takes that same lock.
  */
 internal class SessionStore(
     val storedId: String,
+    private val clock: () -> Long = System::currentTimeMillis,
+    /** Runs the block after that many ms, under the same lock as every other write here. */
+    private val later: (delayMs: Long, block: () -> Unit) -> Unit = { _, _ -> },
     /** The transport's media-tag split; it records remote paths as it goes. */
     private val expandMediaTags: (List<Message>) -> List<Message>,
 ) {
@@ -165,6 +171,15 @@ internal class SessionStore(
     private var buffer = StringBuilder()
     private var streaming = false
     val isStreaming: Boolean get() = streaming
+
+    /**
+     * Counts the turns this store has drawn: bumped by every [streamStart], the lazy start a
+     * stray frame makes included. Something aimed at ONE turn from outside the pump — the seal a
+     * Stop schedules — holds the number it saw and stands down once it has moved, because the
+     * overlay streaming by then is a newer turn's, not the one it was meant for.
+     */
+    var turnNumber = 0L
+        private set
     // The turn's thinking: reasoning.delta/thinking.delta accumulate here (they stream
     // BEFORE answer tokens, so this is often the first life the turn shows). Duration is
     // measured delta-to-delta — the gateway doesn't persist one.
@@ -274,14 +289,45 @@ internal class SessionStore(
     /** Rows fetched so far = the offset the next (older) page starts at. */
     fun historyOffset(): Int = hydratedRows.size
 
+    /**
+     * Hermes 1.0 cursor paging (3.2): the `before_cursor` for the page older than everything
+     * held, from the newest page read ([notePage] after [setHistory]) and then each older page.
+     * Durable row ids, so a compaction or a set-aside tail between two pages never shifts it the
+     * way the row-count offset shifts. Null with [cursorPaging] true = the start of the chat.
+     */
+    @Volatile var olderCursor: String? = null
+        private set
+
+    /** The gateway pages by cursor (its last page carried the `next_cursor` key). */
+    @Volatile var cursorPaging: Boolean = false
+        private set
+
+    /** Take the paging facts of the page just applied (the newest page, or an older one). */
+    fun notePage(page: chat.keryx.core.protocol.MessagePage) {
+        cursorPaging = page.cursorPaging
+        olderCursor = page.nextCursor
+    }
+
+    /** A page from the disk cache: its cursor is unknown, so offset paging until the wire's. */
+    fun forgetPaging() {
+        cursorPaging = false
+        olderCursor = null
+    }
+
+    /** The messages the held rows draw as. Fewer than the rows whenever tool results fold into
+     *  their calls, so a tool-heavy page of 120 rows can be only a few dozen messages. */
+    fun drawnCount(): Int = hydratedMessages.size
+
     /** The persisted rows held, oldest first (2.16 branch-from-here counts over them). */
     fun rowsSnapshot(): List<MessageRow> = hydratedRows
 
     fun streamStart() {
         streaming = true
+        turnNumber++
         items.clear(); buffer = StringBuilder(); seq = 0
         turnTag = System.currentTimeMillis()
         reasonBuf = StringBuilder(); reasonStartedAt = 0L; reasonEndedAt = 0L
+        replyFinished = false; steerEchoes.clear()
         agentTyping.value = true
         publish()
     }
@@ -290,19 +336,95 @@ internal class SessionStore(
     // publish() rewrites the whole messages list and re-groups the trailing block; at
     // ~50 tok/s the unthrottled append→publish was ~50 full republishes a second against
     // the Matrix door's ~10 (STREAM_DISPATCH_MS, since 1.18.3) — measured 08-24 at
-    // 3.9-5.1% janky frames on a long direct stream. Gate-only, no trailing job: every
-    // non-delta path (interim, tool events, completion, handoff) still publishes
-    // immediately and seals the buffer, so the held tail always lands within one event.
+    // 3.9-5.1% janky frames on a long direct stream. Every non-delta path
+    // (interim, tool events, completion, handoff) still publishes immediately.
+    //
+    // Text the gate holds is published when the gate opens, not when the next delta happens to
+    // come (12-27: a brain sending every ~95 ms kept just missing a 100 ms gate, so words showed
+    // at 100 or 200 ms, one piece or two at once). At most one flush is queued, and it goes back
+    // through the gate: the rate stays one publish per window, a flush whose text any other
+    // publish already showed does nothing, and one that finds the turn over does nothing.
     private var lastStreamPublishAt = 0L
+    private var textHeld = false
+    private var flushQueued = false
 
     private fun publishThrottled() {
-        val now = System.currentTimeMillis()
-        if (now - lastStreamPublishAt < STREAM_PUBLISH_MS) return
+        val now = clock()
+        val since = now - lastStreamPublishAt
+        // A clock set backwards reads as an open gate, not as one shut until it catches up.
+        if (since in 0 until STREAM_PUBLISH_MS) {
+            textHeld = true
+            if (!flushQueued) {
+                flushQueued = true
+                later(STREAM_PUBLISH_MS - since, ::flushHeld)
+            }
+            return
+        }
         lastStreamPublishAt = now
         publish()
     }
 
-    fun streamDelta(text: String) { if (!streaming) streamStart(); buffer.append(text); publishThrottled() }
+    private fun flushHeld() {
+        flushQueued = false
+        if (textHeld && streaming) publishThrottled()
+    }
+
+    fun streamDelta(text: String) {
+        if (!streaming) streamStart()
+        replyFinished = false
+        buffer.append(text)
+        publishThrottled()
+    }
+
+    // ---- A second reply inside one turn (12-28) -----------------------------------------
+    // A steer that arrives during the last words has no tool result to ride on, so Hermes 1.0
+    // runs it as a follow-up under the SAME turn: one `message.start`, both replies' deltas with
+    // nothing between them, one `message.complete` holding only the second reply. Folding that
+    // text over the buffer threw the first reply away. What marks the seam is the run starting
+    // over: the usage of a finished call, then `agent.step` back at iteration 1.
+    /** Usage came in since the last streamed words: the call that wrote them is finished. */
+    private var replyFinished = false
+    /** This turn's steers no tool result has carried yet, by local row id. */
+    private val steerEchoes = ArrayList<String>()
+
+    fun usageReported() { if (streaming && buffer.isNotBlank()) replyFinished = true }
+
+    /** `agent.step`. True when a new reply began, and the one before it was kept as its own row. */
+    fun agentStep(iteration: Int): Boolean {
+        if (!streaming || iteration != 1 || !replyFinished || buffer.isBlank()) return false
+        sealBuffer()
+        seatSteers()
+        publish()
+        return true
+    }
+
+    /** Echo a steer the gateway took: under the prompt for now, and between the two replies if
+     *  it turns out to get one of its own ([agentStep]) — where the transcript files it. */
+    fun steered(text: String) {
+        val id = localUserMessage(text)
+        if (streaming) steerEchoes += id
+    }
+
+    private fun seatSteers() {
+        val said = local.filter { it.id in steerEchoes }
+        steerEchoes.clear()
+        if (said.isEmpty()) return
+        local = local - said.toSet()
+        said.forEach { items += TurnItem.Said(seq++, it.content) }
+    }
+
+    /** The seam without its marks (a gateway that sends no `agent.step`): a steer still waiting,
+     *  and a final text that is only the end of what streamed. */
+    private fun splitAtFinal(finalText: String) {
+        val fin = finalText.trim()
+        val all = buffer.toString().trimEnd()
+        if (steerEchoes.isEmpty() || fin.isEmpty() || all.length <= fin.length || !all.endsWith(fin)) return
+        buffer = StringBuilder(all.dropLast(fin.length))
+        if (buffer.isBlank()) return
+        sealBuffer()
+        seatSteers()
+        buffer.append(fin)
+    }
 
     fun streamReasoning(text: String) {
         if (!streaming) streamStart()
@@ -408,6 +530,7 @@ internal class SessionStore(
         } else {
             items += TurnItem.Tool(seq++, done) // start frame lost (reconnect); still show it
         }
+        steerEchoes.clear() // a waiting steer goes in with this result
         publish()
     }
 
@@ -453,14 +576,17 @@ internal class SessionStore(
         update: (chat.keryx.core.model.Delegation) -> chat.keryx.core.model.Delegation,
     ) {
         val prev = flying[key] ?: chat.keryx.core.model.Delegation(key = key)
-        val next = update(prev)
+        var next = update(prev)
+        if (next.running && key !in flying) next = flyingAgain(key, next)
         if (next.running) {
             flying[key] = next
         } else {
             // Record every landing, including one whose flight we missed (a reconnect
-            // mid-delegation still gets the completion, and it is still news).
+            // mid-delegation still gets the completion, and it is still news). One row per
+            // helper: a helper that flew again lands again under the same id, and two rows
+            // with one key are one list item too many.
             flying.remove(key)
-            local = local + Message(
+            local = local.filterNot { it.id == "wing-$key" } + Message(
                 id = "wing-$key",
                 roomId = storedId,
                 sender = SenderType.HERMES,
@@ -471,6 +597,106 @@ internal class SessionStore(
         }
         publish()
     }
+
+    /**
+     * A helper we saw land is flying again: Hermes picked it back up (a restart, a provider
+     * limit) or the agent gave it a follow-up — it keeps its `subagent_id` either way. Its
+     * landed row gives way to the flying card, which carries the trail it already had and one
+     * more [chat.keryx.core.model.Delegation.resumedTimes]. A key we never saw land is just new.
+     */
+    private fun flyingAgain(
+        key: String,
+        next: chat.keryx.core.model.Delegation,
+    ): chat.keryx.core.model.Delegation {
+        val landed = local.lastOrNull { it.id == "wing-$key" }
+            ?.delegations?.firstOrNull { it.key == key } ?: return next
+        local = local.filterNot { it.id == "wing-$key" }
+        // Asked for here (a follow-up) or not (Hermes picking it back up): same fact on the
+        // wire, told apart only by whether this phone just asked.
+        val asked = askedFollowUp.remove(key)
+        return next.copy(
+            trail = if (next.trail.isEmpty()) landed.trail else next.trail,
+            taskIndex = landed.taskIndex,
+            taskCount = landed.taskCount,
+            goal = next.goal.ifBlank { landed.goal },
+            resumedTimes = landed.resumedTimes + if (asked) 0 else 1,
+            followUps = landed.followUps + if (asked) 1 else 0,
+            parentId = next.parentId.ifBlank { landed.parentId },
+            delegationId = next.delegationId.ifBlank { landed.delegationId },
+            origin = landed.origin,
+            summary = "",
+            durationSeconds = null,
+        )
+    }
+
+    /** Helpers this phone just asked a follow-up of; their next flight is that answer. */
+    private val askedFollowUp = HashSet<String>()
+
+    /** Keryx sent [key] a follow-up: when it flies again, count it as one, not as a resume. */
+    fun markFollowUp(key: String) {
+        askedFollowUp += key
+    }
+
+    /** Stand down flying helpers [which] picks, without a landing row — for client-started
+     *  work whose answer arrives as its own row (`/refine` → the review summary). */
+    fun standDown(which: (chat.keryx.core.model.Delegation) -> Boolean) {
+        val gone = flying.filterValues(which).keys
+        if (gone.isEmpty()) return
+        gone.forEach { flying.remove(it) }
+        publish()
+    }
+
+    /**
+     * The gateway's own account of this chat's helpers (`subagent.list`), read when the chat is
+     * attached — a cold open, a reconnect, a restart of this process. Until now a wing existed
+     * only if this phone heard its frames, so every reconnect stood the flying ones down for
+     * good and a background failure that landed while we were away was never seen at all.
+     *
+     * [live] is authoritative for what runs NOW: each is folded into the wing we hold (its
+     * trail kept) or added, and a gateway-named wing it no longer lists has finished somewhere
+     * we couldn't hear — it stands down, and its landing or the batch report says how. [failed]
+     * become landed red wings, unless a row already describes the same task (by goal, the one
+     * vocabulary a report, a live landing and the failed store share).
+     */
+    fun rehydrateCrew(
+        live: List<chat.keryx.core.model.Delegation>,
+        failed: List<chat.keryx.core.model.CrewFailure>,
+    ) {
+        val listed = live.mapTo(HashSet()) { it.key }
+        var changed = false
+        flying.keys.filter { k -> flying[k]?.hasGatewayId == true && k !in listed }
+            .forEach { flying.remove(it); changed = true }
+        for (d in live) {
+            val held = flying[d.key]
+            val merged = chat.keryx.core.protocol.CrewWire.mergeLive(held, d)
+                .let { if (held == null) flyingAgain(d.key, it) else it }
+            if (merged != held) { flying[d.key] = merged; changed = true }
+        }
+        if (failed.isNotEmpty()) {
+            val shown = (hydratedMessages + local).asSequence()
+                .flatMap { it.delegations.asSequence() }
+                .map { it.goal.trim() }.filter { it.isNotBlank() }.toHashSet()
+            val ids = local.mapTo(HashSet()) { it.id }
+            for (f in failed.reversed()) { // the store is newest first; the transcript reads down
+                val id = "wing-${f.delegation.key}"
+                val goal = f.delegation.goal.trim()
+                if (id in ids || (goal.isNotBlank() && goal in shown)) continue
+                local = local + Message(
+                    id = id,
+                    roomId = storedId,
+                    sender = SenderType.HERMES,
+                    content = "",
+                    timestamp = f.atMs.takeIf { it > 0 } ?: System.currentTimeMillis(),
+                    delegations = listOf(f.delegation),
+                )
+                changed = true
+            }
+        }
+        if (changed) publish()
+    }
+
+    /** Whether any helper is flying here — the roster poll's reason to keep going. */
+    val hasFlyingWings: Boolean get() = flying.isNotEmpty()
 
     fun streamComplete(
         finalText: String,
@@ -484,6 +710,7 @@ internal class SessionStore(
         val now = System.currentTimeMillis()
         // A turn that completes without a start frame (reconnect mid-turn) still needs a name.
         if (turnTag == 0L) turnTag = now
+        splitAtFinal(finalText)
         // Same ids the overlay wore while it streamed: the fold is the SAME rows settling,
         // and a row that changes its key is a row the list fades out beside its own copy.
         val folded = items.map { itemMessage(it, LiveTurnIds.item(turnTag, it.seq), now) }
@@ -518,6 +745,7 @@ internal class SessionStore(
         local = local + thoughtMsg + folded + finMsg
         val settledId = (finMsg.lastOrNull() ?: folded.lastOrNull { it.content.isNotBlank() })?.id
         items.clear(); buffer = StringBuilder(); turnTag = 0L
+        replyFinished = false; steerEchoes.clear()
         reasonBuf = StringBuilder(); reasonStartedAt = 0L; reasonEndedAt = 0L
         publish()
         return settledId
@@ -544,6 +772,7 @@ internal class SessionStore(
         streaming = false
         agentTyping.value = false
         items.clear(); buffer = StringBuilder(); turnTag = 0L
+        replyFinished = false; steerEchoes.clear()
         reasonBuf = StringBuilder(); reasonStartedAt = 0L; reasonEndedAt = 0L
     }
 
@@ -576,6 +805,14 @@ internal class SessionStore(
         )
         publish()
         return id
+    }
+
+    /** Is [text] already this chat's newest user message: an echo of mine from the last two
+     *  minutes, or the last saved user row (a reattach replays a turn the history already has)? */
+    fun alreadyShowsUserText(text: String): Boolean {
+        val now = System.currentTimeMillis()
+        if (local.any { it.sender == SenderType.ME && it.content.trim() == text && now - it.timestamp < 120_000 }) return true
+        return hydratedRows.lastOrNull { it.role == "user" }?.content?.trim() == text
     }
 
     fun dropLocal(id: String) {
@@ -680,6 +917,7 @@ internal class SessionStore(
     }
 
     private fun publish() {
+        textHeld = false
         if (items.isEmpty()) itemRows.clear()
         val overlay = if (streaming) buildList {
             val now = System.currentTimeMillis()

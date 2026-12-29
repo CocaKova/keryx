@@ -21,7 +21,7 @@
     <string name="p2_story_stopped">%1$s は問題にぶつかり、停止しました</string>
     <string name="p2_story_working">%1$s が作業中です</string>
     <string name="p2_story_last_sign">最後の応答 %1$s</string>
-    <string name="p2_story_waiting_dependency">別のミッションが終わるのを待っています</string>
+    <string name="p2_story_waiting_dependency">別のタスクが終わるのを待っています</string>
     <string name="p2_story_paused_moment">一時停止中。自動で再開します</string>
     <string name="p2_story_paused">一時停止中</string>
     <string name="p2_story_ready">準備完了。次に %1$s が引き受けます</string>
@@ -49,7 +49,7 @@
     <string name="p2_story_ev_timed_out">時間切れ</string>
     <string name="p2_story_ev_gave_up">何度か試して断念</string>
     <string name="p2_story_ev_reclaimed">停止して順番待ちに戻す</string>
-    <string name="p2_story_ev_dependency">別のミッション待ち</string>
+    <string name="p2_story_ev_dependency">別のタスク待ち</string>
     <string name="p2_story_ev_assigned">引き渡し</string>
     <string name="p2_story_ev_commented">メモを追加</string>
     <string name="p2_story_ev_edited">編集</string>
@@ -149,7 +149,7 @@
     <string name="p2_core_effort_ultra">ウルトラ</string>
     <string name="p2_core_err_generic">ゲートウェイとの通信中に問題が発生しました。</string>
     <string name="p2_core_err_404">ゲートウェイはこの機能を提供していません（HTTP 404）。keryx-stream プラグインが必要です。有効になっているか、Hermes Link の URL がそれを指しているか確認してください。</string>
-    <string name="p2_core_err_auth">ゲートウェイがサインインを拒否しました（HTTP %1$d）。設定 → ゲートウェイ からもう一度サインインしてください。</string>
+    <string name="p2_core_err_auth">ゲートウェイがサインインを拒否しました（HTTP %1$d）。設定 → 接続 からもう一度サインインしてください。</string>
     <string name="p2_core_err_server">ゲートウェイでエラーが発生しました（HTTP %1$d）。詳細はゲートウェイのログにあります。</string>
     <string name="p2_core_err_no_host">ゲートウェイが見つかりません。接続（Tailscale を使っているならそれも）を確認してください。</string>
     <string name="p2_core_err_refused">ゲートウェイが応答しません。Hermes は起動していますか？</string>

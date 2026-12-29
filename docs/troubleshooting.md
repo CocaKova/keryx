@@ -8,26 +8,34 @@ if you have not seen a turn render at all.
 
 **Cause:** the host firewall does not forward to the bound port, or the app is dialing a loopback
 address that means nothing on mobile data. A `127.0.0.1` bind answers locally and to nothing else.
-**Fix:** bind the gateway on its LAN address or on `0.0.0.0`, open the API-server port in the firewall,
-and put that host-and-port in the Gateway URL field. On a tailnet, the usual shape is Tailscale Serve
+**Fix:** bind the gateway on its LAN address or on `0.0.0.0`, open its port in the firewall (`9119` by default),
+and use that host and port as the gateway's address. On a tailnet, the usual shape is Tailscale Serve
 in front of a loopback bind, so the app dials the Serve hostname and Serve proxies to the local port.
-**How to confirm:** `curl -s -H "Authorization: Bearer <key>" http://<host>:8642/health` from a machine
-on the same network, then from the phone via **Test link** in Settings → Hermex Link. A version line in
-both means the path is good.
+**How to confirm:** open `http://<host>:9119` in the phone's browser. Hermes' own page or its sign-in means
+the path is good. For the plugin's address, use **Test link** in Settings › Connection › Hermes Link.
 
 ### The WebSocket is accepted, then dies with a 403
 
 **Cause:** two possible, and the wire looks the same from the client. Code `401`/`403` is an upgrade
 rejected before accept; `4401`/`4403` is the server accepting and then closing. Both come from the
 credential or the Host boundary.
-**Fix:** check the API key exactly (no trailing newline from the paste), then the URL form. A gated
+**Fix:** sign in again from Settings › Connection. If your gateway uses an API key, check it exactly (no trailing newline from the paste), then the URL form. A gated
 gateway on hermes ≥ 0.20.5 rejects the legacy token by design and wants a ticket, which the app mints
 itself at `POST /api/auth/ws-ticket`; the sign-in is RFC 8252 loopback, the same flow the desktop uses.
 The `Host` header the HTTP client derives from the dialed URL must match the gateway's bound host.
 **How to confirm:** a 401/403 from **Test link** is the credential; a 404 on a `/keryx/*` route is a
 missing plugin, not a bad key.
 
-### The app connects but no text streams in
+### Schedule, Tasks or another page is empty or missing
+
+**Cause:** on Keryx 3.1 and older, these needed keryx-stream or Hermes' API server.
+**Fix:** update Keryx to 3.2. Signed in straight to the gateway, they come from the gateway itself. Over
+Matrix they still need the plugin; see [gateway-setup.md](gateway-setup.md). Code needs the plugin on both.
+**How to confirm:** the Schedule door is in the drawer, and Tasks loads.
+
+### Over Matrix, no text streams in
+
+This is about the Matrix connection. Signed in straight to the gateway, text streams without a plugin.
 
 **Cause:** no live tier-1 subscriber, so the room only ever carries the single committed message. The
 usual reasons, in order of likelihood: the keryx-stream plugin is not installed on that gateway, the
@@ -36,16 +44,15 @@ something other than this app.
 **Fix:** install and enable the plugin ([gateway-setup.md](gateway-setup.md)), then flip the toggle on
 and probe. A one-shot `hermes chat` turn has no side-channel by design and will read as committed-only
 even on a fully installed gateway; that is not a fault.
-**How to confirm:** the top-bar link-health dot. It breathes while tokens flow, dims when idle, and goes
+**How to confirm:** the dot under the chat's title. It beats while text arrives, is steady when idle, and turns
 red when the gateway is unreachable.
 
-### After a `hermes update`, streaming stopped but chat still works
+### After a `hermes update`, streaming over Matrix or Code stopped, but chat still works
 
-**Cause:** the update rewrote the core tree under the plugin, so the inserted hooks are gone. Chat on
-the plain surface is fine; only the `/keryx/*` half went quiet.
-**Fix:** re-run the plugin's installer, then `hermes gateway restart`. The plugin is a normal Hermes
-plugin, so `hermes plugins enable keryx-stream` again if the list lost it.
-**How to confirm:** the panels that vanished come back, and a long answer starts arriving token by token.
+**Cause:** the plugin isn't loaded on the new version. It may be off, or no longer compatible.
+**Fix:** `hermes plugins list` shows which. Update the plugin, run `hermes plugins enable keryx-stream` if the
+list lost it, then `hermes gateway restart`.
+**How to confirm:** **Test link** answers, and what was missing comes back.
 
 ### A plugin does not load at all
 
@@ -57,8 +64,8 @@ follow its note. Then restart the gateway.
 
 ### A second client stole the live stream
 
-**Cause:** only one WebSocket client may own a session's event transport. Another one that resumed or
-submitted on the same session took it from the phone, so the phone's own subscription is now idle.
+**Cause:** on a Hermes older than 1.0, only one client may own a session's live events. Another one that
+resumed or submitted on the same session took them from the phone. Hermes 1.0 sends them to every client.
 **Fix:** reopen the app. A fresh process re-attaches and the next turn streams again.
 **How to confirm:** the ring and the flight plan refresh again with the tokens.
 

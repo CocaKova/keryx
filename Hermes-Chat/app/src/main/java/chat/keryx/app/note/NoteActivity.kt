@@ -176,30 +176,34 @@ class NoteActivity : androidx.fragment.app.FragmentActivity() {
         )
     }
 
-    /** Send and finish; a failure keeps the sheet open with the words still in it. */
+    /**
+     * Send and finish; a failure keeps the sheet open with the words still in it. The send runs on
+     * the app's scope, not this activity's: the sheet finishes the moment it is left, and a note
+     * sent a beat before switching away was cancelled with it, silently.
+     */
     private fun send(room: RoomProfile, text: String) {
         val app = application as KeryxApp
         sending.value = true
-        lifecycleScope.launch {
+        app.appScope.launch {
             val result = runCatching {
-                withContext(Dispatchers.IO) {
-                    if (!app.isDirectTransport) app.matrixService.restore(allowInsecure = app.settingsRepository.allowInsecure)
-                    app.transport.sendMessage(room.id, text.trim())
-                }
+                if (!app.isDirectTransport) app.matrixService.restore(allowInsecure = app.settingsRepository.allowInsecure)
+                app.transport.sendMessage(room.id, text.trim())
             }
-            sending.value = false
-            result
-                .onSuccess {
-                    // Still a system Toast (2.16 moved the app onto KeryxSnack): this activity
-                    // finishes below, and only a Toast outlives the window it came from.
-                    Toast.makeText(this@NoteActivity, getString(R.string.note_sent_to, room.name), Toast.LENGTH_SHORT).show()
-                    // The card on the home screen now has a newer last line: yours.
-                    KeryxWidget.refresh(this@NoteActivity)
-                    finish()
-                }
-                .onFailure { e ->
-                    Toast.makeText(this@NoteActivity, e.message?.take(120) ?: getString(R.string.note_send_failed), Toast.LENGTH_LONG).show()
-                }
+            withContext(Dispatchers.Main) {
+                sending.value = false
+                // Still a system Toast (2.16 moved the app onto KeryxSnack), from the app: this
+                // activity may be gone by now, and only a Toast outlives the window it came from.
+                result
+                    .onSuccess {
+                        Toast.makeText(app, app.getString(R.string.note_sent_to, room.name), Toast.LENGTH_SHORT).show()
+                        // The card on the home screen now has a newer last line: yours.
+                        KeryxWidget.refresh(app)
+                        if (!isFinishing && !isDestroyed) finish()
+                    }
+                    .onFailure { e ->
+                        Toast.makeText(app, e.message?.take(120) ?: app.getString(R.string.note_send_failed), Toast.LENGTH_LONG).show()
+                    }
+            }
         }
     }
 

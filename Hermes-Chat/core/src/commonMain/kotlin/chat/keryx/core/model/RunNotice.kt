@@ -22,6 +22,9 @@ data class RunActivity(
      *  read as the agent having gone back to thinking while another is still out. */
     val running: List<RunningTool> = emptyList(),
     val toolsDone: Int = 0,
+    /** The calls already counted in [toolsDone], newest last and bounded: a repeated
+     *  `tool.complete` (a replay, a reconnect) must not count the same call twice. */
+    val doneIds: List<String> = emptyList(),
 ) {
     enum class Phase { THINKING, WRITING, TOOL }
 
@@ -32,6 +35,9 @@ data class RunActivity(
 }
 
 object RunActivities {
+
+    /** How many counted call ids a run remembers (see [RunActivity.doneIds]). */
+    private const val DONE_IDS_MAX = 64
 
     /**
      * [prev] moved by one gateway event. Returns [prev] ITSELF when nothing the shade shows
@@ -56,10 +62,15 @@ object RunActivities {
         "tool.complete" -> {
             val id = toolId.ifBlank { toolName }
             val left = prev.running.filterNot { it.toolId == id || (it.toolId == it.name && it.name == toolName) }
-            prev.copy(
+            // A call that was out counts; one never seen start counts once by its id; a call
+            // already counted (a duplicate complete) changes nothing.
+            val counts = left.size < prev.running.size || id !in prev.doneIds
+            if (!counts) prev
+            else prev.copy(
                 phase = if (left.isEmpty()) RunActivity.Phase.THINKING else RunActivity.Phase.TOOL,
                 running = left,
                 toolsDone = prev.toolsDone + 1,
+                doneIds = (prev.doneIds - id + id).takeLast(DONE_IDS_MAX),
             )
         }
         else -> prev
@@ -89,6 +100,26 @@ object RunActivities {
         windowMs: Long,
         awaitingUser: Boolean,
     ): Boolean = a.running.isEmpty() && !awaitingUser && now - lastFrameAt > windowMs
+
+    /**
+     * A run silent past the window, whatever it has out. This is when the gateway gets asked:
+     * [isStalled] alone left a run whose tool never reported back (its `tool.complete` and the
+     * turn's end both lost) up for good, counting, with nobody ever checking on it.
+     */
+    fun isQuiet(now: Long, lastFrameAt: Long, windowMs: Long, awaitingUser: Boolean): Boolean =
+        !awaitingUser && now - lastFrameAt > windowMs
+
+    /**
+     * Whether to seal a quiet run, given the gateway's word on its session ([gatewayStatus], see
+     * [gatewayStillWorking]; null = it could not be asked).
+     *
+     * The gateway is the authority when it answers: still at work there, the run stays, tool or
+     * no tool; idle or gone there, the run is over, even with a tool the phone still thinks is
+     * out. When it cannot be asked, silence decides, but only for a run with nothing out: a long
+     * tool call is legitimately silent, and is never cut on a guess.
+     */
+    fun sealQuiet(a: RunActivity, gatewayStatus: String?): Boolean =
+        if (gatewayStatus == null) a.running.isEmpty() else !gatewayStillWorking(gatewayStatus)
 
     /**
      * The gateway's own word on a run gone quiet, from its `session.active_list` status: true =
@@ -157,12 +188,12 @@ object RunNotices {
         if (ordered.size == 1) {
             val s = ordered.first()
             val plan = s.plan?.takeIf { it.total > 0 && !it.allDone }
-            val step = plan?.active?.let { CoreWords.t(Phrase.RUN_STEP, plan.done + 1, plan.total, it.content).take(LINE_MAX) }
+            val step = plan?.active?.let { CoreWords.t(Phrase.RUN_STEP, plan.done + 1, plan.total, it.content).safeTake(LINE_MAX) }
             val tally = s.activity.toolsDone.takeIf { it > 0 }?.let { CoreWords.n(CountPhrase.RUN_TOOL_CALLS, it) }
             return RunNotice(
                 title = "${Heralds.SIGIL} " + if (s.agent.isNotBlank()) CoreWords.t(Phrase.RUN_AGENT_WORKING, s.agent) else CoreWords.t(Phrase.RUN_WORKING_IN, s.session),
                 subText = s.session.takeIf { s.agent.isNotBlank() && it != s.agent }.orEmpty(),
-                text = RunActivities.line(s.activity).take(LINE_MAX),
+                text = RunActivities.line(s.activity).safeTake(LINE_MAX),
                 lines = listOfNotNull(step, tally),
                 sessionId = s.sessionId,
                 colorKey = s.colorKey,
@@ -171,7 +202,7 @@ object RunNotices {
                 planTotal = plan?.total ?: 0,
             )
         }
-        val lines = ordered.map { "${it.agent.ifBlank { it.session }} — ${RunActivities.line(it.activity)}".take(LINE_MAX) }
+        val lines = ordered.map { "${it.agent.ifBlank { it.session }} — ${RunActivities.line(it.activity)}".safeTake(LINE_MAX) }
         return RunNotice(
             title = "${Heralds.SIGIL} " + CoreWords.n(CountPhrase.RUN_AGENTS_WORKING, ordered.size),
             text = lines.last(),

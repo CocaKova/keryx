@@ -22,7 +22,7 @@
     <string name="p2_story_stopped">%1$s เจอปัญหาและหยุดแล้ว</string>
     <string name="p2_story_working">%1$s กำลังทำงานนี้</string>
     <string name="p2_story_last_sign">ส่งสัญญาณล่าสุด %1$s</string>
-    <string name="p2_story_waiting_dependency">รอภารกิจอื่นเสร็จก่อน</string>
+    <string name="p2_story_waiting_dependency">รองานอื่นเสร็จก่อน</string>
     <string name="p2_story_paused_moment">หยุดสักครู่ จะทำต่อเอง</string>
     <string name="p2_story_paused">หยุดชั่วคราว</string>
     <string name="p2_story_ready">พร้อมแล้ว %1$s จะหยิบไปทำถัดไป</string>
@@ -50,7 +50,7 @@
     <string name="p2_story_ev_timed_out">หมดเวลา</string>
     <string name="p2_story_ev_gave_up">ล้มเลิกหลังลองหลายครั้ง</string>
     <string name="p2_story_ev_reclaimed">หยุดและนำกลับเข้าคิว</string>
-    <string name="p2_story_ev_dependency">รอภารกิจอื่น</string>
+    <string name="p2_story_ev_dependency">รองานอื่น</string>
     <string name="p2_story_ev_assigned">ส่งต่อแล้ว</string>
     <string name="p2_story_ev_commented">เพิ่มโน้ตแล้ว</string>
     <string name="p2_story_ev_edited">แก้ไขแล้ว</string>
@@ -151,7 +151,7 @@
     <string name="p2_core_effort_ultra">อัลตรา</string>
     <string name="p2_core_err_generic">เกิดข้อผิดพลาดขณะติดต่อกับเกตเวย์</string>
     <string name="p2_core_err_404">เกตเวย์ไม่รองรับสิ่งนี้ (HTTP 404) ต้องใช้ปลั๊กอิน keryx-stream ตรวจสอบว่าเปิดใช้งานอยู่และ URL ของ Hermes Link ชี้ไปที่มัน</string>
-    <string name="p2_core_err_auth">เกตเวย์ปฏิเสธการลงชื่อเข้าใช้ (HTTP %1$d) ลงชื่อเข้าใช้อีกครั้งจาก การตั้งค่า → เกตเวย์</string>
+    <string name="p2_core_err_auth">เกตเวย์ปฏิเสธการลงชื่อเข้าใช้ (HTTP %1$d) ลงชื่อเข้าใช้อีกครั้งจาก การตั้งค่า → การเชื่อมต่อ</string>
     <string name="p2_core_err_server">เกตเวย์เกิดข้อผิดพลาด (HTTP %1$d) บันทึกของเกตเวย์จะบอกว่าเกิดอะไรขึ้น</string>
     <string name="p2_core_err_no_host">หาเกตเวย์ไม่พบ ตรวจสอบการเชื่อมต่อของคุณ (และ Tailscale ถ้าใช้อยู่)</string>
     <string name="p2_core_err_refused">เกตเวย์ไม่ตอบสนอง Hermes ทำงานอยู่หรือเปล่า</string>

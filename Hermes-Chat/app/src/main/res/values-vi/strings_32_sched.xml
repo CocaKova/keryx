@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sched32_pane_today">Hôm nay</string>
+    <string name="sched32_pane_jobs">Tác vụ</string>
+    <string name="sched32_next_up">Sắp tới</string>
+    <string name="sched32_run_now">Chạy %1$s ngay</string>
+    <string name="sched32_new">Mới</string>
+    <string name="sched32_today">Hôm nay</string>
+    <string name="sched32_on">Bật</string>
+    <string name="sched32_off">Tắt</string>
+    <string name="sched32_unit_min">phút</string>
+    <string name="sched32_unit_hour">giờ</string>
+    <string name="sched32_unit_day">ngày</string>
+    <string name="sched32_didnt_finish">%1$s chưa hoàn tất</string>
+    <string name="sched32_didnt_finish_short">Chưa hoàn tất</string>
+    <string name="sched32_fix">Sửa</string>
+    <string name="sched32_ran">Đã chạy</string>
+    <string name="sched32_running">Đang chạy</string>
+    <string name="sched32_more">Hiện thêm %d</string>
+    <string name="sched32_quiet_day">Hôm nay chưa có gì chạy, và không còn gì khác đến hạn.</string>
+    <string name="sched32_from_jobs">Mới từ các tác vụ của bạn</string>
+    <string name="sched32_see_all">Xem tất cả</string>
+</resources>

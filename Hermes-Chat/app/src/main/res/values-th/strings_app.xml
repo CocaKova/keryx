@@ -29,7 +29,7 @@
     <string name="app_link_ok">Hermes Link ใช้ได้ — %1$s</string>
     <string name="app_link_failed">Hermes Link ล้มเหลว: %1$s</string>
     <string name="app_connection_error">การเชื่อมต่อผิดพลาด</string>
-    <string name="app_link_up_api_down">Hermes Link ทำงานอยู่ แต่เซิร์ฟเวอร์ API ของ Hermes ที่อยู่เบื้องหลังไม่ได้ทำงาน ภารกิจและการรันจึงโหลดไม่ได้ ตั้งค่า API_SERVER_ENABLED=true และ API_SERVER_KEY ใน ~/.hermes/.env แล้วรีสตาร์ตเกตเวย์</string>
+    <string name="app_link_up_api_down">Hermes Link ทำงานอยู่ แต่เซิร์ฟเวอร์ API ของ Hermes ที่อยู่เบื้องหลังไม่ได้ทำงาน งานและตารางเวลาจึงโหลดไม่ได้ ตั้งค่า API_SERVER_ENABLED=true และ API_SERVER_KEY ใน ~/.hermes/.env แล้วรีสตาร์ตเกตเวย์</string>
 
     <string name="app_pinned">ปักหมุดแล้ว</string>
     <string name="app_pinned_named">ปักหมุด “%1$s” แล้ว</string>
@@ -131,11 +131,13 @@
     <string name="app_export_unreadable">ไฟล์ที่ส่งออกอ่านไม่ได้</string>
 
     <string name="app_unsaved">นำออกจากที่บันทึกไว้แล้ว</string>
-    <string name="app_saved">เก็บไว้แล้ว — ดูได้ในคลังเก็บ</string>
+    <string name="app_saved">เก็บไว้แล้ว — ดูได้ในค้นหา</string>
     <string name="app_pet_adopt_failed">รับเลี้ยง %1$s ไม่ได้</string>
 
     <string name="app_channel_messages">ข้อความ</string>
     <string name="app_channel_messages_desc">ข้อความใหม่จากเอเจนต์ Hermes และห้องของคุณ</string>
+    <string name="app_channel_messages_locked">ข้อความ (เปิดล็อกแอปอยู่)</string>
+    <string name="app_channel_messages_locked_desc">ข้อความใหม่ขณะเปิดล็อกแอป หน้าจอล็อกจะแสดงว่าใครเขียน แต่ไม่แสดงว่าเขียนอะไร</string>
     <string name="app_notify_you">คุณ</string>
     <string name="app_notify_title_failed">%1$s · รอบล้มเหลว</string>
     <string name="app_notify_reply">ตอบกลับ</string>
@@ -150,8 +152,8 @@
     <string name="app_channel_runs">เอเจนต์กำลังทำงาน</string>
     <string name="app_channel_runs_desc">บรรทัดสถานะแบบเงียบขณะเอเจนต์ทำงาน: กำลังทำอะไรและนานเท่าไร</string>
     <string name="app_notify_stop">หยุด</string>
-    <string name="app_channel_missions">ภารกิจ</string>
-    <string name="app_channel_missions_desc">ภารกิจที่เสร็จ ติดขัด หรือล้มเลิกบนบอร์ดของเอเจนต์</string>
+    <string name="app_channel_missions">งาน</string>
+    <string name="app_channel_missions_desc">งานที่เสร็จ ติดขัด หรือล้มเลิกบนบอร์ดของเอเจนต์</string>
 
     <string name="app_push_checking">กำลังตรวจหาข้อความ…</string>
     <string name="app_notify_sending_text">กำลังส่ง: %1$s</string>
@@ -222,51 +224,44 @@
     <string name="app_tour_drawer_text">เซสชันของคุณและส่วนอื่นๆ ของ Keryx อยู่หลังปุ่มนี้</string>
     <string name="app_tour_lenses_title">สิ่งที่รอคุณ</string>
     <string name="app_tour_lenses_text">กรองรายการให้เหลือเซสชันที่รอคุณ กำลังทำงาน หรือยังไม่อ่าน</string>
-    <string name="app_tour_missions_title">ภารกิจ</string>
+    <string name="app_tour_missions_title">งาน</string>
     <string name="app_tour_missions_text">มอบงานที่ยาวกว่าให้เอเจนต์เป็นการ์ดบนบอร์ด มันจะทำไปทีละใบและถามเมื่อต้องการคุณ</string>
-    <string name="app_tour_runs_title">การรัน</string>
-    <string name="app_tour_runs_text">งานตามกำหนดเวลา และผลของการรันแต่ละครั้ง</string>
+    <string name="app_tour_runs_title">ตารางเวลา</string>
+    <string name="app_tour_runs_text">รายการตั้งเวลา และผลของการรันแต่ละครั้ง</string>
     <string name="app_tour_bots_title">บอท</string>
     <string name="app_tour_bots_text">โปรไฟล์อื่นๆ ของเอเจนต์ แต่ละตัวมีความจำ ทักษะ และแชทเป็นของตัวเอง</string>
-    <string name="app_tour_archive_title">คลังเก็บ</string>
+    <string name="app_tour_archive_title">ค้นหา</string>
     <string name="app_tour_archive_text">ทุกอย่างที่เคยพูด ค้นหาได้บนโทรศัพท์ แม้เกตเวย์จะล่ม</string>
-    <string name="app_tour_gateway_title">เกตเวย์ของคุณ</string>
-    <string name="app_tour_gateway_text_demo">เมื่อใช้ Hermes ของคุณเอง ส่วนนี้จะแสดงการเชื่อมต่อ โมเดล และเวอร์ชัน ทุกอย่างที่เพิ่งเห็นทำงานเหมือนกันบนเกตเวย์จริง: เชื่อมต่อของคุณแล้วใช้ได้ทันที</string>
-    <string name="app_tour_gateway_text">การเชื่อมต่อ โมเดล และเวอร์ชันของ Hermes แตะเพื่อเปิดเกตเวย์ ส่วนรูปเฟืองเปิดการตั้งค่า ซึ่งมีทัวร์นี้อยู่ด้วย</string>
-    <string name="app_tour_gateway_text_direct">การเชื่อมต่อ โมเดล และเวอร์ชันของ Hermes แตะเพื่อเปิดเกตเวย์ ส่วนรูปเฟืองเปิดการตั้งค่า ซึ่งมีทัวร์นี้อยู่ด้วย มี Hermes มากกว่าหนึ่งตัวไหม เพิ่มแล้วสลับไปมาได้ที่นี่</string>
+    <string name="app_tour_gateway_title">การเชื่อมต่อของคุณ</string>
+    <string name="app_tour_gateway_text_demo">เมื่อใช้ Hermes ของคุณเอง ส่วนนี้จะแสดงการเชื่อมต่อและโมเดล ทุกอย่างที่เพิ่งเห็นทำงานเหมือนกันบนเกตเวย์จริง: เชื่อมต่อของคุณแล้วใช้ได้ทันที</string>
+    <string name="app_tour_gateway_text">เอเจนต์ของคุณและการเชื่อมต่อ แตะที่นี่เพื่อเปิดหน้าของเอเจนต์ ส่วนการตั้งค่าอยู่ในแถบด้านล่าง ซึ่งมีทัวร์นี้ด้วย</string>
+    <string name="app_tour_gateway_text_direct">การเชื่อมต่อและโมเดล แตะที่นี่เพื่อเปิดหน้าของเอเจนต์ ส่วนการตั้งค่าอยู่ในแถบด้านล่าง ซึ่งมีทัวร์นี้ด้วย มี Hermes มากกว่าหนึ่งตัวไหม เพิ่มแล้วสลับไปมาได้ที่นี่</string>
     <string name="app_tour_cta_connect">เชื่อมต่อเกตเวย์ของคุณ</string>
     <string name="app_tour_cta_add_gateway">เพิ่มเกตเวย์</string>
 
-    <string name="app_whatsnew_title">มีอะไรใหม่ใน Keryx 3.0</string>
+    <string name="app_whatsnew_title">มีอะไรใหม่ใน Keryx 3.2</string>
     <string name="app_whatsnew_text">ดูสั้นๆ ว่ามีอะไรเปลี่ยน ข้ามได้ถ้าต้องการ: ยังดูได้ใน การตั้งค่า › เกี่ยวกับ</string>
-    <string name="app_whatsnew_point_title">ถามว่าอะไรอยู่ตรงไหน</string>
-    <string name="app_whatsnew_point_text">ถามเอเจนต์ว่า \"งานตามกำหนดเวลาของฉันอยู่ที่ไหน\" แล้วมันจะชี้ไปที่ตำแหน่งนั้นได้บนโทรศัพท์เลย เกตเวย์ของคุณต้องมี keryx-stream 0.6 ขึ้นไป</string>
-    <string name="app_whatsnew_memory_title">ความจำของแชท</string>
-    <string name="app_whatsnew_memory_text">วงแหวนข้างโมเดลตอนนี้บอกว่าแชทนี้ยังรับคำตอบได้อีกกี่ครั้ง และจะแสดงเฉพาะเมื่อจำเป็น แตะเพื่อดูว่าอะไรใช้พื้นที่อยู่</string>
-    <string name="app_whatsnew_drawer_title">ลิ้นชักแบบใหม่</string>
-    <string name="app_whatsnew_drawer_text_direct">แต่ละแชทมีสีและสัญลักษณ์ของตัวเอง วงแหวนบอกว่าแชทไหนกำลังทำงาน และตัวกรองเหล่านี้ช่วยกรองรายการให้เหลือสิ่งที่รอคุณ</string>
-    <string name="app_whatsnew_drawer_text">แต่ละแชทมีสีและสัญลักษณ์ของตัวเอง และวงแหวนบอกว่าแชทไหนกำลังทำงาน</string>
-    <string name="app_whatsnew_cards_title">การ์ดด้วยภาษาง่ายๆ</string>
-    <string name="app_whatsnew_cards_text">การ์ดภารกิจตอนนี้เปิดมาพร้อมสถานการณ์ปัจจุบันและสิ่งเดียวที่ต้องทำต่อ รายละเอียดทางเทคนิคยังอยู่ในส่วนรายละเอียด</string>
-    <string name="app_whatsnew_look_title">หน้าตาและการอัปเดต</string>
-    <string name="app_whatsnew_look_text_direct">การตั้งค่า › รูปลักษณ์ มีสไตล์การคิดแบบใหม่และห้าวิธีในการเปลี่ยนแชท ถ้าใช้ keryx-stream รุ่นล่าสุด แผงอัปเดตของเกตเวย์ให้คุณเลือกรุ่น Stable หรือ Edge หากต้องการเพิ่ม Hermes อีกตัว ให้รัน hermes keryx pair บนเครื่องนั้นแล้วสแกนโค้ด</string>
-    <string name="app_whatsnew_look_text">การตั้งค่า › รูปลักษณ์ มีสไตล์การคิดแบบใหม่และห้าวิธีในการเปลี่ยนแชท ทัวร์และคำแนะนำต่างๆ อยู่ใน การตั้งค่า › เกี่ยวกับ</string>
-    <string name="app_whatsnew_more_text">แต่ละพื้นที่จำได้ว่าคุณอยู่ตรงไหน และชิปจะพาคุณกลับหลังแวะไปที่อื่น ล็อกสกิลเพื่อไม่ให้เอเจนต์เปลี่ยนแปลงได้ โหมดสว่างและโหมดมืดเก็บสีของตัวเองแยกกัน</string>
-    <string name="app_whatsnew_more_title">เรื่องเล็ก ๆ</string>
-    <string name="app_whatsnew_board_text">การ์ดอยู่ในเลนที่ปัดสลับไปมาได้แล้ว และคุณมีบอร์ดได้มากกว่าหนึ่งบอร์ด</string>
-    <string name="app_whatsnew_board_title">มิชชันบนบอร์ด</string>
-    <string name="app_tour_bot_lights_text">แตะบอตเพื่อเปิดแชตของมัน หรือกดค้างเพื่อจัดการ วงแหวนที่กะพริบเหมือนหายใจแปลว่ากำลังทำงาน</string>
+    <string name="app_whatsnew_text_direct">Keryx ใช้งานกับ Hermes 1.0 ได้แล้ว และส่วนใหญ่ไม่ต้องติดตั้งอะไรเพิ่มใน Hermes อีก ดูส่วนที่เหลือแบบสั้นๆ ได้ที่นี่ และกลับมาดูได้ใน การตั้งค่า › เกี่ยวกับ</string>
+    <string name="app_whatsnew_open_title">คำตอบบนหน้าโดยตรง</string>
+    <string name="app_whatsnew_open_text">ถ้าคุณไม่เคยเลือกสไตล์ ตอนนี้คำตอบจะแสดงบนหน้าโดยไม่มีบับเบิล และจะเห็นหน้าของเอเจนต์ขณะทำงาน สไตล์ที่คุณเลือกไว้จะยังเหมือนเดิม ทั้งหมดอยู่ใน การตั้งค่า › รูปลักษณ์: สไตล์บับเบิล และ แอนิเมชันการโหลด</string>
+    <string name="app_whatsnew_under_title">ไฟล์และผู้ช่วย</string>
+    <string name="app_whatsnew_under_text">รูปภาพ หน้าเว็บ และโมเดล 3 มิติที่เอเจนต์สร้างจะแสดงใต้คำตอบเอง ผู้ช่วยที่เอเจนต์ส่งออกไปก็แสดงตรงนั้นด้วย แตะผู้ช่วยเพื่อดูว่ากำลังทำอะไร ส่วน ทีม จะแสดงผู้ช่วยทั้งหมด และอยู่ในลิ้นชักตลอดเวลาที่ยังมีผู้ช่วยทำงานอยู่</string>
+    <string name="app_whatsnew_buttons_title">ปุ่มของคุณเอง</string>
+    <string name="app_whatsnew_buttons_text">กดค้างที่สิ่งที่คุณเคยขอ แล้วแตะ ปุ่ม ครั้งต่อไปจะสั่งซ้ำได้โดยไม่ต้องใช้เอเจนต์ หากต้องการเปิดปุ่มของคุณ ให้กดค้างที่หน้าเล็กๆ ข้างชื่อโมเดล</string>
+    <string name="app_whatsnew_names_title">ชื่อใหม่</string>
+    <string name="app_whatsnew_names_text">การรัน เปลี่ยนเป็น ตารางเวลา, ภารกิจ เป็น งาน, คลังเก็บ เป็น ค้นหา, อู่เรือ เป็น โค้ด และ เกตเวย์ เป็น การเชื่อมต่อ กดค้างที่แถวในรายการเพื่อดูว่าทำอะไรกับแถวนั้นได้อีก</string>
+    <string name="app_tour_bot_lights_text">แตะบอตเพื่อเปิดแชตของมัน หรือกดค้างเพื่อจัดการ บอตที่กำลังทำงานจะอยู่ก่อน</string>
     <string name="app_tour_bot_lights_title">บอตของคุณ</string>
 
-    <string name="app_hint_missions_title">ภารกิจ</string>
+    <string name="app_hint_missions_title">งาน</string>
     <string name="app_hint_missions_text">งานที่ยาวกว่าอยู่ที่นี่ในรูปแบบการ์ด เอเจนต์จะรับไปทำทีละใบ และการ์ดที่ต้องการคุณจะขึ้นไปอยู่บนสุด แตะ + เพื่อมอบงาน</string>
-    <string name="app_hint_runs_title">การรัน</string>
-    <string name="app_hint_runs_text">งานตามกำหนดเวลา เช่น สรุปข่าวตอนเช้าหรือการตรวจทุกคืน ผลของการรันแต่ละครั้งจะมาที่นี่ ขอเอเจนต์ให้ตั้งให้ได้</string>
+    <string name="app_hint_runs_title">ตารางเวลา</string>
+    <string name="app_hint_runs_text">รายการที่ตั้งเวลาไว้ เช่น สรุปข่าวตอนเช้าหรือการตรวจทุกคืน ผลของการรันแต่ละครั้งจะมาที่นี่ ขอเอเจนต์ให้ตั้งให้ได้</string>
     <string name="app_hint_bots_title">บอท</string>
     <string name="app_hint_bots_text">บอทแต่ละตัวคือโปรไฟล์ของ Hermes มีความจำ ทักษะ และแชทของตัวเอง เปิดตัวหนึ่งเพื่อคุย หรือรวมหลายตัวไว้ในแชทกลุ่ม</string>
-    <string name="app_hint_gateway_title">เกตเวย์ของคุณ</string>
-    <string name="app_hint_gateway_text">สถานะของ Hermes ที่คุณเชื่อมต่ออยู่ และสิ่งที่อยู่เบื้องหลัง: โมเดลและการตั้งค่า งาน ทักษะ ความจำ และเครื่องมือ</string>
-    <string name="app_hint_tapin_title">Tap-In</string>
+    <string name="app_hint_gateway_title">การเชื่อมต่อของคุณ</string>
+    <string name="app_hint_gateway_text">สถานะของ Hermes ที่คุณเชื่อมต่ออยู่ และสิ่งที่อยู่เบื้องหลัง: โมเดลและการตั้งค่า ตารางเวลา ทักษะ ความจำ และเครื่องมือ</string>
+    <string name="app_hint_tapin_title">ดูมันทำงาน</string>
     <string name="app_hint_tapin_text">เอเจนต์ขณะทำงาน แบบเต็มจอ: กำลังคิดอะไร เครื่องมือที่ใช้ และผู้ช่วยที่ส่งออกไป คุณกำกับมันจากที่นี่ได้ด้วย</string>
     <string name="app_hint_artifact_title">หน้าที่เอเจนต์สร้าง</string>
     <string name="app_hint_artifact_text">รายงาน ม็อกอัป และหน้าที่เอเจนต์เขียนจะเปิดที่นี่บนโทรศัพท์ บันทึกหรือแชร์ได้ด้วยปุ่มด้านบน</string>
@@ -282,4 +277,54 @@
     <string name="app_bulk_restored">กู้คืนแล้ว: %1$d</string>
     <string name="app_bulk_deleted">ลบแล้ว: %1$d</string>
     <string name="app_bulk_failed">%1$d รายการไม่สำเร็จ %2$s</string>
+    <string name="app_crew_followed_up">ขอเพิ่มเติมจาก %1$s แล้ว — คำตอบจะมาในแชตนี้</string>
+    <string name="app_crew_paused">ผู้ช่วยใหม่ถูกพักไว้ ผู้ช่วยที่ทำงานอยู่จะทำงานให้เสร็จ</string>
+    <string name="app_crew_unpaused">ส่งผู้ช่วยใหม่ออกไปได้อีกครั้ง</string>
+    <plurals name="app_crew_landed">
+        <item quantity="other">ผู้ช่วย %d รายทำเสร็จแล้ว</item>
+    </plurals>
+    <string name="app_crew_landed_failed">%1$s · ล้มเหลว %2$d ราย</string>
+    <string name="app_helper_refine_goal">กำลังปรับปรุงความจำและทักษะ</string>
+    <plurals name="h37_helpers">
+        <item quantity="other">ผู้ช่วย %d ตัว</item>
+    </plurals>
+    <plurals name="h37_helpers_working">
+        <item quantity="other">ผู้ช่วย %d ตัวกำลังทำงาน</item>
+    </plurals>
+    <plurals name="h37_steps">
+        <item quantity="other">%d ขั้นตอน</item>
+    </plurals>
+    <string name="h37_done">เสร็จ %d</string>
+    <string name="h37_review">รีวิว</string>
+    <string name="h37_fan_out">แตะเพื่อกางออก</string>
+    <string name="h37_braid_again">ถักรวมอีกครั้ง</string>
+    <string name="h37_picked_up">กลับมาทำต่อ</string>
+    <string name="h37_crew">ทีม</string>
+    <string name="h37_unfold">แตะเพื่อกาง</string>
+    <string name="h37_ask_more">ถามเพิ่ม</string>
+    <string name="h37_asked">ถาม %1$s: %2$s</string>
+    <string name="h37_asked_helper">ผู้ช่วย</string>
+    <string name="h37_crew_pause">หยุดผู้ช่วยใหม่ชั่วคราว</string>
+    <string name="h37_crew_pause_sub">ตัวที่ทำงานอยู่จะทำงานให้เสร็จ</string>
+    <string name="h37_crew_empty">ตอนนี้ไม่มีผู้ช่วยทำงานอยู่</string>
+    <string name="h37_crew_untitled">แชต</string>
+    <string name="h37_crew_working">กำลังทำงาน %d</string>
+    <string name="h37_crew_waiting">กำลังรอ %d</string>
+    <string name="h37_crew_waits">กำลังรอผู้ช่วยของตัวเอง</string>
+    <string name="h37_crew_stop_all">หยุดผู้ช่วยทั้งหมด</string>
+    <string name="h37_crew_stop_all_sub">ถามก่อน</string>
+    <string name="h37_crew_stop_all_body">แต่ละตัวจะหยุดตรงที่ทำอยู่ แชตที่ส่งไปจะทำต่อด้วยสิ่งที่ได้มาจนถึงตอนนี้</string>
+    <string name="h37_crew_stopped_all">หยุดผู้ช่วยทั้งหมดแล้ว</string>
+    <string name="h37_crew_read">อ่าน</string>
+    <string name="h37_crew_done_in">เสร็จใน %1$s</string>
+    <string name="h37_crew_open_chat">เปิดแชตทั้งหมดของผู้ช่วยนี้</string>
+    <string name="h37_crew_no_answer">ไม่ได้ทิ้งคำตอบที่เขียนไว้</string>
+    <string name="h37_crew_stop_all_title">หยุดผู้ช่วยทั้งหมดไหม</string>
+    <string name="h37_crew_stopped_some">หยุดผู้ช่วยแล้ว %1$d จาก %2$d ตัว ที่เหลือทำงานเสร็จแล้วหรือเป็นของแอปอื่น</string>
+    <string name="app_mission_done">งานเสร็จแล้ว</string>
+    <string name="app_mission_blocked">งานติดขัด รอคุณ</string>
+    <string name="app_mission_paused">งานหยุดชั่วคราว</string>
+    <string name="app_mission_gave_up">งานล้มเลิกแล้ว</string>
+    <string name="app_mission_blocked_ask">งานติดขัด ต้องการบางอย่างจากคุณ</string>
+    <string name="widget_locked_open">ล็อกอยู่ · เปิด Keryx เพื่ออ่าน</string>
 </resources>

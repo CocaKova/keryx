@@ -84,8 +84,8 @@ internal fun HeraldsList(
 
     var editing by remember { mutableStateOf<String?>(null) }
 
-    Spacer(Modifier.height(14.dp))
-    KeryxSectionHeader(stringResource(R.string.settings_heralds), modifier = Modifier.padding(bottom = 6.dp))
+    Spacer(Modifier.height(KeryxSpacing.l))
+    KeryxSectionHeader(stringResource(R.string.settings_heralds), modifier = Modifier.padding(bottom = KeryxSpacing.s))
     Text(
         stringResource(R.string.settings_heralds_blurb),
         color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -105,7 +105,7 @@ internal fun HeraldsList(
                 .padding(vertical = 8.dp),
         ) {
             HeraldSigil(light, fontSize = KeryxType.titleLarge)
-            Spacer(Modifier.width(10.dp))
+            Spacer(Modifier.width(KeryxSpacing.m))
             Column(modifier = Modifier.weight(1f)) {
                 Text(key, fontSize = KeryxType.bodyLarge, fontWeight = FontWeight.Medium, color = light.accent)
                 Text(
@@ -142,7 +142,7 @@ internal fun HeraldsList(
                     Text(stringResource(R.string.settings_herald_reset))
                 }
             }
-            Spacer(Modifier.height(10.dp))
+            Spacer(Modifier.height(KeryxSpacing.m))
         }
     }
 }
@@ -216,12 +216,12 @@ fun ColorPickerPanel(
             drawCircle(Color.hsv(hue, sat, bright), radius = 9.dp.toPx(), center = selPos)
             drawCircle(Color.White, radius = 9.dp.toPx(), center = selPos, style = androidx.compose.ui.graphics.drawscope.Stroke(2.dp.toPx()))
         }
-        Spacer(Modifier.height(10.dp))
+        Spacer(Modifier.height(KeryxSpacing.m))
 
         // ── Brightness ──
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(stringResource(R.string.settings_brightness), fontSize = KeryxType.micro, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Spacer(Modifier.width(10.dp))
+            Spacer(Modifier.width(KeryxSpacing.m))
             Slider(
                 value = bright,
                 onValueChange = { bright = it; emitHsv() },
@@ -235,7 +235,7 @@ fun ColorPickerPanel(
         }
 
         // ── Exact color: hex in, swatches for quick starts ──
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(KeryxSpacing.s)) {
             OutlinedTextField(
                 value = hexText,
                 onValueChange = { raw ->
@@ -286,6 +286,9 @@ private fun Color.same(other: Color) = (toArgb() and 0xFFFFFF) == (other.toArgb(
 @Composable
 internal fun AccentPalettes(accent: Color, accent2: Color, onPick: (Color, Color) -> Unit) {
     val picked = ACCENT_PALETTES.firstOrNull { (_, a, b) -> a.same(accent) && b.same(accent2) }
+    // 3.2: the new pair spreads over the page from the circle you pressed.
+    val ink = LocalInkReveal.current
+    val haptics = LocalKeryxHaptics.current
     Column(Modifier.fillMaxWidth()) {
         androidx.compose.foundation.lazy.LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             items(ACCENT_PALETTES.size) { i ->
@@ -303,7 +306,7 @@ internal fun AccentPalettes(accent: Color, accent2: Color, onPick: (Color, Color
                         .padding(ring + 2.dp)
                         .clip(CircleShape)
                         .background(Brush.linearGradient(0.5f to a, 0.5f to b))
-                        .clickable(interactionSource = source, indication = androidx.compose.material3.ripple()) { onPick(a, b) },
+                        .clickable(interactionSource = source, indication = androidx.compose.material3.ripple()) { haptics.commit(); ink.change { onPick(a, b) } },
                 ) {}
             }
         }
@@ -311,7 +314,7 @@ internal fun AccentPalettes(accent: Color, accent2: Color, onPick: (Color, Color
             picked?.first?.let { stringResource(it) } ?: stringResource(R.string.settings_palette_own),
             fontSize = KeryxType.caption,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(top = 6.dp),
+            modifier = Modifier.padding(top = KeryxSpacing.s),
         )
     }
 }
@@ -325,6 +328,7 @@ internal fun AccentRow(label: String, current: Color, onSelected: (Color) -> Uni
     var custom by remember { mutableStateOf(false) }
     val presets = SWATCHES
     val isPreset = presets.any { it.same(current) }
+    val ink = LocalInkReveal.current
     Column(Modifier.fillMaxWidth()) {
         Text(label, fontWeight = FontWeight.SemiBold, fontSize = KeryxType.bodyLarge)
         Spacer(Modifier.height(8.dp))
@@ -337,7 +341,7 @@ internal fun AccentRow(label: String, current: Color, onSelected: (Color) -> Uni
                         .size(30.dp)
                         .clip(CircleShape)
                         .background(c)
-                        .clickable { onSelected(c); custom = false },
+                        .clickable { ink.change { onSelected(c) }; custom = false },
                 ) {
                     androidx.compose.animation.AnimatedVisibility(on, enter = keryxPop(), exit = keryxVanish()) {
                         Box(Modifier.size(10.dp).clip(CircleShape).background(contrastColorFor(c)))

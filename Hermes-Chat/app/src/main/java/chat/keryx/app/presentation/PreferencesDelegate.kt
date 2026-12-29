@@ -34,7 +34,10 @@ class PreferencesDelegate(private val settings: SettingsRepository) {
         settings.whatsNewSeen = chat.keryx.app.presentation.tour.KeryxTour.WHATS_NEW_RELEASE
     }
 
-    private val _isDarkTheme = MutableStateFlow<Boolean?>(null) // null = system default
+    // null = system default. Seeded from the saved choice, so Light or Dark survives a restart.
+    private val _isDarkTheme = MutableStateFlow<Boolean?>(
+        when (settings.themeMode) { "dark" -> true; "light" -> false; else -> null }
+    )
     val isDarkTheme: StateFlow<Boolean?> = _isDarkTheme.asStateFlow()
 
     private val _accentColor = MutableStateFlow<Color>(
@@ -118,6 +121,7 @@ class PreferencesDelegate(private val settings: SettingsRepository) {
 
     fun toggleTheme(isDark: Boolean?) {
         _isDarkTheme.value = isDark
+        settings.themeMode = when (isDark) { true -> "dark"; false -> "light"; null -> "system" }
     }
 
     /** Set the accent of the mode being looked at (3.0): each mode keeps its own pair. */

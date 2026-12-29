@@ -41,7 +41,7 @@ class SettingsRepositoryImpl(
             "pinned_cron_jobs", "bot_seen_at", "pinned_bots", "mission_events_cursor",
             "gateway_url", "gateway_api_key",
             // A model key (`provider|model`) means nothing across gateways: the sticky model
-            // pinned a fresh Ascent session to Spark 1's 27B (device-caught 2026-09-06).
+            // pinned a fresh session on another gateway to a 27B model (device-caught 2026-09-06).
             "recent_models",
         )
         private val GATEWAY_CREDENTIALS = listOf(
@@ -308,11 +308,11 @@ class SettingsRepositoryImpl(
         set(value) = prefs.edit().putBoolean("haptics_enabled", value).apply()
 
     override var animationStyle: String
-        get() = prefs.getString("animation_style", "Caduceus") ?: "Caduceus"
+        get() = prefs.getString("animation_style", "Mascot") ?: "Mascot"
         set(value) = prefs.edit().putString("animation_style", value).apply()
 
     override var bubbleStyle: String
-        get() = prefs.getString("bubble_style", "Gilded") ?: "Gilded"
+        get() = prefs.getString("bubble_style", "Open") ?: "Open"
         set(value) = prefs.edit().putString("bubble_style", value).apply()
 
     override var roomTransition: String
@@ -341,6 +341,9 @@ class SettingsRepositoryImpl(
     override var accentColor2Hex: String
         get() = prefs.getString("accent_color2_hex", "#8B5CF6") ?: "#8B5CF6"
         set(value) = prefs.edit().putString("accent_color2_hex", value).apply()
+    override var themeMode: String
+        get() = prefs.getString("theme_mode", "system") ?: "system"
+        set(value) = prefs.edit().putString("theme_mode", value).apply()
     override var accentColorHexLight: String?
         get() = prefs.getString("accent_color_hex_light", null)
         set(value) = prefs.edit().putString("accent_color_hex_light", value).apply()
@@ -410,6 +413,10 @@ class SettingsRepositoryImpl(
     override var cronSeenIds: Set<String>
         get() = prefs.getStringSet(ledgerKey("cron_seen_ids"), emptySet()) ?: emptySet()
         set(value) = prefs.edit().putStringSet(ledgerKey("cron_seen_ids"), value).apply()
+
+    override var heldReads: Set<String>
+        get() = prefs.getStringSet(ledgerKey("held_reads"), emptySet()) ?: emptySet()
+        set(value) = prefs.edit().putStringSet(ledgerKey("held_reads"), value).apply()
 
     override var joinedCronSessions: Set<String>
         get() = prefs.getStringSet(ledgerKey("joined_cron_sessions"), emptySet()) ?: emptySet()

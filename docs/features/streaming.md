@@ -1,6 +1,7 @@
 # Streaming
 
-The dual-tier design, what travels on each wire, and how to read the frames. For the install steps
+How live text reaches a Matrix room, what travels on each wire, and how to read the frames. **Signed in
+straight to the gateway, you need none of this:** text streams over that connection, on a stock Hermes. For the install steps
 see [gateway-setup.md](../gateway-setup.md); the vocabulary lives in [concepts.md](../concepts.md).
 
 ## Why two tiers
@@ -12,7 +13,7 @@ side-channel still sees a normal single message.
 
 ## Tier 1, the side-channel
 
-A transient SSE subscription on the gateway's API server, opened right before the command is sent and
+A transient SSE subscription on the keryx-stream plugin, opened right before the command is sent and
 closed once the final Matrix event has synced. One URL, per turn and per room:
 
 ```
@@ -70,7 +71,7 @@ Four rules are load-bearing:
 4. A child's raw assistant text is dropped; a phone on a transient socket cannot drink from a watch
    window. The `thinking` and `progress` kinds carry the activity line instead.
 
-`sub` frames also bring the cost numbers the wings show: `duration_seconds`, `input_tokens`,
+`sub` frames also bring the numbers a helper's line shows: `duration_seconds`, `input_tokens`,
 `output_tokens`, `api_calls`, `tool_count`, and the `summary` a completed child returned.
 
 ### Coalescing
@@ -104,6 +105,6 @@ Both of these read as "no live stream" and neither is a fault.
 
 ## A Hermes update can drop it
 
-The plugin is installed on top of the core tree. A `hermes update` or reinstall rewrites that tree,
-so after one, re-run the plugin's installer and `hermes gateway restart`. The app still works during
-that window, on committed turns only. The full sequence is in [gateway-setup.md](../gateway-setup.md).
+A `hermes update` can leave the plugin incompatible with the new version. `hermes plugins list` says so.
+Update the plugin, enable it again if needed, and run `hermes gateway restart`. The app still works in
+the meantime; over Matrix, each reply arrives whole. The full sequence is in [gateway-setup.md](../gateway-setup.md).

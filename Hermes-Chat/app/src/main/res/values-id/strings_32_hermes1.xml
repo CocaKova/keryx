@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="h1_err_context_full_title">Chat ini terlalu panjang</string>
+    <string name="h1_err_context_full_body">Chat ini terlalu panjang untuk model. Padatkan agar bisa lanjut, atau mulai chat baru.</string>
+    <string name="h1_err_truncated_title">Balasan terpotong</string>
+    <string name="h1_err_truncated_body">Balasan mencapai batas panjang model dan berhenti di tengah jalan.</string>
+    <string name="h1_err_rate_limited_title">Terlalu banyak permintaan</string>
+    <string name="h1_err_rate_limited_body">Penyedia model meminta jeda. Coba lagi sebentar lagi.</string>
+    <string name="h1_err_provider_down_title">Model sedang sibuk</string>
+    <string name="h1_err_provider_down_body">Server model tidak merespons saat ini.</string>
+    <string name="h1_err_network_title">Koneksi terputus</string>
+    <string name="h1_err_network_body">Hermes kehilangan koneksi ke model di tengah jalan.</string>
+    <string name="h1_err_tls_title">Koneksi tidak tepercaya</string>
+    <string name="h1_err_tls_body">Hermes tidak bisa memverifikasi sertifikat server model, jadi tidak terhubung.</string>
+    <string name="h1_err_auth_title">Masuk lagi</string>
+    <string name="h1_err_auth_body">Penyedia model tidak menerima info masuk atau kuncinya.</string>
+    <string name="h1_err_billing_title">Kredit habis</string>
+    <string name="h1_err_billing_body">Akun ini kehabisan kredit untuk model ini.</string>
+    <string name="h1_err_usage_window_title">Batas pemakaian tercapai</string>
+    <string name="h1_err_usage_window_body">Batas paket ini sudah habis untuk sekarang. Batasnya akan pulih sendiri.</string>
+    <string name="h1_err_free_tier_title">Paket gratis tidak bisa membantu</string>
+    <string name="h1_err_free_tier_body">Paket gratis tidak bisa menerima permintaan ini.</string>
+    <string name="h1_err_model_unavailable_title">Model ini tidak tersedia</string>
+    <string name="h1_err_model_unavailable_body">Nama modelnya salah, atau akun ini tidak bisa memakainya.</string>
+    <string name="h1_err_policy_blocked_title">Permintaan diblokir</string>
+    <string name="h1_err_policy_blocked_body">Sebuah kebijakan di jalur menuju model menolak permintaan ini.</string>
+    <string name="h1_err_bad_response_title">Balasannya tidak masuk akal</string>
+    <string name="h1_err_bad_response_body">Model mengirim kembali sesuatu yang tidak bisa dipakai Hermes.</string>
+    <string name="h1_err_session_busy_title">Masih sibuk</string>
+    <string name="h1_err_session_busy_body">Chat ini masih mengerjakan hal lain.</string>
+    <string name="h1_err_session_unconfirmed_title">Belum pasti terkirim</string>
+    <string name="h1_err_session_unconfirmed_body">Pesanmu mungkin sudah menunggu dalam antrean. Tunggu sebentar sebelum mengirim lagi.</string>
+    <string name="h1_err_session_not_owned_title">Chat ini ada di tempat lain</string>
+    <string name="h1_err_session_not_owned_body">Chat ini dijalankan oleh Hermes lain, jadi tidak bisa dilanjutkan di sini.</string>
+    <string name="h1_err_cron_read_only_title">Chat ini milik pekerjaan terjadwal</string>
+    <string name="h1_err_cron_read_only_body">Hanya pekerjaannya yang berjalan di sini. Lanjutkan di chat baru.</string>
+    <string name="h1_err_read_only_title">Chat ini hanya bisa dibaca</string>
+    <string name="h1_err_read_only_body">Chat ini bisa dibaca, tetapi tidak bisa dilanjutkan.</string>
+    <string name="h1_err_workspace_missing_title">Folder chat ini sudah tidak ada</string>
+    <string name="h1_err_workspace_missing_body">Folder tempat chat ini bekerja telah dipindahkan atau dihapus.</string>
+    <string name="h1_err_credentials_changed_title">Kuncinya berubah</string>
+    <string name="h1_err_credentials_changed_body">Kunci yang dipakai saat chat ini dimulai sudah berubah. Chat baru memakai kunci yang sekarang.</string>
+    <string name="h1_err_local_runtime_down_title">Model lokal tidak berjalan</string>
+    <string name="h1_err_local_runtime_down_body">Model di mesin ini berhenti atau masih dimulai.</string>
+    <string name="h1_err_agent_init_title">Agen tidak bisa dimulai</string>
+    <string name="h1_err_agent_init_body">Hermes tidak bisa memulai agen untuk giliran ini.</string>
+    <string name="h1_err_disk_full_title">Disk penuh</string>
+    <string name="h1_err_disk_full_body">Mesin tempat Hermes berjalan kehabisan ruang.</string>
+    <string name="h1_err_no_reply_title">Tidak ada balasan</string>
+    <string name="h1_err_no_reply_body">Giliran berakhir tanpa ada balasan yang sampai ke ponsel ini.</string>
+    <string name="h1_err_unknown_title">Terjadi masalah</string>
+    <string name="h1_err_unknown_body">Giliran ini tidak selesai.</string>
+
+    <string name="h1_fix_compress">Padatkan</string>
+    <string name="h1_fix_continue">Lanjutkan</string>
+    <string name="h1_fix_retry">Coba lagi</string>
+    <string name="h1_fix_new_chat">Chat baru</string>
+    <string name="h1_fix_sign_in">Masuk</string>
+    <string name="h1_fix_choose_model">Pilih model</string>
+    <string name="h1_fix_wait_until">Coba lagi pukul %1$s</string>
+    <string name="h1_details">Detail</string>
+
+    <string name="h1_refused_notice">Filter keamanan menolak pesan ini, jadi model tidak pernah melihatnya.</string>
+
+    <string name="h1_approval_access">Akses folder</string>
+    <string name="h1_approval_network">Akses situs</string>
+    <string name="h1_approval_access_read">Agen ingin membaca file di folder ini.</string>
+    <string name="h1_approval_access_read_write">Agen ingin membaca dan mengubah file di folder ini.</string>
+    <string name="h1_approval_network_body">Agen ingin mengakses situs ini.</string>
+    <string name="h1_approval_reason_hint">Kenapa tidak? (opsional)</string>
+
+    <string name="h1_queue_paused">Pesan dalam antrean dijeda</string>
+    <string name="h1_queue_resume">Lanjutkan</string>
+    <string name="h1_queue_resume_failed">Tidak bisa melanjutkan antrean: %1$s</string>
+
+    <string name="h1_cron_bar">Chat ini milik pekerjaan terjadwal.</string>
+    <string name="h1_cron_continue">Lanjutkan di chat baru</string>
+    <string name="h1_cron_sheet_body">Chat baru dimulai dengan laporan dari proses ini.</string>
+    <string name="h1_cron_note_hint">Tambahkan catatan (opsional)</string>
+    <string name="h1_cron_go">Lanjutkan</string>
+    <string name="h1_cron_failed">Tidak bisa memulai chat baru: %1$s</string>
+
+    <plurals name="h1_worked_seconds">
+        <item quantity="other">Bekerja selama %d dtk</item>
+    </plurals>
+    <plurals name="h1_worked_minutes">
+        <item quantity="other">Bekerja selama %d mnt</item>
+    </plurals>
+    <plurals name="h1_worked_steps">
+        <item quantity="other">Menyelesaikan %d langkah</item>
+    </plurals>
+    <string name="h1_fold_open">Tampilkan langkah</string>
+    <string name="h1_fold_close">Sembunyikan langkah</string>
+
+    <plurals name="h1_config_problems">
+        <item quantity="other">config.yaml punya %d masalah</item>
+    </plurals>
+    <plurals name="h1_config_errors">
+        <item quantity="other">%d galat</item>
+    </plurals>
+    <plurals name="h1_config_warnings">
+        <item quantity="other">%d peringatan</item>
+    </plurals>
+    <string name="h1_config_error">Galat</string>
+    <string name="h1_config_warning">Peringatan</string>
+</resources>

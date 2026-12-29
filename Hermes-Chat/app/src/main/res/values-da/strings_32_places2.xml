@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="place32_group_knows">Hvad den ved</string>
+    <string name="place32_group_uses">Hvad den kan bruge</string>
+    <string name="place32_group_runs">Hvordan den kører</string>
+    <string name="place32_agent_settings">Agentindstillinger</string>
+    <string name="place32_agent_settings_sub">Telemetri, forslag, seneste chat</string>
+    <string name="place32_new_chat">Ny chat</string>
+    <string name="place32_idle">Ledig</string>
+    <string name="place32_working">Arbejder</string>
+    <string name="place32_notifications">Notifikationer</string>
+    <string name="place32_alerts">Advarsler</string>
+    <string name="place32_alerts_off">Ingen ekstra advarsler</string>
+    <string name="place32_privacy_lock">Privatliv og lås</string>
+    <string name="place32_connection_matrix">%1$s · Matrix</string>
+    <string name="place32_phone_shared">%1$d af %2$d delt</string>
+    <string name="place32_phone_none">Intet delt</string>
+    <string name="place32_settings_footer">Alt om selve agenten (model, hukommelse, færdigheder, sjæl) findes på dens side. Indstillinger handler kun om appen.</string>
+    <string name="place32_link_title">Hermes Link (livestream)</string>
+    <string name="place32_hermes_agent">Hermes-agent</string>
+</resources>

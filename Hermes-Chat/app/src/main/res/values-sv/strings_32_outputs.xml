@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="outputs32_more">+%1$d till</string>
+    <string name="outputs32_triangles">%1$s trianglar</string>
+    <string name="outputs32_model_cd">3D-modell %1$s</string>
+    <string name="outputs32_model_unreadable">Det gick inte att läsa modellen</string>
+    <string name="outputs32_tap_to_play">Tryck för att spela</string>
+    <string name="outputs32_fetching">Hämtar…</string>
+    <string name="outputs32_too_big">För stor för förhandsvisning</string>
+</resources>

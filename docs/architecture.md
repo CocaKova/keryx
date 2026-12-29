@@ -35,10 +35,10 @@ notification plumbing, the local index.
 | | Matrix door | Direct door |
 |---|---|---|
 | Client | Trixnity Matrix SDK | OkHttp WebSocket + OkHttp REST |
-| Endpoint | the homeserver's `/_matrix` client API | `WS /api/ws` and the API server on :8642 |
+| Endpoint | the homeserver's `/_matrix` client API | `WS /api/ws` and `/api/*`, on Hermes' web server (:9119 by default) |
 | Row | room | session |
 | Nouns | Quick Rooms, Rooms | Pinned, Sessions |
-| Carries | rooms, council hues, MSC2530 media | projects, runs, bots, the hub panels |
+| Carries | rooms, council hues, MSC2530 media | projects, schedule, tasks, bots, helpers, the agent's page |
 | Auth | homeserver login, optional E2EE | token or ticket, Bearer on REST |
 
 Both feed the same view model, so the chat floor renders one way. The door decides the nouns through
@@ -83,18 +83,22 @@ is 120 messages, matching the desktop's tail page.
 
 ## The plugin's surface
 
-The side-channel is a separate, transient SSE subscription on the same API server, so a turn's live
-bytes do not compete with the room's sync. `GET /keryx/stream?platform=matrix&chat_id=<room>` opens it,
+The side-channel is a separate, transient SSE subscription on keryx-stream's own server, so a turn's live
+bytes do not compete with the room's sync. Only the Matrix door streams through it. `GET /keryx/stream?platform=matrix&chat_id=<room>` opens it,
 `event: stop` closes it. Frame alphabet and rules: [streaming.md](features/streaming.md).
 
-The rest of `/keryx/*` is a curated REST surface for the panels: `capabilities`, `commands`, `config`,
+The rest of `/keryx/*` is a curated REST surface. Pages ask in this one vocabulary whichever road answers:
+`LinkRoads` sends a request to the signed-in gateway or to the plugin, and `PlainHermes` translates it to the
+gateway's stock routes (`/api/cron/jobs`, `/api/plugins/kanban/*`, `/api/sessions`, `/api/skills`,
+`/api/tools/toolsets`, `/api/logs`, `pet.*` on the socket). Stock goes first, the plugin first only where it
+knows more, and a change is never sent twice. The plugin's own list: `capabilities`, `commands`, `config`,
 `config/raw`, `reasoning`, `logs`, `brains`, `brain`, `toolsets`, `skills` plus `skill-trash`,
 `sessions/prune`, `pet`, `pets`, `pet/select`, `pet/thumb`, and the `kanban` family. It speaks two
 error dialects, `{"error":{"message":…}}` and a bare `{"error":"…"}`; both surface as one message
 string, with structured extras (`needsForce`, `httpStatus`) riding on the exception so callers branch
 on a flag rather than sniffing text. A 404 on a route hides its panel.
 
-The Run Console speaks only the *stock* API-server surface, so it works with no plugin at all:
+The Run Console speaks only the *stock* API-server surface, so it needs that server switched on but no plugin:
 `POST /v1/runs`, `GET /v1/runs/{id}`, `GET /v1/runs/{id}/events` (SSE, unnamed events with an `event`
 field inside the JSON), `.../approval`, `.../stop`, plus the session dialect
 `POST /api/sessions/{id}/chat/stream` (named events, a different vocabulary). Both dialects normalize
@@ -104,36 +108,38 @@ re-subscribe after a drop misses what came between and the recovery path is a st
 
 ## One turn, end to end
 
-**Direct door, plugin present.**
+**Direct door.** No plugin involved.
 
-1. The view model opens the per-turn SSE subscription (or finds it already open).
-2. `prompt.submit` with the text and the session id; the ack says `streaming`.
-3. `reasoning` and `delta` frames render into a live tail row; `tool` frames fill the theater rail and
-   the wings; `segment` marks a boundary; `status` drives the working banner, which is held open-ended
-   across a compaction and re-armed when the compaction ends.
-4. `usage` fills the context ring.
-5. `stop` hands over: the app holds its overlay until the committed event lands, then swaps in one
-   byte-exact pass. A dropped socket without a stop is a `StreamLost`, and the run may still be going,
-   so the recovery is a status poll.
+1. The socket is already open.
+2. `prompt.submit` carries the text, the session id, the bot it is for and a send id of its own. The ack
+   says `streaming`.
+3. `reasoning.*` and `message.delta` events render into a live tail row; `tool.*` events fill the tool rows
+   and the helpers; `status.update` and the running tool drive the line under the chat's title.
+4. `message.complete` ends the turn and fills the context ring. The finished message takes over from the
+   live row in one pass.
 
-**Matrix door, plugin present.** Same shape, but the committed half is the room's single final
-message and the `event` ids come from the Matrix sync. The side-channel is keyed by room id, so
-`chat_id` is the room.
+**Matrix door, plugin present.**
 
-**No plugin.** One committed message per turn, rendered by the same parser, minus the durations and
-verdicts the wire would have carried. The instruments that need plugin routes stay dark.
+1. The view model opens the per-turn SSE subscription, keyed by room id, then sends the message to the room.
+2. `reasoning`, `delta`, `tool`, `segment` and `status` frames draw the turn; `usage` fills the context ring.
+3. `stop` hands over: the app holds its overlay until the room's single final message lands, then swaps in
+   one pass. A dropped socket without a stop is a `StreamLost`, and the run may still be going, so the
+   recovery is a status poll.
 
-**A turn started elsewhere.** The phone's subscription is idle for it, so the tail-follow loop reads the
-session's pulse instead: a grown count is a re-read, a shrank count is a new baseline, a locally-busy
-turn is not foreign at all. That is the mechanism behind an open room catching up on a turn it did not
-start.
+**Matrix door, no plugin.** One committed message per turn, rendered by the same parser, minus the
+durations and verdicts the wire would have carried.
+
+**A turn started elsewhere.** Hermes 1.0 sends its events to every client that has the session open.
+keryx-stream 0.9 or newer can also replay it from its start; while that draws, it alone draws. With neither,
+the tail-follow loop reads the session's pulse: a grown count is a re-read, a shrunk count is a new
+baseline, and a turn this phone runs is not foreign at all.
 
 ## Local state
 
 The app keeps its own small stores so a screen answers without a round trip: settings in one
 `SharedPreferences` file with per-gateway key scoping, the Archive's `fts4` index in a database of its
 own, the hub's snapshot cache keyed by gateway and by plain path, and the console's run registry riding
-that snapshot store. Senses consent lives in a third file so clearing it does not disturb the account or
+that snapshot store. Phone context consent lives in a third file so clearing it does not disturb the account or
 the theme. A crash log stays on-device only and is shareable from About.
 
 ## Where to look in the source

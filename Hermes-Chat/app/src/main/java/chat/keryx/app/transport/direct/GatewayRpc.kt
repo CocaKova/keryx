@@ -10,8 +10,8 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
@@ -62,6 +62,9 @@ class GatewayRpc(
     /** True while nobody is looking (app in the background): retries stretch to minutes, not
      *  seconds. A return to the foreground or a network change wakes the loop at once. */
     private val idle: () -> Boolean = { false },
+    /** How this app names itself to the gateway (`{name, version, kind}`, Hermes 1.0); null = say
+     *  nothing. Built by [chat.keryx.core.protocol.ClientHandshake.identity]. */
+    private val clientIdentity: JsonObject? = null,
 ) {
     sealed interface ConnState {
         data object Disconnected : ConnState
@@ -141,16 +144,22 @@ class GatewayRpc(
     private val _state = MutableStateFlow<ConnState>(ConnState.Disconnected)
     val state: StateFlow<ConnState> = _state.asStateFlow()
 
-    // extraBufferCapacity absorbs the 33ms-coalesced delta bursts without suspending the
-    // socket reader; DROP_OLDEST is wrong here (a lost delta corrupts the transcript) so
-    // we buffer generously and let backpressure suspend emit() only in pathological cases.
+    // A lost delta corrupts the transcript, so nothing off the socket is ever dropped. The
+    // socket reader can't suspend (it is OkHttp's thread), and `tryEmit` on a full buffer
+    // DROPS — it never waited, whatever the buffer size. So every frame goes into [inbox]
+    // first (unbounded, in arrival order) and one drain emits it with a suspending `emit`:
+    // a slow collector holds the drain back, the reader never, and the order survives.
     private val _events = MutableSharedFlow<GatewayEvent>(extraBufferCapacity = 512)
     val events: SharedFlow<GatewayEvent> = _events.asSharedFlow()
 
-    // Questions the backend is waiting on. Rare and never bursty; the buffer only has to cover a
-    // reconnect replay of every open request at once.
+    // Questions the backend is waiting on. Rare and never bursty — but one dropped is an agent
+    // stopped for good, so they take the same lossless road as events.
     private val _serverRequests = MutableSharedFlow<ServerRequest>(extraBufferCapacity = 64)
     val serverRequests: SharedFlow<ServerRequest> = _serverRequests.asSharedFlow()
+
+    /** Events and server requests off the socket, waiting for [drainJob] to hand them on. */
+    private val inbox = kotlinx.coroutines.channels.Channel<Inbound>(kotlinx.coroutines.channels.Channel.UNLIMITED)
+    private var drainJob: Job? = null
 
     private val nextId = AtomicLong(1)
     private val pending = java.util.concurrent.ConcurrentHashMap<Long, CompletableDeferred<JsonObject>>()
@@ -158,6 +167,29 @@ class GatewayRpc(
     @Volatile private var socket: WebSocket? = null
     private var reconnectJob: Job? = null
     @Volatile private var wantConnected = false
+
+    /**
+     * Whether this socket may carry ordinary requests yet. Opens once the transport has taken
+     * `gateway.ready` in ([readyHandled]) — or, when the ready offered `client.hello` (Hermes
+     * 1.0), once that hello has been answered: the hello must be the connection's first word, and
+     * a send queued during the reconnect used to go out ahead of it, on the dead socket's ids.
+     * Closed again the moment a socket is dialled, fails or closes.
+     */
+    private val requestsOpen = MutableStateFlow(false)
+
+    /** Bumped per dialled socket, so a timer started for one never acts on the next. */
+    private val socketGeneration = AtomicLong(0)
+
+    /**
+     * The transport has taken this socket's `gateway.ready` in — its cached live ids are reset —
+     * so, unless a folded `client.hello` is still to be answered, ordinary requests may go now.
+     * Opening at the frame itself let a send that waited out the reconnect resolve its session
+     * against ids the ready was about to wipe.
+     */
+    fun readyHandled() {
+        if (_state.value is ConnState.Ready && !resumedHandshake) requestsOpen.value = true
+    }
+
     /** Did the CURRENT attempt reach `gateway.ready`? Decides whether backoff resets. */
     @Volatile private var reachedReady = false
     @Volatile private var readyAt = 0L
@@ -191,10 +223,18 @@ class GatewayRpc(
     fun connect(scope: CoroutineScope) {
         this.scope = scope
         wantConnected = true
+        if (drainJob?.isActive != true) drainJob = scope.launch {
+            for (item in inbox) when (item) {
+                is Inbound.Event -> _events.emit(item.event)
+                is Inbound.Request -> _serverRequests.emit(item.request)
+                else -> Unit
+            }
+        }
         if (reconnectJob?.isActive == true) return
         reconnectJob = scope.launch {
             var backoffMs = 1_000L
             while (wantConnected) {
+                requestsOpen.value = false
                 _state.value = ConnState.Connecting
                 reachedReady = false
                 // Mint this attempt's credential. A mint failure is an attempt failure: back
@@ -243,7 +283,9 @@ class GatewayRpc(
 
     fun close() {
         wantConnected = false
+        requestsOpen.value = false
         reconnectJob?.cancel()
+        drainJob?.cancel()
         socket?.close(1000, "client closing")
         socket = null
         failAllPending("connection closed")
@@ -251,6 +293,7 @@ class GatewayRpc(
     }
 
     private fun openSocket(url: String, closed: CompletableDeferred<Unit>) {
+        socketGeneration.incrementAndGet()
         val request = Request.Builder().url(url).build()
         socket = client.newWebSocket(request, object : WebSocketListener() {
             override fun onMessage(webSocket: WebSocket, text: String) {
@@ -261,27 +304,32 @@ class GatewayRpc(
             // onClosed once we close back; without this the link read Ready for the 20-40 s
             // until a ping failed, and the close code (4401/4403) was lost.
             override fun onClosing(webSocket: WebSocket, code: Int, reason: String) {
+                requestsOpen.value = false
                 _state.value = ConnState.Failed(reason.ifBlank { "closed $code" }, code)
                 webSocket.close(1000, null)
             }
 
             override fun onClosed(webSocket: WebSocket, code: Int, reason: String) {
+                requestsOpen.value = false
                 if (_state.value !is ConnState.Failed) {
                     _state.value = ConnState.Failed(reason.ifBlank { "closed $code" }, code)
                 }
                 failAllPending("socket closed: $code $reason")
+                inbox.trySend(SOCKET_CLOSED_FRAME)
                 closed.complete(Unit)
             }
 
             override fun onFailure(webSocket: WebSocket, t: Throwable, response: okhttp3.Response?) {
                 // A rejected upgrade (4401/4403 close-before-accept) surfaces here with the
                 // HTTP response; map it so onboarding can give a targeted hint.
+                requestsOpen.value = false
                 val code = response?.code
                 val reported = upgradeRejectCode(code, authRejects)
                 if (code in UPGRADE_REJECTS) authRejects++
                 _state.value = ConnState.Failed(t.message ?: "connect failed", reported)
                 if (code in UPGRADE_REJECTS && reported == null) wake.trySend(Unit)   // redial now, fresh ticket
                 failAllPending("socket failure: ${t.message}")
+                inbox.trySend(SOCKET_CLOSED_FRAME)
                 closed.complete(Unit)
             }
         })
@@ -295,22 +343,40 @@ class GatewayRpc(
                     reachedReady = true
                     authRejects = 0
                     readyAt = System.currentTimeMillis()
+                    _capabilities.value = chat.keryx.core.protocol.ClientHandshake.Capabilities()
+                    resumedHandshake = chat.keryx.core.protocol.ClientHandshake.resumedHandshake(ev.payload)
+                    submitTakesId = true // a new socket may be a newer gateway, as for session.create
                     _state.value = ConnState.Ready(ev.payload?.get("skin") as? JsonObject)
+                    // The gate opens when the transport has taken this ready in ([readyHandled]) or
+                    // the folded hello is answered ([request]); this is only the net under both.
+                    val dialled = socketGeneration.get()
+                    scope?.launch {
+                        delay(HANDSHAKE_GRACE_MS)
+                        if (socketGeneration.get() == dialled && _state.value is ConnState.Ready) requestsOpen.value = true
+                    }
                     // Say so on EVERY fresh socket: the backend keeps the flag per connection,
                     // and without it every clarify/approval/sudo for our sessions fails in the
                     // same millisecond it is asked (the wire pinned on 09-24: three clarify calls,
                     // each back empty in 20 ms). An older backend answers -32601; ignored.
-                    advertiseCapabilities()
+                    // Hermes 1.0 (`resumed_handshake`): the transport folds this into ONE
+                    // `client.hello` as its first frame instead, and calls [advertiseCapabilities]
+                    // itself only if the hello is refused.
+                    if (!resumedHandshake) advertiseCapabilities()
                 }
-                _events.tryEmit(ev)
+                inbox.trySend(inbound)
             }
-            is Inbound.Request -> _serverRequests.tryEmit(inbound.request)
+            is Inbound.Request -> inbox.trySend(inbound)
             is Inbound.Response -> {
                 val waiter = pending.remove(inbound.id) ?: return
                 val error = inbound.error
                 if (error != null) {
                     val code = error["code"]?.jsonPrimitive?.longOrNull?.toInt() ?: -1
-                    val msg = error["message"]?.jsonPrimitive?.contentOrNull ?: "unknown error"
+                    val base = error["message"]?.jsonPrimitive?.contentOrNull ?: "unknown error"
+                    // Hermes 1.0 names the refused keys (`data.fields`); without them a 4001 said
+                    // only "invalid_params", and which key a new gateway refused stayed a guess.
+                    val fields = (error["data"] as? JsonObject)?.get("fields") as? kotlinx.serialization.json.JsonArray
+                    val named = fields?.mapNotNull { it.jsonPrimitive.contentOrNull }?.takeIf { it.isNotEmpty() }
+                    val msg = if (named != null) "$base (${named.joinToString()})" else base
                     waiter.completeExceptionally(RpcException(code, msg))
                 } else {
                     waiter.complete(inbound.result ?: JsonObject(emptyMap()))
@@ -325,13 +391,43 @@ class GatewayRpc(
      * ack lists the request methods it may send, which we don't need, and a failure only means
      * an older backend that still speaks `*.request` events — those are handled as before.
      */
-    private fun advertiseCapabilities() {
+    fun advertiseCapabilities() {
         scope?.launch {
             runCatching {
                 request("client.capabilities", buildJsonObject { put("server_requests", JsonPrimitive(true)) })
+            }.onSuccess(::noteCapabilities)
+            // Who we are, as its OWN call (Hermes 1.0 `client`): a backend older than the field
+            // refuses the unknown key, and that refusal must not cost the server_requests above.
+            clientIdentity?.let { id ->
+                runCatching { request("client.capabilities", buildJsonObject { put("client", id) }) }
+                    .onSuccess(::noteCapabilities)
             }
         }
     }
+
+    /** The capabilities this app declares, as `client.hello` carries them (identity included:
+     *  a backend that folds the handshake is new enough to take it). */
+    fun capabilitiesParams(): JsonObject = buildJsonObject {
+        put("server_requests", JsonPrimitive(true))
+        clientIdentity?.let { put("client", it) }
+    }
+
+    /** Record what a capabilities answer (or `client.hello`'s `capabilities_result`) allows. */
+    fun noteCapabilities(result: JsonObject?) {
+        _capabilities.value = chat.keryx.core.protocol.ClientHandshake.capabilities(result)
+    }
+
+    /** Whether THIS socket's `gateway.ready` advertised `client.hello` (Hermes 1.0). */
+    @Volatile var resumedHandshake: Boolean = false
+        private set
+
+    private val _capabilities = MutableStateFlow(chat.keryx.core.protocol.ClientHandshake.Capabilities())
+
+    /** What the backend said this connection supports; reset on every fresh socket. */
+    val capabilities: StateFlow<chat.keryx.core.protocol.ClientHandshake.Capabilities> = _capabilities.asStateFlow()
+
+    /** The identity this connection declared, for `session.create {client}` (null = none). */
+    fun identity(): JsonObject? = clientIdentity
 
     /** Answer a [ServerRequest] with [result]. False when the socket is gone (the backend will
      *  time the request out on its own; a reconnect replays it). */
@@ -373,11 +469,103 @@ class GatewayRpc(
      * IllegalState when the socket can't carry it. `prompt.submit` acks fast (`status:
      * streaming`) — the turn itself arrives via [events], so the default timeout is fine.
      */
+    /** The profile a live session belongs to, or null for the default one. Hermes 1.0 serves
+     *  each profile's chats on its own lane of a shared socket: a request that doesn't name the
+     *  profile lands on the default one, which has never heard of another bot's chat, and a send
+     *  there was refused `permission_denied` ("resume required"). */
+    @Volatile var profileOfSession: (String) -> String? = { null }
+
     suspend fun request(
         method: String,
-        params: JsonObject = JsonObject(emptyMap()),
+        params0: JsonObject = JsonObject(emptyMap()),
         timeoutMs: Long = 30_000,
     ): JsonObject {
+        val params = scopedToProfile(method, params0)
+        // Nothing but the handshake goes out ahead of the handshake: a request made while the
+        // socket is down or still dialling waits for it (within its own timeout, and never
+        // longer than [READY_WAIT_MS]: a ten-minute `/compress` must not hang ten minutes on a
+        // dead link) instead of racing the new socket's `client.hello`. A closed client fails at once.
+        if (method !in HANDSHAKE_METHODS && !requestsOpen.value) {
+            check(wantConnected) { "gateway socket not connected" }
+            val started = System.currentTimeMillis()
+            val waitMs = minOf(timeoutMs, READY_WAIT_MS)
+            withTimeoutOrNull(waitMs) { requestsOpen.first { it } }
+                ?: throw IllegalStateException("gateway not ready after $waitMs ms")
+            return exchangeSubmit(method, params, (timeoutMs - (System.currentTimeMillis() - started)).coerceAtLeast(1L))
+        }
+        if (method != "client.hello") return exchangeSubmit(method, params, timeoutMs)
+        // The hello's answer — or refusal, after which the transport declares the old way — is
+        // the end of this socket's handshake either way.
+        try {
+            return exchange(method, params, timeoutMs)
+        } finally {
+            if (_state.value is ConnState.Ready) requestsOpen.value = true
+        }
+    }
+
+    /**
+     * Hermes 1.0 admits a turn into a chat it created only with a `submission_id` (the
+     * admission's own request id); without one the send is refused 4001 invalid_params and
+     * nothing is written, so a new chat stayed empty. Older gateways close their params and
+     * refuse the unknown key (4000, naming it): that send is made again without it, and this
+     * connection stops sending it. A refused send admitted nothing, so the retry never doubles.
+     *
+     * The id is the gateway's idempotency key: a caller that may ask twice for ONE action (a
+     * lost answer) passes its own `submission_id` and passes the same one again, and the
+     * gateway answers the second with the admission it already holds. Left out, one is minted
+     * per request.
+     */
+    private suspend fun exchangeSubmit(method: String, params: JsonObject, timeoutMs: Long): JsonObject {
+        if (method != "prompt.submit") return exchange(method, params, timeoutMs)
+        params["input_id"]?.jsonPrimitive?.contentOrNull?.let(::markOwn)
+        if (submitTakesId) {
+            val sid = params["submission_id"]?.jsonPrimitive?.contentOrNull
+                ?: kotlinx.coroutines.currentCoroutineContext()[SameSend]?.id ?: newSubmissionId()
+            markOwn(sid)
+            val withId = JsonObject(params + ("submission_id" to JsonPrimitive(sid)))
+            try {
+                return exchange(method, withId, timeoutMs)
+            } catch (e: RpcException) {
+                if (e.code != 4000 || "submission_id" !in e.message.orEmpty()) throw e
+                submitTakesId = false
+            }
+        }
+        // An owner that refuses the key gets the send without it, the caller's own id included.
+        return exchange(method, if (submitTakesId) params else JsonObject(params - "submission_id"), timeoutMs)
+    }
+
+    /** One send that may be asked twice (a worker's retry): both carry [id], so it runs once. */
+    class SameSend(val id: String) : kotlin.coroutines.AbstractCoroutineContextElement(SameSend) {
+        companion object Key : kotlin.coroutines.CoroutineContext.Key<SameSend>
+    }
+
+    /** A fresh `submission_id` for one send; reuse it to ask again for the same send. */
+    fun newSubmissionId(): String = java.util.UUID.randomUUID().toString()
+
+    /** Reset on every `gateway.ready`: the socket after an older owner may reach a newer one. */
+    @Volatile private var submitTakesId = true
+
+    private fun scopedToProfile(method: String, params: JsonObject): JsonObject {
+        if (method !in PROFILE_SCOPED || "profile" in params) return params
+        val sid = params["session_id"]?.jsonPrimitive?.contentOrNull ?: return params
+        val profile = profileOfSession(sid)?.takeIf { it.isNotBlank() } ?: return params
+        return JsonObject(params + ("profile" to JsonPrimitive(profile)))
+    }
+
+    /** The submission ids this connection sent (newest 200). Hermes 1.0 lists every admitted
+     *  input in `session.info.pending` with its `input_id`: one not in here came from another
+     *  client, the way Hermes' own viewer tells its turns from another surface's. */
+    private val ownInputs = java.util.Collections.synchronizedMap(
+        object : LinkedHashMap<String, Unit>() {
+            override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, Unit>?) = size > 200
+        })
+
+    private fun markOwn(id: String) { ownInputs[id] = Unit }
+
+    /** Did this connection send the input [inputId]? */
+    fun sentHere(inputId: String): Boolean = ownInputs.containsKey(inputId)
+
+    private suspend fun exchange(method: String, params: JsonObject, timeoutMs: Long): JsonObject {
         val ws = socket ?: throw IllegalStateException("gateway socket not connected")
         val id = nextId.getAndIncrement()
         val waiter = CompletableDeferred<JsonObject>()
@@ -393,7 +581,10 @@ class GatewayRpc(
             throw IllegalStateException("gateway socket send failed")
         }
         return try {
-            withTimeout(timeoutMs) { waiter.await() }
+            // Its own failure, never a cancellation: that would end the caller without a word, and a
+            // message nobody answered for would vanish instead of going back to the text box.
+            withTimeoutOrNull(timeoutMs) { waiter.await() }
+                ?: throw java.io.IOException("the gateway did not answer in ${timeoutMs / 1000} s")
         } finally {
             pending.remove(id)
         }
@@ -406,6 +597,42 @@ class GatewayRpc(
     }
 
     companion object {
+        /** What may go out before the handshake has finished (see [request]). */
+        internal val HANDSHAKE_METHODS = setOf("client.hello", "client.capabilities")
+
+        /** The chat verbs Hermes 1.0 routes by an explicit `profile` (and accepts it on). */
+        internal val PROFILE_SCOPED = setOf(
+            "session.info", "session.resume", "prompt.submit", "prompt.resume_queue", "session.interrupt",
+            "session.events.since", "session.mutate", "session.stats", "approval.respond", "clarify.respond",
+            // The helper verbs take `SessionParams`, which accept `profile`: a Bot Chat's helpers
+            // live in its profile's controls, and the default ones answer "session not found".
+            "subagent.list", "subagent.steer", "subagent.interrupt", "subagent.tail",
+            // A landed helper's saved chat is read through its parent, in the parent's profile.
+            "session.transcript",
+            // Console verbs and side agents too: `/review`, `/bg`, an aside or a skill run in a
+            // Bot Chat must reach that profile's live session, or they answer "no session".
+            "slash.exec", "command.dispatch", "prompt.btw", "prompt.background",
+            // What rides with a message, corrects a running turn, or reads and sets the chat's own
+            // model and switches (3.2): photos, files and the picker were refused in a Bot Chat.
+            "image.attach_bytes", "file.attach", "session.steer", "session.redirect", "message.react",
+            "model.options", "config.get", "config.set", "session.control", "session.control.read",
+            "session.context_breakdown",
+        )
+
+        /**
+         * A synthetic event, delivered through [events] after a socket's last frame: the socket
+         * is gone. In the stream rather than beside it, so whatever the transport resets on it is
+         * reset only once every frame that socket carried has been applied.
+         */
+        const val SOCKET_CLOSED = "keryx.socket_closed"
+        private val SOCKET_CLOSED_FRAME = Inbound.Event(GatewayEvent(SOCKET_CLOSED, "", null))
+
+        /** Past this after `gateway.ready`, requests flow even if nobody said the handshake is done. */
+        private const val HANDSHAKE_GRACE_MS = 25_000L
+
+        /** The longest a request waits for a reconnecting socket's handshake before failing. */
+        private const val READY_WAIT_MS = 30_000L
+
         /** A socket up this long counts as having worked: the next drop retries promptly. */
         private const val STABLE_MS = 30_000L
         /** The retry ceiling while the app is in the background. */

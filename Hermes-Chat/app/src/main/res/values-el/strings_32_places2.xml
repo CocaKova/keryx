@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="place32_group_knows">Τι γνωρίζει</string>
+    <string name="place32_group_uses">Τι μπορεί να χρησιμοποιήσει</string>
+    <string name="place32_group_runs">Πώς λειτουργεί</string>
+    <string name="place32_agent_settings">Ρυθμίσεις πράκτορα</string>
+    <string name="place32_agent_settings_sub">Τηλεμετρία, προτάσεις, τελευταία συνομιλία</string>
+    <string name="place32_new_chat">Νέα συνομιλία</string>
+    <string name="place32_idle">Αδρανής</string>
+    <string name="place32_working">Εργάζεται</string>
+    <string name="place32_notifications">Ειδοποιήσεις</string>
+    <string name="place32_alerts">Προειδοποιήσεις</string>
+    <string name="place32_alerts_off">Καμία επιπλέον προειδοποίηση</string>
+    <string name="place32_privacy_lock">Απόρρητο και κλείδωμα</string>
+    <string name="place32_connection_matrix">%1$s · Matrix</string>
+    <string name="place32_phone_shared">Κοινοποιούνται %1$d από %2$d</string>
+    <string name="place32_phone_none">Δεν κοινοποιείται τίποτα</string>
+    <string name="place32_settings_footer">Ό,τι αφορά τον ίδιο τον πράκτορα (μοντέλο, μνήμη, δεξιότητες, ψυχή) βρίσκεται στη σελίδα του. Οι ρυθμίσεις αφορούν μόνο την εφαρμογή.</string>
+    <string name="place32_link_title">Hermes Link (ζωντανή ροή)</string>
+    <string name="place32_hermes_agent">Πράκτορας Hermes</string>
+</resources>

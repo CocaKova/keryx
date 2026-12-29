@@ -26,6 +26,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
@@ -41,6 +42,9 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import chat.keryx.app.presentation.ui.components.KeryxType
+import chat.keryx.app.presentation.ui.components.LocalRootInkReveal
+import chat.keryx.app.presentation.ui.components.inkReveal
+import chat.keryx.app.presentation.ui.components.rememberInkReveal
 
 // FragmentActivity (not ComponentActivity): androidx BiometricPrompt can only attach to one.
 class MainActivity : androidx.fragment.app.FragmentActivity() {
@@ -92,6 +96,7 @@ class MainActivity : androidx.fragment.app.FragmentActivity() {
         // the transport is up, and on Matrix, where sync keeps the list live.
         if (::viewModel.isInitialized) viewModel.refreshRoster()
         val enabled = (application as KeryxApp).settingsRepository.biometricLockEnabled
+        guardRecents(enabled && lockAvailable())
         // No enrolled biometrics AND no device credential → never lock, or the user is walled out.
         if (!enabled || !lockAvailable()) { locked.value = false; return }
         val awayMs = System.currentTimeMillis() - lastStoppedAt
@@ -101,9 +106,31 @@ class MainActivity : androidx.fragment.app.FragmentActivity() {
         }
     }
 
+    override fun onPause() {
+        // Re-read here too: the lock may have been switched on in Settings since onStart, and the
+        // Recents snapshot is taken as the activity leaves.
+        guardRecents((application as KeryxApp).settingsRepository.biometricLockEnabled && lockAvailable())
+        super.onPause()
+    }
+
     override fun onStop() {
         lastStoppedAt = System.currentTimeMillis()
         super.onStop()
+    }
+
+    /**
+     * With the app lock on, Recents must not show the last conversation the lock is guarding.
+     * Android 13+ can drop just the Recents snapshot; older versions only have FLAG_SECURE (which
+     * also blocks screenshots while locked on, the price of the guard there).
+     */
+    private fun guardRecents(on: Boolean) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            setRecentsScreenshotEnabled(!on)
+        } else if (on) {
+            window.addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE)
+        } else {
+            window.clearFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE)
+        }
     }
 
     private companion object {
@@ -141,6 +168,8 @@ class MainActivity : androidx.fragment.app.FragmentActivity() {
                     // the user is opening before it knows that room is on screen.
                     onOpenRoomChanged = { app.openRoomId = it; it?.let(app::reportConversationOpened) },
                     purgeGatewayFiles = app::purgeGatewayFiles,
+                    disablePush = { chat.keryx.app.notify.PushManager.disable(app) },
+                    restartPush = { chat.keryx.app.notify.PushManager.restart(app) },
                 ) as T
             }
         }
@@ -214,13 +243,21 @@ class MainActivity : androidx.fragment.app.FragmentActivity() {
                 WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = !useDarkTheme
             }
 
+            // 3.2 continuity: the theme change spreads over the whole app from what was pressed.
+            // Remembered above the theme so the photograph of the old look survives the switch.
+            val rootInk = rememberInkReveal()
             HermesChatTheme(darkTheme = useDarkTheme, customAccent = currentAccent, customAccent2 = currentAccent2) {
-                Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+                CompositionLocalProvider(LocalRootInkReveal provides rootInk) {
+                Surface(
+                    modifier = Modifier.fillMaxSize().inkReveal(rootInk, MaterialTheme.colorScheme.onSurface),
+                    color = MaterialTheme.colorScheme.background,
+                ) {
                     // While locked, the chat is REPLACED (not overlaid): nothing renders
                     // underneath, so content can't flash or leak into the app switcher.
                     val isLocked by locked
                     if (isLocked) LockScreen(onUnlock = { promptUnlock() })
                     else HermesApp(viewModel = viewModel)
+                }
                 }
             }
         }
@@ -239,6 +276,7 @@ class MainActivity : androidx.fragment.app.FragmentActivity() {
      * is consumed once (its data cleared) so a resume doesn't replay it.
      */
     private fun handleDeepLink(intent: Intent?) {
+        // feel: a link arriving INTO Keryx, not one leaving it
         if (intent?.action != Intent.ACTION_VIEW || !::viewModel.isInitialized) return
         // A pairing code read by the camera app (3.0) arrives here as a link. Links from outside
         // never pair anything; say where the scanner is instead of opening silently.

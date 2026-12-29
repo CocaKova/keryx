@@ -133,7 +133,8 @@ def run(root: Path) -> tuple[list[dict], dict]:
     primary = kotlin_pairs(known_text, "PRIMARY_ARGS")
     keryx_aliases = kotlin_pairs(TOOL_WIRE.read_text(), "LEGACY_ALIASES")
     contract = json.loads((root / CONTRACT).read_text())
-    methods = {m["name"] for m in contract.get("methods", [])}
+    # Hermes 1.0 keeps its session-authority methods (clarify.respond, …) in their own list.
+    methods = {m["name"] for m in contract.get("methods", []) + contract.get("x-canonical-methods", [])}
     notes = {n["name"] for n in contract.get("x-notifications", [])}
     requests = {n["name"] for n in contract.get("x-server-requests", [])}
 
@@ -162,6 +163,11 @@ def run(root: Path) -> tuple[list[dict], dict]:
     for e in sorted(known["RUN_EVENTS"]):
         if f'"{e}"' not in sources and f"'{e}'" not in sources:
             add("DRIFT", f"run event {e}", "the stream door reads it; the API server never sends it")
+
+    gateway = "\n".join(p.read_text(errors="ignore") for p in (root / "gateway").glob("*.py"))
+    for e in sorted(known["UNLISTED_EVENTS"]):
+        if f'"{e}"' not in gateway and f"'{e}'" not in gateway:
+            add("DRIFT", f"unlisted event {e}", "Keryx uses it when sent; no gateway source names it")
 
     reg = probe(root)
     summary = {"hermes": str(root), "methods": len(methods), "notifications": len(notes),
@@ -202,7 +208,7 @@ def run(root: Path) -> tuple[list[dict], dict]:
     if generic:
         add("NOTE", f"{len(generic)} tools draw generically",
             "no verb in ToolGrammar: " + ", ".join(generic[:12]) + (" …" if len(generic) > 12 else ""))
-    unhandled = sorted(notes - known["EVENTS"] - known["LEGACY_EVENTS"])
+    unhandled = sorted(notes - known["EVENTS"] - known["UNLISTED_EVENTS"] - known["LEGACY_EVENTS"])
     summary["unhandled_notifications"] = unhandled
     return findings, summary
 

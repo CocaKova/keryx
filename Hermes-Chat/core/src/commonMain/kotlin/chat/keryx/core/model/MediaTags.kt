@@ -111,8 +111,31 @@ object MediaTags {
     // A tagged block on lines of its own, the way context is fenced for the model.
     private val FENCED_BLOCK = Regex("""^<([A-Za-z][\w-]*)>\n[\s\S]*?\n</\1>[\t ]*$""", RegexOption.MULTILINE)
 
+    // ---- `@file:<path>` — a file sent from the composer ---------------------------------
+    // `file.attach` answers with a ref the prompt carries on a line of its own. Hermes keeps the
+    // line and appends what it read for the model (`agent/context_references.py`): warnings, then
+    // `--- Attached Context ---` with the file's text. A re-read chat showed the lot in the
+    // user's bubble (12-28).
+    private val FILE_REF_LINE = Regex("""^[\t ]*@file:$VALUE[\t ]*$""")
+    private val EXPANSION = Regex("""\n\n--- (?:Context Warnings|Attached Context) ---\n""")
+    private val REFERENCE = Regex("""(?<![\w/])@(?:diff\b|staged\b|\w[\w-]*:\S)""")
+
+    /** [text] without what Hermes read for its references. Photo lines filed after that text stay. */
+    private fun withoutExpansion(text: String): String {
+        val cut = EXPANSION.find(text) ?: return text
+        val said = text.substring(0, cut.range.first)
+        if (!REFERENCE.containsMatchIn(said)) return text // someone writing about the marker
+        var fenced = false
+        val after = text.substring(cut.range.last + 1).lines().dropWhile { line ->
+            if (line.startsWith("```")) fenced = !fenced
+            fenced || userImageRef(line) == null
+        }
+        return if (after.isEmpty()) said else said + "\n\n" + after.joinToString("\n")
+    }
+
     private fun hasUserRewrite(text: String): Boolean =
-        hasImageRef(text) || text.contains("[Image attached") || text.contains("<memory-context>")
+        hasImageRef(text) || text.contains("[Image attached") || text.contains("<memory-context>") ||
+            text.contains("@file:") || text.contains("--- Attached Context ---") || text.contains("--- Context Warnings ---")
 
     private fun userImageRef(line: String): Ref? {
         val v = (IMAGE_REF_LINE.find(line) ?: ATTACHED_LINE.find(line))?.groupValues?.get(1)?.let(::unquote)
@@ -125,8 +148,9 @@ object MediaTags {
      * after them — fenced context the model reads — left out. Anything else found there stays
      * visible. A row without a photo keeps its stand-ins (nothing to say they were images).
      */
-    fun splitUserRow(text: String): Split {
-        if (!hasUserRewrite(text)) return Split(text, emptyList())
+    fun splitUserRow(stored: String): Split {
+        if (!hasUserRewrite(stored)) return Split(stored, emptyList())
+        val text = withoutExpansion(stored)
         val lines = text.split('\n')
         val refs = ArrayList<Ref>()
         val prose = ArrayList<String>()
@@ -134,7 +158,9 @@ object MediaTags {
         var i = 0
         while (i < lines.size) {
             val line = lines[i++]
-            val ref = userImageRef(line)
+            val ref = userImageRef(line) ?: FILE_REF_LINE.find(line)?.let { m ->
+                MediaTags.ref(unquote(m.groupValues[1])).copy(kind = MediaKind.FILE)
+            }
             val stand = if (refs.isEmpty()) null else STAND_IN.find(line)
             if (ref != null) {
                 refs += ref

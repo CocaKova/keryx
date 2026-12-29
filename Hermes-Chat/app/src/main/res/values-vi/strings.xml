@@ -5,7 +5,7 @@
     <string name="shortcut_new_chat_long">Bắt đầu cuộc trò chuyện mới</string>
     <string name="shortcut_missions">Nhiệm vụ</string>
     <string name="shortcut_missions_long">Mở bảng nhiệm vụ</string>
-    <string name="shortcut_runs">Lượt chạy</string>
+    <string name="shortcut_runs">Lịch trình</string>
     <string name="shortcut_runs_long">Lượt chạy theo lịch và báo cáo</string>
 
     <string name="widget_description">Tác tử trong nháy mắt: kết nối, phiên mới nhất, câu nói gần nhất và lượt đang chạy.</string>

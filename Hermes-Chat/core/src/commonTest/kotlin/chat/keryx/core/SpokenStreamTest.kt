@@ -56,6 +56,27 @@ class SpokenStreamTest {
     }
 
     @Test
+    fun `a repeated sentence never skips what lies between the copies`() {
+        val step = SpokenStream.next(first + "Two warn", anchor = "", final = false)!!
+        assertEquals(first.trimEnd().length, step.offset)
+        // The reply says its first sentence again later: the anchor is in the text twice.
+        val grown = first + second + first + "And"
+        val again = SpokenStream.next(grown, step.anchor, final = false, offset = step.offset)!!
+        assertEquals((second + first).trim(), again.say)
+        assertEquals(first.trimEnd().length, SpokenStream.resumeAt(grown, step.anchor, step.offset))
+        // Without the hint the last copy wins, and the sentence between is lost.
+        assertEquals(grown.length - "And".length - 1, SpokenStream.resumeAt(grown, step.anchor))
+    }
+
+    @Test
+    fun `the hint finds the anchor after the window slid the front off`() {
+        val step = SpokenStream.next(first + second, anchor = "", final = false)!!
+        val slid = "… " + second + "Third sentence here, long enough to be worth saying aloud. "
+        val next = SpokenStream.next(slid, step.anchor, final = false, offset = step.offset)!!
+        assertEquals("Third sentence here, long enough to be worth saying aloud.", next.say)
+    }
+
+    @Test
     fun `an anchor the window slid past resumes at what is there`() {
         assertEquals(0, SpokenStream.resumeAt("entirely new text", "something said long ago"))
     }

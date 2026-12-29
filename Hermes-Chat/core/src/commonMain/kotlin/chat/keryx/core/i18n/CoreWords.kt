@@ -147,7 +147,7 @@ enum class Phrase(val english: String) {
     // A transport error in words a person can act on.
     ERR_GENERIC("Something went wrong talking to the gateway."),
     ERR_404("The gateway doesn't offer this (HTTP 404). It needs the keryx-stream plugin; check it is enabled and your Hermes Link URL points at it."),
-    ERR_AUTH("The gateway turned the sign-in away (HTTP %1\$d). Sign in again from Settings → Gateways."),
+    ERR_AUTH("The gateway turned the sign-in away (HTTP %1\$d). Sign in again from Settings → Connection."),
     ERR_SERVER("The gateway hit an error (HTTP %1\$d). Its log says what happened."),
     ERR_NO_HOST("Can't find the gateway. Check your connection (and Tailscale, if you use it)."),
     ERR_REFUSED("The gateway isn't answering. Is Hermes running?"),

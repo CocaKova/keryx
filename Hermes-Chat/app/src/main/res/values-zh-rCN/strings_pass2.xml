@@ -149,7 +149,7 @@
     <string name="p2_core_effort_ultra">极限</string>
     <string name="p2_core_err_generic">与网关通信时出了点问题。</string>
     <string name="p2_core_err_404">网关不提供此功能（HTTP 404）。它需要 keryx-stream 插件；请确认插件已启用，并且你的 Hermes Link URL 指向它。</string>
-    <string name="p2_core_err_auth">网关拒绝了登录（HTTP %1$d）。请在 设置 → 网关 中重新登录。</string>
+    <string name="p2_core_err_auth">网关拒绝了登录（HTTP %1$d）。请在 设置 → 连接 中重新登录。</string>
     <string name="p2_core_err_server">网关出错了（HTTP %1$d）。它的日志里有详细信息。</string>
     <string name="p2_core_err_no_host">找不到网关。请检查你的网络连接（如果使用 Tailscale，也请检查它）。</string>
     <string name="p2_core_err_refused">网关没有响应。Hermes 在运行吗？</string>

@@ -151,7 +151,7 @@
     <string name="p2_core_effort_ultra">Cực đại</string>
     <string name="p2_core_err_generic">Đã xảy ra lỗi khi giao tiếp với cổng.</string>
     <string name="p2_core_err_404">Cổng không hỗ trợ việc này (HTTP 404). Cần plugin keryx-stream; hãy kiểm tra plugin đã bật và URL Hermes Link trỏ đúng tới nó.</string>
-    <string name="p2_core_err_auth">Cổng từ chối đăng nhập (HTTP %1$d). Đăng nhập lại trong Cài đặt → Cổng.</string>
+    <string name="p2_core_err_auth">Cổng từ chối đăng nhập (HTTP %1$d). Đăng nhập lại trong Cài đặt → Kết nối.</string>
     <string name="p2_core_err_server">Cổng gặp lỗi (HTTP %1$d). Nhật ký của cổng cho biết chuyện gì đã xảy ra.</string>
     <string name="p2_core_err_no_host">Không tìm thấy cổng. Kiểm tra kết nối của bạn (và Tailscale, nếu có dùng).</string>
     <string name="p2_core_err_refused">Cổng không phản hồi. Hermes có đang chạy không?</string>

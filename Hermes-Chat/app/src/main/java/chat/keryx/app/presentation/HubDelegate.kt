@@ -22,6 +22,9 @@ class HubDelegate(
     deps: GatewayDeps,
     /** The direct door's dashboard client (makeover): skills read there first. Null on Matrix. */
     private val rest: () -> chat.keryx.app.transport.direct.GatewayRest? = { null },
+    /** The direct door itself (3.2): it writes a run's read to the gateway, through the same
+     *  fenced PATCH and refusal holds a chat's read uses. Null on Matrix and the Link. */
+    private val directDoor: () -> chat.keryx.app.transport.direct.DirectTransport? = { null },
 ) {
     private val scope = deps.scope
     private val settings = deps.settings
@@ -183,8 +186,16 @@ class HubDelegate(
         fun isRun(sessionId: String): Boolean = sessionId in runsById
     }
 
+    /** There is no gateway side to ask: Hermes Link is off, or this is the demo. */
+    val linkOff: Boolean get() = client() == null
+
     private val _cron = MutableStateFlow<PanelState<CronBoard>>(PanelState())
     val cron: StateFlow<PanelState<CronBoard>> = _cron.asStateFlow()
+
+    /** Bumped by each [refreshCron]: only the newest read lands. Overlapping refreshes (a poll,
+     *  a job action, a pull) finish in any order, and an older answer landing last put a board
+     *  from before the action back on screen. */
+    private val cronGeneration = java.util.concurrent.atomic.AtomicLong()
 
     fun refreshCron() {
         val client = client() ?: run {
@@ -192,9 +203,12 @@ class HubDelegate(
             return
         }
         _cron.value = _cron.value.copy(refreshing = true)
+        val gen = cronGeneration.incrementAndGet()
         scope.launch {
             val jobsRes = client.jobs()
             val runsRes = client.cronSessions()
+            val reads = cronGatewayReads()
+            if (gen != cronGeneration.get()) return@launch // a newer read owns the board
             val failure = listOf(jobsRes, runsRes).firstNotNullOfOrNull { it.exceptionOrNull() }
             if (failure != null && runsRes.isFailure) {
                 _cron.value = _cron.value.copy(error = failure.message?.take(120) ?: KeryxText.get(R.string.agent_unavailable), refreshing = false)
@@ -208,9 +222,17 @@ class HubDelegate(
                     title = it.title.orEmpty().ifBlank { it.id },
                     timestamp = (it.lastActive * 1000).toLong(),
                     pinned = it.pinned,
+                    gatewayRead = reads[it.id] ?: chat.keryx.core.model.CronReadState.UNTRACKED,
                 )
             }
             val cards = chat.keryx.core.model.CronGrouping.group(runs, jobs.map { it.name })
+            // A read the gateway has now taken needs no holding: a later Mark as unread on the
+            // Desktop must badge the run again. Ids gone from the page are dropped with it.
+            val known = chat.keryx.core.model.CronUnreadCalc.knownIds(cards)
+            cronPendingReads.removeAll(
+                chat.keryx.core.model.CronUnreadCalc.confirmedReads(cards, cronPendingReads.toSet()) +
+                    cronPendingReads.filterNot { it in known },
+            )
             // First sight of this surface stamps the baseline: what already existed is history.
             if (settings.cronBaseline <= 0L) {
                 settings.cronBaseline = chat.keryx.core.model.CronUnreadCalc.baselineOf(cards)
@@ -223,24 +245,81 @@ class HubDelegate(
                 data = CronBoard(
                     cards = cards,
                     jobsByName = jobs.associateBy { it.name },
-                    unread = chat.keryx.core.model.CronUnreadCalc.compute(cards, seen, settings.cronBaseline),
+                    unread = chat.keryx.core.model.CronUnreadCalc.compute(
+                        cards, seen, settings.cronBaseline, cronHeld(cards),
+                    ),
                     runsById = sessions.associateBy { it.id },
                 ),
             )
         }
     }
 
-    /** Opening a run IS reading it — recompute the badge without a refetch. */
+    /**
+     * Read state per run, from the gateway (3.2): the direct door's cron page carries Hermes'
+     * `last_read_at` watermark, the one the Desktop and Web app read and write. The Link's
+     * `/api/sessions` does not (the api server strips it), so off the direct door every run is
+     * untracked and the phone's ledger decides, as before. A failed read keeps the last answer:
+     * falling back to the ledger for one poll would re-badge what the Desktop already read.
+     */
+    private suspend fun cronGatewayReads(): Map<String, chat.keryx.core.model.CronReadState> {
+        val r = rest() ?: return emptyMap()
+        return r.sessions(limit = 100, sources = listOf("cron"))
+            .map { rows ->
+                rows.associate { it.id to chat.keryx.core.model.CronReadState.of(it.unread, it.readTracked) }
+            }
+            .onSuccess { cronReadsCache = it }
+            .getOrElse { cronReadsCache }
+    }
+
+    @Volatile
+    private var cronReadsCache: Map<String, chat.keryx.core.model.CronReadState> = emptyMap()
+
+    /** Runs read on this phone that the gateway has not confirmed yet (in flight, or a write
+     *  that failed). Process-scoped: the seen ledger already covers untracked runs for good. */
+    private val cronPendingReads: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
+
+    /** The reads the phone holds over a gateway that still says unread: in flight, or refused
+     *  (the direct door's [chat.keryx.core.model.HeldReads], until the run moves past them). */
+    private fun cronHeld(cards: List<chat.keryx.core.model.CronJobCard>): Set<String> {
+        val door = directDoor()
+        val held = HashSet<String>(cronPendingReads)
+        if (door != null) {
+            for (card in cards) for (run in card.runs) {
+                if (run.gatewayRead == chat.keryx.core.model.CronReadState.UNREAD &&
+                    door.isReadHeld(run.id, run.timestamp)
+                ) held += run.id
+            }
+        }
+        return held
+    }
+
+    /** Write the read to the gateway, so the Desktop and Web app agree. The badge has already
+     *  flipped on the ledger; a refused write is held by the door, a failed one stays pending. */
+    private fun writeCronReads(runIds: Collection<String>) {
+        val door = directDoor() ?: return
+        val states = _cron.value.data?.cards.orEmpty()
+            .flatMap { it.runs }.associate { it.id to it.gatewayRead }
+        val ids = runIds.filter { states[it] != chat.keryx.core.model.CronReadState.READ }
+        if (ids.isEmpty()) return
+        scope.launch { for (id in ids) door.markSessionRead(id, read = true) }
+    }
+
+    /** Opening a run IS reading it — recompute the badge without a refetch, and tell the gateway. */
     fun cronMarkSeen(runId: String) {
         settings.cronSeenIds = settings.cronSeenIds + runId
+        cronPendingReads += runId
         recomputeCronUnread()
+        writeCronReads(listOf(runId))
     }
 
     fun cronMarkAllSeen() {
         val board = _cron.value.data ?: return
+        val unread = board.unread.runs.map { it.id }
         settings.cronSeenIds = settings.cronSeenIds +
             chat.keryx.core.model.CronUnreadCalc.knownIds(board.cards)
+        cronPendingReads += unread
         recomputeCronUnread()
+        writeCronReads(unread)
     }
 
     private fun recomputeCronUnread() {
@@ -248,7 +327,7 @@ class HubDelegate(
         _cron.value = _cron.value.copy(
             data = board.copy(
                 unread = chat.keryx.core.model.CronUnreadCalc.compute(
-                    board.cards, settings.cronSeenIds, settings.cronBaseline,
+                    board.cards, settings.cronSeenIds, settings.cronBaseline, cronHeld(board.cards),
                 ),
             ),
         )
@@ -650,9 +729,15 @@ class HubDelegate(
         }
     }
 
-    /** Pause/resume/run a scheduled job, then re-pull the list so the card reflects reality. */
-    fun jobAction(jobId: String, action: String, undoable: Boolean = true) {
-        val client = client() ?: return
+    /** Pause/resume/run a scheduled job, then re-pull the list so the card reflects reality.
+     *  [onResult]: true once the gateway took it, false when it refused or there was no Link
+     *  to ask — so a row drawn optimistically can stand down either way. */
+    fun jobAction(jobId: String, action: String, undoable: Boolean = true, onResult: (Boolean) -> Unit = {}) {
+        val client = client() ?: run {
+            toast(KeryxText.get(R.string.agent_link_off))
+            onResult(false)
+            return
+        }
         scope.launch {
             client.jobAction(jobId, action)
                 .onSuccess {
@@ -671,8 +756,10 @@ class HubDelegate(
                     if (back != null && undoable) notice(KeryxNotice.undo(said) { jobAction(jobId, back, undoable = false) })
                     else toast(said)
                     refreshJobs(); refreshCron()
+                    onResult(true)
                 }
                 .onFailure {
+                    onResult(false)
                     val why = it.message?.take(80).toString()
                     toast(
                         KeryxText.get(
@@ -709,9 +796,14 @@ class HubDelegate(
 
     suspend fun sessionMessages(
         sessionId: String,
+        profile: String? = null,
     ): Result<List<chat.keryx.app.data.remote.HermesStreamClient.HubMessage>> =
-        client()?.sessionMessages(sessionId)
+        client()?.sessionMessages(sessionId, profile)
             ?: Result.failure(IllegalStateException(KeryxText.get(R.string.agent_link_off_short)))
+
+    /** A report helper's real id, when its dispatch row is outside the loaded transcript. */
+    suspend fun dispatchedHelperId(sessionId: String, delegationId: String, taskIndex: Int): String? =
+        client()?.dispatchedHelperIds(sessionId, delegationId)?.getOrNull()?.getOrNull(taskIndex)
 
     // --- Sessions: actionable verbs (1.20) -------------------------------------------------------
 

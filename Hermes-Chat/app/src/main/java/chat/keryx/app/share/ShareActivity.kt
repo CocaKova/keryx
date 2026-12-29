@@ -189,22 +189,35 @@ class ShareActivity : androidx.fragment.app.FragmentActivity() {
         )
     }
 
-    /** Sends and finishes. Runs in the activity scope: share URIs' read grants die with this
-     *  activity, so the bytes must be read (and are sent) before it goes away. */
+    /**
+     * Sends and finishes. The shared files are read HERE, in the activity scope: share URIs' read
+     * grants die with this activity, so the bytes must be in hand before it can go away. The
+     * upload itself then runs on the app's scope, so leaving the sheet (or the system destroying
+     * it) mid-upload no longer cancels a send that was already under way.
+     */
     private fun send(roomId: String, roomName: String, comment: String, payload: Payload) {
         val app = application as KeryxApp
         sending.value = true
         lifecycleScope.launch {
-            val result = runCatching {
-                withContext(Dispatchers.IO) {
+            val files = runCatching { withContext(Dispatchers.IO) { payload.uris.map { readShared(it) } } }
+                .getOrElse { e ->
+                    sending.value = false
+                    Toast.makeText(
+                        this@ShareActivity,
+                        e.message?.take(120) ?: getString(R.string.note_send_failed),
+                        Toast.LENGTH_LONG,
+                    ).show()
+                    return@launch
+                }
+            val note = listOf(comment.trim(), payload.text)
+                .filter { it.isNotBlank() }.joinToString("\n\n")
+            app.appScope.launch {
+                val result = runCatching {
                     app.matrixService.restore(allowInsecure = app.settingsRepository.allowInsecure)
-                    val note = listOf(comment.trim(), payload.text)
-                        .filter { it.isNotBlank() }.joinToString("\n\n")
-                    if (payload.uris.isEmpty()) {
+                    if (files.isEmpty()) {
                         app.transport.sendMessage(roomId, note)
                     } else {
-                        payload.uris.forEachIndexed { i, uri ->
-                            val (bytes, name, mime) = readShared(uri)
+                        files.forEachIndexed { i, (bytes, name, mime) ->
                             app.transport.sendAttachment(
                                 roomId = roomId,
                                 bytes = bytes,
@@ -216,22 +229,24 @@ class ShareActivity : androidx.fragment.app.FragmentActivity() {
                         }
                     }
                 }
+                withContext(Dispatchers.Main) {
+                    sending.value = false
+                    // Still a system Toast (2.16 moved the app onto KeryxSnack), from the app: this
+                    // activity may be gone by now, and only a Toast outlives the window it came from.
+                    result
+                        .onSuccess {
+                            Toast.makeText(app, app.getString(R.string.note_sent_to, roomName), Toast.LENGTH_SHORT).show()
+                            if (!isFinishing && !isDestroyed) finish()
+                        }
+                        .onFailure { e ->
+                            Toast.makeText(
+                                app,
+                                e.message?.take(120) ?: app.getString(R.string.note_send_failed),
+                                Toast.LENGTH_LONG,
+                            ).show()
+                        }
+                }
             }
-            sending.value = false
-            result
-                .onSuccess {
-                    // Still a system Toast (2.16 moved the app onto KeryxSnack): this activity
-                    // finishes on the next line, and only a Toast outlives the window it came from.
-                    Toast.makeText(this@ShareActivity, getString(R.string.note_sent_to, roomName), Toast.LENGTH_SHORT).show()
-                    finish()
-                }
-                .onFailure { e ->
-                    Toast.makeText(
-                        this@ShareActivity,
-                        e.message?.take(120) ?: getString(R.string.note_send_failed),
-                        Toast.LENGTH_LONG,
-                    ).show()
-                }
         }
     }
 

@@ -10,13 +10,13 @@
     <string name="chat_lens_unread">Nieprzeczytane</string>
     <string name="chat_lens_archived">Zarchiwizowane</string>
     <string name="chat_drawer_invites">Zaproszenia</string>
-    <string name="chat_place_missions">Misje</string>
-    <string name="chat_place_runs">Uruchomienia</string>
+    <string name="chat_place_missions">Zadania</string>
+    <string name="chat_place_runs">Harmonogram</string>
     <string name="chat_place_bots">Boty</string>
     <string name="chat_place_projects">Projekty</string>
-    <string name="chat_place_shipyard">Stocznia</string>
-    <string name="chat_place_archive">Archiwum</string>
-    <string name="chat_place_gateway">Bramka</string>
+    <string name="chat_place_shipyard">Kod</string>
+    <string name="chat_place_archive">Wyszukiwanie</string>
+    <string name="chat_place_gateway">Połączenie</string>
     <string name="chat_place_settings">Ustawienia</string>
     <string name="chat_return_to">Wróć do: %1$s</string>
     <string name="chat_bot_light_manage">Zarządzaj: %1$s</string>
@@ -35,7 +35,7 @@
     <string name="chat_demo_gateway">bramka demo</string>
     <string name="chat_demo_gateway_page">Tu pojawi się strona twojej bramki, gdy ją połączysz.</string>
     <string name="chat_connect">Połącz</string>
-    <string name="chat_open_gateway">Otwórz Bramkę</string>
+    <string name="chat_open_gateway">Otwórz Połączenie</string>
     <string name="chat_settings">Ustawienia</string>
     <string name="chat_shelf_fold">Zwiń: %1$s</string>
     <string name="chat_shelf_open">Rozwiń: %1$s</string>
@@ -154,7 +154,6 @@
     <string name="chat_starter_3">Nad czym ostatnio pracowaliśmy?</string>
     <string name="chat_starter_4">Pomóż mi zaplanować coś małego, krok po kroku.</string>
     <string name="chat_fresh_page">Czysta karta</string>
-    <string name="chat_fresh_page_sub">Zapytaj o cokolwiek albo zacznij od jednego z tych.</string>
     <string name="chat_today">Dziś</string>
     <string name="chat_yesterday">Wczoraj</string>
 
@@ -180,7 +179,7 @@
     <string name="chat_action_saved">Zapisane</string>
     <string name="chat_action_save">Zapisz</string>
     <string name="chat_action_unsave">Usuń z Zapisanych</string>
-    <string name="chat_action_keep_archive">Zachowaj w Archiwum</string>
+    <string name="chat_action_keep_archive">Zachowaj w Zapisanych</string>
     <string name="chat_action_stop">Zatrzymaj</string>
     <string name="chat_action_read_aloud">Czytaj na głos</string>
     <string name="chat_action_select">Zaznacz</string>
@@ -196,7 +195,7 @@
     <string name="chat_reply_attachment">załącznik</string>
     <string name="chat_reply_message">wiadomość</string>
 
-    <string name="chat_archive_title">Archiwum</string>
+    <string name="chat_archive_title">Wyszukiwanie</string>
     <string name="chat_archive_waking">budzenie indeksu…</string>
     <plurals name="chat_archive_reaching">
         <item quantity="one">Zapamiętane: %1$s · sięgam wstecz…</item>
@@ -228,7 +227,7 @@
     <string name="chat_archive_empty_body">Indeks zapełnia się w miarę przeglądania sesji. Potem każda wiadomość, którą widziała aplikacja, jest na wyciągnięcie wyszukiwania.</string>
     <string name="chat_archive_search_idle">Każda wiadomość, którą widziała aplikacja, na wyciągnięcie wyszukiwania.</string>
     <string name="chat_archive_no_hits">Nic jeszcze dla „%1$s”</string>
-    <string name="chat_archive_opening">Otwieranie archiwum…</string>
+    <string name="chat_archive_opening">Otwieranie wyszukiwania…</string>
     <string name="chat_archive_saved_empty_title">Nic jeszcze nie zachowano</string>
     <string name="chat_archive_saved_empty_body">Przytrzymaj wiadomość i stuknij zakładkę, aby ją tu zachować.</string>
     <string name="chat_archive_looking">Przeglądam zindeksowane…</string>
@@ -325,7 +324,7 @@
     </plurals>
     <string name="chat_steps_fold">Zwiń kroki</string>
     <string name="chat_steps_show">Pokaż kroki</string>
-    <string name="chat_tap_in_run">Wejdź w to uruchomienie</string>
+    <string name="chat_tap_in_run">Obserwuj to uruchomienie</string>
     <string name="chat_state_open">Rozwinięte</string>
     <string name="chat_state_folded">Zwinięte</string>
 
@@ -533,7 +532,7 @@
     <string name="chat_skill_distilled">Nowa umiejętność</string>
     <string name="chat_open_skill_forge">Otwórz w Kuźni umiejętności →</string>
 
-    <string name="chat_tap_in_turn">Wejdź w turę</string>
+    <string name="chat_tap_in_turn">Obserwuj turę</string>
     <string name="chat_stream_dropped">Strumień przerwany — odzyskuję przez synchronizację Matrix…</string>
 
     <string name="chat_context_direct_only">Tylko bezpośrednie połączenie z bramką pozwala rozpisać okno.</string>
@@ -572,7 +571,7 @@
 
     <string name="chat_done">Gotowe</string>
 
-    <string name="chat_art_mission_board">Pusta tablica misji z opartą o nią laską herolda</string>
+    <string name="chat_art_mission_board">Pusta tablica zadań z opartą o nią laską herolda</string>
     <string name="chat_art_winged_clock">Skrzydlaty zegar z zakrzywioną wokół strzałką</string>
     <string name="chat_art_robot">Głowa robota zwieńczona skrzydlatą kulą herolda, po obu stronach puste miejsca</string>
     <string name="chat_art_folder">Folder z kartką, na której narysowano gałąź</string>
@@ -593,7 +592,7 @@
 
     <string name="chat_folder_hint">Folder na bramce (np. ~/workspace/keryx)</string>
     <string name="chat_folder_found">✓ folder znaleziony</string>
-    <string name="chat_folder_missing">nie ma tam jeszcze folderu</string>
+    <string name="chat_folder_missing">nowy folder: zostanie utworzony z projektem</string>
     <string name="chat_known_workspaces">Znane przestrzenie robocze</string>
     <string name="chat_folder_truncated">ponad 30 folderów — pisz dalej, aby zawęzić</string>
     <string name="chat_folder_more">+%1$d więcej — pisz dalej, aby zawęzić</string>
@@ -669,4 +668,7 @@
     <string name="chat_agent_this_chat">Ten czat</string>
     <string name="chat_agent_new_chat">Nowy czat</string>
     <string name="chat_agent_tab_blurb">Czat zostaje przy swoim agencie. Wybierz innego, aby zacząć z nim nowy czat.</string>
+    <string name="chat_photo_stack">Zdjęcie %1$d z %2$d. Dotknij, aby otworzyć.</string>
+    <string name="chat_photo_next">Następne zdjęcie</string>
+    <string name="chat_compressing_now">Kompresowanie tego czatu…</string>
 </resources>

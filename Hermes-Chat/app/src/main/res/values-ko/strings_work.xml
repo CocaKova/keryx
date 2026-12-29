@@ -49,7 +49,7 @@
     <string name="work_artifact_err_no_answer">게이트웨이가 응답하지 않았어요.</string>
     <string name="work_artifact_err_download">다운로드에 실패했어요.</string>
 
-    <string name="work_shipyard">조선소</string>
+    <string name="work_shipyard">코드</string>
     <string name="work_dismiss_error">이 오류 닫기</string>
     <string name="work_ship_stage">스테이징</string>
     <string name="work_ship_unstage">스테이징 해제</string>
@@ -117,7 +117,7 @@
         <item quantity="other">메시지 %d개</item>
     </plurals>
     <string name="work_proj_name">프로젝트 이름</string>
-    <string name="work_proj_new_body">이 폴더에서 작업하는 세션이 프로젝트에 속해요. “프로젝트로 이동”으로 세션을 옮길 수 있어요. 폴더는 게이트웨이에 이미 있어야 해요 — 먼저 거기서 만드세요.</string>
+    <string name="work_proj_new_body">이 폴더에서 작업하는 세션이 프로젝트에 속해요. “프로젝트로 이동”으로 세션을 옮길 수 있어요. 아직 없는 폴더는 프로젝트와 함께 만들어져요.</string>
 
     <string name="work_save">저장</string>
     <string name="work_back">뒤로</string>
@@ -128,13 +128,13 @@
 
     <string name="work_job_this_room">이 방 · %1$s</string>
     <string name="work_job_this_room_detail">각 실행의 보고서가 열린 채팅에 올라와요</string>
-    <string name="work_job_new">새 작업</string>
-    <string name="work_job_edit">작업 편집</string>
+    <string name="work_job_new">새 예약</string>
+    <string name="work_job_edit">예약 편집</string>
     <string name="work_job_from_blueprint">템플릿에서 시작</string>
     <string name="work_job_write_own">또는 직접 작성</string>
     <string name="work_job_name">이름</string>
     <string name="work_job_rename_note">지난 실행은 예전 이름을 유지해요</string>
-    <string name="work_job_prompt_script">프롬프트(선택 — 이 작업은 스크립트를 실행해요)</string>
+    <string name="work_job_prompt_script">프롬프트(선택 — 이 예약은 스크립트를 실행해요)</string>
     <string name="work_job_prompt">매 실행마다 에이전트가 할 일</string>
     <string name="work_job_when">언제</string>
     <string name="work_job_where">보고서를 보낼 곳</string>
@@ -175,15 +175,15 @@
 
     <string name="work_runs">실행</string>
     <plurals name="work_runs_jobs">
-        <item quantity="other">작업 %d개</item>
+        <item quantity="other">예약 %d개</item>
     </plurals>
     <string name="work_runs_failing">%1$d개 실패 중</string>
     <string name="work_runs_mark_n_read">%1$d개 읽음으로 표시</string>
     <string name="work_runs_empty">아직 예약된 것이 없어요</string>
-    <string name="work_runs_empty_body">여기서 작업을 예약하거나 에이전트에게 부탁하세요. cronjob 도구로 설정할 수 있어요.</string>
-    <string name="work_runs_schedule_job">작업 예약</string>
-    <string name="work_runs_no_match">“%1$s”와(과) 일치하는 작업이 없어요.</string>
-    <string name="work_runs_no_filtered">“%1$s” 필터와 일치하는 작업이 없어요.</string>
+    <string name="work_runs_empty_body">여기서 예약을 만들거나 에이전트에게 부탁하세요. cronjob 도구로 설정할 수 있어요.</string>
+    <string name="work_runs_schedule_job">예약 만들기</string>
+    <string name="work_runs_no_match">“%1$s”와(과) 일치하는 예약이 없어요.</string>
+    <string name="work_runs_no_filtered">“%1$s” 필터와 일치하는 예약이 없어요.</string>
     <string name="work_runs_pinned">고정됨</string>
     <string name="work_runs_pinned_sessions">세션에 고정됨</string>
     <string name="work_runs_show_fewer">적게 보기</string>
@@ -205,17 +205,17 @@
     <string name="work_runs_never_run">실행된 적 없음</string>
     <string name="work_runs_failed_ago">%1$s 실패</string>
     <string name="work_runs_last_ago">마지막 %1$s</string>
-    <string name="work_runs_unscheduled">작업 예약이 해제됨</string>
+    <string name="work_runs_unscheduled">예약이 해제됨</string>
     <string name="work_runs_no_runs">아직 실행 없음</string>
     <string name="work_runs_script_no_transcript">스크립트, 대화 기록 없음</string>
     <string name="work_runs_since_last">지난 실행 이후 · %1$s</string>
     <string name="work_runs_delta_more">%1$s %2$d줄 더</string>
-    <string name="work_runs_older">게이트웨이 ▸ 세션에 이전 실행 %1$d개</string>
+    <string name="work_runs_older">연결 ▸ 세션에 이전 실행 %1$d개</string>
     <string name="work_runs_failed_streak">%1$d회 연속 실패</string>
     <string name="work_runs_last_failed">마지막 실행 실패</string>
     <string name="work_runs_copy_error">오류 복사</string>
     <string name="work_runs_ask_fix">에이전트에게 고쳐 달라고 하기</string>
-    <string name="work_runs_ask_fix_detail">작업과 오류를 담은 새 채팅을 바로 보낼 수 있게 준비해요</string>
+    <string name="work_runs_ask_fix_detail">예약과 오류를 담은 새 채팅을 바로 보낼 수 있게 준비해요</string>
     <string name="work_runs_run_now">지금 실행</string>
     <string name="work_runs_run_now_retry">다시 해 보기 — 성공하면 오류가 사라져요</string>
     <string name="work_runs_run_now_detail">일정과 상관없이 한 번 실행</string>
@@ -226,16 +226,16 @@
     <string name="work_runs_unpin_sessions">세션에서 고정 해제</string>
     <string name="work_runs_pin_sessions">세션 맨 위에 고정</string>
     <string name="work_runs_open_newest">최신 실행 열기</string>
-    <string name="work_runs_delete_job">작업 삭제</string>
+    <string name="work_runs_delete_job">예약 삭제</string>
     <string name="work_runs_delete_job_detail">일정을 삭제해요. 지난 실행은 남아요</string>
     <string name="work_runs_delete_title">“%1$s”을(를) 삭제할까요?</string>
-    <string name="work_runs_delete_body">작업이 영구히 멈춰요. 지난 실행은 계속 읽을 수 있어요.</string>
+    <string name="work_runs_delete_body">예약이 영구히 멈춰요. 지난 실행은 계속 읽을 수 있어요.</string>
     <string name="work_runs_fix_with_agent">에이전트로 고치기</string>
-    <string name="work_runs_search_hint">작업, 제목, 일정 찾기…</string>
+    <string name="work_runs_search_hint">예약, 제목, 일정 찾기…</string>
     <string name="work_runs_density_cards">카드</string>
     <string name="work_runs_density_list">목록</string>
     <string name="work_runs_show_folded">▸ 보기</string>
-    <string name="work_runs_no_transcripts">게이트웨이에 이 작업의 대화 기록이 없어요.</string>
+    <string name="work_runs_no_transcripts">게이트웨이에 이 예약의 대화 기록이 없어요.</string>
     <plurals name="work_runs_strip">
         <item quantity="other">최근 실행 %1$d회</item>
     </plurals>
@@ -257,8 +257,8 @@
     <string name="work_dismiss">닫기</string>
     <string name="work_turn_on">켜기</string>
 
-    <string name="work_missions">미션</string>
-    <string name="work_mission_new">새 미션</string>
+    <string name="work_missions">작업</string>
+    <string name="work_mission_new">새 작업</string>
     <string name="work_lane_needs_you">내 차례</string>
     <string name="work_lane_running">실행 중</string>
     <string name="work_lane_ready">준비됨</string>
@@ -292,22 +292,22 @@
     <string name="work_missions_n_running">%1$d개 실행 중</string>
     <string name="work_missions_board_named">보드: %1$s</string>
     <string name="work_missions_board_default">에이전트의 보드</string>
-    <string name="work_missions_search">미션 찾기</string>
+    <string name="work_missions_search">작업 찾기</string>
     <string name="work_missions_nobody">담당 없음</string>
     <string name="work_missions_unreachable">보드에 연결할 수 없음</string>
     <string name="work_missions_no_match">일치하는 항목 없음</string>
     <string name="work_missions_no_match_body">그런 내용의 카드가 없어요. 검색을 지우면 보드 전체가 보여요.</string>
     <string name="work_missions_no_match_owner_body">이 담당자에게는 그런 내용의 카드가 없어요. 검색을 지우면 보드 전체가 보여요.</string>
-    <string name="work_missions_empty">보드에 미션이 없어요</string>
-    <string name="work_missions_empty_body">에이전트에게 미션을 맡기세요. 분류에 두면 먼저 사양을 기다리고, 그렇지 않으면 디스패처가 가져가요.</string>
+    <string name="work_missions_empty">보드에 작업이 없어요</string>
+    <string name="work_missions_empty_body">에이전트에게 작업을 맡기세요. 분류에 두면 먼저 사양을 기다리고, 그렇지 않으면 디스패처가 가져가요.</string>
     <string name="work_missions_unselect_lane">레인 선택 해제</string>
     <string name="work_missions_select_all">모두 선택</string>
     <string name="work_missions_clear_done">완료 항목 지우기</string>
     <plurals name="work_missions_clear_title">
-        <item quantity="other">완료된 미션 %d개를 지울까요?</item>
+        <item quantity="other">완료된 작업 %d개를 지울까요?</item>
     </plurals>
     <plurals name="work_missions_archive_title">
-        <item quantity="other">미션 %d개를 보관할까요?</item>
+        <item quantity="other">작업 %d개를 보관할까요?</item>
     </plurals>
     <string name="work_missions_clear_body">완료에 있는 모든 카드가 보드에서 내려가요.</string>
     <string name="work_missions_archive_body">보드에서 내려가요.</string>
@@ -319,9 +319,9 @@
     <string name="work_missions_archiving">%2$d개 중 %1$d개 보관 중…</string>
     <string name="work_missions_archiving_failed">%2$d개 중 %1$d개 보관 중… · %3$d개 실패</string>
     <string name="work_missions_selected">%1$d개 선택됨</string>
-    <string name="work_alerts_hint">미션이 끝나면 알려 주기</string>
-    <string name="work_alerts_hint_body">미션이 완료되거나, 막히거나, 포기하면 알림</string>
-    <string name="work_missions_give_mission">미션 맡기기</string>
+    <string name="work_alerts_hint">작업이 끝나면 알려 주기</string>
+    <string name="work_alerts_hint_body">작업이 완료되거나, 막히거나, 포기하면 알림</string>
+    <string name="work_missions_give_mission">작업 맡기기</string>
 
     <string name="work_edit">편집</string>
     <string name="work_less">접기</string>
@@ -337,7 +337,7 @@
         <item quantity="other">%d회 실패</item>
     </plurals>
     <string name="work_mission_selected">선택됨</string>
-    <string name="work_mission_load_failed">이 미션을 불러오지 못했어요: %1$s</string>
+    <string name="work_mission_load_failed">이 작업을 불러오지 못했어요: %1$s</string>
     <string name="work_mission_run_title">%1$s · 실행 #%2$d</string>
     <string name="work_mission_note_approve">%1$s에게 남길 메모(승인은 선택, 변경 요청은 필수)</string>
     <string name="work_mission_note_answer">내 답변. 다음에 %1$s이(가) 읽어요</string>
@@ -403,17 +403,17 @@
     <string name="work_mission_notify_on">완료되면 내 방에 실제 메시지가 도착해요</string>
     <string name="work_mission_priority">우선순위 — 높을수록 먼저 실행</string>
     <string name="work_mission_priority_normal">보통</string>
-    <string name="work_mission_edit">미션 편집</string>
+    <string name="work_mission_edit">작업 편집</string>
     <string name="work_mission_owner">담당자</string>
 
     <string name="work_link_off">Hermes Link가 꺼져 있어요 — 설정에서 켜세요</string>
     <string name="work_board_unavailable">보드를 불러올 수 없음</string>
     <string name="work_gateway_no_answer">게이트웨이가 응답하지 않았어요.</string>
-    <string name="work_alerts_armed">미션 알림 켜짐 — 미션이 끝나면 휴대폰이 울려요(설정 ▸ 미션 알림)</string>
+    <string name="work_alerts_armed">작업 알림 켜짐 — 작업이 끝나면 휴대폰이 울려요(설정 ▸ 작업 알림)</string>
     <string name="work_alert_need_session">먼저 세션을 여세요 — 알림은 마지막으로 연 채팅으로 와요</string>
     <string name="work_alert_failed">알림 실패: %1$s</string>
-    <string name="work_mission_created">미션을 만들었어요</string>
-    <string name="work_mission_created_triage">미션을 만들었어요(분류)</string>
+    <string name="work_mission_created">작업을 만들었어요</string>
+    <string name="work_mission_created_triage">작업을 만들었어요(분류)</string>
     <string name="work_create_failed">만들기 실패: %1$s</string>
     <string name="work_comment_failed">댓글 실패: %1$s</string>
     <string name="work_answered_status">답했어요 — %1$s(으)로 돌아감</string>
@@ -421,7 +421,7 @@
     <string name="work_answered_stays">답했어요 — 카드는 그대로예요(게이트웨이가 아직 막힘을 해제할 수 없어요)</string>
     <string name="work_answered">답했어요</string>
     <string name="work_reply_failed">답장 실패: %1$s</string>
-    <string name="work_approved">승인했어요 — 미션 완료</string>
+    <string name="work_approved">승인했어요 — 작업 완료</string>
     <string name="work_changes_requested_status">변경을 요청했어요 — %1$s(으)로 돌아감</string>
     <string name="work_changes_requested">변경을 요청했어요 — 구현 담당에게 돌아감</string>
     <string name="work_verdict_needs_plugin">%1$s에는 2.14 게이트웨이 플러그인이 필요해요</string>
@@ -429,13 +429,13 @@
     <string name="work_model_pin_failed">모델 고정 실패: %1$s</string>
     <string name="work_depth_pin_failed">깊이 고정 실패: %1$s</string>
     <string name="work_mission_edit_refused">편집 거부됨: %1$s</string>
-    <string name="work_mission_updated">미션을 업데이트했어요</string>
+    <string name="work_mission_updated">작업을 업데이트했어요</string>
     <string name="work_ship_committed">%1$s 커밋했어요</string>
     <string name="work_ship_committed_pushed">%1$s 커밋하고 푸시했어요</string>
     <string name="work_ship_pushed">%1$s 푸시했어요</string>
-    <string name="work_ship_off">게이트웨이에서 조선소가 꺼져 있어요(keryx.git.enabled).</string>
-    <string name="work_job_scheduled">작업을 예약했어요</string>
-    <string name="work_job_updated">작업을 업데이트했어요</string>
+    <string name="work_ship_off">게이트웨이에서 코드가 꺼져 있어요(keryx.git.enabled).</string>
+    <string name="work_job_scheduled">예약을 추가했어요</string>
+    <string name="work_job_updated">예약을 업데이트했어요</string>
     <string name="work_job_save_failed">저장하지 못했어요: %1$s</string>
     <string name="work_job_bp_scheduled">%1$s 예약했어요</string>
     <string name="work_job_schedule_failed">예약하지 못했어요: %1$s</string>

@@ -12,7 +12,9 @@ package chat.keryx.core.model
  *
  * Position is held as an ANCHOR (the tail of what was said), not an index: the overlay renders a
  * tail window of long turns and re-parses as it goes, so an index into one tick's text means
- * nothing in the next tick's.
+ * nothing certain in the next tick's. The index still rides along ([Step.offset]) as a hint:
+ * a reply that says the same thing twice holds its anchor twice, and the copy where the last
+ * stretch ended is the one to resume after, not the last one in the text.
  *
  * Pure Kotlin (KMP rule): no android.* here.
  */
@@ -37,6 +39,8 @@ object SpokenStream {
         val say: String,
         /** Where the next stretch starts: the tail of what has now been said. */
         val anchor: String,
+        /** Where [anchor] ended in this tick's text: pass it back as the next look's hint. */
+        val offset: Int = -1,
     )
 
     private val SENTENCE_END = Regex("""[.!?…:;](?=\s)""")
@@ -44,9 +48,11 @@ object SpokenStream {
     /**
      * The next stretch of [speakable] to announce after [anchor] (empty = nothing said yet), or
      * null when there is nothing ready. On [final] everything left is returned, sentence or not.
+     * [offset] is the last step's [Step.offset] (-1 = none): callers should pass it, so a repeated
+     * sentence never makes the reader skip what lies between the two copies.
      */
-    fun next(speakable: String, anchor: String, final: Boolean): Step? {
-        val from = resumeAt(speakable, anchor)
+    fun next(speakable: String, anchor: String, final: Boolean, offset: Int = -1): Step? {
+        val from = resumeAt(speakable, anchor, offset)
         if (from >= speakable.length) return null
         val rest = speakable.substring(from)
         val end = if (final) rest.length else {
@@ -57,16 +63,26 @@ object SpokenStream {
         val say = rest.substring(0, end).trim()
         if (say.isEmpty()) return null
         val upTo = from + end
-        return Step(say, speakable.substring(maxOf(0, upTo - ANCHOR_CHARS), upTo))
+        return Step(say, speakable.substring(maxOf(0, upTo - ANCHOR_CHARS), upTo), upTo)
     }
 
     /**
      * Where to resume in [speakable]: just after [anchor]. An anchor the text no longer holds
      * means the window slid past it while the reader was still speaking — resume at the start of
      * what is there rather than skip it.
+     *
+     * [near] is where the anchor ended last time (-1 = unknown). The anchor is looked for there
+     * first — the text only grew — then at the nearest copy before it (the window slid the front
+     * off), and only then anywhere, last copy first.
      */
-    fun resumeAt(speakable: String, anchor: String): Int {
+    fun resumeAt(speakable: String, anchor: String, near: Int = -1): Int {
         if (anchor.isEmpty()) return 0
+        if (near >= anchor.length) {
+            val start = near - anchor.length
+            if (speakable.startsWith(anchor, start)) return near
+            val before = speakable.lastIndexOf(anchor, start)
+            if (before >= 0) return before + anchor.length
+        }
         val at = speakable.lastIndexOf(anchor)
         return if (at >= 0) at + anchor.length else 0
     }

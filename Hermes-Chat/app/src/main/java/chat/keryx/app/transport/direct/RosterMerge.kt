@@ -29,6 +29,15 @@ internal fun dropSuperseded(rows: List<GatewayRest.SessionRow>): List<GatewayRes
     chat.keryx.core.model.SessionTree.dropSuperseded(rows, { it.id }, { it.lineage })
 
 /**
+ * What a listed session is called: its title, else its first words, else — a chat with nothing
+ * in it yet — the same "New session" its placeholder wore. Hermes 1.0 can list a chat before its
+ * first message (a project's "New chat here"), and naming that row by its id put the raw
+ * `local-…` id in the drawer and the top bar until the gateway titled it.
+ */
+internal fun rowName(r: GatewayRest.SessionRow): String =
+    r.title.ifBlank { r.preview.ifBlank { if (r.messageCount == 0L) "New session" else r.id } }
+
+/**
  * The chats this phone minted that the gateway's list does not carry yet, and no others (3.0).
  *
  * A placeholder only bridges the gap until its chat is first listed. Once the list names it, under

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="btn32_action">Tombol</string>
+    <string name="btn32_make">Jadikan tombol</string>
+    <string name="btn32_runs_alone">Sekali ketuk menjalankan ini di gateway, tanpa agen berpikir.</string>
+    <string name="btn32_name">Nama</string>
+    <string name="btn32_what_runs">Yang dijalankan</string>
+    <string name="btn32_asks">Bertanya sebelum setiap jalan</string>
+    <string name="btn32_save">Buat tombol</string>
+    <string name="btn32_made">Tombol dibuat: %1$s</string>
+    <string name="btn32_make_failed">Tidak bisa membuat tombol: %1$s</string>
+    <string name="btn32_no_command">Tidak ada perintah yang berjalan di giliran ini, jadi tidak ada yang tetap untuk diulang.</string>
+    <string name="btn32_buttons">Tombol</string>
+    <string name="btn32_done">Selesai</string>
+    <string name="btn32_run_q">Jalankan %1$s?</string>
+    <string name="btn32_run">Jalankan</string>
+    <string name="btn32_delete_q">Hapus %1$s?</string>
+    <string name="btn32_tile">Jalankan tombol</string>
+    <string name="btn32_none">Belum ada tombol. Tekan lama sesuatu yang kamu minta ke agen, lalu ketuk Tombol.</string>
+    <string name="btn32_writing">Menulis tombolmu…</string>
+    <string name="btn32_writing_sub">Agen mengubah yang tadi dilakukannya menjadi satu perintah. Belum ada yang dijalankan.</string>
+    <string name="btn32_show_command">Tampilkan perintah</string>
+    <string name="btn32_hide_command">Sembunyikan perintah</string>
+    <string name="btn32_not_button">Agen bilang ini tidak bisa jadi tombol.</string>
+    <string name="btn32_fail_offline">Tidak bisa menghubungi agen.</string>
+    <string name="btn32_fail_timeout">Agen tidak menjawab tepat waktu.</string>
+    <string name="btn32_fail_acted">Agen mulai menjalankan sesuatu alih-alih menulis tombol, jadi dihentikan.</string>
+    <string name="btn32_fail_unreadable">Jawaban agen tidak bisa dibaca.</string>
+    <string name="btn32_keeps_going">Anda bisa menutup ini. Prosesnya tetap berjalan, dan tombol menunggu untuk Anda simpan.</string>
+    <string name="btn32_ready">Tombol Anda siap</string>
+    <string name="btn32_review">Tinjau</string>
+    <string name="btn32_needs_look">Tombol Anda tidak dapat dibuat</string>
+</resources>

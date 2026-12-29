@@ -91,6 +91,11 @@ interface SettingsRepository {
     var accentColor2Hex: String
     /** Light mode's own accents (3.0); null = light uses the pair above, as it did before. The
      *  pair above is then dark mode's (and the only one, until light is given its own). */
+    /** Light or dark, as Appearance last chose it: "system" (follow the phone), "light" or
+     *  "dark". Device-wide. Defaulted so test fakes need not carry it. */
+    var themeMode: String
+        get() = "system"
+        set(_) {}
     var accentColorHexLight: String?
         get() = null
         set(_) {}
@@ -189,6 +194,12 @@ interface SettingsRepository {
 
     /** Run ids the user has actually opened (or swept with mark-all-read). */
     var cronSeenIds: Set<String>
+
+    /** Reads the gateway refused to record, held on the phone ([chat.keryx.core.model.HeldReads]).
+     *  Defaulted so test fakes need not carry it. */
+    var heldReads: Set<String>
+        get() = emptySet()
+        set(_) {}
     /**
      * Scheduled runs the user has SPOKEN IN. A report is machinery and the session list
      * leaves it to the Runs door — but answering one turns it into a conversation, and a

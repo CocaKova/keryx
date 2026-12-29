@@ -16,10 +16,17 @@ fun sessionMessagesQuery(
     limit: Int,
     offset: Int = 0,
     newestFirst: Boolean = true,
+    /** Hermes 1.0 `before_cursor` (the previous page's `pagination.next_cursor`): the page just
+     *  older than that one, by durable row id, stable across compactions. The server refuses it
+     *  beside an offset or `order=oldest`, so it forces offset 0 and newest-first. Send it only
+     *  to a gateway whose page carried `next_cursor` — an older one ignores it and would answer
+     *  the newest page again. */
+    beforeCursor: String? = null,
 ): String =
     "limit=${limit.coerceIn(0, MAX_PAGE)}" +
+        (if (beforeCursor != null) "&offset=0&order=latest&before_cursor=${queryEscape(beforeCursor)}" else
         "&offset=$offset" +
-        "&order=${if (newestFirst) "latest" else "oldest"}" +
+        "&order=${if (newestFirst) "latest" else "oldest"}") +
         // ── include_compacted ──────────────────────────────────────────────
         // What makes this a DISPLAY read rather than a context read. In-place
         // compaction marks the rows it summarised away `active=0, compacted=1`:
@@ -40,3 +47,14 @@ fun sessionMessagesQuery(
 
 /** The server's hard cap on rows per page; asking for more is clamped, not rejected. */
 const val MAX_PAGE: Int = 500
+
+/** Percent-encode everything outside RFC 3986's unreserved set (cursors are url-safe base64, so
+ *  this is belt and braces). */
+internal fun queryEscape(v: String): String = buildString {
+    for (b in v.encodeToByteArray()) {
+        val c = b.toInt() and 0xff
+        val ch = c.toChar()
+        if (ch in 'A'..'Z' || ch in 'a'..'z' || ch in '0'..'9' || ch == '-' || ch == '_' || ch == '.' || ch == '~') append(ch)
+        else { append('%'); append("0123456789ABCDEF"[c shr 4]); append("0123456789ABCDEF"[c and 15]) }
+    }
+}

@@ -69,4 +69,38 @@ class PendingAsksTest {
         assertEquals(BlockingKind.SUDO, asks.blocking("s2").value?.kind)
         assertEquals("", asks.blocking("s2").value?.command)
     }
+
+    private fun prompt(kind: String, id: String, gen: Int, vararg kv: Pair<String, String>) = buildJsonObject {
+        put("kind", JsonPrimitive(kind)); put("prompt_id", JsonPrimitive(id)); put("execution_generation", JsonPrimitive(gen))
+        kv.forEach { (k, v) -> put(k, JsonPrimitive(v)) }
+    }
+
+    @Test
+    fun `a Hermes 1_0 clarify prompt is filed under its prompt id with its generation`() {
+        val asks = PendingAsks { null }
+        asks.onLegacyEvent("clarify.request", "s1", prompt("clarify", "p1", 3, "question" to "Open the page?"))
+        assertEquals("p1", asks.blocking("s1").value?.requestId)
+        assertEquals("Open the page?", asks.blocking("s1").value?.prompt)
+        assertEquals(3, asks.promptGeneration("p1"))
+    }
+
+    @Test
+    fun `a server request for the same ask does not replace the prompt card`() {
+        val asks = PendingAsks { null }
+        asks.onLegacyEvent("clarify.request", "s1", prompt("clarify", "p1", 1, "question" to "Q"))
+        asks.onServerRequest(req("srq-9", "clarify", "question" to "Q"), "s1")
+        assertEquals("p1", asks.blocking("s1").value?.requestId)
+    }
+
+    @Test
+    fun `a settled prompt takes its card down and forgets the generation`() {
+        val asks = PendingAsks { null }
+        asks.onLegacyEvent("approval.request", "s1", prompt("approval", "a9", 2, "command" to "ls"))
+        assertEquals("a9", asks.approval("s1").value?.requestId)
+        asks.onLegacyEvent("approval.settled", "s1", buildJsonObject {
+            put("prompt_id", JsonPrimitive("a9")); put("execution_generation", JsonPrimitive(2))
+        })
+        assertNull(asks.approval("s1").value)
+        assertNull(asks.promptGeneration("a9"))
+    }
 }

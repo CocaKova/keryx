@@ -2,9 +2,9 @@
     <string name="app_name">Keryx</string>
     <string name="shortcut_new_chat">새 채팅</string>
     <string name="shortcut_new_chat_long">새 채팅 시작</string>
-    <string name="shortcut_missions">미션</string>
-    <string name="shortcut_missions_long">미션 보드 열기</string>
-    <string name="shortcut_runs">실행</string>
+    <string name="shortcut_missions">작업</string>
+    <string name="shortcut_missions_long">작업 보드 열기</string>
+    <string name="shortcut_runs">일정</string>
     <string name="shortcut_runs_long">예약 실행과 보고서</string>
 
     <string name="widget_description">에이전트 상태를 한눈에: 연결, 최신 세션, 마지막 말, 진행 중인 턴.</string>

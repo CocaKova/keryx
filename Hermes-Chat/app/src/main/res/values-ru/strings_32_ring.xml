@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="btn32_worked_out">Агент также выяснил</string>
+    <string name="btn32_acts_on">Действует на</string>
+    <string name="btn32_knows">Знает, %1$s или %2$s</string>
+    <string name="btn32_turns_into">Становится «%1$s», когда %2$s</string>
+    <string name="btn32_while">когда %1$s</string>
+    <string name="btn32_how_checks">Как проверяет состояние</string>
+    <string name="ring32_open">Ваши кнопки</string>
+    <string name="ring32_more">Ещё</string>
+    <string name="ring32_more_all">Все ваши кнопки</string>
+    <string name="ring32_hint_drag">Проведите к кнопке и отпустите</string>
+    <string name="ring32_hint_tap">Нажмите кнопку, чтобы запустить</string>
+    <string name="ring32_let_go">Отпустите, чтобы запустить</string>
+    <string name="ring32_let_go_more">Отпустите, чтобы увидеть все</string>
+    <string name="ring32_running">Выполняется…</string>
+    <string name="ring32_tap_close">Нажмите где угодно, чтобы закрыть</string>
+    <string name="ring32_checking">проверка…</string>
+    <string name="ring32_age_now">только что</string>
+    <string name="ring32_age_min">%1$d мин назад</string>
+    <string name="ring32_age_h">%1$d ч назад</string>
+    <string name="ring32_age_d">%1$d дн назад</string>
+    <string name="ring32_find">Найти кнопку</string>
+    <string name="ring32_back">Назад к кольцу</string>
+    <string name="ring32_other">Другое</string>
+    <string name="ring32_on_ring">На вашем кольце</string>
+    <string name="ring32_footer">На вашем кольце. Удерживайте кнопку, чтобы оставить её там.</string>
+    <string name="ring32_keep">Оставить на кольце</string>
+    <string name="ring32_unkeep">Убрать с кольца</string>
+    <string name="ring32_edit">Переименовать или удалить</string>
+    <string name="ring32_becomes">становится «%1$s», когда %2$s</string>
+    <string name="ring32_no_match">Нет подходящих кнопок</string>
+</resources>

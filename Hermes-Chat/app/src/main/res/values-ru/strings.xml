@@ -3,9 +3,9 @@
     <string name="app_name">Keryx</string>
     <string name="shortcut_new_chat">Новый чат</string>
     <string name="shortcut_new_chat_long">Начать новый чат</string>
-    <string name="shortcut_missions">Миссии</string>
-    <string name="shortcut_missions_long">Открыть доску миссий</string>
-    <string name="shortcut_runs">Запуски</string>
+    <string name="shortcut_missions">Задачи</string>
+    <string name="shortcut_missions_long">Открыть доску задач</string>
+    <string name="shortcut_runs">Расписание</string>
     <string name="shortcut_runs_long">Запуски по расписанию и их отчёты</string>
     <string name="widget_description">Агент с первого взгляда: связь, последняя сессия, его последние слова и текущий ход.</string>
     <string name="note_tile_label">Заметка агенту</string>

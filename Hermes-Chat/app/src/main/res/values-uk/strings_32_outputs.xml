@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="outputs32_more">Ще %1$d</string>
+    <string name="outputs32_triangles">Трикутників: %1$s</string>
+    <string name="outputs32_model_cd">3D-модель %1$s</string>
+    <string name="outputs32_model_unreadable">Не вдалося прочитати модель</string>
+    <string name="outputs32_tap_to_play">Торкніться, щоб відтворити</string>
+    <string name="outputs32_fetching">Отримання…</string>
+    <string name="outputs32_too_big">Завеликий для перегляду</string>
+</resources>

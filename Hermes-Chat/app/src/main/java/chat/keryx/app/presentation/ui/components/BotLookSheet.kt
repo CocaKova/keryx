@@ -5,6 +5,7 @@ import android.graphics.BitmapFactory
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -97,6 +98,7 @@ fun BotLookSheet(bot: BotProfile, viewModel: ChatViewModel, onDismiss: () -> Uni
     var busy by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
     val face = DotFace(seed, body, eyes, color)
+    val reducedLook by rememberReducedMotion()
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
 
@@ -109,15 +111,28 @@ fun BotLookSheet(bot: BotProfile, viewModel: ChatViewModel, onDismiss: () -> Uni
     }
 
     KeryxSheet(onDismiss = onDismiss, title = stringResource(R.string.look_title, bot.label)) {
-        Column(Modifier.padding(horizontal = 20.dp).padding(bottom = 24.dp)) {
+        Column(Modifier.padding(horizontal = KeryxSpacing.gutter).padding(bottom = KeryxSpacing.xl)) {
             // The preview: what the drawer and the chats will show.
-            Box(Modifier.fillMaxWidth().padding(vertical = 6.dp), contentAlignment = Alignment.Center) {
+            Box(Modifier.fillMaxWidth().padding(vertical = KeryxSpacing.s), contentAlignment = Alignment.Center) {
                 when (tab) {
-                    TAB_MASCOT -> DotMascot(
-                        face = face, accent = light.accent, size = 112.dp,
-                        mood = if (tryWorking) MascotMood.WORKING else MascotMood.IDLE,
-                        label = stringResource(R.string.look_preview),
-                    )
+                    // A changed look rebuilds the face rather than cutting to it (FEEL "Bots"): the
+                    // old face lets go on the leave spring as the new one settles in from a little
+                    // smaller. Reduce motion swaps it in place.
+                    TAB_MASCOT -> androidx.compose.animation.AnimatedContent(
+                        targetState = face,
+                        transitionSpec = {
+                            if (reducedLook) androidx.compose.animation.EnterTransition.None togetherWith androidx.compose.animation.ExitTransition.None
+                            else (keryxPop() togetherWith keryxVanish()).using(androidx.compose.animation.SizeTransform(clip = false))
+                        },
+                        contentAlignment = Alignment.Center,
+                        label = "lookFace",
+                    ) { shown ->
+                        DotMascot(
+                            face = shown, accent = light.accent, size = 112.dp,
+                            mood = if (tryWorking) MascotMood.WORKING else MascotMood.IDLE,
+                            label = stringResource(R.string.look_preview),
+                        )
+                    }
                     TAB_PET -> PictureDisc(pet?.let { p -> rememberPetThumb(viewModel, p) }, 112.dp, light.accent)
                     else -> PictureDisc(photo, 112.dp, light.accent)
                 }
@@ -127,7 +142,7 @@ fun BotLookSheet(bot: BotProfile, viewModel: ChatViewModel, onDismiss: () -> Uni
                     LookChip(stringResource(R.string.look_try_working), tryWorking) { tryWorking = !tryWorking }
                 }
             }
-            Spacer(Modifier.height(10.dp))
+            Spacer(Modifier.height(KeryxSpacing.s))
             KeryxSegmented(
                 options = listOf(
                     TAB_MASCOT to stringResource(R.string.look_tab_mascot),
@@ -142,7 +157,7 @@ fun BotLookSheet(bot: BotProfile, viewModel: ChatViewModel, onDismiss: () -> Uni
             when (tab) {
                 TAB_MASCOT -> {
                     KeryxSectionHeader(stringResource(R.string.look_body))
-                    Spacer(Modifier.height(6.dp))
+                    Spacer(Modifier.height(KeryxSpacing.s))
                     Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         DotFace.Body.entries.forEach { b ->
                             OptionFace(DotFace(seed, b, eyes, color), light.accent, b == body, bodyLabel(b)) { body = b }
@@ -150,7 +165,7 @@ fun BotLookSheet(bot: BotProfile, viewModel: ChatViewModel, onDismiss: () -> Uni
                     }
                     Spacer(Modifier.height(12.dp))
                     KeryxSectionHeader(stringResource(R.string.look_eyes))
-                    Spacer(Modifier.height(6.dp))
+                    Spacer(Modifier.height(KeryxSpacing.s))
                     Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         DotFace.Eyes.entries.forEach { e ->
                             OptionFace(DotFace(seed, body, e, color), light.accent, e == eyes, eyesLabel(e)) { eyes = e }
@@ -158,7 +173,7 @@ fun BotLookSheet(bot: BotProfile, viewModel: ChatViewModel, onDismiss: () -> Uni
                     }
                     Spacer(Modifier.height(12.dp))
                     KeryxSectionHeader(stringResource(R.string.look_color))
-                    Spacer(Modifier.height(6.dp))
+                    Spacer(Modifier.height(KeryxSpacing.s))
                     Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Swatch(light.accent, color == null, stringResource(R.string.look_color_light)) { color = null }
                         DotFaces.SWATCHES.forEach { hex ->
@@ -198,10 +213,10 @@ fun BotLookSheet(bot: BotProfile, viewModel: ChatViewModel, onDismiss: () -> Uni
                 modifier = Modifier.padding(top = 12.dp),
             )
             error?.let {
-                Spacer(Modifier.height(6.dp))
+                Spacer(Modifier.height(KeryxSpacing.s))
                 Text(it, color = KeryxStatus.bad, fontSize = KeryxType.caption)
             }
-            Spacer(Modifier.height(10.dp))
+            Spacer(Modifier.height(KeryxSpacing.s))
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 TextButton(enabled = !busy, onClick = {
                     busy = true; error = null
@@ -268,12 +283,13 @@ private fun OptionFace(face: DotFace, accent: Color, selected: Boolean, label: S
             .clip(RoundedCornerShape(KeryxRadius.chip))
             .clickable(role = Role.RadioButton, onClickLabel = label, onClick = onClick)
             .semantics { this.selected = selected }
-            .padding(vertical = 4.dp),
+            .padding(vertical = KeryxSpacing.xs),
     ) {
         Box(
             contentAlignment = Alignment.Center,
             modifier = Modifier
                 .size(50.dp)
+                .keryxSelectPop(selected)
                 .border(if (selected) 2.dp else 1.dp, if (selected) accent else accent.copy(alpha = 0.25f), CircleShape),
         ) { DotMascot(face, accent, 44.dp, animate = false) }
         Text(
@@ -290,6 +306,7 @@ private fun Swatch(c: Color, selected: Boolean, label: String, onClick: () -> Un
     Box(
         Modifier
             .size(36.dp)
+            .keryxSelectPop(selected)
             .clip(CircleShape)
             .background(c)
             .border(if (selected) 3.dp else 1.dp, if (selected) MaterialTheme.colorScheme.onSurface else c.copy(alpha = 0.5f), CircleShape)
@@ -309,7 +326,7 @@ private fun LookChip(text: String, on: Boolean, onClick: () -> Unit) {
             .background(if (on) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
             .clickable(role = Role.Switch, onClick = onClick)
             .semantics { this.selected = on }
-            .padding(horizontal = 12.dp, vertical = 6.dp),
+            .padding(horizontal = 12.dp, vertical = KeryxSpacing.s),
     )
 }
 
@@ -360,8 +377,8 @@ private fun PetPicker(viewModel: ChatViewModel, chosen: PetEntry?, onPick: (PetE
             }
             LazyVerticalGrid(
                 columns = GridCells.Adaptive(76.dp),
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp),
+                horizontalArrangement = Arrangement.spacedBy(KeryxSpacing.s),
+                verticalArrangement = Arrangement.spacedBy(KeryxSpacing.s),
                 modifier = Modifier.fillMaxWidth().heightIn(max = 300.dp),
             ) {
                 items(shown, key = { it.slug }) { p ->

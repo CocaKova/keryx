@@ -64,7 +64,7 @@ internal class ReplayLedger {
     /** Whether [sid] can be caught up by replay at all: a gateway with a ring, and a seq seen. */
     fun canReplay(sid: String): Boolean = epoch != null && lastSeen.containsKey(sid)
 
-    /** From now until [release] / [abandon], frames for [sid] wait instead of applying. */
+    /** From now until [release] / [abandon] (or [MAX_HELD] frames), frames for [sid] wait instead of applying. */
     fun hold(sid: String) {
         held[sid] = mutableListOf()
     }
@@ -80,7 +80,15 @@ internal class ReplayLedger {
      * included). The newest frame always sets the watermark.
      */
     fun live(ev: GatewayRpc.GatewayEvent): List<GatewayRpc.GatewayEvent> {
-        held[ev.sessionId]?.let { waiting -> waiting += ev; return emptyList() }
+        held[ev.sessionId]?.let { waiting ->
+            if (waiting.size < MAX_HELD) { waiting += ev; return emptyList() }
+            // A catch-up that never ends must not buffer a busy session without bound: past the
+            // cap the hold ends the way [abandon] ends it — everything applies as it came and the
+            // watermark goes. The catch-up, finding no hold, re-reads the transcript instead.
+            held.remove(ev.sessionId)
+            lastSeen.remove(ev.sessionId)
+            return (waiting + ev).onEach(::note)
+        }
         note(ev)
         return listOf(ev)
     }
@@ -130,6 +138,13 @@ internal class ReplayLedger {
     companion object {
         /** JSON-RPC "method not found": a gateway older than the ring. */
         const val METHOD_NOT_FOUND = -32601
+
+        /**
+         * Frames one session may hold while its catch-up is out. A catch-up is a resume plus one
+         * replay read (tens of seconds at worst, a few hundred coalesced deltas); this is the
+         * ceiling for one that is stuck, not a size any healthy catch-up reaches.
+         */
+        const val MAX_HELD = 4_000
 
         /**
          * The replay seam. Frames at or below [floor] were applied before the drop; the rest —

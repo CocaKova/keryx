@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="outputs32_more">+%1$d और</string>
+    <string name="outputs32_triangles">%1$s त्रिभुज</string>
+    <string name="outputs32_model_cd">3D मॉडल %1$s</string>
+    <string name="outputs32_model_unreadable">यह मॉडल पढ़ा नहीं जा सका</string>
+    <string name="outputs32_tap_to_play">चलाने के लिए टैप करें</string>
+    <string name="outputs32_fetching">ला रहे हैं…</string>
+    <string name="outputs32_too_big">पूर्वावलोकन के लिए बहुत बड़ा</string>
+</resources>

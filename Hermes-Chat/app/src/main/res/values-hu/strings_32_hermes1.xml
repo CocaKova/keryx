@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="h1_err_context_full_title">Ez a csevegés túl hosszú</string>
+    <string name="h1_err_context_full_body">Ez a csevegés túl hosszú a modellnek. Tömörítsd a folytatáshoz, vagy kezdj új csevegést.</string>
+    <string name="h1_err_truncated_title">A válasz félbemaradt</string>
+    <string name="h1_err_truncated_body">A válasz elérte a modell hosszkorlátját, és félúton leállt.</string>
+    <string name="h1_err_rate_limited_title">Túl sok kérés</string>
+    <string name="h1_err_rate_limited_body">A modell szolgáltatója szünetet kért. Próbáld újra egy kicsit később.</string>
+    <string name="h1_err_provider_down_title">A modell foglalt</string>
+    <string name="h1_err_provider_down_body">A modell szervere most nem válaszol.</string>
+    <string name="h1_err_network_title">Megszakadt a kapcsolat</string>
+    <string name="h1_err_network_body">A Hermes menet közben elvesztette a kapcsolatot a modellel.</string>
+    <string name="h1_err_tls_title">A kapcsolat nem megbízható</string>
+    <string name="h1_err_tls_body">A Hermes nem tudta ellenőrizni a modellszerver tanúsítványát, ezért nem csatlakozott.</string>
+    <string name="h1_err_auth_title">Jelentkezz be újra</string>
+    <string name="h1_err_auth_body">A modell szolgáltatója nem fogadta el a bejelentkezést vagy a kulcsot.</string>
+    <string name="h1_err_billing_title">Elfogyott a kredit</string>
+    <string name="h1_err_billing_body">Ennek a fióknak elfogyott a kreditje ehhez a modellhez.</string>
+    <string name="h1_err_usage_window_title">Elérted a használati korlátot</string>
+    <string name="h1_err_usage_window_body">Ennek a csomagnak a kerete egyelőre elfogyott. Magától újraindul.</string>
+    <string name="h1_err_free_tier_title">Az ingyenes csomag nem tudott segíteni</string>
+    <string name="h1_err_free_tier_body">Az ingyenes csomag nem tudta fogadni ezt a kérést.</string>
+    <string name="h1_err_model_unavailable_title">Ez a modell nem érhető el</string>
+    <string name="h1_err_model_unavailable_body">A modell neve hibás, vagy ez a fiók nem használhatja.</string>
+    <string name="h1_err_policy_blocked_title">A kérés le lett tiltva</string>
+    <string name="h1_err_policy_blocked_body">Egy szabály a modellhez vezető úton elutasította ezt a kérést.</string>
+    <string name="h1_err_bad_response_title">A válasznak nem volt értelme</string>
+    <string name="h1_err_bad_response_body">A modell olyasmit küldött vissza, amit a Hermes nem tudott használni.</string>
+    <string name="h1_err_session_busy_title">Még elfoglalt</string>
+    <string name="h1_err_session_busy_body">Ez a csevegés még valami máson dolgozott.</string>
+    <string name="h1_err_session_unconfirmed_title">Nem biztos, hogy átment</string>
+    <string name="h1_err_session_unconfirmed_body">Lehet, hogy az üzeneted már sorban áll. Várj egy kicsit, mielőtt újra elküldöd.</string>
+    <string name="h1_err_session_not_owned_title">Ez a csevegés máshol fut</string>
+    <string name="h1_err_session_not_owned_body">Ezt a csevegést egy másik Hermes futtatja, ezért itt nem folytatható.</string>
+    <string name="h1_err_cron_read_only_title">Ez a csevegés egy ütemezett munkához tartozik</string>
+    <string name="h1_err_cron_read_only_body">Itt csak a hozzá tartozó munka fut. Folytasd egy új csevegésben.</string>
+    <string name="h1_err_read_only_title">Ez a csevegés csak olvasható</string>
+    <string name="h1_err_read_only_body">Ez a csevegés olvasható, de nem folytatható.</string>
+    <string name="h1_err_workspace_missing_title">A csevegés mappája eltűnt</string>
+    <string name="h1_err_workspace_missing_body">A mappát, amelyben ez a csevegés dolgozik, áthelyezték vagy törölték.</string>
+    <string name="h1_err_credentials_changed_title">A kulcs megváltozott</string>
+    <string name="h1_err_credentials_changed_body">Megváltozott a kulcs, amellyel ez a csevegés indult. Egy új csevegés a jelenlegit használja.</string>
+    <string name="h1_err_local_runtime_down_title">A helyi modell nem fut</string>
+    <string name="h1_err_local_runtime_down_body">A modell ezen a gépen le van állítva, vagy még indul.</string>
+    <string name="h1_err_agent_init_title">Az ügynök nem tudott elindulni</string>
+    <string name="h1_err_agent_init_body">A Hermes nem tudta elindítani az ügynököt ehhez a körhöz.</string>
+    <string name="h1_err_disk_full_title">Megtelt a lemez</string>
+    <string name="h1_err_disk_full_body">Elfogyott a hely azon a gépen, amelyen a Hermes fut.</string>
+    <string name="h1_err_no_reply_title">Nem érkezett válasz</string>
+    <string name="h1_err_no_reply_body">A kör véget ért anélkül, hogy válasz érkezett volna erre a telefonra.</string>
+    <string name="h1_err_unknown_title">Valami hiba történt</string>
+    <string name="h1_err_unknown_body">Ez a kör nem fejeződött be.</string>
+
+    <string name="h1_fix_compress">Tömörítés</string>
+    <string name="h1_fix_continue">Folytatás</string>
+    <string name="h1_fix_retry">Újra</string>
+    <string name="h1_fix_new_chat">Új csevegés</string>
+    <string name="h1_fix_sign_in">Bejelentkezés</string>
+    <string name="h1_fix_choose_model">Modell választása</string>
+    <string name="h1_fix_wait_until">Próbáld újra ekkor: %1$s</string>
+    <string name="h1_details">Részletek</string>
+
+    <string name="h1_refused_notice">A biztonsági szűrő elutasította ezt az üzenetet, így a modell nem is látta.</string>
+
+    <string name="h1_approval_access">Mappahozzáférés</string>
+    <string name="h1_approval_network">Webhely-hozzáférés</string>
+    <string name="h1_approval_access_read">Az ügynök el szeretné olvasni a mappában lévő fájlokat.</string>
+    <string name="h1_approval_access_read_write">Az ügynök el szeretné olvasni és módosítani a mappában lévő fájlokat.</string>
+    <string name="h1_approval_network_body">Az ügynök el szeretné érni ezt a webhelyet.</string>
+    <string name="h1_approval_reason_hint">Miért nem? (nem kötelező)</string>
+
+    <string name="h1_queue_paused">A sorban álló üzenetek szünetelnek</string>
+    <string name="h1_queue_resume">Folytatás</string>
+    <string name="h1_queue_resume_failed">Nem sikerült folytatni a sort: %1$s</string>
+
+    <string name="h1_cron_bar">Ez a csevegés egy ütemezett munkához tartozik.</string>
+    <string name="h1_cron_continue">Folytatás új csevegésben</string>
+    <string name="h1_cron_sheet_body">Az új csevegés ennek a futásnak a jelentésével kezdődik.</string>
+    <string name="h1_cron_note_hint">Megjegyzés hozzáadása (nem kötelező)</string>
+    <string name="h1_cron_go">Folytatás</string>
+    <string name="h1_cron_failed">Nem sikerült elindítani az új csevegést: %1$s</string>
+
+    <plurals name="h1_worked_seconds">
+        <item quantity="one">%d mp-ig dolgozott</item>
+        <item quantity="other">%d mp-ig dolgozott</item>
+    </plurals>
+    <plurals name="h1_worked_minutes">
+        <item quantity="one">%d percig dolgozott</item>
+        <item quantity="other">%d percig dolgozott</item>
+    </plurals>
+    <plurals name="h1_worked_steps">
+        <item quantity="one">%d lépésen dolgozott végig</item>
+        <item quantity="other">%d lépésen dolgozott végig</item>
+    </plurals>
+    <string name="h1_fold_open">Lépések megjelenítése</string>
+    <string name="h1_fold_close">Lépések elrejtése</string>
+
+    <plurals name="h1_config_problems">
+        <item quantity="one">A config.yaml fájlban %d probléma van</item>
+        <item quantity="other">A config.yaml fájlban %d probléma van</item>
+    </plurals>
+    <plurals name="h1_config_errors">
+        <item quantity="one">%d hiba</item>
+        <item quantity="other">%d hiba</item>
+    </plurals>
+    <plurals name="h1_config_warnings">
+        <item quantity="one">%d figyelmeztetés</item>
+        <item quantity="other">%d figyelmeztetés</item>
+    </plurals>
+    <string name="h1_config_error">Hiba</string>
+    <string name="h1_config_warning">Figyelmeztetés</string>
+</resources>

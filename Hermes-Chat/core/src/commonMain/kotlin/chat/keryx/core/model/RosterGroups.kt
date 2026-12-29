@@ -31,14 +31,27 @@ data class RosterSection(val group: RosterGroup, val rows: List<RoomProfile>) {
 }
 
 object RosterGroups {
+    /** A plain 24 h: only the fallback for the shelf boundaries below, never the real thing. */
     const val DAY_MS = 86_400_000L
 
-    /** Which shelf a stamp belongs on, given the local midnight that began today. */
-    fun groupOf(timestamp: Long, startOfTodayMs: Long): RosterGroup = when {
+    /**
+     * Which shelf a stamp belongs on, given the local midnights that began today, yesterday
+     * ([startOfYesterdayMs]) and the oldest day of "this week" ([startOfWeekMs], six days back).
+     *
+     * Callers should pass all three as measured in the phone's zone: a day is not always 24 h
+     * (a DST change makes one 23 or 25), so the defaults — whole [DAY_MS] steps back from
+     * today's midnight — land an hour off around a change. They exist so older callers compile.
+     */
+    fun groupOf(
+        timestamp: Long,
+        startOfTodayMs: Long,
+        startOfYesterdayMs: Long = startOfTodayMs - DAY_MS,
+        startOfWeekMs: Long = startOfTodayMs - 6 * DAY_MS,
+    ): RosterGroup = when {
         timestamp <= 0L -> RosterGroup.UNDATED
         timestamp >= startOfTodayMs -> RosterGroup.TODAY
-        timestamp >= startOfTodayMs - DAY_MS -> RosterGroup.YESTERDAY
-        timestamp >= startOfTodayMs - 6 * DAY_MS -> RosterGroup.THIS_WEEK
+        timestamp >= startOfYesterdayMs -> RosterGroup.YESTERDAY
+        timestamp >= startOfWeekMs -> RosterGroup.THIS_WEEK
         else -> RosterGroup.OLDER
     }
 
@@ -50,8 +63,15 @@ object RosterGroups {
      * A nested fork ([RoomProfile.forkDepth] > 0, laid out by [SessionTree.nest]) is shelved
      * with the family it sits under, by the family's newest activity — a fork answered today
      * pulls its week-old parent onto Today rather than splitting the pair across two shelves.
+     *
+     * The boundaries are [groupOf]'s; pass the zone-correct ones.
      */
-    fun split(rows: List<RoomProfile>, startOfTodayMs: Long): List<RosterSection> {
+    fun split(
+        rows: List<RoomProfile>,
+        startOfTodayMs: Long,
+        startOfYesterdayMs: Long = startOfTodayMs - DAY_MS,
+        startOfWeekMs: Long = startOfTodayMs - 6 * DAY_MS,
+    ): List<RosterSection> {
         if (rows.isEmpty()) return emptyList()
         val buckets = LinkedHashMap<RosterGroup, MutableList<RoomProfile>>()
         for (g in RosterGroup.entries) buckets[g] = mutableListOf()
@@ -60,7 +80,7 @@ object RosterGroups {
             var end = i + 1
             while (end < rows.size && rows[end].forkDepth > 0) end++
             val family = rows.subList(i, end)
-            buckets.getValue(groupOf(family.maxOf { it.timestamp }, startOfTodayMs)).addAll(family)
+            buckets.getValue(groupOf(family.maxOf { it.timestamp }, startOfTodayMs, startOfYesterdayMs, startOfWeekMs)).addAll(family)
             i = end
         }
         return buckets.entries.filter { it.value.isNotEmpty() }.map { RosterSection(it.key, it.value) }

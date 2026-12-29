@@ -26,7 +26,7 @@
     <string name="p2_story_stopped">%1$s a rencontré un problème et s\'est arrêté</string>
     <string name="p2_story_working">%1$s travaille dessus</string>
     <string name="p2_story_last_sign">dernier signe de vie %1$s</string>
-    <string name="p2_story_waiting_dependency">Attend qu\'une autre mission se termine</string>
+    <string name="p2_story_waiting_dependency">Attend qu\'une autre tâche se termine</string>
     <string name="p2_story_paused_moment">En pause un instant. Elle reprendra toute seule</string>
     <string name="p2_story_paused">En pause</string>
     <string name="p2_story_ready">Prête. %1$s la prendra ensuite</string>
@@ -54,7 +54,7 @@
     <string name="p2_story_ev_timed_out">Temps écoulé</string>
     <string name="p2_story_ev_gave_up">Abandon après plusieurs essais</string>
     <string name="p2_story_ev_reclaimed">Arrêtée et remise dans la file</string>
-    <string name="p2_story_ev_dependency">Attend une autre mission</string>
+    <string name="p2_story_ev_dependency">Attend une autre tâche</string>
     <string name="p2_story_ev_assigned">Confiée</string>
     <string name="p2_story_ev_commented">Note ajoutée</string>
     <string name="p2_story_ev_edited">Modifiée</string>
@@ -155,7 +155,7 @@
     <string name="p2_core_effort_ultra">Ultra</string>
     <string name="p2_core_err_generic">Un problème est survenu en parlant à la passerelle.</string>
     <string name="p2_core_err_404">La passerelle ne propose pas ceci (HTTP 404). Il faut le plugin keryx-stream ; vérifiez qu\'il est activé et que votre URL Hermes Link pointe dessus.</string>
-    <string name="p2_core_err_auth">La passerelle a refusé la connexion (HTTP %1$d). Reconnectez-vous depuis Paramètres → Passerelles.</string>
+    <string name="p2_core_err_auth">La passerelle a refusé la connexion (HTTP %1$d). Reconnectez-vous depuis Paramètres → Connexion.</string>
     <string name="p2_core_err_server">La passerelle a rencontré une erreur (HTTP %1$d). Son journal explique ce qui s\'est passé.</string>
     <string name="p2_core_err_no_host">Passerelle introuvable. Vérifiez votre connexion (et Tailscale, si vous l\'utilisez).</string>
     <string name="p2_core_err_refused">La passerelle ne répond pas. Hermes est-il lancé ?</string>

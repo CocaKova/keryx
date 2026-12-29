@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="btn32_action">Knapp</string>
+    <string name="btn32_make">Gjør dette til en knapp</string>
+    <string name="btn32_runs_alone">Ett trykk kjører dette på gatewayen, uten at agenten tenker.</string>
+    <string name="btn32_name">Navn</string>
+    <string name="btn32_what_runs">Hva den kjører</string>
+    <string name="btn32_asks">Spør før hver kjøring</string>
+    <string name="btn32_save">Lag knapp</string>
+    <string name="btn32_made">Knapp laget: %1$s</string>
+    <string name="btn32_make_failed">Kunne ikke lage knappen: %1$s</string>
+    <string name="btn32_no_command">Ingen kommando kjørte i denne runden, så det er ingenting fast å gjenta.</string>
+    <string name="btn32_buttons">Knapper</string>
+    <string name="btn32_done">Ferdig</string>
+    <string name="btn32_run_q">Kjøre %1$s?</string>
+    <string name="btn32_run">Kjør</string>
+    <string name="btn32_delete_q">Slette %1$s?</string>
+    <string name="btn32_tile">Kjør en knapp</string>
+    <string name="btn32_none">Ingen knapper ennå. Trykk lenge på noe du ba agenten om, og trykk på Knapp.</string>
+    <string name="btn32_writing">Skriver knappen din…</string>
+    <string name="btn32_writing_sub">Agenten gjør det den gjorde om til én kommando. Ingenting kjører ennå.</string>
+    <string name="btn32_show_command">Vis kommando</string>
+    <string name="btn32_hide_command">Skjul kommando</string>
+    <string name="btn32_not_button">Agenten sier at dette ikke kan bli en knapp.</string>
+    <string name="btn32_fail_offline">Fikk ikke kontakt med agenten.</string>
+    <string name="btn32_fail_timeout">Agenten svarte ikke i tide.</string>
+    <string name="btn32_fail_acted">Agenten begynte å kjøre noe i stedet for å skrive knappen, så den ble stoppet.</string>
+    <string name="btn32_fail_unreadable">Klarte ikke å lese svaret fra agenten.</string>
+    <string name="btn32_keeps_going">Du kan lukke dette. Det fortsetter, og knappen venter på at du lagrer den.</string>
+    <string name="btn32_ready">Knappen din er klar</string>
+    <string name="btn32_review">Se over</string>
+    <string name="btn32_needs_look">Knappen din kunne ikke lages</string>
+</resources>

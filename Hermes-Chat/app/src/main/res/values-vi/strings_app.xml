@@ -29,7 +29,7 @@
     <string name="app_link_ok">Hermes Link OK — %1$s</string>
     <string name="app_link_failed">Hermes Link lỗi: %1$s</string>
     <string name="app_connection_error">lỗi kết nối</string>
-    <string name="app_link_up_api_down">Hermes Link đang chạy, nhưng máy chủ API của Hermes phía sau thì không, nên Nhiệm vụ và Lượt chạy sẽ không tải được. Đặt API_SERVER_ENABLED=true và một API_SERVER_KEY trong ~/.hermes/.env, rồi khởi động lại cổng.</string>
+    <string name="app_link_up_api_down">Hermes Link đang chạy, nhưng máy chủ API của Hermes phía sau thì không, nên Nhiệm vụ và Lịch trình sẽ không tải được. Đặt API_SERVER_ENABLED=true và một API_SERVER_KEY trong ~/.hermes/.env, rồi khởi động lại cổng.</string>
 
     <string name="app_pinned">Đã ghim</string>
     <string name="app_pinned_named">Đã ghim “%1$s”</string>
@@ -131,11 +131,13 @@
     <string name="app_export_unreadable">Bản xuất trả về không đọc được.</string>
 
     <string name="app_unsaved">Đã xóa khỏi mục Đã lưu</string>
-    <string name="app_saved">Đã giữ — tìm trong Kho lưu trữ</string>
+    <string name="app_saved">Đã giữ — tìm trong Tìm kiếm</string>
     <string name="app_pet_adopt_failed">không nhận nuôi được %1$s</string>
 
     <string name="app_channel_messages">Tin nhắn</string>
     <string name="app_channel_messages_desc">Tin nhắn mới từ các tác tử Hermes và phòng của bạn</string>
+    <string name="app_channel_messages_locked">Tin nhắn (đang bật khóa ứng dụng)</string>
+    <string name="app_channel_messages_locked_desc">Tin nhắn mới khi khóa ứng dụng đang bật. Màn hình khóa hiện ai đã viết, không hiện nội dung.</string>
     <string name="app_notify_you">Bạn</string>
     <string name="app_notify_title_failed">%1$s · lượt bị lỗi</string>
     <string name="app_notify_reply">Trả lời</string>
@@ -224,49 +226,42 @@
     <string name="app_tour_lenses_text">Thu hẹp danh sách còn các phiên đang chờ bạn, đang chạy, hoặc chưa đọc.</string>
     <string name="app_tour_missions_title">Nhiệm vụ</string>
     <string name="app_tour_missions_text">Giao cho tác tử những việc dài hơn dưới dạng thẻ trên bảng. Nó làm lần lượt và hỏi khi cần bạn.</string>
-    <string name="app_tour_runs_title">Lượt chạy</string>
+    <string name="app_tour_runs_title">Lịch trình</string>
     <string name="app_tour_runs_text">Tác vụ theo lịch, và kết quả của từng lượt chạy.</string>
     <string name="app_tour_bots_title">Bot</string>
     <string name="app_tour_bots_text">Các hồ sơ khác của tác tử. Mỗi hồ sơ có bộ nhớ, kỹ năng và cuộc trò chuyện riêng.</string>
-    <string name="app_tour_archive_title">Kho lưu trữ</string>
+    <string name="app_tour_archive_title">Tìm kiếm</string>
     <string name="app_tour_archive_text">Mọi điều từng nói, tìm được ngay trên điện thoại, kể cả khi cổng ngừng hoạt động.</string>
-    <string name="app_tour_gateway_title">Cổng của bạn</string>
-    <string name="app_tour_gateway_text_demo">Với Hermes của riêng bạn, phần này hiện kết nối, mô hình và phiên bản. Mọi thứ bạn vừa thấy đều hoạt động y hệt trên cổng thật: kết nối cổng của bạn là dùng được ngay.</string>
-    <string name="app_tour_gateway_text">Kết nối, mô hình và phiên bản Hermes. Chạm để mở Cổng; biểu tượng bánh răng mở Cài đặt, nơi cũng có phần hướng dẫn này.</string>
-    <string name="app_tour_gateway_text_direct">Kết nối, mô hình và phiên bản Hermes. Chạm để mở Cổng; biểu tượng bánh răng mở Cài đặt, nơi cũng có phần hướng dẫn này. Chạy nhiều Hermes? Thêm vào và chuyển qua lại ở đây.</string>
+    <string name="app_tour_gateway_title">Kết nối của bạn</string>
+    <string name="app_tour_gateway_text_demo">Với Hermes của riêng bạn, phần này hiện kết nối và mô hình. Mọi thứ bạn vừa thấy đều hoạt động y hệt trên cổng thật: kết nối cổng của bạn là dùng được ngay.</string>
+    <string name="app_tour_gateway_text">Tác tử của bạn và kết nối của nó. Chạm vào đây để mở trang của nó; Cài đặt nằm ở thanh dưới, nơi có cả chuyến tham quan này.</string>
+    <string name="app_tour_gateway_text_direct">Kết nối và mô hình. Chạm vào đây để mở trang của tác tử; Cài đặt nằm ở thanh dưới, nơi có cả chuyến tham quan này. Chạy nhiều Hermes? Thêm vào và chuyển qua lại ở đây.</string>
     <string name="app_tour_cta_connect">Kết nối cổng của bạn</string>
     <string name="app_tour_cta_add_gateway">Thêm cổng</string>
 
-    <string name="app_whatsnew_title">Có gì mới trong Keryx 3.0</string>
+    <string name="app_whatsnew_title">Có gì mới trong Keryx 3.2</string>
     <string name="app_whatsnew_text">Xem nhanh những thay đổi. Bỏ qua cũng được: nó vẫn nằm trong Cài đặt › Giới thiệu.</string>
-    <string name="app_whatsnew_point_title">Hỏi xem thứ gì ở đâu</string>
-    <string name="app_whatsnew_point_text">Hỏi tác tử \"tác vụ theo lịch của tôi ở đâu?\" và nó có thể chỉ ra vị trí, ngay trên điện thoại. Cổng của bạn cần keryx-stream 0.6 trở lên.</string>
-    <string name="app_whatsnew_memory_title">Bộ nhớ trò chuyện</string>
-    <string name="app_whatsnew_memory_text">Vòng tròn cạnh mô hình giờ cho biết cuộc trò chuyện này còn chỗ cho bao nhiêu câu trả lời, và chỉ hiện khi cần. Chạm vào để xem thứ gì đang chiếm chỗ.</string>
-    <string name="app_whatsnew_drawer_title">Ngăn kéo được vẽ lại</string>
-    <string name="app_whatsnew_drawer_text_direct">Mỗi cuộc trò chuyện có màu và ký hiệu riêng, một vòng tròn đánh dấu những cuộc đang làm việc, và các bộ lọc này thu hẹp danh sách còn những gì cần bạn.</string>
-    <string name="app_whatsnew_drawer_text">Mỗi cuộc trò chuyện có màu và ký hiệu riêng, và một vòng tròn đánh dấu những cuộc đang làm việc.</string>
-    <string name="app_whatsnew_cards_title">Thẻ bằng lời thường</string>
-    <string name="app_whatsnew_cards_text">Thẻ nhiệm vụ giờ mở ra với tình hình hiện tại và một việc cần làm tiếp theo. Chi tiết kỹ thuật vẫn còn đó, trong mục Chi tiết.</string>
-    <string name="app_whatsnew_look_title">Giao diện và cập nhật</string>
-    <string name="app_whatsnew_look_text_direct">Cài đặt › Giao diện có thêm kiểu hiển thị suy nghĩ mới và năm cách chuyển giữa các cuộc trò chuyện. Với keryx-stream mới, bảng Cập nhật của Cổng cho phép chọn bản Stable hoặc Edge. Để thêm Hermes khác, chạy hermes keryx pair trên đó và quét mã.</string>
-    <string name="app_whatsnew_look_text">Cài đặt › Giao diện có thêm kiểu hiển thị suy nghĩ mới và năm cách chuyển giữa các cuộc trò chuyện. Phần hướng dẫn và các gợi ý nằm trong Cài đặt › Giới thiệu.</string>
-    <string name="app_whatsnew_more_text">Mỗi khu vực nhớ bạn đang ở đâu, và một thẻ nhỏ đưa bạn quay lại sau khi rẽ sang chỗ khác. Khóa một kỹ năng để tác tử không thể thay đổi nó. Chế độ sáng và tối giữ màu riêng.</string>
-    <string name="app_whatsnew_more_title">Những điều nhỏ</string>
-    <string name="app_whatsnew_board_text">Thẻ giờ nằm trong các cột bạn vuốt qua lại, và bạn có thể có nhiều bảng.</string>
-    <string name="app_whatsnew_board_title">Nhiệm vụ trên bảng</string>
-    <string name="app_tour_bot_lights_text">Chạm vào một bot để mở cuộc trò chuyện, hoặc giữ để quản lý. Vòng sáng nhấp nháy nghĩa là bot đang làm việc.</string>
+    <string name="app_whatsnew_text_direct">Keryx chạy được với Hermes 1.0, và hầu hết các mục không còn cần cài thêm gì vào đó. Đây là phần còn lại, xem nhanh thôi; nó vẫn nằm trong Cài đặt › Giới thiệu.</string>
+    <string name="app_whatsnew_open_title">Câu trả lời ngay trên trang</string>
+    <string name="app_whatsnew_open_text">Nếu bạn chưa từng chọn kiểu nào, câu trả lời giờ nằm ngay trên trang, không có bong bóng, và khuôn mặt tác tử của bạn hiện ra khi nó làm việc. Kiểu bạn đã chọn vẫn giữ nguyên. Tất cả nằm trong Cài đặt › Giao diện: Kiểu bong bóng và Hiệu ứng tải.</string>
+    <string name="app_whatsnew_under_title">Tệp và trợ thủ</string>
+    <string name="app_whatsnew_under_text">Hình ảnh, trang và mô hình 3D mà tác tử tạo ra tự hiện bên dưới câu trả lời. Các trợ thủ nó cử đi cũng hiện ở đó: chạm vào một trợ thủ để xem nó đang làm gì. Đội liệt kê tất cả, và có trong ngăn kéo khi còn trợ thủ đang làm việc.</string>
+    <string name="app_whatsnew_buttons_title">Nút của riêng bạn</string>
+    <string name="app_whatsnew_buttons_text">Nhấn giữ điều bạn đã nhờ rồi chạm Nút, sau đó bạn có thể chạy lại mà không cần tác tử. Để mở các nút của mình, nhấn giữ khuôn mặt nhỏ cạnh tên mô hình.</string>
+    <string name="app_whatsnew_names_title">Tên mới</string>
+    <string name="app_whatsnew_names_text">Lượt chạy giờ là Lịch trình, Kho lưu trữ là Tìm kiếm, Xưởng tàu là Mã nguồn và Cổng là Kết nối. Nhấn giữ một hàng trong danh sách để xem bạn còn làm được gì với nó.</string>
+    <string name="app_tour_bot_lights_text">Chạm vào một bot để mở cuộc trò chuyện, hoặc giữ để quản lý. Những bot đang làm việc đứng trước.</string>
     <string name="app_tour_bot_lights_title">Bot của bạn</string>
 
     <string name="app_hint_missions_title">Nhiệm vụ</string>
     <string name="app_hint_missions_text">Các việc dài hơn nằm ở đây dưới dạng thẻ. Tác tử nhận và làm lần lượt, và thẻ nào cần bạn sẽ lên đầu. Chạm + để giao việc.</string>
-    <string name="app_hint_runs_title">Lượt chạy</string>
+    <string name="app_hint_runs_title">Lịch trình</string>
     <string name="app_hint_runs_text">Các việc theo lịch, như bản tin buổi sáng hay kiểm tra hằng đêm. Kết quả mỗi lượt chạy sẽ về đây. Nhờ tác tử và nó có thể thiết lập giúp bạn.</string>
     <string name="app_hint_bots_title">Bot</string>
     <string name="app_hint_bots_text">Mỗi bot là một hồ sơ của Hermes, có bộ nhớ, kỹ năng và cuộc trò chuyện riêng. Mở một bot để trò chuyện, hoặc cho vài bot vào nhóm trò chuyện.</string>
-    <string name="app_hint_gateway_title">Cổng của bạn</string>
-    <string name="app_hint_gateway_text">Tình trạng của Hermes bạn đang kết nối và những gì phía sau: mô hình và cài đặt, tác vụ, kỹ năng, bộ nhớ và công cụ.</string>
-    <string name="app_hint_tapin_title">Tap-In</string>
+    <string name="app_hint_gateway_title">Kết nối của bạn</string>
+    <string name="app_hint_gateway_text">Tình trạng của Hermes bạn đang kết nối và những gì phía sau: mô hình và cài đặt, lịch trình, kỹ năng, bộ nhớ và công cụ.</string>
+    <string name="app_hint_tapin_title">Xem nó làm việc</string>
     <string name="app_hint_tapin_text">Tác tử làm việc, toàn màn hình: nó đang nghĩ gì, các công cụ nó chạy và các trợ lý phụ nó cử đi. Bạn cũng có thể định hướng nó từ đây.</string>
     <string name="app_hint_artifact_title">Trang do tác tử tạo</string>
     <string name="app_hint_artifact_text">Báo cáo, bản phác và các trang tác tử viết sẽ mở ở đây, trên điện thoại. Lưu hoặc chia sẻ bằng các nút phía trên.</string>
@@ -282,4 +277,54 @@
     <string name="app_bulk_restored">Đã khôi phục: %1$d</string>
     <string name="app_bulk_deleted">Đã xóa: %1$d</string>
     <string name="app_bulk_failed">%1$d mục không thành công. %2$s</string>
+    <string name="app_crew_followed_up">Đã hỏi thêm %1$s — câu trả lời sẽ về cuộc trò chuyện này</string>
+    <string name="app_crew_paused">Trợ lý phụ mới đang chờ. Những trợ lý đang làm sẽ hoàn thành công việc.</string>
+    <string name="app_crew_unpaused">Có thể gửi trợ lý phụ mới đi lại</string>
+    <plurals name="app_crew_landed">
+        <item quantity="other">%d trợ lý phụ đã xong</item>
+    </plurals>
+    <string name="app_crew_landed_failed">%1$s · %2$d thất bại</string>
+    <string name="app_helper_refine_goal">Đang tinh chỉnh bộ nhớ và kỹ năng</string>
+    <plurals name="h37_helpers">
+        <item quantity="other">%d trợ thủ</item>
+    </plurals>
+    <plurals name="h37_helpers_working">
+        <item quantity="other">%d trợ thủ đang làm</item>
+    </plurals>
+    <plurals name="h37_steps">
+        <item quantity="other">%d bước</item>
+    </plurals>
+    <string name="h37_done">%d xong</string>
+    <string name="h37_review">ĐÁNH GIÁ</string>
+    <string name="h37_fan_out">Chạm để trải ra</string>
+    <string name="h37_braid_again">Bện lại</string>
+    <string name="h37_picked_up">Đã tiếp tục lại</string>
+    <string name="h37_crew">Đội</string>
+    <string name="h37_unfold">Chạm để mở</string>
+    <string name="h37_ask_more">Hỏi thêm</string>
+    <string name="h37_asked">Đã hỏi %1$s: %2$s</string>
+    <string name="h37_asked_helper">một trợ thủ</string>
+    <string name="h37_crew_pause">Tạm dừng trợ thủ mới</string>
+    <string name="h37_crew_pause_sub">Những trợ thủ đang chạy sẽ làm xong</string>
+    <string name="h37_crew_empty">Hiện không có trợ thủ nào đang làm.</string>
+    <string name="h37_crew_untitled">Một cuộc trò chuyện</string>
+    <string name="h37_crew_working">%d đang làm</string>
+    <string name="h37_crew_waiting">%d đang chờ</string>
+    <string name="h37_crew_waits">Đang chờ các trợ thủ của mình</string>
+    <string name="h37_crew_stop_all">Dừng tất cả trợ thủ</string>
+    <string name="h37_crew_stop_all_sub">Sẽ hỏi trước</string>
+    <string name="h37_crew_stop_all_body">Mỗi trợ thủ dừng ngay tại chỗ. Các cuộc trò chuyện đã gửi chúng sẽ tiếp tục với những gì có được đến giờ.</string>
+    <string name="h37_crew_stopped_all">Đã dừng tất cả trợ thủ</string>
+    <string name="h37_crew_read">Đọc</string>
+    <string name="h37_crew_done_in">Xong trong %1$s</string>
+    <string name="h37_crew_open_chat">Mở toàn bộ cuộc trò chuyện</string>
+    <string name="h37_crew_no_answer">Nó không để lại câu trả lời bằng văn bản.</string>
+    <string name="h37_crew_stop_all_title">Dừng tất cả trợ thủ?</string>
+    <string name="h37_crew_stopped_some">Đã dừng %1$d trong %2$d trợ thủ. Số còn lại đã xong hoặc thuộc ứng dụng khác.</string>
+    <string name="app_mission_done">Nhiệm vụ hoàn thành</string>
+    <string name="app_mission_blocked">Nhiệm vụ bị chặn, cần bạn</string>
+    <string name="app_mission_paused">Nhiệm vụ tạm dừng</string>
+    <string name="app_mission_gave_up">Nhiệm vụ đã bỏ dở</string>
+    <string name="app_mission_blocked_ask">Nhiệm vụ bị chặn, cần bạn cung cấp thêm</string>
+    <string name="widget_locked_open">Đã khóa · mở Keryx để đọc</string>
 </resources>

@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="h1_err_context_full_title">Esta conversa é demasiado longa</string>
+    <string name="h1_err_context_full_body">Esta conversa é demasiado longa para o modelo. Comprime-a para continuar ou começa uma nova conversa.</string>
+    <string name="h1_err_truncated_title">A resposta ficou incompleta</string>
+    <string name="h1_err_truncated_body">A resposta atingiu o limite de tamanho do modelo e parou a meio.</string>
+    <string name="h1_err_rate_limited_title">Demasiados pedidos</string>
+    <string name="h1_err_rate_limited_body">O fornecedor do modelo pediu uma pausa. Tenta de novo daqui a pouco.</string>
+    <string name="h1_err_provider_down_title">O modelo está ocupado</string>
+    <string name="h1_err_provider_down_body">O servidor do modelo não está a responder neste momento.</string>
+    <string name="h1_err_network_title">A ligação caiu</string>
+    <string name="h1_err_network_body">O Hermes perdeu a ligação ao modelo a meio.</string>
+    <string name="h1_err_tls_title">A ligação não é de confiança</string>
+    <string name="h1_err_tls_body">O Hermes não conseguiu verificar o certificado do servidor do modelo, por isso não se ligou.</string>
+    <string name="h1_err_auth_title">Inicia sessão novamente</string>
+    <string name="h1_err_auth_body">O fornecedor do modelo não aceitou o início de sessão nem a chave.</string>
+    <string name="h1_err_billing_title">Sem crédito</string>
+    <string name="h1_err_billing_body">Esta conta ficou sem crédito para este modelo.</string>
+    <string name="h1_err_usage_window_title">Limite de utilização atingido</string>
+    <string name="h1_err_usage_window_body">O limite deste plano está esgotado por agora. Repõe-se sozinho.</string>
+    <string name="h1_err_free_tier_title">O plano gratuito não conseguiu ajudar</string>
+    <string name="h1_err_free_tier_body">O plano gratuito não conseguiu aceitar este pedido.</string>
+    <string name="h1_err_model_unavailable_title">Este modelo não está disponível</string>
+    <string name="h1_err_model_unavailable_body">O nome do modelo está errado ou esta conta não o pode usar.</string>
+    <string name="h1_err_policy_blocked_title">O pedido foi bloqueado</string>
+    <string name="h1_err_policy_blocked_body">Uma política no caminho até ao modelo recusou este pedido.</string>
+    <string name="h1_err_bad_response_title">A resposta não fazia sentido</string>
+    <string name="h1_err_bad_response_body">O modelo devolveu algo que o Hermes não conseguiu usar.</string>
+    <string name="h1_err_session_busy_title">Ainda ocupado</string>
+    <string name="h1_err_session_busy_body">Esta conversa ainda estava a tratar de outra coisa.</string>
+    <string name="h1_err_session_unconfirmed_title">Não é certo que tenha seguido</string>
+    <string name="h1_err_session_unconfirmed_body">A tua mensagem pode já estar à espera na fila. Aguarda um momento antes de a enviar de novo.</string>
+    <string name="h1_err_session_not_owned_title">Esta conversa está noutro lado</string>
+    <string name="h1_err_session_not_owned_body">Outro Hermes gere esta conversa, por isso não pode continuar aqui.</string>
+    <string name="h1_err_cron_read_only_title">Esta conversa pertence a uma tarefa agendada</string>
+    <string name="h1_err_cron_read_only_body">Só a tarefa corre aqui. Continua numa nova conversa.</string>
+    <string name="h1_err_read_only_title">Esta conversa é só de leitura</string>
+    <string name="h1_err_read_only_body">Esta conversa pode ser lida, mas não continuada.</string>
+    <string name="h1_err_workspace_missing_title">A pasta da conversa desapareceu</string>
+    <string name="h1_err_workspace_missing_body">A pasta onde esta conversa trabalha foi movida ou eliminada.</string>
+    <string name="h1_err_credentials_changed_title">A chave mudou</string>
+    <string name="h1_err_credentials_changed_body">A chave com que esta conversa começou mudou. Uma nova conversa usa a atual.</string>
+    <string name="h1_err_local_runtime_down_title">O modelo local não está a correr</string>
+    <string name="h1_err_local_runtime_down_body">O modelo nesta máquina está parado ou ainda a arrancar.</string>
+    <string name="h1_err_agent_init_title">O agente não conseguiu arrancar</string>
+    <string name="h1_err_agent_init_body">O Hermes não conseguiu arrancar o agente para esta vez.</string>
+    <string name="h1_err_disk_full_title">O disco está cheio</string>
+    <string name="h1_err_disk_full_body">A máquina onde o Hermes corre ficou sem espaço.</string>
+    <string name="h1_err_no_reply_title">Não chegou resposta</string>
+    <string name="h1_err_no_reply_body">A vez terminou sem que a resposta chegasse a este telemóvel.</string>
+    <string name="h1_err_unknown_title">Algo correu mal</string>
+    <string name="h1_err_unknown_body">Esta vez não terminou.</string>
+    <string name="h1_fix_compress">Comprimir</string>
+    <string name="h1_fix_continue">Continuar</string>
+    <string name="h1_fix_retry">Tentar de novo</string>
+    <string name="h1_fix_new_chat">Nova conversa</string>
+    <string name="h1_fix_sign_in">Iniciar sessão</string>
+    <string name="h1_fix_choose_model">Escolher um modelo</string>
+    <string name="h1_fix_wait_until">Tentar de novo às %1$s</string>
+    <string name="h1_details">Detalhes</string>
+    <string name="h1_refused_notice">O filtro de segurança recusou esta mensagem, por isso o modelo nunca a viu.</string>
+    <string name="h1_approval_access">Acesso à pasta</string>
+    <string name="h1_approval_network">Acesso ao site</string>
+    <string name="h1_approval_access_read">O agente quer ler os ficheiros desta pasta.</string>
+    <string name="h1_approval_access_read_write">O agente quer ler e alterar os ficheiros desta pasta.</string>
+    <string name="h1_approval_network_body">O agente quer aceder a este site.</string>
+    <string name="h1_approval_reason_hint">Porque não? (opcional)</string>
+    <string name="h1_queue_paused">Mensagens em fila em pausa</string>
+    <string name="h1_queue_resume">Retomar</string>
+    <string name="h1_queue_resume_failed">Não foi possível retomar a fila: %1$s</string>
+    <string name="h1_cron_bar">Esta conversa pertence a uma tarefa agendada.</string>
+    <string name="h1_cron_continue">Continuar numa nova conversa</string>
+    <string name="h1_cron_sheet_body">A nova conversa começa com o relatório desta execução.</string>
+    <string name="h1_cron_note_hint">Adicionar uma nota (opcional)</string>
+    <string name="h1_cron_go">Continuar</string>
+    <string name="h1_cron_failed">Não foi possível iniciar a nova conversa: %1$s</string>
+    <plurals name="h1_worked_seconds">
+        <item quantity="one">Trabalhou durante %d s</item>
+        <item quantity="other">Trabalhou durante %d s</item>
+    </plurals>
+    <plurals name="h1_worked_minutes">
+        <item quantity="one">Trabalhou durante %d min</item>
+        <item quantity="other">Trabalhou durante %d min</item>
+    </plurals>
+    <plurals name="h1_worked_steps">
+        <item quantity="one">Trabalhou em %d passo</item>
+        <item quantity="other">Trabalhou em %d passos</item>
+    </plurals>
+    <string name="h1_fold_open">Mostrar os passos</string>
+    <string name="h1_fold_close">Ocultar os passos</string>
+    <plurals name="h1_config_problems">
+        <item quantity="one">config.yaml tem %d problema</item>
+        <item quantity="other">config.yaml tem %d problemas</item>
+    </plurals>
+    <plurals name="h1_config_errors">
+        <item quantity="one">%d erro</item>
+        <item quantity="other">%d erros</item>
+    </plurals>
+    <plurals name="h1_config_warnings">
+        <item quantity="one">%d aviso</item>
+        <item quantity="other">%d avisos</item>
+    </plurals>
+    <string name="h1_config_error">Erro</string>
+    <string name="h1_config_warning">Aviso</string>
+</resources>

@@ -6,11 +6,13 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -67,7 +69,13 @@ class TappableImageTransformer(
     @Composable
     override fun transform(link: String): ImageData? {
         val data = Coil3ImageTransformerImpl.transform(link) ?: return null
-        return data.copy(modifier = data.modifier.then(Modifier.clickable { onTap(link) }))
+        // The picture sinks under the finger like every other pressed surface (3.2).
+        val source = remember { MutableInteractionSource() }
+        return data.copy(
+            modifier = data.modifier
+                .keryxPressScale(source)
+                .clickable(interactionSource = source, indication = androidx.compose.material3.ripple()) { onTap(link) },
+        )
     }
 }
 
@@ -184,6 +192,7 @@ fun InlineImageSheet(url: String, onDismiss: () -> Unit) {
             SheetAction(KeryxGlyphs.Exit, stringResource(R.string.chat_open_in_browser), enabled = !busy) {
                 runCatching {
                     context.startActivity(
+                        // feel: "Open in browser" is asked for by name; leaving is the point.
                         Intent(Intent.ACTION_VIEW, Uri.parse(url))
                             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                     )
@@ -208,11 +217,12 @@ private fun SheetAction(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .fillMaxWidth()
+            .heightIn(min = KeryxSpacing.rowMin)
             .clickable(enabled = enabled, onClick = onClick)
-            .padding(horizontal = 24.dp, vertical = 14.dp),
+            .padding(horizontal = KeryxSpacing.xl, vertical = KeryxSpacing.m),
     ) {
         Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(22.dp))
-        Spacer(Modifier.width(18.dp))
+        Spacer(Modifier.width(KeryxSpacing.l))
         Text(label, style = MaterialTheme.typography.bodyLarge, color = tint)
     }
 }

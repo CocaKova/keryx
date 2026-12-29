@@ -27,6 +27,41 @@ import kotlinx.serialization.json.jsonPrimitive
  */
 object TranscriptBuilder {
 
+    /**
+     * `delegation_id` → the helpers' `subagent_id`s in task order, read off the `delegate_task`
+     * dispatch results (Hermes 1.0 answers `{"delegation_id": …, "subagent_ids": [...]}`).
+     *
+     * The background report that lands later names its delegation but not its helpers, so a
+     * chat rebuilt from history had threads that could no longer open the helper's own chat
+     * (device, beta.38: "I came back to it and it's gone"). Joining the two gives each landed
+     * thread its real id back, and the sheet looks the chat up by it.
+     */
+    internal fun dispatchedHelpers(rows: List<MessageRow>): Map<String, List<String>> {
+        val out = HashMap<String, List<String>>()
+        for (r in rows) {
+            if (r.role != "tool" || r.toolName != "delegate_task" || !r.content.contains("subagent_ids")) continue
+            val obj = runCatching { lenient.parseToJsonElement(r.content.trim()) as? JsonObject }.getOrNull() ?: continue
+            val id = (obj["delegation_id"] as? JsonPrimitive)?.content?.takeIf { it.isNotBlank() } ?: continue
+            val ids = (obj["subagent_ids"] as? kotlinx.serialization.json.JsonArray)
+                ?.mapNotNull { (it as? JsonPrimitive)?.content?.takeIf { s -> s.isNotBlank() } }
+                ?.takeIf { it.isNotEmpty() } ?: continue
+            out[id] = ids
+        }
+        return out
+    }
+
+    /** A report's helpers, re-keyed by their real `subagent_id` where the dispatch named it. */
+    internal fun withHelperIds(
+        wings: List<chat.keryx.core.model.Delegation>,
+        dispatched: Map<String, List<String>>,
+    ): List<chat.keryx.core.model.Delegation> = if (dispatched.isEmpty()) wings else wings.map { d ->
+        val delegation = d.key.substringBefore('#')
+        val real = dispatched[delegation]?.getOrNull(d.taskIndex) ?: return@map d
+        d.copy(key = real, delegationId = d.delegationId.ifBlank { delegation })
+    }
+
+    private val lenient = Json { ignoreUnknownKeys = true; isLenient = true }
+
     fun build(roomId: String, rows: List<MessageRow>): List<Message> {
         // Results first: tool rows indexed by the call they answer.
         val resultsByCallId = HashMap<String, MessageRow>()
@@ -35,15 +70,23 @@ object TranscriptBuilder {
         }
         val consumed = HashSet<Long>()
         val resumed = InterruptSentinel.resumedIn(rows)
+        val dispatched = dispatchedHelpers(rows)
         val out = ArrayList<Message>(rows.size)
         for (row in rows) {
             when (row.role) {
                 // Not everything the gateway files as role:"user" is something you said. It
                 // is also the channel it uses to hand the MODEL things between turns, and
                 // those arrived wearing your name and your bubble colour.
-                "user" -> if (row.content.isNotBlank() && !DisplayKind.hidesText(row.displayKind)) {
+                // Hermes 1.0 `display_content`: what to SHOW when it differs from what the model
+                // was sent (a steer's words, a withheld prompt, a restated ask). A compaction
+                // carry-over keeps its own handling below, which reads the raw carrier.
+                "user" -> if ((row.content.isNotBlank() || !row.displayContent.isNullOrBlank()) &&
+                    !DisplayKind.hidesText(row.displayKind)
+                ) {
+                    val carry = isCompactionCarryOver(row.content)
+                    val shownText = if (!carry) row.displayContent?.takeIf { it.isNotBlank() } ?: row.content else row.content
                     val wings = if (DelegationReport.isReport(row.content))
-                        DelegationReport.parse(row.content) else emptyList()
+                        withHelperIds(DelegationReport.parse(row.content), dispatched) else emptyList()
                     // Another AGENT talking to this one ("bot mode", upstream 08-14) — or, 2.18,
                     // a teammate's REPLY coming back into the sender's chat as the completion of
                     // its message_agent delivery. Both arrive on the user role because alternation
@@ -54,9 +97,22 @@ object TranscriptBuilder {
                         ?: chat.keryx.core.model.AgentDeliveryCommand.completionReply(row.content)
                     // A mid-turn steer is you, inside the marker the model trusts: your words,
                     // without the wrapper (2.19 — it used to show the whole marker).
-                    val steer = DisplayKind.steerText(row.displayKind, row.content)
+                    val steer = if (row.displayKind == DisplayKind.STEER && !carry && !row.displayContent.isNullOrBlank())
+                        row.displayContent else DisplayKind.steerText(row.displayKind, row.content)
+                    // Hermes 1.0 folds the request a compaction absorbed INTO the summary row: the
+                    // row's `content` is the summary the model reads, its `display_content` the
+                    // words you typed (`_compressed_summary_has_user_turn`), and the original row is
+                    // gone from the display read. Drawing only the divider lost the chat's opening
+                    // request, so a compacted chat scrolled up to a tool call with nothing above it.
+                    // Shown as yours under the divider, the same place a restated request goes.
+                    val absorbed = if (carry) row.displayContent?.trim()
+                        ?.takeIf { it.isNotBlank() && !isCompactionCarryOver(it) } else null
                     out += when {
                         steer != null -> text(roomId, row, SenderType.ME).copy(content = steer)
+                        // Your message, refused by the model's safety filter: still yours, shown
+                        // greyed with Hermes' notice; it never reached the model's context.
+                        row.displayKind == DisplayKind.CONTENT_REFUSED ->
+                            text(roomId, row, SenderType.ME).copy(content = shownText, refusedNotice = row.refusedNotice)
                         delivery != null -> Message(
                             id = row.id.toString(),
                             roomId = roomId,
@@ -70,7 +126,8 @@ object TranscriptBuilder {
                         wings.isNotEmpty() -> Message(
                             // Marked id: the store uses it to drop the live landing rows this
                             // consolidated report supersedes (see DelegationReport).
-                            id = "${DelegationReport.ROW_ID_PREFIX}${row.id}",
+                            id = (if (DelegationReport.isEarlyFailure(row.content)) DelegationReport.EARLY_ROW_ID_PREFIX
+                                else DelegationReport.ROW_ID_PREFIX) + row.id,
                             roomId = roomId,
                             sender = SenderType.HERMES,
                             content = "",
@@ -103,8 +160,16 @@ object TranscriptBuilder {
                             chat.keryx.core.model.TodoPlanParser.isTodoInjection(row.content) ||
                             MessageParser.isGatewayNote(row.content) ->
                             markedNote(roomId, row)
-                        else -> text(roomId, row, SenderType.ME)
+                        else -> text(roomId, row, SenderType.ME).copy(content = shownText)
                     }
+                    // A task still running when compaction struck is restated after the summary,
+                    // and the gateway's display read then drops the original request row, so the
+                    // chat opened on a tool call with no question above it. Show the restated
+                    // request as yours, unless your own row for it is still in the history.
+                    if (absorbed != null) out += text(roomId, row, SenderType.ME).copy(id = "${row.id}-ask", content = absorbed)
+                    if (absorbed == null && isCompactionCarryOver(row.content)) CompactionCarryOver.restatedRequest(row.content)
+                        ?.takeIf { ask -> rows.none { it.role == "user" && it.id != row.id && it.content.trim() == ask } }
+                        ?.let { ask -> out += text(roomId, row, SenderType.ME).copy(id = "${row.id}-ask", content = ask) }
                 }
                 "system" -> if (row.content.isNotBlank() && !DisplayKind.hidesText(row.displayKind)) {
                     out += if (isCompactionCarryOver(row.content)) text(roomId, row, SenderType.SYSTEM)
@@ -119,7 +184,15 @@ object TranscriptBuilder {
                     // A "hidden" row is an empty placeholder the model was handed, not a turn
                     // — but its tool_calls below are real work that really ran, so only the
                     // prose is suppressed. Dropping the whole row would vanish the tools.
-                    if (row.content.isNotBlank() && !DisplayKind.hidesText(row.displayKind)) {
+                    // Hermes 1.0 types a failed turn's closing row (`failed_turn`): reopened, it is
+                    // the failure card again, never Hermes' notice dressed as the agent's reply.
+                    if (row.displayKind == DisplayKind.FAILED_TURN) {
+                        val f = row.failure ?: chat.keryx.core.model.TurnFailure.fromWire(null, null, null, row.content.trim())
+                        out += text(roomId, row, SenderType.SYSTEM).copy(
+                            content = f.message.ifBlank { row.content.trim() },
+                            failure = f,
+                        )
+                    } else if (row.content.isNotBlank() && !DisplayKind.hidesText(row.displayKind)) {
                         // The compaction handoff lands as role:"assistant" too (measured
                         // 2026-09-25, a cron session compacted mid-turn): the summary of
                         // everything before it, not a thing the agent said to you. The system
@@ -242,7 +315,7 @@ object TranscriptBuilder {
                 else -> resultStatus(resultRow.content)
             },
             result = resultRow?.let { ToolText.displayResult(it.content) } ?: "",
-            imagePath = resultRow?.let { ToolShots.pathOf(call.name, it.content) } ?: "",
+            imagePath = resultRow?.let { ToolShots.pathOf(call.name, it.content, argsJson = call.args?.toString() ?: tc.argumentsJson) } ?: "",
         )
     }
 
@@ -423,7 +496,7 @@ object InterruptSentinel {
             val next = rows.subList(i + 1, rows.size).firstOrNull {
                 it.content.isNotBlank() || it.toolCalls.isNotEmpty()
             } ?: continue
-            val human = next.role == "user" && next.displayKind == null &&
+            val human = next.role == "user" && (next.displayKind == null || next.displayKind == DisplayKind.CONTENT_REFUSED) &&
                 !MessageParser.isGatewayNote(next.content) && DisplayKind.steerText(null, next.content) == null
             if (!human) out += row.id
         }
@@ -443,6 +516,22 @@ object CompactionCarryOver {
         val marker = t.indexOf("\n\n")
         val body = if (marker > 0 && t.startsWith("[CONTEXT COMPACTION")) t.substring(marker).trim() else t
         return body.ifBlank { t }
+    }
+
+    private const val END = "--- END OF CONTEXT SUMMARY"
+    private const val IN_PROGRESS = "[STILL IN PROGRESS"
+
+    /**
+     * The unfinished request the gateway restated after the summary, verified on the wire:
+     * "--- END OF CONTEXT SUMMARY … ---", a blank line, "[STILL IN PROGRESS — …]", then the
+     * request as it was sent. Null when the carry-over restates nothing.
+     */
+    fun restatedRequest(content: String): String? {
+        val end = content.lastIndexOf(END)
+        if (end < 0) return null
+        val after = content.substring(end).substringAfter('\n', "").trim()
+        if (!after.startsWith(IN_PROGRESS)) return null
+        return after.substringAfter(']', "").trim().ifBlank { null }
     }
 }
 

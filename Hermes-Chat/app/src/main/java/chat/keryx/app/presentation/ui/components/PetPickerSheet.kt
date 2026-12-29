@@ -173,14 +173,8 @@ fun PetPickerSheet(
 
 @Composable
 private fun PetSectionHeader(title: String) {
-    Text(
-        text = title.uppercase(),
-        fontSize = KeryxType.micro,
-        fontWeight = FontWeight.SemiBold,
-        letterSpacing = 1.2.sp,
-        color = MaterialTheme.colorScheme.primary,
-        modifier = Modifier.padding(top = 12.dp, bottom = 4.dp),
-    )
+    // 3.2: the app's one section voice.
+    KeryxSectionHeader(title, modifier = Modifier.padding(top = 12.dp, bottom = 4.dp))
 }
 
 @Composable

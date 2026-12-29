@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sched32_pane_today">Dnes</string>
+    <string name="sched32_pane_jobs">Úlohy</string>
+    <string name="sched32_next_up">Na řadě</string>
+    <string name="sched32_run_now">Spustit %1$s teď</string>
+    <string name="sched32_new">Nové</string>
+    <string name="sched32_today">Dnes</string>
+    <string name="sched32_on">Zap.</string>
+    <string name="sched32_off">Vyp.</string>
+    <string name="sched32_unit_min">min</string>
+    <string name="sched32_unit_hour">h</string>
+    <string name="sched32_unit_day">d</string>
+    <string name="sched32_didnt_finish">%1$s nedoběhla</string>
+    <string name="sched32_didnt_finish_short">Nedoběhla</string>
+    <string name="sched32_fix">Opravit</string>
+    <string name="sched32_ran">Proběhla</string>
+    <string name="sched32_running">Právě běží</string>
+    <string name="sched32_more">Zobrazit dalších %d</string>
+    <string name="sched32_quiet_day">Dnes zatím nic neproběhlo a nic dalšího není na řadě.</string>
+    <string name="sched32_from_jobs">Nové z vašich úloh</string>
+    <string name="sched32_see_all">Zobrazit vše</string>
+</resources>

@@ -214,20 +214,22 @@ class TextsCoordinator(
     private fun recipients(to: String): List<SmsAccess.Recipient> {
         val people = sms.resolve(to)
         if (!settings.textsRcs) return people
-        val out = ArrayList<SmsAccess.Recipient>()
-        rcs.groupHooks(to).forEach { h ->
-            out += SmsAccess.Recipient(h.title, "", saved = true, label = KeryxText.get(R.string.texts_card_group), rcsChat = h.chat, group = true)
+        // Choice 0 is what one-tap Send uses, so a person the name matched must lead: a group
+        // whose title merely contains "Sam" once took the default and texted the whole group.
+        val groups = rcs.groupHooks(to, personMatched = people.isNotEmpty()).map { h ->
+            SmsAccess.Recipient(h.title, "", saved = true, label = KeryxText.get(R.string.texts_card_group), rcsChat = h.chat, group = true)
         }
-        val seen = HashSet<String>()
+        val seen = groups.mapNotNullTo(HashSet()) { it.rcsChat }
+        val persons = ArrayList<SmsAccess.Recipient>()
         for (p in people) {
             val h = rcs.hookFor(p.name, listOf(p.number))
-            if (h != null && seen.add(h.chat)) out += p.copy(rcsChat = h.chat)
+            if (h != null && !h.group && seen.add(h.chat)) persons += p.copy(rcsChat = h.chat)
         }
-        if (people.isEmpty()) rcs.hookFor(to, emptyList())?.takeIf { seen.add(it.chat) }?.let { h ->
-            out += SmsAccess.Recipient(h.title, h.numbers.firstOrNull().orEmpty(), saved = false, rcsChat = h.chat)
+        if (people.isEmpty()) rcs.hookFor(to, emptyList())?.takeIf { !it.group && seen.add(it.chat) }?.let { h ->
+            persons += SmsAccess.Recipient(h.title, h.numbers.firstOrNull().orEmpty(), saved = false, rcsChat = h.chat)
         }
-        if (sms.canSend) out += people
-        return out
+        if (sms.canSend) persons += people
+        return TextChoices.ordered(groups, persons, personMatched = people.isNotEmpty())
     }
 
     private fun arm(d: Draft) {
@@ -399,7 +401,6 @@ class TextsCoordinator(
 
     // ---- the shade ----------------------------------------------------------------------------
 
-    private fun notificationId(callId: String) = callId.hashCode() xor 0x5E4D
 
     private fun notify(d: Draft) {
         val nm = NotificationManagerCompat.from(app)
@@ -408,7 +409,8 @@ class TextsCoordinator(
         val to = d.choices.first()
         fun action(act: String): PendingIntent = PendingIntent.getBroadcast(
             app, (d.callId + act).hashCode(),
-            Intent(app, NotificationActionReceiver::class.java).setAction(act).putExtra(EXTRA_CALL, d.callId),
+            Intent(app, NotificationActionReceiver::class.java).setAction(act)
+                .putExtra(EXTRA_CALL, d.callId).putExtra(EXTRA_TO, to.display),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
         val open = PendingIntent.getActivity(
@@ -451,6 +453,37 @@ class TextsCoordinator(
 
     companion object {
         const val EXTRA_CALL = "keryx.text.call"
+        /** Who the shade's draft was to, so a tap that outlived its draft can still say so. */
+        const val EXTRA_TO = "keryx.text.to"
+
+        private fun notificationId(callId: String) = callId.hashCode() xor 0x5E4D
+
+        /**
+         * A Send / Don't send tapped on a draft this process no longer holds (drafts live in
+         * memory; the process died, or the draft was settled). Nothing can be sent from here, so
+         * the buttons go and the notice says the draft is over — instead of a tap that does
+         * nothing. [who] is blank on a notice posted before it carried the name: then it just goes.
+         */
+        fun draftGone(context: Context, callId: String, who: String?) {
+            val nm = NotificationManagerCompat.from(context)
+            val id = notificationId(callId)
+            runCatching { nm.cancel(id) }
+            if (who.isNullOrBlank() || !nm.areNotificationsEnabled()) return
+            KeryxNotifications.ensureGateChannel(context)
+            val n = NotificationCompat.Builder(context, KeryxNotifications.GATE_CHANNEL_ID)
+                .setSmallIcon(R.drawable.ic_stat_keryx)
+                .setContentTitle(KeryxText.get(R.string.texts_log_expired, who))
+                .setCategory(NotificationCompat.CATEGORY_STATUS)
+                .setPriority(NotificationCompat.PRIORITY_LOW)
+                .setOnlyAlertOnce(true)
+                .setSilent(true)
+                .setAutoCancel(true)
+                .setTimeoutAfter(DRAFT_GONE_SHOWN_MS)
+                .build()
+            runCatching { nm.notify(id, n) }
+        }
+
+        private const val DRAFT_GONE_SHOWN_MS = 60_000L
 
         // What the agent is told (always English: it is the model's input, not the user's screen).
         private const val READ_OFF = "Reading texts is off in Keryx. The user can turn it on in Keryx: Settings → Privacy & Security → Texts."
@@ -459,4 +492,26 @@ class TextsCoordinator(
 
         fun of(context: Context): TextsCoordinator? = (context.applicationContext as? KeryxApp)?.texts
     }
+}
+
+/**
+ * Which chats a send's `to` may mean, and in what order (3.2) — pure, so the rule is pinned by a
+ * JVM test. The first choice is what a one-tap Send (the shade's, or the card's) goes to.
+ */
+internal object TextChoices {
+    /**
+     * The groups among [all] (already in preference order) that [to] may name: an equal title
+     * always, exact ones first; a title that only contains [to] only when no person matched.
+     */
+    fun <T> groups(to: String, all: List<T>, personMatched: Boolean, title: (T) -> String): List<T> {
+        val n = to.trim().lowercase()
+        if (n.isEmpty()) return emptyList()
+        val exact = all.filter { title(it).trim().lowercase() == n }
+        if (personMatched) return exact
+        return exact + all.filter { it !in exact && title(it).lowercase().contains(n) }
+    }
+
+    /** A matched person leads and groups follow; only with no person does a group lead. */
+    fun <T> ordered(groups: List<T>, persons: List<T>, personMatched: Boolean): List<T> =
+        if (personMatched) persons + groups else groups + persons
 }

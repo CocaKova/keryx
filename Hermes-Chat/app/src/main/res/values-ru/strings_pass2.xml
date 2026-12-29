@@ -27,7 +27,7 @@
     <string name="p2_story_stopped">%1$s: возникла проблема, работа остановлена</string>
     <string name="p2_story_working">%1$s: работает над этим</string>
     <string name="p2_story_last_sign">последний признак жизни %1$s</string>
-    <string name="p2_story_waiting_dependency">Сначала должна завершиться другая миссия</string>
+    <string name="p2_story_waiting_dependency">Сначала должна завершиться другая задача</string>
     <string name="p2_story_paused_moment">Небольшая пауза. Продолжится само собой</string>
     <string name="p2_story_paused">На паузе</string>
     <string name="p2_story_ready">Готово к работе. Следующим возьмёт: %1$s</string>
@@ -55,7 +55,7 @@
     <string name="p2_story_ev_timed_out">Время вышло</string>
     <string name="p2_story_ev_gave_up">Брошено после нескольких попыток</string>
     <string name="p2_story_ev_reclaimed">Остановлено и возвращено в очередь</string>
-    <string name="p2_story_ev_dependency">Ждёт другую миссию</string>
+    <string name="p2_story_ev_dependency">Ждёт другую задачу</string>
     <string name="p2_story_ev_assigned">Передано</string>
     <string name="p2_story_ev_commented">Добавлена заметка</string>
     <string name="p2_story_ev_edited">Изменено</string>
@@ -155,7 +155,7 @@
     <string name="p2_core_effort_ultra">Ультра</string>
     <string name="p2_core_err_generic">Что-то пошло не так при обращении к шлюзу.</string>
     <string name="p2_core_err_404">Шлюз этого не поддерживает (HTTP 404). Нужен плагин keryx-stream: проверьте, что он включён и URL Hermes Link указывает на него.</string>
-    <string name="p2_core_err_auth">Шлюз отклонил вход (HTTP %1$d). Войдите снова в Настройки → Шлюзы.</string>
+    <string name="p2_core_err_auth">Шлюз отклонил вход (HTTP %1$d). Войдите снова в Настройки → Подключение.</string>
     <string name="p2_core_err_server">На шлюзе произошла ошибка (HTTP %1$d). Подробности — в его журнале.</string>
     <string name="p2_core_err_no_host">Не удаётся найти шлюз. Проверьте подключение (и Tailscale, если пользуетесь).</string>
     <string name="p2_core_err_refused">Шлюз не отвечает. Hermes запущен?</string>

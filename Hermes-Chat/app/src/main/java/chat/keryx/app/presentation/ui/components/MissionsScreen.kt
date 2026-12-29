@@ -4,16 +4,23 @@ import chat.keryx.app.R
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.ime
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -29,15 +36,18 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -61,6 +71,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontFamily
@@ -251,6 +267,10 @@ private const val ALERTS_HINT_DISMISSED = "alerts_hint_dismissed"
  * 1.23: the board becomes a true Keryx space — KeryxSpace scaffold, lane-jump chips, status
  * rails on every card, running cards breathing. Behavior contracts unchanged: 20s RESUMED-gated
  * poll, unknown statuses keep their trailing sections, the board is never cache-seeded.
+ *
+ * 3.2 (docs/FEEL.md "Ordered"): the chrome moved to the edges. The header holds search and a ⋯;
+ * one bar along the bottom holds the lane switcher and the new-mission button; a card's face is
+ * title, meta line and one pill, and its long-press shows what it can do.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -336,6 +356,9 @@ fun MissionsScreen(
     var query by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("") }
     var ownerFilter by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<String?>(null) }
     var searchOpen by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+    // Bumped by the search glyph's tap only: the keyboard comes up because you asked, never
+    // because the board remembered an open field when you came back to it.
+    var focusAsk by remember { mutableStateOf(0) }
     val allTasks = board?.tasks.orEmpty()
     val owners = remember(allTasks) { chat.keryx.app.presentation.MissionFilter.assignees(allTasks) }
     val tasks = remember(allTasks, query, ownerFilter) {
@@ -374,6 +397,9 @@ fun MissionsScreen(
         hint = chat.keryx.app.presentation.tour.KeryxHints.MISSIONS,
         onClose = onDismissRequest,
         standalone = false,
+        // The lane switcher's bar lives in the content (it needs the pager); the space leaves
+        // the bottom edge to it.
+        ownsBottomEdge = true,
         liveSlot = {
             val switchLabel = stringResource(R.string.work_board_switch)
             Row(
@@ -388,7 +414,7 @@ fun MissionsScreen(
                     color = if (runningCount > 0) MaterialTheme.colorScheme.primary else KeryxStatus.idle,
                     alive = runningCount > 0,
                 )
-                Spacer(Modifier.width(6.dp))
+                Spacer(Modifier.width(KeryxSpacing.s))
                 Text(
                     text = when {
                         needsCount > 0 -> pluralStringResource(R.plurals.work_missions_need_you, needsCount, needsCount) +
@@ -406,42 +432,55 @@ fun MissionsScreen(
                     KeryxGlyphs.ChevronDown,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(start = 2.dp).size(14.dp),
+                    modifier = Modifier
+                        .padding(start = 2.dp)
+                        .size(14.dp),
                 )
             }
         },
         actions = {
-            // While picking, the selection bar under the title is the toolbar; refresh would
-            // reshuffle the very cards being picked.
-            if (!selecting) IconButton(onClick = { viewModel.missions.refreshKanban() }, enabled = !refreshing) {
-                Icon(
-                    Icons.Default.Refresh,
-                    contentDescription = stringResource(R.string.work_ship_refresh),
-                    tint = if (refreshing) MaterialTheme.colorScheme.onSurfaceVariant
-                           else MaterialTheme.colorScheme.primary,
-                )
-            }
-        },
-        floating = {
-            // The sunset-thread action: the app's two accents on the one create affordance.
-            // Hidden while picking — creating a card mid-selection has no meaning.
+            // 3.2 (FEEL "Ordered"): the header holds a search glyph and a ⋯, nothing else. The
+            // board's verbs used to sit on it as a row of chips and lane links; they live in the
+            // ⋯ now, and the one primary action (a new mission) sits in the bar along the bottom.
+            // While picking, the bottom bar is the toolbar; refresh would reshuffle the very
+            // cards being picked, so the header goes quiet.
             if (!selecting) {
-                val accent = MaterialTheme.colorScheme.primary
-                val accent2 = MaterialTheme.colorScheme.tertiary
-                Box(
-                    modifier = Modifier
-                        .size(56.dp)
-                        .clip(RoundedCornerShape(16.dp))
-                        .background(Brush.linearGradient(listOf(accent, accent2)))
-                        .clickable { createOpen = true },
-                    contentAlignment = Alignment.Center,
-                ) {
+                val searchShown = searchOpen || filtering
+                IconButton(onClick = {
+                    // A second tap folds the field away and lets go of what it was narrowing:
+                    // a hidden filter would leave lanes missing for no visible reason.
+                    if (searchShown) { query = ""; ownerFilter = null; searchOpen = false }
+                    else { searchOpen = true; focusAsk++ }
+                }) {
                     Icon(
-                        Icons.Default.Add,
-                        contentDescription = stringResource(R.string.work_mission_new),
-                        tint = contrastColorFor(accent),
+                        KeryxGlyphs.Search,
+                        contentDescription = stringResource(if (searchShown) R.string.work_clear_search else R.string.work_missions_search),
+                        tint = if (searchShown) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
+                val doneIds = doneLaneIds(sections)
+                KeryxMoreMenu(
+                    items = buildList {
+                        add(KeryxMenuItem(KeryxGlyphs.Refresh, stringResource(R.string.work_ship_refresh)) {
+                            if (!refreshing) viewModel.missions.refreshKanban()
+                        })
+                        if (canSwitchBoards) add(KeryxMenuItem(KeryxGlyphs.Board, stringResource(R.string.work_board_switch)) { boardsOpen = true })
+                        // Picking used to start only from a long-press; it is a mode, so it is
+                        // also a verb you can find.
+                        if (sections.isNotEmpty()) add(KeryxMenuItem(KeryxGlyphs.Check, stringResource(R.string.chat_select)) {
+                            haptics.press()
+                            selecting = true
+                            selected = emptySet()
+                        })
+                        // The swarm's leftovers, in one move: every finished card off the board.
+                        // Behind a confirm that states the count.
+                        if (doneIds.isNotEmpty() && bulk == null) add(
+                            KeryxMenuItem(KeryxGlyphs.Archive, stringResource(R.string.work_missions_clear_done), destructive = true) {
+                                pendingArchive = doneIds to true
+                            },
+                        )
+                    },
+                )
             }
         },
     ) {
@@ -450,18 +489,25 @@ fun MissionsScreen(
         // shows only the lanes with something in them; otherwise the board keeps its shape.
         val lanes = boardLanes(sections, filtering)
         val pager = androidx.compose.foundation.pager.rememberPagerState { lanes.size }
+        // The board's signature moment (FEEL "Tasks": cards are thrown between lanes). Opening
+        // the board deals its cards into their lanes, once, a few tens of ms apart. A card found
+        // in another lane than last time was thrown there: it arrives from that lane's side and
+        // settles. Keys are lane + card, so the same card landing in a new lane is a new arrival.
+        val deal = rememberKeryxDeal(chosenBoard)
+        val reducedBoard by rememberReducedMotion()
+        val laneMemory = remember(chosenBoard) { HashMap<String, String>() }
+        val cameFrom = remember(lanes, chosenBoard) {
+            val moved = HashMap<String, String>()
+            lanes.forEach { lane ->
+                lane.cards.forEach { c -> laneMemory[c.id]?.let { was -> if (was != lane.key) moved[c.id] = was } }
+            }
+            lanes.forEach { lane -> lane.cards.forEach { laneMemory[it.id] = lane.key } }
+            moved
+        }
+        val rtl = androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl
 
-        // The selection bar replaces the lane chips while picking, and shows a running bulk
-        // archive's progress either way ("Clear done" archives without entering picking).
-        if (selecting || bulk != null) {
-            SelectionBar(
-                count = chosen.size,
-                selecting = selecting,
-                progress = bulk,
-                onArchive = { pendingArchive = chosen.toList() to false },
-                onCancel = exitSelection,
-            )
-        } else if (showAlertsHint(viewModel.transportIsDirect && !viewModel.isDemo, alertsOn, hintDismissed)) {
+        // The "ring me" nudge keeps its seat under the header: a one-time row, gone once answered.
+        if (!selecting && bulk == null && showAlertsHint(viewModel.transportIsDirect && !viewModel.isDemo, alertsOn, hintDismissed)) {
             AlertsHintRow(
                 onTurnOn = {
                     viewModel.missions.setAlertsEnabled(true)
@@ -472,180 +518,226 @@ fun MissionsScreen(
             )
         }
 
-        // Find on the board (2.16): words anywhere on a card, and whose card it is.
-        if (!selecting && (searchOpen || filtering || allTasks.values.sumOf { it.size } > 8)) {
-            Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)) {
-                OutlinedTextField(
-                    value = query,
-                    onValueChange = { query = it },
-                    modifier = Modifier.fillMaxWidth(),
-                    placeholder = { Text(stringResource(R.string.work_missions_search), fontSize = KeryxType.body) },
-                    singleLine = true,
-                    shape = RoundedCornerShape(KeryxRadius.field),
-                    trailingIcon = if (filtering) ({
-                        TextButton(onClick = { query = ""; ownerFilter = null }) { Text(stringResource(R.string.work_clear), fontSize = KeryxType.caption) }
-                    }) else null,
+        // Find on the board (2.16): words anywhere on a card, and whose card it is. 3.2: the
+        // field opens from the header's search glyph instead of standing over every board past
+        // eight cards, and the row of owner chips folded into one Filter control at its end.
+        // It stays open while anything is narrowed, so a filter is never in force unseen.
+        if (!selecting && (searchOpen || filtering)) {
+            val focus = remember { FocusRequester() }
+            LaunchedEffect(focusAsk) { if (focusAsk > 0) runCatching { focus.requestFocus() } }
+            OutlinedTextField(
+                value = query,
+                onValueChange = { query = it },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = KeryxSpacing.gutter, vertical = KeryxSpacing.xs)
+                    .focusRequester(focus),
+                placeholder = { Text(stringResource(R.string.work_missions_search), fontSize = KeryxType.body) },
+                singleLine = true,
+                shape = RoundedCornerShape(KeryxRadius.field),
+                leadingIcon = {
+                    Icon(KeryxGlyphs.Search, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(18.dp))
+                },
+                trailingIcon = if (owners.size > 1) ({
+                    OwnerFilter(owners = owners, chosen = ownerFilter, onPick = { ownerFilter = it })
+                }) else null,
+            )
+        }
+
+        val showBoard = sections.isNotEmpty() && !(error != null && board == null)
+        Box(Modifier.weight(1f).fillMaxWidth()) {
+            when {
+                error != null && board == null -> MissionsEmptyState(
+                    line1 = stringResource(R.string.work_missions_unreachable),
+                    line2 = chat.keryx.core.model.FriendlyError.of(error),
                 )
-                if (owners.size > 1) Row(
-                    modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(top = 6.dp),
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                ) {
-                    owners.forEach { (owner, n) ->
-                        val on = ownerFilter == owner
-                        Text(
-                            (if (owner == chat.keryx.app.presentation.MissionFilter.UNASSIGNED) stringResource(R.string.work_missions_nobody) else owner.replaceFirstChar { it.uppercase() }) + " $n",
-                            fontSize = KeryxType.caption,
-                            maxLines = 1,
-                            color = if (on) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.primary,
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(KeryxRadius.chip))
-                                .background(if (on) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.primary.copy(alpha = 0.12f))
-                                .clickable { ownerFilter = if (on) null else owner }
-                                .padding(horizontal = 10.dp, vertical = 5.dp),
-                        )
+                sections.isEmpty() && filtering -> MissionsEmptyState(
+                    line1 = stringResource(R.string.work_missions_no_match),
+                    line2 = if (ownerFilter != null) stringResource(R.string.work_missions_no_match_owner_body) else stringResource(R.string.work_missions_no_match_body),
+                )
+                // The empty board's "Give it a mission" moved into the bottom bar's seat (3.2),
+                // so the one primary action is in the same place whether the board is full or not.
+                sections.isEmpty() -> MissionsEmptyState(
+                    line1 = stringResource(R.string.work_missions_empty),
+                    line2 = stringResource(R.string.work_missions_empty_body),
+                )
+                else -> androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) {
+                    // A lane is most of a phone's width, so the next one shows at the edge; a wide
+                    // screen holds several at once, like a board on a wall. The first lane starts
+                    // on the gutter, the line the header's title and the bar's track sit on.
+                    val laneWidth = if (maxWidth >= 600.dp) 320.dp else maxWidth * 0.86f
+                    androidx.compose.foundation.pager.HorizontalPager(
+                        state = pager,
+                        pageSize = androidx.compose.foundation.pager.PageSize.Fixed(laneWidth),
+                        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = KeryxSpacing.gutter),
+                        pageSpacing = KeryxSpacing.s,
+                        beyondViewportPageCount = 1,
+                        key = { lanes[it].key },
+                        verticalAlignment = Alignment.Top,
+                        modifier = Modifier.fillMaxSize(),
+                    ) { index ->
+                        val cards = lanes[index].cards
+                        // No header inside the lane any more (3.2): the bar's lit segment already
+                        // names it and counts it, and its one verb ("Clear done", "Select all")
+                        // moved to the ⋯ and the picking bar.
+                        Column(
+                            Modifier
+                                .fillMaxSize()
+                                .padding(top = KeryxSpacing.xs)
+                                // A lane is a trough the cards stand in (3.0 depth).
+                                .keryxSunken(RoundedCornerShape(KeryxRadius.card)),
+                        ) {
+                            if (cards.isEmpty()) {
+                                Text(
+                                    stringResource(R.string.work_lane_empty),
+                                    fontSize = KeryxType.caption,
+                                    // Read against the trough it sits in, not the page.
+                                    color = chat.keryx.app.theme.quietInk(alpha = 0.6f, on = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.055f)),
+                                    modifier = Modifier.padding(horizontal = KeryxSpacing.l, vertical = KeryxSpacing.xl),
+                                )
+                            }
+                            // Its own scroll per lane, kept by the pager while the lane is away.
+                            // Cards fade at the trough's ends instead of being sliced by them.
+                            LazyColumn(
+                                state = rememberLazyListState(),
+                                modifier = Modifier.fillMaxSize().keryxEdgeFade(top = KeryxSpacing.s, bottom = KeryxSpacing.l),
+                                contentPadding = androidx.compose.foundation.layout.PaddingValues(
+                                    start = KeryxSpacing.s, end = KeryxSpacing.s, top = KeryxSpacing.s, bottom = KeryxSpacing.l,
+                                ),
+                                verticalArrangement = Arrangement.spacedBy(KeryxSpacing.s),
+                            ) {
+                                items(cards, key = { it.id }) { task ->
+                                    // Long-press shows what a card can do (FEEL rule 3); while
+                                    // picking, it ticks like a tap, as it always has.
+                                    var menuOpen by remember { mutableStateOf(false) }
+                                    // Thrown from another lane: in from that lane's side, half a
+                                    // lane away. New to the board: dealt down into place.
+                                    val from = cameFrom[task.id]?.let { was -> lanes.indexOfFirst { it.key == was } } ?: -1
+                                    val throwX = when {
+                                        from < 0 -> 0.dp
+                                        (from < index) != rtl -> -laneWidth * 0.5f
+                                        else -> laneWidth * 0.5f
+                                    }
+                                    Box(
+                                        keryxItem(reducedBoard).keryxDealt(
+                                            deal = deal,
+                                            key = lanes[index].key + "/" + task.id,
+                                            reduced = reducedBoard,
+                                            fromX = throwX,
+                                            fromY = if (from < 0) KeryxSpacing.m else 0.dp,
+                                        ),
+                                    ) {
+                                        MissionCard(
+                                            task = task,
+                                            sinceLooked = task.id in sinceLooked,
+                                            subscribed = subs[task.id]?.isNotEmpty() == true,
+                                            selecting = selecting,
+                                            selected = task.id in chosen,
+                                            onClick = { if (selecting) toggle(task.id) else openCards = listOf(task.id) },
+                                            onLongClick = {
+                                                if (selecting) toggle(task.id)
+                                                else {
+                                                    haptics.press()
+                                                    menuOpen = true
+                                                }
+                                            },
+                                        )
+                                        KeryxMenu(expanded = menuOpen, onDismiss = { menuOpen = false }) {
+                                            KeryxMenuRow(KeryxGlyphs.ChevronRight, stringResource(R.string.chat_open)) {
+                                                menuOpen = false
+                                                openCards = listOf(task.id)
+                                            }
+                                            // What a long-press used to do on its own: start
+                                            // picking, with this card already ticked.
+                                            KeryxMenuRow(KeryxGlyphs.Check, stringResource(R.string.chat_select)) {
+                                                menuOpen = false
+                                                selecting = true
+                                                selected = setOf(task.id)
+                                            }
+                                            if (bulk == null) KeryxMenuRow(KeryxGlyphs.Archive, stringResource(R.string.work_move_archive), destructive = true) {
+                                                menuOpen = false
+                                                pendingArchive = listOf(task.id) to false
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
             }
         }
 
-        // The lane bar: one chip per lane, the lane on screen lit; a tap swings to it.
-        if (lanes.size > 1 && !selecting && sections.isNotEmpty()) {
-            // The lit chip stays in view as the lanes swing under it.
-            val chipRow = rememberLazyListState()
-            LaunchedEffect(pager.currentPage) { chipRow.animateScrollToItem((pager.currentPage - 1).coerceAtLeast(0)) }
-            androidx.compose.foundation.lazy.LazyRow(
-                state = chipRow,
-                modifier = Modifier.fillMaxWidth(),
-                contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 16.dp, vertical = 6.dp),
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-            ) {
-                itemsIndexed(lanes, key = { _, it -> "chip-" + it.key }) { index, section ->
-                    val status = section.key
-                    val color = statusColor(status)
-                    val here = pager.currentPage == index
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(KeryxRadius.chip))
-                            .background(color.copy(alpha = if (here) 0.26f else 0.10f))
-                            .clickable { scope.launch { pager.animateScrollToPage(index) } }
-                            .padding(horizontal = 10.dp, vertical = 5.dp),
-                    ) {
-                        Box(Modifier.size(6.dp).clip(CircleShape).background(color))
-                        Spacer(Modifier.width(6.dp))
+        // The bottom edge (3.2, FEEL "Ordered"): one bar, edge to edge, in the thumb's seat. It
+        // holds the lane switcher and the one primary action; while picking, it becomes the
+        // picking toolbar, and a bulk archive reports its progress here either way ("Clear done"
+        // archives without entering picking).
+        // While the keyboard is up the space pads for it, and the bar sits on top of it.
+        val imeUp = WindowInsets.ime.getBottom(LocalDensity.current) > 0
+        Box(Modifier.fillMaxWidth()) {
+            KeryxEdgeBar(insets = !imeUp) {
+                if (selecting || bulk != null) {
+                    val progress = bulk
+                    if (selecting) {
+                        IconButton(onClick = exitSelection, enabled = progress == null) {
+                            Icon(KeryxGlyphs.Close, contentDescription = stringResource(R.string.work_missions_cancel_selection), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
+                    Column(Modifier.weight(1f)) {
                         Text(
-                            "${sectionTitle(section)} ${section.cards.size}",
-                            fontSize = KeryxType.micro,
+                            when {
+                                progress != null && progress.failed > 0 ->
+                                    stringResource(R.string.work_missions_archiving_failed, progress.done, progress.total, progress.failed)
+                                progress != null -> stringResource(R.string.work_missions_archiving, progress.done, progress.total)
+                                else -> stringResource(R.string.work_missions_selected, chosen.size)
+                            },
+                            fontSize = KeryxType.body,
                             fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.onSurface,
                             maxLines = 1,
                         )
-                    }
-                }
-            }
-        }
-
-        when {
-            error != null && board == null -> MissionsEmptyState(
-                line1 = stringResource(R.string.work_missions_unreachable),
-                line2 = chat.keryx.core.model.FriendlyError.of(error),
-            )
-            sections.isEmpty() && filtering -> MissionsEmptyState(
-                line1 = stringResource(R.string.work_missions_no_match),
-                line2 = if (ownerFilter != null) stringResource(R.string.work_missions_no_match_owner_body) else stringResource(R.string.work_missions_no_match_body),
-            )
-            sections.isEmpty() -> MissionsEmptyState(
-                line1 = stringResource(R.string.work_missions_empty),
-                line2 = stringResource(R.string.work_missions_empty_body),
-                onCreate = { createOpen = true },
-            )
-            else -> androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) {
-                // A lane is most of a phone's width, so the next one shows at the edge; a wide
-                // screen holds several at once, like a board on a wall.
-                val laneWidth = if (maxWidth >= 600.dp) 320.dp else maxWidth * 0.86f
-                androidx.compose.foundation.pager.HorizontalPager(
-                    state = pager,
-                    pageSize = androidx.compose.foundation.pager.PageSize.Fixed(laneWidth),
-                    contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 14.dp),
-                    pageSpacing = 10.dp,
-                    beyondViewportPageCount = 1,
-                    key = { lanes[it].key },
-                    verticalAlignment = Alignment.Top,
-                    modifier = Modifier.fillMaxSize(),
-                ) { index ->
-                    val section = lanes[index]
-                    val status = section.key
-                    val cards = section.cards
-                    Column(
-                        Modifier
-                            .fillMaxSize()
-                            .padding(top = 6.dp)
-                            // A lane is a trough the cards stand in (3.0 depth).
-                            .keryxSunken(RoundedCornerShape(KeryxRadius.card)),
-                    ) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier.fillMaxWidth().padding(start = 12.dp, end = 6.dp, top = 8.dp),
-                        ) {
-                            KeryxSectionHeader(
-                                label = sectionTitle(section),
-                                dotColor = statusColor(status),
-                                count = cards.size,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.weight(1f),
+                        if (progress != null) {
+                            LinearProgressIndicator(
+                                progress = { if (progress.total == 0) 0f else progress.done.toFloat() / progress.total },
+                                modifier = Modifier.fillMaxWidth().padding(top = KeryxSpacing.xs),
+                                color = MaterialTheme.colorScheme.primary,
                             )
-                            when {
-                                selecting && cards.isNotEmpty() -> LaneAction(
-                                    if (cards.all { it.id in chosen }) stringResource(R.string.work_missions_unselect_lane) else stringResource(R.string.work_missions_select_all),
-                                ) {
-                                    selected = toggleLane(selected, cards)
-                                    if (liveSelection(selected, sections).isEmpty()) exitSelection()
-                                }
-                                // The swarm's leftovers, in one move: every finished card off
-                                // the board. Behind a confirm that states the count.
-                                status == "done" && cards.isNotEmpty() && bulk == null -> LaneAction(stringResource(R.string.work_missions_clear_done)) {
-                                    pendingArchive = doneLaneIds(sections) to true
-                                }
-                            }
                         }
-                        if (cards.isEmpty()) {
+                    }
+                    if (selecting && progress == null) {
+                        // "Select all" was a link on every lane's header; it now acts on the lane
+                        // on screen, from the toolbar the picking already lives in.
+                        val laneCards = lanes.getOrNull(pager.currentPage)?.cards.orEmpty()
+                        if (laneCards.isNotEmpty()) TextButton(onClick = {
+                            selected = toggleLane(selected, laneCards)
+                            if (liveSelection(selected, sections).isEmpty()) exitSelection()
+                        }) {
                             Text(
-                                stringResource(R.string.work_lane_empty),
+                                if (laneCards.all { it.id in chosen }) stringResource(R.string.work_missions_unselect_lane) else stringResource(R.string.work_missions_select_all),
                                 fontSize = KeryxType.caption,
-                                // Read against the trough it sits in, not the page.
-                                color = chat.keryx.app.theme.quietInk(alpha = 0.6f, on = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.055f)),
-                                modifier = Modifier.padding(horizontal = 14.dp, vertical = 18.dp),
+                                maxLines = 1,
                             )
                         }
-                        // Its own scroll per lane, kept by the pager while the lane is away.
-                        LazyColumn(
-                            state = rememberLazyListState(),
-                            modifier = Modifier.fillMaxSize(),
-                            contentPadding = androidx.compose.foundation.layout.PaddingValues(
-                                start = 8.dp, end = 8.dp, top = 4.dp, bottom = 96.dp,
-                            ),
-                            verticalArrangement = Arrangement.spacedBy(8.dp),
-                        ) {
-                            items(cards, key = { it.id }) { task ->
-                                MissionCard(
-                                    task = task,
-                                    sinceLooked = task.id in sinceLooked,
-                                    subscribed = subs[task.id]?.isNotEmpty() == true,
-                                    selecting = selecting,
-                                    selected = task.id in chosen,
-                                    onClick = { if (selecting) toggle(task.id) else openCards = listOf(task.id) },
-                                    onLongClick = {
-                                        if (selecting) toggle(task.id)
-                                        else {
-                                            haptics.press()
-                                            selecting = true
-                                            selected = setOf(task.id)
-                                        }
-                                    },
-                                )
-                            }
+                        TextButton(onClick = { pendingArchive = chosen.toList() to false }, enabled = chosen.isNotEmpty()) {
+                            Text(stringResource(R.string.work_move_archive), color = if (chosen.isNotEmpty()) KeryxStatus.bad else MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
+                } else if (showBoard) {
+                    LaneStrip(
+                        lanes = lanes,
+                        current = pager.currentPage,
+                        onPick = { i -> haptics.press(); scope.launch { pager.animateScrollToPage(i) } },
+                        modifier = Modifier.weight(1f),
+                    )
+                    KeryxEdgeGap(KeryxSpacing.m)
+                    NewMissionButton(onClick = { createOpen = true })
+                } else {
+                    // No lanes to switch between: the action takes the whole bar and says itself.
+                    NewMissionButton(
+                        onClick = { createOpen = true },
+                        label = stringResource(R.string.work_missions_give_mission),
+                        modifier = Modifier.weight(1f),
+                    )
                 }
             }
         }
@@ -734,74 +826,142 @@ fun MissionsScreen(
     }
 }
 
-/** A lane header's one verb, in the header's own small voice. */
+/**
+ * The lane switcher (3.2): one segmented track in the bottom bar, a segment per lane with its
+ * status dot and count, the lane on screen lit. It replaces the chip row over the board and the
+ * header inside every lane, which said the same thing twice. Not [KeryxSegmented]: a board has
+ * five to nine lanes and that control wraps into a grid past four, while a bar has one row; so
+ * the track scrolls and keeps the lit lane in view as the lanes swing under it.
+ */
 @Composable
-private fun LaneAction(label: String, onClick: () -> Unit) {
-    Text(
-        label,
-        fontSize = KeryxType.micro,
-        fontWeight = FontWeight.SemiBold,
-        color = keryxAccentInk(),
-        maxLines = 1,
-        modifier = Modifier
-            .clip(RoundedCornerShape(KeryxRadius.chip))
-            .clickable(onClick = onClick)
-            .padding(horizontal = 8.dp, vertical = 4.dp),
-    )
+private fun LaneStrip(
+    lanes: List<MissionSection>,
+    current: Int,
+    onPick: (Int) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val row = rememberLazyListState()
+    LaunchedEffect(current) { row.animateScrollToItem((current - 1).coerceAtLeast(0)) }
+    androidx.compose.foundation.lazy.LazyRow(
+        state = row,
+        modifier = modifier
+            .height(textRoom(40.dp))
+            .clip(RoundedCornerShape(KeryxRadius.field))
+            .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f))
+            .selectableGroup(),
+        // The track's inset and the segment's corner add up to the track's corner, so the lit
+        // segment nests inside it the way a segmented control's thumb does.
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(KeryxSpacing.xs),
+        horizontalArrangement = Arrangement.spacedBy(KeryxSpacing.xs),
+    ) {
+        itemsIndexed(lanes, key = { _, it -> "lane-" + it.key }) { index, section ->
+            val here = index == current
+            val fill by animateColorAsState(
+                if (here) MaterialTheme.colorScheme.primary.copy(alpha = 0.18f) else Color.Transparent,
+                label = "lane",
+            )
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier
+                    .fillMaxHeight()
+                    .clip(RoundedCornerShape(KeryxRadius.chip))
+                    .background(fill)
+                    .selectable(selected = here, role = Role.Tab, onClick = { onPick(index) })
+                    .padding(horizontal = KeryxSpacing.m),
+            ) {
+                Box(Modifier.size(6.dp).clip(CircleShape).background(statusColor(section.key)))
+                Spacer(Modifier.width(KeryxSpacing.s))
+                Text(
+                    sectionTitle(section),
+                    fontSize = KeryxType.caption,
+                    // The lit lane is set heavier too, so the choice doesn't rest on the tint alone.
+                    fontWeight = if (here) FontWeight.SemiBold else FontWeight.Medium,
+                    color = if (here) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                )
+                Spacer(Modifier.width(KeryxSpacing.xs))
+                Text(
+                    "${section.cards.size}",
+                    fontSize = KeryxType.micro,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                )
+            }
+        }
+    }
 }
 
 /**
- * The picking toolbar (2.14.1): cancel, how many are ticked, Archive — and, while a bulk archive
- * runs, its progress in place of the verb. Shown for "Clear done" too, which never enters
- * picking, so every bulk job reports the same way.
+ * The one primary action: the sunset thread (the app's two accents) on a round "+" at the bar's
+ * end. With a [label] it widens to fill the bar, for the board with no lanes to switch.
  */
 @Composable
-private fun SelectionBar(
-    count: Int,
-    selecting: Boolean,
-    progress: chat.keryx.app.presentation.MissionsDelegate.BulkProgress?,
-    onArchive: () -> Unit,
-    onCancel: () -> Unit,
-) {
+private fun NewMissionButton(onClick: () -> Unit, modifier: Modifier = Modifier, label: String? = null) {
     val accent = MaterialTheme.colorScheme.primary
-    Column(
-        Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 14.dp, vertical = 6.dp)
-            .clip(RoundedCornerShape(KeryxRadius.card))
-            .background(accent.copy(alpha = 0.10f))
-            .padding(horizontal = 6.dp, vertical = 4.dp),
+    val ink = contrastColorFor(accent)
+    val source = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.Center,
+        modifier = modifier
+            .height(40.dp)
+            .then(if (label == null) Modifier.width(40.dp) else Modifier)
+            .keryxPressScale(source)
+            .clip(if (label == null) CircleShape else RoundedCornerShape(KeryxRadius.field))
+            .background(accent)
+            .clickable(interactionSource = source, indication = androidx.compose.material3.ripple(), onClick = onClick)
+            .then(if (label != null) Modifier.padding(horizontal = KeryxSpacing.l) else Modifier),
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            if (selecting) {
-                IconButton(onClick = onCancel, enabled = progress == null) {
-                    Icon(KeryxGlyphs.Close, contentDescription = stringResource(R.string.work_missions_cancel_selection), tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-            } else Spacer(Modifier.width(10.dp))
-            Text(
-                when {
-                    progress != null && progress.failed > 0 ->
-                        stringResource(R.string.work_missions_archiving_failed, progress.done, progress.total, progress.failed)
-                    progress != null -> stringResource(R.string.work_missions_archiving, progress.done, progress.total)
-                    else -> stringResource(R.string.work_missions_selected, count)
-                },
-                fontSize = KeryxType.body,
-                fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.weight(1f),
-            )
-            if (selecting && progress == null) {
-                TextButton(onClick = onArchive, enabled = count > 0) {
-                    Text(stringResource(R.string.work_move_archive), color = if (count > 0) KeryxStatus.bad else MaterialTheme.colorScheme.onSurfaceVariant)
-                }
+        Icon(
+            Icons.Default.Add,
+            contentDescription = if (label == null) stringResource(R.string.work_mission_new) else null,
+            tint = ink,
+        )
+        if (label != null) {
+            Spacer(Modifier.width(KeryxSpacing.s))
+            Text(label, fontSize = KeryxType.body, fontWeight = FontWeight.SemiBold, color = ink, maxLines = 1)
+        }
+    }
+}
+
+/**
+ * Whose cards to show (2.16's owner chips, 3.2): one control at the search field's end. Idle it
+ * is a sliders glyph; with an owner chosen it says the name, so the narrowing is never hidden.
+ */
+@Composable
+private fun OwnerFilter(owners: List<Pair<String, Int>>, chosen: String?, onPick: (String?) -> Unit) {
+    var open by remember { mutableStateOf(false) }
+    val nobody = stringResource(R.string.work_missions_nobody)
+    val name = { owner: String ->
+        if (owner == chat.keryx.app.presentation.MissionFilter.UNASSIGNED) nobody else owner.replaceFirstChar { it.uppercase() }
+    }
+    Box {
+        if (chosen != null) {
+            TextButton(onClick = { open = true }) {
+                Text(name(chosen), fontSize = KeryxType.caption, maxLines = 1)
+                Icon(
+                    KeryxGlyphs.ChevronDown, contentDescription = null,
+                    modifier = Modifier
+                        .padding(start = 2.dp)
+                        .size(14.dp),
+                )
+            }
+        } else {
+            IconButton(onClick = { open = true }) {
+                Icon(KeryxGlyphs.Sliders, contentDescription = stringResource(R.string.work_mission_owner), tint = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
-        if (progress != null) {
-            LinearProgressIndicator(
-                progress = { if (progress.total == 0) 0f else progress.done.toFloat() / progress.total },
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 6.dp),
-                color = accent,
-            )
+        KeryxMenu(expanded = open, onDismiss = { open = false }) {
+            KeryxMenuRow(if (chosen == null) KeryxGlyphs.Check else null, stringResource(R.string.work_runs_filter_all)) {
+                open = false
+                onPick(null)
+            }
+            owners.forEach { (owner, n) ->
+                KeryxMenuRow(if (chosen == owner) KeryxGlyphs.Check else null, "${name(owner)} · $n") {
+                    open = false
+                    onPick(if (chosen == owner) null else owner)
+                }
+            }
         }
     }
 }
@@ -813,7 +973,7 @@ private fun AlertsHintRow(onTurnOn: () -> Unit, onDismiss: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 14.dp, vertical = 4.dp)
+            .padding(horizontal = KeryxSpacing.gutter, vertical = KeryxSpacing.xs)
             .clip(RoundedCornerShape(KeryxRadius.card))
             .background(MaterialTheme.colorScheme.tertiary.copy(alpha = 0.08f))
             .clickable(onClick = onTurnOn)
@@ -825,7 +985,7 @@ private fun AlertsHintRow(onTurnOn: () -> Unit, onDismiss: () -> Unit) {
             tint = MaterialTheme.colorScheme.tertiary,
             modifier = Modifier.size(16.dp),
         )
-        Spacer(Modifier.width(10.dp))
+        Spacer(Modifier.width(KeryxSpacing.m))
         Column(Modifier.weight(1f)) {
             Text(stringResource(R.string.work_alerts_hint), fontSize = KeryxType.body, fontWeight = FontWeight.Medium)
             Text(
@@ -894,7 +1054,7 @@ private fun MissionCard(
     androidx.compose.runtime.LaunchedEffect(task.id, sinceLooked) {
         if (sinceLooked && sweep.value == 0f) {
             kotlinx.coroutines.delay(180)
-            sweep.animateTo(1f, androidx.compose.animation.core.tween(760))
+            sweep.animateTo(1f, KeryxMotion.glide)
         }
     }
     val running = task.status == "running"
@@ -918,23 +1078,26 @@ private fun MissionCard(
     ) {
         // The lane rail: every card carries its status color on the left edge, so a lane reads
         // as a lane even while scrolling past section boundaries.
+        // 3.2: the face is three things, title, one meta line, and at most one status pill. The
+        // owner chip, priority tag, fail count and diagnostics badge folded into the meta line as
+        // words; the brief's excerpt lives in the card's sheet, one tap away.
         Row(Modifier.height(IntrinsicSize.Min)) {
             Box(
                 Modifier
                     .width(3.dp)
                     .fillMaxHeight()
-                    .clip(RoundedCornerShape(2.dp))
+                    .clip(RoundedCornerShape(KeryxRadius.chip))
                     .background(color.copy(alpha = if (running) 0.9f else 0.5f)),
             )
-            Spacer(Modifier.width(10.dp))
+            Spacer(Modifier.width(KeryxSpacing.m))
             Column(Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     if (selecting) {
                         SelectMark(selected, accent)
-                        Spacer(Modifier.width(8.dp))
+                        Spacer(Modifier.width(KeryxSpacing.s))
                     } else if (running) {
                         KeryxBreathingDot(color = color, alive = true, size = 8.dp)
-                        Spacer(Modifier.width(6.dp))
+                        Spacer(Modifier.width(KeryxSpacing.s))
                     }
                     Text(
                         task.title,
@@ -942,79 +1105,75 @@ private fun MissionCard(
                         fontWeight = FontWeight.Medium,
                         modifier = Modifier.weight(1f),
                         maxLines = 2,
+                        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                     )
-                    if (subscribed) {
-                        Icon(
-                            Icons.Outlined.Notifications,
-                            contentDescription = stringResource(R.string.work_mission_alerts_on),
-                            tint = MaterialTheme.colorScheme.tertiary,
-                            modifier = Modifier.size(14.dp),
-                        )
-                        Spacer(Modifier.width(6.dp))
-                    }
-                    if (task.priority > 0) {
-                        Text(
-                            "P${task.priority}",
-                            fontSize = KeryxType.micro,
-                            fontFamily = FontFamily.Monospace,
-                            color = MaterialTheme.colorScheme.tertiary,
-                        )
-                    }
                 }
-                Spacer(Modifier.height(5.dp))
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    if (task.assignee.isNotBlank()) {
-                        Text(
-                            task.assignee.replaceFirstChar { it.uppercase() },
-                            fontSize = KeryxType.micro,
-                            color = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(KeryxRadius.chip))
-                                .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.14f))
-                                .padding(horizontal = 6.dp, vertical = 1.dp),
-                        )
-                        Spacer(Modifier.width(8.dp))
-                    }
-                    if (task.consecutiveFailures > 0) {
-                        Text(
-                            "⚠ " + pluralStringResource(R.plurals.work_mission_fails, task.consecutiveFailures, task.consecutiveFailures),
-                            fontSize = KeryxType.micro,
-                            color = MaterialTheme.colorScheme.error,
-                        )
-                        Spacer(Modifier.width(8.dp))
-                    }
-                    Text(
-                        missionAge(task),
-                        fontSize = KeryxType.micro,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    Spacer(Modifier.weight(1f))
-                    DiagBadge(task)
-                }
+                Spacer(Modifier.height(KeryxSpacing.xs))
+                MissionMeta(task, subscribed)
                 if (task.ask.isNotBlank() && (task.status == "blocked" || task.status == "review")) {
                     // The ask, not the brief: what the card is waiting on is the one line that
                     // decides whether to open it. The kind pill says whose move it is.
-                    Spacer(Modifier.height(6.dp))
+                    Spacer(Modifier.height(KeryxSpacing.s))
                     StatusPill(blockKindText(task.blockKind, task.status), color)
-                    Spacer(Modifier.height(4.dp))
+                    Spacer(Modifier.height(KeryxSpacing.xs))
                     Text(
                         task.ask,
                         fontSize = KeryxType.caption,
                         lineHeight = 16.sp,
                         color = MaterialTheme.colorScheme.onSurface,
-                        maxLines = if (task.needsYou) 4 else 2,
+                        maxLines = if (task.needsYou) 3 else 2,
                         overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
-                    )
-                } else if (task.bodyExcerpt.isNotBlank()) {
-                    Spacer(Modifier.height(4.dp))
-                    Text(
-                        task.bodyExcerpt,
-                        fontSize = KeryxType.micro,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 2,
                     )
                 }
             }
+        }
+    }
+}
+
+/**
+ * A card's one meta line: owner · priority · failures · age, then the diagnostics and the alert
+ * bell as small marks at its end. Words in one quiet voice instead of a row of tinted chips; only
+ * what changes your next move (a failing run, a live diagnostic) keeps its colour.
+ */
+@Composable
+private fun MissionMeta(task: KanbanTask, subscribed: Boolean) {
+    val quiet = MaterialTheme.colorScheme.onSurfaceVariant
+    val error = MaterialTheme.colorScheme.error
+    val fails = if (task.consecutiveFailures > 0)
+        pluralStringResource(R.plurals.work_mission_fails, task.consecutiveFailures, task.consecutiveFailures) else null
+    val age = missionAge(task)
+    val line = androidx.compose.ui.text.buildAnnotatedString {
+        val parts = listOfNotNull(
+            task.assignee.ifBlank { null }?.replaceFirstChar { it.uppercase() },
+            if (task.priority > 0) "P${task.priority}" else null,
+        )
+        parts.forEach { append(it); append(" · ") }
+        if (fails != null) {
+            pushStyle(androidx.compose.ui.text.SpanStyle(color = error))
+            append(fails)
+            pop()
+            append(" · ")
+        }
+        append(age)
+    }
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Text(
+            line,
+            fontSize = KeryxType.micro,
+            color = quiet,
+            maxLines = 1,
+            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f),
+        )
+        DiagBadge(task)
+        if (subscribed) {
+            Spacer(Modifier.width(KeryxSpacing.s))
+            Icon(
+                Icons.Outlined.Notifications,
+                contentDescription = stringResource(R.string.work_mission_alerts_on),
+                tint = MaterialTheme.colorScheme.tertiary,
+                modifier = Modifier.size(14.dp),
+            )
         }
     }
 }
@@ -1053,7 +1212,7 @@ private fun StatusPill(label: String, color: Color) {
             .padding(horizontal = 8.dp, vertical = 2.dp),
     ) {
         Box(Modifier.size(6.dp).clip(CircleShape).background(color))
-        Spacer(Modifier.width(5.dp))
+        Spacer(Modifier.width(KeryxSpacing.xs))
         Text(label, fontSize = KeryxType.micro, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface, maxLines = 1)
     }
 }
@@ -1066,7 +1225,8 @@ private fun severityColor(severity: String): Color = when (severity) {
 }
 
 /** The card's diagnostics at a glance: "⚠ 1", in the worst live severity's hue — or faded
- *  idle when every one of them is history a later run already outlived. */
+ *  idle when every one of them is history a later run already outlived. 3.2: a mark at the meta
+ *  line's end, no chip behind it, so the card has one pill and it is the status. */
 @Composable
 private fun DiagBadge(task: KanbanTask) {
     if (task.diagCount <= 0) return
@@ -1077,10 +1237,7 @@ private fun DiagBadge(task: KanbanTask) {
         fontFamily = FontFamily.Monospace,
         fontWeight = FontWeight.SemiBold,
         color = color,
-        modifier = Modifier
-            .clip(RoundedCornerShape(KeryxRadius.chip))
-            .background(color.copy(alpha = 0.10f))
-            .padding(horizontal = 6.dp, vertical = 1.dp),
+        maxLines = 1,
     )
 }
 
@@ -1128,7 +1285,7 @@ private fun MissionDetailSheet(
     LaunchedEffect(Unit) { if (viewModel.transportIsDirect && !viewModel.isDemo) viewModel.bots.refresh() }
 
     KeryxSheet(onDismiss = onDismiss) {
-        Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 4.dp)) {
+        Column(modifier = Modifier.fillMaxWidth().padding(horizontal = KeryxSpacing.gutter, vertical = 4.dp)) {
             if (onBack != null) {
                 IconButton(onClick = onBack, modifier = Modifier.offset(x = (-12).dp)) {
                     Icon(
@@ -1218,6 +1375,8 @@ private fun androidx.compose.foundation.layout.ColumnScope.StoryCard(
     val t = d.task
     val taskId = t.id
     val nowS = System.currentTimeMillis() / 1000L
+    // A move that the gateway took lands with a commit tick, as the card is thrown to its lane.
+    val haptics = LocalKeryxHaptics.current
     val headline = story.headline(t, d, agent, nowS)
     val focus = story.focus(t, d)
     val liveRun = story.liveRun(d, t)
@@ -1244,7 +1403,7 @@ private fun androidx.compose.foundation.layout.ColumnScope.StoryCard(
                 chat.keryx.app.presentation.MissionStory.Primary.UNBLOCK -> setOf(CardMove.UNBLOCK)
                 else -> emptySet()
             },
-            onMove = { move, note, assignee -> viewModel.missions.kanbanAction(taskId, move, note, assignee) { onChanged() } },
+            onMove = { move, note, assignee -> viewModel.missions.kanbanAction(taskId, move, note, assignee) { haptics.commit(); onChanged() } },
         )
     }
     // One sentence on what is happening, with a status dot that breathes while it works.
@@ -1274,12 +1433,12 @@ private fun androidx.compose.foundation.layout.ColumnScope.StoryCard(
                 .background(if (raw) MaterialTheme.colorScheme.onSurfaceVariant else Color.Transparent)
                 .border(1.dp, MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f), RoundedCornerShape(KeryxRadius.chip))
                 .clickable { raw = !raw }
-                .padding(horizontal = 8.dp, vertical = 5.dp),
+                .padding(horizontal = 8.dp, vertical = KeryxSpacing.xs),
         )
     }
     val ask = story.ask(t, d)
     val asked = story.askedTimes(d)
-    if (ask != null) Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(top = 6.dp)) {
+    if (ask != null) Row(horizontalArrangement = Arrangement.spacedBy(KeryxSpacing.s), modifier = Modifier.padding(top = KeryxSpacing.s)) {
         RecordChip(t.status, KeryxStatus.warn, filled = true)
         if (t.blockKind.isNotBlank() && t.status != "review") RecordChip(t.blockKind, KeryxStatus.warn)
         if (asked > 1) RecordChip(stringResource(R.string.p3_asked_times, asked), MaterialTheme.colorScheme.onSurfaceVariant)
@@ -1288,9 +1447,9 @@ private fun androidx.compose.foundation.layout.ColumnScope.StoryCard(
     // The headline stays put while the rest scrolls under it: a hairline marks the edge once
     // anything has scrolled, so a half-hidden row doesn't read as a stray line of text.
     if (storyList.canScrollBackward) {
-        HorizontalDivider(color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f), modifier = Modifier.padding(top = 10.dp))
+        HorizontalDivider(color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f), modifier = Modifier.padding(top = KeryxSpacing.s))
     } else {
-        Spacer(Modifier.height(10.dp))
+        Spacer(Modifier.height(KeryxSpacing.s))
     }
 
     LazyColumn(
@@ -1322,15 +1481,15 @@ private fun androidx.compose.foundation.layout.ColumnScope.StoryCard(
                 onQuick = { q, note, done ->
                     when (q) {
                         chat.keryx.app.presentation.MissionStory.Quick.APPROVE ->
-                            viewModel.missions.kanbanApprove(taskId, note) { done(); onChanged() }
+                            viewModel.missions.kanbanApprove(taskId, note) { haptics.commit(); done(); onChanged() }
                         chat.keryx.app.presentation.MissionStory.Quick.DONE ->
-                            viewModel.missions.kanbanAction(taskId, CardMove.DONE, note, "") { done(); onChanged() }
+                            viewModel.missions.kanbanAction(taskId, CardMove.DONE, note, "") { haptics.commit(); done(); onChanged() }
                         chat.keryx.app.presentation.MissionStory.Quick.ARCHIVE ->
-                            viewModel.missions.kanbanAction(taskId, CardMove.ARCHIVE, "", "") { done(); onChanged() }
+                            viewModel.missions.kanbanAction(taskId, CardMove.ARCHIVE, "", "") { haptics.commit(); done(); onChanged() }
                         chat.keryx.app.presentation.MissionStory.Quick.START ->
-                            viewModel.missions.kanbanAction(taskId, CardMove.START, "", "") { done(); onChanged() }
+                            viewModel.missions.kanbanAction(taskId, CardMove.START, "", "") { haptics.commit(); done(); onChanged() }
                         chat.keryx.app.presentation.MissionStory.Quick.UNBLOCK ->
-                            viewModel.missions.kanbanAction(taskId, CardMove.UNBLOCK, "", "") { done(); onChanged() }
+                            viewModel.missions.kanbanAction(taskId, CardMove.UNBLOCK, "", "") { haptics.commit(); done(); onChanged() }
                         chat.keryx.app.presentation.MissionStory.Quick.WATCH -> liveRun?.let(onWatch)
                     }
                 },
@@ -1400,7 +1559,7 @@ private fun RecordChip(label: String, color: Color, filled: Boolean = false) {
             .clip(RoundedCornerShape(4.dp))
             .background(if (filled) color else Color.Transparent)
             .border(1.dp, color.copy(alpha = 0.55f), RoundedCornerShape(4.dp))
-            .padding(horizontal = 7.dp, vertical = 3.dp),
+            .padding(horizontal = KeryxSpacing.s, vertical = KeryxSpacing.xs),
     )
 }
 
@@ -1409,7 +1568,7 @@ private fun RecordChip(label: String, color: Color, filled: Boolean = false) {
 private fun AskBlock(a: chat.keryx.app.presentation.MissionStory.Ask, nowS: Long) {
     Column {
         KeryxSectionHeader(label = stringResource(R.string.p3_ask_label), color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Spacer(Modifier.height(6.dp))
+        Spacer(Modifier.height(KeryxSpacing.s))
         Row(Modifier.height(IntrinsicSize.Min)) {
             Box(Modifier.width(3.dp).fillMaxHeight().clip(RoundedCornerShape(2.dp)).background(KeryxStatus.warn))
             Spacer(Modifier.width(12.dp))
@@ -1493,7 +1652,7 @@ private fun YourMove(
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(KeryxRadius.field))
                     .border(1.dp, KeryxStatus.good.copy(alpha = 0.5f), RoundedCornerShape(KeryxRadius.field))
-                    .padding(14.dp),
+                    .padding(KeryxSpacing.l),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Text(r.next, fontSize = KeryxType.body)
@@ -1550,7 +1709,7 @@ private fun YourMove(
                 fontSize = KeryxType.micro,
                 fontWeight = FontWeight.SemiBold,
                 color = ink,
-                modifier = Modifier.padding(top = 6.dp),
+                modifier = Modifier.padding(top = KeryxSpacing.s),
             )
             quick.forEach { q ->
                 val label = when (q) {
@@ -1607,7 +1766,7 @@ private fun MoveButton(
             .then(if (primary) Modifier.background(accent) else Modifier.border(1.dp, MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.35f), shape))
             .clickable(enabled = enabled, onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(3.dp),
+        verticalArrangement = Arrangement.spacedBy(KeryxSpacing.xs),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(label, fontSize = KeryxType.body, fontWeight = FontWeight.Bold, color = fg, modifier = Modifier.weight(1f))
@@ -1619,7 +1778,7 @@ private fun MoveButton(
                 modifier = Modifier
                     .clip(RoundedCornerShape(4.dp))
                     .background(fg.copy(alpha = 0.1f))
-                    .padding(horizontal = 6.dp, vertical = 2.dp),
+                    .padding(horizontal = KeryxSpacing.s, vertical = 2.dp),
             )
         }
         cli?.let {
@@ -1639,7 +1798,7 @@ private fun Trail(moments: List<chat.keryx.app.presentation.MissionStory.Moment>
     val shown = if (all) moments else moments.takeLast(8)
     Column {
         KeryxSectionHeader(label = stringResource(R.string.work_mission_what_happened), color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Spacer(Modifier.height(6.dp))
+        Spacer(Modifier.height(KeryxSpacing.s))
         if (moments.size > shown.size) Text(
             pluralStringResource(R.plurals.work_mission_earlier_steps, moments.size - shown.size, moments.size - shown.size),
             fontSize = KeryxType.micro,
@@ -1648,7 +1807,7 @@ private fun Trail(moments: List<chat.keryx.app.presentation.MissionStory.Moment>
                 .padding(bottom = 4.dp)
                 .clip(RoundedCornerShape(KeryxRadius.chip))
                 .clickable { all = true }
-                .padding(vertical = 6.dp),
+                .padding(vertical = KeryxSpacing.s),
         )
         val last = shown.lastIndex
         shown.forEachIndexed { i, m ->
@@ -1666,7 +1825,7 @@ private fun Trail(moments: List<chat.keryx.app.presentation.MissionStory.Moment>
                 )
                 Box(
                     Modifier
-                        .padding(top = 5.dp, end = 10.dp)
+                        .padding(top = KeryxSpacing.xs, end = KeryxSpacing.m)
                         .size(if (i == last) 9.dp else 7.dp)
                         .clip(CircleShape)
                         .background(if (m.tone == Tone.PLAIN) MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f) else c),
@@ -1711,10 +1870,10 @@ private fun DetailsSection(
     Column {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(KeryxRadius.chip)).clickable { open = !open }.padding(vertical = 6.dp),
+            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(KeryxRadius.chip)).clickable { open = !open }.padding(vertical = KeryxSpacing.s),
         ) {
             Text(stringResource(R.string.work_details), fontSize = KeryxType.body, fontWeight = FontWeight.SemiBold)
-            Spacer(Modifier.width(6.dp))
+            Spacer(Modifier.width(KeryxSpacing.s))
             Text(if (open) "▾" else forwardChevron(), fontSize = KeryxType.body, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(Modifier.weight(1f))
             if (!open) Text(
@@ -1730,11 +1889,11 @@ private fun DetailsSection(
             DiagBadge(t)
         }
         if (!open) return@Column
-        Column(verticalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.padding(top = 6.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.padding(top = KeryxSpacing.s)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 KeryxSectionHeader(label = t.status, dotColor = statusColor(t.status), color = MaterialTheme.colorScheme.onSurfaceVariant)
                 if (t.assignee.isNotBlank()) {
-                    Spacer(Modifier.width(10.dp))
+                    Spacer(Modifier.width(KeryxSpacing.m))
                     Text("@${t.assignee}", fontSize = KeryxType.micro, color = keryxAccentInk(), fontWeight = FontWeight.SemiBold)
                 }
                 Spacer(Modifier.weight(1f))
@@ -1750,7 +1909,7 @@ private fun DetailsSection(
             )
             if (d.parents.isNotEmpty() || d.children.isNotEmpty()) Column {
                 if (d.parents.isNotEmpty()) LinkRow(stringResource(R.string.work_details_waits_on), d.parents, onOpenTask)
-                if (d.parents.isNotEmpty() && d.children.isNotEmpty()) Spacer(Modifier.height(6.dp))
+                if (d.parents.isNotEmpty() && d.children.isNotEmpty()) Spacer(Modifier.height(KeryxSpacing.s))
                 if (d.children.isNotEmpty()) LinkRow(stringResource(R.string.work_details_unlocks), d.children, onOpenTask)
             }
             if (d.diagnostics.isNotEmpty()) {
@@ -1761,12 +1920,12 @@ private fun DetailsSection(
             val shownText = focus?.text.orEmpty()
             if (t.latestSummary.isNotBlank() && !sameWords(t.latestSummary, t.ask) && !sameWords(t.latestSummary, shownText)) Column {
                 KeryxSectionHeader(label = stringResource(R.string.work_details_latest_handoff), color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Spacer(Modifier.height(6.dp))
+                Spacer(Modifier.height(KeryxSpacing.s))
                 MissionProse(t.latestSummary)
             }
             if (t.result.isNotBlank() && !sameWords(t.result, shownText) && !sameWords(t.result, t.latestSummary)) Column {
                 KeryxSectionHeader(label = stringResource(R.string.work_details_result), color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Spacer(Modifier.height(6.dp))
+                Spacer(Modifier.height(KeryxSpacing.s))
                 MissionProse(t.result)
             }
             if (t.lastFailureError.isNotBlank() && !sameWords(t.lastFailureError, shownText)) Text(
@@ -1799,15 +1958,15 @@ private fun DetailsSection(
                             modifier = Modifier
                                 .clip(RoundedCornerShape(KeryxRadius.chip))
                                 .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.14f))
-                                .padding(horizontal = 6.dp, vertical = 1.dp),
+                                .padding(horizontal = KeryxSpacing.s, vertical = 1.dp),
                         )
-                        Spacer(Modifier.height(3.dp))
+                        Spacer(Modifier.height(KeryxSpacing.xs))
                         Box(
                             Modifier
                                 .fillMaxWidth()
                                 .clip(RoundedCornerShape(KeryxRadius.field))
                                 .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f))
-                                .padding(horizontal = 10.dp, vertical = 7.dp),
+                                .padding(horizontal = KeryxSpacing.m, vertical = KeryxSpacing.s),
                         ) { MissionProse(c.body) }
                     }
                 }
@@ -1862,7 +2021,7 @@ private fun VerdictButton(label: String, enabled: Boolean, onClick: () -> Unit) 
             .clip(RoundedCornerShape(KeryxRadius.field))
             .background(accent)
             .clickable(enabled = enabled, onClick = onClick)
-            .padding(horizontal = 16.dp, vertical = 9.dp),
+            .padding(horizontal = 16.dp, vertical = KeryxSpacing.s),
     )
 }
 
@@ -1920,8 +2079,8 @@ private fun LinkRow(
         Text(label, fontSize = KeryxType.micro, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(Modifier.height(4.dp))
         androidx.compose.foundation.layout.FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
+            horizontalArrangement = Arrangement.spacedBy(KeryxSpacing.s),
+            verticalArrangement = Arrangement.spacedBy(KeryxSpacing.s),
         ) {
             links.forEach { link ->
                 val color = statusColor(link.status)
@@ -1931,10 +2090,10 @@ private fun LinkRow(
                         .clip(RoundedCornerShape(KeryxRadius.chip))
                         .background(color.copy(alpha = 0.10f))
                         .clickable { onOpen(link.id) }
-                        .padding(horizontal = 10.dp, vertical = 6.dp),
+                        .padding(horizontal = KeryxSpacing.m, vertical = KeryxSpacing.s),
                 ) {
                     Box(Modifier.size(6.dp).clip(CircleShape).background(color))
-                    Spacer(Modifier.width(6.dp))
+                    Spacer(Modifier.width(KeryxSpacing.s))
                     Text(
                         link.title,
                         fontSize = KeryxType.caption,
@@ -2010,7 +2169,7 @@ private fun RunDeck(runs: List<KanbanRun>, cardRunning: Boolean, onOpenRun: (Kan
     Column {
         KeryxSectionHeader(label = stringResource(R.string.work_runs), count = runs.size, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(Modifier.height(8.dp))
-        androidx.compose.foundation.lazy.LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        androidx.compose.foundation.lazy.LazyRow(horizontalArrangement = Arrangement.spacedBy(KeryxSpacing.m)) {
             items(newestFirst, key = { it.id }) { run ->
                 val live = run.endedAt == null && cardRunning
                 val outcome = run.outcome.ifBlank { run.status }
@@ -2054,7 +2213,7 @@ private fun RunDeck(runs: List<KanbanRun>, cardRunning: Boolean, onOpenRun: (Kan
                             .padding(top = 2.dp)
                             .clip(RoundedCornerShape(KeryxRadius.chip))
                             .clickable { onOpenRun(run) }
-                            .padding(horizontal = 6.dp, vertical = 4.dp),
+                            .padding(horizontal = KeryxSpacing.s, vertical = 4.dp),
                     )
                 }
             }
@@ -2091,10 +2250,10 @@ private fun BriefSection(body: String) {
             modifier = Modifier.clickable { open = !open },
         ) {
             KeryxSectionHeader(label = stringResource(R.string.work_mission_brief), color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Spacer(Modifier.width(6.dp))
+            Spacer(Modifier.width(KeryxSpacing.s))
             Text(if (open) "▾" else "▸", fontSize = KeryxType.micro, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        Spacer(Modifier.height(6.dp))
+        Spacer(Modifier.height(KeryxSpacing.s))
         if (open) MissionProse(body) else Text(
             body,
             fontSize = KeryxType.caption,
@@ -2118,7 +2277,7 @@ private fun EventsSection(events: List<chat.keryx.app.data.remote.HermesStreamCl
             modifier = Modifier.fillMaxWidth().clickable { open = !open }.padding(vertical = 4.dp),
         ) {
             KeryxSectionHeader(label = stringResource(R.string.work_details_events), count = rows.size, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Spacer(Modifier.width(6.dp))
+            Spacer(Modifier.width(KeryxSpacing.s))
             Text(if (open) "▾" else "▸", fontSize = KeryxType.micro, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(Modifier.weight(1f))
             if (beats > 0) Text(
@@ -2130,7 +2289,7 @@ private fun EventsSection(events: List<chat.keryx.app.data.remote.HermesStreamCl
         if (open) {
             Spacer(Modifier.height(4.dp))
             rows.forEach { e ->
-                Row(Modifier.padding(vertical = 3.dp)) {
+                Row(Modifier.padding(vertical = KeryxSpacing.xs)) {
                     Text(
                         missionClock(e.createdAt).orEmpty(),
                         fontSize = KeryxType.micro,
@@ -2175,8 +2334,8 @@ private fun SteeringSection(taskId: String, task: KanbanTask, viewModel: ChatVie
             color = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(Modifier.height(4.dp))
         androidx.compose.foundation.layout.FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
+            horizontalArrangement = Arrangement.spacedBy(KeryxSpacing.s),
+            verticalArrangement = Arrangement.spacedBy(KeryxSpacing.s),
         ) {
             val current = task.reasoningEffort
             (listOf("" to stringResource(R.string.work_steering_inherit)) +
@@ -2199,7 +2358,7 @@ private fun SteeringSection(taskId: String, task: KanbanTask, viewModel: ChatVie
                         .clickable(enabled = !selected) {
                             viewModel.missions.kanbanSetReasoning(taskId, value) { onChanged() }
                         }
-                        .padding(horizontal = 10.dp, vertical = 5.dp),
+                        .padding(horizontal = KeryxSpacing.m, vertical = KeryxSpacing.xs),
                 )
             }
         }
@@ -2269,14 +2428,14 @@ private fun MissionCreateDialog(
                     label = { Text(stringResource(R.string.work_mission_brief_hint)) },
                     shape = RoundedCornerShape(KeryxRadius.field),
                 )
-                Spacer(Modifier.height(10.dp))
+                Spacer(Modifier.height(KeryxSpacing.s))
                 Text(stringResource(R.string.work_mission_assignee), fontSize = KeryxType.micro, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.height(4.dp))
                 // FlowRow, not Row: five profiles overflow a phone-width dialog, and a plain Row
                 // squeezes the last chip to letter-per-line confetti instead of wrapping.
                 androidx.compose.foundation.layout.FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                    horizontalArrangement = Arrangement.spacedBy(KeryxSpacing.s),
+                    verticalArrangement = Arrangement.spacedBy(KeryxSpacing.s),
                 ) {
                     profiles.forEach { p ->
                         val selected = p == assignee
@@ -2294,13 +2453,13 @@ private fun MissionCreateDialog(
                                     else MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)
                                 )
                                 .clickable { assignee = p }
-                                .padding(horizontal = 10.dp, vertical = 5.dp),
+                                .padding(horizontal = KeryxSpacing.m, vertical = KeryxSpacing.xs),
                         )
                     }
                 }
-                Spacer(Modifier.height(10.dp))
+                Spacer(Modifier.height(KeryxSpacing.s))
                 MissionPriorityPicker(priority) { priority = it }
-                Spacer(Modifier.height(10.dp))
+                Spacer(Modifier.height(KeryxSpacing.s))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         Text(stringResource(R.string.work_mission_goal), fontSize = KeryxType.body)
@@ -2313,7 +2472,7 @@ private fun MissionCreateDialog(
                     }
                     Switch(checked = goalMode, onCheckedChange = { goalMode = it })
                 }
-                Spacer(Modifier.height(6.dp))
+                Spacer(Modifier.height(KeryxSpacing.s))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         Text(stringResource(R.string.work_mission_triage), fontSize = KeryxType.body)
@@ -2326,7 +2485,7 @@ private fun MissionCreateDialog(
                     }
                     Switch(checked = triage, onCheckedChange = { triage = it })
                 }
-                Spacer(Modifier.height(6.dp))
+                Spacer(Modifier.height(KeryxSpacing.s))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         Text(stringResource(R.string.work_mission_notify), fontSize = KeryxType.body)
@@ -2343,7 +2502,7 @@ private fun MissionCreateDialog(
                         onCheckedChange = { notify = it },
                     )
                 }
-                Spacer(Modifier.height(14.dp))
+                Spacer(Modifier.height(KeryxSpacing.l))
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                     TextButton(onClick = onDismiss) { Text(stringResource(R.string.mk_cancel)) }
                     TextButton(
@@ -2361,7 +2520,7 @@ private fun MissionCreateDialog(
 internal fun MissionPriorityPicker(priority: Int, onPick: (Int) -> Unit) {
     Text(stringResource(R.string.work_mission_priority), fontSize = KeryxType.micro, color = MaterialTheme.colorScheme.onSurfaceVariant)
     Spacer(Modifier.height(4.dp))
-    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(KeryxSpacing.s)) {
         val steps = (chat.keryx.app.presentation.MissionEditForm.PRIORITIES + priority).distinct().sorted()
         steps.forEach { p ->
             val on = p == priority
@@ -2374,7 +2533,7 @@ internal fun MissionPriorityPicker(priority: Int, onPick: (Int) -> Unit) {
                     .clip(RoundedCornerShape(KeryxRadius.chip))
                     .background(if (on) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.primary.copy(alpha = 0.12f))
                     .clickable { onPick(p) }
-                    .padding(horizontal = 10.dp, vertical = 5.dp),
+                    .padding(horizontal = KeryxSpacing.m, vertical = KeryxSpacing.xs),
             )
         }
     }
@@ -2407,15 +2566,15 @@ internal fun MissionEditDialog(
                     value = body, onValueChange = { body = it }, modifier = Modifier.fillMaxWidth().height(140.dp),
                     label = { Text(stringResource(R.string.work_mission_brief)) }, shape = RoundedCornerShape(KeryxRadius.field),
                 )
-                Spacer(Modifier.height(10.dp))
+                Spacer(Modifier.height(KeryxSpacing.s))
                 MissionPriorityPicker(priority) { priority = it }
                 if (owners.isNotEmpty()) {
-                    Spacer(Modifier.height(10.dp))
+                    Spacer(Modifier.height(KeryxSpacing.s))
                     Text(stringResource(R.string.work_mission_owner), fontSize = KeryxType.micro, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Spacer(Modifier.height(4.dp))
                     androidx.compose.foundation.layout.FlowRow(
-                        horizontalArrangement = Arrangement.spacedBy(6.dp),
-                        verticalArrangement = Arrangement.spacedBy(6.dp),
+                        horizontalArrangement = Arrangement.spacedBy(KeryxSpacing.s),
+                        verticalArrangement = Arrangement.spacedBy(KeryxSpacing.s),
                     ) {
                         (owners + task.assignee).filter { it.isNotBlank() }.distinct().forEach { p ->
                             val on = p == assignee
@@ -2427,12 +2586,12 @@ internal fun MissionEditDialog(
                                     .clip(RoundedCornerShape(KeryxRadius.chip))
                                     .background(if (on) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.primary.copy(alpha = 0.12f))
                                     .clickable { assignee = p }
-                                    .padding(horizontal = 10.dp, vertical = 5.dp),
+                                    .padding(horizontal = KeryxSpacing.m, vertical = KeryxSpacing.xs),
                             )
                         }
                     }
                 }
-                Spacer(Modifier.height(14.dp))
+                Spacer(Modifier.height(KeryxSpacing.l))
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                     TextButton(onClick = onDismiss) { Text(stringResource(R.string.mk_cancel)) }
                     TextButton(
@@ -2495,7 +2654,7 @@ private fun MissionBoardsSheet(
     var busy by remember { mutableStateOf(false) }
     val onScreen = chosen ?: boards.firstOrNull { it.isCurrent }?.slug
     KeryxSheet(onDismiss = onDismiss) {
-        Column(Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 4.dp)) {
+        Column(Modifier.fillMaxWidth().padding(horizontal = KeryxSpacing.gutter, vertical = 4.dp)) {
             Text(
                 stringResource(R.string.work_boards),
                 fontSize = KeryxType.title,
@@ -2546,7 +2705,7 @@ private fun MissionBoardsSheet(
             if (!naming) {
                 TextButton(onClick = { naming = true }) {
                     Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(18.dp))
-                    Spacer(Modifier.width(6.dp))
+                    Spacer(Modifier.width(KeryxSpacing.s))
                     Text(stringResource(R.string.work_board_new))
                 }
             } else {

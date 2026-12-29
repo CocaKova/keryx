@@ -85,7 +85,35 @@ data class Delegation(
      *  [filesReadN]/[filesWrittenN], which take whichever form is known. */
     val filesReadCount: Int = 0,
     val filesWrittenCount: Int = 0,
+    /** The tool it last picked up, as the gateway's live roster names it (`subagent.list`
+     *  `last_tool`). Blank when only frames were heard: [trail] already says it then. */
+    val lastTool: String = "",
+    /** Whether the gateway will still take a steer for it (`accepting_steer`); null when the
+     *  roster was never read for it, which is not a "no". */
+    val acceptingSteer: Boolean? = null,
+    /**
+     * How many times this same helper came back after it had landed. Hermes keeps a helper's
+     * `subagent_id` when it runs again on its own conversation: picked up after a restart or a
+     * provider limit (`delegation.auto_resume`), or given a follow-up (`action='continue'`).
+     * No frame says "resumed", so this is inferred from that one fact: a helper we saw land is
+     * flying again. 0 for every helper whose earlier flight this client never saw.
+     */
+    val resumedTimes: Int = 0,
+    /** The helper that sent this one out (`parent_id`): set only when its parent is itself a
+     *  helper, so a nested helper can hang under it. Blank at the top level. */
+    val parentId: String = "",
+    /** The dispatch it belongs to (`delegation_id`), shared by one call's fan-out. */
+    val delegationId: String = "",
+    /** How many times Keryx asked this helper a follow-up and it ran again (see [resumedTimes],
+     *  which counts the runs nobody here asked for). */
+    val followUps: Int = 0,
+    /** Work this client started and tracks as a helper though the gateway's registry never
+     *  lists it (`/bg`, `/refine`, a MoA reference). [HelperOrigin.GATEWAY] for real helpers. */
+    val origin: HelperOrigin = HelperOrigin.GATEWAY,
 ) {
+    /** Picked up again — see [resumedTimes]. */
+    val resumed: Boolean get() = resumedTimes > 0
+
     val filesReadN: Int get() = if (filesRead.isNotEmpty()) filesRead.size else filesReadCount
     val filesWrittenN: Int get() = if (filesWritten.isNotEmpty()) filesWritten.size else filesWrittenCount
 
@@ -94,7 +122,8 @@ data class Delegation(
     /** The gateway named this helper. Only then can `subagent.steer` / `interrupt` / `tail`
      *  find it — a fallback key is ours, and addressing it earns a refusal that reads as
      *  someone else's fault. */
-    val hasGatewayId: Boolean get() = key.isNotBlank() && !key.startsWith(FALLBACK_PREFIX)
+    val hasGatewayId: Boolean get() =
+        origin == HelperOrigin.GATEWAY && key.isNotBlank() && !key.startsWith(FALLBACK_PREFIX)
 
     companion object {
         /** The key a wing gets when its frames carry no `subagent_id`: this prefix + the task index. */
@@ -119,8 +148,16 @@ data class Delegation(
         else -> durationSeconds
     }
 
-    /** Whether there is anything to show for it — a stored session, or the live record. */
-    val hasRecord: Boolean get() = sessionId.isNotBlank() || trail.isNotEmpty()
+    /** A helper id Hermes can look its stored chat up by (`session.transcript`): not our
+     *  "task-n" fallback, nor a report's "<delegation>#<n>" key the dispatch never named. */
+    val canLookUp: Boolean get() =
+        key.isNotBlank() && '#' !in key && !key.startsWith(FALLBACK_PREFIX)
+
+    /** Whether there is anything to show for it — a stored session, the live record, or, once
+     *  it has landed, its answer or a chat Hermes can find by its id. A thread rebuilt from the
+     *  saved report has no live record; without the last clause it was a dead end. */
+    val hasRecord: Boolean get() = sessionId.isNotBlank() || trail.isNotEmpty() ||
+        (!running && (summary.isNotBlank() || canLookUp))
 }
 
 /** Gateway `status` on `subagent.complete`, plus the two states inferred from the lifecycle. */
@@ -136,6 +173,17 @@ enum class DelegationState {
             "interrupted" -> INTERRUPTED
             // "unknown", and anything a later gateway invents: it finished, we can't say well.
             else -> DONE
+        }
+
+        /**
+         * A status read off the LIVE roster (`subagent.list`, `delegation.status`), where the
+         * child is usually still going. [fromWire] reads completions, so it maps every word it
+         * doesn't know to DONE — right for a landing, wrong here: "running" would read finished.
+         */
+        fun fromLive(status: String?): DelegationState = when (status) {
+            null, "", "running" -> RUNNING
+            "queued", "spawning", "pending" -> SPAWNING
+            else -> fromWire(status)
         }
     }
 }

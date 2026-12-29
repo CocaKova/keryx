@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bots32_more">Thêm tùy chọn bot</string>
+    <string name="bots32_actions_for">Thao tác cho %1$s</string>
+</resources>

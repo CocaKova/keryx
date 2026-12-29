@@ -104,3 +104,16 @@ internal suspend fun GatewayRest.updateAction(lines: Int = 40): Routed<UpdateAct
 /** `POST /api/hermes/update` — stock `hermes update`, detached. Restarts the gateway. */
 internal suspend fun GatewayRest.updateStart(): Routed<UpdateStartAnswer> =
     routed("POST", "/api/hermes/update", "{}").map { parse(it)?.let(HermesUpdateParser::startAnswer) }
+
+// --- Config issues (Hermes 1.0) -------------------------------------------------------------
+
+/**
+ * `GET /api/config/issues` — config.yaml problems Hermes found at startup, each with a hint.
+ * [profile] names another agent's config; blank = the launch profile. An older gateway lacks the
+ * route: [Routed.Missing], and the Connection screen shows nothing.
+ */
+internal suspend fun GatewayRest.configIssues(profile: String? = null): Routed<List<chat.keryx.core.model.ConfigIssue>> =
+    routed(
+        "GET",
+        "/api/config/issues" + (profile?.trim()?.takeIf { it.isNotEmpty() }?.let { "?profile=" + enc(it) } ?: ""),
+    ).map { body -> parse(body)?.takeIf { it is kotlinx.serialization.json.JsonObject }?.let(chat.keryx.core.model.ConfigIssues::parse) }

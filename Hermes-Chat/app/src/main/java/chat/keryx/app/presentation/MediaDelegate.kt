@@ -92,6 +92,44 @@ class MediaDelegate(
         return deferred.await()
     }
 
+    // What the outputs rows already learned, readable without suspending: a row that is known
+    // to be there draws at once, and one known to be empty takes no room. A size is kept for the
+    // session. A "no" is kept only briefly: the transport answers null both for a file that isn't
+    // there and for a host it couldn't reach (offline, not signed in yet), and a "no" kept for
+    // good hid a turn's files until the app restarted.
+    private val outputSizes = java.util.concurrent.ConcurrentHashMap<String, Long>()
+    private val outputMissingAt = java.util.concurrent.ConcurrentHashMap<String, Long>()
+    private fun outputKey(o: chat.keryx.core.model.TurnOutput) = o.toolId + "\u0000" + o.path
+
+    /** A file a turn wrote (3.2): its size on the host (or as kept), null when it isn't there. */
+    suspend fun outputSize(output: chat.keryx.core.model.TurnOutput): Long? {
+        peekOutputSize(output)?.let { return it.takeIf { n -> n >= 0 } }
+        val key = outputKey(output)
+        val size = transport.outputSize(output.toolId, output.path)
+        if (size != null) {
+            outputSizes[key] = size
+            outputMissingAt.remove(key)
+        } else {
+            outputMissingAt[key] = System.currentTimeMillis()
+        }
+        return size
+    }
+
+    /** What [outputSize] answered before: the size, -1 for "not there" (asked lately), null when
+     *  never asked or the last "not there" is old enough to ask again. */
+    fun peekOutputSize(output: chat.keryx.core.model.TurnOutput): Long? {
+        val key = outputKey(output)
+        outputSizes[key]?.let { return it }
+        val missingAt = outputMissingAt[key] ?: return null
+        if (System.currentTimeMillis() - missingAt < OUTPUT_MISSING_TTL_MS) return -1L
+        outputMissingAt.remove(key, missingAt)
+        return null
+    }
+
+    /** That file on the phone, fetched once (streamed to disk) and kept by the call that wrote it. */
+    suspend fun outputFile(output: chat.keryx.core.model.TurnOutput, maxBytes: Long): java.io.File? =
+        transport.outputFile(output.toolId, output.path, maxBytes)?.let { java.io.File(it) }
+
     // Drawer previews: the latest meaningful message per room, fetched lazily (only when a drawer
     // row actually composes) and cached against the room's last-event timestamp so re-opening the
     // drawer is free until new activity lands. Deliberately NOT folded into the rooms flow — that
@@ -157,5 +195,7 @@ class MediaDelegate(
     private companion object {
         // Session-cache bound: retained reaction StateFlows were unbounded before 1.19.0.
         const val REACTION_FLOW_MAX = 200
+        // How long a "that file isn't there" stands before a row that composes asks again.
+        const val OUTPUT_MISSING_TTL_MS = 20_000L
     }
 }

@@ -29,7 +29,7 @@
     <string name="app_link_ok">Hermes Link OK — %1$s</string>
     <string name="app_link_failed">Hermes Link が失敗しました：%1$s</string>
     <string name="app_connection_error">接続エラー</string>
-    <string name="app_link_up_api_down">Hermes Link は動いていますが、その裏の Hermes の API サーバーが起動していないため、ミッションと実行を読み込めません。~/.hermes/.env に API_SERVER_ENABLED=true と API_SERVER_KEY を設定して、ゲートウェイを再起動してください。</string>
+    <string name="app_link_up_api_down">Hermes Link は動いていますが、その裏の Hermes の API サーバーが起動していないため、タスクとスケジュールを読み込めません。~/.hermes/.env に API_SERVER_ENABLED=true と API_SERVER_KEY を設定して、ゲートウェイを再起動してください。</string>
 
     <string name="app_pinned">固定しました</string>
     <string name="app_pinned_named">「%1$s」を固定しました</string>
@@ -131,11 +131,13 @@
     <string name="app_export_unreadable">エクスポート結果を読み取れませんでした。</string>
 
     <string name="app_unsaved">保存済みから削除しました</string>
-    <string name="app_saved">保存しました — アーカイブで見られます</string>
+    <string name="app_saved">保存しました — 検索で見られます</string>
     <string name="app_pet_adopt_failed">%1$s を迎えられませんでした</string>
 
     <string name="app_channel_messages">メッセージ</string>
     <string name="app_channel_messages_desc">Hermes エージェントとルームからの新しいメッセージ</string>
+    <string name="app_channel_messages_locked">メッセージ（アプリロック中）</string>
+    <string name="app_channel_messages_locked_desc">アプリロックがオンのときの新着メッセージ。ロック画面には送信者だけが表示され、内容は表示されません。</string>
     <string name="app_notify_you">あなた</string>
     <string name="app_notify_title_failed">%1$s · ターン失敗</string>
     <string name="app_notify_reply">返信</string>
@@ -150,8 +152,8 @@
     <string name="app_channel_runs">エージェント実行中</string>
     <string name="app_channel_runs_desc">エージェントの作業中に表示される通知音なしのステータス：何をしていて、どれくらい経ったか</string>
     <string name="app_notify_stop">停止</string>
-    <string name="app_channel_missions">ミッション</string>
-    <string name="app_channel_missions_desc">エージェントのボード上のミッションの完了、ブロック、断念</string>
+    <string name="app_channel_missions">タスク</string>
+    <string name="app_channel_missions_desc">エージェントのボード上のタスクの完了、ブロック、断念</string>
 
     <string name="app_push_checking">メッセージを確認中…</string>
     <string name="app_notify_sending_text">送信中：%1$s</string>
@@ -222,51 +224,44 @@
     <string name="app_tour_drawer_text">セッションや Keryx のその他の機能は、このボタンの奥にあります。</string>
     <string name="app_tour_lenses_title">対応が必要なもの</string>
     <string name="app_tour_lenses_text">あなたを待っているセッション、実行中のセッション、未読のセッションに絞り込めます。</string>
-    <string name="app_tour_missions_title">ミッション</string>
+    <string name="app_tour_missions_title">タスク</string>
     <string name="app_tour_missions_text">長めの仕事はボード上のカードとしてエージェントに渡せます。順に片づけ、あなたが必要なときは確認してきます。</string>
-    <string name="app_tour_runs_title">実行</string>
+    <string name="app_tour_runs_title">スケジュール</string>
     <string name="app_tour_runs_text">スケジュールされた仕事と、各実行の結果。</string>
     <string name="app_tour_bots_title">ボット</string>
     <string name="app_tour_bots_text">エージェントの別プロフィールです。それぞれが独自のメモリ、スキル、チャットを持っています。</string>
-    <string name="app_tour_archive_title">アーカイブ</string>
+    <string name="app_tour_archive_title">検索</string>
     <string name="app_tour_archive_text">これまでのすべての会話を、ゲートウェイが停止中でもスマートフォン上で検索できます。</string>
-    <string name="app_tour_gateway_title">あなたのゲートウェイ</string>
-    <string name="app_tour_gateway_text_demo">自分の Hermes なら、ここに接続、モデル、バージョンが表示されます。今見たものはすべて実際のゲートウェイでも同じように動きます。接続すればすぐに使えます。</string>
-    <string name="app_tour_gateway_text">接続、モデル、Hermes のバージョン。タップするとゲートウェイ画面へ。歯車で設定が開き、このツアーもそこにあります。</string>
-    <string name="app_tour_gateway_text_direct">接続、モデル、Hermes のバージョン。タップするとゲートウェイ画面へ。歯車で設定が開き、このツアーもそこにあります。Hermes を複数動かしていますか？追加すればここで切り替えられます。</string>
+    <string name="app_tour_gateway_title">あなたの接続</string>
+    <string name="app_tour_gateway_text_demo">自分の Hermes なら、ここに接続とモデルが表示されます。今見たものはすべて実際のゲートウェイでも同じように動きます。接続すればすぐに使えます。</string>
+    <string name="app_tour_gateway_text">エージェントとその接続。タップでエージェントのページへ。設定は下のドックにあり、このツアーもそこにあります。</string>
+    <string name="app_tour_gateway_text_direct">接続とモデル。タップでエージェントのページへ。設定は下のドックにあり、このツアーもそこにあります。Hermes を複数動かしていますか？追加すればここで切り替えられます。</string>
     <string name="app_tour_cta_connect">ゲートウェイを接続</string>
     <string name="app_tour_cta_add_gateway">ゲートウェイを追加</string>
 
-    <string name="app_whatsnew_title">Keryx 3.0 の新機能</string>
+    <string name="app_whatsnew_title">Keryx 3.2 の新機能</string>
     <string name="app_whatsnew_text">変更点をざっと紹介します。スキップしても、設定 › アプリについて からいつでも見られます。</string>
-    <string name="app_whatsnew_point_title">場所を聞いてみる</string>
-    <string name="app_whatsnew_point_text">エージェントに「スケジュールした仕事はどこ？」と聞くと、スマートフォン上でその場所を指し示してくれます。ゲートウェイに keryx-stream 0.6 以降が必要です。</string>
-    <string name="app_whatsnew_memory_title">チャットのメモリ</string>
-    <string name="app_whatsnew_memory_text">モデルの横のリングが、このチャットにあと何回分の返信の余裕があるかを、必要なときだけ表示します。タップすると何が容量を使っているかを確認できます。</string>
-    <string name="app_whatsnew_drawer_title">新しくなったドロワー</string>
-    <string name="app_whatsnew_drawer_text_direct">チャットごとに色とマークが付き、作業中のものにはリングが表示されます。フィルターで対応が必要なものに絞り込めます。</string>
-    <string name="app_whatsnew_drawer_text">チャットごとに色とマークが付き、作業中のものにはリングが表示されます。</string>
-    <string name="app_whatsnew_cards_title">わかりやすいカード</string>
-    <string name="app_whatsnew_cards_text">ミッションカードを開くと、今の状況と次にやるべきことがまず表示されます。技術的な情報は「詳細」に残っています。</string>
-    <string name="app_whatsnew_look_title">見た目とアップデート</string>
-    <string name="app_whatsnew_look_text_direct">設定 › 外観 に新しい思考表示スタイルと、チャット間を移動する 5 つの切り替え方が加わりました。最近の keryx-stream なら、ゲートウェイの「アップデート」パネルで Stable と Edge を選べます。別の Hermes を追加するには、そこで hermes keryx pair を実行してコードをスキャンします。</string>
-    <string name="app_whatsnew_look_text">設定 › 外観 に新しい思考表示スタイルと、チャット間を移動する 5 つの切り替え方が加わりました。ツアーと画面ごとのヒントは 設定 › アプリについて にあります。</string>
-    <string name="app_whatsnew_more_text">各画面は見ていた位置を覚え、寄り道したあとはチップで戻れます。スキルをロックするとエージェントは変更できません。ライトモードとダークモードはそれぞれの色を保ちます。</string>
-    <string name="app_whatsnew_more_title">細かな変更</string>
-    <string name="app_whatsnew_board_text">カードはスワイプで移動できるレーンに並ぶようになり、ボードを複数持てるようになりました。</string>
-    <string name="app_whatsnew_board_title">ボードでミッション</string>
-    <string name="app_tour_bot_lights_text">ボットをタップするとチャットが開き、長押しで管理できます。リングが呼吸するように光っていれば作業中です。</string>
+    <string name="app_whatsnew_text_direct">Keryx は Hermes 1.0 に対応し、ほとんどの画面は Hermes に何も追加しなくても使えます。ほかの変更点もざっと紹介します。設定 › アプリについて からいつでも見られます。</string>
+    <string name="app_whatsnew_open_title">返信はページにそのまま</string>
+    <string name="app_whatsnew_open_text">スタイルを選んだことがなければ、返信は吹き出しなしでページにそのまま表示され、作業中はエージェント自身の顔が表示されます。選んだスタイルはそのままです。どちらも 設定 › 外観 の「吹き出しのスタイル」と「読み込みアニメーション」で変えられます。</string>
+    <string name="app_whatsnew_under_title">ファイルとヘルパー</string>
+    <string name="app_whatsnew_under_text">エージェントが作った画像、ページ、3D モデルは、返信の下に自動で表示されます。送り出したヘルパーもそこに表示され、タップすると作業の様子を見られます。「クルー」では全員を確認でき、誰かが作業している間はドロワーに表示されます。</string>
+    <string name="app_whatsnew_buttons_title">自分のボタン</string>
+    <string name="app_whatsnew_buttons_text">頼んだことを長押しして「ボタン」をタップすると、次からエージェントなしで実行できます。ボタンを開くには、モデル名の横の小さな顔を長押しします。</string>
+    <string name="app_whatsnew_names_title">新しい名前</string>
+    <string name="app_whatsnew_names_text">「実行」は「スケジュール」、「ミッション」は「タスク」、「アーカイブ」は「検索」、「造船所」は「コード」、「ゲートウェイ」は「接続」になりました。リストの行を長押しすると、ほかにできることが表示されます。</string>
+    <string name="app_tour_bot_lights_text">ボットをタップするとチャットが開き、長押しで管理できます。作業中のボットが先に並びます。</string>
     <string name="app_tour_bot_lights_title">あなたのボット</string>
 
-    <string name="app_hint_missions_title">ミッション</string>
+    <string name="app_hint_missions_title">タスク</string>
     <string name="app_hint_missions_text">長めの仕事はここにカードとして置かれます。エージェントが引き受けて進め、あなたが必要なカードは一番上に移動します。+ をタップして仕事を渡しましょう。</string>
-    <string name="app_hint_runs_title">実行</string>
+    <string name="app_hint_runs_title">スケジュール</string>
     <string name="app_hint_runs_text">朝のブリーフィングや夜間チェックなど、スケジュールされた仕事です。各実行の結果がここに届きます。エージェントに頼めば設定してくれます。</string>
     <string name="app_hint_bots_title">ボット</string>
     <string name="app_hint_bots_text">各ボットは Hermes のプロフィールで、独自のメモリ、スキル、チャットを持っています。開いて話しかけるか、いくつかをグループチャットに入れましょう。</string>
-    <string name="app_hint_gateway_title">あなたのゲートウェイ</string>
-    <string name="app_hint_gateway_text">接続中の Hermes の状態と、その裏にあるもの：モデルと設定、仕事、スキル、メモリ、ツール。</string>
-    <string name="app_hint_tapin_title">Tap-In</string>
+    <string name="app_hint_gateway_title">あなたの接続</string>
+    <string name="app_hint_gateway_text">接続中の Hermes の状態と、その裏にあるもの：モデルと設定、スケジュール、スキル、メモリ、ツール。</string>
+    <string name="app_hint_tapin_title">作業を見る</string>
     <string name="app_hint_tapin_text">作業中のエージェントを全画面で：考えていること、実行中のツール、送り出したヘルパー。ここから軌道修正もできます。</string>
     <string name="app_hint_artifact_title">エージェントが作ったページ</string>
     <string name="app_hint_artifact_text">エージェントが書いたレポート、モックアップ、ページはここでスマートフォン上に開きます。上のボタンで保存や共有ができます。</string>
@@ -282,4 +277,54 @@
     <string name="app_bulk_restored">復元: %1$d</string>
     <string name="app_bulk_deleted">削除: %1$d</string>
     <string name="app_bulk_failed">%1$d 件は完了しませんでした。%2$s</string>
+    <string name="app_crew_followed_up">%1$s に追加で依頼しました — 返事はこのチャットに届きます</string>
+    <string name="app_crew_paused">新しいヘルパーは待機中です。作業中のヘルパーはそのまま仕事を終えます。</string>
+    <string name="app_crew_unpaused">新しいヘルパーをまた送り出せます</string>
+    <plurals name="app_crew_landed">
+        <item quantity="other">ヘルパー %d 個が完了</item>
+    </plurals>
+    <string name="app_crew_landed_failed">%1$s · %2$d 個が失敗</string>
+    <string name="app_helper_refine_goal">記憶とスキルを磨いています</string>
+    <plurals name="h37_helpers">
+        <item quantity="other">ヘルパー %d 個</item>
+    </plurals>
+    <plurals name="h37_helpers_working">
+        <item quantity="other">ヘルパー %d 個が作業中</item>
+    </plurals>
+    <plurals name="h37_steps">
+        <item quantity="other">%d ステップ</item>
+    </plurals>
+    <string name="h37_done">%d 件完了</string>
+    <string name="h37_review">レビュー</string>
+    <string name="h37_fan_out">タップして広げる</string>
+    <string name="h37_braid_again">もう一度束ねる</string>
+    <string name="h37_picked_up">再開しました</string>
+    <string name="h37_crew">クルー</string>
+    <string name="h37_unfold">タップして展開</string>
+    <string name="h37_ask_more">さらに聞く</string>
+    <string name="h37_asked">%1$s に質問: %2$s</string>
+    <string name="h37_asked_helper">ヘルパー</string>
+    <string name="h37_crew_pause">新しいヘルパーを一時停止</string>
+    <string name="h37_crew_pause_sub">実行中のものは作業を終えます</string>
+    <string name="h37_crew_empty">今動いているヘルパーはいません。</string>
+    <string name="h37_crew_untitled">チャット</string>
+    <string name="h37_crew_working">%d 件作業中</string>
+    <string name="h37_crew_waiting">%d 件待機中</string>
+    <string name="h37_crew_waits">自分のヘルパーを待っています</string>
+    <string name="h37_crew_stop_all">すべてのヘルパーを停止</string>
+    <string name="h37_crew_stop_all_sub">先に確認します</string>
+    <string name="h37_crew_stop_all_body">それぞれ今の地点で止まります。送り出したチャットは、これまでに得た内容で続けます。</string>
+    <string name="h37_crew_stopped_all">すべてのヘルパーを停止しました</string>
+    <string name="h37_crew_read">読む</string>
+    <string name="h37_crew_done_in">%1$sで完了</string>
+    <string name="h37_crew_open_chat">チャット全体を開く</string>
+    <string name="h37_crew_no_answer">書かれた回答はありませんでした。</string>
+    <string name="h37_crew_stop_all_title">すべてのヘルパーを停止しますか？</string>
+    <string name="h37_crew_stopped_some">ヘルパー %2$d 個のうち %1$d 個を停止しました。残りは終了済みか、別のアプリのものです。</string>
+    <string name="app_mission_done">タスク完了</string>
+    <string name="app_mission_blocked">タスクがブロック中です。対応が必要です</string>
+    <string name="app_mission_paused">タスクは一時停止中です</string>
+    <string name="app_mission_gave_up">タスクは断念されました</string>
+    <string name="app_mission_blocked_ask">タスクがブロック中です。あなたからの対応を待っています</string>
+    <string name="widget_locked_open">ロック中 · Keryx を開いて読む</string>
 </resources>

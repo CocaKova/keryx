@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="agent_gateway_title">Gateway</string>
+    <string name="agent_gateway_title">Anslutning</string>
     <string name="agent_spoke_controls">Kontroller</string>
     <string name="agent_spoke_update">Uppdatering</string>
-    <string name="agent_spoke_jobs">Jobb</string>
+    <string name="agent_spoke_jobs">Schema</string>
     <string name="agent_spoke_sessions">Sessioner</string>
     <string name="agent_spoke_skills">Färdigheter</string>
     <string name="agent_spoke_memory">Minne</string>
@@ -302,7 +302,7 @@
     <string name="agent_bot_routines_title">%1$s · rutiner</string>
     <string name="agent_routines_empty">Inga rutiner än. Be %1$s i chatten att schemalägga en – ett jobb som heter ”%2$s …” dyker upp här och körs i sin egen chatthistorik.</string>
     <string name="agent_next_at">nästa %1$s</string>
-    <string name="agent_open_runs">Öppna Körningar</string>
+    <string name="agent_open_runs">Öppna Schema</string>
 
     <string name="agent_room_stop">Stoppa rummet</string>
     <string name="agent_room_options">Rumsalternativ</string>

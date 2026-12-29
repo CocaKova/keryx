@@ -4,6 +4,7 @@ import chat.keryx.app.R
 import androidx.compose.ui.res.stringResource
 import android.annotation.SuppressLint
 import android.content.Intent
+import android.view.View
 import android.webkit.WebResourceRequest
 import android.webkit.WebSettings
 import android.webkit.WebView
@@ -263,6 +264,16 @@ private fun ArtifactWebView(
         modifier = modifier,
         factory = { ctx ->
             WebView(ctx).apply {
+                // AndroidView hands its view WRAP_CONTENT, and a WebView laid out WRAP_CONTENT gives
+                // the page a 0px-tall layout viewport: `100vh`, `height:100%` on html/body and the
+                // initial containing block all come out 0 while innerHeight stays real. A page with
+                // `html, body { height:100%; overflow:hidden }` then clips everything in flow and
+                // shows only its position:fixed layers (a three.js scene drew 60 fps behind a black
+                // card; 3.2.0-beta.23). The viewer fills its box, so say so.
+                layoutParams = android.view.ViewGroup.LayoutParams(
+                    android.view.ViewGroup.LayoutParams.MATCH_PARENT,
+                    android.view.ViewGroup.LayoutParams.MATCH_PARENT,
+                )
                 settings.javaScriptEnabled = true
                 settings.domStorageEnabled = true
                 settings.allowFileAccess = false
@@ -275,6 +286,21 @@ private fun ArtifactWebView(
                 settings.loadWithOverviewMode = true
                 settings.builtInZoomControls = true
                 settings.displayZoomControls = false
+                // A page that fails in its script (an uncaught throw, a rejected import) shows
+                // nothing on screen. Its warnings and errors go to logcat under KeryxPage, so a
+                // blank page can be read with `adb logcat -s KeryxPage` instead of guessed at.
+                webChromeClient = object : android.webkit.WebChromeClient() {
+                    override fun onConsoleMessage(msg: android.webkit.ConsoleMessage?): Boolean {
+                        val m = msg ?: return false
+                        val level = m.messageLevel()
+                        if (level == android.webkit.ConsoleMessage.MessageLevel.ERROR ||
+                            level == android.webkit.ConsoleMessage.MessageLevel.WARNING
+                        ) {
+                            android.util.Log.w("KeryxPage", "$level ${m.message().take(600)} @${m.lineNumber()}")
+                        }
+                        return true
+                    }
+                }
                 webViewClient = object : WebViewClient() {
                     // Siblings (2.16): a request on the synthetic origin, inside the page's own
                     // folder, is answered from the gateway's file API. Called off the main
@@ -310,6 +336,14 @@ private fun ArtifactWebView(
                         }
                         return true
                     }
+
+                    // The deferred load above boots a page with a real viewport, but a page that
+                    // sizes late — or a view resized away and back after load — can still end up
+                    // drawing 0x0. Nudge it once the document is finished: a page that re-checks
+                    // its size on `resize` heals; one that does not was already sized right.
+                    override fun onPageFinished(view: WebView?, url: String?) {
+                        view?.evaluateJavascript("window.dispatchEvent(new Event('resize'))", null)
+                    }
                 }
                 view = this
             }
@@ -319,7 +353,33 @@ private fun ArtifactWebView(
             // and throw away the scroll; a reload that fetched new bytes must.
             if (wv.tag != html) {
                 wv.tag = html
-                wv.loadDataWithBaseURL(base, html, "text/html", "utf-8", null)
+                // AndroidView's update runs before the first measure, so the view can still be
+                // 0x0 here. A page that sizes its renderer from window.innerWidth at module time
+                // (the three.js idiom: setSize(innerWidth, innerHeight) once, re-size only on
+                // `resize`) would draw into a 0x0 buffer, and the 0x0 -> real-size change lands
+                // while the page is still awaiting its boot — before its resize listener exists —
+                // so no event ever heals it (3.2.0-beta.20). Load once the view has
+                // a real size instead; the tag guard drops a load a newer page has superseded.
+                val load = {
+                    if (wv.tag == html && wv.width > 0 && wv.height > 0) {
+                        wv.loadDataWithBaseURL(base, html, "text/html", "utf-8", null)
+                    }
+                }
+                if (wv.width > 0 && wv.height > 0) {
+                    load()
+                } else {
+                    wv.addOnLayoutChangeListener(object : View.OnLayoutChangeListener {
+                        override fun onLayoutChange(
+                            v: View, left: Int, top: Int, right: Int, bottom: Int,
+                            oldLeft: Int, oldTop: Int, oldRight: Int, oldBottom: Int,
+                        ) {
+                            if (v.width > 0 && v.height > 0) {
+                                v.removeOnLayoutChangeListener(this)
+                                load()
+                            }
+                        }
+                    })
+                }
             }
         },
     )

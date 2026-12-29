@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="place32_group_knows">知っていること</string>
+    <string name="place32_group_uses">使えるもの</string>
+    <string name="place32_group_runs">動作のしかた</string>
+    <string name="place32_agent_settings">エージェント設定</string>
+    <string name="place32_agent_settings_sub">テレメトリ、提案、前回のチャット</string>
+    <string name="place32_new_chat">新しいチャット</string>
+    <string name="place32_idle">待機中</string>
+    <string name="place32_working">作業中</string>
+    <string name="place32_notifications">通知</string>
+    <string name="place32_alerts">アラート</string>
+    <string name="place32_alerts_off">追加のアラートなし</string>
+    <string name="place32_privacy_lock">プライバシーとロック</string>
+    <string name="place32_connection_matrix">%1$s · Matrix</string>
+    <string name="place32_phone_shared">%2$d件中%1$d件を共有</string>
+    <string name="place32_phone_none">何も共有していません</string>
+    <string name="place32_settings_footer">エージェント自身のこと（モデル、メモリ、スキル、ソウル）はエージェントのページにあります。設定はアプリだけのものです。</string>
+    <string name="place32_link_title">Hermes Link（ライブストリーム）</string>
+    <string name="place32_hermes_agent">Hermes エージェント</string>
+</resources>

@@ -155,7 +155,7 @@
     <string name="p2_core_effort_ultra">אולטרה</string>
     <string name="p2_core_err_generic">משהו השתבש בתקשורת עם השער.</string>
     <string name="p2_core_err_404">השער לא מציע את זה (HTTP 404). הוא צריך את התוסף keryx-stream; כדאי לבדוק שהוא מופעל ושכתובת Hermes Link מצביעה עליו.</string>
-    <string name="p2_core_err_auth">השער דחה את ההתחברות (HTTP %1$d). צריך להתחבר שוב מהגדרות ← שערים.</string>
+    <string name="p2_core_err_auth">השער דחה את ההתחברות (HTTP %1$d). צריך להתחבר שוב מהגדרות ← חיבור.</string>
     <string name="p2_core_err_server">השער נתקל בשגיאה (HTTP %1$d). היומן שלו מספר מה קרה.</string>
     <string name="p2_core_err_no_host">לא ניתן למצוא את השער. כדאי לבדוק את החיבור (ואת Tailscale, אם משתמשים בו).</string>
     <string name="p2_core_err_refused">השער לא עונה. האם Hermes רץ?</string>

@@ -134,7 +134,7 @@ fun ReasoningDisclosure(
                 color = quietInk(alpha = if (streaming) 0.9f else 0.7f),
             )
             if (streaming && seconds != null && seconds >= 1) {
-                Spacer(Modifier.width(6.dp))
+                Spacer(Modifier.width(KeryxSpacing.s))
                 Text(
                     stringResource(R.string.chat_duration_seconds, seconds),
                     fontSize = KeryxType.micro,
@@ -144,12 +144,13 @@ fun ReasoningDisclosure(
                     modifier = Modifier.clearAndSetSemantics { },
                 )
             }
-            Spacer(Modifier.width(6.dp))
+            Spacer(Modifier.width(KeryxSpacing.s))
+            // One chevron, turning on the settle as the thought opens and folds.
             Text(
-                if (open) "▾" else "▸",
+                "▸",
                 fontSize = KeryxType.micro,
                 color = quietInk(alpha = 0.55f),
-                modifier = Modifier.clearAndSetSemantics { },
+                modifier = Modifier.keryxChevron(open).clearAndSetSemantics { },
             )
         }
         AnimatedVisibility(
@@ -221,14 +222,14 @@ fun ReasoningDisclosure(
                         modifier = Modifier
                             .align(Alignment.BottomEnd)
                             .alpha(cueAlpha)
-                            .padding(end = 2.dp, bottom = 6.dp)
+                            .padding(end = 2.dp, bottom = KeryxSpacing.s)
                             .clip(RoundedCornerShape(KeryxRadius.chip))
                             .background(accent.copy(alpha = 0.16f))
-                            .clickable { scope.launch { list.animateScrollToTail() } }
-                            .padding(horizontal = 9.dp, vertical = 5.dp),
+                            .keryxPressable { scope.launch { list.animateScrollToTail() } }
+                            .padding(horizontal = KeryxSpacing.s, vertical = KeryxSpacing.xs),
                     ) {
                         Text("\u25be", fontSize = KeryxType.micro, color = accent.copy(alpha = 0.9f))
-                        Spacer(Modifier.width(5.dp))
+                        Spacer(Modifier.width(KeryxSpacing.xs))
                         Text(
                             stringResource(R.string.chat_newest),
                             fontSize = KeryxType.micro,

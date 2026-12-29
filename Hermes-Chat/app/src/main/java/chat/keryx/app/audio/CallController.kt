@@ -88,6 +88,8 @@ class CallController(
     fun start() {
         if (loopJob != null) return
         requestFocus()
+        // The mic through a screen that goes off: a background app gets silence from it.
+        CallService.start(context)
         log("call start")
         // Ears and voice are checked the moment the call opens — a dead endpoint is said out
         // loud on the call screen instead of being discovered as silence a minute later.
@@ -136,6 +138,7 @@ class CallController(
         pcm = null
         viewModel.callTurnTap = null
         abandonFocus()
+        CallService.stop(context)
     }
 
     /** One sentence's sound, either streaming PCM or a finished mp3. */

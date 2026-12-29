@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sched32_pane_today">今日</string>
+    <string name="sched32_pane_jobs">ジョブ</string>
+    <string name="sched32_next_up">次の予定</string>
+    <string name="sched32_run_now">%1$s を今すぐ実行</string>
+    <string name="sched32_new">新着</string>
+    <string name="sched32_today">今日</string>
+    <string name="sched32_on">オン</string>
+    <string name="sched32_off">オフ</string>
+    <string name="sched32_unit_min">分</string>
+    <string name="sched32_unit_hour">時間</string>
+    <string name="sched32_unit_day">日</string>
+    <string name="sched32_didnt_finish">%1$s が完了しませんでした</string>
+    <string name="sched32_didnt_finish_short">未完了</string>
+    <string name="sched32_fix">修正</string>
+    <string name="sched32_ran">実行済み</string>
+    <string name="sched32_running">実行中</string>
+    <string name="sched32_more">さらに %d 件表示</string>
+    <string name="sched32_quiet_day">今日はまだ何も実行されておらず、ほかに予定もありません。</string>
+    <string name="sched32_from_jobs">ジョブからの新着</string>
+    <string name="sched32_see_all">すべて表示</string>
+</resources>

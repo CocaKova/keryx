@@ -54,7 +54,9 @@ import javax.net.ssl.X509TrustManager
  */
 class BuiltinPushService : Service() {
 
-    private lateinit var client: OkHttpClient
+    /** Built for the settings it was last read with; [clientNow] rebuilds it when they change. */
+    private var client: OkHttpClient? = null
+    private var clientInsecure: Boolean? = null
     private val handler = Handler(Looper.getMainLooper())
     private var socket: WebSocket? = null
     private var stopped = false
@@ -65,11 +67,16 @@ class BuiltinPushService : Service() {
 
     override fun onBind(intent: Intent?) = null
 
-    override fun onCreate() {
-        super.onCreate()
+    /**
+     * The socket's client, for the CURRENT "allow insecure" setting. It was built once in onCreate,
+     * so a setting changed while the service ran (or a restart for a new push gateway URL) kept
+     * the old trust rules until the process died.
+     */
+    private fun clientNow(): OkHttpClient {
         val allowInsecure =
             (applicationContext as? KeryxApp)?.settingsRepository?.allowInsecure == true
-        client = OkHttpClient.Builder()
+        client?.takeIf { clientInsecure == allowInsecure }?.let { return it }
+        return OkHttpClient.Builder()
             .connectTimeout(8, TimeUnit.SECONDS)
             // Long-lived socket: no read timeout; pings surface a dead NAT hole instead.
             .readTimeout(0, TimeUnit.MILLISECONDS)
@@ -87,6 +94,7 @@ class BuiltinPushService : Service() {
                 }
             }
             .build()
+            .also { client = it; clientInsecure = allowInsecure }
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -106,7 +114,19 @@ class BuiltinPushService : Service() {
             stopSelf()
             return START_NOT_STICKY
         }
+        // A sticky restart (or a start from before a door switch) on a phone that no longer
+        // wants the built-in link: the promise to go foreground is kept above, then it goes.
+        if (!PushManager.builtinModeWanted(this)) {
+            android.util.Log.i("KeryxPush", "builtin: not wanted any more (door, switch or distributor); stopping")
+            ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
+            stopSelf()
+            return START_NOT_STICKY
+        }
         watchNetwork()
+        // Every start re-reads the settings: [PushManager.restart] lands here on a running
+        // service, and the new URL / trust rules take over at once instead of at the next boot.
+        retries = 0
+        handler.removeCallbacksAndMessages(null)
         connect()
         return START_STICKY
     }
@@ -137,7 +157,7 @@ class BuiltinPushService : Service() {
         val since = lastMessageId?.let { "?since=$it" } ?: ""
         val url = gateway.replaceFirst("http", "ws") + "/$topic/ws$since"
         socket?.cancel()
-        socket = client.newWebSocket(Request.Builder().url(url).build(), listener)
+        socket = clientNow().newWebSocket(Request.Builder().url(url).build(), listener)
     }
 
     private val listener = object : WebSocketListener() {
@@ -155,7 +175,7 @@ class BuiltinPushService : Service() {
             val body = (frame["message"] as? JsonPrimitive)?.content ?: return
             val roomId = pushedRoomId(body)
             android.util.Log.i("KeryxPush", "builtin: push received (room=${roomId?.take(12)})")
-            enqueuePushSync(applicationContext, roomId)
+            enqueuePushSync(applicationContext, roomId, pushedEventId(body))
         }
 
         override fun onFailure(webSocket: WebSocket, t: Throwable, response: Response?) {

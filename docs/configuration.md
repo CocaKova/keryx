@@ -1,7 +1,7 @@
 # Configuration
 
-Every settings row the app has, the Hermes Link fields, and the gateway-side environment knobs. Names
-and section labels are copied from `SettingsCatalog.kt` and the settings screen; the row's own on-screen
+Every settings row the app has, and the gateway-side environment variables. Names
+are copied from `SettingsCatalog.kt` and the settings screen; the row's own on-screen
 title is what you will see.
 
 ## How the two doors differ
@@ -13,44 +13,56 @@ an empty page. The table's "Door" column uses this key:
 - **direct** — direct door only
 - **matrix** — Matrix door only
 
-Sections are the groupings the settings screen shows: Account, Gateway / Connection, Hermes Link,
-Agent, Voice, Appearance, Companion, Privacy & Security, Sessions, About.
+Settings opens on eight rows: Connection, Appearance, Voice, Notifications, Phone context, Privacy &
+lock, Advanced and About. Settings is only about the app. What concerns the agent is on the agent's page
+(tap its face at the top of the drawer), under **Agent settings**. The search field at the top finds a
+row in either place.
 
 ## Settings rows
 
-| Row (on-screen title) | Section | Door | What it does |
+| Row (on-screen title) | Where | Door | What it does |
 |---|---|---|---|
-| Account | Account | both | The signed-in identity for this door, plus sign out. |
-| Transport | Account | both | Switches the door: Matrix or direct gateway. |
-| Gateways | Gateway | direct | The fleet: named gateway rows, their URLs, and which is Primary. |
-| At startup, return to the last-used gateway | Gateway | direct | Where a cold start lands. On (the default) opens the last-used gateway; off opens Primary. A relaunch the app did to itself always lands on the chosen row whatever this says. |
-| Allow self-signed certificates | Gateway / Connection | both | Accepts a self-signed TLS chain on the gateway or homeserver URL. Off by default. |
-| Homeserver URL | Connection | matrix | The Matrix homeserver base URL. |
-| Hermes Agent Matrix IDs | Connection | matrix | Which Matrix user ids are heralds, so the council can give each its own hue. |
-| Push notifications | Connection | matrix | The ntfy server and topic for built-in push when no UnifiedPush distributor is installed. |
-| Re-authenticate | Connection | matrix | Replays the Matrix login against the stored homeserver. |
-| Hermes Link | Gateway / Hermes Link | both | The toggle for live token streaming over the SSE side-channel. Off means committed turns only. |
-| Gateway URL | Gateway / Hermes Link | both | The plugin's base URL, `http://<gateway-host>:8642`, with the API key beside it and a **Test link** probe. |
-| Show telemetry | Agent | both | Whether runtime footers and cron check-ins render as low-contrast telemetry rows. |
-| Mission alerts | Agent | both | The 15-minute kanban alerts worker (every 60 s for the active gateway while the app is open). On the direct door it watches every gateway on the fleet; an alert names its gateway and a tap switches to it. |
-| Reopen last chat on launch | Agent | both | Opens the room you were in rather than the drawer. |
-| New sessions use the last model picked | Agent | direct | On: a new chat inherits the last chosen model. Off: it opens on the gateway's configured default brain. |
-| Voice dictation | Voice | both | Mic input through the gateway's STT. |
-| Voice replies | Voice | both | Spoken replies through the built-in TTS engine. |
+| Gateways | Connection | direct | Every gateway this phone can reach, and which one is Primary. Add, switch and remove them here. |
+| At startup, return to the last-used gateway | Connection | direct | On (the default), a cold start opens the last-used gateway. Off, it opens Primary. |
+| Allow self-signed certificates | Connection | both | Accepts a self-signed certificate on the gateway or homeserver. Off by default. |
+| Homeserver URL | Connection | matrix | The Matrix homeserver's address. |
+| Hermes Agent Matrix IDs | Connection | matrix | Which Matrix users are agents, so each gets its own colour. |
+| Re-authenticate | Connection | matrix | Signs in again to the stored homeserver. |
+| Hermes Link (live stream) | Connection | both | The connection to the keryx-stream plugin. Signed in straight to the gateway, it is only needed for the plugin's extras. Over Matrix, it carries live text, Tasks and Schedule. |
+| Gateway URL | Connection | both | The plugin's address, `http://<gateway-host>:8646`, with its key and a **Test link** button. |
+| Account | Connection | both | Who you are signed in as, and sign out. |
+| Transport | Connection | both | Switches between Matrix and the direct gateway. |
 | Theme | Appearance | both | Dark, light, or follow the system. |
-| Bubble style | Appearance | both | The bubble treatment: gilded, solid, gradient, glass. |
-| Text size | Appearance | both | Font scale. |
-| Accent colours | Appearance | both | The accent set, including a second accent and the gradient stops. |
-| Haptic feedback | Appearance | both | The two-weight haptic grammar on or off. |
-| Loading animation | Appearance | both | Which spinner: caduceus, braille, dots, wave. Battery Saver stills all of them. |
-| Companion | Companion | both | The petdex mascot the gateway serves, adopted from its picker. |
-| Biometric app lock | Privacy & Security | both | Fingerprint, face or PIN to open the app. |
-| End-to-end encryption | Privacy & Security | matrix | E2EE handling for the homeserver's rooms. |
-| Senses | Privacy & Security | both | Opt-in device telemetry the agent may read: battery, time, place. Each is its own switch and all start off. |
-| Archived sessions | Sessions | direct | The drawer's hidden rows, restorable. |
-| Prune sessions | Sessions | direct | Bulk-delete ended sessions, with a dry-run preview first. |
-| Crash log | About | both | The on-device crash log, shareable. |
-| Version | About | both | `Keryx v<versionName> (<versionCode>)`, plus the gateway's own version when the hub knows it. |
+| Text size | Appearance | both | Small, default or large. |
+| Bubble style | Appearance | both | **Open** (the default since 3.2: the agent's words sit on the page, only yours are in a bubble), Gilded, Solid, Gradient or Glass. |
+| Accent colours | Appearance | both | The palette, the accent and the second accent. |
+| Haptic feedback | Appearance | both | Buzzes on or off. |
+| Room transition | Appearance | both | How one chat gives way to the next, and how fast. |
+| Loading animation | Appearance | both | What shows while the agent works: **Mascot** (the default since 3.2: the agent's own face), Caduceus, Quill, Constellation, Braille or Ember Drift. |
+| Mascot | Appearance | both | A pet from the gateway's gallery for the drawer. |
+| Language | Appearance | both | Follow the phone, or one of 31 languages. |
+| Voice dictation | Voice | both | The speech-to-text server the microphone uses. |
+| Voice replies | Voice | both | The voice server that reads replies aloud, or the phone's own voice. |
+| Task alerts | Notifications | both | A notification when a task finishes, gets stuck or gives up. Checked every 15 minutes in the background, and more often while the app is open. It watches every gateway you added; the ones you are not signed in to right now need Hermes Link. |
+| Push notifications | Notifications | matrix | The push server for Matrix messages. |
+| Phone context | Phone context | both | What the phone may tell the agent: battery, time, place. Each has its own switch and all start off. |
+| Texts | Phone context | direct | Lets the agent read and send your text messages. Off until you turn it on. Needs keryx-stream. |
+| Biometric app lock | Privacy & lock | both | Fingerprint, face or PIN to open the app. While it is on, message text stays off the lock screen, the widget and the recent apps view. |
+| End-to-end encryption | Privacy & lock | matrix | Encryption for the homeserver's rooms. |
+| Archived sessions | Advanced | direct | Sessions you put away, and the way to bring them back. |
+| Prune sessions | Advanced | direct | Deletes old, ended sessions in one go, after a preview. |
+| Crash log | Advanced | both | The crash log kept on the phone, which you can share. |
+| Take the tour | About | both | The quick and full tour, what's new, and the first-visit hints. |
+| Version | About | both | Keryx's version, plus the gateway's when it is known. |
+
+On the agent's page, under **Agent settings**:
+
+| Row | Door | What it does |
+|---|---|---|
+| Show telemetry | both | Whether runtime footers and scheduled check-ins show as quiet status lines. |
+| Reopen last chat on launch | both | Opens the chat you were in rather than the drawer. |
+| Suggestions in empty chats | both | Ideas on a blank chat. The ones written from your own topics need keryx-stream. |
+| New sessions use the last model picked | direct | On, a new chat uses the last model you chose. Off, it opens on the gateway's default. |
 
 ## How the fleet stores things
 
@@ -67,20 +79,20 @@ characters, rows are deduplicated on the normalised URL (trimmed, trailing slash
 host lowercased), one row is always Primary, and only one row is active. The active row cannot be
 removed; switch first.
 
-The Hermes Link URL has a small defaulting rule worth knowing: with no stored URL the app builds
-`http://<host>:8642` from the host part of the door's own address, since 8642 is the gateway's API-server
-port by default on both doors.
+The Hermes Link URL has a default. With no stored URL, the app takes the host you signed in to and tries
+keryx-stream's port, 8646. If nothing answers there, it uses 8642, the port of Hermes' own API server. A
+URL you typed is never changed.
 
-## Senses
+## Phone context
 
 All three are opt-in, all off by default, and their consent lives in its own preferences file so
 clearing it does not disturb your account or theme. The throttle is a 30-minute minimum interval between
 reports; battery is reported in 20-percent steps; place is the last-known coarse fix only (±1 km), never
 a live location request, with a short geocode budget.
 
-## Gateway environment knobs
+## Gateway environment variables
 
-Read fresh per request on the keryx-stream side, so a change lands on the next call without a restart.
+These belong to keryx-stream. Read fresh per request on the keryx-stream side, so a change lands on the next call without a restart.
 
 | Variable | Effect |
 |---|---|

@@ -64,23 +64,31 @@ fun QuickRoomsDeck(
     avatarLoader: suspend (String) -> ByteArray?,
     onRoomLongPress: (RoomProfile) -> Unit,
     modifier: Modifier = Modifier,
+    /** Which tiles have already landed; the host keeps it when the deck scrolls out of a list. */
+    deal: KeryxDeal = rememberKeryxDeal(),
 ) {
     if (rooms.isEmpty()) return
+    // A pinned chat is dealt into the deck (3.2 feel): it lands on a settle spring the moment it
+    // is pinned, and the tiles already there stay put. Each tile keeps its own state by id.
+    val reduced by rememberReducedMotion()
     Row(
         modifier = modifier
             .fillMaxWidth()
             .horizontalScroll(rememberScrollState())
-            .padding(vertical = 4.dp),
-        horizontalArrangement = Arrangement.spacedBy(14.dp),
+            .padding(vertical = KeryxSpacing.xs),
+        horizontalArrangement = Arrangement.spacedBy(KeryxSpacing.l),
     ) {
         rooms.forEach { room ->
-            QuickRoomAvatar(
-                room = room,
-                selected = room.id == selectedRoomId,
-                onClick = { onRoomClick(room) },
-                onLongPress = { onRoomLongPress(room) },
-                avatarLoader = avatarLoader,
-            )
+            androidx.compose.runtime.key(room.id) {
+                QuickRoomAvatar(
+                    room = room,
+                    selected = room.id == selectedRoomId,
+                    onClick = { onRoomClick(room) },
+                    onLongPress = { onRoomLongPress(room) },
+                    avatarLoader = avatarLoader,
+                    modifier = Modifier.keryxDealt(deal, room.id, reduced, fromY = 0.dp, fromX = KeryxSpacing.m),
+                )
+            }
         }
     }
 }
@@ -93,8 +101,11 @@ private fun QuickRoomAvatar(
     onClick: () -> Unit,
     onLongPress: () -> Unit,
     avatarLoader: suspend (String) -> ByteArray?,
+    modifier: Modifier = Modifier,
 ) {
     val accent = MaterialTheme.colorScheme.primary
+    // The tile sinks under the finger, as every pressed surface does.
+    val press = androidx.compose.runtime.remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
     val avatarUrl = room.avatarUrl
     val cachedAvatar = androidx.compose.runtime.remember(avatarUrl) { avatarUrl?.let { KeryxBitmapCache.get(it) } }
     val avatarBitmap by produceState<ImageBitmap?>(initialValue = cachedAvatar, avatarUrl) {
@@ -110,9 +121,15 @@ private fun QuickRoomAvatar(
     val unread = room.hasUnread && !selected
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = Modifier
+        modifier = modifier
             .width(60.dp)
-            .combinedClickable(onClick = onClick, onLongClick = onLongPress),
+            .keryxPressScale(press)
+            .combinedClickable(
+                interactionSource = press,
+                indication = androidx.compose.material3.ripple(),
+                onClick = onClick,
+                onLongClick = onLongPress,
+            ),
     ) {
         Box(contentAlignment = Alignment.Center, modifier = Modifier.size(58.dp)) {
             if (unread) {
@@ -132,15 +149,13 @@ private fun QuickRoomAvatar(
                         label = "unreadBreathAlpha",
                     ).value
                 } else 0.41f
-                val tertiary = MaterialTheme.colorScheme.tertiary
                 Canvas(Modifier.fillMaxSize()) {
+                    // Unread: a breathing ink hairline ring, not a halo (3.2 glow retirement).
+                    val ring = 1.5.dp.toPx()
                     drawCircle(
-                        brush = androidx.compose.ui.graphics.Brush.radialGradient(
-                            0.45f to accent.copy(alpha = breath),
-                            0.75f to tertiary.copy(alpha = breath * 0.45f),
-                            1.0f to Color.Transparent,
-                        ),
-                        radius = size.minDimension / 2f,
+                        color = accent.copy(alpha = breath + 0.2f),
+                        radius = size.minDimension / 2f - ring / 2f,
+                        style = androidx.compose.ui.graphics.drawscope.Stroke(width = ring),
                     )
                 }
             }
@@ -177,7 +192,7 @@ private fun QuickRoomAvatar(
                 }
             }
         }
-        Spacer(modifier = Modifier.height(6.dp))
+        Spacer(modifier = Modifier.height(KeryxSpacing.s))
         Text(
             text = shortLabel(room.name),
             color = when {

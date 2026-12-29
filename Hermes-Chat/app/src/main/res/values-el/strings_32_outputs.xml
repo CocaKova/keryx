@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="outputs32_more">+%1$d ακόμη</string>
+    <string name="outputs32_triangles">%1$s τρίγωνα</string>
+    <string name="outputs32_model_cd">Τρισδιάστατο μοντέλο %1$s</string>
+    <string name="outputs32_model_unreadable">Δεν ήταν δυνατή η ανάγνωση του μοντέλου</string>
+    <string name="outputs32_tap_to_play">Πατήστε για αναπαραγωγή</string>
+    <string name="outputs32_fetching">Λήψη…</string>
+    <string name="outputs32_too_big">Πολύ μεγάλο για προεπισκόπηση</string>
+</resources>

@@ -7,6 +7,7 @@ import io.ktor.client.engine.HttpClientEngine
 import io.ktor.client.engine.okhttp.OkHttp
 import io.ktor.http.Url
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
@@ -50,7 +51,7 @@ class MatrixService(private val appContext: Context) {
      * and log the transition so the next occurrence is diagnosable.
      */
     private fun watchLoginState(mc: MatrixClient) {
-        scope.launch {
+        watch(mc) {
             mc.loginState.collect { state ->
                 android.util.Log.i("KeryxAuth", "loginState=$state")
                 if (state != null && state != MatrixClient.LoginState.LOGGED_IN) {
@@ -72,6 +73,25 @@ class MatrixService(private val appContext: Context) {
     private suspend fun teardown(mc: MatrixClient) {
         runCatching { mc.cancelSync() }
         runCatching { mc.close() }
+        // Its watchers go last: teardown runs inside the login watcher itself, and cancelling
+        // that first would have cut the two calls above short at their first suspension.
+        watchers.remove(mc)?.let { jobs -> synchronized(jobs) { jobs.toList() }.forEach { it.cancel() } }
+    }
+
+    /**
+     * The collectors watching each client, cancelled with it in [teardown]. Left running, every
+     * client a sign-out or re-login replaced kept two collectors — and the client they hold —
+     * alive for the rest of the process.
+     */
+    private val watchers = java.util.concurrent.ConcurrentHashMap<MatrixClient, MutableList<Job>>()
+
+    /** Launch [block] as one of [mc]'s watchers. Registered before it starts, so a teardown it
+     *  triggers itself still finds it. */
+    private fun watch(mc: MatrixClient, block: suspend CoroutineScope.() -> Unit) {
+        val job = scope.launch(start = CoroutineStart.LAZY, block = block)
+        val jobs = watchers.getOrPut(mc) { java.util.Collections.synchronizedList(mutableListOf()) }
+        jobs.add(job)
+        job.start()
     }
 
     // ---- sync governor ---------------------------------------------------------------------
@@ -108,7 +128,7 @@ class MatrixService(private val appContext: Context) {
 
     /** Log sync-state transitions so a stalled/error sync (messages not arriving) is diagnosable. */
     private fun watchSyncState(mc: MatrixClient) {
-        scope.launch {
+        watch(mc) {
             mc.syncState.collect { android.util.Log.i("KeryxSync", "syncState=$it") }
         }
     }

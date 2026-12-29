@@ -43,6 +43,8 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
@@ -78,6 +80,9 @@ import chat.keryx.app.presentation.ui.components.keryxLightSweep
 import chat.keryx.app.presentation.ui.components.KeryxMotion
 import chat.keryx.app.presentation.ui.components.keryxReveal
 import chat.keryx.app.presentation.ui.components.keryxConceal
+import chat.keryx.app.presentation.ui.components.keryxPressScale
+import chat.keryx.app.presentation.ui.components.keryxPopOnce
+import androidx.compose.ui.draw.drawBehind
 import chat.keryx.app.presentation.ui.components.rememberSweepProgress
 import androidx.compose.ui.text.font.FontFamily
 import chat.keryx.app.presentation.ui.components.GroupedTimeline
@@ -156,6 +161,8 @@ internal fun Composer(
     agentName: String? = null,
     /** The model picker's Agent tab (3.1); null keeps the sheet models only. */
     agents: chat.keryx.app.presentation.ui.components.AgentChoice? = null,
+    /** The agent's face at the head of the status line, the way into the buttons' ring (3.2). */
+    ringFace: (@Composable () -> Unit)? = null,
     onSteer: () -> Unit = {},
     onQueue: () -> Unit = {},
     onStop: () -> Unit = {},
@@ -166,6 +173,7 @@ internal fun Composer(
 ) {
     var attachMenu by remember { mutableStateOf(false) }
     var busyMenuOpen by remember { mutableStateOf(false) }
+    val composerReduced by chat.keryx.app.presentation.ui.components.rememberReducedMotion()
     // The dream attach options bloom in just above the composer pill (rendered inline rather than in
     // a Popup — Popup positioning at the screen edge was unreliable and hid the menu entirely).
     Column {
@@ -177,7 +185,7 @@ internal fun Composer(
         )
     // One hairline surface holds everything (the Talaria treatment): near-square, matte,
     // gilt-adjacent border — the input row on top, the status footer beneath.
-    val composerShape = RoundedCornerShape(14.dp)
+    val composerShape = RoundedCornerShape(chat.keryx.app.presentation.ui.components.KeryxRadius.card)
     // The rim tells state (2.14): a neutral hairline at rest, the accent→accent2 gilt when the
     // field has focus ("you are writing here"), and while a turn runs, the slow shimmer the live
     // cards wear — the bar you type into is visibly the one the agent is working behind.
@@ -198,6 +206,12 @@ internal fun Composer(
         modifier = Modifier
             .fillMaxWidth()
             .tourTarget(KeryxTour.COMPOSER)
+            // The buttons' ring stands just above the composer, wherever the keyboard put it.
+            .then(
+                chat.keryx.app.presentation.ui.components.LocalMascotRing.current?.let { ring ->
+                    Modifier.onGloballyPositioned { ring.composerTop = it.positionInRoot().y }
+                } ?: Modifier
+            )
             // It floats over the transcript (3.0 depth): it casts a shadow onto the bubbles
             // under it, and its crown catches the light.
             .keryxCastShadow(composerShape, chat.keryx.app.presentation.ui.components.KeryxDepth.Height.Lifted)
@@ -218,14 +232,21 @@ internal fun Composer(
             .padding(start = 2.dp, end = 4.dp, top = 2.dp, bottom = 0.dp),
     ) {
     Row(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            // The bar grows with the draft and gives the room back after a send on the glide
+            // spring, instead of jumping a line at a time. Still under reduced motion.
+            .then(
+                if (composerReduced) Modifier
+                else Modifier.animateContentSize(chat.keryx.app.presentation.ui.components.KeryxGlideSize)
+            ),
         verticalAlignment = Alignment.Bottom
     ) {
         Box {
             // The + gently rotates to an × while the dream menu is open.
             val addRotation by animateFloatAsState(
                 targetValue = if (attachMenu) 135f else 0f,
-                animationSpec = spring(dampingRatio = 0.55f, stiffness = Spring.StiffnessMediumLow),
+                animationSpec = if (composerReduced) snap<Float>() else KeryxMotion.settle,
                 label = "add_rotate",
             )
             IconButton(onClick = { attachMenu = !attachMenu }, modifier = Modifier.size(48.dp)) {
@@ -271,7 +292,7 @@ internal fun Composer(
                     overflow = TextOverflow.Ellipsis,
                 )
             },
-            shape = RoundedCornerShape(24.dp),
+            shape = RoundedCornerShape(chat.keryx.app.presentation.ui.components.KeryxRadius.sheet),
             lineLimits = TextFieldLineLimits.MultiLine(maxHeightInLines = 6),
             keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
             colors = OutlinedTextFieldDefaults.colors(
@@ -300,20 +321,33 @@ internal fun Composer(
                 ).value
             } else 1f
             IconButton(onClick = onMicTap, modifier = Modifier.size(48.dp)) {
-                if (dictation == DictationPhase.TRANSCRIBING) {
-                    CircularProgressIndicator(
-                        modifier = Modifier.size(20.dp),
-                        strokeWidth = 2.dp,
-                        color = MaterialTheme.colorScheme.primary,
-                    )
-                } else {
-                    Icon(
-                        chat.keryx.app.presentation.ui.components.KeryxGlyphs.Mic,
-                        contentDescription = if (recording) stringResource(R.string.chat_dictate_stop) else stringResource(R.string.chat_dictate),
-                        tint = if (recording) MaterialTheme.colorScheme.error
-                               else MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.graphicsLayer { scaleX = pulse; scaleY = pulse },
-                    )
+                // The mic and its transcribing spinner are one control changing its mind: the
+                // new state pops in as the old one vanishes, instead of a hard swap.
+                AnimatedContent(
+                    targetState = dictation == DictationPhase.TRANSCRIBING,
+                    transitionSpec = {
+                        if (composerReduced) EnterTransition.None togetherWith ExitTransition.None
+                        else chat.keryx.app.presentation.ui.components.keryxPop()
+                            .togetherWith(chat.keryx.app.presentation.ui.components.keryxVanish())
+                    },
+                    contentAlignment = Alignment.Center,
+                    label = "micState",
+                ) { transcribing ->
+                    if (transcribing) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(20.dp),
+                            strokeWidth = 2.dp,
+                            color = MaterialTheme.colorScheme.primary,
+                        )
+                    } else {
+                        Icon(
+                            chat.keryx.app.presentation.ui.components.KeryxGlyphs.Mic,
+                            contentDescription = if (recording) stringResource(R.string.chat_dictate_stop) else stringResource(R.string.chat_dictate),
+                            tint = if (recording) MaterialTheme.colorScheme.error
+                                   else MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.graphicsLayer { scaleX = pulse; scaleY = pulse },
+                        )
+                    }
                 }
             }
         }
@@ -348,16 +382,27 @@ internal fun Composer(
         // eye, no alpha-on-alpha) and takes the glyph that actually reads on it: 7.4:1 on paper,
         // 7.5:1 on the void. Armed keeps the white arrow on full accent — 3.62:1, past the bar an
         // icon is held to, and the button everyone already knows.
-        val sendGround = if (armed) MaterialTheme.colorScheme.primary
-            else MaterialTheme.colorScheme.primary.copy(alpha = 0.55f)
-                .compositeOver(MaterialTheme.colorScheme.surfaceVariant)
-        val sendInk = if (armed) Color.White
-            else chat.keryx.app.presentation.ui.components.contrastColorFor(sendGround)
+        val armedGround = MaterialTheme.colorScheme.primary
+        val quietGround = MaterialTheme.colorScheme.primary.copy(alpha = 0.55f)
+            .compositeOver(MaterialTheme.colorScheme.surfaceVariant)
+        val quietInk = chat.keryx.app.presentation.ui.components.contrastColorFor(quietGround)
         // Armed, the coin takes a whisper of accent2 across its face (2.14) — never more than a
         // third of the way, so the white arrow keeps the contrast measured above on both stops.
-        val sendBrush = if (armed) Brush.linearGradient(
-            listOf(sendGround, lerp(sendGround, MaterialTheme.colorScheme.tertiary, 0.33f)),
-        ) else androidx.compose.ui.graphics.SolidColor(sendGround)
+        val armedTertiary = MaterialTheme.colorScheme.tertiary
+        val armedBrush = remember(armedGround, armedTertiary) {
+            Brush.linearGradient(listOf(armedGround, lerp(armedGround, armedTertiary, 0.33f)))
+        }
+        // The coin inks up as the draft starts and pales when it empties: one settle from the quiet
+        // coin to the armed one, read only where it is drawn (the coin's floor, the glyph's tint),
+        // so the composer itself never recomposes for it. Instant under reduced motion.
+        val armedInk = androidx.compose.runtime.rememberUpdatedState(quietInk)
+        val armedT = animateFloatAsState(
+            targetValue = if (armed) 1f else 0f,
+            animationSpec = if (composerReduced) snap<Float>() else KeryxMotion.settle,
+            label = "sendArmed",
+        )
+        // A pressed coin sinks under the thumb, under the wing's flick.
+        val sendPress = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
         Box {
             Box(
                 contentAlignment = Alignment.Center,
@@ -369,9 +414,16 @@ internal fun Composer(
                         scaleY = 1f + 0.12f * p
                         rotationZ = -22f * p
                     }
+                    .keryxPressScale(sendPress)
                     .clip(RoundedCornerShape(50))
-                    .background(sendBrush)
+                    .drawBehind {
+                        val t = armedT.value.coerceIn(0f, 1f)
+                        if (t < 1f) drawRect(quietGround)
+                        if (t > 0f) drawRect(armedBrush, alpha = t)
+                    }
                     .combinedClickable(
+                        interactionSource = sendPress,
+                        indication = androidx.compose.material3.ripple(),
                         // Spoken as what this press does right now (2.16): the glyph changes its
                         // mind with the turn, and a screen reader has no glyph to go on.
                         onClickLabel = label,
@@ -421,12 +473,19 @@ internal fun Composer(
                 AnimatedContent(
                     targetState = glyph,
                     transitionSpec = {
-                        chat.keryx.app.presentation.ui.components.keryxPop()
+                        if (composerReduced) EnterTransition.None togetherWith ExitTransition.None
+                        else chat.keryx.app.presentation.ui.components.keryxPop()
                             .togetherWith(chat.keryx.app.presentation.ui.components.keryxVanish())
                     },
                     label = "sendGlyph",
                 ) { g ->
-                    Icon(g, contentDescription = label, tint = sendInk, modifier = Modifier.size(24.dp))
+                    // The tint follows the coin's inking in this small scope only.
+                    Icon(
+                        g,
+                        contentDescription = label,
+                        tint = lerp(armedInk.value, Color.White, armedT.value.coerceIn(0f, 1f)),
+                        modifier = Modifier.size(24.dp),
+                    )
                 }
             }
             chat.keryx.app.presentation.ui.components.KeryxPuffBurst(
@@ -456,6 +515,7 @@ internal fun Composer(
         onContextTap = onContextTap,
         agentName = agentName,
         agents = agents,
+        leading = ringFace,
     )
     } // end composer surface Column
     } // end Column (attach bloom + composer row)
@@ -490,6 +550,8 @@ internal fun ComposerFooter(
     onContextTap: (() -> Unit)? = null,
     agentName: String? = null,
     agents: chat.keryx.app.presentation.ui.components.AgentChoice? = null,
+    /** Drawn first on the line (the agent's face, 3.2), and keeps the line even with no readouts. */
+    leading: (@Composable () -> Unit)? = null,
 ) {
     val usage = contextUsage?.takeIf { roomId != null && it.roomId == roomId }
     // This room's recent readings (3.0), for "about N replies left": the ring's estimate is the
@@ -502,7 +564,11 @@ internal fun ComposerFooter(
     // The pill reads this room's route on arrival (2.10) — within the catalog's TTL this is
     // free, and a new session's sticky model shows without a tap on the pill.
     LaunchedEffect(roomId) { if (roomId != null) onRefreshCatalog() }
-    if (caps == null && usage == null) return
+    if (caps == null && usage == null) {
+        // No readouts yet (the gateway hasn't said): the line keeps just the agent's face.
+        if (leading != null) Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().heightIn(min = 40.dp)) { leading() }
+        return
+    }
     val meta = MaterialTheme.colorScheme.onSurfaceVariant
     // The footer is an instrument readout, but two of its three readouts are the app's most-used
     // controls after Send — the model picker and the reasoning dial. At `padding(vertical = 2.dp)`
@@ -515,8 +581,9 @@ internal fun ComposerFooter(
     )
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier.fillMaxWidth().heightIn(min = 40.dp).padding(start = 8.dp, end = 4.dp),
+        modifier = Modifier.fillMaxWidth().heightIn(min = 40.dp).padding(start = if (leading != null) 0.dp else 8.dp, end = 4.dp),
     ) {
+        leading?.invoke()
         // Model pill — the live brain by name, ▾ inside the same hit target.
         var modelMenu by remember { mutableStateOf(false) }
         val modelName = (usage?.model ?: "").ifBlank { catalog?.model.orEmpty() }
@@ -630,16 +697,21 @@ internal fun ComposerFooter(
                 onDismiss = { memorySheet = false },
             )
         }
-        if (busyAction == "steer") {
-            Spacer(Modifier.width(10.dp))
+        // The hint fades in with the steerable turn and out with it, rather than snapping.
+        AnimatedVisibility(
+            visible = busyAction == "steer",
+            enter = fadeIn(KeryxMotion.settle),
+            exit = fadeOut(KeryxMotion.leave),
+            // Yields first when the line is tight — the pills are controls, this is a hint.
+            modifier = Modifier.weight(1f, fill = false),
+        ) {
             Text(
                 stringResource(R.string.chat_steer_hint),
                 fontSize = KeryxType.micro,
                 color = MaterialTheme.colorScheme.tertiary.copy(alpha = 0.85f),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                // Yields first when the line is tight — the pills are controls, this is a hint.
-                modifier = Modifier.weight(1f, fill = false),
+                modifier = Modifier.padding(start = chat.keryx.app.presentation.ui.components.KeryxSpacing.s),
             )
         }
     }
@@ -652,7 +724,7 @@ internal fun ReplyBar(target: Message, onDismiss: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(chat.keryx.app.presentation.ui.components.KeryxRadius.field))
             .background(MaterialTheme.colorScheme.surfaceVariant)
             .height(IntrinsicSize.Min)
             .padding(end = 4.dp),
@@ -679,7 +751,9 @@ internal fun AttachmentPreview(att: PendingAttachment, onRemove: () -> Unit) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
-            .clip(RoundedCornerShape(12.dp))
+            // A staged file pops in as itself, once, when it is picked.
+            .keryxPopOnce()
+            .clip(RoundedCornerShape(chat.keryx.app.presentation.ui.components.KeryxRadius.field))
             .background(MaterialTheme.colorScheme.surfaceVariant)
             .padding(start = 12.dp, end = 4.dp, top = 6.dp, bottom = 6.dp),
     ) {
@@ -692,7 +766,7 @@ internal fun AttachmentPreview(att: PendingAttachment, onRemove: () -> Unit) {
                 bitmap = thumb,
                 contentDescription = att.name,
                 contentScale = androidx.compose.ui.layout.ContentScale.Crop,
-                modifier = Modifier.size(44.dp).clip(RoundedCornerShape(8.dp)),
+                modifier = Modifier.size(44.dp).clip(RoundedCornerShape(chat.keryx.app.presentation.ui.components.KeryxRadius.chip)),
             )
         } else {
             Icon(
@@ -721,14 +795,18 @@ internal fun AttachmentPreview(att: PendingAttachment, onRemove: () -> Unit) {
 @Composable
 internal fun DreamAttachBloom(visible: Boolean, onPhoto: () -> Unit, onFile: () -> Unit, onCamera: (() -> Unit)? = null) {
     val accent = MaterialTheme.colorScheme.primary
+    val reduced by chat.keryx.app.presentation.ui.components.rememberReducedMotion()
     AnimatedVisibility(
         visible = visible,
-        // Rises and blooms up out of the composer rather than dropping down like a stock menu.
-        enter = fadeIn(tween(160)) + expandVertically(
-            animationSpec = spring(dampingRatio = 0.7f, stiffness = Spring.StiffnessMediumLow),
+        // Rises and blooms up out of the + that opened it rather than dropping down like a stock
+        // menu, and folds back into it. A plain fade under reduced motion.
+        enter = if (reduced) fadeIn(KeryxMotion.settle) else fadeIn(KeryxMotion.settle) + expandVertically(
+            animationSpec = KeryxMotion.settleSize,
             expandFrom = Alignment.Bottom,
-        ) + scaleIn(initialScale = 0.85f, transformOrigin = TransformOrigin(0.12f, 1f)),
-        exit = fadeOut(tween(120)) + shrinkVertically(shrinkTowards = Alignment.Bottom) + scaleOut(targetScale = 0.9f),
+        ) + scaleIn(animationSpec = KeryxMotion.settle, initialScale = 0.85f, transformOrigin = TransformOrigin(0.12f, 1f)),
+        exit = if (reduced) fadeOut(KeryxMotion.leave) else fadeOut(KeryxMotion.leave) +
+            shrinkVertically(animationSpec = KeryxMotion.leaveSize, shrinkTowards = Alignment.Bottom) +
+            scaleOut(animationSpec = KeryxMotion.leave, targetScale = 0.9f, transformOrigin = TransformOrigin(0.12f, 1f)),
     ) {
         Column(
             verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -751,25 +829,31 @@ internal fun DreamPill(
     delayMs: Long,
     onClick: () -> Unit,
 ) {
-    var shown by remember { mutableStateOf(false) }
-    LaunchedEffect(Unit) { kotlinx.coroutines.delay(delayMs); shown = true }
-    val t by animateFloatAsState(
+    // Dealt one after another out of the +, each rising on the float spring. Under reduced motion
+    // they are simply there.
+    val reduced by chat.keryx.app.presentation.ui.components.rememberReducedMotion()
+    var shown by remember { mutableStateOf(reduced) }
+    LaunchedEffect(Unit) { if (!shown) { kotlinx.coroutines.delay(delayMs); shown = true } }
+    val t = animateFloatAsState(
         targetValue = if (shown) 1f else 0f,
-        animationSpec = spring(dampingRatio = 0.6f, stiffness = Spring.StiffnessMedium),
+        animationSpec = if (reduced) snap<Float>() else KeryxMotion.float,
         label = "pill",
     )
     val shape = RoundedCornerShape(50)
+    val pillPress = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
     Surface(
         shape = shape,
         color = MaterialTheme.colorScheme.surface.copy(alpha = 0.92f),
         shadowElevation = 8.dp,
         modifier = Modifier
             .graphicsLayer {
-                alpha = t
-                translationY = (1f - t) * 24f
-                scaleX = 0.85f + 0.15f * t
-                scaleY = 0.85f + 0.15f * t
+                val p = t.value
+                alpha = p.coerceIn(0f, 1f)
+                translationY = (1f - p) * 24f
+                scaleX = 0.85f + 0.15f * p
+                scaleY = 0.85f + 0.15f * p
             }
+            .keryxPressScale(pillPress)
             .border(
                 1.dp,
                 Brush.verticalGradient(
@@ -778,7 +862,7 @@ internal fun DreamPill(
                 shape,
             )
             .clip(shape)
-            .clickable { onClick() },
+            .clickable(interactionSource = pillPress, indication = androidx.compose.material3.ripple()) { onClick() },
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,

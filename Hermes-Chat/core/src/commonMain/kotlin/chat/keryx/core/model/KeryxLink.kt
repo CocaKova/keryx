@@ -21,7 +21,7 @@ sealed interface KeryxLink {
 
     companion object {
         const val SCHEME = "keryx"
-        val SPACES = setOf("missions", "runs", "archive", "projects", "bots")
+        val SPACES = setOf("missions", "runs", "archive", "projects", "bots", "crew")
 
         fun session(id: String): String = "$SCHEME://session/${encode(id)}"
 

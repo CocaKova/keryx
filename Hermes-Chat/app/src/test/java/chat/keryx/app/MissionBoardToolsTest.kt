@@ -48,7 +48,7 @@ class MissionBoardToolsTest {
         assertEquals(mapOf("priority" to 3), MissionEditForm.changes(t, "Fix the parser", "", 3))
         // A blank title is never sent, and the form says why.
         assertTrue(MissionEditForm.changes(t, "  ", "", 1).isEmpty())
-        assertEquals("A mission needs a title", MissionEditForm.problem(" "))
+        assertEquals("A task needs a title", MissionEditForm.problem(" "))
         assertNull(MissionEditForm.problem("ok"))
         assertEquals(listOf("default", "rook"), MissionEditForm.parseAssignees("""{"assignees":[{"name":"default"},{"name":"rook"}]}"""))
         assertNull(MissionEditForm.parseAssignees("""{"detail":"Not Found"}"""))

@@ -60,7 +60,7 @@ approval's buttons come from the gateway's own `choices`, which are subsets of `
 better taken from the in-app card, so it sometimes shares the third slot.
 
 A turn that failed shows the failure card with the gateway's own message, so the layer that broke is
-visible without opening the logs panel.
+visible, with one button that fits it, such as Try again, Compress or Sign in.
 
 ## What each notification type means
 
@@ -75,6 +75,8 @@ visible without opening the logs panel.
 ## Read-marks and unread
 
 A room's unread count is the delta since its last read-mark, written per gateway so the fleet's rows do
-not cross-contaminate each other. The 15-minute mission alerts worker is the fallback for comments and
-non-terminal mission events; a subscribed terminal event arrives as a real room message instead, with no
-polling. See [spaces.md](spaces.md) for the Missions board.
+not cross-contaminate each other. On Hermes 1.0, a scheduled report's read mark is shared with the desktop.
+
+Task alerts come from a check the phone makes every 15 minutes, and every minute while the app is open. They
+work over your sign-in. With keryx-stream, one task can also report into a chat the moment it ends. See
+[spaces.md](spaces.md#tasks) for the board.

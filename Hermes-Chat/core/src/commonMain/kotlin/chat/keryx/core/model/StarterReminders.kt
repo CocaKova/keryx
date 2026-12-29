@@ -1,12 +1,12 @@
 package chat.keryx.core.model
 
 /**
- * The reminders an empty chat leads with (2.17.3): things that already want you, from what the
- * app knows — no model call. At most [MAX], most pressing first: missions waiting on you, then
+ * The reminder an empty chat leads with (2.17.3): what already wants you, from what the app
+ * knows — no model call. At most [MAX] (one since 3.2: two made the page a list), most pressing first: tasks waiting on you, then
  * conversations with replies you have not read, then the next routine due within [ROUTINE_HORIZON_MS].
  */
 object StarterReminders {
-    const val MAX = 2
+    const val MAX = 1
     const val ROUTINE_HORIZON_MS = 12 * 3_600_000L
 
     sealed class Action {
@@ -29,7 +29,7 @@ object StarterReminders {
     ): List<Reminder> {
         val out = mutableListOf<Reminder>()
         if (needsYou > 0) {
-            out += Reminder("$needsYou mission${if (needsYou == 1) "" else "s"} need${if (needsYou == 1) "s" else ""} you", Action.Missions)
+            out += Reminder("$needsYou task${if (needsYou == 1) "" else "s"} need${if (needsYou == 1) "s" else ""} you", Action.Missions)
         }
         val unread = rooms.filter { it.hasUnread && it.id != currentRoomId }.sortedByDescending { it.timestamp }
         when (unread.size) {

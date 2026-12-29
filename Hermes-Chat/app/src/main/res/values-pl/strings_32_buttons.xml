@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="btn32_action">Przycisk</string>
+    <string name="btn32_make">Zrób z tego przycisk</string>
+    <string name="btn32_runs_alone">Jedno dotknięcie uruchamia to na bramie, bez myślenia agenta.</string>
+    <string name="btn32_name">Nazwa</string>
+    <string name="btn32_what_runs">Co uruchamia</string>
+    <string name="btn32_asks">Pyta przed każdym uruchomieniem</string>
+    <string name="btn32_save">Utwórz przycisk</string>
+    <string name="btn32_made">Utworzono przycisk: %1$s</string>
+    <string name="btn32_make_failed">Nie udało się utworzyć przycisku: %1$s</string>
+    <string name="btn32_no_command">W tej turze nie uruchomiono żadnego polecenia, więc nie ma czego powtarzać.</string>
+    <string name="btn32_buttons">Przyciski</string>
+    <string name="btn32_done">Gotowe</string>
+    <string name="btn32_run_q">Uruchomić %1$s?</string>
+    <string name="btn32_run">Uruchom</string>
+    <string name="btn32_delete_q">Usunąć %1$s?</string>
+    <string name="btn32_tile">Uruchom przycisk</string>
+    <string name="btn32_none">Nie ma jeszcze przycisków. Przytrzymaj coś, o co prosiłeś agenta, i dotknij Przycisk.</string>
+    <string name="btn32_writing">Piszę twój przycisk…</string>
+    <string name="btn32_writing_sub">Agent zamienia to, co zrobił, w jedno polecenie. Nic jeszcze nie działa.</string>
+    <string name="btn32_show_command">Pokaż polecenie</string>
+    <string name="btn32_hide_command">Ukryj polecenie</string>
+    <string name="btn32_not_button">Agent mówi, że z tego nie da się zrobić przycisku.</string>
+    <string name="btn32_fail_offline">Nie udało się połączyć z agentem.</string>
+    <string name="btn32_fail_timeout">Agent nie odpowiedział na czas.</string>
+    <string name="btn32_fail_acted">Agent zaczął coś uruchamiać zamiast pisać przycisk, więc został zatrzymany.</string>
+    <string name="btn32_fail_unreadable">Nie udało się odczytać odpowiedzi agenta.</string>
+    <string name="btn32_keeps_going">Możesz to zamknąć. Praca trwa dalej, a przycisk poczeka, aż go zapiszesz.</string>
+    <string name="btn32_ready">Twój przycisk jest gotowy</string>
+    <string name="btn32_review">Przejrzyj</string>
+    <string name="btn32_needs_look">Nie udało się utworzyć przycisku</string>
+</resources>

@@ -2,6 +2,14 @@ package chat.keryx.app.presentation.ui.components
 
 import chat.keryx.app.R
 import androidx.compose.ui.res.stringResource
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.SizeTransform
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -120,12 +128,25 @@ internal fun JobEditorSheet(viewModel: ChatViewModel, job: HubJob?, onDismiss: (
     val changed = original == null || CronJobForm.changes(original, draft).isNotEmpty()
 
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    // 3.2 feel: the sheet's own buttons put it away the way a drag does, sliding down before it
+    // goes, instead of vanishing on the spot. A drag or the scrim still dismisses as before.
+    val scope = rememberCoroutineScope()
+    val close: () -> Unit = { scope.launch { sheetState.hide() }.invokeOnCompletion { onDismiss() } }
     KeryxSheet(
         onDismiss = onDismiss,
         title = blueprint?.title ?: if (job == null) stringResource(R.string.work_job_new) else stringResource(R.string.work_job_edit),
         sheetState = sheetState,
     ) {
-        val bp = blueprint
+        // The blueprint's form and the full form turn over in place (fade, and the sheet glides
+        // to the new height) rather than swapping in one frame.
+        AnimatedContent(
+            targetState = blueprint,
+            transitionSpec = {
+                (fadeIn(KeryxMotion.settle) togetherWith fadeOut(KeryxMotion.leave))
+                    .using(SizeTransform(clip = false) { _, _ -> KeryxMotion.settleSize })
+            },
+            label = "jobEditorForm",
+        ) { bp ->
         if (bp != null) {
             BlueprintForm(
                 bp = bp,
@@ -134,7 +155,7 @@ internal fun JobEditorSheet(viewModel: ChatViewModel, job: HubJob?, onDismiss: (
                 onBack = { blueprint = null },
                 onCreate = { values ->
                     saving = true
-                    editor.createFromBlueprint(bp, values) { ok -> saving = false; if (ok) onDismiss() }
+                    editor.createFromBlueprint(bp, values) { ok -> saving = false; if (ok) close() }
                 },
             )
         } else {
@@ -143,20 +164,24 @@ internal fun JobEditorSheet(viewModel: ChatViewModel, job: HubJob?, onDismiss: (
                     .fillMaxWidth()
                     .verticalScroll(rememberScrollState())
                     .imePadding()
-                    .padding(horizontal = 20.dp)
-                    .padding(bottom = 24.dp),
+                    // On the gutter, so the fields line up under the sheet's title.
+                    .padding(horizontal = KeryxSpacing.gutter)
+                    .padding(bottom = KeryxSpacing.xl),
             ) {
                 // Starting points: only for a new job, only where the gateway serves a catalog.
+                // The catalog lands a beat after the sheet opens, so the shelf reveals.
                 val catalog = extras.blueprints.orEmpty()
-                if (job == null && catalog.isNotEmpty()) {
-                    EditorLabel(stringResource(R.string.work_job_from_blueprint))
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(bottom = 12.dp),
-                    ) {
-                        catalog.forEach { b -> BlueprintTile(b) { blueprint = b } }
+                AnimatedVisibility(job == null && catalog.isNotEmpty(), enter = keryxReveal(), exit = keryxConceal()) {
+                    Column {
+                        EditorLabel(stringResource(R.string.work_job_from_blueprint))
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(KeryxSpacing.s),
+                            modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(bottom = KeryxSpacing.m),
+                        ) {
+                            catalog.forEach { b -> BlueprintTile(b) { blueprint = b } }
+                        }
+                        EditorLabel(stringResource(R.string.work_job_write_own))
                     }
-                    EditorLabel(stringResource(R.string.work_job_write_own))
                 }
                 OutlinedTextField(
                     value = name, onValueChange = { name = it },
@@ -190,28 +215,37 @@ internal fun JobEditorSheet(viewModel: ChatViewModel, job: HubJob?, onDismiss: (
                 )
                 // A model pin only where the gateway takes one (the dashboard's cron routes);
                 // Hermes Link's job PATCH has no model field.
-                if (extras.dashboard) {
-                    Spacer(Modifier.height(16.dp))
-                    EditorLabel(stringResource(R.string.work_job_model))
-                    ModelPicker(viewModel, model, provider) { m, p -> model = m; provider = p }
+                AnimatedVisibility(extras.dashboard, enter = keryxReveal(), exit = keryxConceal()) {
+                    Column {
+                        Spacer(Modifier.height(16.dp))
+                        EditorLabel(stringResource(R.string.work_job_model))
+                        ModelPicker(viewModel, model, provider) { m, p -> model = m; provider = p }
+                    }
                 }
-                Spacer(Modifier.height(18.dp))
-                problem?.let {
-                    Text(it, fontSize = KeryxType.caption, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    Spacer(Modifier.height(6.dp))
+                Spacer(Modifier.height(KeryxSpacing.l))
+                // What still stops a save comes and goes as you type: it reveals, it doesn't pop.
+                // The last words are kept so the line still reads while it folds away.
+                val lastProblem = remember { arrayOf("") }
+                if (problem != null) lastProblem[0] = problem
+                AnimatedVisibility(problem != null, enter = keryxReveal(), exit = keryxConceal()) {
+                    Column {
+                        Text(lastProblem[0], fontSize = KeryxType.caption, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Spacer(Modifier.height(KeryxSpacing.s))
+                    }
                 }
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
                     Spacer(Modifier.weight(1f))
-                    TextButton(onClick = onDismiss) { Text(stringResource(R.string.mk_cancel)) }
+                    TextButton(onClick = close) { Text(stringResource(R.string.mk_cancel)) }
                     TextButton(
                         enabled = problem == null && changed && !saving,
                         onClick = {
                             saving = true
-                            editor.save(job, draft) { ok -> saving = false; if (ok) onDismiss() }
+                            editor.save(job, draft) { ok -> saving = false; if (ok) close() }
                         },
                     ) { Text(if (job == null) stringResource(R.string.work_job_schedule_verb) else stringResource(R.string.work_save)) }
                 }
             }
+        }
         }
     }
 }
@@ -222,7 +256,7 @@ private const val NEW_JOB_SCHEDULE = "0 8 * * *"
 /** A field group's caption, in the section voice. */
 @Composable
 private fun EditorLabel(text: String) {
-    KeryxSectionHeader(text, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(bottom = 6.dp))
+    KeryxSectionHeader(text, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(bottom = KeryxSpacing.s))
 }
 
 /** A pickable chip — accent-filled when chosen. Shared by the job and mission editors. */
@@ -240,7 +274,7 @@ internal fun EditorChip(label: String, selected: Boolean, enabled: Boolean = tru
             .clip(RoundedCornerShape(KeryxRadius.chip))
             .background(if (selected) accent else accent.copy(alpha = 0.12f))
             .clickable(enabled = enabled && !selected, onClick = onClick)
-            .padding(horizontal = 10.dp, vertical = 6.dp),
+            .padding(horizontal = KeryxSpacing.m, vertical = KeryxSpacing.s),
     )
 }
 
@@ -272,7 +306,7 @@ private fun dayName(n: Int, style: java.time.format.TextStyle): String =
 private fun SchedulePicker(draft: ScheduleDraft, onChange: (ScheduleDraft) -> Unit) {
     val quiet = MaterialTheme.colorScheme.onSurfaceVariant
     var clockOpen by remember { mutableStateOf(false) }
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(KeryxSpacing.s), verticalArrangement = Arrangement.spacedBy(KeryxSpacing.s)) {
         KIND_LABELS.forEach { (kind, label) ->
             EditorChip(stringResource(label), selected = draft.kind == kind) {
                 // Into Custom with the current line already typed, so it is an edit, not a blank.
@@ -283,97 +317,110 @@ private fun SchedulePicker(draft: ScheduleDraft, onChange: (ScheduleDraft) -> Un
             }
         }
     }
-    Spacer(Modifier.height(10.dp))
-    when (draft.kind) {
-        ScheduleKind.INTERVAL -> {
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                INTERVALS.forEach { mins ->
-                    val label = if (mins < 60) stringResource(R.string.work_job_minutes_short, mins)
-                    else stringResource(R.string.work_job_hours_short, mins / 60)
-                    EditorChip(label, selected = draft.everyMinutes == mins) { onChange(draft.copy(everyMinutes = mins)) }
-                }
-            }
-            Spacer(Modifier.height(8.dp))
-            // The field keeps what is typed (an empty box mid-edit stays empty); a preset tap
-            // rewrites it.
-            var text by remember { mutableStateOf(draft.everyMinutes.toString()) }
-            LaunchedEffect(draft.everyMinutes) {
-                if ((text.toIntOrNull() ?: 0) != draft.everyMinutes) text = draft.everyMinutes.toString()
-            }
-            OutlinedTextField(
-                value = text,
-                onValueChange = { v ->
-                    text = v.filter { it.isDigit() }.take(6)
-                    onChange(draft.copy(everyMinutes = text.toIntOrNull() ?: 0))
-                },
-                label = { Text(stringResource(R.string.work_job_minutes_between)) },
-                singleLine = true,
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                shape = RoundedCornerShape(KeryxRadius.field),
-                modifier = Modifier.widthIn(max = 220.dp),
-            )
-        }
-        ScheduleKind.CUSTOM -> OutlinedTextField(
-            value = draft.raw,
-            onValueChange = { onChange(draft.copy(raw = it)) },
-            modifier = Modifier.fillMaxWidth(),
-            label = { Text(stringResource(R.string.work_job_schedule)) },
-            supportingText = { Text(stringResource(R.string.work_job_schedule_help), fontSize = KeryxType.micro) },
-            singleLine = true,
-            textStyle = TextStyle(textDirection = androidx.compose.ui.text.style.TextDirection.Content, fontFamily = FontFamily.Monospace, fontSize = KeryxType.body),
-            shape = RoundedCornerShape(KeryxRadius.field),
-        )
-        else -> {
-            if (draft.kind == ScheduleKind.WEEKLY) {
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    DAYS.forEach { n ->
-                        val letter = dayName(n, java.time.format.TextStyle.NARROW)
-                        val dayLabel = stringResource(
-                            if (n in draft.days) R.string.work_job_day_on else R.string.work_job_day_off,
-                            dayName(n, java.time.format.TextStyle.FULL),
-                        )
-                        val on = n in draft.days
-                        val accent = MaterialTheme.colorScheme.primary
-                        Box(
-                            contentAlignment = Alignment.Center,
-                            modifier = Modifier
-                                .size(34.dp)
-                                .clip(CircleShape)
-                                .background(if (on) accent else accent.copy(alpha = 0.10f))
-                                .clickable { onChange(draft.copy(days = if (on) draft.days - n else draft.days + n)) }
-                                .semanticsLabel(dayLabel),
-                        ) {
-                            Text(
-                                letter, fontSize = KeryxType.caption, fontWeight = FontWeight.SemiBold,
-                                color = if (on) contrastColorFor(accent) else keryxAccentInk(accent),
-                            )
-                        }
+    Spacer(Modifier.height(KeryxSpacing.m))
+    // Each kind's own controls turn over in place: the old fade out, the new fade in, and the
+    // sheet glides to the new height instead of jumping.
+    AnimatedContent(
+        targetState = draft.kind,
+        transitionSpec = {
+            (fadeIn(KeryxMotion.settle) togetherWith fadeOut(KeryxMotion.leave))
+                .using(SizeTransform(clip = false) { _, _ -> KeryxMotion.settleSize })
+        },
+        label = "scheduleKind",
+    ) { kind ->
+    Column {
+    when (kind) {
+            ScheduleKind.INTERVAL -> {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(KeryxSpacing.s), verticalArrangement = Arrangement.spacedBy(KeryxSpacing.s)) {
+                    INTERVALS.forEach { mins ->
+                        val label = if (mins < 60) stringResource(R.string.work_job_minutes_short, mins)
+                        else stringResource(R.string.work_job_hours_short, mins / 60)
+                        EditorChip(label, selected = draft.everyMinutes == mins) { onChange(draft.copy(everyMinutes = mins)) }
                     }
                 }
-                Spacer(Modifier.height(10.dp))
-            }
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                if (draft.kind == ScheduleKind.MONTHLY) {
-                    var dayText by remember { mutableStateOf(draft.dayOfMonth.toString()) }
-                    OutlinedTextField(
-                        value = dayText,
-                        onValueChange = { v ->
-                            dayText = v.filter { it.isDigit() }.take(2)
-                            onChange(draft.copy(dayOfMonth = dayText.toIntOrNull() ?: 0))
-                        },
-                        label = { Text(stringResource(R.string.work_job_day_of_month)) },
-                        singleLine = true,
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                        shape = RoundedCornerShape(KeryxRadius.field),
-                        modifier = Modifier.width(140.dp),
-                    )
-                    Spacer(Modifier.width(12.dp))
+                Spacer(Modifier.height(8.dp))
+                // The field keeps what is typed (an empty box mid-edit stays empty); a preset tap
+                // rewrites it.
+                var text by remember { mutableStateOf(draft.everyMinutes.toString()) }
+                LaunchedEffect(draft.everyMinutes) {
+                    if ((text.toIntOrNull() ?: 0) != draft.everyMinutes) text = draft.everyMinutes.toString()
                 }
-                Text(stringResource(R.string.work_job_at), fontSize = KeryxType.body, color = quiet)
-                Spacer(Modifier.width(8.dp))
-                EditorChip(CronScheduleForm.clockText(draft.hour, draft.minute), selected = false) { clockOpen = true }
+                OutlinedTextField(
+                    value = text,
+                    onValueChange = { v ->
+                        text = v.filter { it.isDigit() }.take(6)
+                        onChange(draft.copy(everyMinutes = text.toIntOrNull() ?: 0))
+                    },
+                    label = { Text(stringResource(R.string.work_job_minutes_between)) },
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                    shape = RoundedCornerShape(KeryxRadius.field),
+                    modifier = Modifier.widthIn(max = 220.dp),
+                )
             }
-        }
+            ScheduleKind.CUSTOM -> OutlinedTextField(
+                value = draft.raw,
+                onValueChange = { onChange(draft.copy(raw = it)) },
+                modifier = Modifier.fillMaxWidth(),
+                label = { Text(stringResource(R.string.work_job_schedule)) },
+                supportingText = { Text(stringResource(R.string.work_job_schedule_help), fontSize = KeryxType.micro) },
+                singleLine = true,
+                textStyle = TextStyle(textDirection = androidx.compose.ui.text.style.TextDirection.Content, fontFamily = FontFamily.Monospace, fontSize = KeryxType.body),
+                shape = RoundedCornerShape(KeryxRadius.field),
+            )
+            else -> {
+                if (kind == ScheduleKind.WEEKLY) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(KeryxSpacing.s)) {
+                        DAYS.forEach { n ->
+                            val letter = dayName(n, java.time.format.TextStyle.NARROW)
+                            val dayLabel = stringResource(
+                                if (n in draft.days) R.string.work_job_day_on else R.string.work_job_day_off,
+                                dayName(n, java.time.format.TextStyle.FULL),
+                            )
+                            val on = n in draft.days
+                            val accent = MaterialTheme.colorScheme.primary
+                            Box(
+                                contentAlignment = Alignment.Center,
+                                modifier = Modifier
+                                    .size(34.dp)
+                                    .clip(CircleShape)
+                                    .background(if (on) accent else accent.copy(alpha = 0.10f))
+                                    .clickable { onChange(draft.copy(days = if (on) draft.days - n else draft.days + n)) }
+                                    .semanticsLabel(dayLabel),
+                            ) {
+                                Text(
+                                    letter, fontSize = KeryxType.caption, fontWeight = FontWeight.SemiBold,
+                                    color = if (on) contrastColorFor(accent) else keryxAccentInk(accent),
+                                )
+                            }
+                        }
+                    }
+                    Spacer(Modifier.height(KeryxSpacing.m))
+                }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    if (kind == ScheduleKind.MONTHLY) {
+                        var dayText by remember { mutableStateOf(draft.dayOfMonth.toString()) }
+                        OutlinedTextField(
+                            value = dayText,
+                            onValueChange = { v ->
+                                dayText = v.filter { it.isDigit() }.take(2)
+                                onChange(draft.copy(dayOfMonth = dayText.toIntOrNull() ?: 0))
+                            },
+                            label = { Text(stringResource(R.string.work_job_day_of_month)) },
+                            singleLine = true,
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                            shape = RoundedCornerShape(KeryxRadius.field),
+                            modifier = Modifier.width(140.dp),
+                        )
+                        Spacer(Modifier.width(12.dp))
+                    }
+                    Text(stringResource(R.string.work_job_at), fontSize = KeryxType.body, color = quiet)
+                    Spacer(Modifier.width(8.dp))
+                    EditorChip(CronScheduleForm.clockText(draft.hour, draft.minute), selected = false) { clockOpen = true }
+                }
+            }
+    }
+    }
     }
     // The result, in words — then the line itself, for whoever reads cron.
     val line = CronScheduleForm.build(draft)
@@ -427,7 +474,7 @@ private fun PickerRow(label: String, detail: String?, warning: Boolean, onClick:
             .clip(RoundedCornerShape(KeryxRadius.field))
             .border(1.dp, outline.copy(alpha = 0.5f), RoundedCornerShape(KeryxRadius.field))
             .clickable(onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 10.dp),
+            .padding(horizontal = KeryxSpacing.l, vertical = KeryxSpacing.m),
     ) {
         Column(Modifier.weight(1f)) {
             Text(label, fontSize = KeryxType.body, color = MaterialTheme.colorScheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -474,18 +521,20 @@ private fun DeliveryPicker(options: List<DeliveryOption>, value: String, label: 
             )
         }
     }
-    if (typing) {
-        Spacer(Modifier.height(8.dp))
-        OutlinedTextField(
-            value = value,
-            onValueChange = onPick,
-            modifier = Modifier.fillMaxWidth(),
-            label = { Text(stringResource(R.string.work_job_target)) },
-            supportingText = { Text(stringResource(R.string.work_job_target_help), fontSize = KeryxType.micro) },
-            singleLine = true,
-            textStyle = TextStyle(textDirection = androidx.compose.ui.text.style.TextDirection.Content, fontFamily = FontFamily.Monospace, fontSize = KeryxType.caption),
-            shape = RoundedCornerShape(KeryxRadius.field),
-        )
+    AnimatedVisibility(typing, enter = keryxReveal(), exit = keryxConceal()) {
+        Column {
+            Spacer(Modifier.height(8.dp))
+            OutlinedTextField(
+                value = value,
+                onValueChange = onPick,
+                modifier = Modifier.fillMaxWidth(),
+                label = { Text(stringResource(R.string.work_job_target)) },
+                supportingText = { Text(stringResource(R.string.work_job_target_help), fontSize = KeryxType.micro) },
+                singleLine = true,
+                textStyle = TextStyle(textDirection = androidx.compose.ui.text.style.TextDirection.Content, fontFamily = FontFamily.Monospace, fontSize = KeryxType.caption),
+                shape = RoundedCornerShape(KeryxRadius.field),
+            )
+        }
     }
 }
 
@@ -560,11 +609,11 @@ private fun BlueprintTile(bp: CronBlueprint, onClick: () -> Unit) {
             .background(accent.copy(alpha = 0.06f))
             .border(1.dp, accent.copy(alpha = 0.22f), RoundedCornerShape(KeryxRadius.card))
             .clickable(onClick = onClick)
-            .padding(horizontal = 12.dp, vertical = 10.dp),
+            .padding(horizontal = KeryxSpacing.m, vertical = KeryxSpacing.m),
     ) {
         Text(bp.title, fontSize = KeryxType.body, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface, maxLines = 2, overflow = TextOverflow.Ellipsis)
         if (bp.scheduleHuman.isNotBlank()) {
-            Spacer(Modifier.height(3.dp))
+            Spacer(Modifier.height(KeryxSpacing.xs))
             Text(bp.scheduleHuman, fontSize = KeryxType.micro, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
@@ -591,12 +640,12 @@ private fun BlueprintForm(
             .fillMaxWidth()
             .verticalScroll(rememberScrollState())
             .imePadding()
-            .padding(horizontal = 20.dp)
-            .padding(bottom = 24.dp),
+            .padding(horizontal = KeryxSpacing.gutter)
+            .padding(bottom = KeryxSpacing.xl),
     ) {
         if (bp.description.isNotBlank()) {
             Text(bp.description, fontSize = KeryxType.body, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Spacer(Modifier.height(14.dp))
+            Spacer(Modifier.height(KeryxSpacing.l))
         }
         bp.fields.forEach { f ->
             EditorLabel(f.label.ifBlank { f.name })
@@ -604,8 +653,8 @@ private fun BlueprintForm(
             when {
                 f.type == "time" -> EditorChip(v.ifBlank { stringResource(R.string.work_job_pick_time) }, selected = false) { clockFor = f.name }
                 f.options.isNotEmpty() -> FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                    horizontalArrangement = Arrangement.spacedBy(KeryxSpacing.s),
+                    verticalArrangement = Arrangement.spacedBy(KeryxSpacing.s),
                 ) {
                     f.options.forEach { o ->
                         // From the dashboard, "origin" has no chat behind it: it lands in the
@@ -623,13 +672,13 @@ private fun BlueprintForm(
                 )
             }
             if (f.help.isNotBlank()) {
-                Text(f.help, fontSize = KeryxType.micro, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 3.dp))
+                Text(f.help, fontSize = KeryxType.micro, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = KeryxSpacing.xs))
             }
-            Spacer(Modifier.height(14.dp))
+            Spacer(Modifier.height(KeryxSpacing.l))
         }
         problem?.let {
             Text(it, fontSize = KeryxType.caption, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Spacer(Modifier.height(6.dp))
+            Spacer(Modifier.height(KeryxSpacing.s))
         }
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             TextButton(onClick = onBack) { Text(stringResource(R.string.work_back)) }
@@ -689,7 +738,7 @@ private fun HistoryRow(run: CronHistoryRun, onOpen: (CronHistoryRun) -> Unit) {
             .fillMaxWidth()
             .clip(RoundedCornerShape(KeryxRadius.field))
             .clickable { if (run.scriptOutput) unfolded = !unfolded else onOpen(run) }
-            .padding(horizontal = 4.dp, vertical = 6.dp),
+            .padding(horizontal = KeryxSpacing.xs, vertical = KeryxSpacing.s),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(glyph, fontSize = KeryxType.micro, color = tint, modifier = Modifier.width(16.dp))

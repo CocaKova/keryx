@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="agent_gateway_title">Yhdyskäytävä</string>
+    <string name="agent_gateway_title">Yhteys</string>
     <string name="agent_spoke_controls">Ohjaimet</string>
     <string name="agent_spoke_update">Päivitys</string>
-    <string name="agent_spoke_jobs">Työt</string>
+    <string name="agent_spoke_jobs">Aikataulu</string>
     <string name="agent_spoke_sessions">Istunnot</string>
     <string name="agent_spoke_skills">Taidot</string>
     <string name="agent_spoke_memory">Muisti</string>
@@ -302,7 +302,7 @@
     <string name="agent_bot_routines_title">%1$s · rutiinit</string>
     <string name="agent_routines_empty">Ei vielä rutiineja. Pyydä bottia %1$s ajastamaan sellainen sen keskustelussa – työ nimeltä \"%2$s …\" näkyy täällä ja ajetaan omassa keskusteluhistoriassaan.</string>
     <string name="agent_next_at">seuraava %1$s</string>
-    <string name="agent_open_runs">Avaa Ajot</string>
+    <string name="agent_open_runs">Avaa Aikataulu</string>
 
     <string name="agent_room_stop">Pysäytä huone</string>
     <string name="agent_room_options">Huoneen valinnat</string>

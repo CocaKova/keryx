@@ -29,7 +29,7 @@
     <string name="app_link_ok">Hermes Link OK — %1$s</string>
     <string name="app_link_failed">Το Hermes Link απέτυχε: %1$s</string>
     <string name="app_connection_error">σφάλμα σύνδεσης</string>
-    <string name="app_link_up_api_down">Το Hermes Link λειτουργεί, αλλά ο διακομιστής API του Hermes πίσω του δεν τρέχει, οπότε οι Αποστολές και οι Εκτελέσεις δεν θα φορτώσουν. Ορίστε API_SERVER_ENABLED=true και ένα API_SERVER_KEY στο ~/.hermes/.env και μετά επανεκκινήστε την πύλη.</string>
+    <string name="app_link_up_api_down">Το Hermes Link λειτουργεί, αλλά ο διακομιστής API του Hermes πίσω του δεν τρέχει, οπότε οι Εργασίες και το Πρόγραμμα δεν θα φορτώσουν. Ορίστε API_SERVER_ENABLED=true και ένα API_SERVER_KEY στο ~/.hermes/.env και μετά επανεκκινήστε την πύλη.</string>
 
     <string name="app_pinned">Καρφιτσώθηκε</string>
     <string name="app_pinned_named">Καρφιτσώθηκε «%1$s»</string>
@@ -131,11 +131,13 @@
     <string name="app_export_unreadable">Η εξαγωγή επέστρεψε μη αναγνώσιμη.</string>
 
     <string name="app_unsaved">Αφαιρέθηκε από τα Αποθηκευμένα</string>
-    <string name="app_saved">Κρατήθηκε — θα το βρείτε στο Αρχείο</string>
+    <string name="app_saved">Κρατήθηκε — θα το βρείτε στην Αναζήτηση</string>
     <string name="app_pet_adopt_failed">δεν ήταν δυνατή η υιοθεσία του %1$s</string>
 
     <string name="app_channel_messages">Μηνύματα</string>
     <string name="app_channel_messages_desc">Νέα μηνύματα από τους πράκτορες και τα δωμάτιά σας στο Hermes</string>
+    <string name="app_channel_messages_locked">Μηνύματα (κλείδωμα εφαρμογής ενεργό)</string>
+    <string name="app_channel_messages_locked_desc">Νέα μηνύματα όσο το κλείδωμα της εφαρμογής είναι ενεργό. Η οθόνη κλειδώματος δείχνει ποιος έγραψε, όχι τι.</string>
     <string name="app_notify_you">Εσείς</string>
     <string name="app_notify_title_failed">%1$s · ο γύρος απέτυχε</string>
     <string name="app_notify_reply">Απάντηση</string>
@@ -151,8 +153,8 @@
     <string name="app_channel_runs">Πράκτορας σε λειτουργία</string>
     <string name="app_channel_runs_desc">Μια αθόρυβη γραμμή κατάστασης όσο δουλεύει ένας πράκτορας: τι κάνει και για πόση ώρα</string>
     <string name="app_notify_stop">Διακοπή</string>
-    <string name="app_channel_missions">Αποστολές</string>
-    <string name="app_channel_missions_desc">Αποστολές που ολοκληρώνονται, μπλοκάρουν ή εγκαταλείπονται στον πίνακα του πράκτορα</string>
+    <string name="app_channel_missions">Εργασίες</string>
+    <string name="app_channel_missions_desc">Εργασίες που ολοκληρώνονται, μπλοκάρουν ή εγκαταλείπονται στον πίνακα του πράκτορα</string>
 
     <string name="app_push_checking">Έλεγχος για μηνύματα…</string>
     <string name="app_notify_sending_text">Αποστολή: %1$s</string>
@@ -224,51 +226,44 @@
     <string name="app_tour_drawer_text">Οι συνεδρίες σας και το υπόλοιπο Keryx βρίσκονται πίσω από αυτό το κουμπί.</string>
     <string name="app_tour_lenses_title">Τι σας χρειάζεται</string>
     <string name="app_tour_lenses_text">Περιορίστε τη λίστα σε συνεδρίες που σας περιμένουν, που τρέχουν τώρα ή μη αναγνωσμένες.</string>
-    <string name="app_tour_missions_title">Αποστολές</string>
+    <string name="app_tour_missions_title">Εργασίες</string>
     <string name="app_tour_missions_text">Αναθέστε στον πράκτορά σας μεγαλύτερες δουλειές ως κάρτες σε έναν πίνακα. Τις διεκπεραιώνει και ρωτά όταν σας χρειάζεται.</string>
-    <string name="app_tour_runs_title">Εκτελέσεις</string>
+    <string name="app_tour_runs_title">Πρόγραμμα</string>
     <string name="app_tour_runs_text">Προγραμματισμένες δουλειές και τι βρήκε κάθε εκτέλεση.</string>
     <string name="app_tour_bots_title">Bots</string>
     <string name="app_tour_bots_text">Τα άλλα προφίλ του πράκτορά σας. Το καθένα έχει τη δική του μνήμη, δεξιότητες και συνομιλίες.</string>
-    <string name="app_tour_archive_title">Αρχείο</string>
+    <string name="app_tour_archive_title">Αναζήτηση</string>
     <string name="app_tour_archive_text">Ό,τι ειπώθηκε ποτέ, με αναζήτηση στο τηλέφωνο, ακόμη και όταν η πύλη είναι εκτός λειτουργίας.</string>
-    <string name="app_tour_gateway_title">Η πύλη σας</string>
-    <string name="app_tour_gateway_text_demo">Με το δικό σας Hermes, εδώ φαίνονται η σύνδεση, το μοντέλο και η έκδοση. Ό,τι μόλις είδατε λειτουργεί το ίδιο σε μια πραγματική πύλη: συνδέστε τη δική σας και είναι ζωντανή.</string>
-    <string name="app_tour_gateway_text">Η σύνδεση, το μοντέλο και η έκδοση του Hermes. Πατήστε το για την Πύλη· το γρανάζι ανοίγει τις Ρυθμίσεις, όπου βρίσκεται και αυτή η περιήγηση.</string>
-    <string name="app_tour_gateway_text_direct">Η σύνδεση, το μοντέλο και η έκδοση του Hermes. Πατήστε το για την Πύλη· το γρανάζι ανοίγει τις Ρυθμίσεις, όπου βρίσκεται και αυτή η περιήγηση. Έχετε περισσότερα από ένα Hermes; Προσθέστε τα και αλλάξτε μεταξύ τους εδώ.</string>
+    <string name="app_tour_gateway_title">Η σύνδεσή σας</string>
+    <string name="app_tour_gateway_text_demo">Με το δικό σας Hermes, εδώ φαίνονται η σύνδεση και το μοντέλο. Ό,τι μόλις είδατε λειτουργεί το ίδιο σε μια πραγματική πύλη: συνδέστε τη δική σας και είναι ζωντανή.</string>
+    <string name="app_tour_gateway_text">Ο πράκτοράς σου και η σύνδεσή του. Πάτησε εδώ για τη σελίδα του· οι Ρυθμίσεις είναι στη γραμμή κάτω, όπου βρίσκεται και αυτή η περιήγηση.</string>
+    <string name="app_tour_gateway_text_direct">Η σύνδεση και το μοντέλο. Πατήστε εδώ για τη σελίδα του πράκτορά σας· οι Ρυθμίσεις είναι στη γραμμή κάτω, όπου βρίσκεται και αυτή η περιήγηση. Έχετε περισσότερα από ένα Hermes; Προσθέστε τα και αλλάξτε μεταξύ τους εδώ.</string>
     <string name="app_tour_cta_connect">Συνδέστε την πύλη σας</string>
     <string name="app_tour_cta_add_gateway">Προσθήκη πύλης</string>
 
-    <string name="app_whatsnew_title">Τι νέο υπάρχει στο Keryx 3.0</string>
+    <string name="app_whatsnew_title">Τι νέο υπάρχει στο Keryx 3.2</string>
     <string name="app_whatsnew_text">Μια γρήγορη ματιά στις αλλαγές. Παραλείψτε την αν θέλετε: μένει στις Ρυθμίσεις › Σχετικά.</string>
-    <string name="app_whatsnew_point_title">Ρωτήστε πού είναι κάτι</string>
-    <string name="app_whatsnew_point_text">Ρωτήστε τον πράκτορά σας «πού είναι οι προγραμματισμένες δουλειές μου;» και μπορεί να σας δείξει το σημείο, εδώ στο τηλέφωνο. Η πύλη σας χρειάζεται keryx-stream 0.6 ή νεότερο.</string>
-    <string name="app_whatsnew_memory_title">Μνήμη συνομιλίας</string>
-    <string name="app_whatsnew_memory_text">Ο δακτύλιος δίπλα στο μοντέλο δείχνει τώρα για πόσες απαντήσεις έχει χώρο αυτή η συνομιλία, και μόνο όταν έχει σημασία. Πατήστε τον για να δείτε τι πιάνει χώρο.</string>
-    <string name="app_whatsnew_drawer_title">Ανανεωμένο πλαϊνό μενού</string>
-    <string name="app_whatsnew_drawer_text_direct">Κάθε συνομιλία έχει το δικό της χρώμα και σήμα, ένας δακτύλιος δείχνει όσες δουλεύουν, και αυτά τα φίλτρα περιορίζουν τη λίστα σε ό,τι σας χρειάζεται.</string>
-    <string name="app_whatsnew_drawer_text">Κάθε συνομιλία έχει το δικό της χρώμα και σήμα, και ένας δακτύλιος δείχνει όσες δουλεύουν.</string>
-    <string name="app_whatsnew_cards_title">Κάρτες σε απλά λόγια</string>
-    <string name="app_whatsnew_cards_text">Μια κάρτα αποστολής ανοίγει τώρα με το τι συμβαίνει και το ένα πράγμα που πρέπει να γίνει μετά. Οι τεχνικές λεπτομέρειες είναι ακόμη εκεί, κάτω από τις Λεπτομέρειες.</string>
-    <string name="app_whatsnew_look_title">Εμφάνιση και ενημερώσεις</string>
-    <string name="app_whatsnew_look_text_direct">Οι Ρυθμίσεις › Εμφάνιση έχουν νέα στυλ σκέψης και πέντε τρόπους μετάβασης ανάμεσα στις συνομιλίες. Με ένα πρόσφατο keryx-stream, ο πίνακας Ενημέρωσης της Πύλης σάς αφήνει να επιλέξετε εκδόσεις Stable ή Edge. Για να προσθέσετε άλλο Hermes, εκτελέστε hermes keryx pair σε αυτό και σαρώστε τον κωδικό.</string>
-    <string name="app_whatsnew_look_text">Οι Ρυθμίσεις › Εμφάνιση έχουν νέα στυλ σκέψης και πέντε τρόπους μετάβασης ανάμεσα στις συνομιλίες. Η περιήγηση και οι υποδείξεις χώρων βρίσκονται στις Ρυθμίσεις › Σχετικά.</string>
-    <string name="app_whatsnew_more_text">Οι χώροι θυμούνται πού ήσασταν και ένα chip σας επιστρέφει μετά από μια παράκαμψη. Κλειδώστε μια δεξιότητα ώστε ο πράκτοράς σας να μην μπορεί να την αλλάξει. Η φωτεινή και η σκοτεινή λειτουργία κρατούν τα δικά τους χρώματα.</string>
-    <string name="app_whatsnew_more_title">Μικρά πράγματα</string>
-    <string name="app_whatsnew_board_text">Οι κάρτες βρίσκονται πλέον σε στήλες που αλλάζετε με σύρσιμο, και μπορείτε να έχετε περισσότερους από έναν πίνακες.</string>
-    <string name="app_whatsnew_board_title">Αποστολές σε πίνακα</string>
-    <string name="app_tour_bot_lights_text">Πατήστε ένα bot για να ανοίξει η συνομιλία του ή κρατήστε το για να το διαχειριστείτε. Ένας δακτύλιος που πάλλεται σημαίνει ότι δουλεύει.</string>
+    <string name="app_whatsnew_text_direct">Το Keryx λειτουργεί με το Hermes 1.0 και τα περισσότερα μέρη δεν χρειάζονται πια καμία προσθήκη σε αυτό. Δείτε γρήγορα και τα υπόλοιπα· μένουν στις Ρυθμίσεις › Σχετικά.</string>
+    <string name="app_whatsnew_open_title">Απαντήσεις στη σελίδα</string>
+    <string name="app_whatsnew_open_text">Αν δεν είχατε επιλέξει ποτέ στυλ, οι απαντήσεις εμφανίζονται πια στη σελίδα χωρίς φυσαλίδα και βλέπετε το πρόσωπο του πράκτορά σας όσο δουλεύει. Το στυλ που είχατε επιλέξει παραμένει. Όλα βρίσκονται στις Ρυθμίσεις › Εμφάνιση: Στυλ φυσαλίδων και Κίνηση φόρτωσης.</string>
+    <string name="app_whatsnew_under_title">Αρχεία και βοηθοί</string>
+    <string name="app_whatsnew_under_text">Εικόνες, σελίδες και τρισδιάστατα μοντέλα που φτιάχνει ο πράκτοράς σας εμφανίζονται μόνα τους κάτω από την απάντησή του. Εκεί εμφανίζονται και οι βοηθοί που στέλνει: πατήστε έναν για να δείτε τι κάνει. Το Πλήρωμα τους δείχνει όλους και βρίσκεται στο πλαϊνό μενού όσο δουλεύει κάποιος.</string>
+    <string name="app_whatsnew_buttons_title">Τα δικά σας κουμπιά</string>
+    <string name="app_whatsnew_buttons_text">Κρατήστε πατημένο κάτι που ζητήσατε και πατήστε Κουμπί, και θα μπορείτε να το ξανατρέξετε χωρίς τον πράκτορα. Για να βρείτε τα κουμπιά σας, κρατήστε πατημένο το μικρό πρόσωπο δίπλα στο όνομα του μοντέλου.</string>
+    <string name="app_whatsnew_names_title">Νέα ονόματα</string>
+    <string name="app_whatsnew_names_text">Οι Εκτελέσεις λέγονται πια Πρόγραμμα, οι Αποστολές Εργασίες, το Αρχείο Αναζήτηση, το Ναυπηγείο Κώδικας και η Πύλη Σύνδεση. Κρατήστε πατημένη μια γραμμή σε λίστα για να δείτε τι άλλο μπορείτε να κάνετε με αυτήν.</string>
+    <string name="app_tour_bot_lights_text">Πατήστε ένα bot για να ανοίξει η συνομιλία του ή κρατήστε το για να το διαχειριστείτε. Όσα δουλεύουν τώρα εμφανίζονται πρώτα.</string>
     <string name="app_tour_bot_lights_title">Τα bot σας</string>
 
-    <string name="app_hint_missions_title">Αποστολές</string>
+    <string name="app_hint_missions_title">Εργασίες</string>
     <string name="app_hint_missions_text">Οι μεγαλύτερες δουλειές ζουν εδώ ως κάρτες. Οι πράκτορές σας τις αναλαμβάνουν και τις διεκπεραιώνουν, και μια κάρτα που σας χρειάζεται ανεβαίνει στην κορυφή. Πατήστε + για να αναθέσετε μία.</string>
-    <string name="app_hint_runs_title">Εκτελέσεις</string>
+    <string name="app_hint_runs_title">Πρόγραμμα</string>
     <string name="app_hint_runs_text">Δουλειές με πρόγραμμα, όπως μια πρωινή ενημέρωση ή ένας νυχτερινός έλεγχος. Το αποτέλεσμα κάθε εκτέλεσης καταλήγει εδώ. Ζητήστε το από τον πράκτορά σας και μπορεί να τη ρυθμίσει.</string>
     <string name="app_hint_bots_title">Bots</string>
     <string name="app_hint_bots_text">Κάθε bot είναι ένα προφίλ του Hermes σας, με δική του μνήμη, δεξιότητες και συνομιλίες. Ανοίξτε ένα για να του μιλήσετε ή βάλτε μερικά σε ομαδική συνομιλία.</string>
-    <string name="app_hint_gateway_title">Η πύλη σας</string>
-    <string name="app_hint_gateway_text">Πώς τα πάει το Hermes με το οποίο είστε συνδεδεμένοι και τι υπάρχει πίσω του: το μοντέλο και οι ρυθμίσεις του, δουλειές, δεξιότητες, μνήμη και εργαλεία.</string>
-    <string name="app_hint_tapin_title">Tap-In</string>
+    <string name="app_hint_gateway_title">Η σύνδεσή σας</string>
+    <string name="app_hint_gateway_text">Πώς τα πάει το Hermes με το οποίο είστε συνδεδεμένοι και τι υπάρχει πίσω του: το μοντέλο και οι ρυθμίσεις του, πρόγραμμα, δεξιότητες, μνήμη και εργαλεία.</string>
+    <string name="app_hint_tapin_title">Παρακολούθηση εργασίας</string>
     <string name="app_hint_tapin_text">Ο πράκτοράς σας στη δουλειά, σε πλήρη οθόνη: τι σκέφτεται, τα εργαλεία που τρέχει και τους βοηθούς που στέλνει. Μπορείτε να τον καθοδηγήσετε και από εδώ.</string>
     <string name="app_hint_artifact_title">Μια σελίδα από τον πράκτορά σας</string>
     <string name="app_hint_artifact_text">Αναφορές, μακέτες και σελίδες που γράφει ο πράκτοράς σας ανοίγουν εδώ, στο τηλέφωνο. Αποθηκεύστε ή κοινοποιήστε μία με τα κουμπιά επάνω.</string>
@@ -284,4 +279,58 @@
     <string name="app_bulk_restored">Επαναφέρθηκαν: %1$d</string>
     <string name="app_bulk_deleted">Διαγράφηκαν: %1$d</string>
     <string name="app_bulk_failed">%1$d δεν ολοκληρώθηκαν. %2$s</string>
+    <string name="app_crew_followed_up">Ζητήθηκαν περισσότερα από %1$s — η απάντηση έρχεται σε αυτή τη συνομιλία</string>
+    <string name="app_crew_paused">Οι νέοι βοηθοί περιμένουν. Όσοι δουλεύουν τώρα ολοκληρώνουν τη δουλειά τους.</string>
+    <string name="app_crew_unpaused">Οι νέοι βοηθοί μπορούν να ξεκινήσουν ξανά</string>
+    <plurals name="app_crew_landed">
+        <item quantity="one">%d βοηθός ολοκλήρωσε</item>
+        <item quantity="other">%d βοηθοί ολοκλήρωσαν</item>
+    </plurals>
+    <string name="app_crew_landed_failed">%1$s · %2$d απέτυχαν</string>
+    <string name="app_helper_refine_goal">Βελτίωση μνήμης και δεξιοτήτων</string>
+    <plurals name="h37_helpers">
+        <item quantity="one">%d βοηθός</item>
+        <item quantity="other">%d βοηθοί</item>
+    </plurals>
+    <plurals name="h37_helpers_working">
+        <item quantity="one">%d βοηθός δουλεύει</item>
+        <item quantity="other">%d βοηθοί δουλεύουν</item>
+    </plurals>
+    <plurals name="h37_steps">
+        <item quantity="one">%d βήμα</item>
+        <item quantity="other">%d βήματα</item>
+    </plurals>
+    <string name="h37_done">%d ολοκληρώθηκαν</string>
+    <string name="h37_review">ΕΛΕΓΧΟΣ</string>
+    <string name="h37_fan_out">Πατήστε για ανάπτυξη</string>
+    <string name="h37_braid_again">Πλέξτε τα ξανά</string>
+    <string name="h37_picked_up">Συνεχίστηκε ξανά</string>
+    <string name="h37_crew">Πλήρωμα</string>
+    <string name="h37_unfold">Πατήστε για ανάπτυξη</string>
+    <string name="h37_ask_more">Ρωτήστε κι άλλο</string>
+    <string name="h37_asked">Ερώτηση στο %1$s: %2$s</string>
+    <string name="h37_asked_helper">έναν βοηθό</string>
+    <string name="h37_crew_pause">Παύση νέων βοηθών</string>
+    <string name="h37_crew_pause_sub">Όσοι τρέχουν ολοκληρώνουν τη δουλειά τους</string>
+    <string name="h37_crew_empty">Κανένας βοηθός δεν δουλεύει τώρα.</string>
+    <string name="h37_crew_untitled">Μια συνομιλία</string>
+    <string name="h37_crew_working">%d εργάζονται</string>
+    <string name="h37_crew_waiting">%d περιμένουν</string>
+    <string name="h37_crew_waits">Περιμένει τους βοηθούς του</string>
+    <string name="h37_crew_stop_all">Διακοπή όλων των βοηθών</string>
+    <string name="h37_crew_stop_all_sub">Ρωτά πρώτα</string>
+    <string name="h37_crew_stop_all_body">Ο καθένας σταματά εκεί που βρίσκεται. Οι συνομιλίες που τους έστειλαν συνεχίζουν με όσα έχουν ως τώρα.</string>
+    <string name="h37_crew_stopped_all">Όλοι οι βοηθοί σταμάτησαν</string>
+    <string name="h37_crew_read">Ανάγνωση</string>
+    <string name="h37_crew_done_in">Ολοκληρώθηκε σε %1$s</string>
+    <string name="h37_crew_open_chat">Άνοιγμα ολόκληρης της συνομιλίας του</string>
+    <string name="h37_crew_no_answer">Δεν άφησε γραπτή απάντηση.</string>
+    <string name="h37_crew_stop_all_title">Διακοπή όλων των βοηθών;</string>
+    <string name="h37_crew_stopped_some">Σταμάτησαν %1$d από %2$d βοηθούς. Οι υπόλοιποι είχαν τελειώσει ή ανήκουν σε άλλη εφαρμογή.</string>
+    <string name="app_mission_done">Η εργασία ολοκληρώθηκε</string>
+    <string name="app_mission_blocked">Η εργασία μπλόκαρε, σας χρειάζεται</string>
+    <string name="app_mission_paused">Η εργασία είναι σε παύση</string>
+    <string name="app_mission_gave_up">Η εργασία εγκαταλείφθηκε</string>
+    <string name="app_mission_blocked_ask">Η εργασία μπλόκαρε, χρειάζεται κάτι από εσάς</string>
+    <string name="widget_locked_open">Κλειδωμένο · ανοίξτε το Keryx για να διαβάσετε</string>
 </resources>

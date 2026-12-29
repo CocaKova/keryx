@@ -63,6 +63,18 @@ object ForeignStream {
                     pulse: SessionPulse?, nowMs: Long): Boolean =
         !foreground || busyLocally || (!streamTurn && pulse != null && !ForeignFollow.isLive(pulse, nowMs))
 
+    /**
+     * Whether a gateway-socket frame of [type] repeats what the open stream is already drawing.
+     * Hermes 1.0 sends a turn's frames to every viewer of the session, so a room following
+     * someone else's turn gets them on both roads. The stream replays the turn from its start and
+     * the socket only from when the room opened, so while the stream draws, it alone draws. A turn
+     * this phone counts as its own ([busyLocally]) stays the socket's, as does everything that is
+     * not turn content (questions, status, session.info).
+     */
+    fun linkDraws(streamTurn: Boolean, streamOpen: Boolean, busyLocally: Boolean, type: String): Boolean =
+        streamTurn && streamOpen && !busyLocally &&
+            (type.startsWith("message.") || type.startsWith("tool.") || type.startsWith("reasoning."))
+
     /** Opened at [openedAtMs] and not one frame since: the follow is not working here. While a
      *  stream is open the poll holds its re-reads, so a silent stream must not hold them long. */
     fun silent(openedAtMs: Long, lastFrameAtMs: Long, nowMs: Long): Boolean =

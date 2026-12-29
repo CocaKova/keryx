@@ -3,9 +3,9 @@
     <string name="app_name">Keryx</string>
     <string name="shortcut_new_chat">Obrolan baru</string>
     <string name="shortcut_new_chat_long">Mulai obrolan baru</string>
-    <string name="shortcut_missions">Misi</string>
-    <string name="shortcut_missions_long">Buka papan misi</string>
-    <string name="shortcut_runs">Eksekusi</string>
+    <string name="shortcut_missions">Tugas</string>
+    <string name="shortcut_missions_long">Buka papan tugas</string>
+    <string name="shortcut_runs">Jadwal</string>
     <string name="shortcut_runs_long">Eksekusi terjadwal dan laporannya</string>
 
     <string name="widget_description">Agen dalam sekilas: koneksi, sesi terbaru, ucapan terakhirnya, dan giliran yang sedang berjalan.</string>

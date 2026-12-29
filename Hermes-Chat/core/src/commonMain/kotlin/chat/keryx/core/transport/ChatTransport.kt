@@ -53,6 +53,14 @@ interface ChatTransport {
      *  when it landed or fetched from the gateway host; null where the door has no way to it. */
     suspend fun toolShotBytes(toolId: String, path: String): ByteArray? = null
 
+    /** A file a turn wrote ([chat.keryx.core.model.TurnOutput]): its size in bytes as kept on the
+     *  phone or as the host has it now; null when it is not there or the door can't say. */
+    suspend fun outputSize(toolId: String, path: String): Long? = null
+
+    /** A copy of that file on the phone (its local path), fetched once and kept under [toolId];
+     *  null when it can't be had or is over [maxBytes]. */
+    suspend fun outputFile(toolId: String, path: String, maxBytes: Long): String? = null
+
     /** Upload and send a media attachment (image -> image, otherwise file). A non-null [caption]
      *  rides with the media so text + media land as one turn. */
     suspend fun sendAttachment(roomId: String, bytes: ByteArray, fileName: String, contentType: String, caption: String? = null)
@@ -181,6 +189,8 @@ interface GatewayCapabilities {
     /** Child folders of [query] on the gateway (`complete.path`, `@folder:` mode). */
     suspend fun listFolders(query: String): Result<chat.keryx.core.model.FolderPage>
     suspend fun folderExists(path: String): Result<Boolean>
+    /** Create the folder [path] (and its parents) on the gateway's machine, for a new project. */
+    suspend fun makeFolder(path: String): Result<Unit> = Result.failure(UnsupportedOperationException("this connection can't create folders"))
     suspend fun moveSessionToProject(sessionId: String, cwd: String): Result<Unit>
     /** A session born inside [cwd]; returns its stored id. */
     suspend fun createSessionIn(title: String?, cwd: String): Result<String>
@@ -354,7 +364,13 @@ interface AgentInstruments {
 
     /** Answers the open approval with one of its choices. False = it had already gone (expired,
      *  answered elsewhere, or not the [expectedRequestId] any more). */
-    suspend fun respondApproval(sessionId: String, choice: String, expectedRequestId: String? = null): Result<Boolean>
+    suspend fun respondApproval(
+        sessionId: String,
+        choice: String,
+        expectedRequestId: String? = null,
+        /** Why the user denied an ACCESS / NETWORK card (Hermes 1.0); ignored for commands. */
+        reason: String? = null,
+    ): Result<Boolean>
 
     /** Each session whose turn just ended, as it ends: the authoritative "done", ahead of any
      *  quiet window (the gateway's `message.complete`; the demo's last word). */

@@ -1,20 +1,20 @@
-# Tap-In
+# Watch it work
 
-The agent, going — full screen. The transcript tells you the agent is working quietly on purpose:
-one row per tool call, a working banner, a breathing dot. Tap-In is the other register, for the
+Called Tap-In before 3.2, and still that in the code. The agent, going — full screen. The transcript tells you the agent is working quietly on purpose:
+one row per tool call, one line in the top bar. Watch it work is the other register, for the
 moments you want to watch the work rather than wait for the answer. Same facts, same grammar, same
 colours, drawn with room.
 
 ## Ways in, ways out
 
-- **Tap the working banner** (the cloud that says `Reading a.txt · 0:42`). It wears a `⤢` while it
-  is a door.
+- **Tap the line under the chat's title** while the agent works (`Reading a.txt · 0:42`).
+- **⋯ › Watch it work** in the chat's top bar, while a turn runs.
 - **Long-press the newest run** (the `Ran 5 tools` / `Running…` header in the transcript). This works
   after the turn too, and opens the run frozen.
 - **Tap the run notice in the shade** (`Agent running`). The room opens already tapped in.
 - **Back** closes it. The transcript never moved.
 
-Tap-In does not close itself when the turn lands: the instruments freeze, the headline says `Landed`,
+It does not close itself when the turn lands: the instruments freeze, the headline says `Landed`,
 and you step out when you are done.
 
 ## What is on the screen
@@ -32,7 +32,7 @@ Top to bottom:
    off its goal), its role (the goal's first clause), the model, tools so far, elapsed, tokens; the
    newest line it sent while it flies; the summary it came back with once it lands. A fan-out shows
    `2 of 5 landed`. A card with a record behind it is a door: tap it for the child's own window
-   (its live trail while flying, its stored session once landed — the same sheet the wing opens).
+   (its live trail while flying, its stored session once landed — the same page a helper under the reply opens).
 4. **Rail.** The tool timeline, oldest first, hung from a hairline with a bead per call. The row is
    the transcript's own tool row — same glyph, same verb, same verdict, the same folds for output
    and diff — so nothing is re-worded. The bead breathes on the open call.
@@ -61,7 +61,7 @@ stays what it was: the trail while flying, the transcript after.
 
 ## Where it comes from
 
-Nothing new leaves the gateway. Tap-In is a projection of what the chat screen already holds —
+Nothing new leaves the gateway. This page is a projection of what the chat screen already holds —
 the rendered transcript items (both doors are reconciled there), the live stream's text and
 reasoning, the `status.update` line, the `usage` frame — cut back to the last thing you said.
 The projection is pure Kotlin (`TapIn.project`, `TurnSlice.of`) and held to the mock corpus by

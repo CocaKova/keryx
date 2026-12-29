@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="place32_group_knows">알고 있는 것</string>
+    <string name="place32_group_uses">사용할 수 있는 것</string>
+    <string name="place32_group_runs">실행 방식</string>
+    <string name="place32_agent_settings">에이전트 설정</string>
+    <string name="place32_agent_settings_sub">텔레메트리, 제안, 마지막 채팅</string>
+    <string name="place32_new_chat">새 채팅</string>
+    <string name="place32_idle">대기 중</string>
+    <string name="place32_working">작업 중</string>
+    <string name="place32_notifications">알림</string>
+    <string name="place32_alerts">경고</string>
+    <string name="place32_alerts_off">추가 경고 없음</string>
+    <string name="place32_privacy_lock">개인정보 보호 및 잠금</string>
+    <string name="place32_connection_matrix">%1$s · Matrix</string>
+    <string name="place32_phone_shared">%2$d개 중 %1$d개 공유</string>
+    <string name="place32_phone_none">공유하는 항목 없음</string>
+    <string name="place32_settings_footer">에이전트 자체에 관한 모든 것(모델, 메모리, 스킬, 소울)은 에이전트 페이지에 있습니다. 설정은 앱에만 해당합니다.</string>
+    <string name="place32_link_title">Hermes Link(실시간 스트림)</string>
+    <string name="place32_hermes_agent">Hermes 에이전트</string>
+</resources>

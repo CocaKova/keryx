@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 3.2 Schedule: the Today page (next up, new reports, the day in order) and the drawer's
+     "new from your jobs". A scheduled job is a "job"; never the Tasks board's word. -->
+<resources>
+    <string name="sched32_pane_today">Today</string>
+    <string name="sched32_pane_jobs">Jobs</string>
+    <string name="sched32_next_up">Next up</string>
+    <!-- %1$s = a job's name -->
+    <string name="sched32_run_now">Run %1$s now</string>
+    <string name="sched32_new">New</string>
+    <string name="sched32_today">Today</string>
+    <string name="sched32_on">On</string>
+    <string name="sched32_off">Off</string>
+    <!-- Ring centre: a number above one of these units -->
+    <string name="sched32_unit_min">min</string>
+    <string name="sched32_unit_hour">h</string>
+    <string name="sched32_unit_day">d</string>
+    <!-- %1$s = a job's name -->
+    <string name="sched32_didnt_finish">%1$s didn\'t finish</string>
+    <string name="sched32_didnt_finish_short">Didn\'t finish</string>
+    <string name="sched32_fix">Fix</string>
+    <string name="sched32_ran">Ran</string>
+    <string name="sched32_running">Running now</string>
+    <!-- %d = how many more unread reports -->
+    <string name="sched32_more">Show %d more</string>
+    <string name="sched32_quiet_day">Nothing has run yet today, and nothing else is due.</string>
+    <string name="sched32_from_jobs">New from your jobs</string>
+    <string name="sched32_see_all">See all</string>
+</resources>

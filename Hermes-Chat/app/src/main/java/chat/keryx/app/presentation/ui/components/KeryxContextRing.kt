@@ -6,7 +6,6 @@ import chat.keryx.app.R
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.spring
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Row
@@ -87,7 +86,14 @@ fun KeryxContextRing(
         wasDraining = drainSince != null
     }
     val frac = chat.keryx.core.model.CompactionGauge.drained(reading, drainSince, drainSeconds, now)
-    val sweep by animateFloatAsState(frac * 360f, spring(stiffness = 60f, dampingRatio = 1f), label = "ctxSweep")
+    // The arc glides to each new reading (critically damped: a gauge never overshoots what it
+    // measures), and is read while drawing, so a moving ring never recomposes the footer.
+    val reducedMotion by rememberReducedMotion()
+    val sweep = animateFloatAsState(
+        targetValue = frac * 360f,
+        animationSpec = if (reducedMotion) androidx.compose.animation.core.snap<Float>() else KeryxMotion.glide,
+        label = "ctxSweep",
+    )
     val color = when {
         frac > 0.90f -> KeryxStatus.bad
         frac > 0.75f -> KeryxStatus.warn
@@ -122,7 +128,7 @@ fun KeryxContextRing(
                 softWrap = false,
                 overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
             )
-            Spacer(Modifier.width(5.dp))
+            Spacer(Modifier.width(KeryxSpacing.xs))
         }
         // requiredSize, not size: a parent short on height (the composer squeezed by a tall ask
         // card above it) used to hand this Canvas a 15×9 box, and the arcs below — drawn from the
@@ -138,7 +144,7 @@ fun KeryxContextRing(
                 drawArc(
                     color = color.copy(alpha = 0.55f),
                     startAngle = -90f,
-                    sweepAngle = sweep.coerceAtLeast(14f),
+                    sweepAngle = sweep.value.coerceAtLeast(14f),
                     useCenter = true,
                     topLeft = Offset(sq.left + pad, sq.top + pad),
                     size = Size(sq.side - 2 * pad, sq.side - 2 * pad),
@@ -154,7 +160,7 @@ fun KeryxContextRing(
             drawArc(
                 color = color,
                 startAngle = -90f,
-                sweepAngle = sweep,
+                sweepAngle = sweep.value,
                 useCenter = false,
                 topLeft = Offset(sq.left + inset, sq.top + inset),
                 size = Size(sq.side - 2 * inset, sq.side - 2 * inset),

@@ -144,8 +144,9 @@ class CronTriageTest {
     @Test
     fun `strip reads oldest to newest, capped, with the verdict on the newest`() {
         val c = card("Brief", hour, 25 * hour, 49 * hour)
-        val ticks = CronTriage.strip(c, failing(hour / 2).copy(lastRunAt = iso(now - 2 * hour)), setOf("Brief-0"))
-        // lastRunAt (2h ago) is before the newest run's activity (1h ago): the failure IS that run.
+        // Hermes stamps last_run_at when the run completes, a little AFTER its last message
+        // (here 3 minutes): the failure IS that run, not a second one.
+        val ticks = CronTriage.strip(c, failing(hour / 2).copy(lastRunAt = iso(now - hour + 3 * 60_000L)), setOf("Brief-0"))
         assertEquals(listOf("Brief-2", "Brief-1", "Brief-0"), ticks.map { it.runId })
         assertEquals(listOf(false, false, true), ticks.map { it.failed })
         assertEquals(listOf(false, false, true), ticks.map { it.unread })
@@ -167,6 +168,35 @@ class CronTriageTest {
         // And with no runs at all, the failure is still visible.
         assertEquals(1, CronTriage.strip(card("Bare"), failing(hour), emptySet()).size)
         assertTrue(CronTriage.strip(card("Bare"), ok(), emptySet()).isEmpty())
+    }
+
+    @Test
+    fun `a failed run with a transcript is that run, failed, with no phantom tick`() {
+        val c = card("Digest", hour, 25 * hour)
+        // Completed 10 minutes after its last message: inside the grace.
+        val f = failing(hour - 10 * 60_000L, schedule = "0 7 * * *")
+        assertFalse(CronTriage.orphanFailure(c, f))
+        val ticks = CronTriage.strip(c, f, emptySet())
+        assertEquals(listOf("Digest-1", "Digest-0"), ticks.map { it.runId })
+        assertEquals(listOf(false, true), ticks.map { it.failed })
+        // Fired exactly on the newest run's last message, or (clock skew) before it: still that run.
+        assertFalse(CronTriage.orphanFailure(c, failing(hour)))
+        assertFalse(CronTriage.orphanFailure(c, failing(hour + 60_000L)))
+    }
+
+    @Test
+    fun `a failure well past the newest transcript is an orphan`() {
+        val c = card("Watch", 2 * hour)
+        // Last fire 20 minutes after the newest transcript: past the grace, its own failed fire.
+        val f = failing(2 * hour - (CronTriage.ORPHAN_GRACE_MS + 5 * 60_000L))
+        assertTrue(CronTriage.orphanFailure(c, f))
+        val ticks = CronTriage.strip(c, f, emptySet())
+        assertEquals(listOf("Watch-0", null), ticks.map { it.runId })
+        assertEquals(listOf(false, true), ticks.map { it.failed })
+        // No runs at all: any failed fire is an orphan. A job that went fine never is.
+        assertTrue(CronTriage.orphanFailure(card("Bare"), failing(hour)))
+        assertFalse(CronTriage.orphanFailure(c, ok(hour / 6)))
+        assertFalse(CronTriage.orphanFailure(c, null))
     }
 
     @Test

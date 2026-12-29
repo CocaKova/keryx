@@ -22,6 +22,8 @@ class FleetDelegate(
     /** A paired Link was saved and this process carries on (no relaunch): the ViewModel reads
      *  it back. Its Link clients are built from what it read at start-up. */
     private val onLinkCommitted: () -> Unit = {},
+    /** Stop built-in push (it only serves the Matrix door). */
+    private val disablePush: () -> Unit = {},
 ) {
     private val scope = deps.scope
     private val settings: SettingsRepository = deps.settings
@@ -123,9 +125,13 @@ class FleetDelegate(
     ) {
         scope.launch {
             // The fleet row first: a known URL is its existing row (renamed if a name was
-            // typed), a new one is added. The row becomes active so every credential written
-            // by the sign-in below lands under ITS id. If the sign-in fails the fleet is put
-            // back exactly as it was — a gateway that never answered is not registered.
+            // typed), a new one is added. Staged, not saved: every credential the sign-in below
+            // writes goes through a view pinned to ITS id, and the row only becomes the active
+            // one in [commitDirectDoor], once the sign-in proved itself. Committing it earlier
+            // left this live process reading the new row's blank credentials (and writing its
+            // read-marks there) for the whole browser sign-in, and a process death mid-sign-in
+            // booted on a gateway nobody had signed in to. If the sign-in fails nothing was
+            // registered — a gateway that never answered is not on the fleet.
             val before = _fleet.value
             val (added, entry) = try {
                 before.add(url, name, { settings.newGatewayIdFor(before) })
@@ -140,9 +146,8 @@ class FleetDelegate(
                     onResult(false, false, e.message); return@launch
                 }
             }
-            saveFleet(staged)
+            val scoped = settings.forGateway(entry.id)
             fun failed(message: String?) {
-                saveFleet(before)
                 if (isNew) settings.forgetGateway(entry.id)
                 onResult(false, false, message)
             }
@@ -178,10 +183,10 @@ class FleetDelegate(
                 }
                 runCatching { if (apiKey.isNotBlank()) probe.validateToken().getOrThrow() }.fold(
                     onSuccess = {
-                        settings.directAuthMode =
+                        scoped.directAuthMode =
                             chat.keryx.app.transport.direct.DirectAuth.MODE_TOKEN
                         val (link, notice) = claimLink()
-                        commitDirectDoor(entry.url, apiKey, switched, onOk, link, notice)
+                        commitDirectDoor(staged, entry.url, apiKey, switched, onOk, link, notice)
                     },
                     onFailure = { failed(it.message?.take(160) ?: KeryxText.get(R.string.agent_fleet_gateway_unreachable)) },
                 )
@@ -191,12 +196,12 @@ class FleetDelegate(
             // by upstream design — sign in the way Hermes Desktop does. RFC 8252: our PKCE pair,
             // the SYSTEM browser on the gateway's /login, a loopback listener catching ?code=,
             // then the code+verifier→token exchange. DirectAuth owns the whole dance.
-            val auth = chat.keryx.app.transport.direct.DirectAuth(settings, insecure)
+            val auth = chat.keryx.app.transport.direct.DirectAuth(scoped, insecure)
             val pending = auth.beginLogin(entry.url)
             launchBrowser(pending.authorizeUrl)
             runCatching {
                 auth.awaitLogin(entry.url, pending)
-                settings.directAuthMode =
+                scoped.directAuthMode =
                     chat.keryx.app.transport.direct.DirectAuth.MODE_NATIVE
                 // Prove the minted pair actually authenticates before committing the door
                 // (mirrors the token path's validateToken gate).
@@ -205,7 +210,7 @@ class FleetDelegate(
             }.fold(
                 onSuccess = {
                     val (link, notice) = claimLink()
-                    commitDirectDoor(entry.url, null, switched, onOk, link, notice)
+                    commitDirectDoor(staged, entry.url, null, switched, onOk, link, notice)
                 },
                 onFailure = { failed(it.message?.take(160) ?: KeryxText.get(R.string.agent_fleet_browser_failed)) },
             )
@@ -213,6 +218,9 @@ class FleetDelegate(
     }
 
     private suspend fun commitDirectDoor(
+        /** The fleet with the signed-in row active: committed here, first, so the door commit
+         *  below writes under that row's id like the sign-in did. */
+        staged: chat.keryx.core.model.Fleet,
         url: String,
         apiKey: String?,
         /** The sign-in landed on a gateway other than the one this process was built for. */
@@ -223,6 +231,10 @@ class FleetDelegate(
         /** Said once the door is open (a pairing that didn't take). */
         notice: String? = null,
     ) {
+        saveFleet(staged)
+        // Built-in push serves only the Matrix door: leaving it must not leave a sticky push
+        // service (and its notice) restarting at every boot.
+        if (settings.transportMode == "matrix" && settings.pushEnabled) disablePush()
         // One synchronous commit: the caller relaunches the process on our answer,
         // and apply()'s async disk write loses that race (device-caught).
         settings.commitTransportDoor(url, apiKey, "direct", true)

@@ -16,6 +16,7 @@ import androidx.glance.GlanceTheme
 import androidx.glance.LocalContext
 import androidx.glance.action.clickable
 import androidx.glance.appwidget.GlanceAppWidget
+import androidx.glance.appwidget.GlanceAppWidgetManager
 import androidx.glance.appwidget.GlanceAppWidgetReceiver
 import androidx.glance.appwidget.action.actionStartActivity
 import androidx.glance.appwidget.appWidgetBackground
@@ -227,6 +228,12 @@ class KeryxWidget : GlanceAppWidget() {
         /** Re-reads the facts, then redraws: a live session recomposes from the new frame, a
          *  closed one starts over in [provideGlance]. The worker's path too. */
         internal suspend fun repaint(context: Context) {
+            // No widget placed, nothing to draw: the run path calls this every tick, and a
+            // photograph is a roster read and a REST peek the gateway would answer for nobody.
+            val placed = runCatching {
+                GlanceAppWidgetManager(context).getGlanceIds(KeryxWidget::class.java)
+            }.getOrNull()
+            if (placed != null && placed.isEmpty()) return
             photograph(context)
             KeryxWidget().updateAll(context)
         }

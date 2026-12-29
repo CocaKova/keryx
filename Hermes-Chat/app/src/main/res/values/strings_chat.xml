@@ -20,16 +20,16 @@
     <!-- Section header: pending room invitations. -->
     <string name="chat_drawer_invites">Invites</string>
     <!-- A place in the app (the kanban board). -->
-    <string name="chat_place_missions">Missions</string>
+    <string name="chat_place_missions">Tasks</string>
     <!-- A place in the app: scheduled job runs (noun). -->
-    <string name="chat_place_runs">Runs</string>
+    <string name="chat_place_runs">Schedule</string>
     <string name="chat_place_bots">Bots</string>
     <string name="chat_place_projects">Projects</string>
     <!-- A place in the app for git work. -->
-    <string name="chat_place_shipyard">Shipyard</string>
+    <string name="chat_place_shipyard">Code</string>
     <!-- A place in the app (noun). -->
-    <string name="chat_place_archive">Archive</string>
-    <string name="chat_place_gateway">Gateway</string>
+    <string name="chat_place_archive">Search</string>
+    <string name="chat_place_gateway">Connection</string>
     <string name="chat_place_settings">Settings</string>
     <string name="chat_return_to">Back to %1$s</string>
     <string name="chat_bot_light_manage">Manage %1$s</string>
@@ -56,7 +56,7 @@
     <!-- Button: connect a gateway. -->
     <string name="chat_connect">Connect</string>
     <!-- Accessibility action label. -->
-    <string name="chat_open_gateway">Open the Gateway</string>
+    <string name="chat_open_gateway">Open Connection</string>
     <string name="chat_settings">Settings</string>
     <!-- Accessibility: collapse the named section. -->
     <string name="chat_shelf_fold">Fold %1$s</string>
@@ -203,7 +203,6 @@
     <string name="chat_starter_4">Help me plan something small, step by step.</string>
     <!-- Title over an empty session. -->
     <string name="chat_fresh_page">A fresh page</string>
-    <string name="chat_fresh_page_sub">Ask anything, or start from one of these.</string>
     <string name="chat_today">Today</string>
     <string name="chat_yesterday">Yesterday</string>
 
@@ -235,7 +234,7 @@
     <string name="chat_action_saved">Saved</string>
     <string name="chat_action_save">Save</string>
     <string name="chat_action_unsave">Remove from Saved</string>
-    <string name="chat_action_keep_archive">Keep in Archive</string>
+    <string name="chat_action_keep_archive">Keep in Saved</string>
     <string name="chat_action_stop">Stop</string>
     <string name="chat_action_read_aloud">Read aloud</string>
     <string name="chat_action_select">Select</string>
@@ -256,7 +255,7 @@
 
     <!-- Archive -->
     <!-- Title of the Archive space (noun). -->
-    <string name="chat_archive_title">Archive</string>
+    <string name="chat_archive_title">Search</string>
     <string name="chat_archive_waking">waking the index…</string>
     <!-- %1$s is a formatted count of messages indexed so far. -->
     <plurals name="chat_archive_reaching">
@@ -291,7 +290,7 @@
     <string name="chat_archive_search_idle">Every message the app has ever seen, one search away.</string>
     <!-- %1$s is the search query. -->
     <string name="chat_archive_no_hits">Nothing yet for “%1$s”</string>
-    <string name="chat_archive_opening">Opening the archive…</string>
+    <string name="chat_archive_opening">Opening search…</string>
     <string name="chat_archive_saved_empty_title">Nothing kept yet</string>
     <string name="chat_archive_saved_empty_body">Long-press a message and tap the bookmark to keep it here.</string>
     <string name="chat_archive_looking">Looking through what\'s indexed…</string>
@@ -397,7 +396,7 @@
     <string name="chat_steps_fold">Fold the steps away</string>
     <string name="chat_steps_show">Show the steps</string>
     <!-- Accessibility: open this run full screen. -->
-    <string name="chat_tap_in_run">Tap in to this run</string>
+    <string name="chat_tap_in_run">Watch this run</string>
     <!-- State of a fold: expanded. -->
     <string name="chat_state_open">Open</string>
     <!-- State of a fold: collapsed. -->
@@ -678,7 +677,7 @@
 
     <!-- Live turn renderers -->
     <!-- Accessibility: open the running turn full screen. -->
-    <string name="chat_tap_in_turn">Tap in to the turn</string>
+    <string name="chat_tap_in_turn">Watch the turn</string>
     <!-- Matrix is a protocol name. -->
     <string name="chat_stream_dropped">Stream dropped — recovering via Matrix sync…</string>
 
@@ -738,7 +737,7 @@
     <string name="chat_done">Done</string>
 
     <!-- Empty-state illustrations (accessibility descriptions) -->
-    <string name="chat_art_mission_board">An empty mission board with the herald\'s staff leaning on it</string>
+    <string name="chat_art_mission_board">An empty task board with the herald\'s staff leaning on it</string>
     <string name="chat_art_winged_clock">A winged clock with an arrow curving round it</string>
     <string name="chat_art_robot">A robot head topped with the herald\'s winged orb, an empty place either side</string>
     <string name="chat_art_folder">A folder holding a page, with a branch drawn on it</string>
@@ -764,7 +763,7 @@
     <!-- Keep the example path as is. -->
     <string name="chat_folder_hint">Folder on the gateway (e.g. ~/workspace/keryx)</string>
     <string name="chat_folder_found">✓ folder found</string>
-    <string name="chat_folder_missing">no folder there yet</string>
+    <string name="chat_folder_missing">new folder: created with the project</string>
     <string name="chat_known_workspaces">Known workspaces</string>
     <string name="chat_folder_truncated">more than 30 folders here — keep typing to narrow</string>
     <string name="chat_folder_more">+%1$d more — keep typing to narrow</string>
@@ -857,4 +856,11 @@
     <string name="chat_agent_this_chat">This chat</string>
     <string name="chat_agent_new_chat">New chat</string>
     <string name="chat_agent_tab_blurb">A chat stays with its agent. Pick another to start a new chat with it.</string>
+    <!-- The photo stack and viewer (3.2): which photo of how many. -->
+    <string name="chat_photo_counter" translatable="false">%1$d / %2$d</string>
+    <!-- TalkBack: the photo stack in the chat, and its action that brings the next photo to the top. -->
+    <string name="chat_photo_stack">Photo %1$d of %2$d. Tap to open.</string>
+    <string name="chat_photo_next">Next photo</string>
+    <!-- TalkBack: the moving line under the chat's top bar while the chat is being compressed. -->
+    <string name="chat_compressing_now">Compressing this chat…</string>
 </resources>

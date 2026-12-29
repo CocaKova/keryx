@@ -440,4 +440,36 @@ class TranscriptBuilderTest {
         val rows = GatewayRest("http://127.0.0.1:1", "t").parseMessages(body)
         assertEquals("Background Process Finished: ls", rows[0].displayText)
     }
+
+    @Test
+    fun `a background report gets its helpers' real ids back from the dispatch row`() {
+        val report = """[ASYNC DELEGATION BATCH COMPLETE — deleg_81502a78]
+A background fan-out unit you dispatched earlier — 2 subagent(s) — has finished.
+
+Role: leaf   Model: m
+
+--- ✓ TASK 1/2: check the site  (status=completed, api_calls=6, 83.43s) ---
+Site is up.
+--- ✓ TASK 2/2: check dns  (status=completed, api_calls=2, 10.0s) ---
+Resolves."""
+        val rows = listOf(
+            row(1, "user", "check it"),
+            row(2, "tool", toolName = "delegate_task", toolCallId = "c1",
+                content = """{"status": "dispatched", "delegation_id": "deleg_81502a78", "subagent_ids": ["sa-0-198e5cfa", "sa-1-77"]}"""),
+            row(3, "user", report),
+        )
+        val wings = TranscriptBuilder.build("!r", rows).flatMap { it.delegations }
+        assertEquals(listOf("sa-0-198e5cfa", "sa-1-77"), wings.map { it.key })
+        assertEquals("deleg_81502a78", wings.first().delegationId)
+    }
+
+    @Test
+    fun `a report whose dispatch is not in the window keeps its fallback key`() {
+        val rows = listOf(row(3, "user", """[ASYNC DELEGATION BATCH COMPLETE — deleg_x]
+Role: leaf   Model: m
+
+--- ✓ TASK 1/1: a  (status=completed, api_calls=1, 1.0s) ---
+done"""))
+        assertEquals(listOf("deleg_x#1"), TranscriptBuilder.build("!r", rows).flatMap { it.delegations }.map { it.key })
+    }
 }

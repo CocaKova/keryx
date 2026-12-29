@@ -108,6 +108,57 @@ sealed interface ChatRenderItem {
     data class Arrival(val message: Message) : ChatRenderItem {
         override val key get() = "arrival:${message.id}"
     }
+
+    /**
+     * Photos sent together, drawn as one stack you flick through (3.2, docs/FEEL.md). [photos]
+     * are oldest first. The key is the oldest photo's id: the same key its bubble had alone, so
+     * when a second photo lands the row turns into a stack instead of leaving and re-entering.
+     */
+    data class Album(val photos: List<Message>) : ChatRenderItem {
+        override val key get() = photos.first().id
+    }
+}
+
+/** How far apart two photos may be sent and still form one stack. */
+const val ALBUM_GAP_MS: Long = 3L * 60L * 1000L
+
+/** A photo that can join a stack: a still or moving image with no words of its own and no quote. */
+fun isAlbumPhoto(item: ChatRenderItem): Boolean {
+    val m = (item as? ChatRenderItem.Single)?.message ?: return false
+    if (m.mediaKind != chat.keryx.core.model.MediaKind.IMAGE || m.isStreaming) return false
+    val caption = m.content.trim()
+    if (caption.isNotEmpty() && caption != m.fileName) return false
+    return m.replyToId == null || item.suppressQuote
+}
+
+/**
+ * Folds runs of two or more photos from the same sender, each sent within [ALBUM_GAP_MS] of the
+ * one before, into one [ChatRenderItem.Album]. Display-only: it runs on the finished newest-first
+ * list, so grouping, find and Tap-In still see one bubble per photo. Anything else between two
+ * photos (a day header, words, a tool run) keeps them apart.
+ */
+fun gatherAlbums(itemsNewestFirst: List<ChatRenderItem>): List<ChatRenderItem> {
+    if (itemsNewestFirst.count(::isAlbumPhoto) < 2) return itemsNewestFirst
+    val out = ArrayList<ChatRenderItem>(itemsNewestFirst.size)
+    var i = 0
+    while (i < itemsNewestFirst.size) {
+        val first = itemsNewestFirst[i]
+        if (!isAlbumPhoto(first)) { out += first; i++; continue }
+        val run = arrayListOf((first as ChatRenderItem.Single).message)
+        var j = i + 1
+        while (j < itemsNewestFirst.size && isAlbumPhoto(itemsNewestFirst[j])) {
+            val older = (itemsNewestFirst[j] as ChatRenderItem.Single).message
+            val newer = run.last()
+            val sameSender = older.sender == newer.sender && older.senderId == newer.senderId
+            if (!sameSender || kotlin.math.abs(newer.timestamp - older.timestamp) > ALBUM_GAP_MS) break
+            run += older
+            j++
+        }
+        if (run.size >= 2) out += ChatRenderItem.Album(run.asReversed().toList())
+        else out += first
+        i = j
+    }
+    return out
 }
 
 /** How long the room must have been quiet before an agent turn counts as unprompted. */
@@ -588,6 +639,7 @@ private fun insertDayHeaders(items: MutableList<ChatRenderItem>, lastDayInit: St
             // The arrival carries its bubble's own timestamp, so a day boundary lands *above* the
             // mark instead of between the mark and the message it announces.
             is ChatRenderItem.Arrival -> item.message.timestamp
+            is ChatRenderItem.Album -> item.photos.first().timestamp
         }
         if (ts > 0L) {
             val day = dayKeyOf(ts)

@@ -19,7 +19,7 @@ import android.database.sqlite.SQLiteOpenHelper
  * into them. The phone is the only place the plaintext exists — so the phone carries the index.
  */
 class ArchiveStore(context: Context, dbName: String = DEFAULT_DB) :
-    SQLiteOpenHelper(context.applicationContext, dbName, null, 4) {
+    SQLiteOpenHelper(context.applicationContext, dbName, null, 5) {
 
     /** One indexed message. [mediaKind] uses the MediaKind enum name, null for plain text. */
     data class Entry(
@@ -77,14 +77,32 @@ class ArchiveStore(context: Context, dbName: String = DEFAULT_DB) :
             db.execSQL("DELETE FROM meta WHERE key LIKE 'frontier|%'")
             db.execSQL("DELETE FROM meta WHERE key LIKE 'ceiling|%'")
         }
+        // v5: the direct door filed every message without its speaker. Only those rows go, and
+        // only their sessions are swept again; a Matrix index keeps everything it has.
+        if (oldVersion in 4 until 5) {
+            for (mark in listOf("complete", "frontier", "ceiling")) {
+                db.execSQL("DELETE FROM meta WHERE key IN (SELECT DISTINCT '$mark|' || room_id FROM msg WHERE sender='')")
+            }
+            db.execSQL("DELETE FROM msg_fts WHERE docid IN (SELECT rowid FROM msg WHERE sender='')")
+            db.execSQL("DELETE FROM msg WHERE sender=''")
+        }
     }
 
-    /** The index belongs to one Matrix account. A different login gets a fresh archive. */
+    /**
+     * The index belongs to one Matrix account. A different login gets a fresh archive. A file
+     * with no account on it yet is only keyed, never wiped: the legacy gateway's archive shares
+     * this file name and never writes an account, so a first Matrix sweep here deleted its
+     * saved messages.
+     */
     @Synchronized
     fun ensureAccount(userId: String) {
         val db = writableDatabase
         val current = metaGet(db, "account")
         if (current == userId) return
+        if (current == null) {
+            metaPut(db, "account", userId)
+            return
+        }
         db.beginTransaction()
         try {
             listOf("msg", "msg_fts", "saved").forEach { db.execSQL("DELETE FROM $it") }
@@ -295,11 +313,23 @@ class ArchiveStore(context: Context, dbName: String = DEFAULT_DB) :
     }
 
     companion object {
+        /**
+         * Who said it, where the wire names nobody: the direct door's rows are "user" and
+         * "assistant", with no account behind either. A Matrix id starts with "@" and a bot's
+         * name is its own, so neither can be mistaken for these.
+         */
+        const val SELF = "~me"
+        const val AGENT = "~agent"
+
+        fun speakerOf(m: chat.keryx.core.model.Message): String = m.senderId.ifBlank {
+            if (m.sender == chat.keryx.core.model.SenderType.ME) SELF else m.senderName.ifBlank { AGENT }
+        }
+
         const val DEFAULT_DB = "keryx_archive.db"
 
         /**
-         * The fleet (2.11): one index per gateway — a search on the Ascent must not answer with
-         * the Spark's sessions, and a saved message belongs to the gateway it was read on. The
+         * The fleet (2.11): one index per gateway — a search on one must not answer with
+         * another's sessions, and a saved message belongs to the gateway it was read on. The
          * pre-fleet gateway keeps the original file, so an upgrade loses nothing (Matrix shares
          * that file too, exactly as before); every gateway added since gets its own.
          */

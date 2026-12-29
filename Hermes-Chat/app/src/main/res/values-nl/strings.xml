@@ -3,9 +3,9 @@
     <string name="app_name">Keryx</string>
     <string name="shortcut_new_chat">Nieuwe chat</string>
     <string name="shortcut_new_chat_long">Een nieuwe chat starten</string>
-    <string name="shortcut_missions">Missies</string>
-    <string name="shortcut_missions_long">Het missiebord openen</string>
-    <string name="shortcut_runs">Uitvoeringen</string>
+    <string name="shortcut_missions">Taken</string>
+    <string name="shortcut_missions_long">Het takenbord openen</string>
+    <string name="shortcut_runs">Planning</string>
     <string name="shortcut_runs_long">Geplande uitvoeringen en hun rapporten</string>
     <string name="widget_description">De agent in één oogopslag: verbinding, nieuwste sessie, wat hij als laatste zei en de beurt die loopt.</string>
     <string name="note_tile_label">Notitie aan agent</string>

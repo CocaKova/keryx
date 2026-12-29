@@ -39,10 +39,18 @@ class ArchiveDelegate(
     private val _savedIds = MutableStateFlow<Set<String>>(emptySet())
     val savedIds: StateFlow<Set<String>> = _savedIds.asStateFlow()
 
+    /** Bumped by every write of [_savedIds]: a read that finishes after a newer one (or after
+     *  a room switch) is dropped, never laid over the room now open. */
+    private val savedGeneration = java.util.concurrent.atomic.AtomicLong()
+
     fun refreshSavedIds() {
         val roomId = currentRoomId() ?: return
         val store = archiveStore ?: return
-        scope.launch(Dispatchers.IO) { _savedIds.value = store.savedIds(roomId) }
+        val gen = savedGeneration.incrementAndGet()
+        scope.launch(Dispatchers.IO) {
+            val ids = store.savedIds(roomId)
+            if (gen == savedGeneration.get() && roomId == currentRoomId()) _savedIds.value = ids
+        }
     }
 
     /** Kick an index sweep of the open room. First ever run is the big backfill; later runs catch
@@ -86,16 +94,20 @@ class ArchiveDelegate(
         return withContext(Dispatchers.IO) { store.recent(roomId) }
     }
 
-    suspend fun media(): List<chat.keryx.app.data.archive.ArchiveStore.Entry> {
+    /** [room] asks one chat's list straight from the store ("Files in this chat"), so a busy
+     *  index's newest-first cap never hides an older chat's files. */
+    suspend fun media(room: String? = null): List<chat.keryx.app.data.archive.ArchiveStore.Entry> {
         val store = archiveStore ?: return emptyList()
-        val roomId = scopeRoom()
+        val roomId = room ?: scopeRoom()
         if (roomId == null && !crossSession) return emptyList()
         return withContext(Dispatchers.IO) { store.media(roomId) }
     }
 
-    suspend fun saved(): List<chat.keryx.app.data.archive.ArchiveStore.Entry> {
+    /** [room] asks one chat's list straight from the store ("Files in this chat"), so a busy
+     *  index's newest-first cap never hides an older chat's files. */
+    suspend fun saved(room: String? = null): List<chat.keryx.app.data.archive.ArchiveStore.Entry> {
         val store = archiveStore ?: return emptyList()
-        val roomId = scopeRoom()
+        val roomId = room ?: scopeRoom()
         if (roomId == null && !crossSession) return emptyList()
         return withContext(Dispatchers.IO) { store.saved(roomId) }
     }
@@ -126,7 +138,9 @@ class ArchiveDelegate(
     fun toggleSaved(message: Message, undoable: Boolean = true) {
         val store = archiveStore ?: return
         scope.launch(Dispatchers.IO) {
-            val kept = message.id in _savedIds.value
+            // Asked of the store, not the open chat's set: Saved lists every chat's keeps, and a
+            // keep from another chat is never in [_savedIds] (it only ever re-saved).
+            val kept = message.id in store.savedIds(message.roomId)
             if (kept) {
                 store.removeSaved(message.id)
             } else {
@@ -134,7 +148,7 @@ class ArchiveDelegate(
                     chat.keryx.app.data.archive.ArchiveStore.Entry(
                         eventId = message.id,
                         roomId = message.roomId,
-                        sender = message.senderId.ifBlank { message.senderName },
+                        sender = chat.keryx.app.data.archive.ArchiveStore.speakerOf(message),
                         timestamp = message.timestamp,
                         mediaKind = message.mediaKind?.name,
                         fileName = message.fileName,
@@ -147,7 +161,11 @@ class ArchiveDelegate(
                     )
                 )
             }
-            _savedIds.value = store.savedIds(message.roomId)
+            if (message.roomId == currentRoomId()) {
+                val gen = savedGeneration.incrementAndGet()
+                val ids = store.savedIds(message.roomId)
+                if (gen == savedGeneration.get() && message.roomId == currentRoomId()) _savedIds.value = ids
+            }
             val said = KeryxText.get(if (kept) R.string.app_unsaved else R.string.app_saved)
             // Un-keeping is the one that loses something; both directions get the same Undo.
             if (undoable) notice(KeryxNotice.undo(said) { toggleSaved(message, undoable = false) })
@@ -157,6 +175,7 @@ class ArchiveDelegate(
 
     /** Room switch: the bookmark state in the bubble menu belongs to the room being opened. */
     fun onRoomOpened() {
+        savedGeneration.incrementAndGet() // a read for the room left must not land after this
         _savedIds.value = emptySet()
         refreshSavedIds()
     }

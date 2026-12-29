@@ -3,9 +3,9 @@
     <string name="app_name">Keryx</string>
     <string name="shortcut_new_chat">Nouvelle discussion</string>
     <string name="shortcut_new_chat_long">Démarrer une nouvelle discussion</string>
-    <string name="shortcut_missions">Missions</string>
-    <string name="shortcut_missions_long">Ouvrir le tableau des missions</string>
-    <string name="shortcut_runs">Exécutions</string>
+    <string name="shortcut_missions">Tâches</string>
+    <string name="shortcut_missions_long">Ouvrir le tableau des tâches</string>
+    <string name="shortcut_runs">Planification</string>
     <string name="shortcut_runs_long">Exécutions planifiées et leurs rapports</string>
     <string name="widget_description">L\'agent en un coup d\'œil : connexion, dernière session, ce qu\'il a dit en dernier et le tour en cours.</string>
     <string name="note_tile_label">Note à l\'agent</string>

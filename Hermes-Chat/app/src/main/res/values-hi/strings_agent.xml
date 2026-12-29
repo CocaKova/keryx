@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="agent_gateway_title">गेटवे</string>
+    <string name="agent_gateway_title">कनेक्शन</string>
     <string name="agent_spoke_controls">कंट्रोल</string>
     <string name="agent_spoke_update">अपडेट</string>
-    <string name="agent_spoke_jobs">जॉब</string>
+    <string name="agent_spoke_jobs">शेड्यूल</string>
     <string name="agent_spoke_sessions">सेशन</string>
     <string name="agent_spoke_skills">स्किल</string>
     <string name="agent_spoke_memory">मेमोरी</string>
@@ -294,7 +294,7 @@
     <string name="agent_bot_routines_title">%1$s · रूटीन</string>
     <string name="agent_routines_empty">अभी कोई रूटीन नहीं। %1$s से उसकी चैट में एक शेड्यूल करने को कहें — \"%2$s …\" नाम का जॉब यहाँ दिखेगा और अपनी चैट हिस्ट्री में चलेगा।</string>
     <string name="agent_next_at">अगला %1$s</string>
-    <string name="agent_open_runs">रन खोलें</string>
+    <string name="agent_open_runs">शेड्यूल खोलें</string>
     <string name="agent_room_stop">रूम रोकें</string>
     <string name="agent_room_options">रूम के विकल्प</string>
     <string name="agent_room_disband">ग्रुप बंद करें</string>

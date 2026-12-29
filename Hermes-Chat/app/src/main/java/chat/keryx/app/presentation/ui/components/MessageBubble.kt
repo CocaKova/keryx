@@ -105,7 +105,7 @@ fun MessageBubble(
     message: Message,
     replyTo: Message?,
     bubbleStyle: String,
-    animationStyle: String = "Caduceus",
+    animationStyle: String = "Mascot",
     textScale: Float,
     showSender: Boolean,
     /** This bubble was announced by an [ChatRenderItem.Arrival] — it gets one light sweep as it
@@ -123,6 +123,8 @@ fun MessageBubble(
     onRetry: (() -> Unit)? = null,
     /** 2.16: a new session holding the history up to and including this message. */
     onBranch: (() -> Unit)? = null,
+    /** 3.2: make what the agent ran for this turn a one-tap button. */
+    onMakeButton: (() -> Unit)? = null,
     /** 2.16: put this message of yours back in the composer to edit and send again (the last
      *  exchange is taken back first, where the gateway allows it). */
     onEdit: (() -> Unit)? = null,
@@ -133,6 +135,9 @@ fun MessageBubble(
     /** Whether this message is kept in the Archive's Saved list; null hides the affordance. */
     kept: Boolean? = null,
     onToggleKeep: (() -> Unit)? = null,
+    /** The clock line under the message. Off for every piece of a turn but its last (3.2): one
+     *  turn, one time, the way a reply with two files reads as one reply. */
+    showFooter: Boolean = true,
     modifier: Modifier = Modifier,
 ) {
     val isMine = message.sender == SenderType.ME
@@ -150,14 +155,18 @@ fun MessageBubble(
 
     val reactions by reactionsFlow.collectAsState(initial = emptyList())
 
-    // Swipe-to-reply: pull the message LEFT and let go — a reply arrow condenses behind it on the
-    // right as you pull, haptic ticks at the commit point, then the bubble springs home. Reply is
-    // leftward for every message (mine and agent) so a rightward swipe is always free to open the
-    // left-edge navigation drawer — agent bubbles used to pull right and swallowed that gesture.
+    // Swipe-to-reply: pull the message toward the START edge (left, or right in a right-to-left
+    // language) and let go — a reply arrow condenses behind it at the end edge as you pull, haptic
+    // ticks at the commit point, then the bubble springs home. The same way for every message (mine
+    // and agent) so a swipe away from the start edge is always free to open the navigation drawer,
+    // which lives on that edge — agent bubbles used to pull the other way and swallowed that gesture.
+    // [dragX] is how far it is pulled, always positive; [toStart] turns it into screen pixels.
     val dragX = remember { Animatable(0f) }
     val dragScope = rememberCoroutineScope()
     val haptics = chat.keryx.app.presentation.ui.components.LocalKeryxHaptics.current
     val replyThresholdPx = with(LocalDensity.current) { 56.dp.toPx() }
+    val rtl = androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl
+    val toStart = if (rtl) 1f else -1f
 
     Box(modifier = modifier.fillMaxWidth()) {
         // The arrow that materializes as you pull.
@@ -179,9 +188,10 @@ fun MessageBubble(
         horizontalAlignment = if (isMine) Alignment.End else Alignment.Start,
         modifier = Modifier
             .fillMaxWidth()
-            .graphicsLayer { translationX = -dragX.value }
-            .pointerInput(message.id) {
-                // Claim the gesture ONLY once the drag proves LEFTWARD at touch slop. The old
+            .graphicsLayer { translationX = toStart * dragX.value }
+            .pointerInput(message.id, rtl) {
+                // Claim the gesture ONLY once the drag proves to head for the start edge at touch
+                // slop (leftward; rightward in a right-to-left language). The old
                 // detectHorizontalDragGestures consumed the slop-crossing event for either
                 // direction, which cancelled the drawer's own drag detector — that's why the
                 // right-swipe-to-open-drawer only landed when the finger happened to start on
@@ -190,8 +200,13 @@ fun MessageBubble(
                 awaitEachGesture {
                     val down = awaitFirstDown(requireUnconsumed = false)
                     var fired = false
+                    // The pull as this gesture last set it. The snaps below are launched, so
+                    // dragX.value can still lag a move behind: the buzz and the reply both read
+                    // this, so one never happens without the other.
+                    var pulled = dragX.value
                     fun apply(amount: Float): Float {
-                        val next = (dragX.value + -amount * 0.62f).coerceIn(0f, replyThresholdPx * 1.5f)
+                        val next = (pulled + amount * toStart * 0.62f).coerceIn(0f, replyThresholdPx * 1.5f)
+                        pulled = next
                         if (!fired && next >= replyThresholdPx) {
                             fired = true
                             haptics.commit()
@@ -200,22 +215,23 @@ fun MessageBubble(
                         return next
                     }
                     val first = awaitHorizontalTouchSlopOrCancellation(down.id) { change, overSlop ->
-                        if (overSlop < 0f) {
+                        if (overSlop * toStart > 0f) {
                             change.consume()
                             apply(overSlop)
                         }
-                        // Rightward: never consume — the drawer takes it. (If the finger later
-                        // reverses past slop leftward, this callback re-fires and we claim it.)
+                        // Away from the start edge: never consume — the drawer takes it. (If the
+                        // finger later reverses past slop toward it, this callback re-fires and we
+                        // claim it.)
                     }
                     if (first != null) {
                         horizontalDrag(first.id) { change ->
                             val next = apply(change.positionChange().x)
                             if (next > 0f) change.consume()
                         }
-                        if (dragX.value >= replyThresholdPx) onReply()
-                        dragScope.launch { dragX.animateTo(0f, spring(dampingRatio = 0.55f, stiffness = Spring.StiffnessMediumLow)) }
+                        if (pulled >= replyThresholdPx) onReply()
+                        dragScope.launch { dragX.animateTo(0f, KeryxMotion.settle) }
                     } else if (dragX.value > 0f) {
-                        dragScope.launch { dragX.animateTo(0f, spring(dampingRatio = 0.55f, stiffness = Spring.StiffnessMediumLow)) }
+                        dragScope.launch { dragX.animateTo(0f, KeryxMotion.settle) }
                     }
                 }
             }
@@ -275,13 +291,20 @@ fun MessageBubble(
                 accent2 = herald?.accent2 ?: MaterialTheme.colorScheme.tertiary,
                 heraldRim = heraldRim,
             )
-            val shape = RoundedCornerShape(
+            // Open (3.2): the agent's words sit on the page, full width, with no bubble round
+            // them; yours are a soft pill. The other styles keep their tailed bubbles.
+            val openStyle = bubbleStyle == BubbleStyles.OPEN
+            val open = openStyle && !isMine
+            val shape = if (openStyle) RoundedCornerShape(if (open) KeryxRadius.field else KeryxRadius.sheet) else RoundedCornerShape(
                 topStart = 16.dp,
                 topEnd = 16.dp,
                 bottomStart = if (isMine) 16.dp else 4.dp,
                 bottomEnd = if (isMine) 4.dp else 16.dp
             )
             val baseDensity = LocalDensity.current
+            // Held, the bubble sinks under the finger (FEEL.md "Touchable"), so the long-press menu
+            // reads as coming out of the thing you are pressing.
+            val bubblePress = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
             // The arrival's one focal beat: a single pass of light across the bubble as it first
             // composes. One-shot by construction (the Animatable never resets), and skipped
             // outright under reduced motion — an arrival still reads from the mark above it.
@@ -295,7 +318,8 @@ fun MessageBubble(
             Box {
             Box(
                 modifier = Modifier
-                    .widthIn(max = 340.dp)
+                    .then(if (open) Modifier.fillMaxWidth() else Modifier.widthIn(max = 340.dp))
+                    .keryxPressScale(bubblePress)
                     .keryxLightSweep(
                         herald?.accent ?: MaterialTheme.colorScheme.primary,
                         herald?.accent2 ?: MaterialTheme.colorScheme.tertiary,
@@ -317,18 +341,27 @@ fun MessageBubble(
                         }
                     )
                     .combinedClickable(
+                        interactionSource = bubblePress,
+                        indication = androidx.compose.material3.ripple(),
                         onClick = {},
                         // TalkBack's "double-tap and hold" names what the hold opens (2.16).
                         onLongClickLabel = stringResource(R.string.chat_bubble_hold_label),
                         onLongClick = { showReactionPicker = true },
                         onDoubleClick = { heartBloomTick++; onReact("❤️") },
                     )
-                    .padding(horizontal = 14.dp, vertical = 10.dp)
+                    .then(
+                        if (open) Modifier.padding(horizontal = KeryxSpacing.xs, vertical = KeryxSpacing.xs)
+                        else if (openStyle) Modifier.padding(horizontal = KeryxSpacing.l, vertical = KeryxSpacing.m)
+                        else Modifier.padding(horizontal = 14.dp, vertical = 10.dp)
+                    )
             ) {
                 Column {
                     if (replyTo != null) ReplyQuote(replyTo, appearance.textColor, onClick = onQuoteClick)
                     val mediaKind = message.mediaKind
-                    if (mediaKind != null) {
+                    if (message.outputs.isNotEmpty()) {
+                        // The files the turn's tools wrote (3.2), handed over without being asked.
+                        TurnOutputsRow(message.outputs, appearance.textColor, message.roomId)
+                    } else if (mediaKind != null) {
                         MessageMedia(
                             loadKey = message.id,
                             kind = mediaKind,
@@ -390,7 +423,7 @@ fun MessageBubble(
                 val bloom = remember(heartBloomTick) { Animatable(0f) }
                 LaunchedEffect(heartBloomTick, bloomReduced) {
                     if (bloomReduced) bloom.snapTo(1f)
-                    else bloom.animateTo(1f, tween(650, easing = LinearOutSlowInEasing))
+                    else bloom.animateTo(1f, KeryxMotion.glide)
                 }
                 if (bloom.value < 1f) {
                     Text(
@@ -416,6 +449,7 @@ fun MessageBubble(
             val copySnack = LocalKeryxSnack.current
             val copiedWord = stringResource(R.string.chat_copied)
             ReactionPickerRow(
+                fromEnd = isMine,
                 onPick = { emoji -> showReactionPicker = false; onReact(emoji) },
                 onReply = { showReactionPicker = false; onReply() },
                 onCopy = {
@@ -434,6 +468,7 @@ fun MessageBubble(
                 onUndoTurn = onUndoTurn?.let { { showReactionPicker = false; confirmUndo = true } },
                 onRetry = onRetry?.let { r -> { showReactionPicker = false; r() } },
                 onBranch = onBranch?.let { b -> { showReactionPicker = false; b() } },
+                onMakeButton = onMakeButton?.let { m -> { showReactionPicker = false; m() } },
                 onSelect = if (message.content.isNotBlank()) ({ showReactionPicker = false; selectOpen = true }) else null,
                 onEdit = onEdit?.let { e -> { showReactionPicker = false; e() } },
                 onSpeak = onSpeak?.let { speak -> { showReactionPicker = false; speak() } },
@@ -496,7 +531,7 @@ fun MessageBubble(
             ReactionChips(reactions, isMine, onReact)
         }
 
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 3.dp, start = 4.dp, end = 4.dp)) {
+        if (showFooter || speaking) Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 3.dp, start = 4.dp, end = 4.dp)) {
             if (message.timestamp > 0L) {
                 // ⚠️ The secondary ink is tuned to land at 5.24:1 on parchment — there is no
                 // headroom in it. `alpha = 0.7f` spent headroom it did not have and put the
@@ -577,7 +612,7 @@ private fun ReplyQuote(replyTo: Message, textColor: Color, onClick: (() -> Unit)
     Row(
         modifier = Modifier
             .padding(bottom = 6.dp)
-            .clip(RoundedCornerShape(8.dp))
+            .clip(RoundedCornerShape(KeryxRadius.chip))
             .background(accent.copy(alpha = 0.10f))
             .then(if (onClick != null) Modifier.clickable(onClickLabel = stringResource(R.string.chat_go_to_quoted)) { onClick() } else Modifier)
             .height(IntrinsicSize.Min),
@@ -611,7 +646,7 @@ private fun ReactionChips(reactions: List<MessageReaction>, isMine: Boolean, onR
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier
-                    .clip(RoundedCornerShape(12.dp))
+                    .clip(RoundedCornerShape(KeryxRadius.field))
                     .background(bg)
                     .clickable(onClickLabel = if (r.mine) stringResource(R.string.chat_reaction_take_back) else stringResource(R.string.chat_reaction_add)) { onReact(r.emoji) }
                     .padding(horizontal = 8.dp, vertical = 3.dp),
@@ -634,6 +669,8 @@ private fun ReactionChips(reactions: List<MessageReaction>, isMine: Boolean, onR
 @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 private fun ReactionPickerRow(
+    /** The message sits at the end edge (yours): the menu grows from that side. */
+    fromEnd: Boolean = false,
     onPick: (String) -> Unit,
     onReply: () -> Unit,
     onCopy: () -> Unit,
@@ -642,6 +679,7 @@ private fun ReactionPickerRow(
     onUndoTurn: (() -> Unit)? = null,
     onRetry: (() -> Unit)? = null,
     onBranch: (() -> Unit)? = null,
+    onMakeButton: (() -> Unit)? = null,
     onEdit: (() -> Unit)? = null,
     onSelect: (() -> Unit)? = null,
     onSpeak: (() -> Unit)? = null,
@@ -656,8 +694,9 @@ private fun ReactionPickerRow(
         onDismissRequest = onDismiss,
         properties = androidx.compose.ui.window.PopupProperties(focusable = true),
     ) {
-        // Dream reveal: the bar blooms up from its lower edge with a soft spring + fade, rather than
-        // snapping in like a stock menu. Each emoji then settles in with a gentle staggered scale.
+        // The menu comes out of the message: it unfolds from the corner where it meets the bubble
+        // it was held on, on the settle spring, rather than snapping in like a stock menu. Each
+        // emoji is then dealt in with a small stagger. Under reduced motion it simply appears.
         val visible = remember { MutableTransitionState(false).apply { targetState = true } }
         val accent = MaterialTheme.colorScheme.primary
         val accent2 = MaterialTheme.colorScheme.tertiary
@@ -666,16 +705,16 @@ private fun ReactionPickerRow(
         val reduced by chat.keryx.app.presentation.ui.components.rememberReducedMotion()
         AnimatedVisibility(
             visibleState = visible,
-            enter = fadeIn(animationSpec = tween(180)) +
+            enter = if (reduced) EnterTransition.None else fadeIn(KeryxMotion.settle) +
                 scaleIn(
+                    animationSpec = KeryxMotion.settle,
                     initialScale = 0.82f,
-                    transformOrigin = TransformOrigin(0.15f, 1f),
-                    animationSpec = spring(dampingRatio = 0.62f, stiffness = Spring.StiffnessMediumLow),
+                    transformOrigin = TransformOrigin(if (fromEnd) 0.85f else 0.15f, 0f),
                 ),
-            exit = fadeOut(tween(120)) + scaleOut(targetScale = 0.9f),
+            exit = keryxVanish(),
         ) {
             Surface(
-                shape = RoundedCornerShape(22.dp),
+                shape = RoundedCornerShape(KeryxRadius.sheet),
                 // Solid (2.19.1): at 92% the bubble under it read through the labels.
                 color = MaterialTheme.colorScheme.surface,
                 shadowElevation = 10.dp,
@@ -686,7 +725,7 @@ private fun ReactionPickerRow(
                         brush = Brush.verticalGradient(
                             listOf(accent.copy(alpha = 0.45f), accent2.copy(alpha = 0.22f)),
                         ),
-                        shape = RoundedCornerShape(22.dp),
+                        shape = RoundedCornerShape(KeryxRadius.sheet),
                     ),
             ) {
                 // Two stacked rows (2.11.9): the emoji strip over the action strip, hairline
@@ -706,7 +745,7 @@ private fun ReactionPickerRow(
                         if (!reduced) LaunchedEffect(i) { kotlinx.coroutines.delay(40L * i); shown = true }
                         val scale by animateFloatAsState(
                             targetValue = if (shown) 1f else 0.4f,
-                            animationSpec = spring(dampingRatio = 0.5f, stiffness = Spring.StiffnessMedium),
+                            animationSpec = KeryxMotion.float,
                             label = "emoji_pop",
                         )
                         Text(
@@ -714,7 +753,7 @@ private fun ReactionPickerRow(
                             fontSize = KeryxType.display,
                             modifier = Modifier
                                 .graphicsLayer { scaleX = scale; scaleY = scale; alpha = scale.coerceIn(0f, 1f) }
-                                .clip(RoundedCornerShape(8.dp))
+                                .clip(RoundedCornerShape(KeryxRadius.chip))
                                 .clickable(onClickLabel = stringResource(R.string.chat_react)) { onPick(emoji) }
                                 .padding(4.dp),
                         )
@@ -763,6 +802,9 @@ private fun ReactionPickerRow(
                     if (onBranch != null) {
                         PickerAction(KeryxGlyphs.GitBranch, stringResource(R.string.chat_action_branch), stringResource(R.string.chat_action_branch_desc), primary, onBranch)
                     }
+                    if (onMakeButton != null) {
+                        PickerAction(KeryxGlyphs.Play, stringResource(R.string.btn32_action), stringResource(R.string.btn32_make), primary, onMakeButton)
+                    }
                     if (onUndoTurn != null) {
                         PickerAction(androidx.compose.material.icons.Icons.AutoMirrored.Filled.Undo, stringResource(R.string.chat_action_undo), stringResource(R.string.chat_action_undo_desc), danger, onUndoTurn)
                     }
@@ -789,7 +831,7 @@ private fun PickerAction(
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier
             .width(58.dp)
-            .clip(RoundedCornerShape(10.dp))
+            .clip(RoundedCornerShape(KeryxRadius.chip))
             .clickable(onClickLabel = description, onClick = onClick)
             .padding(vertical = 6.dp),
     ) {

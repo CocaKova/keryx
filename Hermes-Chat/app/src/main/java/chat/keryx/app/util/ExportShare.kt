@@ -35,6 +35,7 @@ suspend fun shareExport(context: Context, file: SessionExportDelegate.ExportFile
         addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
     }
     context.startActivity(
+        // feel: sharing an export out is the point
         Intent.createChooser(send, context.getString(R.string.app_share_named, staged.name)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
     )
     true

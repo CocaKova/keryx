@@ -29,7 +29,7 @@
     <string name="app_link_ok">Hermes Link 正常 — %1$s</string>
     <string name="app_link_failed">Hermes Link 失敗：%1$s</string>
     <string name="app_connection_error">連線錯誤</string>
-    <string name="app_link_up_api_down">Hermes Link 已連線，但它背後的 Hermes API 伺服器沒有在執行，所以無法載入任務和執行。請在 ~/.hermes/.env 中設定 API_SERVER_ENABLED=true 和 API_SERVER_KEY，然後重新啟動閘道。</string>
+    <string name="app_link_up_api_down">Hermes Link 已連線，但它背後的 Hermes API 伺服器沒有在執行，所以無法載入任務和排程。請在 ~/.hermes/.env 中設定 API_SERVER_ENABLED=true 和 API_SERVER_KEY，然後重新啟動閘道。</string>
 
     <string name="app_pinned">已釘選</string>
     <string name="app_pinned_named">已釘選「%1$s」</string>
@@ -131,11 +131,13 @@
     <string name="app_export_unreadable">匯出的內容無法讀取。</string>
 
     <string name="app_unsaved">已從收藏中移除</string>
-    <string name="app_saved">已收藏 — 可以在封存中找到</string>
+    <string name="app_saved">已收藏 — 可以在搜尋中找到</string>
     <string name="app_pet_adopt_failed">無法領養 %1$s</string>
 
     <string name="app_channel_messages">訊息</string>
     <string name="app_channel_messages_desc">來自你的 Hermes 代理和聊天室的新訊息</string>
+    <string name="app_channel_messages_locked">訊息（應用程式鎖定已開啟）</string>
+    <string name="app_channel_messages_locked_desc">應用程式鎖定開啟時的新訊息。鎖定畫面只顯示誰傳來的，不顯示內容。</string>
     <string name="app_notify_you">你</string>
     <string name="app_notify_title_failed">%1$s · 回合失敗</string>
     <string name="app_notify_reply">回覆</string>
@@ -224,49 +226,42 @@
     <string name="app_tour_lenses_text">把清單篩選成等你處理、正在執行或未讀的工作階段。</string>
     <string name="app_tour_missions_title">任務</string>
     <string name="app_tour_missions_text">把較長的工作以看板卡片的形式交給代理。它會一一處理，需要你的時候會來問你。</string>
-    <string name="app_tour_runs_title">執行</string>
+    <string name="app_tour_runs_title">排程</string>
     <string name="app_tour_runs_text">排程工作，以及每次執行的結果。</string>
     <string name="app_tour_bots_title">機器人</string>
     <string name="app_tour_bots_text">你的代理的其他設定檔。每個都有自己的記憶、技能和聊天。</string>
-    <string name="app_tour_archive_title">封存</string>
+    <string name="app_tour_archive_title">搜尋</string>
     <string name="app_tour_archive_text">說過的一切都在這裡，可以在手機上搜尋，即使閘道離線也沒問題。</string>
-    <string name="app_tour_gateway_title">你的閘道</string>
-    <string name="app_tour_gateway_text_demo">連上你自己的 Hermes 後，這裡會顯示連線、模型和版本。你剛才看到的一切在真正的閘道上都一樣：連線你的閘道就能開始使用。</string>
-    <string name="app_tour_gateway_text">連線、模型和 Hermes 版本。輕觸即可前往閘道；齒輪會開啟設定，導覽也在那裡。</string>
-    <string name="app_tour_gateway_text_direct">連線、模型和 Hermes 版本。輕觸即可前往閘道；齒輪會開啟設定，導覽也在那裡。有不只一個 Hermes 嗎？新增後就能在這裡切換。</string>
+    <string name="app_tour_gateway_title">你的連線</string>
+    <string name="app_tour_gateway_text_demo">連上你自己的 Hermes 後，這裡會顯示連線和模型。你剛才看到的一切在真正的閘道上都一樣：連線你的閘道就能開始使用。</string>
+    <string name="app_tour_gateway_text">你的代理及其連線。點這裡開啟它的頁面；設定在底部欄中，本導覽也在那裡。</string>
+    <string name="app_tour_gateway_text_direct">連線和模型。點這裡開啟你的代理的頁面；設定在底部欄中，本導覽也在那裡。有不只一個 Hermes 嗎？新增後就能在這裡切換。</string>
     <string name="app_tour_cta_connect">連線到你的閘道</string>
     <string name="app_tour_cta_add_gateway">新增閘道</string>
 
-    <string name="app_whatsnew_title">Keryx 3.0 新功能</string>
+    <string name="app_whatsnew_title">Keryx 3.2 新功能</string>
     <string name="app_whatsnew_text">快速看看有哪些改變。想略過也可以：它一直都在 設定 › 關於 中。</string>
-    <string name="app_whatsnew_point_title">問問東西在哪裡</string>
-    <string name="app_whatsnew_point_text">問代理「我的排程工作在哪裡？」，它就能直接在手機上指給你看。你的閘道需要 keryx-stream 0.6 以上版本。</string>
-    <string name="app_whatsnew_memory_title">聊天記憶</string>
-    <string name="app_whatsnew_memory_text">模型旁邊的圓環現在會顯示這個聊天還能容納幾則回覆，而且只在需要時才顯示。輕觸即可查看是什麼佔用了空間。</string>
-    <string name="app_whatsnew_drawer_title">重新設計的側邊選單</string>
-    <string name="app_whatsnew_drawer_text_direct">每個聊天都有自己的顏色和標記，圓環會標出正在工作的聊天，而這些篩選器可以把清單縮小到需要你處理的項目。</string>
-    <string name="app_whatsnew_drawer_text">每個聊天都有自己的顏色和標記，圓環會標出正在工作的聊天。</string>
-    <string name="app_whatsnew_cards_title">淺顯易懂的卡片</string>
-    <string name="app_whatsnew_cards_text">任務卡片現在一打開就會顯示目前的進展和下一步要做的事。技術細節仍在「詳細資料」底下。</string>
-    <string name="app_whatsnew_look_title">外觀與更新</string>
-    <string name="app_whatsnew_look_text_direct">設定 › 外觀 中有新的思考樣式，以及五種切換聊天的方式。搭配較新的 keryx-stream，閘道的「更新」面板可以選擇 Stable 或 Edge 版本。要新增另一個 Hermes，請在它上面執行 hermes keryx pair 並掃描配對碼。</string>
-    <string name="app_whatsnew_look_text">設定 › 外觀 中有新的思考樣式，以及五種切換聊天的方式。導覽和各頁面的提示都在 設定 › 關於 中。</string>
-    <string name="app_whatsnew_more_text">各個頁面會記住你看到哪裡，繞到別處後有個小標籤帶你回去。鎖定技能後，代理就無法修改它。淺色和深色模式各自保留自己的顏色。</string>
-    <string name="app_whatsnew_more_title">小改進</string>
-    <string name="app_whatsnew_board_text">卡片現在按欄排放，左右滑動切換，而且你可以擁有多個看板。</string>
-    <string name="app_whatsnew_board_title">看板上的任務</string>
-    <string name="app_tour_bot_lights_text">輕觸機器人開啟它的聊天，長按可管理它。呼吸的光環表示它正在工作。</string>
+    <string name="app_whatsnew_text_direct">Keryx 可以搭配 Hermes 1.0 使用，大多數頁面不再需要在 Hermes 上另外安裝任何東西。以下快速看看其他改變；它一直都在 設定 › 關於 中。</string>
+    <string name="app_whatsnew_open_title">回覆直接顯示在頁面上</string>
+    <string name="app_whatsnew_open_text">如果你從沒選過樣式，回覆現在會不帶泡泡地直接顯示在頁面上，代理工作時會顯示它自己的臉。選過的樣式維持不變。兩項都在 設定 › 外觀 中：「泡泡樣式」和「載入動畫」。</string>
+    <string name="app_whatsnew_under_title">檔案和助手</string>
+    <string name="app_whatsnew_under_text">代理產生的圖片、網頁和 3D 模型會自動顯示在它的回覆下方。它派出的助手也會顯示在那裡：輕觸其中一個，即可查看它在做什麼。「助手團」會列出所有助手，只要有助手在工作，就能在側邊選單中找到它。</string>
+    <string name="app_whatsnew_buttons_title">你自己的按鈕</string>
+    <string name="app_whatsnew_buttons_text">長按你提過的要求，再輕觸「按鈕」，之後不用代理也能再次執行。要開啟你的按鈕，請長按模型名稱旁的小臉。</string>
+    <string name="app_whatsnew_names_title">新名稱</string>
+    <string name="app_whatsnew_names_text">「執行」現在叫「排程」，「封存」叫「搜尋」，「船塢」叫「程式碼」，「閘道」叫「連線」。長按清單中的一列，可以看到還能對它做什麼。</string>
+    <string name="app_tour_bot_lights_text">輕觸機器人開啟它的聊天，長按可管理它。正在工作的排在前面。</string>
     <string name="app_tour_bot_lights_title">你的機器人</string>
 
     <string name="app_hint_missions_title">任務</string>
     <string name="app_hint_missions_text">較長的工作會以卡片的形式放在這裡。代理會接手並一一處理，需要你的卡片會移到最上方。輕觸 + 即可分派一項。</string>
-    <string name="app_hint_runs_title">執行</string>
+    <string name="app_hint_runs_title">排程</string>
     <string name="app_hint_runs_text">按排程進行的工作，例如晨間簡報或夜間檢查。每次執行的結果都會出現在這裡。跟代理說一聲，它就能幫你設定。</string>
     <string name="app_hint_bots_title">機器人</string>
     <string name="app_hint_bots_text">每個機器人都是你的 Hermes 的一個設定檔，有自己的記憶、技能和聊天。開啟一個來跟它對話，或把幾個放進群組聊天。</string>
-    <string name="app_hint_gateway_title">你的閘道</string>
-    <string name="app_hint_gateway_text">你連線的 Hermes 運作狀況如何，以及它背後有什麼：模型與設定、工作、技能、記憶和工具。</string>
-    <string name="app_hint_tapin_title">Tap-In</string>
+    <string name="app_hint_gateway_title">你的連線</string>
+    <string name="app_hint_gateway_text">你連線的 Hermes 運作狀況如何，以及它背後有什麼：模型與設定、排程、技能、記憶和工具。</string>
+    <string name="app_hint_tapin_title">觀看工作過程</string>
     <string name="app_hint_tapin_text">全螢幕觀看代理工作：它在想什麼、執行了哪些工具、派出了哪些幫手。你也可以在這裡引導它。</string>
     <string name="app_hint_artifact_title">代理製作的頁面</string>
     <string name="app_hint_artifact_text">代理撰寫的報告、草圖和頁面都會在手機上的這裡開啟。用上方的按鈕儲存或分享。</string>
@@ -282,4 +277,54 @@
     <string name="app_bulk_restored">已還原：%1$d</string>
     <string name="app_bulk_deleted">已刪除：%1$d</string>
     <string name="app_bulk_failed">%1$d 個未完成。%2$s</string>
+    <string name="app_crew_followed_up">已向%1$s追問——回覆會出現在這個聊天裡</string>
+    <string name="app_crew_paused">新幫手暫停派出。正在工作的幫手會完成手上的任務。</string>
+    <string name="app_crew_unpaused">可以再次派出新幫手</string>
+    <plurals name="app_crew_landed">
+        <item quantity="other">%d 個幫手已完成</item>
+    </plurals>
+    <string name="app_crew_landed_failed">%1$s · %2$d 個失敗</string>
+    <string name="app_helper_refine_goal">正在完善記憶與技能</string>
+    <plurals name="h37_helpers">
+        <item quantity="other">%d 個助手</item>
+    </plurals>
+    <plurals name="h37_helpers_working">
+        <item quantity="other">%d 個助手在工作</item>
+    </plurals>
+    <plurals name="h37_steps">
+        <item quantity="other">%d 步</item>
+    </plurals>
+    <string name="h37_done">%d 個完成</string>
+    <string name="h37_review">審閱</string>
+    <string name="h37_fan_out">點按展開</string>
+    <string name="h37_braid_again">重新編起</string>
+    <string name="h37_picked_up">已重新接手</string>
+    <string name="h37_crew">助手團</string>
+    <string name="h37_unfold">點按展開</string>
+    <string name="h37_ask_more">繼續追問</string>
+    <string name="h37_asked">已問 %1$s：%2$s</string>
+    <string name="h37_asked_helper">一個助手</string>
+    <string name="h37_crew_pause">暫停新助手</string>
+    <string name="h37_crew_pause_sub">執行中的會完成工作</string>
+    <string name="h37_crew_empty">現在沒有助手在工作。</string>
+    <string name="h37_crew_untitled">一個對話</string>
+    <string name="h37_crew_working">%d 個工作中</string>
+    <string name="h37_crew_waiting">%d 個等待中</string>
+    <string name="h37_crew_waits">正在等待它的助手</string>
+    <string name="h37_crew_stop_all">停止所有助手</string>
+    <string name="h37_crew_stop_all_sub">會先詢問</string>
+    <string name="h37_crew_stop_all_body">每個助手都會停在目前的位置。派出它們的聊天會用目前已有的內容繼續。</string>
+    <string name="h37_crew_stopped_all">已停止所有助手</string>
+    <string name="h37_crew_read">閱讀</string>
+    <string name="h37_crew_done_in">花了 %1$s 完成</string>
+    <string name="h37_crew_open_chat">開啟完整聊天</string>
+    <string name="h37_crew_no_answer">它沒有留下書面答覆。</string>
+    <string name="h37_crew_stop_all_title">要停止所有助手嗎？</string>
+    <string name="h37_crew_stopped_some">已停止 %2$d 個助手中的 %1$d 個。其餘的已經完成，或屬於其他應用程式。</string>
+    <string name="app_mission_done">任務完成</string>
+    <string name="app_mission_blocked">任務受阻，等你處理</string>
+    <string name="app_mission_paused">任務已暫停</string>
+    <string name="app_mission_gave_up">任務已放棄</string>
+    <string name="app_mission_blocked_ask">任務受阻，需要你提供一些東西</string>
+    <string name="widget_locked_open">已鎖定 · 開啟 Keryx 閱讀</string>
 </resources>

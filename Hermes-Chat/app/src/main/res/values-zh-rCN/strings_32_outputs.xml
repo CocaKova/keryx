@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="outputs32_more">还有 %1$d 个</string>
+    <string name="outputs32_triangles">%1$s 个三角形</string>
+    <string name="outputs32_model_cd">3D 模型 %1$s</string>
+    <string name="outputs32_model_unreadable">无法读取此模型</string>
+    <string name="outputs32_tap_to_play">点按播放</string>
+    <string name="outputs32_fetching">正在获取…</string>
+    <string name="outputs32_too_big">文件太大，无法预览</string>
+</resources>

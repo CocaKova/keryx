@@ -147,6 +147,7 @@ suspend fun shareMedia(context: Context, bytes: ByteArray, fileName: String, kin
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
         context.startActivity(
+            // feel: sharing out is the point
             Intent.createChooser(intent, context.getString(R.string.app_share)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         )
         true

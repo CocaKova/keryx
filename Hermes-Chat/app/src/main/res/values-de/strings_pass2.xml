@@ -24,7 +24,7 @@
     <string name="p2_story_stopped">%1$s hatte ein Problem und hat aufgehört</string>
     <string name="p2_story_working">%1$s arbeitet daran</string>
     <string name="p2_story_last_sign">letztes Lebenszeichen %1$s</string>
-    <string name="p2_story_waiting_dependency">Wartet, bis eine andere Mission fertig ist</string>
+    <string name="p2_story_waiting_dependency">Wartet, bis eine andere Aufgabe fertig ist</string>
     <string name="p2_story_paused_moment">Kurz pausiert. Geht von selbst weiter</string>
     <string name="p2_story_paused">Pausiert</string>
     <string name="p2_story_ready">Bereit. %1$s übernimmt sie als Nächstes</string>
@@ -52,7 +52,7 @@
     <string name="p2_story_ev_timed_out">Zeit abgelaufen</string>
     <string name="p2_story_ev_gave_up">Nach mehreren Versuchen aufgegeben</string>
     <string name="p2_story_ev_reclaimed">Gestoppt und wieder eingereiht</string>
-    <string name="p2_story_ev_dependency">Wartet auf eine andere Mission</string>
+    <string name="p2_story_ev_dependency">Wartet auf eine andere Aufgabe</string>
     <string name="p2_story_ev_assigned">Übergeben</string>
     <string name="p2_story_ev_commented">Notiz hinzugefügt</string>
     <string name="p2_story_ev_edited">Bearbeitet</string>
@@ -153,7 +153,7 @@
     <string name="p2_core_effort_ultra">Ultra</string>
     <string name="p2_core_err_generic">Bei der Verbindung zum Gateway ist etwas schiefgegangen.</string>
     <string name="p2_core_err_404">Das Gateway bietet das nicht an (HTTP 404). Es braucht das Plugin keryx-stream; prüf, ob es aktiviert ist und deine Hermes-Link-URL darauf zeigt.</string>
-    <string name="p2_core_err_auth">Das Gateway hat die Anmeldung abgewiesen (HTTP %1$d). Melde dich unter Einstellungen → Gateways neu an.</string>
+    <string name="p2_core_err_auth">Das Gateway hat die Anmeldung abgewiesen (HTTP %1$d). Melde dich unter Einstellungen → Verbindung neu an.</string>
     <string name="p2_core_err_server">Das Gateway hatte einen Fehler (HTTP %1$d). Sein Log sagt, was passiert ist.</string>
     <string name="p2_core_err_no_host">Gateway nicht gefunden. Prüf deine Verbindung (und Tailscale, falls du es nutzt).</string>
     <string name="p2_core_err_refused">Das Gateway antwortet nicht. Läuft Hermes?</string>

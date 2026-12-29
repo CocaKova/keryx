@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="btn32_worked_out">エージェントが見つけたこと</string>
+    <string name="btn32_acts_on">対象</string>
+    <string name="btn32_knows">%1$s か %2$s かを判別</string>
+    <string name="btn32_turns_into">%2$s のときは %1$s に変わる</string>
+    <string name="btn32_while">%1$s のとき</string>
+    <string name="btn32_how_checks">状態の確かめ方</string>
+    <string name="ring32_open">あなたのボタン</string>
+    <string name="ring32_more">その他</string>
+    <string name="ring32_more_all">すべてのボタン</string>
+    <string name="ring32_hint_drag">ボタンまでスライドして離す</string>
+    <string name="ring32_hint_tap">ボタンをタップして実行</string>
+    <string name="ring32_let_go">離すと実行</string>
+    <string name="ring32_let_go_more">離すとすべて表示</string>
+    <string name="ring32_running">実行中…</string>
+    <string name="ring32_tap_close">どこかをタップして閉じる</string>
+    <string name="ring32_checking">確認中…</string>
+    <string name="ring32_age_now">たった今</string>
+    <string name="ring32_age_min">%1$d 分前</string>
+    <string name="ring32_age_h">%1$d 時間前</string>
+    <string name="ring32_age_d">%1$d 日前</string>
+    <string name="ring32_find">ボタンを探す</string>
+    <string name="ring32_back">リングに戻る</string>
+    <string name="ring32_other">その他</string>
+    <string name="ring32_on_ring">リングにあります</string>
+    <string name="ring32_footer">リングにあります。ボタンを長押しするとリングに残せます。</string>
+    <string name="ring32_keep">リングに残す</string>
+    <string name="ring32_unkeep">リングから外す</string>
+    <string name="ring32_edit">名前の変更または削除</string>
+    <string name="ring32_becomes">%2$s のときは %1$s に変わる</string>
+    <string name="ring32_no_match">一致するボタンはありません</string>
+</resources>

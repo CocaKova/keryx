@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="h1_err_context_full_title">Deze chat is te lang</string>
+    <string name="h1_err_context_full_body">Deze chat is te lang voor het model. Comprimeer hem om verder te gaan, of begin een nieuwe chat.</string>
+    <string name="h1_err_truncated_title">Het antwoord werd afgebroken</string>
+    <string name="h1_err_truncated_body">Het antwoord bereikte de lengtelimiet van het model en stopte halverwege.</string>
+    <string name="h1_err_rate_limited_title">Te veel verzoeken</string>
+    <string name="h1_err_rate_limited_body">De aanbieder van het model vroeg om een pauze. Probeer het zo opnieuw.</string>
+    <string name="h1_err_provider_down_title">Het model is bezet</string>
+    <string name="h1_err_provider_down_body">De server van het model reageert op dit moment niet.</string>
+    <string name="h1_err_network_title">De verbinding viel weg</string>
+    <string name="h1_err_network_body">Hermes verloor halverwege de verbinding met het model.</string>
+    <string name="h1_err_tls_title">De verbinding is niet vertrouwd</string>
+    <string name="h1_err_tls_body">Hermes kon het certificaat van de modelserver niet controleren en heeft daarom geen verbinding gemaakt.</string>
+    <string name="h1_err_auth_title">Log opnieuw in</string>
+    <string name="h1_err_auth_body">De aanbieder van het model accepteerde de aanmelding of sleutel niet.</string>
+    <string name="h1_err_billing_title">Tegoed op</string>
+    <string name="h1_err_billing_body">Dit account heeft geen tegoed meer voor dit model.</string>
+    <string name="h1_err_usage_window_title">Gebruikslimiet bereikt</string>
+    <string name="h1_err_usage_window_body">De limiet van dit abonnement is voor nu op. Hij wordt vanzelf weer aangevuld.</string>
+    <string name="h1_err_free_tier_title">Het gratis abonnement kon niet helpen</string>
+    <string name="h1_err_free_tier_body">Het gratis abonnement kon dit verzoek niet aannemen.</string>
+    <string name="h1_err_model_unavailable_title">Dit model is niet beschikbaar</string>
+    <string name="h1_err_model_unavailable_body">De modelnaam klopt niet, of dit account kan het model niet gebruiken.</string>
+    <string name="h1_err_policy_blocked_title">Het verzoek werd geblokkeerd</string>
+    <string name="h1_err_policy_blocked_body">Een beleidsregel onderweg naar het model weigerde dit verzoek.</string>
+    <string name="h1_err_bad_response_title">Het antwoord was onbegrijpelijk</string>
+    <string name="h1_err_bad_response_body">Het model stuurde iets terug waar Hermes niets mee kon.</string>
+    <string name="h1_err_session_busy_title">Nog bezig</string>
+    <string name="h1_err_session_busy_body">Deze chat was nog met iets anders bezig.</string>
+    <string name="h1_err_session_unconfirmed_title">Niet zeker of het is aangekomen</string>
+    <string name="h1_err_session_unconfirmed_body">Je bericht staat misschien al in de wachtrij. Wacht even voordat je het opnieuw stuurt.</string>
+    <string name="h1_err_session_not_owned_title">Deze chat hoort ergens anders</string>
+    <string name="h1_err_session_not_owned_body">Een andere Hermes beheert deze chat, dus hij kan hier niet verder.</string>
+    <string name="h1_err_cron_read_only_title">Deze chat hoort bij een geplande job</string>
+    <string name="h1_err_cron_read_only_body">Alleen de job zelf draait hier. Ga verder in een nieuwe chat.</string>
+    <string name="h1_err_read_only_title">Deze chat is alleen-lezen</string>
+    <string name="h1_err_read_only_body">Deze chat kun je lezen, maar niet voortzetten.</string>
+    <string name="h1_err_workspace_missing_title">De map van de chat is weg</string>
+    <string name="h1_err_workspace_missing_body">De map waarin deze chat werkt is verplaatst of verwijderd.</string>
+    <string name="h1_err_credentials_changed_title">De sleutel is veranderd</string>
+    <string name="h1_err_credentials_changed_body">De sleutel waarmee deze chat begon is veranderd. Een nieuwe chat gebruikt de huidige.</string>
+    <string name="h1_err_local_runtime_down_title">Het lokale model draait niet</string>
+    <string name="h1_err_local_runtime_down_body">Het model op deze machine is gestopt of start nog op.</string>
+    <string name="h1_err_agent_init_title">De agent kon niet starten</string>
+    <string name="h1_err_agent_init_body">Hermes kon de agent voor deze beurt niet starten.</string>
+    <string name="h1_err_disk_full_title">De schijf is vol</string>
+    <string name="h1_err_disk_full_body">De machine waarop Hermes draait heeft geen ruimte meer.</string>
+    <string name="h1_err_no_reply_title">Geen antwoord ontvangen</string>
+    <string name="h1_err_no_reply_body">De beurt eindigde zonder dat er een antwoord op deze telefoon aankwam.</string>
+    <string name="h1_err_unknown_title">Er ging iets mis</string>
+    <string name="h1_err_unknown_body">Deze beurt is niet afgerond.</string>
+
+    <string name="h1_fix_compress">Comprimeren</string>
+    <string name="h1_fix_continue">Doorgaan</string>
+    <string name="h1_fix_retry">Opnieuw</string>
+    <string name="h1_fix_new_chat">Nieuwe chat</string>
+    <string name="h1_fix_sign_in">Inloggen</string>
+    <string name="h1_fix_choose_model">Kies een model</string>
+    <string name="h1_fix_wait_until">Opnieuw proberen om %1$s</string>
+    <string name="h1_details">Details</string>
+
+    <string name="h1_refused_notice">Het veiligheidsfilter weigerde dit bericht, dus het model heeft het nooit gezien.</string>
+
+    <string name="h1_approval_access">Toegang tot map</string>
+    <string name="h1_approval_network">Toegang tot site</string>
+    <string name="h1_approval_access_read">De agent wil de bestanden in deze map lezen.</string>
+    <string name="h1_approval_access_read_write">De agent wil de bestanden in deze map lezen en wijzigen.</string>
+    <string name="h1_approval_network_body">De agent wil deze site bereiken.</string>
+    <string name="h1_approval_reason_hint">Waarom niet? (optioneel)</string>
+
+    <string name="h1_queue_paused">Berichten in de wachtrij gepauzeerd</string>
+    <string name="h1_queue_resume">Hervatten</string>
+    <string name="h1_queue_resume_failed">Kon de wachtrij niet hervatten: %1$s</string>
+
+    <string name="h1_cron_bar">Deze chat hoort bij een geplande job.</string>
+    <string name="h1_cron_continue">Verder in een nieuwe chat</string>
+    <string name="h1_cron_sheet_body">De nieuwe chat begint met het verslag van deze run.</string>
+    <string name="h1_cron_note_hint">Notitie toevoegen (optioneel)</string>
+    <string name="h1_cron_go">Doorgaan</string>
+    <string name="h1_cron_failed">Kon de nieuwe chat niet starten: %1$s</string>
+
+    <plurals name="h1_worked_seconds">
+        <item quantity="one">%d s gewerkt</item>
+        <item quantity="other">%d s gewerkt</item>
+    </plurals>
+    <plurals name="h1_worked_minutes">
+        <item quantity="one">%d min gewerkt</item>
+        <item quantity="other">%d min gewerkt</item>
+    </plurals>
+    <plurals name="h1_worked_steps">
+        <item quantity="one">%d stap doorlopen</item>
+        <item quantity="other">%d stappen doorlopen</item>
+    </plurals>
+    <string name="h1_fold_open">Stappen tonen</string>
+    <string name="h1_fold_close">Stappen verbergen</string>
+
+    <plurals name="h1_config_problems">
+        <item quantity="one">config.yaml heeft %d probleem</item>
+        <item quantity="other">config.yaml heeft %d problemen</item>
+    </plurals>
+    <plurals name="h1_config_errors">
+        <item quantity="one">%d fout</item>
+        <item quantity="other">%d fouten</item>
+    </plurals>
+    <plurals name="h1_config_warnings">
+        <item quantity="one">%d waarschuwing</item>
+        <item quantity="other">%d waarschuwingen</item>
+    </plurals>
+    <string name="h1_config_error">Fout</string>
+    <string name="h1_config_warning">Waarschuwing</string>
+</resources>

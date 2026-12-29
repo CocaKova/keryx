@@ -199,7 +199,7 @@ class RichBlocksTest {
     @Test
     fun `card keys fields and body`() {
         val c = assertIs<RichBlock.Card>(RichBlocks.parse("card", """
-            title: Spark 1
+            title: node-1
             subtitle: DGX Spark · brain host
             image: https://example.com/spark.png
             link: https://example.com
@@ -208,7 +208,7 @@ class RichBlocksTest {
             body: Runs the brain.
             Second line of body: with a colon.
         """.trimIndent()))
-        assertEquals("Spark 1", c.title)
+        assertEquals("node-1", c.title)
         assertEquals("DGX Spark · brain host", c.subtitle)
         assertEquals("https://example.com/spark.png", c.image)
         assertEquals("https://example.com", c.url)

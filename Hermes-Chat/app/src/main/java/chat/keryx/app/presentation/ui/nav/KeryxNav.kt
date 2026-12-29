@@ -12,6 +12,7 @@ import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.layout.onGloballyPositioned
@@ -28,6 +29,8 @@ import androidx.compose.ui.unit.dp
 import chat.keryx.app.presentation.ui.components.keryxLightSweep
 import chat.keryx.app.presentation.ui.components.rememberSweepProgress
 import kotlin.coroutines.cancellation.CancellationException
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.withContext
 
 /**
  * Keryx's navigation spine (2.0 "The Dream Rebuild", Phase 1).
@@ -63,6 +66,9 @@ sealed interface KeryxDest {
 
     /** Bot Mode (2.8): the roster of profiles, each one tap from its forever-chat. Direct door only. */
     data object Bots : KeryxDest { override val route = "bots" }
+
+    /** Crew (3.2): every helper out right now, by the chat that sent it; pause, stop. */
+    data object Crew : KeryxDest { override val route = "crew" }
 
     /** The machine (2.10): status on the landing, then spokes — controls, jobs, sessions,
      *  skills, tools. Was two doors, Gateway and Workshop, from 2.5 to 2.9. */
@@ -131,7 +137,7 @@ sealed interface KeryxDest {
     }
 
     companion object {
-        private val all = listOf(Archive, Missions, Projects, Shipyard, Runs, Bots, Gateway, Settings, TapIn)
+        private val all = listOf(Archive, Missions, Projects, Shipyard, Runs, Bots, Crew, Gateway, Settings, TapIn)
 
         /**
          * Legacy route names that must keep resolving. A saved back stack written by 2.4 — or an
@@ -166,6 +172,10 @@ class KeryxNavState internal constructor(initial: List<KeryxDest>, trail: List<K
 
     /** The places a [stepAside] lowered, bottom first. Empty = no way back to offer. */
     internal val trail = mutableStateListOf<KeryxDest>().apply { addAll(trail) }
+
+    /** The chat the [trail] handed over is on the floor: the next chat picked is another one.
+     *  A restored trail's chat is already open (a cold restore is not a pick). */
+    private var handedChatShown = trail.isNotEmpty()
 
     /** Nothing layered over the floor — the chat is the screen. */
     val atFloor: Boolean get() = stack.isEmpty()
@@ -204,6 +214,17 @@ class KeryxNavState internal constructor(initial: List<KeryxDest>, trail: List<K
         trail.clear()
         trail.addAll(stack)
         stack.clear()
+        handedChatShown = false
+    }
+
+    /**
+     * A chat was put on the floor (any door: the drawer, a notification, a new chat, the cron
+     * chat's "continue"). The first one after a [stepAside] is the chat the place handed over;
+     * any later one is somewhere else, and the way back belongs to the chat it was laid for.
+     */
+    fun chatPicked() {
+        if (trail.isEmpty()) return
+        if (handedChatShown) forgetTrail() else handedChatShown = true
     }
 
     /** Back along the trail: every place it holds rises again, as it was. */
@@ -237,7 +258,12 @@ fun rememberKeryxNav(): KeryxNavState = rememberSaveable(
 ) { KeryxNavState(emptyList()) }
 
 /** One place on screen: its destination plus the 0..1 arrival it's currently at. */
-private class NavLayer(val dest: KeryxDest) {
+private class NavLayer(
+    val dest: KeryxDest,
+    /** The host's width when this place opened (0 = not laid out yet). [from] is in the window
+     *  of that moment: a turn of the phone (the activity keeps itself) moves everything. */
+    val openedWidth: Int,
+) {
     val progress = Animatable(0f)
     var exiting by mutableStateOf(false)
 
@@ -271,6 +297,9 @@ fun KeryxNavHost(
     content: @Composable (KeryxDest) -> Unit,
 ) {
     val layers = remember { mutableStateListOf<NavLayer>() }
+    // The host's width, to tell whether a place's press origin still means anything (see NavLayer).
+    // Width, not size: the keyboard changes the height without moving what was pressed sideways.
+    var hostWidth by remember { mutableIntStateOf(0) }
     // 3.0 continuity: what each place was showing (its tab, open card, search, scroll) is kept
     // here by route when the place leaves, and handed back when it opens again. Only the saved
     // values stay: the place's composition is released as before, so a closed place costs no
@@ -287,7 +316,7 @@ fun KeryxNavHost(
                 // Called back mid-departure: the same layer turns round and rises again. Two
                 // layers of one place would also be two owners of its saved state.
                 val leaving = layers.firstOrNull { it.dest == dest && it.exiting }
-                if (leaving != null) leaving.exiting = false else layers.add(NavLayer(dest))
+                if (leaving != null) leaving.exiting = false else layers.add(NavLayer(dest, hostWidth))
             }
         }
         layers.forEach { layer ->
@@ -312,7 +341,10 @@ fun KeryxNavHost(
             haptics.commit()
             nav.back() // the exit animation picks up from wherever the finger left off
         } catch (e: CancellationException) {
-            layer.progress.animateTo(1f, NavMotion.settle)
+            // The handler's own job is cancelled with the gesture, so the settle back must run
+            // outside it: in the cancelled coroutine animateTo throws at once and the place
+            // stays half-closed.
+            withContext(NonCancellable) { layer.progress.animateTo(1f, NavMotion.settle) }
         }
     }
 
@@ -330,12 +362,15 @@ fun KeryxNavHost(
     Box(
         modifier
             .fillMaxSize()
-            .onGloballyPositioned { val p = it.positionInWindow(); hostAt[0] = p.x; hostAt[1] = p.y },
+            .onGloballyPositioned { val p = it.positionInWindow(); hostAt[0] = p.x; hostAt[1] = p.y; hostWidth = it.size.width },
     ) {
         root()
         layers.forEach { layer ->
             key(layer) {
-                val reveal = !reducedMotion && layer.from != null && originOf(layer.dest) == null
+                // Turned since it opened: the pressed thing is somewhere else now, so the place
+                // leaves the plain way instead of folding into a stale rectangle.
+                val from = layer.from?.takeIf { layer.openedWidth == 0 || layer.openedWidth == hostWidth }
+                val reveal = !reducedMotion && from != null && originOf(layer.dest) == null
                 LaunchedEffect(layer.exiting) {
                     if (!layer.exiting) {
                         if (reveal && layer.progress.value == 0f) {
@@ -351,7 +386,6 @@ fun KeryxNavHost(
                         layers.remove(layer)
                     }
                 }
-                val from = layer.from
                 // The floor dims a little as the place comes forward: a layer rising, not a shape stretching.
                 if (reveal && from != null) Box(Modifier.fillMaxSize().revealScrim { layer.progress.value })
                 Box(

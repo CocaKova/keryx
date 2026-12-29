@@ -4,15 +4,6 @@ import androidx.compose.ui.res.stringResource
 import chat.keryx.app.R
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.expandVertically
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -47,7 +38,6 @@ import androidx.compose.runtime.withFrameMillis
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -107,6 +97,35 @@ fun MessageContent(
      */
     inlineReasoning: Boolean = false,
 ) {
+    // Live text comes up at a steady pace instead of in network-sized bursts; a bubble that
+    // takes over from the live one keeps revealing from where it was ([PacedStream]).
+    val paced = rememberPacedStream(content, isStreaming, enabled = isAgent)
+    MessageContentBody(
+        content = paced.text,
+        // While the reveal is behind, the whole arrived text is parsed once per arrival and the
+        // reveal only cuts its last paragraph, instead of the body being re-parsed every frame.
+        arrived = content.takeIf { paced.revealing },
+        textColor = textColor,
+        modifier = modifier,
+        isStreaming = isStreaming || paced.revealing,
+        isAgent = isAgent,
+        inlineTools = inlineTools,
+        inlineReasoning = inlineReasoning,
+    )
+}
+
+@Composable
+private fun MessageContentBody(
+    content: String,
+    /** The full text [content] is a revealed prefix of, while a paced reveal is behind; else null. */
+    arrived: String?,
+    textColor: Color,
+    modifier: Modifier,
+    isStreaming: Boolean,
+    isAgent: Boolean,
+    inlineTools: Boolean,
+    inlineReasoning: Boolean,
+) {
     // The gateway splits turns at tool-call boundaries and can leave several blank lines at the
     // edges of each piece (e.g. a step header stranded after 3 empty lines) — trim so bubbles
     // never open with dead space.
@@ -116,12 +135,21 @@ fun MessageContent(
     // (m.replace-edited) marathon answer re-parsed its full body every sync tick — the same
     // freeze class the tier-1 overlay was cured of in 1.18.3. The full body renders the moment
     // isStreaming flips false.
-    val segments = remember(content, isAgent, isStreaming) {
-        val body = content.trim('\n')
+    fun parseBody(text: String): List<MessageParser.Segment> {
+        val body = text.trim('\n')
         val bounded =
             if (isStreaming) MessageParser.streamTailWindow(body, MessageParser.STREAM_RENDER_WINDOW)
             else MessageParser.renderCap(body)
-        MessageParser.parse(bounded, agentChrome = isAgent, cacheable = !isStreaming)
+        return MessageParser.parse(bounded, agentChrome = isAgent, cacheable = !isStreaming)
+    }
+    // A paced reveal moves every frame but the text only grows when a piece arrives: parse what
+    // has arrived (per arrival), and when everything not yet shown sits at the end of its last
+    // prose segment, cut just that segment back. Anything else (the hidden part reaches into a
+    // table, a fence the parser drew, a marker it trimmed) parses the shown text as it always did.
+    val arrivedSegments = if (arrived == null) null else remember(arrived, isAgent, isStreaming) { parseBody(arrived) }
+    val segments = remember(content, arrivedSegments, isAgent, isStreaming) {
+        (if (arrived != null && arrivedSegments != null) revealCut(arrivedSegments, arrived, content) else null)
+            ?: parseBody(content)
     }
     // Render **strong** spans heavier than the library's default (FontWeight.Bold looked too light).
     val inlineCodeBg = textColor.copy(alpha = 0.10f)
@@ -209,12 +237,15 @@ fun MessageContent(
                         splitAt >= 0 -> segment.text.substring(splitAt + 2)
                         else -> segment.text
                     }
-                    if (head.isNotBlank()) {
+                    // A quote or a `> [!WARNING]` box is drawn as itself while it types: marks on
+                    // plain text can't say a bar, an icon and a title.
+                    val liveQuote = remember(tail) { chat.keryx.core.protocol.LiveQuote.source(tail) }
+                    for (prose in listOfNotNull(head, liveQuote)) if (prose.isNotBlank()) {
                         // The pre-render chain (TeX → Unicode, dangling fences, autolinks) is
-                        // three regex passes over the whole body. Keyed on the head so a
+                        // three regex passes over the whole body. Keyed on the prose so a
                         // recomposition that changes nothing about the text (a reaction
                         // landing, the TTS pulse) does not run them again (2.8).
-                        val source = remember(head) {
+                        val source = remember(prose) {
                             MessageParser.linkifyAutolinks(
                                 MessageParser.closeDanglingFences(
                                     // LaTeX → Unicode (2.6.2): `$E=mc^2$` reads as E = mc²
@@ -223,8 +254,8 @@ fun MessageContent(
                                     // cannot catch its class-init (a regex the phone's ICU
                                     // engine rejects surfaces as ExceptionInInitializerError
                                     // here, and killed the app on 09-01). Raw TeX beats a crash.
-                                    runCatching { chat.keryx.core.protocol.MathUnicode.render(head) }
-                                        .getOrDefault(head),
+                                    runCatching { chat.keryx.core.protocol.MathUnicode.render(prose) }
+                                        .getOrDefault(prose),
                                 ),
                             )
                         }
@@ -261,7 +292,7 @@ fun MessageContent(
                             imageTransformer = imageTransformer,
                         )
                     }
-                    if (fadeTail && tail.isNotEmpty()) FadingStreamText(
+                    if (fadeTail && tail.isNotEmpty() && liveQuote == null) FadingStreamText(
                         text = tail,
                         textColor = textColor,
                         formatted = true,
@@ -307,6 +338,28 @@ fun MessageContent(
     }
 }
 
+/**
+ * [arrived]'s [segments] as the parse of its prefix [shown] would draw them, when that is simply
+ * the last prose segment cut short: the hidden rest is all at the end of that segment. Null when
+ * it isn't (the caller parses [shown] itself).
+ */
+internal fun revealCut(
+    segments: List<MessageParser.Segment>,
+    arrived: String,
+    shown: String,
+): List<MessageParser.Segment>? {
+    if (!arrived.startsWith(shown)) return null
+    val last = segments.lastOrNull() as? MessageParser.Segment.Text ?: return null
+    val hidden = arrived.substring(shown.length).trimEnd('\n')
+    if (hidden.isEmpty()) return null
+    val text = last.text.trimEnd('\n')
+    if (!text.endsWith(hidden) || text.length == hidden.length) return null
+    // The parse trims the edges, so the cut prefix is trimmed the same way.
+    val cut = text.substring(0, text.length - hidden.length).trimEnd('\n')
+    if (cut.isEmpty()) return null
+    return segments.subList(0, segments.size - 1) + MessageParser.Segment.Text(cut)
+}
+
 // Fence-line parity: an odd count of ```-starting lines means a code fence is still open.
 private val FENCE_LINE = Regex("(?m)^\\s{0,3}`{3,}")
 private fun hasOpenFence(text: String): Boolean = FENCE_LINE.findAll(text).count() % 2 != 0
@@ -330,6 +383,72 @@ internal fun fenceLanguage(raw: String): String? {
 /** The code inside an indented (4-space) code block node: strip the indent prefix per line. */
 internal fun indentedCodeText(raw: String): String =
     raw.trim('\n').lines().joinToString("\n") { it.removePrefix("    ").removePrefix("\t") }
+
+/**
+ * The live answer's last reveal, process-wide, so the committed bubble that replaces the live one
+ * (a different composable, often a different list row) carries on from where the reveal was
+ * instead of popping the rest in at the handoff. Only fresh, matching text continues.
+ */
+private object PaceLedger {
+    @Volatile var text: String = ""
+    @Volatile var shown: Int = 0
+    @Volatile var atMs: Long = 0L
+    const val FRESH_MS = 4_000L
+    const val MIN_SHOWN = 20
+
+    fun record(text: String, shown: Int, nowMs: Long) { this.text = text; this.shown = shown; atMs = nowMs }
+
+    /** Where to start revealing [content] that isn't live itself, or null to show it whole. */
+    fun continueFrom(content: String, nowMs: Long): Int? {
+        val n = shown
+        val t = text
+        if (nowMs - atMs > FRESH_MS || n < MIN_SHOWN || n >= content.length || n > t.length) return null
+        return if (content.regionMatches(0, t, 0, n)) n else null
+    }
+}
+
+internal class PacedStream(val text: String, val revealing: Boolean)
+
+/**
+ * [content] as far as the reveal has got, re-read every frame while it is behind. Off ([enabled]
+ * false, a human's message) it is the content as is.
+ */
+@Composable
+internal fun rememberPacedStream(content: String, live: Boolean, enabled: Boolean = true): PacedStream {
+    if (!enabled) return PacedStream(content, false)
+    var pace by remember {
+        val now = System.currentTimeMillis()
+        val from = if (live) 0 else PaceLedger.continueFrom(content, now) ?: content.length
+        mutableStateOf(chat.keryx.core.model.StreamPace.start(content.length, now, from))
+    }
+    val latest by androidx.compose.runtime.rememberUpdatedState(content)
+    val liveNow by androidx.compose.runtime.rememberUpdatedState(live)
+    if (pace.lastLen != content.length) {
+        pace = chat.keryx.core.model.StreamPace.arrived(pace, content.length, System.currentTimeMillis())
+    }
+    val behind = pace.shown < content.length
+    // The loop never ends itself: catching up flips [behind], and that recomposition cancels it.
+    // Ended here instead, text landing before that recomposition left [behind] true with no loop
+    // to serve it, and a finished answer stayed cut off for as long as its row was on screen.
+    LaunchedEffect(behind) {
+        if (!behind) return@LaunchedEffect
+        var last = -1L
+        while (true) {
+            val frame = withFrameMillis { it }
+            val dt = if (last < 0) 1f / 60f else (frame - last) / 1000f
+            last = frame
+            val text = latest
+            val next = chat.keryx.core.model.StreamPace.step(pace, text.length, dt, liveNow)
+            pace = next
+            PaceLedger.record(text, chat.keryx.core.model.StreamPace.cut(text, next.shown), System.currentTimeMillis())
+        }
+    }
+    if (!behind) {
+        if (live) PaceLedger.record(content, content.length, System.currentTimeMillis())
+        return PacedStream(content, false)
+    }
+    return PacedStream(content.substring(0, chat.keryx.core.model.StreamPace.cut(content, pace.shown)), true)
+}
 
 /** How long a freshly-arrived run of streamed characters takes to fade to full opacity. */
 private const val STREAM_FADE_MS = 320f
@@ -441,7 +560,7 @@ private fun streamSpanStyle(
 fun TelemetryBlock(segment: MessageParser.Segment.Telemetry, baseColor: Color) {
     val muted = baseColor.copy(alpha = 0.42f)
     when (segment.kind) {
-        MessageParser.TelemetryKind.FOOTER -> Column(modifier = Modifier.fillMaxWidth().padding(top = 6.dp)) {
+        MessageParser.TelemetryKind.FOOTER -> Column(modifier = Modifier.fillMaxWidth().padding(top = KeryxSpacing.s)) {
             HorizontalDivider(color = baseColor.copy(alpha = 0.10f))
             Text(
                 text = segment.text,
@@ -459,9 +578,9 @@ fun TelemetryBlock(segment: MessageParser.Segment.Telemetry, baseColor: Color) {
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(vertical = 2.dp)
-                .clip(RoundedCornerShape(8.dp))
+                .clip(RoundedCornerShape(KeryxRadius.chip))
                 .background(baseColor.copy(alpha = 0.045f))
-                .padding(horizontal = 10.dp, vertical = 7.dp),
+                .padding(horizontal = KeryxSpacing.m, vertical = KeryxSpacing.s),
         )
     }
 }
@@ -487,12 +606,13 @@ fun ActionOutputCard(
         modifier = Modifier
             .fillMaxWidth()
             .padding(vertical = 4.dp)
-            .clip(RoundedCornerShape(10.dp))
-            .background(Brush.linearGradient(listOf(accent.copy(alpha = 0.12f), accent.copy(alpha = 0.03f))))
-            .border(1.dp, accent.copy(alpha = 0.2f), RoundedCornerShape(10.dp))
-            .clickable { showRaw = !showRaw }
-            .animateContentSize()
-            .padding(horizontal = 11.dp, vertical = 9.dp),
+            .clip(RoundedCornerShape(KeryxRadius.field))
+            // A flat wash under a hairline; the raw JSON's own reveal carries the height, so no
+            // second size animation fights it (3.2).
+            .background(accent.copy(alpha = 0.07f))
+            .border(1.dp, accent.copy(alpha = 0.2f), RoundedCornerShape(KeryxRadius.field))
+            .keryxPressable { showRaw = !showRaw }
+            .padding(horizontal = KeryxSpacing.m, vertical = KeryxSpacing.s),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text("▣", color = accent, fontSize = KeryxType.body)
@@ -539,21 +659,21 @@ fun ActionOutputCard(
                 color = baseColor.copy(alpha = 0.78f),
                 fontSize = KeryxType.caption,
                 modifier = Modifier
-                    .padding(top = 6.dp)
+                    .padding(top = KeryxSpacing.s)
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(6.dp))
+                    .clip(RoundedCornerShape(KeryxRadius.chip))
                     .background(baseColor.copy(alpha = 0.05f))
-                    .padding(horizontal = 8.dp, vertical = 6.dp),
+                    .padding(horizontal = KeryxSpacing.s, vertical = KeryxSpacing.s),
             )
         }
-        AnimatedVisibility(visible = showRaw, enter = keryxReveal(), exit = fadeOut() + shrinkVertically()) {
+        AnimatedVisibility(visible = showRaw, enter = keryxReveal(), exit = keryxConceal()) {
             val rawScroll = rememberScrollState()
             Text(
                 text = action.raw,
                 color = baseColor.copy(alpha = 0.55f),
                 fontSize = KeryxType.micro,
                 fontFamily = FontFamily.Monospace,
-                modifier = Modifier.padding(top = 6.dp).horizontalScroll(rawScroll, enabled = rawScroll.maxValue > 0),
+                modifier = Modifier.padding(top = KeryxSpacing.s).horizontalScroll(rawScroll, enabled = rawScroll.maxValue > 0),
                 softWrap = false,
             )
         }
@@ -562,8 +682,8 @@ fun ActionOutputCard(
 
 /**
  * The dream-state Reasoning Canvas: Hermes' model reasoning rendered as a frosted, inset stratum of
- * the message. While the agent is still thinking ([active]) it auto-expands and emits a soft pulsing
- * purple glow; once the answer lands it settles into a minimal "💭 Reasoning" indicator. Tap to
+ * the message. While the agent is still thinking ([active]) it auto-expands and an ink stroke
+ * travels along its foot; once the answer lands it settles into a minimal "💭 Reasoning" indicator. Tap to
  * expand/collapse at will (a manual choice overrides the auto behaviour). Italic/muted body text
  * keeps it reading as an inner monologue distinct from the answer.
  */
@@ -575,41 +695,29 @@ internal fun ReasoningCanvas(text: String, baseColor: Color, active: Boolean) {
     var userOverride by remember { mutableStateOf<Boolean?>(null) }
     val expanded = userOverride ?: active
 
-    // Breathing glow while reasoning is actively streaming. Battery Saver holds it at the bright
-    // end rather than the resting value, so a stream still reads as streaming.
-    val reduced by rememberReducedMotion()
-    // Read while drawing the border (3.0 perf), not here: here it recomposed the live thought,
-    // text and all, every frame of a think.
-    val glow = if (active && !reduced) {
-        val t = rememberInfiniteTransition(label = "reasonPulse")
-        t.animateFloat(
-            initialValue = 0.16f,
-            targetValue = 0.5f,
-            animationSpec = infiniteRepeatable(tween(1200), RepeatMode.Reverse),
-            label = "reasonPulseAlpha",
-        )
-    } else null
-    val restGlow = if (active) 0.5f else 0.18f
+    // While the thought streams the hairline holds the accent and an ink stroke writes itself
+    // along its foot ([inkUnderway], 3.2) in place of a breathing glow. Drawn, not composed: the
+    // live thought never recomposes for it. Battery Saver keeps the accent hairline alone.
+    val rim = if (active) 0.5f else 0.18f
 
     Column(
         modifier = Modifier
             .fillMaxWidth()
             .padding(vertical = 4.dp)
-            .clip(RoundedCornerShape(12.dp))
-            // Frosted: a soft translucent accent wash + hairline border that brightens with the pulse.
-            .background(
-                Brush.verticalGradient(listOf(accent.copy(alpha = 0.13f), accent.copy(alpha = 0.04f)))
-            )
-            .drawnBorder(1.dp, RoundedCornerShape(12.dp)) { accent.copy(alpha = glow?.value ?: restGlow) }
+            .clip(RoundedCornerShape(KeryxRadius.field))
+            // A flat accent wash under a hairline: the page's look, not a frosted gradient.
+            .background(accent.copy(alpha = 0.08f))
+            .drawnBorder(1.dp, RoundedCornerShape(KeryxRadius.field)) { accent.copy(alpha = rim) }
+            .inkUnderway(active, accent.copy(alpha = 0.6f))
             .clickable { userOverride = !expanded }
             .animateContentSize(),
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 9.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = KeryxSpacing.m, vertical = KeryxSpacing.s),
         ) {
             Text("💭", fontSize = KeryxType.body)
-            Spacer(modifier = Modifier.width(7.dp))
+            Spacer(modifier = Modifier.width(KeryxSpacing.s))
             Text(
                 text = if (active) stringResource(R.string.chat_reasoning_live) else stringResource(R.string.chat_reasoning_title),
                 color = accent.copy(alpha = 0.92f),
@@ -617,7 +725,7 @@ internal fun ReasoningCanvas(text: String, baseColor: Color, active: Boolean) {
                 fontWeight = FontWeight.SemiBold,
                 modifier = Modifier.weight(1f),
             )
-            Text(if (expanded) "▾" else "▸", color = muted, fontSize = KeryxType.caption)
+            Text("▸", color = muted, fontSize = KeryxType.caption, modifier = Modifier.keryxChevron(expanded))
         }
         AnimatedVisibility(
             visible = expanded,
@@ -631,17 +739,17 @@ internal fun ReasoningCanvas(text: String, baseColor: Color, active: Boolean) {
             if (active) {
                 // Live reasoning settles in like ink, same as the answer stream.
                 FadingStreamText(
-                    text = text,
+                    text = rememberPacedStream(text, live = true).text,
                     textColor = muted,
                     style = reasonStyle,
-                    modifier = Modifier.padding(start = 12.dp, end = 12.dp, bottom = 11.dp),
+                    modifier = Modifier.padding(start = KeryxSpacing.m, end = KeryxSpacing.m, bottom = KeryxSpacing.m),
                 )
             } else {
                 Text(
                     text = text,
                     color = muted,
                     style = reasonStyle,
-                    modifier = Modifier.padding(start = 12.dp, end = 12.dp, bottom = 11.dp),
+                    modifier = Modifier.padding(start = KeryxSpacing.m, end = KeryxSpacing.m, bottom = KeryxSpacing.m),
                 )
             }
         }
@@ -658,7 +766,7 @@ private fun ToolCalls(calls: List<chat.keryx.core.model.ToolCall>, baseColor: Co
     val accent = MaterialTheme.colorScheme.primary
     Column(
         modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(KeryxSpacing.s),
     ) {
         calls.forEach { call -> ToolTheaterRow(call, accent, baseColor) }
     }
@@ -679,7 +787,7 @@ internal fun ScrollableCodeBlock(code: String, textColor: Color, language: Strin
         modifier = Modifier
             .fillMaxWidth()
             .padding(vertical = 4.dp)
-            .clip(RoundedCornerShape(8.dp))
+            .clip(RoundedCornerShape(KeryxRadius.chip))
             .background(textColor.copy(alpha = 0.06f)),
     ) {
         // enabled only when the code actually overflows: a scrollable that CAN'T scroll still
@@ -729,7 +837,7 @@ internal fun ScrollableCodeBlock(code: String, textColor: Color, language: Strin
         Column(
             modifier = Modifier
                 .horizontalScroll(codeScroll, enabled = codeScroll.maxValue > 0)
-                .padding(start = 10.dp, top = if (lang.isNotBlank()) 22.dp else 10.dp, bottom = 10.dp, end = 34.dp),
+                .padding(start = KeryxSpacing.m, top = if (lang.isNotBlank()) KeryxSpacing.xl else KeryxSpacing.m, bottom = KeryxSpacing.m, end = 36.dp),
         ) {
             Text(
                 text = coloured,
@@ -746,9 +854,10 @@ internal fun ScrollableCodeBlock(code: String, textColor: Color, language: Strin
                 fontSize = KeryxType.micro,
                 fontFamily = FontFamily.Monospace,
                 letterSpacing = 0.5.sp,
-                modifier = Modifier.align(Alignment.TopStart).padding(start = 10.dp, top = 6.dp),
+                modifier = Modifier.align(Alignment.TopStart).padding(start = KeryxSpacing.m, top = KeryxSpacing.s),
             )
         }
+        // Sinks under the finger (3.2); the ✓ that answers writes itself in.
         Text(
             text = if (copied) "✓" else "❐",
             color = if (copied) Color(0xFF4CAF7D) else textColor.copy(alpha = 0.45f),
@@ -756,12 +865,13 @@ internal fun ScrollableCodeBlock(code: String, textColor: Color, language: Strin
             modifier = Modifier
                 .align(Alignment.TopEnd)
                 .padding(4.dp)
-                .clip(RoundedCornerShape(6.dp))
-                .clickable {
+                .clip(RoundedCornerShape(KeryxRadius.chip))
+                .keryxPressable {
                     clipboard.setText(androidx.compose.ui.text.AnnotatedString(trimmed))
                     copied = true
                 }
-                .padding(horizontal = 6.dp, vertical = 2.dp),
+                .padding(horizontal = KeryxSpacing.s, vertical = 2.dp)
+                .inkWrite(copied),
         )
     }
 }
@@ -887,7 +997,7 @@ private fun MarkdownTable(
             val px = cells.maxOf { (text, style) ->
                 measurer.measure(inlineMarkdownAnnotated(text, linkColor), style, softWrap = false, maxLines = 1).size.width
             }
-            with(density) { (px.toDp() + 22.dp + if (sortable) 12.dp else 0.dp).coerceIn(56.dp, 240.dp) }
+            with(density) { (px.toDp() + CellPadX * 2 + if (sortable) 12.dp else 0.dp).coerceIn(56.dp, 240.dp) }
         }
     }
 
@@ -896,9 +1006,9 @@ private fun MarkdownTable(
     val tableScroll = rememberScrollState()
     Column(
         modifier = Modifier
-            .padding(vertical = 6.dp)
-            .clip(RoundedCornerShape(10.dp))
-            .border(1.dp, border, RoundedCornerShape(10.dp))
+            .padding(vertical = KeryxSpacing.s)
+            .clip(RoundedCornerShape(KeryxRadius.field))
+            .border(1.dp, border, RoundedCornerShape(KeryxRadius.field))
             .horizontalScroll(tableScroll, enabled = tableScroll.maxValue > 0)
     ) {
         Row(modifier = Modifier.height(IntrinsicSize.Min).background(headerBg)) {
@@ -969,9 +1079,12 @@ private fun TableCell(
             MessageParser.ColumnAlign.CENTER -> androidx.compose.ui.text.style.TextAlign.Center
             MessageParser.ColumnAlign.END -> androidx.compose.ui.text.style.TextAlign.End
         },
-        modifier = modifier.width(width).padding(horizontal = 11.dp, vertical = 7.dp),
+        modifier = modifier.width(width).padding(horizontal = CellPadX, vertical = KeryxSpacing.s),
     )
 }
+
+/** A table cell's side padding; the column widths are measured to include it twice. */
+private val CellPadX = KeryxSpacing.m
 
 /** A cell as a number for sorting: "1,204", "$3.50", "42%", "-7 ms" all count. */
 internal fun tableNumber(cell: String): Double? {
@@ -1090,7 +1203,7 @@ private fun SvgBlock(code: String, textColor: Color) {
             stringResource(R.string.chat_show_drawing),
             color = textColor.copy(alpha = 0.55f),
             fontSize = KeryxType.micro,
-            modifier = Modifier.clip(RoundedCornerShape(6.dp)).clickable { showSource = false }.padding(4.dp),
+            modifier = Modifier.clip(RoundedCornerShape(KeryxRadius.chip)).keryxPressable { showSource = false }.padding(4.dp),
         )
         return
     }
@@ -1107,10 +1220,10 @@ private fun SvgBlock(code: String, textColor: Color) {
         contentScale = androidx.compose.ui.layout.ContentScale.Fit,
         onError = { failed = true },
         modifier = Modifier
-            .padding(vertical = 6.dp)
+            .padding(vertical = KeryxSpacing.s)
             .fillMaxWidth()
             .heightIn(min = 24.dp, max = 360.dp)
-            .clip(RoundedCornerShape(10.dp))
+            .clip(RoundedCornerShape(KeryxRadius.field))
             .clickable { showSource = true },
     )
 }

@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="h1_err_context_full_title">Questa chat è troppo lunga</string>
+    <string name="h1_err_context_full_body">Questa chat è troppo lunga per il modello. Comprimila per andare avanti, oppure inizia una nuova chat.</string>
+    <string name="h1_err_truncated_title">La risposta si è interrotta</string>
+    <string name="h1_err_truncated_body">La risposta ha raggiunto il limite di lunghezza del modello e si è fermata a metà.</string>
+    <string name="h1_err_rate_limited_title">Troppe richieste</string>
+    <string name="h1_err_rate_limited_body">Il fornitore del modello ha chiesto una pausa. Riprova tra un momento.</string>
+    <string name="h1_err_provider_down_title">Il modello è occupato</string>
+    <string name="h1_err_provider_down_body">Il server del modello non risponde in questo momento.</string>
+    <string name="h1_err_network_title">La connessione è caduta</string>
+    <string name="h1_err_network_body">Hermes ha perso la connessione con il modello a metà strada.</string>
+    <string name="h1_err_tls_title">La connessione non è affidabile</string>
+    <string name="h1_err_tls_body">Hermes non è riuscito a verificare il certificato del server del modello, quindi non si è connesso.</string>
+    <string name="h1_err_auth_title">Accedi di nuovo</string>
+    <string name="h1_err_auth_body">Il fornitore del modello non ha accettato l\'accesso o la chiave.</string>
+    <string name="h1_err_billing_title">Credito esaurito</string>
+    <string name="h1_err_billing_body">Questo account ha esaurito il credito per questo modello.</string>
+    <string name="h1_err_usage_window_title">Limite di utilizzo raggiunto</string>
+    <string name="h1_err_usage_window_body">Il limite di questo piano per ora è esaurito. Si azzera da solo.</string>
+    <string name="h1_err_free_tier_title">Il piano gratuito non ha potuto aiutare</string>
+    <string name="h1_err_free_tier_body">Il piano gratuito non ha potuto accettare questa richiesta.</string>
+    <string name="h1_err_model_unavailable_title">Questo modello non è disponibile</string>
+    <string name="h1_err_model_unavailable_body">Il nome del modello è sbagliato, oppure questo account non può usarlo.</string>
+    <string name="h1_err_policy_blocked_title">La richiesta è stata bloccata</string>
+    <string name="h1_err_policy_blocked_body">Una regola lungo il percorso verso il modello ha rifiutato questa richiesta.</string>
+    <string name="h1_err_bad_response_title">La risposta non aveva senso</string>
+    <string name="h1_err_bad_response_body">Il modello ha restituito qualcosa che Hermes non ha potuto usare.</string>
+    <string name="h1_err_session_busy_title">Ancora occupata</string>
+    <string name="h1_err_session_busy_body">Questa chat stava ancora lavorando su qualcos\'altro.</string>
+    <string name="h1_err_session_unconfirmed_title">Non è sicuro che sia arrivato</string>
+    <string name="h1_err_session_unconfirmed_body">Il tuo messaggio potrebbe essere già in coda. Aspetta un momento prima di inviarlo di nuovo.</string>
+    <string name="h1_err_session_not_owned_title">Questa chat si trova altrove</string>
+    <string name="h1_err_session_not_owned_body">Questa chat è gestita da un altro Hermes, quindi non può continuare qui.</string>
+    <string name="h1_err_cron_read_only_title">Questa chat appartiene a un job pianificato</string>
+    <string name="h1_err_cron_read_only_body">Qui viene eseguito solo il suo job. Continua in una nuova chat.</string>
+    <string name="h1_err_read_only_title">Questa chat è di sola lettura</string>
+    <string name="h1_err_read_only_body">Questa chat si può leggere ma non continuare.</string>
+    <string name="h1_err_workspace_missing_title">La cartella della chat non c\'è più</string>
+    <string name="h1_err_workspace_missing_body">La cartella in cui lavora questa chat è stata spostata o eliminata.</string>
+    <string name="h1_err_credentials_changed_title">La chiave è cambiata</string>
+    <string name="h1_err_credentials_changed_body">La chiave con cui è iniziata questa chat è cambiata. Una nuova chat usa quella attuale.</string>
+    <string name="h1_err_local_runtime_down_title">Il modello locale non è in esecuzione</string>
+    <string name="h1_err_local_runtime_down_body">Il modello su questa macchina è fermo o si sta ancora avviando.</string>
+    <string name="h1_err_agent_init_title">L\'agente non è riuscito ad avviarsi</string>
+    <string name="h1_err_agent_init_body">Hermes non è riuscito ad avviare l\'agente per questo turno.</string>
+    <string name="h1_err_disk_full_title">Il disco è pieno</string>
+    <string name="h1_err_disk_full_body">La macchina su cui gira Hermes ha esaurito lo spazio.</string>
+    <string name="h1_err_no_reply_title">Nessuna risposta</string>
+    <string name="h1_err_no_reply_body">Il turno è terminato senza che una risposta arrivasse a questo telefono.</string>
+    <string name="h1_err_unknown_title">Qualcosa è andato storto</string>
+    <string name="h1_err_unknown_body">Questo turno non è terminato.</string>
+
+    <string name="h1_fix_compress">Comprimi</string>
+    <string name="h1_fix_continue">Continua</string>
+    <string name="h1_fix_retry">Riprova</string>
+    <string name="h1_fix_new_chat">Nuova chat</string>
+    <string name="h1_fix_sign_in">Accedi</string>
+    <string name="h1_fix_choose_model">Scegli un modello</string>
+    <string name="h1_fix_wait_until">Riprova alle %1$s</string>
+    <string name="h1_details">Dettagli</string>
+
+    <string name="h1_refused_notice">Il filtro di sicurezza ha rifiutato questo messaggio, quindi il modello non l\'ha mai visto.</string>
+
+    <string name="h1_approval_access">Accesso alla cartella</string>
+    <string name="h1_approval_network">Accesso al sito</string>
+    <string name="h1_approval_access_read">L\'agente vuole leggere i file in questa cartella.</string>
+    <string name="h1_approval_access_read_write">L\'agente vuole leggere e modificare i file in questa cartella.</string>
+    <string name="h1_approval_network_body">L\'agente vuole raggiungere questo sito.</string>
+    <string name="h1_approval_reason_hint">Perché no? (facoltativo)</string>
+
+    <string name="h1_queue_paused">Messaggi in coda in pausa</string>
+    <string name="h1_queue_resume">Riprendi</string>
+    <string name="h1_queue_resume_failed">Impossibile riprendere la coda: %1$s</string>
+
+    <string name="h1_cron_bar">Questa chat appartiene a un job pianificato.</string>
+    <string name="h1_cron_continue">Continua in una nuova chat</string>
+    <string name="h1_cron_sheet_body">La nuova chat inizia con il resoconto di questa esecuzione.</string>
+    <string name="h1_cron_note_hint">Aggiungi una nota (facoltativo)</string>
+    <string name="h1_cron_go">Continua</string>
+    <string name="h1_cron_failed">Impossibile avviare la nuova chat: %1$s</string>
+
+    <plurals name="h1_worked_seconds">
+        <item quantity="one">Ha lavorato per %d s</item>
+        <item quantity="other">Ha lavorato per %d s</item>
+    </plurals>
+    <plurals name="h1_worked_minutes">
+        <item quantity="one">Ha lavorato per %d min</item>
+        <item quantity="other">Ha lavorato per %d min</item>
+    </plurals>
+    <plurals name="h1_worked_steps">
+        <item quantity="one">Ha completato %d passo</item>
+        <item quantity="other">Ha completato %d passi</item>
+    </plurals>
+    <string name="h1_fold_open">Mostra i passi</string>
+    <string name="h1_fold_close">Nascondi i passi</string>
+
+    <plurals name="h1_config_problems">
+        <item quantity="one">config.yaml ha %d problema</item>
+        <item quantity="other">config.yaml ha %d problemi</item>
+    </plurals>
+    <plurals name="h1_config_errors">
+        <item quantity="one">%d errore</item>
+        <item quantity="other">%d errori</item>
+    </plurals>
+    <plurals name="h1_config_warnings">
+        <item quantity="one">%d avviso</item>
+        <item quantity="other">%d avvisi</item>
+    </plurals>
+    <string name="h1_config_error">Errore</string>
+    <string name="h1_config_warning">Avviso</string>
+</resources>

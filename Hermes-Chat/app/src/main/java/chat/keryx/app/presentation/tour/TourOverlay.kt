@@ -4,9 +4,6 @@ import androidx.compose.ui.res.stringResource
 import chat.keryx.app.R
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.VectorConverter
-import androidx.compose.animation.core.spring
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Box
@@ -65,9 +62,12 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import chat.keryx.app.presentation.ui.components.KeryxGlyphs
+import chat.keryx.app.presentation.ui.components.KeryxMotion
 import chat.keryx.app.presentation.ui.components.KeryxRadius
+import chat.keryx.app.presentation.ui.components.KeryxSpacing
 import chat.keryx.app.presentation.ui.components.KeryxType
 import chat.keryx.app.presentation.ui.components.contrastColorFor
+import chat.keryx.app.presentation.ui.components.drawCornerTicks
 import chat.keryx.app.presentation.ui.components.keryxAccentInk
 import chat.keryx.app.presentation.ui.components.rememberReducedMotion
 import chat.keryx.app.theme.CinzelFamily
@@ -80,7 +80,9 @@ import chat.keryx.core.tour.TourSide
 import chat.keryx.core.tour.TourStep
 import chat.keryx.core.tour.TourTarget
 import kotlin.math.roundToInt
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 /**
  * The tour on screen (3.0): the run the engine hands back, held as state. Every way in goes
@@ -153,7 +155,11 @@ fun TourOverlay(
     LaunchedEffect(run) { if (run != null) lastRun = run }
     val presence = remember { Animatable(0f) }
     LaunchedEffect(run != null) {
-        presence.animateTo(if (run != null) 1f else 0f, tween(if (reduced) 0 else 220))
+        when {
+            reduced -> presence.snapTo(if (run != null) 1f else 0f)
+            run != null -> presence.animateTo(1f, KeryxMotion.settle)
+            else -> presence.animateTo(0f, KeryxMotion.leave)
+        }
         if (run == null) lastRun = null
     }
     val display = run ?: lastRun ?: return
@@ -199,17 +205,28 @@ fun TourOverlay(
     }
     val target = cutTo?.takeIf { step.target != null }
 
-    // The window glides from one target to the next; it opens in place from nothing.
-    val cut = remember { Animatable(Rect.Zero, Rect.VectorConverter) }
+    // The window glides from one target to the next ([KeryxMotion.glide], each edge on its own
+    // spring, so a target that moves mid-glide redirects it with its momentum); it opens in place
+    // from nothing on [KeryxMotion.settle] and closes on [KeryxMotion.leave].
+    val cutL = remember { Animatable(0f) }
+    val cutT = remember { Animatable(0f) }
+    val cutR = remember { Animatable(0f) }
+    val cutB = remember { Animatable(0f) }
     val hole = remember { Animatable(0f) }
     LaunchedEffect(target) {
         if (target == null) {
-            hole.animateTo(0f, tween(if (reduced) 0 else 140))
+            if (reduced) hole.snapTo(0f) else hole.animateTo(0f, KeryxMotion.leave)
             return@LaunchedEffect
         }
-        if (reduced || hole.value == 0f) cut.snapTo(target)
-        else cut.animateTo(target, spring(dampingRatio = 0.86f, stiffness = 420f))
-        hole.animateTo(1f, tween(if (reduced) 0 else 180))
+        if (reduced || hole.value == 0f) {
+            cutL.snapTo(target.left); cutT.snapTo(target.top); cutR.snapTo(target.right); cutB.snapTo(target.bottom)
+        } else coroutineScope {
+            launch { cutL.animateTo(target.left, KeryxMotion.glide) }
+            launch { cutT.animateTo(target.top, KeryxMotion.glide) }
+            launch { cutR.animateTo(target.right, KeryxMotion.glide) }
+            launch { cutB.animateTo(target.bottom, KeryxMotion.glide) }
+        }
+        if (reduced) hole.snapTo(1f) else hole.animateTo(1f, KeryxMotion.settle)
     }
     val cardReady = ready
 
@@ -217,8 +234,10 @@ fun TourOverlay(
     // The void the drawer's scrim falls into, a breath of the accent in it.
     val scrim = lerp(Color.Black, accent, 0.12f).copy(alpha = 0.66f)
     val pad = with(density) { 6.dp.toPx() }
-    val ring = with(density) { 2.dp.toPx() }
-    val glow = with(density) { 7.dp.toPx() }
+    val ring = with(density) { 1.5.dp.toPx() }
+    val tickGap = with(density) { 4.dp.toPx() }
+    val tickArm = with(density) { 8.dp.toPx() }
+    val tickStroke = with(density) { 1.dp.toPx() }
     val maxRadius = with(density) { 18.dp.toPx() }
 
     BackHandler(enabled = run != null) { controller.act(TourAction.Stop) }
@@ -227,7 +246,7 @@ fun TourOverlay(
         modifier
             .fillMaxSize()
             .onGloballyPositioned { origin = it.positionInRoot() }
-            .graphicsLayer { alpha = presence.value }
+            .graphicsLayer { alpha = presence.value.coerceIn(0f, 1f) }
             // Every touch lands here: the app under the dim is not live while the tour talks.
             .pointerInput(Unit) {
                 awaitPointerEventScope {
@@ -237,17 +256,15 @@ fun TourOverlay(
     ) {
         Canvas(Modifier.fillMaxSize().graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }) {
             drawRect(scrim)
-            val h = hole.value
+            val h = hole.value.coerceIn(0f, 1f)
             if (h > 0f) {
-                val r = cut.value.inflate(pad)
+                val r = Rect(cutL.value, cutT.value, cutR.value, cutB.value).inflate(pad)
                 val corner = CornerRadius(minOf(r.height / 2f, maxRadius))
                 drawRoundRect(Color.Black.copy(alpha = h), r.topLeft, r.size, corner, blendMode = BlendMode.DstOut)
-                val halo = r.inflate(glow / 2f)
-                drawRoundRect(
-                    accent.copy(alpha = 0.22f * h), halo.topLeft, halo.size,
-                    CornerRadius(corner.x + glow / 2f), style = Stroke(glow),
-                )
+                // A hairline edge and crop-mark ticks just outside it: crafted, not a glow. The
+                // ticks come in from a little further out as the window opens.
                 drawRoundRect(accent.copy(alpha = 0.95f * h), r.topLeft, r.size, corner, style = Stroke(ring))
+                drawCornerTicks(r.inflate(tickGap * (1f + 2f * (1f - h))), tickArm, accent.copy(alpha = 0.8f * h), tickStroke)
             }
         }
 
@@ -353,10 +370,11 @@ private fun TourCard(
     onCta: (String) -> Unit,
 ) {
     val step = run.step
-    // Each stop arrives: a short rise into place. Reduced motion: it is simply there.
+    // Each stop settles into place: a short rise on [KeryxMotion.settle]. Reduced motion: it is
+    // simply there.
     val arrive = remember { Animatable(if (reduced) 1f else 0f) }
-    LaunchedEffect(Unit) { arrive.animateTo(1f, spring(dampingRatio = 0.85f, stiffness = 380f)) }
-    val rise = with(LocalDensity.current) { 10.dp.toPx() }
+    LaunchedEffect(Unit) { if (arrive.value < 1f) arrive.animateTo(1f, KeryxMotion.settle) }
+    val rise = with(LocalDensity.current) { KeryxSpacing.m.toPx() }
     val accent = MaterialTheme.colorScheme.primary
     val pane = stringResource(R.string.app_tour_pane)
     Surface(
@@ -369,6 +387,9 @@ private fun TourCard(
             .graphicsLayer {
                 alpha = arrive.value.coerceIn(0f, 1f)
                 translationY = (1f - arrive.value) * rise
+                val k = 0.97f + 0.03f * arrive.value
+                scaleX = k
+                scaleY = k
             }
             // Read out as each stop arrives; the pane title tells TalkBack where it is.
             .semantics {
@@ -376,7 +397,7 @@ private fun TourCard(
                 liveRegion = LiveRegionMode.Polite
             },
     ) {
-        Column(Modifier.padding(start = 18.dp, end = 8.dp, top = 10.dp, bottom = 10.dp)) {
+        Column(Modifier.padding(start = KeryxSpacing.gutter, end = KeryxSpacing.s, top = KeryxSpacing.s, bottom = KeryxSpacing.m)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     step.title.orEmpty(),
@@ -399,10 +420,10 @@ private fun TourCard(
                     it,
                     fontSize = KeryxType.bodyLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(end = 10.dp),
+                    modifier = Modifier.padding(end = KeryxSpacing.s),
                 )
             }
-            Spacer(Modifier.height(10.dp))
+            Spacer(Modifier.height(KeryxSpacing.m))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (run.paged && run.steps.size > 1) {
                     Text(

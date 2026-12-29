@@ -10,13 +10,18 @@ One agent turn arrives as a small stack of pieces, each with its own row.
 | Piece | Where it comes from | How it renders |
 |---|---|---|
 | Your message | the composer | right-side bubble |
-| Reasoning | `reasoning` SSE frames, or the `$$` block in the committed text | a collapsed disclosure, tap to open |
-| Tool calls | `tool` SSE frames, or the parsed tool rows in the committed text | one card per call, several grouped on a rail |
-| The answer | `delta` frames live, the committed message after | left-side bubble |
+| Reasoning | the live stream, or the committed text | a collapsed disclosure, tap to open |
+| Tool calls | the live stream, or the parsed tool rows in the committed text | one card per call, several grouped on a rail |
+| The answer | the live stream, the committed message after | on the page, full width; in a bubble if you choose a bubble style |
+| Helpers | the live stream, or Hermes' own record of them | one line each under the reply, in a colour of its own |
+| Files the turn made | what the tools wrote on the gateway | pictures, players, page cards and 3D models under the reply |
 | Footers and cron check-ins | committed text | low-contrast telemetry rows, never styled as chat |
 
+Once a turn is done, its steps fold into one line above the answer, "Worked for 33 s". Tap it to open them.
+Helpers stay in view.
+
 The live and committed halves are the same information. The committed message is the source of truth;
-the side-channel only draws it earlier and adds what the wire has and the text does not, which is
+the live stream only draws it earlier and adds what the wire has and the text does not, which is
 mostly durations and verdicts.
 
 <p align="center">
@@ -36,9 +41,8 @@ what the active brain actually supports:
   `ultra`, with `none` as the separate thinking-off state. The default when neither the session nor
   the profile names one is `medium`.
 
-The app asks the plugin (`GET /keryx/capabilities`) which ladder it is drawing, scoped to the open
-session's own route when the door knows it, so the menu matches the brain rather than a guess. Without
-the plugin, you get the generic scale. See [features/controls.md](controls.md) for the dial itself.
+With the keryx-stream plugin, the menu shows the levels the open chat's model really takes. Without it, you
+get the general scale. See [controls.md](controls.md) for the menu itself.
 
 ## Tool cards and the theater
 
@@ -49,7 +53,7 @@ fired in one turn group on a single rail, so a five-tool turn is one object to s
 What the row knows depends on whether the turn was watched live:
 
 - From the committed message: the tool name, and its outcome after the parser folds the text.
-- From the side-channel: duration in ms, the real verdict, the clipped result, and a diff body for a
+- From the live stream: duration in ms, the real verdict, the clipped result, and a diff body for a
   `patch` call.
 
 Two wire facts shape the rows, both worth knowing when a card looks odd.
@@ -61,9 +65,15 @@ Two wire facts shape the rows, both worth knowing when a card looks odd.
    middle, head and tail kept with an elision marker between, because an appended verdict lives at the
    tail. The `result_len` is the unclipped size.
 
-Subagents get their own wings: goal, model, tool count, duration, token cost, and the summary each came
-back with. A delegated child is not a session you can open and its relay is never stored, so these
-wings are the only window onto it.
+### Helpers
+
+Helpers the agent sends out hang off a line under the reply, each in its own colour, with its goal and its
+newest step while it works. Five or more share one strand until you tap to fan them out. A finished one shows
+its answer; a failed one turns red and says why.
+
+Tap a helper for its own page: its goal, its steps, its time and tokens, its answer and its conversation. The
+bar at the bottom steers it while it works and asks it a follow-up once it is done. [Crew](spaces.md#crew)
+lists every helper that is out.
 
 The theater is deliberately quiet, and the committed reply renders the same calls a moment later, so a
 folded theater row after a turn loses nothing.
@@ -92,7 +102,7 @@ The renderer holds up on real agent output rather than on a demo corpus.
   quotes show styled with their markers hidden, instead of raw until the paragraph completes.
 - Bold and strike work in their structured forms, so a link inside bold is still tappable. That last
   one is a 2.11.4 fix; earlier builds dropped the link.
-- Quotes, lists, links and inline code take the bubble's own ink. GitHub alerts (`> [!NOTE]`,
+- Quotes, lists, links and inline code take the ink of the text around them. GitHub alerts (`> [!NOTE]`,
   `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]`, `[!CAUTION]`) render as callouts.
 - Math: display math (`$$…$$` or `\[…\]` on its own lines, or a ` ```math ` fence) is typeset by a
   pure-Compose engine ported from Kai (see [THIRD-PARTY](../THIRD-PARTY.md)). Inline `$…$` is
@@ -126,5 +136,12 @@ a grammar, alias or fence added later is covered the day it lands.
 
 ## Media
 
-Tapping an image gives you its address; a GIF's address is the GIF. Copy grabs the bytes rather than
+Photos sent together form one stack: flick through it, or tap to open. A photo, GIF or video opens from where
+it sits. Swipe between photos, pinch to zoom, and drag down to put it back.
+
+Files a turn makes show up under its reply by themselves: pictures, video, audio, web pages, PDFs and 3D
+models. STL, OBJ and 3MF models show a preview with their size. Tap one to turn it, pinch to zoom, and
+share it to a slicer. This needs a direct connection to the gateway.
+
+Tapping an image link gives you its address; a GIF's address is the GIF. Copy grabs the bytes rather than
 the URL. Files land as one MSC2530-captioned turn when they arrive with a note from the share sheet.

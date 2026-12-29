@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="btn32_worked_out">Agent ustalił też</string>
+    <string name="btn32_acts_on">Działa na</string>
+    <string name="btn32_knows">Wie, czy jest %1$s, czy %2$s</string>
+    <string name="btn32_turns_into">Zmienia się w %1$s, gdy jest %2$s</string>
+    <string name="btn32_while">gdy jest %1$s</string>
+    <string name="btn32_how_checks">Jak sprawdza stan</string>
+    <string name="ring32_open">Twoje przyciski</string>
+    <string name="ring32_more">Więcej</string>
+    <string name="ring32_more_all">Wszystkie twoje przyciski</string>
+    <string name="ring32_hint_drag">Przesuń do przycisku i puść</string>
+    <string name="ring32_hint_tap">Dotknij przycisku, aby go uruchomić</string>
+    <string name="ring32_let_go">Puść, aby uruchomić</string>
+    <string name="ring32_let_go_more">Puść, aby zobaczyć wszystkie</string>
+    <string name="ring32_running">Działa…</string>
+    <string name="ring32_tap_close">Dotknij gdziekolwiek, aby zamknąć</string>
+    <string name="ring32_checking">sprawdzanie…</string>
+    <string name="ring32_age_now">przed chwilą</string>
+    <string name="ring32_age_min">%1$d min temu</string>
+    <string name="ring32_age_h">%1$d godz. temu</string>
+    <string name="ring32_age_d">%1$d dni temu</string>
+    <string name="ring32_find">Znajdź przycisk</string>
+    <string name="ring32_back">Wróć do pierścienia</string>
+    <string name="ring32_other">Inne</string>
+    <string name="ring32_on_ring">Na twoim pierścieniu</string>
+    <string name="ring32_footer">Na twoim pierścieniu. Przytrzymaj przycisk, aby go tam zostawić.</string>
+    <string name="ring32_keep">Zostaw na pierścieniu</string>
+    <string name="ring32_unkeep">Zdejmij z pierścienia</string>
+    <string name="ring32_edit">Zmień nazwę lub usuń</string>
+    <string name="ring32_becomes">zmienia się w %1$s, gdy jest %2$s</string>
+    <string name="ring32_no_match">Żaden przycisk nie pasuje</string>
+</resources>

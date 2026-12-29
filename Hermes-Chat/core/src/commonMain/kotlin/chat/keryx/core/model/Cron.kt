@@ -19,7 +19,40 @@ data class CronRun(
      * not merely "sort it first". Server truth; never a phone ledger.
      */
     val pinned: Boolean = false,
+    /**
+     * What the gateway says about this run's read state (Hermes 1.0's `last_read_at`
+     * watermark, shared with the Desktop and Web app). [CronReadState.UNTRACKED] when the
+     * gateway can't say: an older gateway, the Link door, or a run nobody ever read or filed.
+     */
+    val gatewayRead: CronReadState = CronReadState.UNTRACKED,
 )
+
+/**
+ * A run's read state as the gateway keeps it.
+ *
+ * Hermes stores read state as a per-session watermark (`last_read_at`): NULL = never tracked,
+ * 0 = explicitly unread (an Inbox filing or a Mark as unread), a time = read up to then. The
+ * row's `unread` is "activity after the watermark", and NULL reads as READ there — which is
+ * true for a chat but wrong for a fresh report: a cron run that is not delivered to the Inbox
+ * is never stamped, so "untracked" must not be taken for "read". It falls back to the phone's
+ * own ledger instead (see [CronUnreadCalc]).
+ */
+enum class CronReadState {
+    UNTRACKED, UNREAD, READ;
+
+    companion object {
+        /**
+         * [unread] is the row's server-derived flag; [watermarkKnown] whether the row carried a
+         * non-null `last_read_at`. An unread row is tracked even without the field: the gateway
+         * only calls a row unread against a watermark.
+         */
+        fun of(unread: Boolean, watermarkKnown: Boolean): CronReadState = when {
+            unread -> UNREAD
+            watermarkKnown -> READ
+            else -> UNTRACKED
+        }
+    }
+}
 
 data class CronJobCard(
     val name: String,
@@ -108,7 +141,10 @@ object CronGrouping {
  * machinery outnumbers the conversations several to one, that turns a page of reports into a
  * page of homework with no due dates.
  *
- * Unread is decided by two facts and nothing else:
+ * 3.2: where the gateway tracks a run's read state (Hermes 1.0's `last_read_at`, shared by the
+ * Desktop and Web app), the gateway decides — read on one client is read everywhere. Where it
+ * does not (an older gateway, the Link door, or a run nobody ever read: Hermes only stamps a
+ * run unread when it is filed into the Inbox), the phone's own ledger decides, as before:
  *  - a **baseline**, stamped the first time this install ever sees the cron surface. Everything
  *    that already existed then is history, not a backlog — a fresh install must never open on
  *    forty-four unread reports, and a run that predates the app was never "delivered" to it.
@@ -116,7 +152,7 @@ object CronGrouping {
  *    mark-all-read. Fetching a run's headline is NOT reading it — the client seeing something
  *    and the person seeing it are different events, and only the second one clears a notice.
  *
- * Everything here is a pure function of those two plus the current cards, so the same inputs
+ * Everything here is a pure function of those plus the current cards, so the same inputs
  * always give the same badge — no clock, no I/O, no ordering surprises.
  */
 data class CronUnread(
@@ -137,25 +173,36 @@ data class CronUnread(
 object CronUnreadCalc {
 
     /**
-     * [baseline] is the install's first-sight timestamp (0 = never baselined, which reads as
-     * "nothing is new yet" — the honest answer before we know what normal looks like).
-     *
-     * A run counts as new when it landed strictly after the baseline and hasn't been opened.
-     * Strictly, so the newest run at first sight — the one the baseline is taken FROM — is
-     * history like everything beside it.
+     * Whether one run is new. The gateway decides when it tracks the run, so a read on the
+     * Desktop or the Web app clears the phone and an Inbox filing badges it:
+     *  - [CronReadState.READ]: read, whatever the phone's ledger says.
+     *  - [CronReadState.UNREAD]: new, unless the phone holds a read the gateway has not taken
+     *    yet ([heldIds]: a mark still in flight, or one the gateway refused — see [HeldReads]).
+     *    The baseline does not apply: the gateway saying "unread" is not a backlog guess.
+     *  - [CronReadState.UNTRACKED]: the ledger, as before 3.2 — landed strictly after the
+     *    [baseline] (0 = never baselined = nothing new yet) and not in [seenIds]. Strictly, so
+     *    the newest run at first sight, the one the baseline is taken FROM, is history.
      */
+    fun isNew(run: CronRun, seenIds: Set<String>, baseline: Long, heldIds: Set<String> = emptySet()): Boolean =
+        when (run.gatewayRead) {
+            CronReadState.READ -> false
+            CronReadState.UNREAD -> run.id !in heldIds
+            CronReadState.UNTRACKED -> baseline > 0L && run.timestamp > baseline && run.id !in seenIds
+        }
+
+    /** Every run on the cards that is new by [isNew], newest first, counted per job. */
     fun compute(
         cards: List<CronJobCard>,
         seenIds: Set<String>,
         baseline: Long,
+        heldIds: Set<String> = emptySet(),
     ): CronUnread {
-        if (baseline <= 0L) return CronUnread()
         val byJob = LinkedHashMap<String, Int>()
         val runs = ArrayList<CronRun>()
         for (card in cards) {
             var count = 0
             for (run in card.runs) {
-                if (run.timestamp > baseline && run.id !in seenIds) {
+                if (isNew(run, seenIds, baseline, heldIds)) {
                     runs += run
                     count++
                 }
@@ -181,6 +228,16 @@ object CronUnreadCalc {
     /** Every run id currently on the surface — the vocabulary a seen-set is allowed to hold. */
     fun knownIds(cards: List<CronJobCard>): Set<String> =
         cards.flatMapTo(LinkedHashSet()) { card -> card.runs.map { it.id } }
+
+    /**
+     * The phone's held reads that the gateway has now taken: ids it reports [CronReadState.READ].
+     * A hold ends there, so a later Mark as unread on the Desktop badges the run again.
+     */
+    fun confirmedReads(cards: List<CronJobCard>, heldIds: Set<String>): Set<String> =
+        if (heldIds.isEmpty()) emptySet()
+        else cards.flatMapTo(LinkedHashSet()) { card ->
+            card.runs.filter { it.id in heldIds && it.gatewayRead == CronReadState.READ }.map { it.id }
+        }
 
     /**
      * Keep the seen-set from growing forever: past [cap] entries, drop the ids the gateway no

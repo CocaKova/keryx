@@ -139,7 +139,7 @@ object CronTriage {
         } else {
             lines.first()
         }
-        return pick.take(GIST_MAX)
+        return pick.safeTake(GIST_MAX)
     }
 
     private val EXCEPTION_LINE = Regex("""^[A-Za-z_][\w.]*(Error|Exception|Exit|Interrupt|Warning)\b""")
@@ -299,9 +299,8 @@ object CronTriage {
      * Per-run verdicts don't exist on the session list — a transcript is proof a run happened,
      * not that it went well — so this is honest about what it knows: every visible run is a
      * tick, and the job's latest verdict colours the newest. When that verdict is a failure
-     * that left no transcript (the scheduler's last fire is later than the newest run's last
-     * activity — a failed dispatch writes no session), the failure gets its own tick, with no
-     * run to open behind it.
+     * that left no transcript ([orphanFailure]), the failure gets its own tick, with no run to
+     * open behind it.
      */
     fun strip(
         card: CronJobCard,
@@ -311,20 +310,39 @@ object CronTriage {
     ): List<CronTick> {
         if (max <= 0) return emptyList()
         val failed = facts != null && facts.lastFailed
-        val lastFire = facts?.lastRunAtMs
-        val newest = card.latest
-        val orphanFailure = failed && lastFire != null && (newest == null || lastFire > newest.timestamp)
+        val orphan = orphanFailure(card, facts)
         val ticks = ArrayList<CronTick>(max)
-        if (orphanFailure) ticks += CronTick(failed = true, unread = false, runId = null)
+        if (orphan) ticks += CronTick(failed = true, unread = false, runId = null)
         for ((i, run) in card.runs.withIndex()) {
             if (ticks.size >= max) break
             ticks += CronTick(
-                failed = failed && !orphanFailure && i == 0,
+                failed = failed && !orphan && i == 0,
                 unread = run.id in unreadIds,
                 runId = run.id,
             )
         }
         return ticks.asReversed().toList()
+    }
+
+    /**
+     * How long after a run's last message the scheduler may still stamp that same run's
+     * `last_run_at`. Hermes sets it when the run COMPLETES — after the agent's final message,
+     * after delivery — so a fire a little later than the newest transcript is that transcript's
+     * own run, not a second one.
+     */
+    const val ORPHAN_GRACE_MS: Long = 15L * 60 * 1000
+
+    /**
+     * The job's latest verdict is a failure that left no transcript: a failed dispatch writes no
+     * session, so the scheduler's last fire is well past the newest run we can see (more than
+     * [ORPHAN_GRACE_MS]), or there is no run at all. A failed run that DID write a transcript is
+     * that run, failed — never "ok, plus a phantom failure beside it".
+     */
+    fun orphanFailure(card: CronJobCard, facts: CronJobFacts?): Boolean {
+        if (facts == null || !facts.lastFailed) return false
+        val lastFire = facts.lastRunAtMs ?: return false
+        val newest = card.latest ?: return true
+        return lastFire - newest.timestamp > ORPHAN_GRACE_MS
     }
 
     /** "3h ago" from [nowMs]; 0 or future-skewed stamps read "now"/"—" rather than lying. */

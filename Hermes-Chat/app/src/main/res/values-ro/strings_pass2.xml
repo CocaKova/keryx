@@ -25,7 +25,7 @@
     <string name="p2_story_stopped">%1$s a dat de o problemă și s-a oprit</string>
     <string name="p2_story_working">%1$s lucrează la asta</string>
     <string name="p2_story_last_sign">ultimul semn de viață %1$s</string>
-    <string name="p2_story_waiting_dependency">Așteaptă mai întâi să se termine altă misiune</string>
+    <string name="p2_story_waiting_dependency">Așteaptă mai întâi să se termine altă sarcină</string>
     <string name="p2_story_paused_moment">În pauză pentru o clipă. Continuă singură</string>
     <string name="p2_story_paused">În pauză</string>
     <string name="p2_story_ready">Pregătită. %1$s o preia în continuare</string>
@@ -53,7 +53,7 @@
     <string name="p2_story_ev_timed_out">A rămas fără timp</string>
     <string name="p2_story_ev_gave_up">Abandonată după mai multe încercări</string>
     <string name="p2_story_ev_reclaimed">Oprită și pusă înapoi la rând</string>
-    <string name="p2_story_ev_dependency">Așteaptă altă misiune</string>
+    <string name="p2_story_ev_dependency">Așteaptă altă sarcină</string>
     <string name="p2_story_ev_assigned">Predată</string>
     <string name="p2_story_ev_commented">Notă adăugată</string>
     <string name="p2_story_ev_edited">Editată</string>
@@ -153,7 +153,7 @@
     <string name="p2_core_effort_ultra">Ultra</string>
     <string name="p2_core_err_generic">Ceva n-a mers în comunicarea cu gateway-ul.</string>
     <string name="p2_core_err_404">Gateway-ul nu oferă asta (HTTP 404). Are nevoie de pluginul keryx-stream; verifică dacă e activat și dacă URL-ul Hermes Link indică spre el.</string>
-    <string name="p2_core_err_auth">Gateway-ul a refuzat autentificarea (HTTP %1$d). Autentifică-te din nou din Setări → Gateway-uri.</string>
+    <string name="p2_core_err_auth">Gateway-ul a refuzat autentificarea (HTTP %1$d). Autentifică-te din nou din Setări → Conexiune.</string>
     <string name="p2_core_err_server">Gateway-ul a întâmpinat o eroare (HTTP %1$d). Jurnalul lui spune ce s-a întâmplat.</string>
     <string name="p2_core_err_no_host">Gateway-ul nu poate fi găsit. Verifică conexiunea (și Tailscale, dacă îl folosești).</string>
     <string name="p2_core_err_refused">Gateway-ul nu răspunde. Rulează Hermes?</string>

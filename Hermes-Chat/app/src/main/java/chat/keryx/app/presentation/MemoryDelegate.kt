@@ -59,36 +59,48 @@ class MemoryDelegate(
             _book.value = _book.value.copy(error = KeryxText.get(R.string.agent_mem_door_not_open), refreshing = false)
             return
         }
-        if (inFlight?.isActive == true) return
-        _book.value = _book.value.copy(refreshing = true)
+        // One read at a time — but a refresh asked for meanwhile (a save's re-read) is owed, not
+        // dropped: the read in flight may have left before the save landed. It runs once more.
+        if (inFlight?.isActive == true) { rerun = true; return }
         inFlight = scope.launch {
-            val status = r.memoryStatus()
-            val entries = r.memoryEntries()
-            if (status is Routed.Missing && entries is Routed.Missing) {
-                _available.value = false
-                _book.value = HubDelegate.PanelState()
-                return@launch
-            }
-            _available.value = true
-            val failure = listOf(entries, status).firstNotNullOfOrNull { (it as? Routed.Failed)?.message }
-            val last = _book.value.data
-            _book.value = HubDelegate.PanelState(
-                data = Book(
-                    // A failed half keeps its last good answer; a missing half stays null.
-                    status = when (status) {
-                        is Routed.Ok -> status.value
-                        is Routed.Failed -> last?.status
-                        Routed.Missing -> null
-                    },
-                    entries = when (entries) {
-                        is Routed.Ok -> entries.value
-                        is Routed.Failed -> last?.entries
-                        Routed.Missing -> null
-                    },
-                ),
-                error = failure,
-            )
+            do {
+                rerun = false
+                _book.value = _book.value.copy(refreshing = true)
+                readOnce(r)
+            } while (rerun)
         }
+    }
+
+    /** Set when [refresh] is asked for while a read is in flight: the read goes again. */
+    private var rerun = false
+
+    private suspend fun readOnce(r: GatewayRest) {
+        val status = r.memoryStatus()
+        val entries = r.memoryEntries()
+        if (status is Routed.Missing && entries is Routed.Missing) {
+            _available.value = false
+            _book.value = HubDelegate.PanelState()
+            return
+        }
+        _available.value = true
+        val failure = listOf(entries, status).firstNotNullOfOrNull { (it as? Routed.Failed)?.message }
+        val last = _book.value.data
+        _book.value = HubDelegate.PanelState(
+            data = Book(
+                // A failed half keeps its last good answer; a missing half stays null.
+                status = when (status) {
+                    is Routed.Ok -> status.value
+                    is Routed.Failed -> last?.status
+                    Routed.Missing -> null
+                },
+                entries = when (entries) {
+                    is Routed.Ok -> entries.value
+                    is Routed.Failed -> last?.entries
+                    Routed.Missing -> null
+                },
+            ),
+            error = failure,
+        )
     }
 
     /** The entry's whole text — past the card's 1,200-char clip, and the edit's prefill. */

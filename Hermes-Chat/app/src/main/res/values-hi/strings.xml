@@ -3,9 +3,9 @@
     <string name="app_name">Keryx</string>
     <string name="shortcut_new_chat">नई चैट</string>
     <string name="shortcut_new_chat_long">नई चैट शुरू करें</string>
-    <string name="shortcut_missions">मिशन</string>
-    <string name="shortcut_missions_long">मिशन बोर्ड खोलें</string>
-    <string name="shortcut_runs">रन</string>
+    <string name="shortcut_missions">टास्क</string>
+    <string name="shortcut_missions_long">टास्क बोर्ड खोलें</string>
+    <string name="shortcut_runs">शेड्यूल</string>
     <string name="shortcut_runs_long">शेड्यूल किए गए रन और उनकी रिपोर्ट</string>
     <string name="widget_description">एक नज़र में एजेंट: कनेक्शन, सबसे नया सेशन, उसने आखिरी बार क्या कहा, और चल रहा टर्न।</string>
     <string name="note_tile_label">एजेंट को नोट</string>

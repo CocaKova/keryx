@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="btn32_worked_out">Ο πράκτορας βρήκε επίσης</string>
+    <string name="btn32_acts_on">Ενεργεί σε</string>
+    <string name="btn32_knows">Ξέρει αν είναι %1$s ή %2$s</string>
+    <string name="btn32_turns_into">Γίνεται %1$s όταν είναι %2$s</string>
+    <string name="btn32_while">όταν είναι %1$s</string>
+    <string name="btn32_how_checks">Πώς ελέγχει την κατάσταση</string>
+    <string name="ring32_open">Τα κουμπιά σας</string>
+    <string name="ring32_more">Περισσότερα</string>
+    <string name="ring32_more_all">Όλα τα κουμπιά σας</string>
+    <string name="ring32_hint_drag">Σύρετε σε ένα κουμπί και αφήστε</string>
+    <string name="ring32_hint_tap">Πατήστε ένα κουμπί για να εκτελεστεί</string>
+    <string name="ring32_let_go">Αφήστε για εκτέλεση</string>
+    <string name="ring32_let_go_more">Αφήστε για να τα δείτε όλα</string>
+    <string name="ring32_running">Εκτελείται…</string>
+    <string name="ring32_tap_close">Πατήστε οπουδήποτε για κλείσιμο</string>
+    <string name="ring32_checking">έλεγχος…</string>
+    <string name="ring32_age_now">μόλις τώρα</string>
+    <string name="ring32_age_min">πριν από %1$d λεπ.</string>
+    <string name="ring32_age_h">πριν από %1$d ώρ.</string>
+    <string name="ring32_age_d">πριν από %1$d ημ.</string>
+    <string name="ring32_find">Εύρεση κουμπιού</string>
+    <string name="ring32_back">Πίσω στον δακτύλιο</string>
+    <string name="ring32_other">Άλλα</string>
+    <string name="ring32_on_ring">Στον δακτύλιό σας</string>
+    <string name="ring32_footer">Στον δακτύλιό σας. Πατήστε παρατεταμένα ένα κουμπί για να μείνει εκεί.</string>
+    <string name="ring32_keep">Να μείνει στον δακτύλιο</string>
+    <string name="ring32_unkeep">Αφαίρεση από τον δακτύλιο</string>
+    <string name="ring32_edit">Μετονομασία ή διαγραφή</string>
+    <string name="ring32_becomes">γίνεται %1$s όταν είναι %2$s</string>
+    <string name="ring32_no_match">Κανένα κουμπί δεν ταιριάζει</string>
+</resources>

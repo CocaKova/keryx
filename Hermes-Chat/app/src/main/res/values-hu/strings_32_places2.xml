@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="place32_group_knows">Amit tud</string>
+    <string name="place32_group_uses">Amit használhat</string>
+    <string name="place32_group_runs">Hogyan fut</string>
+    <string name="place32_agent_settings">Ügynök beállításai</string>
+    <string name="place32_agent_settings_sub">Telemetria, javaslatok, utolsó csevegés</string>
+    <string name="place32_new_chat">Új csevegés</string>
+    <string name="place32_idle">Tétlen</string>
+    <string name="place32_working">Dolgozik</string>
+    <string name="place32_notifications">Értesítések</string>
+    <string name="place32_alerts">Riasztások</string>
+    <string name="place32_alerts_off">Nincs további riasztás</string>
+    <string name="place32_privacy_lock">Adatvédelem és zár</string>
+    <string name="place32_connection_matrix">%1$s · Matrix</string>
+    <string name="place32_phone_shared">%2$d-ből %1$d megosztva</string>
+    <string name="place32_phone_none">Semmi sincs megosztva</string>
+    <string name="place32_settings_footer">Minden, ami magáról az ügynökről szól (modell, memória, képességek, lélek), az ő oldalán van. A beállítások csak az alkalmazásra vonatkoznak.</string>
+    <string name="place32_link_title">Hermes Link (élő közvetítés)</string>
+    <string name="place32_hermes_agent">Hermes-ügynök</string>
+</resources>

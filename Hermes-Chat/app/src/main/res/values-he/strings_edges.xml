@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.2 edges: the ⋯ button that holds everything but a screen's primary action. -->
+    <string name="chat_more_actions">פעולות נוספות</string>
+</resources>

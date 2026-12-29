@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="btn32_worked_out">เอเจนต์ยังหาข้อมูลนี้ได้ด้วย</string>
+    <string name="btn32_acts_on">ทำงานกับ</string>
+    <string name="btn32_knows">รู้ว่าอยู่ในสถานะ %1$s หรือ %2$s</string>
+    <string name="btn32_turns_into">กลายเป็น %1$s เมื่อ %2$s</string>
+    <string name="btn32_while">เมื่อ %1$s</string>
+    <string name="btn32_how_checks">วิธีตรวจสถานะ</string>
+    <string name="ring32_open">ปุ่มของคุณ</string>
+    <string name="ring32_more">เพิ่มเติม</string>
+    <string name="ring32_more_all">ปุ่มทั้งหมดของคุณ</string>
+    <string name="ring32_hint_drag">เลื่อนไปที่ปุ่มแล้วปล่อย</string>
+    <string name="ring32_hint_tap">แตะปุ่มเพื่อรัน</string>
+    <string name="ring32_let_go">ปล่อยเพื่อรัน</string>
+    <string name="ring32_let_go_more">ปล่อยเพื่อดูทั้งหมด</string>
+    <string name="ring32_running">กำลังรัน…</string>
+    <string name="ring32_tap_close">แตะที่ใดก็ได้เพื่อปิด</string>
+    <string name="ring32_checking">กำลังตรวจ…</string>
+    <string name="ring32_age_now">เมื่อสักครู่</string>
+    <string name="ring32_age_min">%1$d นาทีที่แล้ว</string>
+    <string name="ring32_age_h">%1$d ชม. ที่แล้ว</string>
+    <string name="ring32_age_d">%1$d วันที่แล้ว</string>
+    <string name="ring32_find">ค้นหาปุ่ม</string>
+    <string name="ring32_back">กลับไปที่วงแหวน</string>
+    <string name="ring32_other">อื่นๆ</string>
+    <string name="ring32_on_ring">อยู่บนวงแหวนของคุณ</string>
+    <string name="ring32_footer">อยู่บนวงแหวนของคุณ กดค้างที่ปุ่มเพื่อเก็บไว้ที่นั่น</string>
+    <string name="ring32_keep">เก็บไว้บนวงแหวน</string>
+    <string name="ring32_unkeep">เอาออกจากวงแหวน</string>
+    <string name="ring32_edit">เปลี่ยนชื่อหรือลบ</string>
+    <string name="ring32_becomes">กลายเป็น %1$s เมื่อ %2$s</string>
+    <string name="ring32_no_match">ไม่มีปุ่มที่ตรงกัน</string>
+</resources>

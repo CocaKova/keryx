@@ -8,6 +8,9 @@ import androidx.work.NetworkType
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
+import chat.keryx.app.KeryxText
+import chat.keryx.app.R
+import chat.keryx.app.transport.direct.plainHermes
 import chat.keryx.app.data.remote.HermesStreamClient
 import chat.keryx.app.data.repository.SettingsRepositoryImpl
 import chat.keryx.app.domain.repository.SettingsRepository
@@ -50,7 +53,7 @@ class MissionAlertsWorker(
 
     override suspend fun doWork(): Result {
         val root = SettingsRepositoryImpl(applicationContext)
-        if (!root.missionAlertsEnabled || !root.sideChannelEnabled) return Result.success()
+        if (!root.missionAlertsEnabled) return Result.success()
         // 2.15: every gateway on the fleet, not just the one the app last booted onto. Each
         // gateway's board, cursor and Link key are its own (a pinned view per row); a gateway
         // that is down only costs its own check, never the others'.
@@ -63,9 +66,14 @@ class MissionAlertsWorker(
                 async {
                     val settings = if (id.isBlank()) root else root.forGateway(id)
                     val url = settings.gatewayUrl.trim()
-                    if (url.isBlank()) return@async null
+                    // The gateway the app stands on is asked over its own sign-in too (3.2): the
+                    // app's one connection, never a second one racing it for the refresh token.
+                    val plain = if (id == activeScope) ((applicationContext as? chat.keryx.app.KeryxApp)?.transport
+                        as? chat.keryx.app.transport.direct.DirectTransport)?.plainHermes() else null
+                    val linkOn = root.sideChannelEnabled && url.isNotBlank()
+                    if (!linkOn && plain == null) return@async null
                     // The board this install looks at on that gateway (3.0), and its own cursor.
-                    val client = HermesStreamClient(url, settings.gatewayApiKey, root.allowInsecure, kanbanBoardSlug = { settings.missionBoard })
+                    val client = HermesStreamClient(url, settings.gatewayApiKey, root.allowInsecure, kanbanBoardSlug = { settings.missionBoard }, plain = plain, linkOn = linkOn)
                     checkAndNotify(
                         applicationContext, client, settings,
                         gatewayId = id,
@@ -223,12 +231,13 @@ class MissionAlertsWorker(
             }.trim().replace(Regex("\\s+"), " ")
             val selfClearing = task?.blockKind in setOf("dependency", "transient")
             val head = when (event.kind) {
-                "completed" -> "Mission complete"
-                "blocked" -> if (selfClearing) "Mission paused" else "Mission blocked — needs you"
-                else -> "Mission gave up"
+                "completed" -> KeryxText.getOr(R.string.app_mission_done, "Task complete")
+                "blocked" -> if (selfClearing) KeryxText.getOr(R.string.app_mission_paused, "Task paused")
+                    else KeryxText.getOr(R.string.app_mission_blocked, "Task blocked, needs you")
+                else -> KeryxText.getOr(R.string.app_mission_gave_up, "Task gave up")
             }
             if (words.isEmpty()) {
-                return if (event.kind == "blocked" && !selfClearing) "Mission blocked — it needs something from you" else head
+                return if (event.kind == "blocked" && !selfClearing) KeryxText.getOr(R.string.app_mission_blocked_ask, "Task blocked, it needs something from you") else head
             }
             return "$head: ${words.take(ALERT_WORDS)}${if (words.length > ALERT_WORDS) "…" else ""}"
         }

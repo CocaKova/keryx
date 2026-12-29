@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="outputs32_more">+%1$d lisää</string>
+    <string name="outputs32_triangles">%1$s kolmiota</string>
+    <string name="outputs32_model_cd">3D-malli %1$s</string>
+    <string name="outputs32_model_unreadable">Mallia ei voitu lukea</string>
+    <string name="outputs32_tap_to_play">Toista napauttamalla</string>
+    <string name="outputs32_fetching">Haetaan…</string>
+    <string name="outputs32_too_big">Liian suuri esikatseltavaksi</string>
+</resources>

@@ -2,6 +2,7 @@ package chat.keryx.app
 
 import chat.keryx.app.transport.direct.GatewayRest
 import chat.keryx.app.transport.direct.mergeRecent
+import chat.keryx.app.transport.direct.rowName
 import chat.keryx.app.transport.direct.unlistedPending
 import chat.keryx.core.model.RoomProfile
 import chat.keryx.core.model.RoomType
@@ -60,5 +61,13 @@ class RosterMergeTest {
         val forward = mapOf("p" to "tip")
         val out = unlistedPending(listOf(placeholder("p"), placeholder("q")), setOf("tip")) { forward[it] ?: it }
         assertEquals(listOf("q"), out.map { it.id })
+    }
+
+    @Test
+    fun `a listed chat with nothing in it yet is a new session, never its raw id`() {
+        val empty = row("local-3e305e", 10, title = "").copy(messageCount = 0)
+        assertEquals("New session", rowName(empty))
+        assertEquals("Write 900 words", rowName(empty.copy(preview = "Write 900 words", messageCount = 1)))
+        assertEquals("River history", rowName(empty.copy(title = "River history", preview = "Write", messageCount = 2)))
     }
 }

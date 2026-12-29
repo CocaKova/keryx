@@ -1,168 +1,152 @@
-# Spaces
+# Places
 
-The places layered over the chat floor. Each is one route on the app's own back stack, and the chat
-stays composed underneath, so a back gesture returns exactly where you were. Nouns per door are in
+The pages you open from the chat. Each one opens over the chat and closes back onto it, so the back
+gesture returns exactly where you were. The words for the two ways to connect (direct and Matrix) are in
 [concepts.md](../concepts.md).
 
 ## What is where
 
-| Place | Route | Door | For |
+| Place | How to open it | Door | For |
 |---|---|---|---|
-| Archive | `archive` | both | full-text search, saved items, media gallery |
-| Missions | `missions` | both | the kanban board |
-| Projects | `projects` | direct only | sessions grouped by gateway workspace |
-| Shipyard | `shipyard` | direct only | git review and shipping |
-| Runs | `runs` | both | scheduled work, read |
-| Bots | `bots` | direct only | the roster of profiles |
-| Gateway | `gateway` | both | the machine: status plus spokes |
-| Settings | `settings` | both | the app's own configuration |
-| Artifact | `artifact?path=…` | both | a page the agent wrote, rendered |
+| Search | the field at the top of the drawer | both | chats, messages, files, places, settings and commands |
+| Bots | the drawer's bottom edge | direct | your agent's other profiles |
+| Tasks | the drawer's bottom edge | both | longer jobs, as cards on a board |
+| Schedule | the drawer's bottom edge | both | jobs on a schedule, and what each run turned up |
+| Projects | the drawer's bottom edge, or by searching for it | direct | chats grouped by the folder they work in |
+| Settings | the drawer's bottom edge | both | the app itself |
+| The agent's page | tap its face at the top of the drawer | both | what it knows, what it can use, how it runs |
+| Crew | the drawer while helpers are out, over a chat's helpers, or by searching for it | direct | every helper that is out |
+| Code | search for it in the drawer | both | review the agent's changes and push them |
+| A page | tap a page card under a reply | both | a web page the agent made |
 
-Two legacy route names still resolve, both to Gateway: `hub` and `workshop`. A saved back stack from
-2.4 or a pinned intent still lands correctly.
+Over Matrix, Tasks and Schedule need the keryx-stream plugin. Code needs it on both.
 
-## Archive
+If you used an earlier version: Runs is now Schedule, Missions is Tasks, Archive is Search, Shipyard is
+Code, and Gateway is Connection. The links other apps use (`keryx://missions`, `keryx://runs` and so on)
+kept their old names, so shortcuts still work.
 
-A local index the app builds itself, so search answers in milliseconds and works with the gateway
-down. An encrypted room cannot be searched server-side, since the phone is the only place its plaintext
-exists, and that is why this index is on-device rather than a proxy.
+In every list, a long press on a row shows what else you can do with it. Most places have one main
+button, in the bar along the bottom edge.
 
-Three views over it. Full-text search across the room's whole history, on `fts4` with a unicode61
-tokenizer. A date jump. And the media gallery: every photo and file the room carried. Tapping any hit
-opens a live context window around that moment in the transcript, not an isolated string. Long-press a
-message anywhere and the Save action adds it to a Saved list that reads here too. Re-indexing a room
-replaces its rows; clearing drops the whole index and rebuilds it from the synced state.
+## Search
 
-On the direct door the Archive reads across sessions rather than only the open one, so a search finds
-the turn rather than the turn's container.
+One field finds chats, messages, files, places, settings and commands. Under it are the filters: Needs
+you, Running, Unread and Archived. While you search you can look at Everything, Saved or Media.
 
-## Missions
+Messages come from an index the app keeps on the phone, so search is quick and works with the gateway
+down. An encrypted Matrix room can't be searched on the server, because only the phone can read it.
+Tap a result to see that moment in the chat. Hold a message anywhere and choose Save to add it to Saved.
 
-The gateway's kanban board, from the same database the agent's own `kanban_*` tools use, so the
-dispatcher's writes and the phone's reads see one truth. Reads and additive writes only: the state
-transitions (complete, block, claim) stay agent-side, because the dispatcher owns those.
+**Media grid and calendar**, in the search results, opens the older full page: every photo and file, and
+a jump to any day.
 
-The board lists tasks grouped by raw status with counts. A task opens to its body, comments and the
-last 50 events. From the phone you can create a task (`title`, `assignee` required; `body`,
-`priority`, `triage`, `goal_mode` optional), comment on one, and pin its model, provider, or reasoning
-effort, which apply on the next dispatch. Every route accepts `?board=<slug>` for a non-default board.
+## Tasks
 
-An `assignee` is required on create on purpose: the dispatcher only spawns assigned tasks. `triage:
-true` parks a card spec-first instead of letting the dispatcher pick it up. Phone-originated writes are
-authored as `keryx` server-side; a caller-supplied author is rejected, since a forged author reads as a
-system directive in a later worker's context.
+Your Hermes' own task board (its kanban), so the agent and the phone see the same cards. Cards sit in
+lanes you swipe between, and a card that needs you is in the first one.
 
-Subscriptions give real-time alerts without polling: subscribe the current chat to a task and the
-gateway's notifier posts a native message into that room when the task hits a terminal state
-(completed, blocked, gave_up, crashed, timed_out). It needs the gateway's notifier loop
-(`kanban.dispatch_in_gateway`) enabled. A subscription that vanishes between refreshes means it fired,
-since the notifier deletes rows once a task is genuinely done. A 15-minute worker poll remains the
-fallback for comments and non-terminal events.
+Open a card to read what is going on, the one thing to do next, and what happened so far. You can reply
+to it, unblock it, start it, hand it to another profile, approve it or send it back, finish it or archive
+it. You can also set the model and thinking level its next run uses. Tap **+** to hand out a new task. You
+can keep more than one board and switch between them under ⋯.
 
-A gateway with no kanban board answers these routes with errors the app reads as "missions
-unavailable"; the panel hides and nothing else is affected.
+Keryx tells you when a task finishes, gets stuck or gives up (Settings › Notifications › **Task alerts**).
+With keryx-stream, one card can also report into a chat.
 
 <p align="center">
-  <img src="../img/missions-new.jpg" alt="The New mission dialog" width="260">
-  <br><sub>A new mission: title, brief, assignee, and whether it parks in triage first.</sub>
+  <img src="../img/missions-new.jpg" alt="The dialog for a new task" width="260">
+  <br><sub>A new task: title, brief and who gets it. (Older screenshot, when these were called missions.)</sub>
 </p>
+
+## Schedule
+
+It opens on **Today**. "Next up" counts down to the job that runs soonest, with a Run now button. Below it
+are the reports you haven't read, then the day in order: what ran, what is running and what is still to
+come. A failed run says so and offers **Fix with agent**.
+
+**Jobs** is the second page: every job, what is on and what is off. Each has a switch to pause it. You can
+also flick a job sideways to pause or resume it. Hold a job to run it now, edit it, pin it, open its newest
+run or delete it.
+
+A report opens as a chat you can read. You can't write in it. **Continue in a new chat** starts a chat that
+quotes it. New reports also show at the top of the drawer until you read them. On Hermes 1.0, a report read
+on the phone is read on the desktop too.
 
 ## Projects
 
-The gateway's native workspace grouping. A project is a workspace (folders on the host); a session
-belongs to whichever project claims its cwd. The list carries explicit projects plus auto-discovered
-repos, and drills into one as a flat, recency-ordered session list, with lanes as quiet captions rather
-than a tree. Sessions open on the chat floor like any other. The Home bucket stays out of the list,
-because the drawer already is it. Only a project you made keeps its sessions out of the drawer's flat
-list.
-
-## Runs
-
-Everything the agent does on a schedule, as a place of its own. The layout, top to bottom: the runs you
-kept, as a shelf (pinned on the gateway, so the report worth coming back to has an address); an arrivals
-rail of what landed since you last looked, each report wearing its own headline so it can be read here
-rather than merely counted; then one card per job. On the direct door a run opens as a real room with
-the full renderer; on the Matrix door it opens in the transcript reader.
-
-A long press on any run row offers keep / release and read-when-new. The pin is the gateway's own keep
-flag, the same one the desktop writes, so a report pinned on the phone is pinned everywhere and exempt
-from the auto-archive sweep. You do not converse with a cron job here; the Jobs spoke under Gateway
-manages the schedules, this reads their work.
+The gateway's own projects. A project is one or more folders on the gateway's machine, and a chat belongs
+to the project whose folder it works in. Besides the projects you made, the list shows repositories Hermes
+found by itself. Open one to see its chats and start a new one there. Hold a project to archive, hide or
+delete it.
 
 ## Bots
 
-Bot Mode, direct door only. The roster of the gateway's profiles, each one tap from its own forever-
-chat, arranged on shelves, with the newest active rows first. The roster is the active gateway's, not a
-union across the fleet.
+Each bot is a profile of your Hermes, with its own memory, skills and chat. Tap one to open its chat. Hold
+it for its sessions, its look, its routines, pinning, renaming and hiding. **New agent** is in the bar at
+the bottom. Group chats with several bots are under ⋯.
 
 <p align="center">
   <img src="../img/bots.jpg" alt="The bot roster" width="260">
-  <br><sub>The roster: one card per Hermes profile, with its last line and brain.</sub>
+  <br><sub>The roster: one row per bot. (Older screenshot.)</sub>
 </p>
 
-## Gateway
+## Crew
 
-One door for the machine, with the landing on what it is doing: status, the brain, the last turn. The
-rest are spokes, one row each with a line of what is behind it, opened one at a time:
+Every helper your agents have sent out. It opens on how many there are and how they stand, then one short
+row each, under the chat they came from. Tap a finished one to read what it found. You can stop one helper,
+stop all of them, or pause new ones; the running ones then finish their work.
 
-- **Controls**, the whitelisted config knobs and the raw editor, the reasoning dial, the logs tail,
-  the brain swap.
-- **Jobs**, the scheduled list with pause / resume / run / delete and a create-and-edit sheet.
-- **Sessions**, the session list with rename, pin, fork, prune and its context breakdown.
-- **Skills**, the Skill Forge: read and write `SKILL.md` through the gateway's own validation and
-  security scan, with a one-deep undo kept beside each file.
-- **Tools**, the platform-aware toolset toggles.
+## The agent's page
 
-Each panel caches its last gateway answer so it reads offline, and one with a 404 route is hidden
-rather than stubbed. The hub's snapshot store keeps only plain GETs; parameterized paths and per-run
-polls are not cached, so the cache cannot grow without bound.
+Tap the face at the top of the drawer. The page shows the agent, what it is doing, and three quick actions:
+New chat, Call and Model. The rest is in three groups.
+
+- **What it knows:** Memory, Skills and Soul.
+- **What it can use:** Tools, MCP servers and Plugins.
+- **How it runs:** Sessions, Jobs, Usage, Status, Update, Controls and Agent settings.
+
+A page your gateway has no answer for is hidden. The page keeps the last answers, so it can be read
+offline.
+
+A stock Hermes serves most of this. The keryx-stream plugin adds the gateway settings and the raw config
+editor under Controls, a skill's side files, bringing back deleted skills, and choosing which updates
+Hermes follows. [Gateway setup](../gateway-setup.md) has the full list.
 
 <p align="center">
-  <img src="../img/gateway-panel.jpg" alt="The Gateway panel" width="260">
-  <br><sub>Gateway: the brain and its state on top, then one row per room of the machine.</sub>
+  <img src="../img/gateway-panel.jpg" alt="The page as it looked before 3.2" width="260">
+  <br><sub>An older screenshot, from when this page was called Gateway.</sub>
 </p>
 
-## Shipyard
+## Code
 
-Git review and shipping over the direct door, gated on the gateway's `git` capability, so on a gateway
-without it the spoke does not appear at all. Three levels inside one place: the repo roster, one repo's
-changed files, one file's diff. Stage or unstage per file or all, a commit sheet pre-armed with recent
-subjects, push, and the PR line says the true thing.
+Review what the agent changed and ship it: the list of repositories, one repository's changed files, and
+one file's changes. Stage files one by one or all at once, write the commit message, commit and push. It
+needs the keryx-stream plugin, and it is only offered when the gateway allows it.
 
-Two things are absent on purpose: revert, which destroys work no git object holds, and create-PR, which
-would open a pull request as the gateway's user.
+Two things are left out on purpose. Revert would destroy work git has no copy of. Opening a pull request
+would do it as the gateway's user.
 
 <p align="center">
-  <img src="../img/shipyard.jpg" alt="The Shipyard on a repo: working tree, stage, commit, push" width="260">
-  <br><sub>The Shipyard on one repo: changed files with their line counts, then stage, commit, push.</sub>
+  <img src="../img/shipyard.jpg" alt="One repository: changed files, then stage, commit and push" width="260">
+  <br><sub>One repository's changed files. (Older screenshot, when this was called Shipyard.)</sub>
 </p>
 
-## Artifact
+<a id="artifact"></a>
 
-A page the agent wrote — a mockup, a report, a dashboard it built for you — rendered in the app
-instead of handed to a browser. An `.html` file the agent sends as media becomes a page card
-(`Open · name`), and on the direct door a bare absolute `/…/*.html` path in a reply gets an
-`Open <name>` chip under the bubble. Either opens this space.
+## A page the agent made
 
-How it reads the file: bytes that came through the room first (both doors, the media cache); else,
-on the direct door, the dashboard's `GET /api/fs/read-text?path=` behind the same token as every
-other call, with the whole file fetched when the preview cap (512 KiB) truncates it. The path is
-whatever the agent named, so this reads anything the gateway user can read — the same trust the
-tool calls already carry.
+A mock-up, a report or a dashboard your agent wrote opens inside Keryx instead of a browser. When a turn
+writes an `.html` file, a page card appears under the reply. Tap it to open the page.
 
-The page runs in a fenced WebView: JavaScript and DOM storage on (a mock with a chart still
-works), file and content access off, no JavaScript bridge into the app, mixed content blocked,
-loaded with no base URL so a relative fetch goes nowhere. A link in the page opens the browser;
-the viewer stays on the page. Actions: save to Downloads, share, open with another app, reload.
-Back returns to the chat.
+On the direct door, Keryx reads the file from the gateway over your sign-in. It can read what the gateway's
+user can read.
+
+The page runs closed off: scripts work, so a chart or a 3D scene still draws, but it can't reach the app or
+the phone's files. A link in it opens the browser. You can save the page, share it, open it in another app
+or reload it.
 
 ## Settings
 
-Flat sections with search. Rows that exist on only one door are not offered on the other, so search
-never opens an empty page. The full list, per door, is in [configuration.md](../configuration.md).
-
-## Instrument set
-
-The chat floor's non-chat readouts (context ring, flight plan, link-health dot) are described in
-[chat-and-rendering.md](chat-and-rendering.md). Under Battery Saver every ornament stills and the
-instruments hold at the bright end rather than reading as stopped.
+Settings is only about the app: Connection, Appearance, Voice, Notifications, Phone context, Privacy & lock,
+Advanced and About. A setting that exists on one door only is not shown on the other. The full list is in
+[configuration.md](../configuration.md).
