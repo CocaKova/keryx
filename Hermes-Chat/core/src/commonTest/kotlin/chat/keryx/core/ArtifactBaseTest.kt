@@ -27,4 +27,19 @@ class ArtifactBaseTest {
         assertEquals("text/css", ArtifactBase.mimeOf("a/b.CSS"))
         assertEquals("application/octet-stream", ArtifactBase.mimeOf("noext"))
     }
+
+    @Test
+    fun aFileNamedForItsSecretIsNoAsset() {
+        for (name in listOf("credentials.json", "my-token.txt", "api_keys.csv", "auth.json", "client.secret.json")) {
+            assertNull(ArtifactBase.resolve("/w/site", ArtifactBase.HOST, "/w/site/$name"), name)
+        }
+        for (name in listOf("tokens.css", "author.json", "secretary.md", "data.json", "keyboard.js")) {
+            assertEquals("/w/site/$name", ArtifactBase.resolve("/w/site", ArtifactBase.HOST, "/w/site/$name"))
+        }
+    }
+
+    @Test
+    fun notesAreDocumentsAndDataIsNot() {
+        assertEquals(listOf("/w/notes.md", "/w/a.txt", "/w/other.html"), listOf("/w/notes.md", "/w/a.txt", "/w/other.html", "/w/data.json", "/w/t.csv", "/w/app.js").filter(ArtifactBase::isDocument))
+    }
 }

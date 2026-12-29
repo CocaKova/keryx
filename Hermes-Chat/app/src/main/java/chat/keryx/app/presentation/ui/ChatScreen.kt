@@ -1238,18 +1238,23 @@ fun ChatScreen(
                     }
                 }
             }
+            val stream = liveStream
+            val streamVisible = stream != null && stream.roomId == currentRoom?.id &&
+                (stream.text.isNotBlank() || stream.reasoning.isNotBlank() ||
+                    stream.status == chat.keryx.app.presentation.LiveStreamStatus.INTERRUPTED)
+            // Asked here, with the same fresh reads as everything below: `hopping` is from the last
+            // composition, and a message sent during the hop put the working row beside the hopping
+            // one before the next. Two rows with one key end the app (3.2.1).
+            val working = !streamVisible && awaitingReply && liveTheater == null && !liveTurnSigns
+            val hopsNow = hopping && !working
             // The mascot hopping off: below everything, in the slot it worked in, until it lands.
-            if (hopping) {
+            if (hopsNow) {
                 item(key = "waiting") {
                     Box(modifier = Modifier.animateItem()) {
                         WaitingIndicator(animationStyle, pose = chat.keryx.app.presentation.ui.components.MascotPose.HOP)
                     }
                 }
             }
-            val stream = liveStream
-            val streamVisible = stream != null && stream.roomId == currentRoom?.id &&
-                (stream.text.isNotBlank() || stream.reasoning.isNotBlank() ||
-                    stream.status == chat.keryx.app.presentation.LiveStreamStatus.INTERRUPTED)
             if (streamVisible && stream != null) {
                 item(key = "livestream") {
                     // animateItem so the handoff reads as a soft cross-fade: this bubble fades out
@@ -1267,12 +1272,12 @@ fun ChatScreen(
                         )
                     }
                 }
-            } else if (awaitingReply && liveTheater == null && !liveTurnSigns) {
+            } else if (working) {
                 // liveTheater covers the Matrix side-channel; liveTurnSigns covers the direct
                 // door, whose live overlay and tool rows render inside the transcript itself —
                 // without it the quips ran the whole turn there (3.1 §C3, device-caught).
                 item(key = "waiting") { Box(modifier = Modifier.animateItem()) { WaitingIndicator(animationStyle) } }
-            } else if (listening && !hopping) {
+            } else if (listening && !hopsNow) {
                 // Same key as the working slot: sending turns this mascot to work in place.
                 item(key = "waiting") {
                     Box(modifier = Modifier.animateItem()) {

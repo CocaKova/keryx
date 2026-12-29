@@ -36,11 +36,29 @@ object ArtifactBase {
             }
         }
         val resolved = "/" + parts.joinToString("/")
+        if (namesSecret(resolved)) return null
         val root = "/" + folder.trim('/')
         // Only the kinds of file a page loads; anything else (a key, a database) stays put.
         if (mimeOf(resolved) == UNKNOWN) return null
         return resolved.takeIf { it.startsWith("$root/") }
     }
+
+    private val SECRET_WORDS = Regex("""(?i)(?:^|[^a-z])(?:credentials?|secrets?|tokens?|passwords?|passwd|api[-_]?keys?|private[-_]?key|id_rsa|auth)(?:[^a-z]|$)""")
+    private val DATA = setOf("json", "csv", "txt", "md", "xml")
+
+    /** A data file whose own name says it holds a secret is no page's asset. */
+    private fun namesSecret(path: String): Boolean {
+        val name = path.substringAfterLast('/')
+        return name.substringAfterLast('.', "").lowercase() in DATA && SECRET_WORDS.containsMatchIn(name.substringBeforeLast('.'))
+    }
+
+    /**
+     * Is this sibling something a person wrote, more than something a page is made of? A page may
+     * read it, but not and then talk to the web: a hostile page beside your notes could read them
+     * and put them in the address of a picture. Data files a page draws from (JSON, CSV) don't count.
+     */
+    fun isDocument(path: String): Boolean =
+        path.substringAfterLast('.', "").lowercase() in setOf("txt", "md", "xml", "html", "htm")
 
     /** A content type for a sibling, by extension; the WebView needs one to run CSS and JS. */
     fun mimeOf(path: String): String = when (path.substringAfterLast('.', "").lowercase()) {

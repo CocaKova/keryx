@@ -30,8 +30,8 @@ android {
         // not cover.
         minSdk = 26
         targetSdk = 36
-        versionCode = 223
-        versionName = "3.2.0"
+        versionCode = 224
+        versionName = "3.2.1"
         // The on-device canary (app/src/androidTest) runs on this; without it `connectedCheck`
         // finds no instrumentation and reports green having run nothing.
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -157,6 +157,8 @@ dependencies {
   // hot paths are AOT-compiled instead of interpreted until JIT catches up.
   implementation("androidx.profileinstaller:profileinstaller:1.4.1")
   implementation(libs.androidx.activity.compose)
+  // Runs a script before a page's own, in every frame (the page viewer's fence).
+  implementation(libs.androidx.webkit)
   implementation("androidx.biometric:biometric:1.1.0")
   implementation("androidx.fragment:fragment-ktx:1.8.5")  // biometric 1.1.0 pins 1.2.x; ActivityResult needs ≥1.3
 

@@ -22,6 +22,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -48,6 +49,7 @@ import chat.keryx.app.transport.direct.GatewayRest
 import chat.keryx.app.util.saveMediaToDevice
 import chat.keryx.app.util.shareMedia
 import chat.keryx.core.model.MediaKind
+import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.launch
 import chat.keryx.app.presentation.ui.components.KeryxType
 
@@ -104,8 +106,11 @@ fun ArtifactSpace(
         } ?: Page.Failed(null, R.string.work_artifact_err_download)
     }
 
+    var stopped by remember(dest, reloadTick) { mutableStateOf(false) }
+    val shown = if (stopped) Page.Failed(chat.keryx.core.model.FriendlyError.of(null)) else page
+
     var busy by remember { mutableStateOf(false) }
-    val ready = page as? Page.Ready
+    val ready = shown as? Page.Ready
 
     KeryxSpace(
         title = stringResource(R.string.work_artifact_page),
@@ -166,7 +171,7 @@ fun ArtifactSpace(
             }
         },
     ) {
-        when (val p = page) {
+        when (val p = shown) {
             Page.Loading -> Text(
                 // Honest on both doors: the bytes may come through the room, not the gateway.
                 stringResource(R.string.work_artifact_opening_named, dest.name),
@@ -204,6 +209,12 @@ fun ArtifactSpace(
                     path = p.path?.takeIf { siteRest != null },
                     fetchSibling = { sibling -> siteRest?.downloadFile(sibling)?.getOrNull() },
                     modifier = Modifier.fillMaxSize(),
+                    gatewayHosts = {
+                        val settings = app?.settingsRepository
+                        (settings?.fleet?.gateways.orEmpty().map { it.url } + listOfNotNull(settings?.gatewayUrl))
+                            .mapNotNull { runCatching { android.net.Uri.parse(it).host }.getOrNull() }.toSet()
+                    },
+                    onGone = { stopped = true },
                 )
             }
         }
@@ -245,25 +256,112 @@ private suspend fun load(
     return Page.Ready(bytes.decodeToString(), bytes, path)
 }
 
-@SuppressLint("SetJavaScriptEnabled")
+/** Why a page runs a second time: what it had [loaded] from the web before it asked for a document,
+ *  and the sibling page it was [at], when a link had taken you to one. */
+private class StartedOver(val loaded: Set<String>, val at: String?)
+
+/** A file from the web a page had before it was started over without it. */
+private class Kept(val mime: String?, val encoding: String?, val headers: Map<String, String>, val bytes: ByteArray) {
+    fun response() = android.webkit.WebResourceResponse(mime, encoding, 200, "OK", headers, java.io.ByteArrayInputStream(bytes))
+}
+private const val KEPT_MAX_BYTES = 24L * 1024 * 1024
+private const val KEPT_WAIT_MS = 20_000L
+
+private fun refused() = android.webkit.WebResourceResponse(
+    "text/plain", "utf-8", 403, "Forbidden", emptyMap(), java.io.ByteArrayInputStream(ByteArray(0)),
+)
+
+/** WebRTC out of every document the view makes, nested frames too; the page's own copy of the
+ *  script ([chat.keryx.core.model.PageFence.fenced]) covers an older WebView. */
+private fun disarm(view: WebView, sealed: Boolean) {
+    if (androidx.webkit.WebViewFeature.isFeatureSupported(androidx.webkit.WebViewFeature.DOCUMENT_START_SCRIPT)) {
+        val first = chat.keryx.core.model.PageFence.NO_PEERS + if (sealed) ";" + chat.keryx.core.model.PageFence.PAPER_STORAGE else ""
+        androidx.webkit.WebViewCompat.addDocumentStartJavaScript(view, first, setOf("*"))
+    }
+}
+
+/**
+ * The page. It starts with the web and without your documents; the first time it asks for one that
+ * sits beside it, it is started over with the document and without the web ([PageCut]). What it had
+ * loaded from the web by then it may load again: those addresses were chosen before it read a word.
+ */
 @Composable
 private fun ArtifactWebView(
     html: String,
     modifier: Modifier = Modifier,
-    /** The page's own gateway path; null = no siblings (a room file, or no gateway door). */
     path: String? = null,
     fetchSibling: suspend (String) -> ByteArray? = { null },
+    gatewayHosts: () -> Set<String> = { emptySet() },
+    onGone: () -> Unit = {},
 ) {
+    var again by remember { mutableStateOf<StartedOver?>(null) }
+    androidx.compose.runtime.key(again != null) {
+        ArtifactPage(html, modifier, path, fetchSibling, gatewayHosts, again, onDocument = { again = it }, onGone = onGone)
+    }
+}
+
+@SuppressLint("SetJavaScriptEnabled")
+@Composable
+private fun ArtifactPage(
+    html: String,
+    modifier: Modifier,
+    /** The page's own gateway path; null = no siblings (a room file, or no gateway door). */
+    path: String?,
+    fetchSibling: suspend (String) -> ByteArray?,
+    gatewayHosts: () -> Set<String>,
+    /** Null: the page has the web, and no document. Else it has documents, and only what this holds. */
+    again: StartedOver?,
+    /** It asked for a document. */
+    onDocument: (StartedOver) -> Unit,
+    /** It can't go on; the view is gone. */
+    onGone: () -> Unit,
+) {
+    val reloads = again?.loaded
     val folder = path?.let(chat.keryx.core.model.ArtifactBase::folderOf)
     val base = path?.let(chat.keryx.core.model.ArtifactBase::baseUrl)
+    val home = chat.keryx.core.model.ArtifactBase.ORIGIN + "/" + android.net.Uri.encode(path.orEmpty().trimStart('/'), "/")
     var view by remember { mutableStateOf<WebView?>(null) }
+    /** This page, to [PageCut]. */
+    val page = remember { Any() }
+    val gone by androidx.compose.runtime.rememberUpdatedState(onGone)
+    val endPage: () -> Unit = remember { { view?.destroy(); view = null; gone() } }
+    // All of it, before the page runs. Fetched as the page asked, which of them it asked for would
+    // be a way to spell out what it had read.
+    val kept = remember { java.util.concurrent.ConcurrentHashMap<String, Kept>() }
+    var fetched by remember { mutableStateOf(reloads.isNullOrEmpty()) }
+    LaunchedEffect(Unit) {
+        if (fetched) return@LaunchedEffect
+        val fetcher = chat.keryx.app.presentation.preview.PreviewFetcher(gatewayHosts)
+        val allowance = chat.keryx.app.presentation.preview.PreviewFetcher.Allowance()
+        val lane = kotlinx.coroutines.Dispatchers.IO.limitedParallelism(6)
+        val room = java.util.concurrent.atomic.AtomicLong(KEPT_MAX_BYTES)
+        val jobs = reloads.orEmpty().map { address ->
+            launch(lane) {
+                if (room.get() <= 0) return@launch
+                val got = fetcher.fetch(address, allowance)
+                val bytes = got.data?.readBytes()
+                if (got.statusCode == 200 && bytes != null && room.addAndGet(-bytes.size.toLong()) >= 0) {
+                    kept[address] = Kept(got.mimeType, got.encoding, got.responseHeaders.orEmpty(), bytes)
+                }
+            }
+        }
+        kotlinx.coroutines.withTimeoutOrNull(KEPT_WAIT_MS) { jobs.joinAll() }
+        fetched = true
+    }
     DisposableEffect(Unit) {
-        onDispose { view?.destroy(); view = null }
+        onDispose {
+            view?.destroy()
+            view = null
+            PageCut.closed(page)
+        }
     }
     AndroidView(
         modifier = modifier,
         factory = { ctx ->
+            val main = android.os.Handler(android.os.Looper.getMainLooper())
+            val loaded = java.util.concurrent.ConcurrentHashMap.newKeySet<String>()
             WebView(ctx).apply {
+                disarm(this, sealed = again != null)
                 // AndroidView hands its view WRAP_CONTENT, and a WebView laid out WRAP_CONTENT gives
                 // the page a 0px-tall layout viewport: `100vh`, `height:100%` on html/body and the
                 // initial containing block all come out 0 while innerHeight stays real. A page with
@@ -290,6 +388,11 @@ private fun ArtifactWebView(
                 // nothing on screen. Its warnings and errors go to logcat under KeryxPage, so a
                 // blank page can be read with `adb logcat -s KeryxPage` instead of guessed at.
                 webChromeClient = object : android.webkit.WebChromeClient() {
+                    /** A page has fields of its own; a system box asking for words looks like the app asking. */
+                    override fun onJsPrompt(
+                        view: WebView?, url: String?, message: String?, defaultValue: String?, result: android.webkit.JsPromptResult?,
+                    ): Boolean { result?.cancel(); return true }
+
                     override fun onConsoleMessage(msg: android.webkit.ConsoleMessage?): Boolean {
                         val m = msg ?: return false
                         val level = m.messageLevel()
@@ -301,20 +404,55 @@ private fun ArtifactWebView(
                         return true
                     }
                 }
+                val mine: WebView = this
+                val shown = { view }
                 webViewClient = object : WebViewClient() {
+                    /** Unanswered, a page that runs out of memory takes the app with it. */
+                    override fun onRenderProcessGone(view: WebView?, detail: android.webkit.RenderProcessGoneDetail?): Boolean {
+                        endPage()
+                        return true
+                    }
+
                     // Siblings (2.16): a request on the synthetic origin, inside the page's own
                     // folder, is answered from the gateway's file API. Called off the main
                     // thread, so blocking on the download is allowed here. Anything else is
                     // left to the WebView (the open web) or refused (a path out of the folder).
                     override fun shouldInterceptRequest(view: WebView?, request: WebResourceRequest?): android.webkit.WebResourceResponse? {
                         val url = request?.url ?: return null
-                        if (url.host != chat.keryx.core.model.ArtifactBase.HOST) return null
+                        if (url.host != chat.keryx.core.model.ArtifactBase.HOST) {
+                            // `data:` and `blob:` go nowhere; the page may keep drawing with them.
+                            val web = url.scheme.equals("https", ignoreCase = true) || url.scheme.equals("http", ignoreCase = true)
+                            if (!web) return null
+                            val address = url.toString()
+                            if (reloads == null) {
+                                if (request.method == "GET") loaded += address
+                                return null
+                            }
+                            return kept[address]?.takeIf { request.method == "GET" }?.response() ?: refused()
+                        }
+                        val headers = if (again == null) mapOf("Content-Security-Policy" to chat.keryx.core.model.PageFence.POLICY)
+                        // Sandboxed, it has no origin of its own: its files have to say it may read them.
+                        else mapOf("Content-Security-Policy" to chat.keryx.core.model.PageFence.SEALED, "Access-Control-Allow-Origin" to "*")
+                        if (again != null && request.isForMainFrame && url.path == "/" + path.orEmpty().trimStart('/')) {
+                            val page = chat.keryx.core.model.PageFence.fenced(html).encodeToByteArray()
+                            return android.webkit.WebResourceResponse("text/html", "utf-8", 200, "OK", headers, java.io.ByteArrayInputStream(page))
+                        }
                         val sibling = folder?.let { chat.keryx.core.model.ArtifactBase.resolve(it, url.host, url.path) }
                             ?: return android.webkit.WebResourceResponse("text/plain", "utf-8", 404, "Not Found", emptyMap(), java.io.ByteArrayInputStream(ByteArray(0)))
+                        // A page you moved to by a link is on screen, not read by the one before it.
+                        if (reloads == null && !request.isForMainFrame && chat.keryx.core.model.ArtifactBase.isDocument(sibling)) {
+                            // This view never gets one. The next one does, if it can be cut off.
+                            if (PageCut.supported) main.post {
+                                if (mine === shown()) onDocument(StartedOver(loaded.toSet(), mine.url?.takeIf { it.startsWith(chat.keryx.core.model.ArtifactBase.ORIGIN + "/") && it != base }))
+                            }
+                            return refused()
+                        }
                         val bytes = kotlinx.coroutines.runBlocking { fetchSibling(sibling) }
                             ?: return android.webkit.WebResourceResponse("text/plain", "utf-8", 404, "Not Found", emptyMap(), java.io.ByteArrayInputStream(ByteArray(0)))
+                        // Opened as a page of its own, a sibling is behind the same fence as the first one.
                         return android.webkit.WebResourceResponse(
-                            chat.keryx.core.model.ArtifactBase.mimeOf(sibling), null, java.io.ByteArrayInputStream(bytes),
+                            chat.keryx.core.model.ArtifactBase.mimeOf(sibling), null, 200, "OK",
+                            headers, java.io.ByteArrayInputStream(bytes),
                         )
                     }
 
@@ -351,7 +489,7 @@ private fun ArtifactWebView(
         update = { wv ->
             // Keyed on the text itself: a recomposition with the same page must not reload it
             // and throw away the scroll; a reload that fetched new bytes must.
-            if (wv.tag != html) {
+            if (fetched && wv.tag != html) {
                 wv.tag = html
                 // AndroidView's update runs before the first measure, so the view can still be
                 // 0x0 here. A page that sizes its renderer from window.innerWidth at module time
@@ -362,7 +500,15 @@ private fun ArtifactWebView(
                 // a real size instead; the tag guard drops a load a newer page has superseded.
                 val load = {
                     if (wv.tag == html && wv.width > 0 && wv.height > 0) {
-                        wv.loadDataWithBaseURL(base, html, "text/html", "utf-8", null)
+                        val put = {
+                            // Gone or replaced while the network was being changed.
+                            if (view === wv && wv.tag == html) {
+                                // By address: only an answer to a request has a header to seal it with.
+                                if (again != null) wv.loadUrl(again.at ?: home)
+                                else wv.loadDataWithBaseURL(base, chat.keryx.core.model.PageFence.fenced(html), "text/html", "utf-8", null)
+                            }
+                        }
+                        if (reloads == null) PageCut.browse(page, put) else PageCut.sealed(page, endPage, put)
                     }
                 }
                 if (wv.width > 0 && wv.height > 0) {

@@ -113,7 +113,7 @@ class RcsConnectActivity : ComponentActivity() {
         LaunchedEffect(p.step.stepId, p.step.url) {
             val url = p.step.url ?: return@LaunchedEffect
             val key = p.step.loginId + "/" + p.step.stepId
-            if (loadedStep != key) { loadedStep = key; webView().loadUrl(url) }
+            if (loadedStep != key) { loadedStep = key; browse(url) }
         }
         Column(Modifier.fillMaxSize()) {
             Column(Modifier.padding(start = 16.dp, end = 8.dp, top = 12.dp, bottom = 4.dp)) {
@@ -266,6 +266,11 @@ class RcsConnectActivity : ComponentActivity() {
         web = w
     }
 
+    /** A page still open in the viewer may have the app's WebViews cut off: this ends it first. */
+    private fun browse(url: String) = chat.keryx.app.presentation.artifact.PageCut.browse(this) {
+        if (!isDestroyed) webView().loadUrl(url)
+    }
+
     /** Some Google sign-in pages refuse an embedded browser by its "; wv" marker; same engine otherwise. */
     private fun retryAsChrome() {
         val p = vm.phase.value as? RcsConnectViewModel.Phase.SignIn ?: return
@@ -273,7 +278,7 @@ class RcsConnectActivity : ComponentActivity() {
         chromeUa = true
         w.settings.userAgentString = RcsConnectJson.chromeUserAgent(defaultUa ?: w.settings.userAgentString)
         CookieManager.getInstance().removeAllCookies(null)
-        p.step.url?.let { w.loadUrl(it) }
+        p.step.url?.let(::browse)
     }
 
     /** Every required cookie there → on to the gateway. [auto] = a page load, not a tap. */

@@ -5,6 +5,22 @@ each entry's facts cross-checked against the shipped source. Some versions never
 marked, and their numbers come from the version header in their own plan doc plus the commit that names
 them.
 
+## 3.2.1 · versionCode 224
+
+Fixes a crash, and makes the full-screen page viewer safer. That is the one that opens a web page
+your agent made. A page has to be on your Hermes, and you have to open it, for the viewer's fixes
+to matter.
+
+- Sending a message just as the agent's face hops off the screen no longer closes the app.
+- A page that wants to read a note, a text file or another page saved beside it starts over with
+  no internet. Before, it could have sent them somewhere. Files it had already loaded from the web,
+  such as a chart library, still work; what it saves is gone when it closes.
+- Data files named for what they hold, such as credentials or tokens, are never given to a page.
+- A page can't submit a form to another address by itself. It could reach machines on your home
+  network, and your Hermes, that way.
+- A page can't put up a system box that asks you to type something.
+- A page that runs out of memory shows an error instead of closing the app.
+
 ## 3.2.0 · versionCode 223
 
 Keryx 3.2. The betas below have the detail; this is the whole release in one place.
